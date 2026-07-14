@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+
+# uv / pip
+*.egg-info/
+
+# Run outputs (generated artifacts, not source)
+outputs_new_paper/
+
+# Secrets — never commit API keys
+.env
+.env.local
+
+# macOS
+.DS_Store
+
+# Claude Code local settings (personal overrides, not for team)
+.claude/settings.local.json
