@@ -1,0 +1,78 @@
+[
+  {
+    "plan_id": "plan_fem_linear_lagrange_50x50",
+    "error": "Solver failed after 5 attempts in Coarse_R2.\nFailure: Traceback (most recent call last):\n  File \"./paper_basis_0710/scripts/runner_single_prob.py\", line 1192, in run_generated_solver\n    result = env[\"solve_pde\"](solver_pde_spec, plan)\n  File \"<string>\", line 156, in solve_pde\nTypeError: 'int' object is not subscriptable\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"./paper_basis_0710/scripts/runner_single_prob.py\", line 1296, in run_with_critic\n    result = run_generated_solver(code, pde_spec, plan)\n  File \"./paper_basis_0710/scripts/runner_single_prob.py\", line 1194, in run_generated_solver\n    raise RuntimeError(f\"Solver execution failed with runtime error: {e}\") from e\nRuntimeError: Solver execution failed with runtime error: 'int' object is not subscriptable\n"
+  },
+  {
+    "plan_id": "plan_fd_5pt_stencil_100x100",
+    "error": "Solver failed after 5 attempts in Coarse_R2.\nFailure: Shape/Index Error: Solver execution failed with runtime error: too many indices for array: array is 0-dimensional, but 2 were indexed\nHint: Rebuild coarse-grid array sizes and boundary indexing carefully."
+  },
+  {
+    "plan_id": "plan_fd_9pt_stencil_50x50",
+    "error": "Solver failed after 5 attempts in Coarse_R2.\nFailure: Traceback (most recent call last):\n  File \"./paper_basis_0710/scripts/runner_single_prob.py\", line 1192, in run_generated_solver\n    result = env[\"solve_pde\"](solver_pde_spec, plan)\n  File \"<string>\", line 100, in solve_pde\nTypeError: 'int' object is not subscriptable\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"./paper_basis_0710/scripts/runner_single_prob.py\", line 1296, in run_with_critic\n    result = run_generated_solver(code, pde_spec, plan)\n  File \"./paper_basis_0710/scripts/runner_single_prob.py\", line 1194, in run_generated_solver\n    raise RuntimeError(f\"Solver execution failed with runtime error: {e}\") from e\nRuntimeError: Solver execution failed with runtime error: 'int' object is not subscriptable\n"
+  },
+  {
+    "plan_id": "plan_fd_cell_centered_fvm_80x80",
+    "metrics": {
+      "runtime_s": 22.647644758224487,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 5.134281766609374e-09,
+      "relative_residual": 2.0039171087496674e-10,
+      "num_attempts": 2,
+      "restarts_used": 1,
+      "restart_round": 2
+    },
+    "plan": {
+      "plan_id": "plan_fd_cell_centered_fvm_80x80",
+      "description": "Use a finite volume method with cell-centered control volumes on an 80x80 uniform grid, discretizing the divergence form with Dirichlet zero boundary conditions.",
+      "literature_reference": null,
+      "spatial_discretization": {
+        "scheme": "finite_volume",
+        "Nx": 80,
+        "Ny": 80,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "grid_type": "uniform Cartesian",
+          "flux_approximation": "central differences",
+          "conservative_form": true
+        }
+      },
+      "time_stepping": {
+        "method": null,
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": null,
+        "order": null,
+        "extra_parameters": {}
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_cell_centered_fvm_80x80",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Cell-centered FVM is robust for divergence-form elliptic PDEs, especially with variable coefficients. The 80x80 grid balances accuracy and efficiency. Pre-execution evaluation is fully positive."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_darcy_2d_dirichlet_zero_rhs1_batch_coeff_2026-07-11_01-21-54/code/plan_plan_fd_cell_centered_fvm_80x80/saved_solver_Dense_R2_pde_spec.json",
+      "plan_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_darcy_2d_dirichlet_zero_rhs1_batch_coeff_2026-07-11_01-21-54/code/plan_plan_fd_cell_centered_fvm_80x80/saved_solver_Dense_R2_plan.json",
+      "solver_script_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_darcy_2d_dirichlet_zero_rhs1_batch_coeff_2026-07-11_01-21-54/code/plan_plan_fd_cell_centered_fvm_80x80/saved_solver_Dense_R2_run.py"
+    }
+  },
+  {
+    "plan_id": "plan_spectral_chebyshev_64x64",
+    "error": "Solver failed after 5 attempts in Coarse_R2.\nFailure: Traceback (most recent call last):\n  File \"./paper_basis_0710/scripts/runner_single_prob.py\", line 1192, in run_generated_solver\n    result = env[\"solve_pde\"](solver_pde_spec, plan)\n  File \"<string>\", line 142, in solve_pde\nTypeError: 'int' object is not subscriptable\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"./paper_basis_0710/scripts/runner_single_prob.py\", line 1296, in run_with_critic\n    result = run_generated_solver(code, pde_spec, plan)\n  File \"./paper_basis_0710/scripts/runner_single_prob.py\", line 1194, in run_generated_solver\n    raise RuntimeError(f\"Solver execution failed with runtime error: {e}\") from e\nRuntimeError: Solver execution failed with runtime error: 'int' object is not subscriptable\n"
+  }
+]

@@ -1,0 +1,47 @@
+[
+  {
+    "plan_id": "plan_fd_backward_euler_lowres",
+    "score": 93,
+    "rationale": "Implicit backward Euler is robust and unconditionally stable for diffusion, but the low spatial resolution limits accuracy for this 2D problem. Efficiency is high, but accuracy is penalized."
+  },
+  {
+    "plan_id": "plan_fd_crank_nicolson_mediumres",
+    "score": 100,
+    "rationale": "Crank-Nicolson with medium resolution offers second-order accuracy in time and space, unconditional stability, and good efficiency. No major drawbacks detected."
+  },
+  {
+    "plan_id": "plan_fd_adi_highres",
+    "score": 100,
+    "rationale": "ADI is highly efficient and unconditionally stable for multidimensional diffusion, and the high spatial resolution ensures excellent accuracy. Well-suited for this problem."
+  },
+  {
+    "plan_id": "plan_fem_crank_nicolson_mediumres",
+    "score": 99,
+    "rationale": "FEM with Crank-Nicolson is accurate and stable, and offers flexibility for complex geometries. Slightly lower efficiency than FD/ADI, but still an excellent choice."
+  },
+  {
+    "plan_id": "plan_fem_backward_euler_coarser",
+    "score": 93,
+    "rationale": "Backward Euler is robust and stable, but the coarse FEM mesh limits spatial accuracy. Efficiency is good, but accuracy is penalized."
+  },
+  {
+    "plan_id": "plan_spectral_chebyshev_crank_nicolson",
+    "score": 99,
+    "rationale": "Spectral Chebyshev methods are highly accurate for smooth solutions and Crank-Nicolson is stable. Slightly higher computational cost, but justified by accuracy."
+  },
+  {
+    "plan_id": "plan_finite_volume_implicit_lowres",
+    "score": 99,
+    "rationale": "Finite volume with implicit time stepping is robust and conservative, but the low spatial resolution slightly limits accuracy. Still a strong plan for robustness."
+  },
+  {
+    "plan_id": "plan_finite_volume_crank_nicolson_mediumres",
+    "score": 100,
+    "rationale": "Finite volume with Crank-Nicolson at medium resolution is accurate, stable, and conservative. Well-balanced for this diffusion problem."
+  },
+  {
+    "plan_id": "plan_fd_explicit_euler_fine",
+    "score": 89,
+    "rationale": "Explicit Euler is severely limited by stability constraints for diffusion, requiring very small time steps and high computational cost. Accuracy is good, but stability and efficiency are penalized."
+  }
+]

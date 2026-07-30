@@ -1,0 +1,82 @@
+{
+  "problem_id": "biharmonic_2d_dirichlet_sin_sin",
+  "problem_catalog": "analytic",
+  "seed": 1,
+  "model_config": {
+    "formulator": "gpt-4.1",
+    "planner": "gpt-4.1-mini",
+    "selector": "gpt-4.1",
+    "coder": "gpt-4.1",
+    "critic": "gpt-4.1",
+    "reasoner": "gpt-4.1"
+  },
+  "output_dir": "corrected_results/original24_quality_rerun_2026-07-11/batch_2026-07-11_10-48-15/run_biharmonic_2d_dirichlet_sin_sin_2026-07-11_10-48-15",
+  "family": "biharmonic",
+  "dimension": 2,
+  "time_dependent": false,
+  "method_candidates": [
+    "finite_element_galerkin",
+    "finite_difference_poisson",
+    "imex",
+    "semi_implicit"
+  ],
+  "num_raw_plans": 10,
+  "num_deduped_plans": 8,
+  "num_dedup_dropped": 2,
+  "num_evaluator_accept": 1,
+  "num_evaluator_accept_with_modification": 7,
+  "num_evaluator_reject": 0,
+  "num_selected_plans": 5,
+  "best_plan_id": "plan_02_fem_nonconforming_morley",
+  "runnable_solver_scripts": [
+    {
+      "plan_id": "plan_03_fd_finite_difference_13pt_stencil",
+      "pde_spec_path": "corrected_results/original24_quality_rerun_2026-07-11/batch_2026-07-11_10-48-15/run_biharmonic_2d_dirichlet_sin_sin_2026-07-11_10-48-15/code/plan_plan_03_fd_finite_difference_13pt_stencil/saved_solver_Dense_R2_pde_spec.json",
+      "plan_path": "corrected_results/original24_quality_rerun_2026-07-11/batch_2026-07-11_10-48-15/run_biharmonic_2d_dirichlet_sin_sin_2026-07-11_10-48-15/code/plan_plan_03_fd_finite_difference_13pt_stencil/saved_solver_Dense_R2_plan.json",
+      "solver_script_path": "corrected_results/original24_quality_rerun_2026-07-11/batch_2026-07-11_10-48-15/run_biharmonic_2d_dirichlet_sin_sin_2026-07-11_10-48-15/code/plan_plan_03_fd_finite_difference_13pt_stencil/saved_solver_Dense_R2_run.py"
+    },
+    {
+      "plan_id": "plan_01_fem_conforming_biharmonic",
+      "pde_spec_path": "corrected_results/original24_quality_rerun_2026-07-11/batch_2026-07-11_10-48-15/run_biharmonic_2d_dirichlet_sin_sin_2026-07-11_10-48-15/code/plan_plan_01_fem_conforming_biharmonic/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24_quality_rerun_2026-07-11/batch_2026-07-11_10-48-15/run_biharmonic_2d_dirichlet_sin_sin_2026-07-11_10-48-15/code/plan_plan_01_fem_conforming_biharmonic/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24_quality_rerun_2026-07-11/batch_2026-07-11_10-48-15/run_biharmonic_2d_dirichlet_sin_sin_2026-07-11_10-48-15/code/plan_plan_01_fem_conforming_biharmonic/saved_solver_Dense_R1_run.py"
+    },
+    {
+      "plan_id": "plan_02_fem_nonconforming_morley",
+      "pde_spec_path": "corrected_results/original24_quality_rerun_2026-07-11/batch_2026-07-11_10-48-15/run_biharmonic_2d_dirichlet_sin_sin_2026-07-11_10-48-15/code/plan_plan_02_fem_nonconforming_morley/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24_quality_rerun_2026-07-11/batch_2026-07-11_10-48-15/run_biharmonic_2d_dirichlet_sin_sin_2026-07-11_10-48-15/code/plan_plan_02_fem_nonconforming_morley/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24_quality_rerun_2026-07-11/batch_2026-07-11_10-48-15/run_biharmonic_2d_dirichlet_sin_sin_2026-07-11_10-48-15/code/plan_plan_02_fem_nonconforming_morley/saved_solver_Dense_R1_run.py"
+    },
+    {
+      "plan_id": "plan_04_fd_finite_difference_9pt_stencil_coarse",
+      "pde_spec_path": "corrected_results/original24_quality_rerun_2026-07-11/batch_2026-07-11_10-48-15/run_biharmonic_2d_dirichlet_sin_sin_2026-07-11_10-48-15/code/plan_plan_04_fd_finite_difference_9pt_stencil_coarse/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24_quality_rerun_2026-07-11/batch_2026-07-11_10-48-15/run_biharmonic_2d_dirichlet_sin_sin_2026-07-11_10-48-15/code/plan_plan_04_fd_finite_difference_9pt_stencil_coarse/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24_quality_rerun_2026-07-11/batch_2026-07-11_10-48-15/run_biharmonic_2d_dirichlet_sin_sin_2026-07-11_10-48-15/code/plan_plan_04_fd_finite_difference_9pt_stencil_coarse/saved_solver_Dense_R1_run.py"
+    },
+    {
+      "plan_id": "plan_05_spectral_chebyshev_collocation",
+      "pde_spec_path": "corrected_results/original24_quality_rerun_2026-07-11/batch_2026-07-11_10-48-15/run_biharmonic_2d_dirichlet_sin_sin_2026-07-11_10-48-15/code/plan_plan_05_spectral_chebyshev_collocation/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24_quality_rerun_2026-07-11/batch_2026-07-11_10-48-15/run_biharmonic_2d_dirichlet_sin_sin_2026-07-11_10-48-15/code/plan_plan_05_spectral_chebyshev_collocation/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24_quality_rerun_2026-07-11/batch_2026-07-11_10-48-15/run_biharmonic_2d_dirichlet_sin_sin_2026-07-11_10-48-15/code/plan_plan_05_spectral_chebyshev_collocation/saved_solver_Dense_R1_run.py"
+    }
+  ],
+  "stage_times_s": {
+    "formulator_s": 3.1970839500427246,
+    "planner_s": 33.789515018463135,
+    "selector_scoring_s": 6.374323129653931,
+    "codegen_execution_s": 237.7813332080841,
+    "final_selection_s": 5.177390813827515,
+    "final_report_s": 5.061892986297607
+  },
+  "api_cost_totals": {
+    "requests": 18,
+    "input_tokens": 60703,
+    "cached_input_tokens": 16640,
+    "cache_write_tokens": 0,
+    "output_tokens": 29144,
+    "total_tokens": 89847,
+    "estimated_cost_usd": 0.3113356,
+    "unestimated_requests": 0
+  },
+  "api_cost_report_path": "corrected_results/original24_quality_rerun_2026-07-11/batch_2026-07-11_10-48-15/run_biharmonic_2d_dirichlet_sin_sin_2026-07-11_10-48-15/api_cost_report.json"
+}

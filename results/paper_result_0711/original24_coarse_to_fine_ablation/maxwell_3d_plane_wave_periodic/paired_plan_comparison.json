@@ -1,0 +1,242 @@
+[
+  {
+    "problem_id": "maxwell_3d_plane_wave_periodic",
+    "plan_id": "plan_fd_3d_rk3_low",
+    "coarse_success": true,
+    "direct_success": true,
+    "coarse_rejected_before_dense": false,
+    "coarse_execution_stage_runtime_s": 0.1220550537109375,
+    "direct_execution_stage_runtime_s": 0.09487414360046387,
+    "runtime_delta_s_direct_minus_coarse": -0.027180910110473633,
+    "runtime_reduction_percent_vs_direct": -28.649439224388146,
+    "coarse_dense_attempted": true,
+    "direct_dense_attempted": true,
+    "coarse_total_coarse_attempts": 1,
+    "coarse_total_dense_attempts": 1,
+    "direct_total_dense_attempts": 1,
+    "coarse_metrics": {
+      "l2_error": 0.006413131668110146,
+      "max_error": 0.009068518148370659,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 0.1220550537109375,
+      "analytic_skipped": false,
+      "analytic_error_note": null,
+      "explicit_l2_required": true,
+      "quality_metric_valid": true,
+      "residual_note": ""
+    },
+    "direct_metrics": {
+      "l2_error": 0.006413131668110146,
+      "max_error": 0.009068518148370659,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 0.09487414360046387,
+      "analytic_skipped": false,
+      "analytic_error_note": null,
+      "explicit_l2_required": true,
+      "quality_metric_valid": true,
+      "residual_note": ""
+    },
+    "coarse_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 0.006413131668110146
+    },
+    "direct_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 0.006413131668110146
+    }
+  },
+  {
+    "problem_id": "maxwell_3d_plane_wave_periodic",
+    "plan_id": "plan_fd_3d_imex_rk_medium",
+    "coarse_success": true,
+    "direct_success": true,
+    "coarse_rejected_before_dense": false,
+    "coarse_execution_stage_runtime_s": 1.3285880088806152,
+    "direct_execution_stage_runtime_s": 1.2780179977416992,
+    "runtime_delta_s_direct_minus_coarse": -0.050570011138916016,
+    "runtime_reduction_percent_vs_direct": -3.9569091537267025,
+    "coarse_dense_attempted": true,
+    "direct_dense_attempted": true,
+    "coarse_total_coarse_attempts": 1,
+    "coarse_total_dense_attempts": 1,
+    "direct_total_dense_attempts": 1,
+    "coarse_metrics": {
+      "l2_error": 1.6829400208906369,
+      "max_error": 2.380036602201693,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 1.3285880088806152,
+      "analytic_skipped": false,
+      "analytic_error_note": null,
+      "explicit_l2_required": true,
+      "quality_metric_valid": true,
+      "residual_note": ""
+    },
+    "direct_metrics": {
+      "l2_error": 1.6829400208906369,
+      "max_error": 2.380036602201693,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 1.2780179977416992,
+      "analytic_skipped": false,
+      "analytic_error_note": null,
+      "explicit_l2_required": true,
+      "quality_metric_valid": true,
+      "residual_note": ""
+    },
+    "coarse_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 1.6829400208906369
+    },
+    "direct_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 1.6829400208906369
+    }
+  },
+  {
+    "problem_id": "maxwell_3d_plane_wave_periodic",
+    "plan_id": "plan_fd_3d_backward_euler_low",
+    "coarse_success": true,
+    "direct_success": true,
+    "coarse_rejected_before_dense": false,
+    "coarse_execution_stage_runtime_s": 0.026939868927001953,
+    "direct_execution_stage_runtime_s": 0.020207881927490234,
+    "runtime_delta_s_direct_minus_coarse": -0.006731986999511719,
+    "runtime_reduction_percent_vs_direct": -33.31366950612332,
+    "coarse_dense_attempted": true,
+    "direct_dense_attempted": true,
+    "coarse_total_coarse_attempts": 1,
+    "coarse_total_dense_attempts": 1,
+    "direct_total_dense_attempts": 1,
+    "coarse_metrics": {
+      "l2_error": 0.03088445621543698,
+      "max_error": 0.04367017776045568,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 0.026939868927001953,
+      "analytic_skipped": false,
+      "analytic_error_note": null,
+      "explicit_l2_required": true,
+      "quality_metric_valid": true,
+      "residual_note": ""
+    },
+    "direct_metrics": {
+      "l2_error": 0.03088445621543698,
+      "max_error": 0.04367017776045568,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 0.020207881927490234,
+      "analytic_skipped": false,
+      "analytic_error_note": null,
+      "explicit_l2_required": true,
+      "quality_metric_valid": true,
+      "residual_note": ""
+    },
+    "coarse_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 0.03088445621543698
+    },
+    "direct_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 0.03088445621543698
+    }
+  },
+  {
+    "problem_id": "maxwell_3d_plane_wave_periodic",
+    "plan_id": "plan_fd_3d_rk4_medium",
+    "coarse_success": true,
+    "direct_success": true,
+    "coarse_rejected_before_dense": false,
+    "coarse_execution_stage_runtime_s": 3.6623950004577637,
+    "direct_execution_stage_runtime_s": 3.336282968521118,
+    "runtime_delta_s_direct_minus_coarse": -0.3261120319366455,
+    "runtime_reduction_percent_vs_direct": -9.77471140828327,
+    "coarse_dense_attempted": true,
+    "direct_dense_attempted": true,
+    "coarse_total_coarse_attempts": 1,
+    "coarse_total_dense_attempts": 1,
+    "direct_total_dense_attempts": 1,
+    "coarse_metrics": {
+      "l2_error": 1.6829402984127222,
+      "max_error": 2.380036994676801,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 3.6623950004577637,
+      "analytic_skipped": false,
+      "analytic_error_note": null,
+      "explicit_l2_required": true,
+      "quality_metric_valid": true,
+      "residual_note": ""
+    },
+    "direct_metrics": {
+      "l2_error": 1.6829402984127222,
+      "max_error": 2.380036994676801,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 3.336282968521118,
+      "analytic_skipped": false,
+      "analytic_error_note": null,
+      "explicit_l2_required": true,
+      "quality_metric_valid": true,
+      "residual_note": ""
+    },
+    "coarse_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 1.6829402984127222
+    },
+    "direct_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 1.6829402984127222
+    }
+  },
+  {
+    "problem_id": "maxwell_3d_plane_wave_periodic",
+    "plan_id": "plan_fd_3d_rk2_medium",
+    "coarse_success": true,
+    "direct_success": true,
+    "coarse_rejected_before_dense": false,
+    "coarse_execution_stage_runtime_s": 0.9447622299194336,
+    "direct_execution_stage_runtime_s": 0.8989078998565674,
+    "runtime_delta_s_direct_minus_coarse": -0.04585433006286621,
+    "runtime_reduction_percent_vs_direct": -5.1011154835976935,
+    "coarse_dense_attempted": true,
+    "direct_dense_attempted": true,
+    "coarse_total_coarse_attempts": 1,
+    "coarse_total_dense_attempts": 1,
+    "direct_total_dense_attempts": 1,
+    "coarse_metrics": {
+      "l2_error": 0.001589020881603538,
+      "max_error": 0.002246869370658454,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 0.9447622299194336,
+      "analytic_skipped": false,
+      "analytic_error_note": null,
+      "explicit_l2_required": true,
+      "quality_metric_valid": true,
+      "residual_note": ""
+    },
+    "direct_metrics": {
+      "l2_error": 0.001589020881603538,
+      "max_error": 0.002246869370658454,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 0.8989078998565674,
+      "analytic_skipped": false,
+      "analytic_error_note": null,
+      "explicit_l2_required": true,
+      "quality_metric_valid": true,
+      "residual_note": ""
+    },
+    "coarse_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 0.001589020881603538
+    },
+    "direct_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 0.001589020881603538
+    }
+  }
+]

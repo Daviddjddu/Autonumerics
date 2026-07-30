@@ -1,0 +1,26 @@
+{
+  "best_plan_id": "plan_fd_cn_50_high_order",
+  "reasoning": "Among the evaluated plans, only plan_fd_imex_100 and plan_fd_cn_50_high_order successfully completed without stability errors. Both use appropriate boundary conditions and discretizations for the nonlinear diffusion PDE. Plan_fd_cn_50_high_order achieves a much lower L2 error (0.00317) and max error (0.00270) compared to plan_fd_imex_100 (L2 error 0.39991, max error 0.17795), despite a slightly longer runtime (27.40s vs 25.54s). Since an analytic solution is available, accuracy is prioritized, and the difference in runtime is negligible relative to the large improvement in accuracy. All other plans failed due to numerical instability and are disqualified. Therefore, plan_fd_cn_50_high_order is the best choice.",
+  "ranking": [
+    {
+      "plan_id": "plan_fd_cn_50_high_order",
+      "rank": 1
+    },
+    {
+      "plan_id": "plan_fd_imex_100",
+      "rank": 2
+    },
+    {
+      "plan_id": "plan_fd_be_200",
+      "rank": 3
+    },
+    {
+      "plan_id": "plan_fd_cn_100",
+      "rank": 4
+    },
+    {
+      "plan_id": "plan_fd_imex_rk2_100",
+      "rank": 5
+    }
+  ]
+}

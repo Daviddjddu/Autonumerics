@@ -1,0 +1,261 @@
+[
+  {
+    "plan_id": "plan_01_upwind_finite_volume_runge_kutta",
+    "description": "Use a first-order upwind finite volume scheme on a uniform Cartesian grid with 100x100 cells. Time integration with explicit third-order strong stability preserving Runge-Kutta (SSP-RK3) method. Suitable for linear advection with inflow boundary conditions and sharp discontinuities.",
+    "literature_reference": "Shu and Osher, 1988, 'Efficient Implementation of Essentially Non-oscillatory Shock-Capturing Schemes'",
+    "spatial_discretization": {
+      "scheme": "finite volume upwind",
+      "Nx": 100,
+      "Ny": 100,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "grid_type": "uniform Cartesian",
+        "flux_type": "upwind"
+      }
+    },
+    "time_stepping": {
+      "method": "SSP-RK3",
+      "dt": 0.005,
+      "Nt": null,
+      "t_final": 6.283185307179586,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL": 0.5
+      }
+    }
+  },
+  {
+    "plan_id": "plan_02_finite_difference_weno5_runge_kutta",
+    "description": "Apply fifth-order WENO finite difference scheme for spatial discretization on a 200x200 uniform grid. Time integration with explicit third-order TVD Runge-Kutta method. High-order accurate capturing of sharp gradients and smooth solution regions.",
+    "literature_reference": "Jiang and Shu, 1996, 'Efficient Implementation of Weighted ENO Schemes'",
+    "spatial_discretization": {
+      "scheme": "finite difference WENO5",
+      "Nx": 200,
+      "Ny": 200,
+      "Nz": null,
+      "order": 5,
+      "extra_parameters": {
+        "grid_type": "uniform Cartesian"
+      }
+    },
+    "time_stepping": {
+      "method": "TVD RK3",
+      "dt": 0.002,
+      "Nt": null,
+      "t_final": 6.283185307179586,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL": 0.4
+      }
+    }
+  },
+  {
+    "plan_id": "plan_03_discontinuous_galerkin_p3_runge_kutta",
+    "description": "Use a discontinuous Galerkin method with polynomial degree 3 (fourth-order accuracy) on a 50x50 mesh. Explicit SSP-RK3 time stepping. DG is well-suited for advection with complex initial conditions and inflow boundaries.",
+    "literature_reference": "Cockburn and Shu, 1998, 'The Runge-Kutta Discontinuous Galerkin Method for Conservation Laws V: Multidimensional Systems'",
+    "spatial_discretization": {
+      "scheme": "discontinuous Galerkin",
+      "Nx": 50,
+      "Ny": 50,
+      "Nz": null,
+      "order": 4,
+      "extra_parameters": {
+        "polynomial_degree": 3,
+        "mesh_type": "uniform quadrilateral"
+      }
+    },
+    "time_stepping": {
+      "method": "SSP-RK3",
+      "dt": 0.01,
+      "Nt": null,
+      "t_final": 6.283185307179586,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL": 0.3
+      }
+    }
+  },
+  {
+    "plan_id": "plan_04_spectral_fourier_explicit_rk4",
+    "description": "Use a Fourier spectral method on a 128x128 uniform grid with periodic extension for spatial discretization. Time integration with classical explicit fourth-order Runge-Kutta. Although the domain is not periodic, the slotted disk remains inside and boundary inflow is zero, so spectral accuracy is achievable.",
+    "literature_reference": "Canuto et al., 2006, 'Spectral Methods: Fundamentals in Single Domains'",
+    "spatial_discretization": {
+      "scheme": "spectral Fourier",
+      "Nx": 128,
+      "Ny": 128,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "domain": "[0,1]x[0,1]",
+        "boundary_treatment": "zero inflow enforced by initial condition"
+      }
+    },
+    "time_stepping": {
+      "method": "RK4",
+      "dt": 0.001,
+      "Nt": null,
+      "t_final": 6.283185307179586,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {
+        "CFL": 0.2
+      }
+    }
+  },
+  {
+    "plan_id": "plan_05_finite_volume_muscl_hancock",
+    "description": "Second-order finite volume method using MUSCL-Hancock scheme with minmod limiter on a 150x150 grid. Time stepping with explicit second-order Runge-Kutta. Good balance between accuracy and robustness for advection with sharp features.",
+    "literature_reference": "Van Leer, 1979, 'Towards the Ultimate Conservative Difference Scheme. V. A Second-Order Sequel to Godunov's Method'",
+    "spatial_discretization": {
+      "scheme": "finite volume MUSCL-Hancock",
+      "Nx": 150,
+      "Ny": 150,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "limiter": "minmod",
+        "grid_type": "uniform Cartesian"
+      }
+    },
+    "time_stepping": {
+      "method": "RK2",
+      "dt": 0.004,
+      "Nt": null,
+      "t_final": 6.283185307179586,
+      "explicit_or_implicit": "explicit",
+      "order": 2,
+      "extra_parameters": {
+        "CFL": 0.5
+      }
+    }
+  },
+  {
+    "plan_id": "plan_06_semi_lagrangian_bicubic_interpolation",
+    "description": "Semi-Lagrangian method with bicubic interpolation on a 100x100 grid. Time stepping with fixed dt chosen to complete one rotation in 500 steps. Suitable for linear advection with smooth velocity field and complex initial shape.",
+    "literature_reference": "Staniforth and Côté, 1991, 'Semi-Lagrangian Integration Schemes for Atmospheric Models - A Review'",
+    "spatial_discretization": {
+      "scheme": "semi-Lagrangian bicubic interpolation",
+      "Nx": 100,
+      "Ny": 100,
+      "Nz": null,
+      "order": 4,
+      "extra_parameters": {
+        "interpolation": "bicubic"
+      }
+    },
+    "time_stepping": {
+      "method": "semi-Lagrangian",
+      "dt": 0.0125663706,
+      "Nt": 500,
+      "t_final": 6.283185307179586,
+      "explicit_or_implicit": "explicit",
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_07_finite_element_linear_lagrange_backward_euler",
+    "description": "Use linear Lagrange finite elements on a 60x60 triangular mesh with implicit backward Euler time stepping. Suitable for stable time integration with larger time steps and inflow boundary conditions.",
+    "literature_reference": "Quarteroni and Valli, 1994, 'Numerical Approximation of Partial Differential Equations'",
+    "spatial_discretization": {
+      "scheme": "finite element linear Lagrange",
+      "Nx": 60,
+      "Ny": 60,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "mesh_type": "triangular"
+      }
+    },
+    "time_stepping": {
+      "method": "backward Euler",
+      "dt": 0.02,
+      "Nt": null,
+      "t_final": 6.283185307179586,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_08_finite_volume_kurganov_tadmor_central_scheme",
+    "description": "Second-order central-upwind finite volume scheme by Kurganov and Tadmor on a 120x120 grid with explicit second-order Runge-Kutta time stepping. Non-oscillatory and robust for linear advection with complex initial data.",
+    "literature_reference": "Kurganov and Tadmor, 2000, 'New High-Resolution Central Schemes for Nonlinear Conservation Laws and Convection-Diffusion Equations'",
+    "spatial_discretization": {
+      "scheme": "finite volume central-upwind",
+      "Nx": 120,
+      "Ny": 120,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_type": "uniform Cartesian"
+      }
+    },
+    "time_stepping": {
+      "method": "RK2",
+      "dt": 0.003,
+      "Nt": null,
+      "t_final": 6.283185307179586,
+      "explicit_or_implicit": "explicit",
+      "order": 2,
+      "extra_parameters": {
+        "CFL": 0.45
+      }
+    }
+  },
+  {
+    "plan_id": "plan_09_discontinuous_galerkin_p1_implicit_euler",
+    "description": "Discontinuous Galerkin method with linear polynomials (second order) on a 80x80 mesh. Implicit backward Euler time stepping to allow larger time steps with stable inflow boundary treatment.",
+    "literature_reference": "Hesthaven and Warburton, 2008, 'Nodal Discontinuous Galerkin Methods: Algorithms, Analysis, and Applications'",
+    "spatial_discretization": {
+      "scheme": "discontinuous Galerkin",
+      "Nx": 80,
+      "Ny": 80,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "polynomial_degree": 1,
+        "mesh_type": "uniform quadrilateral"
+      }
+    },
+    "time_stepping": {
+      "method": "backward Euler",
+      "dt": 0.05,
+      "Nt": null,
+      "t_final": 6.283185307179586,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_10_finite_difference_lax_wendroff",
+    "description": "Second-order finite difference Lax-Wendroff scheme on a 150x150 uniform grid with explicit time stepping. Suitable for linear advection with smooth velocity fields and moderate resolution of discontinuities.",
+    "literature_reference": "Lax and Wendroff, 1960, 'Systems of Conservation Laws'",
+    "spatial_discretization": {
+      "scheme": "finite difference Lax-Wendroff",
+      "Nx": 150,
+      "Ny": 150,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_type": "uniform Cartesian"
+      }
+    },
+    "time_stepping": {
+      "method": "explicit",
+      "dt": 0.003,
+      "Nt": null,
+      "t_final": 6.283185307179586,
+      "explicit_or_implicit": "explicit",
+      "order": 2,
+      "extra_parameters": {
+        "CFL": 0.45
+      }
+    }
+  }
+]

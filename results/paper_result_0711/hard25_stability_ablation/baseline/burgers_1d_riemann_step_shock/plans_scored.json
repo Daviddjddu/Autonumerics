@@ -1,0 +1,42 @@
+[
+  {
+    "plan_id": "plan_01_fv_first_order_upwind",
+    "score": 100,
+    "rationale": "Accepted by the pre-execution evaluator with perfect scores; the first-order upwind finite volume method is robust and stable for shocks, though low order limits accuracy."
+  },
+  {
+    "plan_id": "plan_03_fv_tvd_muscl_rk3",
+    "score": 100,
+    "rationale": "Accepted with perfect scores; second-order TVD MUSCL with RK3 is highly suitable for Burgers shocks, balancing accuracy, stability, and efficiency."
+  },
+  {
+    "plan_id": "plan_04_fv_weno5_rk3",
+    "score": 100,
+    "rationale": "Accepted with perfect scores; WENO5 with RK3 is state-of-the-art for shock capturing, offering high accuracy and stability for this transport-dominated PDE."
+  },
+  {
+    "plan_id": "plan_05_fd_lax_friedrichs_first_order",
+    "score": 90,
+    "rationale": "Accepted with modification; Lax-Friedrichs is robust but overly diffusive for shocks, and not as suitable as upwind/TVD/WENO methods for this problem."
+  },
+  {
+    "plan_id": "plan_06_fd_upwind_second_order_rk3",
+    "score": 90,
+    "rationale": "Accepted with modification; second-order upwind FD with RK3 is reasonable but less conservative and robust for shocks than finite volume TVD/WENO approaches."
+  },
+  {
+    "plan_id": "plan_08_fv_tvd_rusanov_rk2",
+    "score": 100,
+    "rationale": "Accepted with perfect scores; TVD finite volume with Rusanov flux and RK2 is well-suited for shock capturing in Burgers, balancing accuracy and efficiency."
+  },
+  {
+    "plan_id": "plan_09_fv_eno3_rk3",
+    "score": 100,
+    "rationale": "Accepted with perfect scores; ENO3 with RK3 is a high-quality, non-oscillatory method for shocks, providing strong accuracy and stability."
+  },
+  {
+    "plan_id": "plan_10_fv_godunov_rk4",
+    "score": 100,
+    "rationale": "Accepted with perfect scores; Godunov FV with RK4 is robust and conservative for shocks, though spatial order is low, temporal order is high."
+  }
+]

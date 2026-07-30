@@ -1,0 +1,57 @@
+[
+  {
+    "plan_id": "plan_fem_suprress_50",
+    "duplicate_of": "plan_fem_linear_50",
+    "signature": [
+      "fem",
+      1,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "plan_id": "plan_fd_central_200",
+    "duplicate_of": "plan_fd_central_100",
+    "signature": [
+      "finite_difference",
+      2,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "plan_id": "plan_fd_scharfetter_gummel_100",
+    "duplicate_of": "plan_fd_central_100",
+    "signature": [
+      "finite_difference",
+      2,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "plan_id": "plan_fem_linear_adaptive_50",
+    "duplicate_of": "plan_fem_linear_50",
+    "signature": [
+      "fem",
+      1,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "plan_id": "plan_fem_linear_upwind_50",
+    "duplicate_of": "plan_fem_linear_50",
+    "signature": [
+      "fem",
+      1,
+      null,
+      null,
+      null
+    ]
+  }
+]

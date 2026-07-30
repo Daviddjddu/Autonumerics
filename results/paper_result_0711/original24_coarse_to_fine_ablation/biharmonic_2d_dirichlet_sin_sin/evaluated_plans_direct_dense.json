@@ -1,0 +1,367 @@
+[
+  {
+    "plan_id": "fd_13pt_biharmonic_dirichlet",
+    "plan": {
+      "plan_id": "fd_13pt_biharmonic_dirichlet",
+      "description": "Finite difference 13-point stencil for biharmonic operator with clamped Dirichlet BCs",
+      "literature_reference": null,
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 64,
+        "Ny": 64,
+        "Nz": null,
+        "order": 4,
+        "extra_parameters": {
+          "stencil": "13-point",
+          "boundary_condition_implementation": "ghost_points with Dirichlet and normal derivative"
+        }
+      },
+      "time_stepping": {
+        "method": null,
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": null,
+        "order": null,
+        "extra_parameters": {}
+      },
+      "_plan_evaluation": {
+        "plan_id": "fd_13pt_biharmonic_dirichlet",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Accepted with perfect scores in all categories; high-order FD stencil is robust, accurate, and efficient for this steady biharmonic problem with clamped BCs."
+    },
+    "branch_name": "direct_dense",
+    "metrics": {
+      "branch_name": "direct_dense",
+      "runtime_s": 2.7860591411590576,
+      "l2_error": 0.999999999998,
+      "max_error": 0.9993784606094611,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "coarse_precheck_attempted": false,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 1,
+    "execution_stage_runtime_s": 2.7860591411590576
+  },
+  {
+    "plan_id": "fd_9pt_laplacian_squared",
+    "plan": {
+      "plan_id": "fd_9pt_laplacian_squared",
+      "description": "Finite difference 9-point stencil for Laplacian squared operator with clamped BCs",
+      "literature_reference": null,
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 128,
+        "Ny": 128,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "stencil": "9-point",
+          "boundary_condition_implementation": "ghost points for u=0 and du/dn=0"
+        }
+      },
+      "time_stepping": {
+        "method": null,
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": null,
+        "order": null,
+        "extra_parameters": {}
+      },
+      "_plan_evaluation": {
+        "plan_id": "fd_9pt_laplacian_squared",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Accepted with perfect scores; the 9-point Laplacian squared FD approach is robust, accurate, and efficient for this problem."
+    },
+    "branch_name": "direct_dense",
+    "error": "Solver failed after 3 attempts in Dense_R2.\nFailure: Shape/Index Error: Solver execution failed with runtime error: operands could not be broadcast together with shapes (128,128) (126,126) \nHint: Rebuild coarse-grid array sizes and boundary indexing carefully.",
+    "coarse_precheck_attempted": false,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": false,
+    "last_failed_phase": "dense",
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 2,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 0,
+    "execution_stage_runtime_s": 77.0674500465393
+  },
+  {
+    "plan_id": "fd_compact_scheme_biharmonic",
+    "plan": {
+      "plan_id": "fd_compact_scheme_biharmonic",
+      "description": "High-order compact finite difference scheme for biharmonic operator with clamped BCs",
+      "literature_reference": null,
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 80,
+        "Ny": 80,
+        "Nz": null,
+        "order": 6,
+        "extra_parameters": {
+          "scheme_type": "compact finite difference",
+          "boundary_condition_implementation": "ghost points with Dirichlet and normal derivative"
+        }
+      },
+      "time_stepping": {
+        "method": null,
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": null,
+        "order": null,
+        "extra_parameters": {}
+      },
+      "_plan_evaluation": {
+        "plan_id": "fd_compact_scheme_biharmonic",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Accepted with perfect scores; high-order compact FD scheme is robust, accurate, and efficient for this steady high-order PDE."
+    },
+    "branch_name": "direct_dense",
+    "metrics": {
+      "branch_name": "direct_dense",
+      "runtime_s": 30.284322023391724,
+      "l2_error": 0.9999374960942148,
+      "max_error": 0.9995422035304428,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 3,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "coarse_precheck_attempted": false,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 3,
+    "execution_stage_runtime_s": 30.284322023391724
+  },
+  {
+    "plan_id": "semi_implicit_fd_biharmonic",
+    "plan": {
+      "plan_id": "semi_implicit_fd_biharmonic",
+      "description": "Semi-implicit finite difference method with implicit biharmonic operator and explicit forcing",
+      "literature_reference": "Hundsdorfer and Verwer (2003), semi-implicit splitting methods",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 64,
+        "Ny": 64,
+        "Nz": null,
+        "order": 4,
+        "extra_parameters": {
+          "stencil": "13-point",
+          "boundary_condition_implementation": "ghost points"
+        }
+      },
+      "time_stepping": {
+        "method": "semi_implicit",
+        "dt": 0.005,
+        "Nt": 200,
+        "t_final": 1.0,
+        "explicit_or_implicit": "semi-implicit",
+        "order": 2,
+        "extra_parameters": {
+          "implicit_part": "biharmonic operator",
+          "explicit_part": "forcing term",
+          "stability_notes": "dt chosen to satisfy stability for explicit forcing"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "semi_implicit_fd_biharmonic",
+        "verdict": "accept_with_modification",
+        "total_score": 96.5,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [
+          "Steady problem includes unnecessary time stepping."
+        ],
+        "recommended_changes": [
+          "Use a steady linear/nonlinear solve instead of pseudo-time stepping unless justified."
+        ],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 65,
+        "stability_proxies": {}
+      },
+      "_llm_score": 97,
+      "_llm_score_rationale": "Accepted with modification; method is robust and accurate, but time-stepping is unnecessary for a steady PDE."
+    },
+    "branch_name": "direct_dense",
+    "metrics": {
+      "branch_name": "direct_dense",
+      "runtime_s": 291.770592212677,
+      "l2_error": 21034912805394.76,
+      "max_error": 21021838778551.71,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 1,
+      "restart_round": 2,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "coarse_precheck_attempted": false,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 1,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 1,
+    "execution_stage_runtime_s": 291.770592212677
+  },
+  {
+    "plan_id": "fem_lagrange_quad_order2",
+    "plan": {
+      "plan_id": "fem_lagrange_quad_order2",
+      "description": "Finite element method with quadratic Lagrange elements for biharmonic equation with clamped BCs",
+      "literature_reference": "Brenner & Scott (2008), standard FEM theory for biharmonic problems",
+      "spatial_discretization": {
+        "scheme": "fem",
+        "Nx": 32,
+        "Ny": 32,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "element_type": "Lagrange",
+          "mesh_type": "structured quadrilateral",
+          "boundary_condition_implementation": "strong enforcement of u=0 and du/dn=0"
+        }
+      },
+      "time_stepping": {
+        "method": null,
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": null,
+        "order": null,
+        "extra_parameters": {}
+      },
+      "_plan_evaluation": {
+        "plan_id": "fem_lagrange_quad_order2",
+        "verdict": "accept_with_modification",
+        "total_score": 95.2,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 82,
+        "cost_score": 92,
+        "red_flags": [
+          "Resolution may be marginal for sharp gradients, waves, or high-order dynamics."
+        ],
+        "recommended_changes": [
+          "Increase resolution or use adaptive/shock-capturing discretization."
+        ],
+        "reasoning_summary": "Grid is cheap but may be too coarse for multidimensional accuracy.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 95,
+      "_llm_score_rationale": "Accepted with modification; standard FEM is stable and suitable, but the resolution is marginal for high-order PDEs, as noted in the evaluation."
+    },
+    "branch_name": "direct_dense",
+    "metrics": {
+      "branch_name": "direct_dense",
+      "runtime_s": 0.1501178741455078,
+      "l2_error": 0.75608520146858,
+      "max_error": 0.6809730973632033,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "coarse_precheck_attempted": false,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 1,
+    "execution_stage_runtime_s": 0.1501178741455078
+  }
+]

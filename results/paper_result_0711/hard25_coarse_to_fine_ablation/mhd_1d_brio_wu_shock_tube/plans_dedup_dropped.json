@@ -1,0 +1,24 @@
+[
+  {
+    "plan_id": "plan_fd_rusanov_rk3_medres",
+    "duplicate_of": "plan_fd_rk3_lowres",
+    "signature": [
+      "finite_difference",
+      2,
+      "SSP Runge-Kutta 3rd order",
+      "explicit",
+      3
+    ]
+  },
+  {
+    "plan_id": "plan_fd_rk3_medres_hllc",
+    "duplicate_of": "plan_fd_rk3_lowres",
+    "signature": [
+      "finite_difference",
+      2,
+      "SSP Runge-Kutta 3rd order",
+      "explicit",
+      3
+    ]
+  }
+]

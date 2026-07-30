@@ -1,0 +1,286 @@
+[
+  {
+    "plan_id": "fd_upwind_fast_marching",
+    "description": "Finite difference upwind scheme combined with the Fast Marching Method on a structured grid to solve the static Eikonal equation with obstacle.",
+    "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 200,
+      "Ny": 200,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "grid_spacing": 0.005,
+        "obstacle_mask": "disk at (0.5,0.5) radius 0.15 excluded"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "fd_upwind_fast_sweeping",
+    "description": "Finite difference first-order upwind discretization with Fast Sweeping iterative solver for the Eikonal equation on a structured grid with obstacle.",
+    "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 150,
+      "Ny": 150,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "grid_spacing": 0.0067,
+        "obstacle_mask": "disk at (0.5,0.5) radius 0.15 excluded"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {
+        "solver": "fast_sweeping",
+        "max_iterations": 1000,
+        "convergence_tolerance": 1e-06
+      }
+    }
+  },
+  {
+    "plan_id": "fem_linear_lagrange",
+    "description": "Conforming linear Lagrange finite element method on an unstructured mesh respecting the obstacle boundary, solving the static Eikonal equation via variational inequality formulation.",
+    "literature_reference": "Brenner & Scott (2008), conforming Galerkin finite elements.",
+    "spatial_discretization": {
+      "scheme": "finite_element_galerkin",
+      "Nx": 100,
+      "Ny": 100,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "mesh_type": "unstructured triangular mesh",
+        "mesh_refinement": "refined near obstacle boundary and source",
+        "obstacle_representation": "excluded region in mesh"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {
+        "solver": "nonlinear variational inequality solver",
+        "tolerance": 1e-08
+      }
+    }
+  },
+  {
+    "plan_id": "fem_quadratic_lagrange",
+    "description": "Higher-order quadratic Lagrange finite element method on an unstructured mesh with obstacle, using a nonlinear solver for the static Eikonal equation.",
+    "literature_reference": "Brenner & Scott (2008), conforming Galerkin finite elements.",
+    "spatial_discretization": {
+      "scheme": "finite_element_galerkin",
+      "Nx": 80,
+      "Ny": 80,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "mesh_type": "unstructured triangular mesh",
+        "mesh_refinement": "adaptive refinement near obstacle and source",
+        "obstacle_representation": "excluded region in mesh"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {
+        "solver": "Newton nonlinear solver",
+        "line_search": true,
+        "tolerance": 1e-09
+      }
+    }
+  },
+  {
+    "plan_id": "fd_second_order_eno",
+    "description": "Second-order finite difference ENO (Essentially Non-Oscillatory) scheme on a structured grid to approximate the Eikonal equation with obstacle, using iterative nonlinear solver.",
+    "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 180,
+      "Ny": 180,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_spacing": 0.0055,
+        "obstacle_mask": "disk at (0.5,0.5) radius 0.15 excluded"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {
+        "solver": "nonlinear fixed point iteration",
+        "max_iterations": 2000,
+        "tolerance": 1e-07
+      }
+    }
+  },
+  {
+    "plan_id": "fd_first_order_lax_friedrichs",
+    "description": "First-order finite difference Lax-Friedrichs scheme on a structured grid with obstacle, solving the static Eikonal equation via iterative fixed point method.",
+    "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 160,
+      "Ny": 160,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "grid_spacing": 0.00625,
+        "obstacle_mask": "disk at (0.5,0.5) radius 0.15 excluded"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {
+        "solver": "fixed point iteration",
+        "max_iterations": 1500,
+        "tolerance": 1e-06
+      }
+    }
+  },
+  {
+    "plan_id": "fem_discontinuous_galerkin",
+    "description": "Discontinuous Galerkin finite element method on an unstructured mesh with obstacle, using piecewise linear basis and nonlinear solver for the static Eikonal equation.",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_element_galerkin",
+      "Nx": 90,
+      "Ny": 90,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "mesh_type": "unstructured triangular mesh",
+        "discontinuous_basis": true,
+        "obstacle_representation": "excluded region in mesh"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {
+        "solver": "nonlinear solver with slope limiting",
+        "tolerance": 1e-08
+      }
+    }
+  },
+  {
+    "plan_id": "fd_fast_marching_high_res",
+    "description": "High-resolution finite difference first-order upwind scheme with Fast Marching Method on a fine structured grid to capture detailed obstacle geometry.",
+    "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 300,
+      "Ny": 300,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "grid_spacing": 0.0033,
+        "obstacle_mask": "disk at (0.5,0.5) radius 0.15 excluded"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "fem_linear_lagrange_adaptive",
+    "description": "Adaptive linear Lagrange finite element method with mesh refinement near obstacle and source, solving the static Eikonal equation via variational inequality.",
+    "literature_reference": "Brenner & Scott (2008), conforming Galerkin finite elements.",
+    "spatial_discretization": {
+      "scheme": "finite_element_galerkin",
+      "Nx": 120,
+      "Ny": 120,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "mesh_type": "unstructured triangular mesh",
+        "adaptive_refinement": true,
+        "refinement_criteria": "gradient magnitude and proximity to obstacle/source",
+        "obstacle_representation": "excluded region in mesh"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {
+        "solver": "nonlinear variational inequality solver",
+        "tolerance": 1e-08
+      }
+    }
+  },
+  {
+    "plan_id": "fd_second_order_weno",
+    "description": "Second-order finite difference WENO scheme on a structured grid with obstacle, using nonlinear iterative solver for the static Eikonal equation.",
+    "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 180,
+      "Ny": 180,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_spacing": 0.0055,
+        "obstacle_mask": "disk at (0.5,0.5) radius 0.15 excluded"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {
+        "solver": "nonlinear fixed point iteration",
+        "max_iterations": 2000,
+        "tolerance": 1e-07
+      }
+    }
+  }
+]

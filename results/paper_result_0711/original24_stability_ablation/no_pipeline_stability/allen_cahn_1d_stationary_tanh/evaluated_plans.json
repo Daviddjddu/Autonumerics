@@ -1,0 +1,300 @@
+[
+  {
+    "plan_id": "plan_6_spectral_chebyshev_backward_euler",
+    "plan": {
+      "plan_id": "plan_6_spectral_chebyshev_backward_euler",
+      "description": "Spectral method using Chebyshev collocation points for spatial discretization combined with backward Euler time stepping. High spatial accuracy for smooth solutions.",
+      "literature_reference": "Trefethen, Spectral Methods in MATLAB, 2000",
+      "spatial_discretization": {
+        "scheme": "spectral_chebyshev",
+        "Nx": 64,
+        "Ny": null,
+        "Nz": null,
+        "order": null,
+        "extra_parameters": {
+          "boundary_conditions": "Dirichlet"
+        }
+      },
+      "time_stepping": {
+        "method": "backward_euler",
+        "dt": 0.001,
+        "Nt": 500,
+        "t_final": 0.5,
+        "explicit_or_implicit": "implicit",
+        "order": 1,
+        "extra_parameters": {
+          "linear_solver": "direct"
+        }
+      },
+      "_llm_score": 90,
+      "_llm_score_rationale": "Spectral Chebyshev methods offer high spatial accuracy for smooth solutions like tanh profiles. Backward Euler ensures stability for stiffness. Nx=64 is sufficient for spectral accuracy in 1D."
+    },
+    "metrics": {
+      "runtime_s": 55.12662982940674,
+      "l2_error": 23.916803914271537,
+      "max_error": 28.59490698710142,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study/stability/ablation_2026-07-09_02-44-26/no_pipeline_stability/run_allen_cahn_1d_stationary_tanh_2026-07-09_02-55-16/code/plan_plan_6_spectral_chebyshev_backward_euler/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 2,
+    "total_dense_attempts": 1
+  },
+  {
+    "plan_id": "plan_5_finite_element_crank_nicolson",
+    "plan": {
+      "plan_id": "plan_5_finite_element_crank_nicolson",
+      "description": "Linear finite elements in space with Crank-Nicolson time stepping for improved temporal accuracy and stability.",
+      "literature_reference": "Thomee, Galerkin Finite Element Methods for Parabolic Problems, 2006",
+      "spatial_discretization": {
+        "scheme": "finite_element_linear",
+        "Nx": 120,
+        "Ny": null,
+        "Nz": null,
+        "order": 1,
+        "extra_parameters": {
+          "boundary_conditions": "Dirichlet"
+        }
+      },
+      "time_stepping": {
+        "method": "crank_nicolson",
+        "dt": 0.0005,
+        "Nt": 1000,
+        "t_final": 0.5,
+        "explicit_or_implicit": "implicit",
+        "order": 2,
+        "extra_parameters": {
+          "linear_solver": "iterative"
+        }
+      },
+      "_llm_score": 87,
+      "_llm_score_rationale": "Combines the flexibility of finite elements with the accuracy of Crank-Nicolson. Nx=120 provides good spatial resolution, and the method is suitable for stiff, nonlinear problems."
+    },
+    "metrics": {
+      "runtime_s": 28.15726590156555,
+      "l2_error": 0.18997354251309825,
+      "max_error": 0.9999999999989593,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study/stability/ablation_2026-07-09_02-44-26/no_pipeline_stability/run_allen_cahn_1d_stationary_tanh_2026-07-09_02-55-16/code/plan_plan_5_finite_element_crank_nicolson/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1
+  },
+  {
+    "plan_id": "plan_3_finite_difference_crank_nicolson",
+    "plan": {
+      "plan_id": "plan_3_finite_difference_crank_nicolson",
+      "description": "Second-order central finite difference in space with Crank-Nicolson time stepping for second-order accuracy in time and unconditional stability.",
+      "literature_reference": "Smith, Numerical Solution of Partial Differential Equations, 1985",
+      "spatial_discretization": {
+        "scheme": "finite_difference_central",
+        "Nx": 150,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "boundary_conditions": "Dirichlet"
+        }
+      },
+      "time_stepping": {
+        "method": "crank_nicolson",
+        "dt": 0.0005,
+        "Nt": 1000,
+        "t_final": 0.5,
+        "explicit_or_implicit": "implicit",
+        "order": 2,
+        "extra_parameters": {
+          "linear_solver": "iterative"
+        }
+      },
+      "_llm_score": 85,
+      "_llm_score_rationale": "Crank-Nicolson is unconditionally stable and second-order accurate in time, making it well-suited for the Allen–Cahn equation. The use of an iterative solver is appropriate for the moderate grid size."
+    },
+    "metrics": {
+      "runtime_s": 23.924182176589966,
+      "l2_error": 0.16961725702860697,
+      "max_error": 0.9999999999989593,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study/stability/ablation_2026-07-09_02-44-26/no_pipeline_stability/run_allen_cahn_1d_stationary_tanh_2026-07-09_02-55-16/code/plan_plan_3_finite_difference_crank_nicolson/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1
+  },
+  {
+    "plan_id": "plan_9_discontinuous_galerkin_implicit",
+    "plan": {
+      "plan_id": "plan_9_discontinuous_galerkin_implicit",
+      "description": "Use a discontinuous Galerkin method of order 2 in space with implicit backward Euler time stepping. Suitable for sharp interface capturing and handling Dirichlet boundaries.",
+      "literature_reference": "Cockburn and Shu, Runge-Kutta Discontinuous Galerkin Methods for Convection-Dominated Problems, 2001",
+      "spatial_discretization": {
+        "scheme": "discontinuous_galerkin",
+        "Nx": 80,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "boundary_conditions": "Dirichlet"
+        }
+      },
+      "time_stepping": {
+        "method": "backward_euler",
+        "dt": 0.001,
+        "Nt": 500,
+        "t_final": 0.5,
+        "explicit_or_implicit": "implicit",
+        "order": 1,
+        "extra_parameters": {
+          "linear_solver": "iterative"
+        }
+      },
+      "_llm_score": 83,
+      "_llm_score_rationale": "Discontinuous Galerkin methods are excellent for sharp interfaces and allow high-order accuracy. Implicit time stepping is robust for stiffness, but implementation is more complex."
+    },
+    "metrics": {
+      "runtime_s": 33.45755314826965,
+      "l2_error": 0.19047652613295668,
+      "max_error": 0.9999999999989593,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study/stability/ablation_2026-07-09_02-44-26/no_pipeline_stability/run_allen_cahn_1d_stationary_tanh_2026-07-09_02-55-16/code/plan_plan_9_discontinuous_galerkin_implicit/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1
+  },
+  {
+    "plan_id": "plan_8_operator_splitting_implicit_explicit",
+    "plan": {
+      "plan_id": "plan_8_operator_splitting_implicit_explicit",
+      "description": "Use operator splitting: implicit treatment of diffusion term with backward Euler and explicit treatment of nonlinear reaction term with forward Euler. Finite difference spatial discretization.",
+      "literature_reference": "Hundsdorfer and Verwer, Numerical Solution of Time-Dependent Advection-Diffusion-Reaction Equations, 2003",
+      "spatial_discretization": {
+        "scheme": "finite_difference_central",
+        "Nx": 100,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "boundary_conditions": "Dirichlet"
+        }
+      },
+      "time_stepping": {
+        "method": "operator_splitting_implicit_explicit",
+        "dt": 0.0001,
+        "Nt": 5000,
+        "t_final": 0.5,
+        "explicit_or_implicit": "semi-implicit",
+        "order": 1,
+        "extra_parameters": {}
+      },
+      "_llm_score": 82,
+      "_llm_score_rationale": "Operator splitting is efficient for reaction-diffusion equations, allowing larger time steps for the stiff diffusion term. The plan balances stability and efficiency, though splitting error is a consideration."
+    },
+    "metrics": {
+      "runtime_s": 49.18082284927368,
+      "l2_error": 0.0006947832109477148,
+      "max_error": 0.0031233900754770727,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study/stability/ablation_2026-07-09_02-44-26/no_pipeline_stability/run_allen_cahn_1d_stationary_tanh_2026-07-09_02-55-16/code/plan_plan_8_operator_splitting_implicit_explicit/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1
+  }
+]

@@ -1,0 +1,282 @@
+[
+  {
+    "plan_id": "plan_fd_rk3_tvd_200",
+    "description": "Finite difference with 200 points, 3rd-order TVD Runge-Kutta explicit time stepping, and 1st-order upwind flux for shock capturing",
+    "literature_reference": "Strikwerda (2004), standard Runge-Kutta time integration for nonstiff semi-discrete systems",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 200,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "flux_type": "first_order_upwind",
+        "reconstruction": "none"
+      }
+    },
+    "time_stepping": {
+      "method": "TVD Runge-Kutta 3rd order",
+      "dt": 2.5e-05,
+      "Nt": 2400,
+      "t_final": 0.06,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL": 0.8,
+        "output_dt": 0.001
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_weno5_rk4_400",
+    "description": "High-order finite difference with 400 points, 5th-order WENO spatial discretization and classical 4th-order explicit Runge-Kutta time stepping",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 400,
+      "Ny": null,
+      "Nz": null,
+      "order": 5,
+      "extra_parameters": {
+        "flux_type": "WENO5",
+        "reconstruction": "WENO"
+      }
+    },
+    "time_stepping": {
+      "method": "classical Runge-Kutta 4th order",
+      "dt": 1.2e-05,
+      "Nt": 5000,
+      "t_final": 0.06,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {
+        "CFL": 0.6,
+        "output_dt": 0.001
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_lax_friedrichs_rk2_100",
+    "description": "Low-resolution finite difference with 100 points, Lax-Friedrichs flux splitting and 2nd-order explicit Runge-Kutta time stepping",
+    "literature_reference": "Strikwerda (2004)",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 100,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "flux_type": "Lax-Friedrichs",
+        "reconstruction": "none"
+      }
+    },
+    "time_stepping": {
+      "method": "Heun's method (RK2)",
+      "dt": 5e-05,
+      "Nt": 1200,
+      "t_final": 0.06,
+      "explicit_or_implicit": "explicit",
+      "order": 2,
+      "extra_parameters": {
+        "CFL": 0.7,
+        "output_dt": 0.001
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_muscl_rk3_300",
+    "description": "Finite difference with 300 points, MUSCL reconstruction with minmod limiter and 3rd-order TVD Runge-Kutta explicit time stepping",
+    "literature_reference": "Strikwerda (2004)",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 300,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "flux_type": "Rusanov",
+        "reconstruction": "MUSCL minmod limiter"
+      }
+    },
+    "time_stepping": {
+      "method": "TVD Runge-Kutta 3rd order",
+      "dt": 2e-05,
+      "Nt": 3000,
+      "t_final": 0.06,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL": 0.8,
+        "output_dt": 0.001
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_roe_rk3_250",
+    "description": "Finite difference with 250 points, Roe approximate Riemann solver and 3rd-order TVD Runge-Kutta explicit time stepping",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 250,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "flux_type": "Roe solver",
+        "reconstruction": "MUSCL"
+      }
+    },
+    "time_stepping": {
+      "method": "TVD Runge-Kutta 3rd order",
+      "dt": 2.2e-05,
+      "Nt": 2727,
+      "t_final": 0.06,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL": 0.8,
+        "output_dt": 0.001
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_hllc_rk3_350",
+    "description": "Finite difference with 350 points, HLLC approximate Riemann solver and 3rd-order TVD Runge-Kutta explicit time stepping",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 350,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "flux_type": "HLLC solver",
+        "reconstruction": "MUSCL"
+      }
+    },
+    "time_stepping": {
+      "method": "TVD Runge-Kutta 3rd order",
+      "dt": 1.8e-05,
+      "Nt": 3333,
+      "t_final": 0.06,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL": 0.8,
+        "output_dt": 0.001
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_weno3_rk3_300",
+    "description": "Finite difference with 300 points, 3rd-order WENO spatial discretization and 3rd-order TVD Runge-Kutta explicit time stepping",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 300,
+      "Ny": null,
+      "Nz": null,
+      "order": 3,
+      "extra_parameters": {
+        "flux_type": "WENO3",
+        "reconstruction": "WENO"
+      }
+    },
+    "time_stepping": {
+      "method": "TVD Runge-Kutta 3rd order",
+      "dt": 2e-05,
+      "Nt": 3000,
+      "t_final": 0.06,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL": 0.7,
+        "output_dt": 0.001
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_lax_wendroff_rk2_150",
+    "description": "Finite difference with 150 points, Lax-Wendroff scheme and 2nd-order explicit Runge-Kutta time stepping",
+    "literature_reference": "Strikwerda (2004)",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 150,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "flux_type": "Lax-Wendroff",
+        "reconstruction": "none"
+      }
+    },
+    "time_stepping": {
+      "method": "Heun's method (RK2)",
+      "dt": 3.3e-05,
+      "Nt": 1818,
+      "t_final": 0.06,
+      "explicit_or_implicit": "explicit",
+      "order": 2,
+      "extra_parameters": {
+        "CFL": 0.7,
+        "output_dt": 0.001
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_central_diff_rk4_300",
+    "description": "Finite difference with 300 points, central difference spatial discretization and classical 4th-order explicit Runge-Kutta time stepping with added artificial viscosity",
+    "literature_reference": "Strikwerda (2004)",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 300,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "flux_type": "central_difference",
+        "artificial_viscosity": "second_order"
+      }
+    },
+    "time_stepping": {
+      "method": "classical Runge-Kutta 4th order",
+      "dt": 1.5e-05,
+      "Nt": 4000,
+      "t_final": 0.06,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {
+        "CFL": 0.5,
+        "output_dt": 0.001
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_upwind_rk3_500",
+    "description": "High-resolution finite difference with 500 points, first-order upwind flux and 3rd-order TVD Runge-Kutta explicit time stepping",
+    "literature_reference": "Strikwerda (2004)",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 500,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "flux_type": "first_order_upwind",
+        "reconstruction": "none"
+      }
+    },
+    "time_stepping": {
+      "method": "TVD Runge-Kutta 3rd order",
+      "dt": 1e-05,
+      "Nt": 6000,
+      "t_final": 0.06,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL": 0.8,
+        "output_dt": 0.001
+      }
+    }
+  }
+]

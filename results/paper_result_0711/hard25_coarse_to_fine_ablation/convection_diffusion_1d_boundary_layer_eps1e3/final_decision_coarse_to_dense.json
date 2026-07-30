@@ -1,0 +1,26 @@
+{
+  "best_plan_id": "plan_fem_cubic_30",
+  "reasoning": "All plans use appropriate discretizations and boundary conditions for the steady 1D convection-diffusion equation with strong convection (eps=1e-3). Central finite difference (plan_fd_central_100) and standard Galerkin FEM with linear/quadratic elements (plan_fem_linear_50, plan_fem_quadratic_50) are known to perform poorly for convection-dominated problems without stabilization, which is reflected in their high L2 errors (1.44, 14.99, and 0.90, respectively). The upwind finite difference (plan_fd_upwind_100) is stable for convection dominance and achieves moderate accuracy (L2 error 0.09), but the Galerkin FEM with cubic elements (plan_fem_cubic_30) achieves the lowest L2 error (0.028) and is also the fastest (runtime 0.0015s). Thus, plan_fem_cubic_30 is the most accurate and efficient, and is methodologically sound for this problem.",
+  "ranking": [
+    {
+      "plan_id": "plan_fem_cubic_30",
+      "rank": 1
+    },
+    {
+      "plan_id": "plan_fd_upwind_100",
+      "rank": 2
+    },
+    {
+      "plan_id": "plan_fd_central_100",
+      "rank": 3
+    },
+    {
+      "plan_id": "plan_fem_linear_50",
+      "rank": 4
+    },
+    {
+      "plan_id": "plan_fem_quadratic_50",
+      "rank": 5
+    }
+  ]
+}

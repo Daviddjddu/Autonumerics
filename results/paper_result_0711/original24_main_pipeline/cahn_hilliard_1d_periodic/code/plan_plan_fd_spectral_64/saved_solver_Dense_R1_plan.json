@@ -1,0 +1,44 @@
+{
+  "plan_id": "plan_fd_spectral_64",
+  "description": "Fourier spectral spatial discretization with 64 modes and semi-implicit time stepping to leverage periodic BCs and spectral accuracy.",
+  "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+  "spatial_discretization": {
+    "scheme": "spectral",
+    "Nx": 64,
+    "Ny": null,
+    "Nz": null,
+    "order": null,
+    "extra_parameters": {
+      "basis": "Fourier",
+      "boundary_conditions": "periodic"
+    }
+  },
+  "time_stepping": {
+    "method": "IMEX RK2",
+    "dt": 0.001,
+    "Nt": 100,
+    "t_final": 0.1,
+    "explicit_or_implicit": "semi-implicit",
+    "order": 2,
+    "extra_parameters": {
+      "implicit_terms": "linear 4th order derivative",
+      "explicit_terms": "nonlinear 2nd order derivative"
+    }
+  },
+  "_plan_evaluation": {
+    "plan_id": "plan_fd_spectral_64",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "Periodic boundary conditions are compatible with spectral discretization.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  "_llm_score": 97,
+  "_llm_score_rationale": "Spectral methods are highly accurate for smooth, periodic problems like this. The semi-implicit time stepping is appropriate, though the spatial resolution (64 modes) is moderate. Pre-execution evaluation is perfect."
+}

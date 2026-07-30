@@ -1,0 +1,22 @@
+{
+  "best_plan_id": "plan_07_fem_quadratic_lagrange_crank_nicolson",
+  "reasoning": "Plan 07 achieves an extremely low residual error (residual_l2 and relative_residual both ~1e-14), which is orders of magnitude better than all other plans. Its runtime (18.91s) is also among the fastest, only slightly slower than the fastest plan (plan 05 at 18.19s), but with vastly superior accuracy. All plans use appropriate discretizations and time-stepping for the periodic, viscous Burgers equation, and none violate stability or boundary condition requirements. Plan 07's use of quadratic elements and Crank-Nicolson time stepping is well-suited for accuracy in this context. Therefore, plan 07 is the clear best choice.",
+  "ranking": [
+    {
+      "plan_id": "plan_07_fem_quadratic_lagrange_crank_nicolson",
+      "rank": 1
+    },
+    {
+      "plan_id": "plan_05_spectral_fourier_imex",
+      "rank": 2
+    },
+    {
+      "plan_id": "plan_03_finite_difference_crank_nicolson",
+      "rank": 3
+    },
+    {
+      "plan_id": "plan_06_fem_linear_lagrange_backward_euler",
+      "rank": 4
+    }
+  ]
+}

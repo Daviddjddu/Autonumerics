@@ -1,0 +1,8 @@
+{
+  "best_plan_id": "fem_quadratic_lagrange",
+  "reasoning": "The 'fd_upwind_fast_marching' plan must be discarded due to solver failure from numerical instability, as indicated by the error message referencing invalid values and a stability error. The 'fd_second_order_eno' plan, while stable, produces an extremely large residual_l2 (1.4e6) and relative_residual (1.4), indicating a highly inaccurate or inconsistent solution. Between the two finite element plans, 'fem_linear_lagrange' and 'fem_quadratic_lagrange', both are stable and respect the obstacle and boundary conditions. 'fem_quadratic_lagrange' achieves a dramatically lower residual_l2 (5.6e-13) and relative_residual (8.6e-13) compared to 'fem_linear_lagrange' (residual_l2 = 0.11, relative_residual = 3.4e-7), at the cost of a higher runtime (13.0s vs 0.09s). However, the accuracy improvement is many orders of magnitude, which justifies the moderate runtime increase. Therefore, 'fem_quadratic_lagrange' is the best plan, followed by 'fem_linear_lagrange'.",
+  "ranking": [
+    {"plan_id": "fem_quadratic_lagrange", "rank": 1},
+    {"plan_id": "fem_linear_lagrange", "rank": 2}
+  ]
+}

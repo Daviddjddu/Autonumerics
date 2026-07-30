@@ -1,0 +1,102 @@
+[
+  {
+    "plan_id": "plan_01_etdrk4_spectral",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "Periodic boundary conditions are compatible with spectral discretization."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "plan_02_pseudospectral_rk4",
+    "stability_score": 72.0,
+    "stability_label": "moderate_risk",
+    "strengths": [
+      "Periodic boundary conditions are compatible with spectral discretization."
+    ],
+    "issues": [
+      "Explicit stepping for a high-order operator is vulnerable to severe timestep restrictions."
+    ]
+  },
+  {
+    "plan_id": "plan_03_finite_difference_crank_nicolson",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "No major structural incompatibility was detected by the pre-execution evaluator."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "plan_04_finite_volume_upwind_explicit",
+    "stability_score": 42.0,
+    "stability_label": "high_risk",
+    "strengths": [
+      "The spatial discretization is compatible with transport/shock-capturing needs."
+    ],
+    "issues": [
+      "Explicit time stepping for diffusion-like dynamics is stability-restrictive.",
+      "Explicit stepping for a high-order operator is vulnerable to severe timestep restrictions."
+    ]
+  },
+  {
+    "plan_id": "plan_05_spectral_imex_bdf2",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "Periodic boundary conditions are compatible with spectral discretization."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "plan_06_fem_semi_implicit",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "No major structural incompatibility was detected by the pre-execution evaluator."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "plan_07_fourier_spectral_rk3",
+    "stability_score": 72.0,
+    "stability_label": "moderate_risk",
+    "strengths": [
+      "Periodic boundary conditions are compatible with spectral discretization."
+    ],
+    "issues": [
+      "Explicit stepping for a high-order operator is vulnerable to severe timestep restrictions."
+    ]
+  },
+  {
+    "plan_id": "plan_08_finite_difference_implicit_euler",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "No major structural incompatibility was detected by the pre-execution evaluator."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "plan_09_pseudospectral_imex_rk4",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "Periodic boundary conditions are compatible with spectral discretization."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "plan_10_finite_volume_weno_explicit",
+    "stability_score": 42.0,
+    "stability_label": "high_risk",
+    "strengths": [
+      "No major structural incompatibility was detected by the pre-execution evaluator."
+    ],
+    "issues": [
+      "Explicit time stepping for diffusion-like dynamics is stability-restrictive.",
+      "Explicit stepping for a high-order operator is vulnerable to severe timestep restrictions."
+    ]
+  }
+]

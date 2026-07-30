@@ -1,0 +1,53 @@
+{
+  "plan_id": "plan_fd_spectral_5d",
+  "description": "Spectral-like finite difference method using pseudospectral differentiation matrices on a moderate 5D grid with Dirichlet BCs.",
+  "literature_reference": null,
+  "spatial_discretization": {
+    "scheme": "finite_difference",
+    "Nx": 24,
+    "Ny": 24,
+    "Nz": null,
+    "order": 6,
+    "extra_parameters": {
+      "dimensions": 5,
+      "grid_shape": [
+        24,
+        24,
+        24,
+        24,
+        24
+      ],
+      "boundary_conditions": "homogeneous Dirichlet",
+      "differentiation_type": "pseudospectral"
+    }
+  },
+  "time_stepping": {
+    "method": null,
+    "dt": null,
+    "Nt": null,
+    "t_final": null,
+    "explicit_or_implicit": null,
+    "order": null,
+    "extra_parameters": {}
+  },
+  "_plan_evaluation": {
+    "plan_id": "plan_fd_spectral_5d",
+    "verdict": "accept_with_modification",
+    "total_score": 94.8,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 80,
+    "cost_score": 92,
+    "red_flags": [
+      "Grid spacing cannot be inferred from the plan/domain."
+    ],
+    "recommended_changes": [
+      "Specify Nx/Ny/Nz and domain bounds so stability proxies can be checked."
+    ],
+    "reasoning_summary": "Grid is cheap but may be too coarse for multidimensional accuracy.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  "_llm_score": 95,
+  "_llm_score_rationale": "Pseudospectral methods offer high accuracy and stability for smooth solutions, and the moderate grid is a good compromise for 5D. Grid details should be specified, but this is a strong plan."
+}

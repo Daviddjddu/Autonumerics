@@ -1,0 +1,164 @@
+[
+  {
+    "plan_id": "plan_fd_cartesian_100",
+    "verdict": "accept_with_modification",
+    "total_score": 93.0,
+    "stability_score": 100,
+    "geometry_score": 65,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [
+      "Curved or irregular domain may not be well represented by a plain Cartesian discretization."
+    ],
+    "recommended_changes": [
+      "Use FEM, finite volume on a fitted mesh, immersed boundary, or mapped coordinates."
+    ],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  {
+    "plan_id": "plan_fem_triangular_mesh_p2",
+    "verdict": "accept",
+    "total_score": 98.8,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 92,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "Grid is cheap but may be too coarse for multidimensional accuracy.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  {
+    "plan_id": "plan_spectral_polar_chebyshev_50",
+    "verdict": "reject",
+    "total_score": 87.0,
+    "stability_score": 100,
+    "geometry_score": 35,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [
+      "Curved or irregular domain may not be well represented by a plain Cartesian discretization.",
+      "Fourier-style spectral basis is usually incompatible with non-periodic Dirichlet boundaries."
+    ],
+    "recommended_changes": [
+      "Use FEM, finite volume on a fitted mesh, immersed boundary, or mapped coordinates.",
+      "Use finite differences, FEM, Chebyshev/sine basis, or boundary-adapted spectral methods."
+    ],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  {
+    "plan_id": "plan_fdm_polar_80r_128theta",
+    "verdict": "accept_with_modification",
+    "total_score": 93.0,
+    "stability_score": 100,
+    "geometry_score": 65,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [
+      "Curved or irregular domain may not be well represented by a plain Cartesian discretization."
+    ],
+    "recommended_changes": [
+      "Use FEM, finite volume on a fitted mesh, immersed boundary, or mapped coordinates."
+    ],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  {
+    "plan_id": "plan_fem_quadrilateral_mesh_p1",
+    "verdict": "accept",
+    "total_score": 98.8,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 92,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "Grid is cheap but may be too coarse for multidimensional accuracy.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  {
+    "plan_id": "plan_spectral_element_p3",
+    "verdict": "accept_with_modification",
+    "total_score": 91.8,
+    "stability_score": 100,
+    "geometry_score": 65,
+    "resolution_score": 100,
+    "cost_score": 92,
+    "red_flags": [
+      "Curved or irregular domain may not be well represented by a plain Cartesian discretization."
+    ],
+    "recommended_changes": [
+      "Use FEM, finite volume on a fitted mesh, immersed boundary, or mapped coordinates."
+    ],
+    "reasoning_summary": "Grid is cheap but may be too coarse for multidimensional accuracy.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  {
+    "plan_id": "plan_meshless_rbf_collocation",
+    "verdict": "accept",
+    "total_score": 98.8,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 92,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "Grid is cheap but may be too coarse for multidimensional accuracy.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  {
+    "plan_id": "plan_fdm_embedded_boundary_120",
+    "verdict": "accept_with_modification",
+    "total_score": 93.0,
+    "stability_score": 100,
+    "geometry_score": 65,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [
+      "Curved or irregular domain may not be well represented by a plain Cartesian discretization."
+    ],
+    "recommended_changes": [
+      "Use FEM, finite volume on a fitted mesh, immersed boundary, or mapped coordinates."
+    ],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  {
+    "plan_id": "plan_fvm_unstructured_triangles",
+    "verdict": "accept",
+    "total_score": 98.8,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 92,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "Grid is cheap but may be too coarse for multidimensional accuracy. The spatial discretization is compatible with transport/shock-capturing needs.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  {
+    "plan_id": "plan_isogeometric_analysis_nurbs",
+    "verdict": "accept",
+    "total_score": 98.8,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 92,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "Grid is cheap but may be too coarse for multidimensional accuracy.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  }
+]

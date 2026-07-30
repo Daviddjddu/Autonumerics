@@ -1,0 +1,370 @@
+[
+  {
+    "plan_id": "FD_5D_spectral_finite_difference",
+    "plan": {
+      "plan_id": "FD_5D_spectral_finite_difference",
+      "description": "Spectral-like finite difference method using high-order central differences combined with sparse direct solver",
+      "literature_reference": null,
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 24,
+        "Ny": 24,
+        "Nz": null,
+        "order": 6,
+        "extra_parameters": {
+          "dimensions": 5,
+          "grid_shape": [
+            24,
+            24,
+            24,
+            24,
+            24
+          ],
+          "boundary_condition": "homogeneous Dirichlet"
+        }
+      },
+      "time_stepping": {
+        "method": null,
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": null,
+        "order": null,
+        "extra_parameters": {
+          "linear_solver": "direct sparse"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "FD_5D_spectral_finite_difference",
+        "verdict": "accept_with_modification",
+        "total_score": 94.8,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 80,
+        "cost_score": 92,
+        "red_flags": [
+          "Grid spacing cannot be inferred from the plan/domain."
+        ],
+        "recommended_changes": [
+          "Specify Nx/Ny/Nz and domain bounds so stability proxies can be checked."
+        ],
+        "reasoning_summary": "Grid is cheap but may be too coarse for multidimensional accuracy.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 95,
+      "_llm_score_rationale": "This plan uses a higher-order scheme and a finer grid, offering improved accuracy for the 5D Helmholtz problem while maintaining stability and efficiency. Best overall suitability among the options, though further grid refinement may still be needed."
+    },
+    "branch_name": "direct_dense",
+    "error": "branch run exceeded 480 seconds",
+    "timeout_failure": true,
+    "branch_level_timeout": true,
+    "coarse_precheck_attempted": false,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": null,
+    "dense_evaluation_passed": false,
+    "last_failed_phase": "timeout",
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 0,
+    "execution_stage_runtime_s": 96.0,
+    "branch_timeout_s": 480
+  },
+  {
+    "plan_id": "FD_5D_lowres_direct",
+    "plan": {
+      "plan_id": "FD_5D_lowres_direct",
+      "description": "Low-resolution 5D finite difference discretization with second-order central differences and direct sparse solver",
+      "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 10,
+        "Ny": 10,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "dimensions": 5,
+          "grid_shape": [
+            10,
+            10,
+            10,
+            10,
+            10
+          ],
+          "boundary_condition": "homogeneous Dirichlet"
+        }
+      },
+      "time_stepping": {
+        "method": null,
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": null,
+        "order": null,
+        "extra_parameters": {}
+      },
+      "_plan_evaluation": {
+        "plan_id": "FD_5D_lowres_direct",
+        "verdict": "accept_with_modification",
+        "total_score": 89.8,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 55,
+        "cost_score": 92,
+        "red_flags": [
+          "Grid spacing cannot be inferred from the plan/domain.",
+          "Grid resolution appears low for a multidimensional PDE."
+        ],
+        "recommended_changes": [
+          "Specify Nx/Ny/Nz and domain bounds so stability proxies can be checked.",
+          "Increase spatial resolution or justify the coarse grid with convergence checks."
+        ],
+        "reasoning_summary": "Grid is cheap but may be too coarse for multidimensional accuracy.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 90,
+      "_llm_score_rationale": "This plan is stable and efficient but the low grid resolution is likely insufficient for the 5D Helmholtz problem, limiting accuracy. Acceptable with modifications to increase resolution."
+    },
+    "branch_name": "direct_dense",
+    "error": "branch run exceeded 480 seconds",
+    "timeout_failure": true,
+    "branch_level_timeout": true,
+    "coarse_precheck_attempted": false,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": null,
+    "dense_evaluation_passed": false,
+    "last_failed_phase": "timeout",
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 0,
+    "execution_stage_runtime_s": 96.0,
+    "branch_timeout_s": 480
+  },
+  {
+    "plan_id": "FEM_5D_loworder_linear",
+    "plan": {
+      "plan_id": "FEM_5D_loworder_linear",
+      "description": "Low-order conforming Galerkin finite element method with linear basis functions on a structured 5D mesh",
+      "literature_reference": "Brenner & Scott (2008), conforming Galerkin finite elements.",
+      "spatial_discretization": {
+        "scheme": "finite_element_galerkin",
+        "Nx": 8,
+        "Ny": 8,
+        "Nz": null,
+        "order": 1,
+        "extra_parameters": {
+          "dimensions": 5,
+          "grid_shape": [
+            8,
+            8,
+            8,
+            8,
+            8
+          ],
+          "element_type": "simplex or hypercube",
+          "boundary_condition": "homogeneous Dirichlet"
+        }
+      },
+      "time_stepping": {
+        "method": null,
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": null,
+        "order": null,
+        "extra_parameters": {
+          "linear_solver": "direct sparse"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "FEM_5D_loworder_linear",
+        "verdict": "accept_with_modification",
+        "total_score": 89.8,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 55,
+        "cost_score": 92,
+        "red_flags": [
+          "Grid spacing cannot be inferred from the plan/domain.",
+          "Grid resolution appears low for a multidimensional PDE."
+        ],
+        "recommended_changes": [
+          "Specify Nx/Ny/Nz and domain bounds so stability proxies can be checked.",
+          "Increase spatial resolution or justify the coarse grid with convergence checks."
+        ],
+        "reasoning_summary": "Grid is cheap but may be too coarse for multidimensional accuracy.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 90,
+      "_llm_score_rationale": "Stable and efficient with a robust Galerkin FEM approach, but the low-order basis and coarse grid will limit accuracy for this high-dimensional oscillatory PDE. Acceptable with increased resolution."
+    },
+    "branch_name": "direct_dense",
+    "error": "branch run exceeded 480 seconds",
+    "timeout_failure": true,
+    "branch_level_timeout": true,
+    "coarse_precheck_attempted": false,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": null,
+    "dense_evaluation_passed": false,
+    "last_failed_phase": "timeout",
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 0,
+    "execution_stage_runtime_s": 96.0,
+    "branch_timeout_s": 480
+  },
+  {
+    "plan_id": "FEM_5D_higherorder_quadratic",
+    "plan": {
+      "plan_id": "FEM_5D_higherorder_quadratic",
+      "description": "Higher-order conforming Galerkin FEM with quadratic basis functions for improved accuracy in 5D",
+      "literature_reference": "Brenner & Scott (2008), conforming Galerkin finite elements.",
+      "spatial_discretization": {
+        "scheme": "finite_element_galerkin",
+        "Nx": 6,
+        "Ny": 6,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "dimensions": 5,
+          "grid_shape": [
+            6,
+            6,
+            6,
+            6,
+            6
+          ],
+          "element_type": "simplex or hypercube",
+          "boundary_condition": "homogeneous Dirichlet"
+        }
+      },
+      "time_stepping": {
+        "method": null,
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": null,
+        "order": null,
+        "extra_parameters": {
+          "linear_solver": "iterative with multigrid preconditioning"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "FEM_5D_higherorder_quadratic",
+        "verdict": "accept_with_modification",
+        "total_score": 89.8,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 55,
+        "cost_score": 92,
+        "red_flags": [
+          "Grid spacing cannot be inferred from the plan/domain.",
+          "Grid resolution appears low for a multidimensional PDE."
+        ],
+        "recommended_changes": [
+          "Specify Nx/Ny/Nz and domain bounds so stability proxies can be checked.",
+          "Increase spatial resolution or justify the coarse grid with convergence checks."
+        ],
+        "reasoning_summary": "Grid is cheap but may be too coarse for multidimensional accuracy.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 90,
+      "_llm_score_rationale": "Higher-order elements improve accuracy, but the grid is still coarse for 5D. Stability and efficiency are good, but accuracy will benefit from finer discretization. Acceptable with modifications."
+    },
+    "branch_name": "direct_dense",
+    "error": "branch run exceeded 480 seconds",
+    "timeout_failure": true,
+    "branch_level_timeout": true,
+    "coarse_precheck_attempted": false,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": null,
+    "dense_evaluation_passed": false,
+    "last_failed_phase": "timeout",
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 0,
+    "execution_stage_runtime_s": 96.0,
+    "branch_timeout_s": 480
+  },
+  {
+    "plan_id": "FD_5D_highorder_compact",
+    "plan": {
+      "plan_id": "FD_5D_highorder_compact",
+      "description": "High-order compact finite difference scheme (4th order) on a medium grid for 5D Helmholtz",
+      "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 16,
+        "Ny": 16,
+        "Nz": null,
+        "order": 4,
+        "extra_parameters": {
+          "dimensions": 5,
+          "grid_shape": [
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "boundary_condition": "homogeneous Dirichlet"
+        }
+      },
+      "time_stepping": {
+        "method": null,
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": null,
+        "order": null,
+        "extra_parameters": {
+          "linear_solver": "preconditioned GMRES"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "FD_5D_highorder_compact",
+        "verdict": "accept_with_modification",
+        "total_score": 89.8,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 55,
+        "cost_score": 92,
+        "red_flags": [
+          "Grid spacing cannot be inferred from the plan/domain.",
+          "Grid resolution appears low for a multidimensional PDE."
+        ],
+        "recommended_changes": [
+          "Specify Nx/Ny/Nz and domain bounds so stability proxies can be checked.",
+          "Increase spatial resolution or justify the coarse grid with convergence checks."
+        ],
+        "reasoning_summary": "Grid is cheap but may be too coarse for multidimensional accuracy.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 90,
+      "_llm_score_rationale": "High-order compact finite difference improves accuracy, but the grid is still relatively coarse for 5D. Stability and efficiency are strong. Acceptable with increased resolution."
+    },
+    "branch_name": "direct_dense",
+    "error": "branch run exceeded 480 seconds",
+    "timeout_failure": true,
+    "branch_level_timeout": true,
+    "coarse_precheck_attempted": false,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": null,
+    "dense_evaluation_passed": false,
+    "last_failed_phase": "timeout",
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 0,
+    "execution_stage_runtime_s": 96.0,
+    "branch_timeout_s": 480
+  }
+]

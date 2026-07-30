@@ -1,0 +1,47 @@
+[
+  {
+    "plan_id": "plan_fd_rk3_weno5",
+    "score": 90,
+    "rationale": "High-order WENO with SSP RK3 is well-suited for extreme shocks and discontinuities, but the pre-execution evaluation flagged the lack of a clearly conservative/upwind structure, warranting a modest penalty. Otherwise, accuracy and robustness are excellent."
+  },
+  {
+    "plan_id": "plan_fd_rusanov_fv_euler_forward",
+    "score": 100,
+    "rationale": "First-order Rusanov finite volume with explicit Euler is robust and conservative, ensuring stability for strong shocks. While low-order, it is fully compatible and reliable for this benchmark."
+  },
+  {
+    "plan_id": "plan_fd_muscl_hancock_rk4",
+    "score": 100,
+    "rationale": "MUSCL-Hancock with RK4 provides second-order accuracy and strong shock-capturing properties, with no flagged issues. It balances accuracy, stability, and efficiency for the LeBlanc problem."
+  },
+  {
+    "plan_id": "plan_fd_lax_friedrichs_rk2",
+    "score": 100,
+    "rationale": "Lax-Friedrichs with RK2 is robust and dissipative, ensuring stability for shocks. While only first-order accurate, the plan is fully compatible and reliable per the evaluation."
+  },
+  {
+    "plan_id": "plan_fd_eno3_rk3",
+    "score": 90,
+    "rationale": "ENO3 with SSP RK3 is high-order and suitable for shocks, but flagged for not being clearly conservative/upwind. This warrants a modest penalty, though the method is otherwise robust."
+  },
+  {
+    "plan_id": "plan_fd_central_diff_rk4",
+    "score": 100,
+    "rationale": "Fourth-order central differences with RK4 can be accurate but may require filtering for stability near shocks. The evaluation found no major issues, so it receives a high score."
+  },
+  {
+    "plan_id": "plan_fd_rusanov_fv_implicit_euler",
+    "score": 100,
+    "rationale": "Implicit Euler with Rusanov flux is robust and stable, especially for stiff or extreme shock problems. While only first-order, it is highly reliable for this scenario."
+  },
+  {
+    "plan_id": "plan_fd_muscl_hancock_imex_rk",
+    "score": 100,
+    "rationale": "IMEX RK with MUSCL-Hancock is well-suited for problems with mixed stiffness and strong shocks, providing a good balance of stability and accuracy. No issues were flagged."
+  },
+  {
+    "plan_id": "plan_fd_rusanov_fv_rk3_highres",
+    "score": 100,
+    "rationale": "High-resolution Rusanov finite volume with SSP RK3 is robust, conservative, and stable for strong shocks, with no flagged issues. The high grid resolution further improves accuracy."
+  }
+]

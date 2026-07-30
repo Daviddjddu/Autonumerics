@@ -1,0 +1,15 @@
+{
+  "id": "euler_1d_leblanc_extreme_shock_tube",
+  "family": "euler",
+  "dimension": 1,
+  "order": 1,
+  "time_dependent": true,
+  "linear": false,
+  "stiff": false,
+  "description": "Solve the 1D compressible Euler equations in conservative form U_t + F(U)_x = 0\non x in [0,9], t in [0,0.06].\nTake gamma = 5/3 and use outflow boundary conditions.\nUse primitive/internal-energy initial data rho = 1, u = 0, e = 0.1 for x < 3\nand rho = 1e-3, u = 0, e = 1e-7 for x >= 3.\nSet pressure by p = (gamma-1)*rho*e.\nReference solution: LeBlanc extreme shock-tube benchmark.",
+  "targets": [
+    "extreme shock",
+    "positivity preservation",
+    "stability awareness"
+  ]
+}

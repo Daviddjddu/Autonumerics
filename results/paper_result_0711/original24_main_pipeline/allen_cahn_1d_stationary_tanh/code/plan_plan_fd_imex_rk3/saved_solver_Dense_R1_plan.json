@@ -1,0 +1,47 @@
+{
+  "plan_id": "plan_fd_imex_rk3",
+  "description": "Third-order IMEX Runge-Kutta with implicit diffusion and explicit reaction, fine grid",
+  "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+  "spatial_discretization": {
+    "scheme": "finite_difference",
+    "Nx": 150,
+    "Ny": null,
+    "Nz": null,
+    "order": 2,
+    "extra_parameters": {
+      "grid_spacing": 0.0133
+    }
+  },
+  "time_stepping": {
+    "method": "IMEX RK3",
+    "dt": 0.0025,
+    "Nt": 200,
+    "t_final": 0.5,
+    "explicit_or_implicit": "semi-implicit",
+    "order": 3,
+    "extra_parameters": {
+      "implicit_terms": [
+        "diffusion"
+      ],
+      "explicit_terms": [
+        "reaction"
+      ]
+    }
+  },
+  "_plan_evaluation": {
+    "plan_id": "plan_fd_imex_rk3",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  "_llm_score": 99,
+  "_llm_score_rationale": "IMEX RK3 offers high-order time accuracy and stability for this mildly stiff problem, with a fine grid for accuracy. Computational cost is reasonable. Evaluation is fully positive."
+}

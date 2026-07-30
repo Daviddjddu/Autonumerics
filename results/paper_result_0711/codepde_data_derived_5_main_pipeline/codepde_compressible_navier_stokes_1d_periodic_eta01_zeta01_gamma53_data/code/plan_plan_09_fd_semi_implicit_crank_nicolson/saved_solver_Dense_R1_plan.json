@@ -1,0 +1,45 @@
+{
+  "plan_id": "plan_09_fd_semi_implicit_crank_nicolson",
+  "description": "Finite difference spatial discretization with semi-implicit Crank-Nicolson: implicit viscous terms, explicit convective terms",
+  "literature_reference": null,
+  "spatial_discretization": {
+    "scheme": "finite_difference",
+    "Nx": 256,
+    "Ny": null,
+    "Nz": null,
+    "order": 2,
+    "extra_parameters": {
+      "periodic": true,
+      "stencil": "central"
+    }
+  },
+  "time_stepping": {
+    "method": "Semi-implicit Crank-Nicolson",
+    "dt": 0.002,
+    "Nt": 500,
+    "t_final": 1.0,
+    "explicit_or_implicit": "semi-implicit",
+    "order": 2,
+    "extra_parameters": {
+      "output_dt": 0.01,
+      "nonlinear_solver": "Newton",
+      "linear_solver": "BiCGSTAB"
+    }
+  },
+  "_plan_evaluation": {
+    "plan_id": "plan_09_fd_semi_implicit_crank_nicolson",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  "_llm_score": 100,
+  "_llm_score_rationale": "Accepted in plan evaluation; semi-implicit Crank-Nicolson is robust for this problem class, balancing stability and efficiency."
+}

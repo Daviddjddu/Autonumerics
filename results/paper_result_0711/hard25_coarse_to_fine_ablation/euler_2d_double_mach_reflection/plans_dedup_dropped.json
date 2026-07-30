@@ -1,0 +1,24 @@
+[
+  {
+    "plan_id": "plan_06_fv_godunov_hllc_tvd_muscl_ssprk_lowres",
+    "duplicate_of": "plan_02_fv_godunov_hllc_tvd_muscl",
+    "signature": [
+      "finite_volume",
+      2,
+      "SSP-RK3",
+      "explicit",
+      3
+    ]
+  },
+  {
+    "plan_id": "plan_07_fv_godunov_hllc_tvd_muscl_ssprk_highres",
+    "duplicate_of": "plan_02_fv_godunov_hllc_tvd_muscl",
+    "signature": [
+      "finite_volume",
+      2,
+      "SSP-RK3",
+      "explicit",
+      3
+    ]
+  }
+]

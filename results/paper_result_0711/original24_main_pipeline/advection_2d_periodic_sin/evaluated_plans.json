@@ -1,0 +1,322 @@
+[
+  {
+    "plan_id": "plan_02_fv_godunov_tvd_runge_kutta",
+    "metrics": {
+      "runtime_s": 59.98136234283447,
+      "l2_error": 0.11464140209541887,
+      "max_error": 0.10905703113435128,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 2,
+      "restarts_used": 0,
+      "restart_round": 1
+    },
+    "plan": {
+      "plan_id": "plan_02_fv_godunov_tvd_runge_kutta",
+      "description": "Finite volume Godunov scheme with second-order TVD spatial reconstruction and explicit SSPRK3 time stepping",
+      "literature_reference": "LeVeque (2002), Godunov/TVD finite-volume schemes.",
+      "spatial_discretization": {
+        "scheme": "finite_volume",
+        "Nx": 80,
+        "Ny": 80,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "reconstruction": "MUSCL with minmod limiter",
+          "flux": "exact Riemann solver for linear advection",
+          "cell_centers": true
+        }
+      },
+      "time_stepping": {
+        "method": "SSPRK3",
+        "dt": 0.003,
+        "Nt": 167,
+        "t_final": 0.5,
+        "explicit_or_implicit": "explicit",
+        "order": 3,
+        "extra_parameters": {
+          "CFL": 0.6,
+          "output_dt": 0.005
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_02_fv_godunov_tvd_runge_kutta",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "The spatial discretization is compatible with transport/shock-capturing needs.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {
+          "transport_cfl_dt_a_over_dx": 0.072
+        }
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Godunov finite volume with TVD reconstruction and SSPRK3 is highly suitable for advection, balancing accuracy, stability, and efficiency; fully accepted by pre-execution evaluation."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/original24_rerun_5/batch_2026-07-09_10-38-22/run_advection_2d_periodic_sin_2026-07-09_10-56-40/code/plan_plan_02_fv_godunov_tvd_runge_kutta/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24_rerun_5/batch_2026-07-09_10-38-22/run_advection_2d_periodic_sin_2026-07-09_10-56-40/code/plan_plan_02_fv_godunov_tvd_runge_kutta/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24_rerun_5/batch_2026-07-09_10-38-22/run_advection_2d_periodic_sin_2026-07-09_10-56-40/code/plan_plan_02_fv_godunov_tvd_runge_kutta/saved_solver_Dense_R1_run.py"
+    }
+  },
+  {
+    "plan_id": "plan_05_fv_weno5_explicit_ssprk",
+    "metrics": {
+      "runtime_s": 91.0955901145935,
+      "l2_error": 7.664714992981766e-08,
+      "max_error": 1.0369677605481797e-07,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 2,
+      "restarts_used": 0,
+      "restart_round": 1
+    },
+    "plan": {
+      "plan_id": "plan_05_fv_weno5_explicit_ssprk",
+      "description": "High-order finite volume WENO5 spatial discretization with explicit SSPRK3 time stepping for sharp resolution of smooth and steep gradients",
+      "literature_reference": null,
+      "spatial_discretization": {
+        "scheme": "finite_volume",
+        "Nx": 120,
+        "Ny": 120,
+        "Nz": null,
+        "order": 5,
+        "extra_parameters": {
+          "reconstruction": "WENO5",
+          "flux": "linear advection flux",
+          "cell_centers": true
+        }
+      },
+      "time_stepping": {
+        "method": "SSPRK3",
+        "dt": 0.0015,
+        "Nt": 333,
+        "t_final": 0.5,
+        "explicit_or_implicit": "explicit",
+        "order": 3,
+        "extra_parameters": {
+          "CFL": 0.4,
+          "output_dt": 0.005
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_05_fv_weno5_explicit_ssprk",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "The spatial discretization is compatible with transport/shock-capturing needs.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {
+          "transport_cfl_dt_a_over_dx": 0.054
+        }
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "High-order WENO5 finite volume with SSPRK3 is excellent for smooth and steep gradients in advection, providing high accuracy and robustness; fully accepted by pre-execution evaluation."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/original24_rerun_5/batch_2026-07-09_10-38-22/run_advection_2d_periodic_sin_2026-07-09_10-56-40/code/plan_plan_05_fv_weno5_explicit_ssprk/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24_rerun_5/batch_2026-07-09_10-38-22/run_advection_2d_periodic_sin_2026-07-09_10-56-40/code/plan_plan_05_fv_weno5_explicit_ssprk/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24_rerun_5/batch_2026-07-09_10-38-22/run_advection_2d_periodic_sin_2026-07-09_10-56-40/code/plan_plan_05_fv_weno5_explicit_ssprk/saved_solver_Dense_R1_run.py"
+    }
+  },
+  {
+    "plan_id": "plan_10_fv_high_order_tvd_runge_kutta",
+    "metrics": {
+      "runtime_s": 63.82498383522034,
+      "l2_error": 0.004124387474089021,
+      "max_error": 0.01519491419218355,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 2,
+      "restarts_used": 0,
+      "restart_round": 1
+    },
+    "plan": {
+      "plan_id": "plan_10_fv_high_order_tvd_runge_kutta",
+      "description": "Finite volume third-order TVD Runge-Kutta with piecewise linear reconstruction and minmod limiter for balanced accuracy and robustness",
+      "literature_reference": "LeVeque (2002), Godunov/TVD finite-volume schemes.",
+      "spatial_discretization": {
+        "scheme": "finite_volume",
+        "Nx": 100,
+        "Ny": 100,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "reconstruction": "piecewise linear",
+          "limiter": "minmod",
+          "flux": "linear advection"
+        }
+      },
+      "time_stepping": {
+        "method": "TVD RK3",
+        "dt": 0.002,
+        "Nt": 250,
+        "t_final": 0.5,
+        "explicit_or_implicit": "explicit",
+        "order": 3,
+        "extra_parameters": {
+          "CFL": 0.5,
+          "output_dt": 0.005
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_10_fv_high_order_tvd_runge_kutta",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "The spatial discretization is compatible with transport/shock-capturing needs.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {
+          "transport_cfl_dt_a_over_dx": 0.05999999999999999
+        }
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "High-order TVD FV with RK3 and minmod limiter is well-suited for advection, balancing accuracy, stability, and efficiency; fully accepted by pre-execution evaluation."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/original24_rerun_5/batch_2026-07-09_10-38-22/run_advection_2d_periodic_sin_2026-07-09_10-56-40/code/plan_plan_10_fv_high_order_tvd_runge_kutta/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24_rerun_5/batch_2026-07-09_10-38-22/run_advection_2d_periodic_sin_2026-07-09_10-56-40/code/plan_plan_10_fv_high_order_tvd_runge_kutta/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24_rerun_5/batch_2026-07-09_10-38-22/run_advection_2d_periodic_sin_2026-07-09_10-56-40/code/plan_plan_10_fv_high_order_tvd_runge_kutta/saved_solver_Dense_R1_run.py"
+    }
+  },
+  {
+    "plan_id": "plan_06_fd_central_implicit_crank_nicolson",
+    "metrics": {
+      "runtime_s": 41.870726108551025,
+      "l2_error": 1.4801967402262153,
+      "max_error": 1.3090164987276198,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 2,
+      "restarts_used": 0,
+      "restart_round": 1
+    },
+    "plan": {
+      "plan_id": "plan_06_fd_central_implicit_crank_nicolson",
+      "description": "Finite difference second-order central scheme in space with implicit Crank-Nicolson time stepping for unconditional stability",
+      "literature_reference": "LeVeque (2002), finite-volume and upwind ideas for transport.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 80,
+        "Ny": 80,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "central_difference": true,
+          "periodic": true
+        }
+      },
+      "time_stepping": {
+        "method": "Crank-Nicolson",
+        "dt": 0.01,
+        "Nt": 50,
+        "t_final": 0.5,
+        "explicit_or_implicit": "implicit",
+        "order": 2,
+        "extra_parameters": {
+          "linear_solver": "FFT-based Poisson solver",
+          "output_dt": 0.01
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_06_fd_central_implicit_crank_nicolson",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 95,
+      "_llm_score_rationale": "Second-order central FD with Crank-Nicolson is stable and efficient, but central schemes can be dispersive for advection; implicit time stepping is not needed for non-stiff advection, but plan is fully accepted."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/original24_rerun_5/batch_2026-07-09_10-38-22/run_advection_2d_periodic_sin_2026-07-09_10-56-40/code/plan_plan_06_fd_central_implicit_crank_nicolson/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24_rerun_5/batch_2026-07-09_10-38-22/run_advection_2d_periodic_sin_2026-07-09_10-56-40/code/plan_plan_06_fd_central_implicit_crank_nicolson/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24_rerun_5/batch_2026-07-09_10-38-22/run_advection_2d_periodic_sin_2026-07-09_10-56-40/code/plan_plan_06_fd_central_implicit_crank_nicolson/saved_solver_Dense_R1_run.py"
+    }
+  },
+  {
+    "plan_id": "plan_09_spectral_fourier_imex_euler",
+    "metrics": {
+      "runtime_s": 50.58944630622864,
+      "l2_error": 0.008783942457366453,
+      "max_error": 0.0064519340016627735,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 2,
+      "restarts_used": 0,
+      "restart_round": 1
+    },
+    "plan": {
+      "plan_id": "plan_09_spectral_fourier_imex_euler",
+      "description": "Fourier spectral spatial discretization with IMEX Euler time stepping treating advection explicitly and optional small diffusion implicitly",
+      "literature_reference": null,
+      "spatial_discretization": {
+        "scheme": "spectral",
+        "Nx": 64,
+        "Ny": 64,
+        "Nz": null,
+        "order": null,
+        "extra_parameters": {
+          "basis": "Fourier",
+          "periodic": true
+        }
+      },
+      "time_stepping": {
+        "method": "IMEX Euler",
+        "dt": 0.005,
+        "Nt": 100,
+        "t_final": 0.5,
+        "explicit_or_implicit": "semi-implicit",
+        "order": 1,
+        "extra_parameters": {
+          "explicit_terms": "advection",
+          "implicit_terms": "none (or small diffusion if added)",
+          "output_dt": 0.01
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_09_spectral_fourier_imex_euler",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "Periodic boundary conditions are compatible with spectral discretization.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 95,
+      "_llm_score_rationale": "Spectral Fourier with IMEX Euler is stable and accurate for smooth periodic advection, but first-order time stepping is less accurate than RK3/4; fully accepted by pre-execution evaluation."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/original24_rerun_5/batch_2026-07-09_10-38-22/run_advection_2d_periodic_sin_2026-07-09_10-56-40/code/plan_plan_09_spectral_fourier_imex_euler/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24_rerun_5/batch_2026-07-09_10-38-22/run_advection_2d_periodic_sin_2026-07-09_10-56-40/code/plan_plan_09_spectral_fourier_imex_euler/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24_rerun_5/batch_2026-07-09_10-38-22/run_advection_2d_periodic_sin_2026-07-09_10-56-40/code/plan_plan_09_spectral_fourier_imex_euler/saved_solver_Dense_R1_run.py"
+    }
+  }
+]

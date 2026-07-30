@@ -1,0 +1,289 @@
+[
+  {
+    "plan_id": "plan_fd_rk3_weno5",
+    "description": "Fifth-order WENO finite difference spatial discretization with third-order explicit Runge-Kutta time stepping for 1D Euler equations",
+    "literature_reference": "Strikwerda (2004), standard Runge-Kutta time integration for nonstiff semi-discrete systems",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 400,
+      "Ny": null,
+      "Nz": null,
+      "order": 5,
+      "extra_parameters": {
+        "reconstruction": "WENO5",
+        "flux_splitting": "Lax-Friedrichs",
+        "boundary_conditions": "outflow"
+      }
+    },
+    "time_stepping": {
+      "method": "SSP-RK3",
+      "dt": 0.00025,
+      "Nt": 800,
+      "t_final": 0.2,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL": 0.6,
+        "output_dt": 0.001
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_rusanov_rk2",
+    "description": "Second-order finite difference with Rusanov flux and second-order explicit Runge-Kutta time stepping",
+    "literature_reference": "Strikwerda (2004), standard Runge-Kutta time integration for nonstiff semi-discrete systems",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 200,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "flux": "Rusanov",
+        "boundary_conditions": "outflow"
+      }
+    },
+    "time_stepping": {
+      "method": "RK2 (Heun's method)",
+      "dt": 0.0005,
+      "Nt": 400,
+      "t_final": 0.2,
+      "explicit_or_implicit": "explicit",
+      "order": 2,
+      "extra_parameters": {
+        "CFL": 0.5,
+        "output_dt": 0.001
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_lax_friedrichs_forward_euler",
+    "description": "First-order finite difference with Lax-Friedrichs flux and forward Euler explicit time stepping",
+    "literature_reference": "Strikwerda (2004)",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 100,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "flux": "Lax-Friedrichs",
+        "boundary_conditions": "outflow"
+      }
+    },
+    "time_stepping": {
+      "method": "Forward Euler",
+      "dt": 0.0001,
+      "Nt": 2000,
+      "t_final": 0.2,
+      "explicit_or_implicit": "explicit",
+      "order": 1,
+      "extra_parameters": {
+        "CFL": 0.4,
+        "output_dt": 0.001
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_hllc_rk4",
+    "description": "Second-order finite difference with HLLC approximate Riemann solver and classical fourth-order explicit Runge-Kutta time stepping",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 300,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "flux": "HLLC",
+        "reconstruction": "MUSCL linear",
+        "limiter": "minmod",
+        "boundary_conditions": "outflow"
+      }
+    },
+    "time_stepping": {
+      "method": "RK4",
+      "dt": 0.0002,
+      "Nt": 1000,
+      "t_final": 0.2,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {
+        "CFL": 0.5,
+        "output_dt": 0.001
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_weno3_rk3",
+    "description": "Third-order WENO finite difference with third-order SSP Runge-Kutta time stepping",
+    "literature_reference": "Strikwerda (2004), standard Runge-Kutta time integration for nonstiff semi-discrete systems",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 250,
+      "Ny": null,
+      "Nz": null,
+      "order": 3,
+      "extra_parameters": {
+        "reconstruction": "WENO3",
+        "flux_splitting": "Lax-Friedrichs",
+        "boundary_conditions": "outflow"
+      }
+    },
+    "time_stepping": {
+      "method": "SSP-RK3",
+      "dt": 0.0003,
+      "Nt": 667,
+      "t_final": 0.2,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL": 0.6,
+        "output_dt": 0.001
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_eno3_rk3",
+    "description": "Third-order ENO finite difference spatial discretization with third-order explicit Runge-Kutta time stepping",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 300,
+      "Ny": null,
+      "Nz": null,
+      "order": 3,
+      "extra_parameters": {
+        "reconstruction": "ENO3",
+        "flux_splitting": "Roe",
+        "boundary_conditions": "outflow"
+      }
+    },
+    "time_stepping": {
+      "method": "SSP-RK3",
+      "dt": 0.00025,
+      "Nt": 800,
+      "t_final": 0.2,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL": 0.5,
+        "output_dt": 0.001
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_rusanov_rk3_high_res",
+    "description": "High-resolution second-order finite difference with Rusanov flux and third-order SSP Runge-Kutta time stepping",
+    "literature_reference": "Strikwerda (2004), standard Runge-Kutta time integration for nonstiff semi-discrete systems",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 600,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "flux": "Rusanov",
+        "boundary_conditions": "outflow"
+      }
+    },
+    "time_stepping": {
+      "method": "SSP-RK3",
+      "dt": 0.000125,
+      "Nt": 1600,
+      "t_final": 0.2,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL": 0.5,
+        "output_dt": 0.001
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_lax_wendroff_rk2",
+    "description": "Second-order Lax-Wendroff finite difference scheme with second-order explicit Runge-Kutta time stepping",
+    "literature_reference": "Strikwerda (2004)",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 150,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "scheme_variant": "Lax-Wendroff",
+        "boundary_conditions": "outflow"
+      }
+    },
+    "time_stepping": {
+      "method": "RK2",
+      "dt": 0.0004,
+      "Nt": 500,
+      "t_final": 0.2,
+      "explicit_or_implicit": "explicit",
+      "order": 2,
+      "extra_parameters": {
+        "CFL": 0.5,
+        "output_dt": 0.001
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_muscl_hll_rk3",
+    "description": "Second-order MUSCL finite difference with HLL flux and third-order SSP Runge-Kutta time stepping",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 350,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "reconstruction": "MUSCL",
+        "flux": "HLL",
+        "limiter": "van Leer",
+        "boundary_conditions": "outflow"
+      }
+    },
+    "time_stepping": {
+      "method": "SSP-RK3",
+      "dt": 0.0002,
+      "Nt": 1000,
+      "t_final": 0.2,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL": 0.5,
+        "output_dt": 0.001
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_rusanov_forward_euler_low_res",
+    "description": "Low-resolution first-order finite difference with Rusanov flux and forward Euler explicit time stepping",
+    "literature_reference": "Strikwerda (2004)",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 80,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "flux": "Rusanov",
+        "boundary_conditions": "outflow"
+      }
+    },
+    "time_stepping": {
+      "method": "Forward Euler",
+      "dt": 0.0001,
+      "Nt": 2000,
+      "t_final": 0.2,
+      "explicit_or_implicit": "explicit",
+      "order": 1,
+      "extra_parameters": {
+        "CFL": 0.4,
+        "output_dt": 0.001
+      }
+    }
+  }
+]

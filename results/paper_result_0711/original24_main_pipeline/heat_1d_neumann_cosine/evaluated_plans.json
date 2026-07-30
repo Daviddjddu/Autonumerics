@@ -1,0 +1,244 @@
+[
+  {
+    "plan_id": "plan_fem_quadratic_highres",
+    "metrics": {
+      "runtime_s": 21.002901077270508,
+      "l2_error": 1.1448257716675392e-05,
+      "max_error": 9.397516641529435e-06,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 2,
+      "restarts_used": 0,
+      "restart_round": 1
+    },
+    "plan": {
+      "plan_id": "plan_fem_quadratic_highres",
+      "description": "High-resolution quadratic finite element method with Crank-Nicolson time stepping",
+      "literature_reference": null,
+      "spatial_discretization": {
+        "scheme": "fem",
+        "Nx": 120,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "boundary_conditions": "homogeneous Neumann",
+          "element_type": "quadratic Lagrange"
+        }
+      },
+      "time_stepping": {
+        "method": "crank_nicolson",
+        "dt": 0.001,
+        "Nt": 200,
+        "t_final": 0.2,
+        "explicit_or_implicit": "implicit",
+        "order": 2,
+        "extra_parameters": {}
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fem_quadratic_highres",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 99,
+      "_llm_score_rationale": "Quadratic FEM with Crank-Nicolson at high resolution (Nx=120) offers excellent accuracy and stability for the heat equation with Neumann BCs, though at higher computational cost, which is justified for high-accuracy needs."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_heat_1d_neumann_cosine_2026-07-08_21-45-17/code/plan_plan_fem_quadratic_highres/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_heat_1d_neumann_cosine_2026-07-08_21-45-17/code/plan_plan_fem_quadratic_highres/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_heat_1d_neumann_cosine_2026-07-08_21-45-17/code/plan_plan_fem_quadratic_highres/saved_solver_Dense_R1_run.py"
+    }
+  },
+  {
+    "plan_id": "plan_fd_crank_nicolson_mediumres",
+    "metrics": {
+      "runtime_s": 13.760629892349243,
+      "l2_error": 1.649998528807601e-05,
+      "max_error": 1.3544321763925282e-05,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 2,
+      "restarts_used": 0,
+      "restart_round": 1
+    },
+    "plan": {
+      "plan_id": "plan_fd_crank_nicolson_mediumres",
+      "description": "Medium-resolution finite difference with Crank-Nicolson time stepping for second-order accuracy",
+      "literature_reference": "Strikwerda (2004), Crank-Nicolson time discretization",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 100,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "boundary_conditions": "homogeneous Neumann"
+        }
+      },
+      "time_stepping": {
+        "method": "crank_nicolson",
+        "dt": 0.002,
+        "Nt": 100,
+        "t_final": 0.2,
+        "explicit_or_implicit": "implicit",
+        "order": 2,
+        "extra_parameters": {}
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_crank_nicolson_mediumres",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 98,
+      "_llm_score_rationale": "Crank-Nicolson is unconditionally stable and second-order accurate in time, and the medium spatial resolution (Nx=100) is appropriate for this problem, making this plan both efficient and highly accurate."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_heat_1d_neumann_cosine_2026-07-08_21-45-17/code/plan_plan_fd_crank_nicolson_mediumres/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_heat_1d_neumann_cosine_2026-07-08_21-45-17/code/plan_plan_fd_crank_nicolson_mediumres/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_heat_1d_neumann_cosine_2026-07-08_21-45-17/code/plan_plan_fd_crank_nicolson_mediumres/saved_solver_Dense_R1_run.py"
+    }
+  },
+  {
+    "plan_id": "plan_spectral_fourier_highres",
+    "error": "Solver failed after 3 attempts in Dense_R2.\nFailure: Stability Error: Numerical instability detected during solver execution: overflow encountered in divide; overflow encountered in divide; overflow encountered in multiply\nHint: Reduce time step (dt) or check CFL."
+  },
+  {
+    "plan_id": "plan_spectral_chebyshev_mediumres",
+    "metrics": {
+      "runtime_s": 15.196122169494629,
+      "l2_error": 0.000485566895549048,
+      "max_error": 0.00039858667599335096,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 2,
+      "restarts_used": 0,
+      "restart_round": 1
+    },
+    "plan": {
+      "plan_id": "plan_spectral_chebyshev_mediumres",
+      "description": "Medium-resolution Chebyshev spectral method with implicit backward Euler time stepping",
+      "literature_reference": "Trefethen (2000), Spectral Methods in MATLAB",
+      "spatial_discretization": {
+        "scheme": "spectral",
+        "Nx": 64,
+        "Ny": null,
+        "Nz": null,
+        "order": null,
+        "extra_parameters": {
+          "basis": "Chebyshev",
+          "boundary_conditions": "homogeneous Neumann"
+        }
+      },
+      "time_stepping": {
+        "method": "backward_euler",
+        "dt": 0.005,
+        "Nt": 40,
+        "t_final": 0.2,
+        "explicit_or_implicit": "implicit",
+        "order": 1,
+        "extra_parameters": {}
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_spectral_chebyshev_mediumres",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 97,
+      "_llm_score_rationale": "Chebyshev spectral methods provide very high spatial accuracy for smooth problems like this, and backward Euler ensures stability, though only first-order in time; overall, this is an efficient and robust choice."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_heat_1d_neumann_cosine_2026-07-08_21-45-17/code/plan_plan_spectral_chebyshev_mediumres/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_heat_1d_neumann_cosine_2026-07-08_21-45-17/code/plan_plan_spectral_chebyshev_mediumres/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_heat_1d_neumann_cosine_2026-07-08_21-45-17/code/plan_plan_spectral_chebyshev_mediumres/saved_solver_Dense_R1_run.py"
+    }
+  },
+  {
+    "plan_id": "plan_imex_spectral_mediumres",
+    "metrics": {
+      "runtime_s": 15.56370210647583,
+      "l2_error": 1.6716972171057944e-05,
+      "max_error": 1.3722439871521885e-05,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 2,
+      "restarts_used": 0,
+      "restart_round": 1
+    },
+    "plan": {
+      "plan_id": "plan_imex_spectral_mediumres",
+      "description": "Medium-resolution Chebyshev spectral method with IMEX time stepping (implicit diffusion, explicit zero reaction)",
+      "literature_reference": null,
+      "spatial_discretization": {
+        "scheme": "spectral",
+        "Nx": 64,
+        "Ny": null,
+        "Nz": null,
+        "order": null,
+        "extra_parameters": {
+          "basis": "Chebyshev",
+          "boundary_conditions": "homogeneous Neumann"
+        }
+      },
+      "time_stepping": {
+        "method": "imex_bdf2",
+        "dt": 0.005,
+        "Nt": 40,
+        "t_final": 0.2,
+        "explicit_or_implicit": "semi-implicit",
+        "order": 2,
+        "extra_parameters": {
+          "implicit_part": "diffusion",
+          "explicit_part": "none"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_imex_spectral_mediumres",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 97,
+      "_llm_score_rationale": "IMEX with Chebyshev spectral discretization is highly stable and accurate for diffusion-dominated problems, and the medium resolution is efficient for smooth solutions with Neumann BCs."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_heat_1d_neumann_cosine_2026-07-08_21-45-17/code/plan_plan_imex_spectral_mediumres/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_heat_1d_neumann_cosine_2026-07-08_21-45-17/code/plan_plan_imex_spectral_mediumres/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_heat_1d_neumann_cosine_2026-07-08_21-45-17/code/plan_plan_imex_spectral_mediumres/saved_solver_Dense_R1_run.py"
+    }
+  }
+]

@@ -1,0 +1,402 @@
+[
+  {
+    "plan_id": "plan_01_fv_upwind_rk3",
+    "plan": {
+      "plan_id": "plan_01_fv_upwind_rk3",
+      "description": "Finite volume upwind scheme with third-order SSP Runge-Kutta explicit time stepping for the 1D scalar conservation law with nonconvex flux.",
+      "literature_reference": "LeVeque (2002), finite-volume and upwind ideas for transport.",
+      "spatial_discretization": {
+        "scheme": "finite_volume",
+        "Nx": 200,
+        "Ny": null,
+        "Nz": null,
+        "order": 1,
+        "extra_parameters": {
+          "flux_function": "u^2*(1-u)^2",
+          "reconstruction": "piecewise constant (upwind)",
+          "boundary_conditions": "outflow"
+        }
+      },
+      "time_stepping": {
+        "method": "SSP RK3",
+        "dt": 0.001,
+        "Nt": 400,
+        "t_final": 0.4,
+        "explicit_or_implicit": "explicit",
+        "order": 3,
+        "extra_parameters": {
+          "CFL": 0.9,
+          "output_dt": 0.001
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_01_fv_upwind_rk3",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "The spatial discretization is compatible with transport/shock-capturing needs.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {
+          "transport_cfl_dt_a_over_dx": 0.1
+        }
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Accepted with perfect scores in all evaluation categories; the upwind finite volume scheme with SSP RK3 is robust and suitable for conservation laws with shocks."
+    },
+    "branch_name": "direct_dense",
+    "metrics": {
+      "branch_name": "direct_dense",
+      "runtime_s": 0.024378299713134766,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 0.14995056034528753,
+      "relative_residual": 0.18367846249716738,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "coarse_precheck_attempted": false,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 1,
+    "execution_stage_runtime_s": 0.024378299713134766
+  },
+  {
+    "plan_id": "plan_02_fv_godunov_tvd_muscl",
+    "plan": {
+      "plan_id": "plan_02_fv_godunov_tvd_muscl",
+      "description": "Finite volume Godunov scheme with MUSCL reconstruction and TVD limiter, combined with explicit SSP RK3 time stepping.",
+      "literature_reference": "LeVeque (2002), Godunov/TVD finite-volume schemes.",
+      "spatial_discretization": {
+        "scheme": "finite_volume",
+        "Nx": 300,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "flux_function": "u^2*(1-u)^2",
+          "reconstruction": "MUSCL with minmod limiter",
+          "boundary_conditions": "outflow"
+        }
+      },
+      "time_stepping": {
+        "method": "SSP RK3",
+        "dt": 0.0007,
+        "Nt": 571,
+        "t_final": 0.4,
+        "explicit_or_implicit": "explicit",
+        "order": 3,
+        "extra_parameters": {
+          "CFL": 0.8,
+          "output_dt": 0.0007
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_02_fv_godunov_tvd_muscl",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "The spatial discretization is compatible with transport/shock-capturing needs.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {
+          "transport_cfl_dt_a_over_dx": 0.105
+        }
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Accepted with perfect scores; Godunov with MUSCL and TVD limiter is highly appropriate for nonconvex flux conservation laws, balancing accuracy and stability."
+    },
+    "branch_name": "direct_dense",
+    "metrics": {
+      "branch_name": "direct_dense",
+      "runtime_s": 15.151347875595093,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 0.19071472568503123,
+      "relative_residual": 0.23332008778239777,
+      "num_attempts": 2,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "coarse_precheck_attempted": false,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 2,
+    "execution_stage_runtime_s": 15.151347875595093
+  },
+  {
+    "plan_id": "plan_03_fv_weno5_explicit_rk3",
+    "plan": {
+      "plan_id": "plan_03_fv_weno5_explicit_rk3",
+      "description": "Finite volume fifth-order WENO spatial discretization with explicit third-order SSP Runge-Kutta time stepping for sharp resolution of nonconvex flux discontinuities.",
+      "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+      "spatial_discretization": {
+        "scheme": "finite_volume",
+        "Nx": 400,
+        "Ny": null,
+        "Nz": null,
+        "order": 5,
+        "extra_parameters": {
+          "flux_function": "u^2*(1-u)^2",
+          "reconstruction": "WENO5",
+          "boundary_conditions": "outflow"
+        }
+      },
+      "time_stepping": {
+        "method": "SSP RK3",
+        "dt": 0.0004,
+        "Nt": 1000,
+        "t_final": 0.4,
+        "explicit_or_implicit": "explicit",
+        "order": 3,
+        "extra_parameters": {
+          "CFL": 0.6,
+          "output_dt": 0.0004
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_03_fv_weno5_explicit_rk3",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "The spatial discretization is compatible with transport/shock-capturing needs.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {
+          "transport_cfl_dt_a_over_dx": 0.08
+        }
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Accepted with perfect scores; WENO5 with SSP RK3 is state-of-the-art for sharp shock resolution and nonconvex fluxes, though computationally more expensive."
+    },
+    "branch_name": "direct_dense",
+    "metrics": {
+      "branch_name": "direct_dense",
+      "runtime_s": 43.24676823616028,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 0.21418526442665572,
+      "relative_residual": 0.26201539522597767,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 1,
+      "restart_round": 2,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "coarse_precheck_attempted": false,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 1,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 1,
+    "execution_stage_runtime_s": 43.24676823616028
+  },
+  {
+    "plan_id": "plan_04_fv_godunov_rk2_lowres",
+    "plan": {
+      "plan_id": "plan_04_fv_godunov_rk2_lowres",
+      "description": "Low-resolution finite volume Godunov scheme with first-order reconstruction and explicit second-order Runge-Kutta time stepping for fast approximate solution.",
+      "literature_reference": "LeVeque (2002), Godunov/TVD finite-volume schemes.",
+      "spatial_discretization": {
+        "scheme": "finite_volume",
+        "Nx": 100,
+        "Ny": null,
+        "Nz": null,
+        "order": 1,
+        "extra_parameters": {
+          "flux_function": "u^2*(1-u)^2",
+          "reconstruction": "piecewise constant",
+          "boundary_conditions": "outflow"
+        }
+      },
+      "time_stepping": {
+        "method": "RK2",
+        "dt": 0.002,
+        "Nt": 200,
+        "t_final": 0.4,
+        "explicit_or_implicit": "explicit",
+        "order": 2,
+        "extra_parameters": {
+          "CFL": 0.9,
+          "output_dt": 0.002
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_04_fv_godunov_rk2_lowres",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "The spatial discretization is compatible with transport/shock-capturing needs.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {
+          "transport_cfl_dt_a_over_dx": 0.1
+        }
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Accepted with perfect scores; while low resolution, this plan is efficient for quick, approximate solutions and remains stable for the problem class."
+    },
+    "branch_name": "direct_dense",
+    "metrics": {
+      "branch_name": "direct_dense",
+      "runtime_s": 0.3122730255126953,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 0.13283967746357492,
+      "relative_residual": 0.16186157441355162,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "coarse_precheck_attempted": false,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 1,
+    "execution_stage_runtime_s": 0.3122730255126953
+  },
+  {
+    "plan_id": "plan_05_fv_upwind_lax_friedrichs",
+    "plan": {
+      "plan_id": "plan_05_fv_upwind_lax_friedrichs",
+      "description": "Finite volume upwind scheme with Lax-Friedrichs flux splitting and explicit Euler time stepping for robustness in nonconvex flux handling.",
+      "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+      "spatial_discretization": {
+        "scheme": "finite_volume",
+        "Nx": 250,
+        "Ny": null,
+        "Nz": null,
+        "order": 1,
+        "extra_parameters": {
+          "flux_function": "u^2*(1-u)^2",
+          "flux_splitting": "Lax-Friedrichs",
+          "boundary_conditions": "outflow"
+        }
+      },
+      "time_stepping": {
+        "method": "explicit Euler",
+        "dt": 0.0008,
+        "Nt": 500,
+        "t_final": 0.4,
+        "explicit_or_implicit": "explicit",
+        "order": 1,
+        "extra_parameters": {
+          "CFL": 0.5,
+          "output_dt": 0.0008
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_05_fv_upwind_lax_friedrichs",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "The spatial discretization is compatible with transport/shock-capturing needs.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {
+          "transport_cfl_dt_a_over_dx": 0.1
+        }
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Accepted with perfect scores; Lax-Friedrichs flux splitting is robust for nonconvex fluxes, though more diffusive, and explicit Euler is stable at the chosen CFL."
+    },
+    "branch_name": "direct_dense",
+    "metrics": {
+      "branch_name": "direct_dense",
+      "runtime_s": 0.07066607475280762,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 0.16504072949251314,
+      "relative_residual": 0.2018036447597034,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "coarse_precheck_attempted": false,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 1,
+    "execution_stage_runtime_s": 0.07066607475280762
+  }
+]

@@ -1,0 +1,98 @@
+[
+  {
+    "plan_id": "plan_01_fdm_explicit_euler",
+    "stability_score": 70.0,
+    "stability_label": "moderate_risk",
+    "strengths": [
+      "Time-history storage may be expensive; consider saving only diagnostics/final state."
+    ],
+    "issues": [
+      "Explicit time stepping for diffusion-like dynamics is stability-restrictive."
+    ]
+  },
+  {
+    "plan_id": "plan_02_fdm_crank_nicolson",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "No major structural incompatibility was detected by the pre-execution evaluator."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "plan_03_fem_linear_triangles_backward_euler",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "No major structural incompatibility was detected by the pre-execution evaluator."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "plan_04_spectral_chebyshev_backward_euler",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "No major structural incompatibility was detected by the pre-execution evaluator."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "plan_05_spectral_fourier_rk4",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "Periodic boundary conditions are compatible with spectral discretization. Time-history storage may be expensive; consider saving only diagnostics/final state."
+    ],
+    "issues": [
+      "Fourier-style spectral basis is usually incompatible with non-periodic Dirichlet boundaries."
+    ]
+  },
+  {
+    "plan_id": "plan_06_discontinuous_galerkin_p2_ssp_rk3",
+    "stability_score": 70.0,
+    "stability_label": "moderate_risk",
+    "strengths": [
+      "No major structural incompatibility was detected by the pre-execution evaluator."
+    ],
+    "issues": [
+      "Explicit time stepping for diffusion-like dynamics is stability-restrictive."
+    ]
+  },
+  {
+    "plan_id": "plan_07_fem_quadratic_triangles_crank_nicolson",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "No major structural incompatibility was detected by the pre-execution evaluator."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "plan_08_fdm_upwind_implicit_euler",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "No major structural incompatibility was detected by the pre-execution evaluator."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "plan_09_meshless_rbf_collocation_rk4",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "No major structural incompatibility was detected by the pre-execution evaluator."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "plan_10_operator_splitting_fdm",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "No major structural incompatibility was detected by the pre-execution evaluator."
+    ],
+    "issues": []
+  }
+]

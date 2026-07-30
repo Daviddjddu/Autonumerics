@@ -1,0 +1,11 @@
+{
+  "best_plan_id": "plan_fd_rk4_medium",
+  "reasoning": "All plans use appropriate boundary conditions (periodic) and stable discretizations for the KdV equation. The explicit RK4 plan (plan_fd_rk4_medium) uses a sufficiently small time step (dt=0.001) to ensure stability for the explicit method with 4th-order finite differences, as indicated by the context and the plan's own notes. It achieves an l2_error of 0.0037, which is orders of magnitude lower than all other plans, while maintaining a reasonable runtime (0.073s). The next most accurate plan (plan_fd_cn_implicit_loworder) has a much higher l2_error (0.538), despite being slightly faster. All other plans have l2_error above 4.8. Thus, plan_fd_rk4_medium is vastly more accurate and still efficient, making it the clear best choice.",
+  "ranking": [
+    {"plan_id": "plan_fd_rk4_medium", "rank": 1},
+    {"plan_id": "plan_fd_cn_implicit_loworder", "rank": 2},
+    {"plan_id": "plan_fd_adi_implicit_medium", "rank": 3},
+    {"plan_id": "plan_fd_imex_rk4_medium", "rank": 4},
+    {"plan_id": "plan_fd_cn_implicit_highres", "rank": 5}
+  ]
+}

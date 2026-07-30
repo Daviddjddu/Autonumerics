@@ -1,0 +1,156 @@
+[
+  {
+    "plan_id": "plan_fd_rk4_200x200",
+    "description": "High-resolution finite difference with explicit classical RK4 time stepping on 200x200 grid, small dt for stability.",
+    "literature_reference": "Strikwerda (2004), standard Runge-Kutta time integration for nonstiff semi-discrete systems.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 200,
+      "Ny": 200,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "RK4",
+      "dt": 0.1,
+      "Nt": 40000,
+      "t_final": 4000.0,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {
+        "stability": "dt chosen to satisfy CFL for diffusion",
+        "notes": "Explicit method requires small dt for stability"
+      }
+    },
+    "_plan_evaluation": {
+      "plan_id": "plan_fd_rk4_200x200",
+      "verdict": "reject",
+      "total_score": 69.55,
+      "stability_score": 28,
+      "geometry_score": 100,
+      "resolution_score": 100,
+      "cost_score": 65,
+      "red_flags": [
+        "Explicit time stepping for diffusion-like dynamics is stability-restrictive.",
+        "Explicit diffusion proxy exceeds a conservative parabolic stability scale."
+      ],
+      "recommended_changes": [
+        "Use implicit, Crank-Nicolson, ADI, IMEX, or reduce dt substantially.",
+        "Reduce dt, use implicit/ADI/Crank-Nicolson, or use IMEX splitting.",
+        "Storing all time snapshots may be memory-heavy; prefer sparse snapshot storage."
+      ],
+      "reasoning_summary": "Storing all time snapshots may be memory-heavy; prefer sparse snapshot storage.",
+      "operator_compatibility_score": 100,
+      "stability_proxies": {
+        "diffusion_ratio_dt_k_d_over_dx2": 8000.0
+      }
+    },
+    "_llm_score": 70,
+    "_llm_score_rationale": "High spatial resolution and accuracy, but explicit RK4 is not well-suited for diffusion-dominated problems due to severe time step restrictions and flagged stability issues."
+  },
+  {
+    "plan_id": "plan_fd_rk3_150x150",
+    "description": "Finite difference 150x150 grid with explicit third-order Runge-Kutta time stepping, moderate dt for stability.",
+    "literature_reference": "Strikwerda (2004), standard Runge-Kutta time integration for nonstiff semi-discrete systems.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 150,
+      "Ny": 150,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "RK3 SSP",
+      "dt": 0.5,
+      "Nt": 8000,
+      "t_final": 4000.0,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "notes": "Strong stability preserving RK3 for better nonlinear stability"
+      }
+    },
+    "_plan_evaluation": {
+      "plan_id": "plan_fd_rk3_150x150",
+      "verdict": "reject",
+      "total_score": 69.55,
+      "stability_score": 28,
+      "geometry_score": 100,
+      "resolution_score": 100,
+      "cost_score": 65,
+      "red_flags": [
+        "Explicit time stepping for diffusion-like dynamics is stability-restrictive.",
+        "Explicit diffusion proxy exceeds a conservative parabolic stability scale."
+      ],
+      "recommended_changes": [
+        "Use implicit, Crank-Nicolson, ADI, IMEX, or reduce dt substantially.",
+        "Reduce dt, use implicit/ADI/Crank-Nicolson, or use IMEX splitting.",
+        "Storing all time snapshots may be memory-heavy; prefer sparse snapshot storage."
+      ],
+      "reasoning_summary": "Storing all time snapshots may be memory-heavy; prefer sparse snapshot storage.",
+      "operator_compatibility_score": 100,
+      "stability_proxies": {
+        "diffusion_ratio_dt_k_d_over_dx2": 22499.999999999996
+      }
+    },
+    "_llm_score": 70,
+    "_llm_score_rationale": "Good spatial resolution, but explicit RK3 is not recommended for diffusion-dominated systems due to stability and efficiency concerns, as flagged."
+  },
+  {
+    "plan_id": "plan_fd_rk2_80x80",
+    "description": "Coarse finite difference grid 80x80 with explicit RK2 time stepping, small dt for stability.",
+    "literature_reference": "Strikwerda (2004), standard Runge-Kutta time integration for nonstiff semi-discrete systems.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 80,
+      "Ny": 80,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "RK2",
+      "dt": 0.2,
+      "Nt": 20000,
+      "t_final": 4000.0,
+      "explicit_or_implicit": "explicit",
+      "order": 2,
+      "extra_parameters": {
+        "notes": "Lower order explicit method with stable dt"
+      }
+    },
+    "_plan_evaluation": {
+      "plan_id": "plan_fd_rk2_80x80",
+      "verdict": "reject",
+      "total_score": 69.55,
+      "stability_score": 28,
+      "geometry_score": 100,
+      "resolution_score": 100,
+      "cost_score": 65,
+      "red_flags": [
+        "Explicit time stepping for diffusion-like dynamics is stability-restrictive.",
+        "Explicit diffusion proxy exceeds a conservative parabolic stability scale."
+      ],
+      "recommended_changes": [
+        "Use implicit, Crank-Nicolson, ADI, IMEX, or reduce dt substantially.",
+        "Reduce dt, use implicit/ADI/Crank-Nicolson, or use IMEX splitting.",
+        "Storing all time snapshots may be memory-heavy; prefer sparse snapshot storage."
+      ],
+      "reasoning_summary": "Storing all time snapshots may be memory-heavy; prefer sparse snapshot storage.",
+      "operator_compatibility_score": 100,
+      "stability_proxies": {
+        "diffusion_ratio_dt_k_d_over_dx2": 2559.9999999999995
+      }
+    },
+    "_llm_score": 70,
+    "_llm_score_rationale": "Coarser grid and explicit RK2 are both limiting: stability is problematic for diffusion, and spatial resolution may be insufficient for detailed patterns."
+  }
+]

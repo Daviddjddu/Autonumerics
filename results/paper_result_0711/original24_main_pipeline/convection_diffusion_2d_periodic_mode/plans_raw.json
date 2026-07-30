@@ -1,0 +1,280 @@
+[
+  {
+    "plan_id": "plan_fd_explicit_rk4",
+    "description": "Explicit 4th-order Runge-Kutta with 2nd-order central finite differences on a moderate grid",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 64,
+      "Ny": 64,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "stencil": "central",
+        "periodic_bc": true
+      }
+    },
+    "time_stepping": {
+      "method": "RK4",
+      "dt": 0.001,
+      "Nt": 500,
+      "t_final": 0.5,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {
+        "cfl_estimate": "dt chosen to satisfy CFL for convection and diffusion"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_implicit_backward_euler",
+    "description": "Implicit backward Euler with 2nd-order central finite differences on a coarse grid",
+    "literature_reference": "Strikwerda (2004), implicit finite-difference schemes",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 32,
+      "Ny": 32,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "stencil": "central",
+        "periodic_bc": true
+      }
+    },
+    "time_stepping": {
+      "method": "backward_euler",
+      "dt": 0.01,
+      "Nt": 50,
+      "t_final": 0.5,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {
+        "linear_solver": "direct or iterative for periodic Laplacian"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_crank_nicolson",
+    "description": "Crank-Nicolson scheme with 2nd-order central finite differences on a medium grid",
+    "literature_reference": "Strikwerda (2004), Crank-Nicolson time discretization",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 64,
+      "Ny": 64,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "stencil": "central",
+        "periodic_bc": true
+      }
+    },
+    "time_stepping": {
+      "method": "crank_nicolson",
+      "dt": 0.005,
+      "Nt": 100,
+      "t_final": 0.5,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "linear_solver": "efficient solver for periodic elliptic operator"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_adi_method",
+    "description": "Alternating Direction Implicit (ADI) method with 2nd-order central finite differences on a medium grid",
+    "literature_reference": "Strikwerda (2004), implicit finite-difference schemes",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 64,
+      "Ny": 64,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "stencil": "central",
+        "periodic_bc": true
+      }
+    },
+    "time_stepping": {
+      "method": "ADI",
+      "dt": 0.01,
+      "Nt": 50,
+      "t_final": 0.5,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "split_direction": "x then y alternating",
+        "linear_solver": "tridiagonal solvers per direction"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_spectral_fourier_explicit_rk3",
+    "description": "Fourier spectral method in space with explicit 3rd-order Runge-Kutta time stepping",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "spectral",
+      "Nx": 64,
+      "Ny": 64,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "basis": "Fourier",
+        "periodic_bc": true,
+        "dealiasing": "2/3 rule"
+      }
+    },
+    "time_stepping": {
+      "method": "RK3",
+      "dt": 0.001,
+      "Nt": 500,
+      "t_final": 0.5,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "cfl_estimate": "dt chosen for stability with convection and diffusion"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_spectral_fourier_imex",
+    "description": "Fourier spectral spatial discretization with IMEX time stepping: explicit RK for convection, implicit for diffusion",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "spectral",
+      "Nx": 128,
+      "Ny": 128,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "basis": "Fourier",
+        "periodic_bc": true,
+        "dealiasing": "2/3 rule"
+      }
+    },
+    "time_stepping": {
+      "method": "IMEX RK",
+      "dt": 0.005,
+      "Nt": 100,
+      "t_final": 0.5,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 3,
+      "extra_parameters": {
+        "implicit_part": "diffusion",
+        "explicit_part": "convection"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fem_crank_nicolson",
+    "description": "Continuous Galerkin finite element method with Crank-Nicolson time stepping on uniform triangular mesh",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 32,
+      "Ny": 32,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "element_type": "P1 linear triangles",
+        "mesh_type": "uniform structured",
+        "periodic_bc": true
+      }
+    },
+    "time_stepping": {
+      "method": "crank_nicolson",
+      "dt": 0.01,
+      "Nt": 50,
+      "t_final": 0.5,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "linear_solver": "iterative solver with preconditioning"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fem_backward_euler",
+    "description": "Continuous Galerkin finite element method with backward Euler time stepping on coarse mesh",
+    "literature_reference": "Strikwerda (2004), implicit finite-difference schemes (conceptually similar)",
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 16,
+      "Ny": 16,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "element_type": "P1 linear triangles",
+        "mesh_type": "uniform structured",
+        "periodic_bc": true
+      }
+    },
+    "time_stepping": {
+      "method": "backward_euler",
+      "dt": 0.02,
+      "Nt": 25,
+      "t_final": 0.5,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {
+        "linear_solver": "direct or iterative"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fv_upwind_explicit_euler",
+    "description": "Finite volume method with first-order upwind for convection and central differences for diffusion, explicit Euler time stepping",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 64,
+      "Ny": 64,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "convection_scheme": "first-order upwind",
+        "diffusion_scheme": "central difference",
+        "periodic_bc": true
+      }
+    },
+    "time_stepping": {
+      "method": "forward_euler",
+      "dt": 0.0005,
+      "Nt": 1000,
+      "t_final": 0.5,
+      "explicit_or_implicit": "explicit",
+      "order": 1,
+      "extra_parameters": {
+        "cfl_estimate": "dt small due to explicit convection and diffusion"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fv_implicit_euler",
+    "description": "Finite volume method with first-order upwind convection and central diffusion, implicit Euler time stepping on coarse grid",
+    "literature_reference": "Strikwerda (2004), implicit finite-difference schemes (conceptually similar)",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 32,
+      "Ny": 32,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "convection_scheme": "first-order upwind",
+        "diffusion_scheme": "central difference",
+        "periodic_bc": true
+      }
+    },
+    "time_stepping": {
+      "method": "backward_euler",
+      "dt": 0.01,
+      "Nt": 50,
+      "t_final": 0.5,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {
+        "linear_solver": "iterative solver for FV discretization"
+      }
+    }
+  }
+]

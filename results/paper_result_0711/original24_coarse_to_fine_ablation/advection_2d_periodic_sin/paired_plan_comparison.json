@@ -1,0 +1,212 @@
+[
+  {
+    "problem_id": "advection_2d_periodic_sin",
+    "plan_id": "plan_01_fv_upwind_lowres",
+    "coarse_success": true,
+    "direct_success": true,
+    "coarse_rejected_before_dense": false,
+    "coarse_execution_stage_runtime_s": 0.01259613037109375,
+    "direct_execution_stage_runtime_s": 0.013020992279052734,
+    "runtime_delta_s_direct_minus_coarse": 0.0004248619079589844,
+    "runtime_reduction_percent_vs_direct": 3.2628996228073386,
+    "coarse_dense_attempted": true,
+    "direct_dense_attempted": true,
+    "coarse_total_coarse_attempts": 1,
+    "coarse_total_dense_attempts": 1,
+    "direct_total_dense_attempts": 1,
+    "coarse_metrics": {
+      "l2_error": 0.08826501692360415,
+      "max_error": 0.0880017735406301,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 0.01259613037109375,
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "direct_metrics": {
+      "l2_error": 0.08826501692360415,
+      "max_error": 0.0880017735406301,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 0.013020992279052734,
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "coarse_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 0.08826501692360415
+    },
+    "direct_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 0.08826501692360415
+    }
+  },
+  {
+    "problem_id": "advection_2d_periodic_sin",
+    "plan_id": "plan_02_fv_godunov_tvd_mediumres",
+    "coarse_success": true,
+    "direct_success": true,
+    "coarse_rejected_before_dense": false,
+    "coarse_execution_stage_runtime_s": 0.2941608428955078,
+    "direct_execution_stage_runtime_s": 0.2534458637237549,
+    "runtime_delta_s_direct_minus_coarse": -0.04071497917175293,
+    "runtime_reduction_percent_vs_direct": -16.06456644174336,
+    "coarse_dense_attempted": true,
+    "direct_dense_attempted": true,
+    "coarse_total_coarse_attempts": 1,
+    "coarse_total_dense_attempts": 1,
+    "direct_total_dense_attempts": 1,
+    "coarse_metrics": {
+      "l2_error": 147465811.56220663,
+      "max_error": 260184744.0334621,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 0.2941608428955078,
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "direct_metrics": {
+      "l2_error": 147465811.56220663,
+      "max_error": 260184744.0334621,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 0.2534458637237549,
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "coarse_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 147465811.56220663
+    },
+    "direct_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 147465811.56220663
+    }
+  },
+  {
+    "problem_id": "advection_2d_periodic_sin",
+    "plan_id": "plan_05_fv_weno_highres",
+    "coarse_success": false,
+    "direct_success": true,
+    "coarse_rejected_before_dense": true,
+    "coarse_execution_stage_runtime_s": 0.004897117614746094,
+    "direct_execution_stage_runtime_s": 154.27762818336487,
+    "runtime_delta_s_direct_minus_coarse": 154.27273106575012,
+    "runtime_reduction_percent_vs_direct": 99.9968257759259,
+    "coarse_dense_attempted": false,
+    "direct_dense_attempted": true,
+    "coarse_total_coarse_attempts": 0,
+    "coarse_total_dense_attempts": 0,
+    "direct_total_dense_attempts": 2,
+    "coarse_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": null,
+      "analytic_skipped": null,
+      "residual_note": null
+    },
+    "direct_metrics": {
+      "l2_error": 5.2549286777703984e-08,
+      "max_error": 6.3823103468863e-08,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 154.27762818336487,
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "coarse_primary_quality": {
+      "metric_name": null,
+      "metric_value": null
+    },
+    "direct_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 5.2549286777703984e-08
+    }
+  },
+  {
+    "problem_id": "advection_2d_periodic_sin",
+    "plan_id": "plan_06_fv_upwind_highres",
+    "coarse_success": true,
+    "direct_success": true,
+    "coarse_rejected_before_dense": false,
+    "coarse_execution_stage_runtime_s": 0.07899689674377441,
+    "direct_execution_stage_runtime_s": 0.06434297561645508,
+    "runtime_delta_s_direct_minus_coarse": -0.014653921127319336,
+    "runtime_reduction_percent_vs_direct": -22.774702268466026,
+    "coarse_dense_attempted": true,
+    "direct_dense_attempted": true,
+    "coarse_total_coarse_attempts": 1,
+    "coarse_total_dense_attempts": 1,
+    "direct_total_dense_attempts": 1,
+    "coarse_metrics": {
+      "l2_error": 46286631818.666245,
+      "max_error": 94618628267.37248,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 0.07899689674377441,
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "direct_metrics": {
+      "l2_error": 46286631818.666245,
+      "max_error": 94618628267.37248,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 0.06434297561645508,
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "coarse_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 46286631818.666245
+    },
+    "direct_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 46286631818.666245
+    }
+  },
+  {
+    "problem_id": "advection_2d_periodic_sin",
+    "plan_id": "plan_07_fv_godunov_tvd_lowres",
+    "coarse_success": true,
+    "direct_success": true,
+    "coarse_rejected_before_dense": false,
+    "coarse_execution_stage_runtime_s": 0.020938873291015625,
+    "direct_execution_stage_runtime_s": 44.14862608909607,
+    "runtime_delta_s_direct_minus_coarse": 44.127687215805054,
+    "runtime_reduction_percent_vs_direct": 99.95257185750523,
+    "coarse_dense_attempted": true,
+    "direct_dense_attempted": true,
+    "coarse_total_coarse_attempts": 1,
+    "coarse_total_dense_attempts": 1,
+    "direct_total_dense_attempts": 2,
+    "coarse_metrics": {
+      "l2_error": 1416.2429969463337,
+      "max_error": 5293.521303364315,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 0.020938873291015625,
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "direct_metrics": {
+      "l2_error": 0.01578837368607881,
+      "max_error": 0.03969792249160875,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 44.14862608909607,
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "coarse_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 1416.2429969463337
+    },
+    "direct_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 0.01578837368607881
+    }
+  }
+]

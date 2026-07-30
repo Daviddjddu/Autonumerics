@@ -1,0 +1,282 @@
+[
+  {
+    "plan_id": "plan_fd_cn_1000",
+    "description": "Finite difference spatial discretization with Crank-Nicolson implicit time stepping for stiff reaction-diffusion",
+    "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 1000,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_conditions": "homogeneous Neumann",
+        "grid_spacing": 0.001
+      }
+    },
+    "time_stepping": {
+      "method": "Crank-Nicolson",
+      "dt": 0.001,
+      "Nt": 200,
+      "t_final": 0.2,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "stability": "unconditionally stable for diffusion; suitable for stiff reaction term",
+        "output_dt": 0.001
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_backward_euler_500",
+    "description": "Finite difference with backward Euler implicit time stepping for robust stiff reaction-diffusion solution",
+    "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 500,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_conditions": "homogeneous Neumann",
+        "grid_spacing": 0.002
+      }
+    },
+    "time_stepping": {
+      "method": "Backward Euler",
+      "dt": 0.002,
+      "Nt": 100,
+      "t_final": 0.2,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {
+        "stability": "unconditionally stable; suitable for stiff reaction term",
+        "output_dt": 0.002
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_imex_rk_800",
+    "description": "Finite difference spatial discretization with IMEX Runge-Kutta: implicit diffusion, explicit reaction",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 800,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_conditions": "homogeneous Neumann",
+        "grid_spacing": 0.00125
+      }
+    },
+    "time_stepping": {
+      "method": "IMEX Runge-Kutta (2nd order)",
+      "dt": 0.0005,
+      "Nt": 400,
+      "t_final": 0.2,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 2,
+      "extra_parameters": {
+        "stability": "implicit diffusion for stiffness, explicit reaction for efficiency",
+        "output_dt": 0.0005
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_explicit_rk4_2000",
+    "description": "High-resolution finite difference with explicit classical RK4 time stepping (small dt for stability)",
+    "literature_reference": "Strikwerda (2004), standard Runge-Kutta time integration for nonstiff semi-discrete systems.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 2000,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_conditions": "homogeneous Neumann",
+        "grid_spacing": 0.0005
+      }
+    },
+    "time_stepping": {
+      "method": "Explicit RK4",
+      "dt": 1e-05,
+      "Nt": 20000,
+      "t_final": 0.2,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {
+        "stability": "dt chosen to satisfy diffusion CFL condition for stability",
+        "output_dt": 1e-05
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_semiimplicit_euler_600",
+    "description": "Finite difference with semi-implicit Euler: implicit diffusion, explicit reaction",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 600,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_conditions": "homogeneous Neumann",
+        "grid_spacing": 0.0016667
+      }
+    },
+    "time_stepping": {
+      "method": "Semi-implicit Euler",
+      "dt": 0.001,
+      "Nt": 200,
+      "t_final": 0.2,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 1,
+      "extra_parameters": {
+        "stability": "implicit diffusion for stiffness, explicit reaction",
+        "output_dt": 0.001
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_cn_high_order_400",
+    "description": "Finite difference with 4th order spatial discretization and Crank-Nicolson time stepping",
+    "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 400,
+      "Ny": null,
+      "Nz": null,
+      "order": 4,
+      "extra_parameters": {
+        "boundary_conditions": "homogeneous Neumann",
+        "grid_spacing": 0.0025
+      }
+    },
+    "time_stepping": {
+      "method": "Crank-Nicolson",
+      "dt": 0.0025,
+      "Nt": 80,
+      "t_final": 0.2,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "stability": "unconditionally stable; higher spatial accuracy",
+        "output_dt": 0.0025
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_backward_euler_lowres_250",
+    "description": "Low resolution finite difference with backward Euler implicit time stepping for quick approximate solution",
+    "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 250,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_conditions": "homogeneous Neumann",
+        "grid_spacing": 0.004
+      }
+    },
+    "time_stepping": {
+      "method": "Backward Euler",
+      "dt": 0.004,
+      "Nt": 50,
+      "t_final": 0.2,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {
+        "stability": "unconditionally stable; coarse grid for exploratory runs",
+        "output_dt": 0.004
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_explicit_rk3_1000",
+    "description": "Medium resolution finite difference with explicit 3rd order Runge-Kutta time stepping and small dt",
+    "literature_reference": "Strikwerda (2004), standard Runge-Kutta time integration for nonstiff semi-discrete systems.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 1000,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_conditions": "homogeneous Neumann",
+        "grid_spacing": 0.001
+      }
+    },
+    "time_stepping": {
+      "method": "Explicit RK3",
+      "dt": 5e-05,
+      "Nt": 4000,
+      "t_final": 0.2,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "stability": "dt chosen for diffusion CFL stability",
+        "output_dt": 5e-05
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_imex_rk3_1200",
+    "description": "Finite difference with IMEX 3rd order Runge-Kutta: implicit diffusion, explicit reaction, medium-high resolution",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 1200,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_conditions": "homogeneous Neumann",
+        "grid_spacing": 0.0008333
+      }
+    },
+    "time_stepping": {
+      "method": "IMEX RK3",
+      "dt": 0.00075,
+      "Nt": 267,
+      "t_final": 0.2,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 3,
+      "extra_parameters": {
+        "stability": "implicit diffusion for stiffness, explicit reaction",
+        "output_dt": 0.00075
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_semiimplicit_cn_700",
+    "description": "Finite difference with semi-implicit Crank-Nicolson: implicit diffusion, explicit reaction, moderate resolution",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 700,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_conditions": "homogeneous Neumann",
+        "grid_spacing": 0.0014286
+      }
+    },
+    "time_stepping": {
+      "method": "Semi-implicit Crank-Nicolson",
+      "dt": 0.001,
+      "Nt": 200,
+      "t_final": 0.2,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 2,
+      "extra_parameters": {
+        "stability": "implicit diffusion for stiffness, explicit reaction",
+        "output_dt": 0.001
+      }
+    }
+  }
+]

@@ -1,0 +1,292 @@
+[
+  {
+    "plan_id": "plan_03_spectral_fourier_explicit_rk4",
+    "plan": {
+      "plan_id": "plan_03_spectral_fourier_explicit_rk4",
+      "description": "Use Fourier spectral method in space exploiting periodic BCs with 64x64 modes and explicit classical Runge-Kutta 4th order time stepping for the 2D vorticity diffusion equation.",
+      "literature_reference": "Canuto, C., Hussaini, M. Y., Quarteroni, A., & Zang, T. A. (2006). Spectral Methods: Fundamentals in Single Domains. Springer.",
+      "spatial_discretization": {
+        "scheme": "spectral - Fourier",
+        "Nx": 64,
+        "Ny": 64,
+        "Nz": null,
+        "order": null,
+        "extra_parameters": {
+          "boundary_conditions": "periodic"
+        }
+      },
+      "time_stepping": {
+        "method": "Runge-Kutta 4",
+        "dt": 0.001,
+        "Nt": null,
+        "t_final": 0.5,
+        "explicit_or_implicit": "explicit",
+        "order": 4,
+        "extra_parameters": {}
+      },
+      "_llm_score": 92,
+      "_llm_score_rationale": "Fourier spectral methods are ideal for periodic, smooth problems and offer high spatial accuracy. RK4 is accurate but explicit, so dt is still limited by stability, though less so than Euler. Overall, this is highly suitable for the given PDE."
+    },
+    "metrics": {
+      "runtime_s": 69.62150192260742,
+      "l2_error": 1.0422028381710542e+59,
+      "max_error": 7.238678860853402e+57,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 3,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study/stability/ablation_2026-07-09_02-44-26/no_pipeline_stability/run_vorticity_2d_diffusion_mode_2026-07-09_05-05-41/code/plan_plan_03_spectral_fourier_explicit_rk4/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 3,
+    "total_dense_attempts": 3
+  },
+  {
+    "plan_id": "plan_04_spectral_fourier_implicit_euler",
+    "plan": {
+      "plan_id": "plan_04_spectral_fourier_implicit_euler",
+      "description": "Fourier spectral spatial discretization with 128x128 modes and implicit backward Euler time stepping for unconditional stability in the 2D vorticity diffusion problem with periodic BCs.",
+      "literature_reference": "Boyd, J. P. (2001). Chebyshev and Fourier Spectral Methods. Dover Publications.",
+      "spatial_discretization": {
+        "scheme": "spectral - Fourier",
+        "Nx": 128,
+        "Ny": 128,
+        "Nz": null,
+        "order": null,
+        "extra_parameters": {
+          "boundary_conditions": "periodic"
+        }
+      },
+      "time_stepping": {
+        "method": "backward Euler",
+        "dt": 0.01,
+        "Nt": null,
+        "t_final": 0.5,
+        "explicit_or_implicit": "implicit",
+        "order": 1,
+        "extra_parameters": {}
+      },
+      "_llm_score": 85,
+      "_llm_score_rationale": "Fourier spectral with implicit Euler is robust and allows large time steps, but backward Euler is only first-order in time. The high spatial resolution (128x128) increases cost but improves accuracy. Implementation is straightforward for linear diffusion."
+    },
+    "metrics": {
+      "runtime_s": 20.6175320148468,
+      "l2_error": 0.03869756759041798,
+      "max_error": 0.005375522963932455,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study/stability/ablation_2026-07-09_02-44-26/no_pipeline_stability/run_vorticity_2d_diffusion_mode_2026-07-09_05-05-41/code/plan_plan_04_spectral_fourier_implicit_euler/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1
+  },
+  {
+    "plan_id": "plan_08_fdm_fourth_order_implicit_bdf2",
+    "plan": {
+      "plan_id": "plan_08_fdm_fourth_order_implicit_bdf2",
+      "description": "Employ fourth-order finite difference spatial discretization with 64x64 grid and second-order backward differentiation formula (BDF2) implicit time stepping for the 2D vorticity diffusion with periodic BCs.",
+      "literature_reference": "Ascher, U. M., & Petzold, L. R. (1998). Computer Methods for Ordinary Differential Equations and Differential-Algebraic Equations. SIAM.",
+      "spatial_discretization": {
+        "scheme": "finite difference - compact fourth order",
+        "Nx": 64,
+        "Ny": 64,
+        "Nz": null,
+        "order": 4,
+        "extra_parameters": {
+          "boundary_conditions": "periodic"
+        }
+      },
+      "time_stepping": {
+        "method": "BDF2",
+        "dt": 0.005,
+        "Nt": null,
+        "t_final": 0.5,
+        "explicit_or_implicit": "implicit",
+        "order": 2,
+        "extra_parameters": {}
+      },
+      "_llm_score": 83,
+      "_llm_score_rationale": "Fourth-order FD with implicit BDF2 offers high spatial and temporal accuracy and good stability. This is a strong choice for diffusion with periodic BCs, though implementation is more complex than explicit methods."
+    },
+    "metrics": {
+      "runtime_s": 38.72631120681763,
+      "l2_error": 3.8024244817212496e-05,
+      "max_error": 5.281990934413727e-06,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study/stability/ablation_2026-07-09_02-44-26/no_pipeline_stability/run_vorticity_2d_diffusion_mode_2026-07-09_05-05-41/code/plan_plan_08_fdm_fourth_order_implicit_bdf2/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 2,
+    "total_dense_attempts": 1
+  },
+  {
+    "plan_id": "plan_02_fd_implicit_crank_nicolson",
+    "plan": {
+      "plan_id": "plan_02_fd_implicit_crank_nicolson",
+      "description": "Apply second-order central finite difference in space with 64x64 grid and Crank-Nicolson implicit time stepping for stability and second-order accuracy in time for the 2D vorticity diffusion problem with periodic BCs.",
+      "literature_reference": "Crank, J., & Nicolson, P. (1996). A practical method for numerical evaluation of solutions of partial differential equations of the heat-conduction type. Advances in Computational Mathematics.",
+      "spatial_discretization": {
+        "scheme": "finite difference - central difference",
+        "Nx": 64,
+        "Ny": 64,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "boundary_conditions": "periodic"
+        }
+      },
+      "time_stepping": {
+        "method": "Crank-Nicolson",
+        "dt": 0.005,
+        "Nt": null,
+        "t_final": 0.5,
+        "explicit_or_implicit": "implicit",
+        "order": 2,
+        "extra_parameters": {}
+      },
+      "_llm_score": 80,
+      "_llm_score_rationale": "Crank-Nicolson is unconditionally stable and second-order accurate in time, paired with a standard second-order FD scheme. This is efficient and robust for diffusion, though not as accurate as spectral methods for smooth periodic problems."
+    },
+    "metrics": {
+      "runtime_s": 15.081693887710571,
+      "l2_error": 1.525116370093568e-05,
+      "max_error": 2.1185564315351346e-06,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study/stability/ablation_2026-07-09_02-44-26/no_pipeline_stability/run_vorticity_2d_diffusion_mode_2026-07-09_05-05-41/code/plan_plan_02_fd_implicit_crank_nicolson/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1
+  },
+  {
+    "plan_id": "plan_07_fdm_fourth_order_explicit_rk3",
+    "plan": {
+      "plan_id": "plan_07_fdm_fourth_order_explicit_rk3",
+      "description": "Use fourth-order finite difference scheme in space with 64x64 grid points and explicit third-order Runge-Kutta time stepping for the 2D vorticity diffusion with periodic BCs.",
+      "literature_reference": "Lele, S. K. (1992). Compact finite difference schemes with spectral-like resolution. Journal of Computational Physics.",
+      "spatial_discretization": {
+        "scheme": "finite difference - compact fourth order",
+        "Nx": 64,
+        "Ny": 64,
+        "Nz": null,
+        "order": 4,
+        "extra_parameters": {
+          "boundary_conditions": "periodic"
+        }
+      },
+      "time_stepping": {
+        "method": "Runge-Kutta 3",
+        "dt": 0.0005,
+        "Nt": null,
+        "t_final": 0.5,
+        "explicit_or_implicit": "explicit",
+        "order": 3,
+        "extra_parameters": {}
+      },
+      "_llm_score": 78,
+      "_llm_score_rationale": "Fourth-order compact FD with explicit RK3 is accurate and efficient for periodic problems, but explicit time stepping still imposes a small dt. Implementation is more complex than standard FD but manageable."
+    },
+    "metrics": {
+      "runtime_s": 14.522980213165283,
+      "l2_error": 2.035065177463477e-06,
+      "max_error": 2.8269320986873403e-07,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study/stability/ablation_2026-07-09_02-44-26/no_pipeline_stability/run_vorticity_2d_diffusion_mode_2026-07-09_05-05-41/code/plan_plan_07_fdm_fourth_order_explicit_rk3/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1
+  }
+]

@@ -1,0 +1,38 @@
+{
+  "id": "biharmonic_2d_dirichlet_sin_sin",
+  "family": "biharmonic",
+  "dimension": 2,
+  "order": 4,
+  "time_dependent": false,
+  "linear": true,
+  "stiff": false,
+  "parameters": {},
+  "domain": {
+    "x": [
+      0.0,
+      1.0
+    ],
+    "y": [
+      0.0,
+      1.0
+    ]
+  },
+  "boundary_conditions": {
+    "type": "clamped",
+    "value": {
+      "u": 0.0,
+      "du_dn": 0.0
+    }
+  },
+  "forcing": {
+    "g_expression": "(2*pi^2)^2 * sin(pi*x) * sin(pi*y)"
+  },
+  "analytic_solution": {
+    "expression": "sin(pi*x) * sin(pi*y)",
+    "space_variables": [
+      "x",
+      "y"
+    ]
+  },
+  "description": "Solve the steady 2D biharmonic equation\n    Δ^2 u = g on [0,1]×[0,1] with clamped (Dirichlet + normal-derivative) boundary conditions:\n    u=0 and ∂u/∂n=0 on ∂Ω.\n    Use the manufactured solution u(x,y)=sin(πx)sin(πy), which implies\n    g(x,y)=(2π^2)^2 sin(πx)sin(πy)."
+}

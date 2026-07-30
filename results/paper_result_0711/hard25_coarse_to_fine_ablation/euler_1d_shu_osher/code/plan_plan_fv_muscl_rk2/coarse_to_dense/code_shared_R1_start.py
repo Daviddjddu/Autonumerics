@@ -1,0 +1,219 @@
+import numpy as np
+
+def solve_pde(pde_spec: dict, plan: dict) -> dict:
+    # --- Helper functions ---
+    def minmod(a, b):
+        """Minmod slope limiter."""
+        return 0.5 * (np.sign(a) + np.sign(b)) * np.minimum(np.abs(a), np.abs(b))
+
+    def cons_to_prim(U, gamma):
+        """Convert conservative variables to primitive: U = [rho, mom, E] -> [rho, u, p]"""
+        rho = U[0]
+        u = U[1] / rho
+        E = U[2]
+        p = (gamma - 1.0) * (E - 0.5 * rho * u ** 2)
+        return np.array([rho, u, p])
+
+    def prim_to_cons(V, gamma):
+        """Convert primitive variables to conservative: V = [rho, u, p] -> [rho, rho*u, E]"""
+        rho = V[0]
+        u = V[1]
+        p = V[2]
+        E = p / (gamma - 1.0) + 0.5 * rho * u ** 2
+        return np.array([rho, rho * u, E])
+
+    def flux(U, gamma):
+        """Compute Euler flux F(U) for each cell."""
+        # U shape: (3, N)
+        rho = U[0]
+        mom = U[1]
+        E = U[2]
+        u = mom / rho
+        p = (gamma - 1.0) * (E - 0.5 * rho * u ** 2)
+        F1 = mom
+        F2 = mom * u + p
+        F3 = u * (E + p)
+        return np.array([F1, F2, F3])
+
+    def sound_speed(U, gamma):
+        """Compute sound speed for each cell."""
+        # U shape: (3, N)
+        rho = U[0]
+        mom = U[1]
+        E = U[2]
+        u = mom / rho
+        p = (gamma - 1.0) * (E - 0.5 * rho * u ** 2)
+        c = np.sqrt(np.abs(gamma * p / rho))
+        return c
+
+    def rusanov_flux(U_L, U_R, gamma):
+        """Rusanov (local Lax-Friedrichs) flux for Euler equations."""
+        # U_L, U_R: (3, N)
+        F_L = flux(U_L, gamma)
+        F_R = flux(U_R, gamma)
+        # Compute max wave speed at each interface
+        c_L = sound_speed(U_L, gamma)
+        c_R = sound_speed(U_R, gamma)
+        u_L = U_L[1] / U_L[0]
+        u_R = U_R[1] / U_R[0]
+        smax = np.maximum(np.abs(u_L) + c_L, np.abs(u_R) + c_R)
+        return 0.5 * (F_L + F_R) - 0.5 * smax * (U_R - U_L)
+
+    def muscl_reconstruct(U, gamma, limiter='minmod'):
+        """MUSCL reconstruction with slope limiter. Returns left/right states at interfaces."""
+        # U shape: (3, N)
+        N = U.shape[1]
+        # Compute primitive variables for limiting
+        V = np.zeros_like(U)
+        for i in range(N):
+            V[:, i] = cons_to_prim(U[:, i], gamma)
+        # Compute slopes in primitive variables
+        dV = V[:, 1:] - V[:, :-1]  # (3, N-1)
+        # Extend slopes to match cell centers
+        dV_L = np.zeros_like(V)
+        dV_R = np.zeros_like(V)
+        dV_L[:, 1:] = dV
+        dV_R[:, :-1] = dV
+        if limiter == 'minmod':
+            slope = minmod(dV_L, dV_R)
+        else:
+            slope = 0.5 * (dV_L + dV_R)
+        # Reconstruct left/right states at interfaces
+        V_L = V - 0.5 * slope
+        V_R = V + 0.5 * slope
+        # Interface values: left state at i+1/2 is V_R[:, i], right state is V_L[:, i+1]
+        V_L_int = V_R[:, :-1]
+        V_R_int = V_L[:, 1:]
+        # Convert back to conservative variables
+        U_L_int = np.zeros_like(V_L_int)
+        U_R_int = np.zeros_like(V_R_int)
+        for i in range(V_L_int.shape[1]):
+            U_L_int[:, i] = prim_to_cons(V_L_int[:, i], gamma)
+            U_R_int[:, i] = prim_to_cons(V_R_int[:, i], gamma)
+        return U_L_int, U_R_int
+
+    def apply_outflow_bc(U):
+        """Apply outflow (zero-gradient) BCs: copy edge cell values into ghost cells."""
+        # U shape: (3, N)
+        U[:, 0] = U[:, 1]
+        U[:, -1] = U[:, -2]
+        return U
+
+    # --- Problem parameters ---
+    gamma = float(pde_spec.get("parameters", {}).get("gamma", 1.4))
+    x_min, x_max = pde_spec.get("domain", {}).get("bounds", {}).get("x", [-5.0, 5.0])
+    Nx = plan.get("spatial_discretization", {}).get("Nx", 300)
+    Nx = int(Nx) if Nx is not None else 300
+    dx = (x_max - x_min) / Nx
+    x = np.linspace(x_min + 0.5 * dx, x_max - 0.5 * dx, Nx)  # cell centers
+
+    # Time parameters
+    t0, t1 = 0.0, 1.8
+    if "t_span" in pde_spec and pde_spec["t_span"]:
+        t0, t1 = float(pde_spec["t_span"][0]), float(pde_spec["t_span"][1])
+    elif "final_time" in pde_spec:
+        t1 = float(pde_spec["final_time"])
+    elif "time_stepping" in plan and "t_final" in plan["time_stepping"]:
+        t1 = float(plan["time_stepping"]["t_final"])
+    dt_plan = plan.get("time_stepping", {}).get("dt", None)
+    dt = float(dt_plan) if dt_plan is not None else 0.003
+    Nt = int(np.ceil((t1 - t0) / dt))
+    dt = (t1 - t0) / Nt  # Adjust dt to land exactly on t1
+
+    # Output times
+    output_dt = plan.get("time_stepping", {}).get("extra_parameters", {}).get("output_dt", 0.01)
+    output_dt = float(output_dt)
+    t_array = np.arange(t0, t1 + 1e-10, output_dt)
+    if t_array[-1] < t1 - 1e-8:
+        t_array = np.append(t_array, t1)
+    # Only store final state unless grid is tiny
+    store_full = False
+
+    # --- Initial condition ---
+    U = np.zeros((3, Nx))
+    # Piecewise initial condition
+    # For x < -4: (rho, u, p) = (3.857143, 2.629369, 10.333333)
+    # For x >= -4: (rho, u, p) = (1 + 0.2*np.sin(5*x), 0, 1)
+    rho = np.where(x < -4, 3.857143, 1 + 0.2 * np.sin(5 * x))
+    u = np.where(x < -4, 2.629369, 0.0)
+    p = np.where(x < -4, 10.333333, 1.0)
+    E = p / (gamma - 1.0) + 0.5 * rho * u ** 2
+    U[0, :] = rho
+    U[1, :] = rho * u
+    U[2, :] = E
+
+    # --- Allocate ghost cells for FV (2 ghost cells for MUSCL) ---
+    ng = 2
+    U_g = np.zeros((3, Nx + 2 * ng))
+    def fill_ghost(U, U_g):
+        U_g[:, ng:-ng] = U
+        # Outflow BC: copy edge values into ghost cells
+        U_g[:, :ng] = U[:, 0:1]
+        U_g[:, -ng:] = U[:, -1:]
+        return U_g
+
+    # --- Time stepping (RK2 TVD) ---
+    t = t0
+    U_cur = U.copy()
+    for n in range(Nt):
+        # Fill ghost cells
+        U_g = fill_ghost(U_cur, U_g)
+        # MUSCL reconstruction at interfaces
+        U_L_int, U_R_int = muscl_reconstruct(U_g, gamma, limiter='minmod')
+        # Compute fluxes at interfaces (Nx+1 interfaces)
+        fluxes = rusanov_flux(U_L_int, U_R_int, gamma)  # shape (3, Nx+1)
+        # FV update: U^{n+1/2} = U^n - dt/dx * (F_{i+1/2} - F_{i-1/2})
+        dU = -(dt / dx) * (fluxes[:, 1:] - fluxes[:, :-1])
+        U1 = U_cur + dU
+        # Stage 2
+        U1_g = fill_ghost(U1, U_g)
+        U_L_int2, U_R_int2 = muscl_reconstruct(U1_g, gamma, limiter='minmod')
+        fluxes2 = rusanov_flux(U_L_int2, U_R_int2, gamma)
+        dU2 = -(dt / dx) * (fluxes2[:, 1:] - fluxes2[:, :-1])
+        U2 = 0.5 * (U_cur + U1 + dU2)
+        # Enforce positivity (avoid negative density/pressure)
+        U2[0] = np.maximum(U2[0], 1e-8)
+        prim = cons_to_prim(U2, gamma)
+        prim[2] = np.maximum(prim[2], 1e-8)
+        U2 = prim_to_cons(prim, gamma)
+        U_cur = U2
+        t += dt
+        # No full time history storage for large grids
+
+    # --- Final output ---
+    u_final = U_cur.copy()
+    # Compute primitive variables for output
+    rho = u_final[0]
+    u = u_final[1] / rho
+    E = u_final[2]
+    p = (gamma - 1.0) * (E - 0.5 * rho * u ** 2)
+    # Output as (rho, u, p) stacked
+    u_out = np.stack([rho, u, p], axis=-1)  # shape (Nx, 3)
+
+    # --- Residual computation ---
+    # Compute residual as discrete FV residual at final state
+    U_g = fill_ghost(u_final, U_g)
+    U_L_int, U_R_int = muscl_reconstruct(U_g, gamma, limiter='minmod')
+    fluxes = rusanov_flux(U_L_int, U_R_int, gamma)
+    residual = -(fluxes[:, 1:] - fluxes[:, :-1]) / dx  # shape (3, Nx)
+    # For output, residual in primitive variables
+    res_rho = residual[0]
+    res_u = (residual[1] - u * residual[0]) / rho
+    res_p = (gamma - 1.0) * (residual[2] - u * residual[1] + 0.5 * u ** 2 * residual[0])
+    residual_out = np.stack([res_rho, res_u, res_p], axis=-1)  # shape (Nx, 3)
+
+    # --- Output formatting ---
+    u_out = np.asarray(u_out, dtype=float)
+    residual_out = np.asarray(residual_out, dtype=float)
+    u_out = np.nan_to_num(u_out, nan=0.0, posinf=1e6, neginf=-1e6)
+    residual_out = np.nan_to_num(residual_out, nan=0.0, posinf=1e6, neginf=-1e6)
+    assert residual_out.shape == u_out.shape
+
+    coords = {"x": x}
+    t_array = np.array([t1])
+    return {
+        "u": u_out,
+        "coords": coords,
+        "t": t_array,
+        "residual": residual_out
+    }

@@ -1,0 +1,52 @@
+[
+  {
+    "plan_id": "plan_1_finite_difference_explicit",
+    "score": 60,
+    "rationale": "Explicit Euler is simple and easy to implement, but for the stiff Allen–Cahn equation with small eps, it requires extremely small time steps for stability, making it computationally expensive and potentially inaccurate for reasonable dt."
+  },
+  {
+    "plan_id": "plan_2_finite_difference_implicit",
+    "score": 78,
+    "rationale": "Implicit backward Euler is stable for stiff problems and straightforward to implement, though only first-order accurate in time. The plan uses a reasonable grid and time step for this equation."
+  },
+  {
+    "plan_id": "plan_3_finite_difference_crank_nicolson",
+    "score": 85,
+    "rationale": "Crank-Nicolson is unconditionally stable and second-order accurate in time, making it well-suited for the Allen–Cahn equation. The use of an iterative solver is appropriate for the moderate grid size."
+  },
+  {
+    "plan_id": "plan_4_finite_element_backward_euler",
+    "score": 80,
+    "rationale": "Finite elements handle Dirichlet boundaries naturally and allow mesh flexibility. Backward Euler is robust for stiff problems, though only first-order in time. Nx=80 is reasonable for 1D."
+  },
+  {
+    "plan_id": "plan_5_finite_element_crank_nicolson",
+    "score": 87,
+    "rationale": "Combines the flexibility of finite elements with the accuracy of Crank-Nicolson. Nx=120 provides good spatial resolution, and the method is suitable for stiff, nonlinear problems."
+  },
+  {
+    "plan_id": "plan_6_spectral_chebyshev_backward_euler",
+    "score": 90,
+    "rationale": "Spectral Chebyshev methods offer high spatial accuracy for smooth solutions like tanh profiles. Backward Euler ensures stability for stiffness. Nx=64 is sufficient for spectral accuracy in 1D."
+  },
+  {
+    "plan_id": "plan_7_spectral_fourier_explicit_rk4",
+    "score": 65,
+    "rationale": "Fourier spectral methods are highly accurate, but the domain is not periodic, so boundary treatment is awkward. Explicit RK4 is not ideal for stiffness, requiring tiny time steps."
+  },
+  {
+    "plan_id": "plan_8_operator_splitting_implicit_explicit",
+    "score": 82,
+    "rationale": "Operator splitting is efficient for reaction-diffusion equations, allowing larger time steps for the stiff diffusion term. The plan balances stability and efficiency, though splitting error is a consideration."
+  },
+  {
+    "plan_id": "plan_9_discontinuous_galerkin_implicit",
+    "score": 83,
+    "rationale": "Discontinuous Galerkin methods are excellent for sharp interfaces and allow high-order accuracy. Implicit time stepping is robust for stiffness, but implementation is more complex."
+  },
+  {
+    "plan_id": "plan_10_finite_volume_implicit",
+    "score": 77,
+    "rationale": "Finite volume methods are conservative and robust, with implicit time stepping ensuring stability. The approach is less accurate than spectral or high-order FEM for smooth solutions, but reliable."
+  }
+]

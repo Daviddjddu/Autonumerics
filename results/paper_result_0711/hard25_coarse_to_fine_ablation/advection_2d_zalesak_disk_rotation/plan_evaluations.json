@@ -1,0 +1,155 @@
+[
+  {
+    "plan_id": "plan_01_fv_upwind_lowres",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "The spatial discretization is compatible with transport/shock-capturing needs.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {
+      "transport_cfl_dt_a_over_dx": 0.32
+    }
+  },
+  {
+    "plan_id": "plan_02_fv_godunov_tvd_moderate",
+    "verdict": "accept_with_modification",
+    "total_score": 97.3,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 82,
+    "red_flags": [],
+    "recommended_changes": [
+      "Time-history storage may be expensive; consider saving only diagnostics/final state."
+    ],
+    "reasoning_summary": "Time-history storage may be expensive; consider saving only diagnostics/final state. The spatial discretization is compatible with transport/shock-capturing needs.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {
+      "transport_cfl_dt_a_over_dx": 0.32
+    }
+  },
+  {
+    "plan_id": "plan_03_fv_weno_highres",
+    "verdict": "accept_with_modification",
+    "total_score": 94.75,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 65,
+    "red_flags": [],
+    "recommended_changes": [
+      "Storing all time snapshots may be memory-heavy; prefer sparse snapshot storage."
+    ],
+    "reasoning_summary": "Storing all time snapshots may be memory-heavy; prefer sparse snapshot storage. The spatial discretization is compatible with transport/shock-capturing needs.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {
+      "transport_cfl_dt_a_over_dx": 0.32
+    }
+  },
+  {
+    "plan_id": "plan_04_fd_upwind_explicit_ssprk",
+    "verdict": "accept_with_modification",
+    "total_score": 80.55,
+    "stability_score": 75,
+    "geometry_score": 65,
+    "resolution_score": 100,
+    "cost_score": 82,
+    "red_flags": [
+      "Transport-like PDE lacks a clearly upwind/conservative/shock-capturing discretization.",
+      "Curved or irregular domain may not be well represented by a plain Cartesian discretization."
+    ],
+    "recommended_changes": [
+      "Use upwind finite volume, TVD, WENO, Godunov, or a limiter-based method.",
+      "Use FEM, finite volume on a fitted mesh, immersed boundary, or mapped coordinates.",
+      "Time-history storage may be expensive; consider saving only diagnostics/final state."
+    ],
+    "reasoning_summary": "Time-history storage may be expensive; consider saving only diagnostics/final state.",
+    "operator_compatibility_score": 90,
+    "stability_proxies": {
+      "transport_cfl_dt_a_over_dx": 0.32
+    }
+  },
+  {
+    "plan_id": "plan_05_fd_lax_wendroff",
+    "verdict": "accept_with_modification",
+    "total_score": 80.55,
+    "stability_score": 75,
+    "geometry_score": 65,
+    "resolution_score": 100,
+    "cost_score": 82,
+    "red_flags": [
+      "Transport-like PDE lacks a clearly upwind/conservative/shock-capturing discretization.",
+      "Curved or irregular domain may not be well represented by a plain Cartesian discretization."
+    ],
+    "recommended_changes": [
+      "Use upwind finite volume, TVD, WENO, Godunov, or a limiter-based method.",
+      "Use FEM, finite volume on a fitted mesh, immersed boundary, or mapped coordinates.",
+      "Time-history storage may be expensive; consider saving only diagnostics/final state."
+    ],
+    "reasoning_summary": "Time-history storage may be expensive; consider saving only diagnostics/final state.",
+    "operator_compatibility_score": 90,
+    "stability_proxies": {
+      "transport_cfl_dt_a_over_dx": 0.192
+    }
+  },
+  {
+    "plan_id": "plan_06_spectral_fourier_pseudo",
+    "verdict": "accept_with_modification",
+    "total_score": 78.0,
+    "stability_score": 75,
+    "geometry_score": 65,
+    "resolution_score": 100,
+    "cost_score": 65,
+    "red_flags": [
+      "Transport-like PDE lacks a clearly upwind/conservative/shock-capturing discretization.",
+      "Curved or irregular domain may not be well represented by a plain Cartesian discretization."
+    ],
+    "recommended_changes": [
+      "Use upwind finite volume, TVD, WENO, Godunov, or a limiter-based method.",
+      "Use FEM, finite volume on a fitted mesh, immersed boundary, or mapped coordinates.",
+      "Storing all time snapshots may be memory-heavy; prefer sparse snapshot storage."
+    ],
+    "reasoning_summary": "Storing all time snapshots may be memory-heavy; prefer sparse snapshot storage.",
+    "operator_compatibility_score": 90,
+    "stability_proxies": {
+      "transport_cfl_dt_a_over_dx": 0.128
+    }
+  },
+  {
+    "plan_id": "plan_07_fem_linear_upwind",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  {
+    "plan_id": "plan_09_fv_central_scheme_lax_friedrichs",
+    "verdict": "accept_with_modification",
+    "total_score": 97.3,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 82,
+    "red_flags": [],
+    "recommended_changes": [
+      "Time-history storage may be expensive; consider saving only diagnostics/final state."
+    ],
+    "reasoning_summary": "Time-history storage may be expensive; consider saving only diagnostics/final state. The spatial discretization is compatible with transport/shock-capturing needs.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {
+      "transport_cfl_dt_a_over_dx": 0.256
+    }
+  }
+]

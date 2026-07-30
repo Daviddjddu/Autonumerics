@@ -1,0 +1,31 @@
+[
+  {
+    "plan_id": "plan_10_fvm_kurg_petrov_galerkin",
+    "description": "Use the Kurganov-Tadmor central scheme (a non-oscillatory central scheme) for spatial discretization with second-order accuracy. Time stepping with second-order SSP Runge-Kutta. 200 uniform cells, final time 0.4.",
+    "literature_reference": "Kurganov, A., & Tadmor, E. (2000). New high-resolution central schemes for nonlinear conservation laws and convection–diffusion equations. Journal of Computational Physics.",
+    "spatial_discretization": {
+      "scheme": "finite_volume_central_scheme",
+      "Nx": 200,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "scheme_name": "Kurganov-Tadmor",
+        "mesh_type": "uniform"
+      }
+    },
+    "time_stepping": {
+      "method": "ssp_runge_kutta_2",
+      "dt": 0.001,
+      "Nt": null,
+      "t_final": 0.4,
+      "explicit_or_implicit": "explicit",
+      "order": 2,
+      "extra_parameters": {
+        "CFL": 0.9
+      }
+    },
+    "_llm_score": 83,
+    "_llm_score_rationale": "The Kurganov-Tadmor central scheme is non-oscillatory and second-order accurate, making it a good compromise between accuracy and simplicity. It is less accurate than WENO or DG but more accurate than first-order methods."
+  }
+]

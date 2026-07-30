@@ -1,0 +1,297 @@
+[
+  {
+    "plan_id": "plan_01_fd_rk4_spectral_spatial",
+    "description": "Fourier spectral method in space with classical explicit 4th-order Runge-Kutta time stepping for Maxwell equations with periodic BCs.",
+    "literature_reference": "Trefethen, L. N. (2000). Spectral Methods in MATLAB.",
+    "spatial_discretization": {
+      "scheme": "spectral",
+      "Nx": 64,
+      "Ny": 64,
+      "Nz": 64,
+      "order": null,
+      "extra_parameters": {
+        "basis": "Fourier",
+        "domain": [
+          [
+            0,
+            6.283185307179586
+          ],
+          [
+            0,
+            6.283185307179586
+          ],
+          [
+            0,
+            6.283185307179586
+          ]
+        ],
+        "periodic": true
+      }
+    },
+    "time_stepping": {
+      "method": "RK4",
+      "dt": 0.01,
+      "Nt": 100,
+      "t_final": 1.0,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {
+        "CFL_condition": "dt chosen to satisfy CFL for wave speed c=1 with spectral spatial resolution"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_02_fd_central_diff_rk3",
+    "description": "3D finite difference with 2nd-order central differences for curl operators and explicit 3rd-order Runge-Kutta time stepping.",
+    "literature_reference": "Strikwerda, J. C. (2004). Finite Difference Schemes and Partial Differential Equations.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 64,
+      "Ny": 64,
+      "Nz": 64,
+      "order": 2,
+      "extra_parameters": {
+        "stencil": "central",
+        "periodic": true
+      }
+    },
+    "time_stepping": {
+      "method": "RK3",
+      "dt": 0.005,
+      "Nt": 200,
+      "t_final": 1.0,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL_condition": "dt chosen conservatively for stability with explicit RK3"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_03_fd_upwind_runge_kutta_2nd_order",
+    "description": "Finite difference with 1st-order upwind scheme for curl terms and explicit 2nd-order Runge-Kutta time stepping for enhanced stability.",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 48,
+      "Ny": 48,
+      "Nz": 48,
+      "order": 1,
+      "extra_parameters": {
+        "stencil": "upwind",
+        "periodic": true
+      }
+    },
+    "time_stepping": {
+      "method": "RK2",
+      "dt": 0.003,
+      "Nt": 333,
+      "t_final": 1.0,
+      "explicit_or_implicit": "explicit",
+      "order": 2,
+      "extra_parameters": {
+        "CFL_condition": "dt chosen for stability with first-order upwind spatial discretization"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_04_fd_central_diff_imex_euler",
+    "description": "Finite difference 2nd-order central differences with IMEX Euler time stepping treating curl terms explicitly and divergence cleaning implicitly.",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 48,
+      "Ny": 48,
+      "Nz": 48,
+      "order": 2,
+      "extra_parameters": {
+        "stencil": "central",
+        "periodic": true
+      }
+    },
+    "time_stepping": {
+      "method": "IMEX Euler",
+      "dt": 0.01,
+      "Nt": 100,
+      "t_final": 1.0,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 1,
+      "extra_parameters": {
+        "implicit_part": "divergence cleaning",
+        "explicit_part": "curl terms"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_05_fem_crank_nicolson",
+    "description": "Low-order finite element method with Crank-Nicolson implicit time stepping for stable and accurate Maxwell solution with periodic BCs.",
+    "literature_reference": "Brenner, S. C. & Scott, L. R. (2008). The Mathematical Theory of Finite Element Methods.",
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 20,
+      "Ny": 20,
+      "Nz": 20,
+      "order": 1,
+      "extra_parameters": {
+        "element_type": "tetrahedral",
+        "periodic": true
+      }
+    },
+    "time_stepping": {
+      "method": "Crank-Nicolson",
+      "dt": 0.02,
+      "Nt": 50,
+      "t_final": 1.0,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_06_fem_backward_euler",
+    "description": "Finite element discretization with backward Euler implicit time stepping for robust stable integration of Maxwell system with periodic BCs.",
+    "literature_reference": "Brenner, S. C. & Scott, L. R. (2008). The Mathematical Theory of Finite Element Methods.",
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 16,
+      "Ny": 16,
+      "Nz": 16,
+      "order": 1,
+      "extra_parameters": {
+        "element_type": "tetrahedral",
+        "periodic": true
+      }
+    },
+    "time_stepping": {
+      "method": "Backward Euler",
+      "dt": 0.05,
+      "Nt": 20,
+      "t_final": 1.0,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_07_fd_spectral_element_rk4",
+    "description": "Spectral element method combining high-order polynomial basis with explicit RK4 time stepping for Maxwell equations with periodic BCs.",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "spectral",
+      "Nx": 32,
+      "Ny": 32,
+      "Nz": 32,
+      "order": 6,
+      "extra_parameters": {
+        "method": "spectral_element",
+        "periodic": true,
+        "domain": [
+          [
+            0,
+            6.283185307179586
+          ],
+          [
+            0,
+            6.283185307179586
+          ],
+          [
+            0,
+            6.283185307179586
+          ]
+        ]
+      }
+    },
+    "time_stepping": {
+      "method": "RK4",
+      "dt": 0.008,
+      "Nt": 125,
+      "t_final": 1.0,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {
+        "CFL_condition": "dt chosen for stability with spectral element spatial discretization"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_08_fd_central_diff_rk4_high_res",
+    "description": "High-resolution finite difference 2nd-order central differences with explicit RK4 time stepping for accurate Maxwell solution with periodic BCs.",
+    "literature_reference": "Strikwerda, J. C. (2004). Finite Difference Schemes and Partial Differential Equations.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 128,
+      "Ny": 128,
+      "Nz": 128,
+      "order": 2,
+      "extra_parameters": {
+        "stencil": "central",
+        "periodic": true
+      }
+    },
+    "time_stepping": {
+      "method": "RK4",
+      "dt": 0.004,
+      "Nt": 250,
+      "t_final": 1.0,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {
+        "CFL_condition": "dt chosen conservatively for stability at high spatial resolution"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_09_fd_upwind_rk3_low_res",
+    "description": "Low-resolution finite difference with 1st-order upwind scheme and explicit RK3 time stepping for fast approximate Maxwell solution with periodic BCs.",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 32,
+      "Ny": 32,
+      "Nz": 32,
+      "order": 1,
+      "extra_parameters": {
+        "stencil": "upwind",
+        "periodic": true
+      }
+    },
+    "time_stepping": {
+      "method": "RK3",
+      "dt": 0.006,
+      "Nt": 167,
+      "t_final": 1.0,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL_condition": "dt chosen for stability with low-res upwind scheme"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_10_fd_central_diff_rk2_medium_res",
+    "description": "Medium-resolution finite difference 2nd-order central differences with explicit RK2 time stepping for balanced accuracy and efficiency.",
+    "literature_reference": "Strikwerda, J. C. (2004). Finite Difference Schemes and Partial Differential Equations.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 48,
+      "Ny": 48,
+      "Nz": 48,
+      "order": 2,
+      "extra_parameters": {
+        "stencil": "central",
+        "periodic": true
+      }
+    },
+    "time_stepping": {
+      "method": "RK2",
+      "dt": 0.007,
+      "Nt": 143,
+      "t_final": 1.0,
+      "explicit_or_implicit": "explicit",
+      "order": 2,
+      "extra_parameters": {
+        "CFL_condition": "dt chosen for stability with RK2 and central differences"
+      }
+    }
+  }
+]

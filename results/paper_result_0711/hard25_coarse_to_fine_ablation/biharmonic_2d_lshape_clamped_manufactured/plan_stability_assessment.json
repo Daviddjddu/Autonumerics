@@ -1,0 +1,88 @@
+[
+  {
+    "plan_id": "plan_fd_biharmonic_2d_loworder",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "No major structural incompatibility was detected by the pre-execution evaluator."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "plan_fem_biharmonic_2d_highorder",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "No major structural incompatibility was detected by the pre-execution evaluator."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "plan_fem_mixed_formulation",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "No major structural incompatibility was detected by the pre-execution evaluator."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "plan_fvm_biharmonic_2d",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "No major structural incompatibility was detected by the pre-execution evaluator."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "plan_spectral_fem_biharmonic",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "No major structural incompatibility was detected by the pre-execution evaluator."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "plan_fem_imex_linearized",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "No major structural incompatibility was detected by the pre-execution evaluator."
+    ],
+    "issues": [
+      "Steady problem includes unnecessary time stepping."
+    ]
+  },
+  {
+    "plan_id": "plan_fem_semi_implicit_splitting",
+    "stability_score": 100.0,
+    "stability_label": "high_risk",
+    "strengths": [
+      "Time-history storage may be expensive; consider saving only diagnostics/final state."
+    ],
+    "issues": [
+      "Steady problem includes unnecessary time stepping.",
+      "Elliptic-looking steady problem is paired with an evolution integrator."
+    ]
+  },
+  {
+    "plan_id": "plan_fem_multigrid_solver",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "No major structural incompatibility was detected by the pre-execution evaluator."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "plan_fd_compact_scheme",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "No major structural incompatibility was detected by the pre-execution evaluator."
+    ],
+    "issues": []
+  }
+]

@@ -1,0 +1,286 @@
+[
+  {
+    "plan_id": "plan_01_fv_upwind_lowres",
+    "description": "Low-resolution finite volume upwind scheme with explicit SSPRK3 time stepping",
+    "literature_reference": "LeVeque (2002), finite-volume and upwind ideas for transport.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 50,
+      "Ny": 50,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "flux_type": "upwind",
+        "reconstruction": "piecewise_constant"
+      }
+    },
+    "time_stepping": {
+      "method": "SSP RK3",
+      "dt": 0.005,
+      "Nt": 1600,
+      "t_final": 8.0,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL": 0.5,
+        "output_dt": 0.1
+      }
+    }
+  },
+  {
+    "plan_id": "plan_02_fv_godunov_tvd_mediumres",
+    "description": "Medium-resolution finite volume Godunov scheme with TVD limiter and explicit SSPRK3 time stepping",
+    "literature_reference": "LeVeque (2002), Godunov/TVD finite-volume schemes.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 100,
+      "Ny": 100,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "flux_type": "Godunov",
+        "limiter": "minmod",
+        "reconstruction": "piecewise_linear"
+      }
+    },
+    "time_stepping": {
+      "method": "SSP RK3",
+      "dt": 0.0025,
+      "Nt": 3200,
+      "t_final": 8.0,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL": 0.5,
+        "output_dt": 0.1
+      }
+    }
+  },
+  {
+    "plan_id": "plan_03_fv_weno_highres",
+    "description": "High-resolution finite volume WENO5 scheme with explicit SSPRK3 time stepping",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 200,
+      "Ny": 200,
+      "Nz": null,
+      "order": 5,
+      "extra_parameters": {
+        "flux_type": "approximate_Riemann_solver",
+        "reconstruction": "WENO5"
+      }
+    },
+    "time_stepping": {
+      "method": "SSP RK3",
+      "dt": 0.00125,
+      "Nt": 6400,
+      "t_final": 8.0,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL": 0.5,
+        "output_dt": 0.1
+      }
+    }
+  },
+  {
+    "plan_id": "plan_04_fd_central_explicit_ssprk",
+    "description": "Finite difference 2nd order central differences with explicit SSPRK3 time stepping",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 100,
+      "Ny": 100,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "stencil": "central",
+        "flux_splitting": "Lax-Friedrichs"
+      }
+    },
+    "time_stepping": {
+      "method": "SSP RK3",
+      "dt": 0.001,
+      "Nt": 8000,
+      "t_final": 8.0,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL": 0.4,
+        "output_dt": 0.1
+      }
+    }
+  },
+  {
+    "plan_id": "plan_05_spectral_fourier_explicit_rk4",
+    "description": "Fourier spectral method with explicit classical RK4 time stepping for periodic domain",
+    "literature_reference": "Trefethen (2000), Spectral Methods in MATLAB.",
+    "spatial_discretization": {
+      "scheme": "spectral",
+      "Nx": 128,
+      "Ny": 128,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "basis": "Fourier",
+        "periodic": true
+      }
+    },
+    "time_stepping": {
+      "method": "RK4",
+      "dt": 0.001,
+      "Nt": 8000,
+      "t_final": 8.0,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {
+        "CFL": 0.4,
+        "output_dt": 0.1
+      }
+    }
+  },
+  {
+    "plan_id": "plan_06_fem_linear_explicit_ssprk",
+    "description": "Linear finite element method with mass lumping and explicit SSPRK3 time stepping",
+    "literature_reference": "Brenner & Scott (2008), The Mathematical Theory of Finite Element Methods.",
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 50,
+      "Ny": 50,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "element_type": "triangular",
+        "mass_lumping": true,
+        "periodic_bc": true
+      }
+    },
+    "time_stepping": {
+      "method": "SSP RK3",
+      "dt": 0.005,
+      "Nt": 1600,
+      "t_final": 8.0,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL": 0.5,
+        "output_dt": 0.1
+      }
+    }
+  },
+  {
+    "plan_id": "plan_07_fv_upwind_implicit_euler",
+    "description": "Finite volume upwind scheme with implicit backward Euler time stepping for larger stable dt",
+    "literature_reference": "LeVeque (2002), finite-volume and upwind ideas for transport.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 100,
+      "Ny": 100,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "flux_type": "upwind",
+        "reconstruction": "piecewise_constant"
+      }
+    },
+    "time_stepping": {
+      "method": "Backward Euler",
+      "dt": 0.02,
+      "Nt": 400,
+      "t_final": 8.0,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {
+        "output_dt": 0.1,
+        "solver": "linear"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_08_fv_godunov_tvd_imex",
+    "description": "Finite volume Godunov with TVD limiter and IMEX RK time stepping to treat advection explicitly",
+    "literature_reference": "LeVeque (2002), Godunov/TVD finite-volume schemes.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 100,
+      "Ny": 100,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "flux_type": "Godunov",
+        "limiter": "van Leer",
+        "reconstruction": "piecewise_linear"
+      }
+    },
+    "time_stepping": {
+      "method": "IMEX RK (ARS(2,2,2))",
+      "dt": 0.005,
+      "Nt": 1600,
+      "t_final": 8.0,
+      "explicit_or_implicit": "IMEX",
+      "order": 2,
+      "extra_parameters": {
+        "CFL": 0.5,
+        "output_dt": 0.1
+      }
+    }
+  },
+  {
+    "plan_id": "plan_09_fv_upwind_highres_ssprk",
+    "description": "High-resolution finite volume upwind scheme with piecewise linear reconstruction and explicit SSPRK3",
+    "literature_reference": "LeVeque (2002), finite-volume and upwind ideas for transport.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 200,
+      "Ny": 200,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "flux_type": "upwind",
+        "reconstruction": "piecewise_linear"
+      }
+    },
+    "time_stepping": {
+      "method": "SSP RK3",
+      "dt": 0.00125,
+      "Nt": 6400,
+      "t_final": 8.0,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL": 0.5,
+        "output_dt": 0.1
+      }
+    }
+  },
+  {
+    "plan_id": "plan_10_fv_godunov_tvd_lowres_ssprk",
+    "description": "Low-resolution finite volume Godunov scheme with superbee limiter and explicit SSPRK3 time stepping",
+    "literature_reference": "LeVeque (2002), Godunov/TVD finite-volume schemes.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 50,
+      "Ny": 50,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "flux_type": "Godunov",
+        "limiter": "superbee",
+        "reconstruction": "piecewise_linear"
+      }
+    },
+    "time_stepping": {
+      "method": "SSP RK3",
+      "dt": 0.005,
+      "Nt": 1600,
+      "t_final": 8.0,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL": 0.5,
+        "output_dt": 0.1
+      }
+    }
+  }
+]

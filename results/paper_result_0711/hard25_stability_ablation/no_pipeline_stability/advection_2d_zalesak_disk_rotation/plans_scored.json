@@ -1,0 +1,52 @@
+[
+  {
+    "plan_id": "plan_01_upwind_finite_volume_runge_kutta",
+    "score": 65,
+    "rationale": "First-order upwind finite volume is robust and simple but highly diffusive, leading to significant smearing of the slotted disk's sharp features. Computational cost is low and implementation is straightforward, but accuracy is limited."
+  },
+  {
+    "plan_id": "plan_02_finite_difference_weno5_runge_kutta",
+    "score": 92,
+    "rationale": "WENO5 is highly accurate for advection with discontinuities, preserves sharp gradients, and is well-suited for this problem. The 200x200 grid and third-order time stepping provide excellent resolution, though computational cost is higher."
+  },
+  {
+    "plan_id": "plan_03_discontinuous_galerkin_p3_runge_kutta",
+    "score": 90,
+    "rationale": "DG with degree 3 polynomials achieves high-order accuracy and handles complex boundaries and sharp features well. The 50x50 mesh is moderate in cost, and implementation is more involved but justified by accuracy and suitability."
+  },
+  {
+    "plan_id": "plan_04_spectral_fourier_explicit_rk4",
+    "score": 85,
+    "rationale": "Spectral Fourier methods offer excellent accuracy for smooth problems and, due to the zero inflow and compact support, can work well here. However, non-periodic boundaries and the slotted disk's discontinuity may introduce Gibbs phenomena."
+  },
+  {
+    "plan_id": "plan_05_finite_volume_muscl_hancock",
+    "score": 80,
+    "rationale": "MUSCL-Hancock is a solid second-order method with good shock-capturing properties and moderate computational cost. It balances accuracy and efficiency, though not as sharp as WENO or high-order DG."
+  },
+  {
+    "plan_id": "plan_06_semi_lagrangian_bicubic_interpolation",
+    "score": 78,
+    "rationale": "Semi-Lagrangian with bicubic interpolation is efficient and handles large time steps, but bicubic interpolation can smear discontinuities, reducing accuracy for the slotted disk's sharp edges."
+  },
+  {
+    "plan_id": "plan_07_finite_element_linear_lagrange_backward_euler",
+    "score": 60,
+    "rationale": "Linear finite elements with backward Euler are robust and easy to implement but suffer from excessive numerical diffusion, especially for advection-dominated problems with sharp features."
+  },
+  {
+    "plan_id": "plan_08_finite_volume_kurganov_tadmor_central_scheme",
+    "score": 82,
+    "rationale": "The Kurganov-Tadmor central-upwind scheme is second-order, less diffusive than upwind, and handles discontinuities reasonably well. Computational cost is moderate and implementation is standard."
+  },
+  {
+    "plan_id": "plan_09_discontinuous_galerkin_p1_implicit_euler",
+    "score": 68,
+    "rationale": "DG with linear polynomials is more accurate than first-order methods, but implicit Euler is overly diffusive for advection, reducing sharpness. Computational cost is higher due to implicitness."
+  },
+  {
+    "plan_id": "plan_10_finite_difference_lax_wendroff",
+    "score": 70,
+    "rationale": "Lax-Wendroff is second-order and easy to implement, but it can introduce oscillations near discontinuities and is less robust than modern shock-capturing schemes for this problem."
+  }
+]

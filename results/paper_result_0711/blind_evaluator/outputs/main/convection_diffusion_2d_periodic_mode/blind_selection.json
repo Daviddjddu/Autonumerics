@@ -1,0 +1,254 @@
+{
+  "abstain": false,
+  "abstention_reason": null,
+  "batch_job_label": "original24_main_agent_batch_gpt41_v2_20260713",
+  "blind_evaluator_version": "0.2.0-sidecar",
+  "candidate_pool_scope": "main",
+  "equivalent_preferred_set": [
+    "candidate_D"
+  ],
+  "evaluator_mode_version": "agent_blind_evaluator_v2",
+  "experiment_label": "original24_main_agent_batch_gpt41_v2_20260713",
+  "global_warnings": [
+    "No candidate provides direct numerical diagnostics or refinement evidence; accuracy cannot be directly verified."
+  ],
+  "input_manifest_hash": "e8fc882d73fb68fec7d962b03160a524ec8f2cb166af45a8db67795f1a0cef68",
+  "locked": true,
+  "mode": "agent_blind_evaluator",
+  "model": "gpt-4.1",
+  "problem_id": "convection_diffusion_2d_periodic_mode",
+  "prompt_sha256": "918d0d891a98865f8381822ce95d89cfb869bac9a41aaa5059882e22308cbc09",
+  "ranking": [
+    {
+      "candidate_id": "candidate_D",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 1,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Solver-only runtime is low (0.045s) for a 128x128 grid and 100 steps; spectral methods are typically efficient for this problem."
+        ],
+        "implementation_fidelity": [
+          "Code summary and plan match PDE, domain, BCs, and method; function names and plan details support correct implementation."
+        ],
+        "method_pde_compatibility": [
+          "Fourier spectral with IMEX is well-suited for periodic, smooth convection-diffusion; plan and code summary confirm correct method for this PDE."
+        ],
+        "numerical_verification": [
+          "No direct diagnostics, but spectral IMEX is highly stable and accurate for smooth periodic convection-diffusion; successful execution with no instability or failure."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 4,
+        "implementation_fidelity": 17,
+        "method_pde_compatibility": 23,
+        "numerical_verification": 22,
+        "total": 66
+      },
+      "strengths": [
+        "Spectral IMEX method is highly compatible with periodic convection-diffusion.",
+        "Efficient execution on a fine grid.",
+        "Plan and code summary are consistent and appropriate."
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "Accuracy cannot be directly verified due to missing diagnostics."
+      ],
+      "weaknesses": [
+        "No direct numerical diagnostics or refinement evidence.",
+        "No explicit BC/IC error checks."
+      ]
+    },
+    {
+      "candidate_id": "candidate_B",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 2,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Very fast runtime (0.013s) for 64x64 grid and 100 steps."
+        ],
+        "implementation_fidelity": [
+          "Plan and code summary match PDE, BCs, and method; function names support correct implementation."
+        ],
+        "method_pde_compatibility": [
+          "Crank-Nicolson and central differences are standard for periodic convection-diffusion; method matches PDE."
+        ],
+        "numerical_verification": [
+          "No diagnostics, but Crank-Nicolson with central differences is stable and accurate for this problem; successful execution."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 5,
+        "implementation_fidelity": 16,
+        "method_pde_compatibility": 20,
+        "numerical_verification": 18,
+        "total": 59
+      },
+      "strengths": [
+        "Stable, standard method for this PDE.",
+        "Efficient execution."
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "Accuracy cannot be directly verified due to missing diagnostics."
+      ],
+      "weaknesses": [
+        "No direct diagnostics or refinement evidence.",
+        "No explicit BC/IC error checks."
+      ]
+    },
+    {
+      "candidate_id": "candidate_C",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 3,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Much slower runtime (0.94s) for 64x64 grid and 50 steps, likely due to Python implementation of ADI."
+        ],
+        "implementation_fidelity": [
+          "Plan and code summary match PDE, BCs, and method; function names support correct implementation."
+        ],
+        "method_pde_compatibility": [
+          "ADI with central differences is appropriate for 2D periodic convection-diffusion."
+        ],
+        "numerical_verification": [
+          "No diagnostics, but ADI is stable and accurate for this problem; successful execution."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 2,
+        "implementation_fidelity": 16,
+        "method_pde_compatibility": 19,
+        "numerical_verification": 17,
+        "total": 54
+      },
+      "strengths": [
+        "Stable, standard method for this PDE."
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "Accuracy cannot be directly verified due to missing diagnostics."
+      ],
+      "weaknesses": [
+        "No direct diagnostics or refinement evidence.",
+        "No explicit BC/IC error checks.",
+        "Significantly slower than other candidates."
+      ]
+    },
+    {
+      "candidate_id": "candidate_E",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 4,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Very fast runtime (0.005s) for 32x32 grid and 50 steps."
+        ],
+        "implementation_fidelity": [
+          "Plan and code summary match PDE, BCs, and method; function names support correct implementation."
+        ],
+        "method_pde_compatibility": [
+          "FEM with P1 triangles is compatible with periodic convection-diffusion, though less common for simple periodic domains."
+        ],
+        "numerical_verification": [
+          "No diagnostics, but Crank-Nicolson FEM is stable for this problem; successful execution."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 5,
+        "implementation_fidelity": 15,
+        "method_pde_compatibility": 16,
+        "numerical_verification": 15,
+        "total": 51
+      },
+      "strengths": [
+        "Stable, standard method for this PDE.",
+        "Efficient execution."
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "Accuracy cannot be directly verified due to missing diagnostics."
+      ],
+      "weaknesses": [
+        "No direct diagnostics or refinement evidence.",
+        "No explicit BC/IC error checks.",
+        "Lower spatial order than spectral/FD candidates."
+      ]
+    },
+    {
+      "candidate_id": "candidate_A",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 5,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Moderate runtime (0.28s) for 32x32 grid and 50 steps."
+        ],
+        "implementation_fidelity": [
+          "Plan and code summary match PDE, BCs, and method; function names support correct implementation."
+        ],
+        "method_pde_compatibility": [
+          "Backward Euler is robust but only first-order accurate; method matches PDE and BCs."
+        ],
+        "numerical_verification": [
+          "No diagnostics, but backward Euler is stable for this problem; successful execution."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 3,
+        "implementation_fidelity": 15,
+        "method_pde_compatibility": 15,
+        "numerical_verification": 13,
+        "total": 46
+      },
+      "strengths": [
+        "Stable, robust method for this PDE."
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "Accuracy cannot be directly verified due to missing diagnostics."
+      ],
+      "weaknesses": [
+        "No direct diagnostics or refinement evidence.",
+        "No explicit BC/IC error checks.",
+        "Lower order in time."
+      ]
+    }
+  ],
+  "seed": 20260713,
+  "selected_candidate_id": "candidate_D",
+  "selection_basis": [
+    "Candidate_D uses a spectral IMEX method, which is highly compatible with the periodic, smooth convection-diffusion problem and is likely to be the most accurate and efficient among the candidates given the evidence.",
+    "All candidates lack direct numerical diagnostics or refinement evidence, so selection is based on method suitability, implementation fidelity, and efficiency.",
+    "Candidate_D's method and grid are best matched to the problem's structure and periodicity."
+  ],
+  "temperature": 0.0,
+  "timestamp_utc": "2026-07-13T17:44:09.854639+00:00"
+}

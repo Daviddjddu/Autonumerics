@@ -1,0 +1,249 @@
+[
+  {
+    "plan_id": "plan_01_finite_difference_central",
+    "description": "Use a second-order central finite difference scheme for spatial discretization with uniform grid and solve the resulting linear system directly for the steady 1D convection-diffusion equation with Dirichlet BCs.",
+    "literature_reference": "Smith, G. D. (1985). Numerical Solution of Partial Differential Equations: Finite Difference Methods.",
+    "spatial_discretization": {
+      "scheme": "finite_difference_central",
+      "Nx": 100,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_type": "uniform"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_02_finite_difference_upwind",
+    "description": "Apply first-order upwind finite difference scheme for the convective term and second-order central difference for the diffusion term to stabilize the solution in the presence of small diffusion (eps=1e-3). Solve steady system directly.",
+    "literature_reference": "LeVeque, R. J. (2007). Finite Difference Methods for Ordinary and Partial Differential Equations.",
+    "spatial_discretization": {
+      "scheme": "finite_difference_upwind",
+      "Nx": 100,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "grid_type": "uniform",
+        "upwind_direction": "left_to_right"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_03_finite_element_linear",
+    "description": "Use linear (P1) finite elements on a uniform mesh with 100 elements. Assemble the steady weak form and solve the resulting linear system with Dirichlet BCs.",
+    "literature_reference": "Quarteroni, A., & Valli, A. (2008). Numerical Approximation of Partial Differential Equations.",
+    "spatial_discretization": {
+      "scheme": "finite_element",
+      "Nx": 100,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "element_type": "linear",
+        "mesh_type": "uniform"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_04_finite_element_quadratic",
+    "description": "Employ quadratic (P2) finite elements on a uniform mesh with 50 elements to better capture boundary layer gradients. Solve steady problem with Dirichlet BCs.",
+    "literature_reference": "Brenner, S. C., & Scott, L. R. (2008). The Mathematical Theory of Finite Element Methods.",
+    "spatial_discretization": {
+      "scheme": "finite_element",
+      "Nx": 50,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "element_type": "quadratic",
+        "mesh_type": "uniform"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_05_finite_volume_upwind",
+    "description": "Use a first-order finite volume method with upwind flux for the convection term and central difference for diffusion on a uniform grid with 100 cells. Solve steady system directly.",
+    "literature_reference": "Eymard, R., Gallouët, T., & Herbin, R. (2000). Finite Volume Methods.",
+    "spatial_discretization": {
+      "scheme": "finite_volume_upwind",
+      "Nx": 100,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "grid_type": "uniform",
+        "flux_type": "upwind"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_06_spectral_chebyshev_collocation",
+    "description": "Apply spectral collocation method using Chebyshev points with 40 points to resolve boundary layer accurately. Solve steady problem by forming and solving the spectral differentiation matrix system.",
+    "literature_reference": "Trefethen, L. N. (2000). Spectral Methods in MATLAB.",
+    "spatial_discretization": {
+      "scheme": "spectral_chebyshev",
+      "Nx": 40,
+      "Ny": null,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "collocation_points": "Chebyshev"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_07_discontinuous_galerkin_linear",
+    "description": "Use a linear order Discontinuous Galerkin method with upwind numerical flux on a uniform mesh with 50 elements to handle convection dominance and sharp boundary layer.",
+    "literature_reference": "Cockburn, B., & Shu, C.-W. (2001). Runge–Kutta Discontinuous Galerkin Methods for Convection-Dominated Problems.",
+    "spatial_discretization": {
+      "scheme": "discontinuous_galerkin",
+      "Nx": 50,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "numerical_flux": "upwind",
+        "mesh_type": "uniform"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_08_finite_difference_scharfetter_gummel",
+    "description": "Employ the Scharfetter-Gummel scheme, a finite difference method tailored for convection-diffusion problems with small diffusion, on a uniform grid with 100 points to accurately capture boundary layers.",
+    "literature_reference": "Scharfetter, D. L., & Gummel, H. K. (1969). Large-signal analysis of a silicon Read diode oscillator.",
+    "spatial_discretization": {
+      "scheme": "finite_difference_scharfetter_gummel",
+      "Nx": 100,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "grid_type": "uniform"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_09_finite_element_streamline_upwind_petrov_galerkin",
+    "description": "Use linear finite elements with Streamline Upwind Petrov-Galerkin (SUPG) stabilization on a uniform mesh with 100 elements to handle convection dominance and reduce spurious oscillations.",
+    "literature_reference": "Brooks, A. N., & Hughes, T. J. R. (1982). Streamline Upwind/Petrov-Galerkin formulations for convection dominated flows with particular emphasis on the incompressible Navier-Stokes equations.",
+    "spatial_discretization": {
+      "scheme": "finite_element_SUPG",
+      "Nx": 100,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "element_type": "linear",
+        "mesh_type": "uniform",
+        "stabilization": "SUPG"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_10_finite_volume_central_difference",
+    "description": "Use a second-order finite volume method with central differencing for both convection and diffusion terms on a uniform grid with 100 cells. Solve steady system directly.",
+    "literature_reference": "Versteeg, H. K., & Malalasekera, W. (2007). An Introduction to Computational Fluid Dynamics: The Finite Volume Method.",
+    "spatial_discretization": {
+      "scheme": "finite_volume_central_difference",
+      "Nx": 100,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_type": "uniform"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  }
+]

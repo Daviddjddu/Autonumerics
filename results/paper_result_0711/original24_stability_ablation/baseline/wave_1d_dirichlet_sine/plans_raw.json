@@ -1,0 +1,280 @@
+[
+  {
+    "plan_id": "plan_01_fd_2nd_order_leapfrog",
+    "description": "Second-order centered finite difference in space with leapfrog explicit time stepping for the 1D wave equation with Dirichlet BCs.",
+    "literature_reference": "Strikwerda (2004), centered second-order wave time discretizations.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 100,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_condition_type": "Dirichlet",
+        "grid_spacing": 0.01
+      }
+    },
+    "time_stepping": {
+      "method": "leapfrog",
+      "dt": 0.005,
+      "Nt": 1000,
+      "t_final": 5.0,
+      "explicit_or_implicit": "explicit",
+      "order": 2,
+      "extra_parameters": {
+        "cfl_condition": "dt <= dx / c",
+        "stability_note": "dt chosen to satisfy CFL condition dt <= dx / c with c=1"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_02_fd_4th_order_runge_kutta",
+    "description": "Fourth-order finite difference spatial discretization combined with classical explicit RK4 time stepping for improved accuracy.",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 200,
+      "Ny": null,
+      "Nz": null,
+      "order": 4,
+      "extra_parameters": {
+        "boundary_condition_type": "Dirichlet",
+        "grid_spacing": 0.005
+      }
+    },
+    "time_stepping": {
+      "method": "runge_kutta_4",
+      "dt": 0.0025,
+      "Nt": 2000,
+      "t_final": 5.0,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {
+        "cfl_condition": "dt <= dx / c",
+        "stability_note": "dt chosen conservatively for stability with RK4"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_03_fem_linear_elements_crank_nicolson",
+    "description": "Linear finite element spatial discretization with Crank-Nicolson implicit time stepping for unconditional stability and moderate accuracy.",
+    "literature_reference": "Brenner & Scott (2008) for FEM; Strikwerda (2004) for Crank-Nicolson.",
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 50,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "boundary_condition_type": "Dirichlet",
+        "element_type": "linear"
+      }
+    },
+    "time_stepping": {
+      "method": "crank_nicolson",
+      "dt": 0.05,
+      "Nt": 100,
+      "t_final": 5.0,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "stability_note": "Unconditionally stable implicit method"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_04_spectral_chebyshev_collocation_leapfrog",
+    "description": "Spectral method using Chebyshev collocation in space with leapfrog explicit time stepping for high accuracy on smooth solution.",
+    "literature_reference": "Trefethen (2000) for spectral methods.",
+    "spatial_discretization": {
+      "scheme": "spectral",
+      "Nx": 64,
+      "Ny": null,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "basis": "Chebyshev",
+        "boundary_condition_type": "Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": "leapfrog",
+      "dt": 0.001,
+      "Nt": 5000,
+      "t_final": 5.0,
+      "explicit_or_implicit": "explicit",
+      "order": 2,
+      "extra_parameters": {
+        "cfl_condition": "dt <= dx_min / c",
+        "stability_note": "Small dt due to spectral spatial discretization"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_05_fv_second_order_tvd_runge_kutta",
+    "description": "Second-order finite volume method with TVD Runge-Kutta explicit time stepping for robust wave propagation with Dirichlet BCs.",
+    "literature_reference": "LeVeque (2002) for finite volume methods.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 100,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "reconstruction": "MUSCL",
+        "boundary_condition_type": "Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": "tvd_runge_kutta_2",
+      "dt": 0.005,
+      "Nt": 1000,
+      "t_final": 5.0,
+      "explicit_or_implicit": "explicit",
+      "order": 2,
+      "extra_parameters": {
+        "cfl_condition": "dt <= dx / c",
+        "stability_note": "TVD RK2 for stability and monotonicity"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_06_fem_quadratic_elements_implicit_midpoint",
+    "description": "Quadratic finite element spatial discretization with implicit midpoint time stepping for second-order accuracy and unconditional stability.",
+    "literature_reference": "Brenner & Scott (2008) for FEM; Strikwerda (2004) for implicit midpoint method.",
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 40,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_condition_type": "Dirichlet",
+        "element_type": "quadratic"
+      }
+    },
+    "time_stepping": {
+      "method": "implicit_midpoint",
+      "dt": 0.05,
+      "Nt": 100,
+      "t_final": 5.0,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "stability_note": "Symplectic and unconditionally stable"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_07_fd_2nd_order_staggered_grid_leapfrog",
+    "description": "Second-order finite difference on staggered grid with leapfrog explicit time stepping for energy-conserving wave simulation.",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 100,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_type": "staggered",
+        "boundary_condition_type": "Dirichlet",
+        "grid_spacing": 0.01
+      }
+    },
+    "time_stepping": {
+      "method": "leapfrog",
+      "dt": 0.005,
+      "Nt": 1000,
+      "t_final": 5.0,
+      "explicit_or_implicit": "explicit",
+      "order": 2,
+      "extra_parameters": {
+        "cfl_condition": "dt <= dx / c",
+        "stability_note": "Energy conserving scheme with CFL condition"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_08_spectral_fourier_collocation_runge_kutta",
+    "description": "Fourier spectral collocation in space with RK4 explicit time stepping for smooth wave with Dirichlet BCs approximated by sine expansion.",
+    "literature_reference": "Trefethen (2000) for spectral methods.",
+    "spatial_discretization": {
+      "scheme": "spectral",
+      "Nx": 64,
+      "Ny": null,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "basis": "Fourier sine",
+        "boundary_condition_type": "Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": "runge_kutta_4",
+      "dt": 0.001,
+      "Nt": 5000,
+      "t_final": 5.0,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {
+        "cfl_condition": "dt <= dx_min / c",
+        "stability_note": "Small dt for stability with spectral spatial discretization"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_09_fv_first_order_upwind_runge_kutta",
+    "description": "First-order finite volume upwind method with RK2 explicit time stepping as a robust low-order baseline for wave propagation.",
+    "literature_reference": "LeVeque (2002) for finite volume methods.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 100,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "reconstruction": "upwind",
+        "boundary_condition_type": "Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": "tvd_runge_kutta_2",
+      "dt": 0.005,
+      "Nt": 1000,
+      "t_final": 5.0,
+      "explicit_or_implicit": "explicit",
+      "order": 2,
+      "extra_parameters": {
+        "cfl_condition": "dt <= dx / c",
+        "stability_note": "Robust low-order scheme with CFL condition"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_10_fem_cubic_elements_crank_nicolson",
+    "description": "Cubic finite element spatial discretization with Crank-Nicolson implicit time stepping for high spatial accuracy and stable time integration.",
+    "literature_reference": "Brenner & Scott (2008) for FEM; Strikwerda (2004) for Crank-Nicolson.",
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 30,
+      "Ny": null,
+      "Nz": null,
+      "order": 3,
+      "extra_parameters": {
+        "boundary_condition_type": "Dirichlet",
+        "element_type": "cubic"
+      }
+    },
+    "time_stepping": {
+      "method": "crank_nicolson",
+      "dt": 0.1,
+      "Nt": 50,
+      "t_final": 5.0,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "stability_note": "Unconditionally stable implicit method with high spatial accuracy"
+      }
+    }
+  }
+]

@@ -1,0 +1,299 @@
+[
+  {
+    "plan_id": "plan_fd_loworder_50x50",
+    "metrics": {
+      "runtime_s": 8.725447177886963,
+      "l2_error": 0.00019212526594379825,
+      "max_error": 0.00011479689625670808,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 2,
+      "restarts_used": 0,
+      "restart_round": 1
+    },
+    "plan": {
+      "plan_id": "plan_fd_loworder_50x50",
+      "description": "Low-order finite difference discretization with 50x50 grid for Laplace equation with Dirichlet BCs",
+      "literature_reference": "Strikwerda (2004), finite-difference elliptic discretizations",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 50,
+        "Ny": 50,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "stencil": "5-point Laplacian"
+        }
+      },
+      "time_stepping": {
+        "method": null,
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": null,
+        "order": null,
+        "extra_parameters": {}
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_loworder_50x50",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Standard 5-point finite difference discretization for 2D Laplace with Dirichlet BCs is robust, efficient, and well-suited; pre-execution evaluation found no issues."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/no_leak_rerun_2026-07-11/original24_helmholtz5d_laplace2d_clean/batch_2026-07-11_10-19-06/run_laplace_2d_dirichlet_harmonic_2026-07-11_10-25-33/code/plan_plan_fd_loworder_50x50/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/no_leak_rerun_2026-07-11/original24_helmholtz5d_laplace2d_clean/batch_2026-07-11_10-19-06/run_laplace_2d_dirichlet_harmonic_2026-07-11_10-25-33/code/plan_plan_fd_loworder_50x50/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/no_leak_rerun_2026-07-11/original24_helmholtz5d_laplace2d_clean/batch_2026-07-11_10-19-06/run_laplace_2d_dirichlet_harmonic_2026-07-11_10-25-33/code/plan_plan_fd_loworder_50x50/saved_solver_Dense_R1_run.py"
+    }
+  },
+  {
+    "plan_id": "plan_fd_highorder_100x100",
+    "metrics": {
+      "runtime_s": 27.837996006011963,
+      "l2_error": 2.427637047397979e-05,
+      "max_error": 1.3776690899414135e-05,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 3,
+      "restarts_used": 0,
+      "restart_round": 1
+    },
+    "plan": {
+      "plan_id": "plan_fd_highorder_100x100",
+      "description": "Higher-order finite difference discretization with 100x100 grid using 9-point Laplacian stencil",
+      "literature_reference": "Strikwerda (2004), finite-difference elliptic discretizations",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 100,
+        "Ny": 100,
+        "Nz": null,
+        "order": 4,
+        "extra_parameters": {
+          "stencil": "9-point Laplacian"
+        }
+      },
+      "time_stepping": {
+        "method": null,
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": null,
+        "order": null,
+        "extra_parameters": {}
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_highorder_100x100",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Higher-order 9-point stencil with finer grid improves accuracy while maintaining stability and efficiency for elliptic problems; pre-execution evaluation is fully positive."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/no_leak_rerun_2026-07-11/original24_helmholtz5d_laplace2d_clean/batch_2026-07-11_10-19-06/run_laplace_2d_dirichlet_harmonic_2026-07-11_10-25-33/code/plan_plan_fd_highorder_100x100/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/no_leak_rerun_2026-07-11/original24_helmholtz5d_laplace2d_clean/batch_2026-07-11_10-19-06/run_laplace_2d_dirichlet_harmonic_2026-07-11_10-25-33/code/plan_plan_fd_highorder_100x100/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/no_leak_rerun_2026-07-11/original24_helmholtz5d_laplace2d_clean/batch_2026-07-11_10-19-06/run_laplace_2d_dirichlet_harmonic_2026-07-11_10-25-33/code/plan_plan_fd_highorder_100x100/saved_solver_Dense_R1_run.py"
+    }
+  },
+  {
+    "plan_id": "plan_fem_linear_tri_50x50",
+    "metrics": {
+      "runtime_s": 8.91549301147461,
+      "l2_error": 0.0001998024975683136,
+      "max_error": 0.00011852377542465042,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 2,
+      "restarts_used": 0,
+      "restart_round": 1
+    },
+    "plan": {
+      "plan_id": "plan_fem_linear_tri_50x50",
+      "description": "Linear Lagrange finite element method on triangular mesh with ~50x50 nodes",
+      "literature_reference": "Brenner & Scott (2008), conforming Galerkin finite elements",
+      "spatial_discretization": {
+        "scheme": "fem",
+        "Nx": 50,
+        "Ny": 50,
+        "Nz": null,
+        "order": 1,
+        "extra_parameters": {
+          "element_type": "triangular",
+          "mesh_type": "unstructured"
+        }
+      },
+      "time_stepping": {
+        "method": null,
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": null,
+        "order": null,
+        "extra_parameters": {}
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fem_linear_tri_50x50",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Linear FEM on unstructured triangular mesh is robust and flexible for Dirichlet Laplace problems; pre-execution evaluation is fully positive."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/no_leak_rerun_2026-07-11/original24_helmholtz5d_laplace2d_clean/batch_2026-07-11_10-19-06/run_laplace_2d_dirichlet_harmonic_2026-07-11_10-25-33/code/plan_plan_fem_linear_tri_50x50/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/no_leak_rerun_2026-07-11/original24_helmholtz5d_laplace2d_clean/batch_2026-07-11_10-19-06/run_laplace_2d_dirichlet_harmonic_2026-07-11_10-25-33/code/plan_plan_fem_linear_tri_50x50/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/no_leak_rerun_2026-07-11/original24_helmholtz5d_laplace2d_clean/batch_2026-07-11_10-19-06/run_laplace_2d_dirichlet_harmonic_2026-07-11_10-25-33/code/plan_plan_fem_linear_tri_50x50/saved_solver_Dense_R1_run.py"
+    }
+  },
+  {
+    "plan_id": "plan_fem_mixed_order_tri_60x60",
+    "metrics": {
+      "runtime_s": 8.190430879592896,
+      "l2_error": 0.00012722400077671065,
+      "max_error": 7.630949916342944e-05,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 2,
+      "restarts_used": 0,
+      "restart_round": 1
+    },
+    "plan": {
+      "plan_id": "plan_fem_mixed_order_tri_60x60",
+      "description": "Mixed-order finite element method with quadratic velocity and linear pressure analog for Laplace problem on triangular mesh",
+      "literature_reference": "Brenner & Scott (2008), conforming Galerkin finite elements",
+      "spatial_discretization": {
+        "scheme": "fem",
+        "Nx": 60,
+        "Ny": 60,
+        "Nz": null,
+        "order": null,
+        "extra_parameters": {
+          "element_type": "triangular",
+          "mesh_type": "unstructured",
+          "mixed_order": {
+            "primary_variable": 2,
+            "secondary_variable": 1
+          }
+        }
+      },
+      "time_stepping": {
+        "method": null,
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": null,
+        "order": null,
+        "extra_parameters": {}
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fem_mixed_order_tri_60x60",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Mixed-order FEM is robust and accurate for Laplace-type problems, and pre-execution evaluation found no issues."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/no_leak_rerun_2026-07-11/original24_helmholtz5d_laplace2d_clean/batch_2026-07-11_10-19-06/run_laplace_2d_dirichlet_harmonic_2026-07-11_10-25-33/code/plan_plan_fem_mixed_order_tri_60x60/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/no_leak_rerun_2026-07-11/original24_helmholtz5d_laplace2d_clean/batch_2026-07-11_10-19-06/run_laplace_2d_dirichlet_harmonic_2026-07-11_10-25-33/code/plan_plan_fem_mixed_order_tri_60x60/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/no_leak_rerun_2026-07-11/original24_helmholtz5d_laplace2d_clean/batch_2026-07-11_10-19-06/run_laplace_2d_dirichlet_harmonic_2026-07-11_10-25-33/code/plan_plan_fem_mixed_order_tri_60x60/saved_solver_Dense_R1_run.py"
+    }
+  },
+  {
+    "plan_id": "plan_fem_quadratic_quad_40x40",
+    "metrics": {
+      "runtime_s": 11.06208610534668,
+      "l2_error": 0.0003131662879227881,
+      "max_error": 0.00018716933125845214,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 2,
+      "restarts_used": 0,
+      "restart_round": 1
+    },
+    "plan": {
+      "plan_id": "plan_fem_quadratic_quad_40x40",
+      "description": "Quadratic Lagrange finite element method on quadrilateral mesh with 40x40 elements",
+      "literature_reference": "Brenner & Scott (2008), conforming Galerkin finite elements",
+      "spatial_discretization": {
+        "scheme": "fem",
+        "Nx": 40,
+        "Ny": 40,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "element_type": "quadrilateral",
+          "mesh_type": "structured"
+        }
+      },
+      "time_stepping": {
+        "method": null,
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": null,
+        "order": null,
+        "extra_parameters": {}
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fem_quadratic_quad_40x40",
+        "verdict": "accept",
+        "total_score": 98.8,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 92,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "Grid is cheap but may be too coarse for multidimensional accuracy.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 98,
+      "_llm_score_rationale": "Quadratic FEM on structured quadrilaterals is accurate and stable, but the relatively coarse mesh may limit multidimensional accuracy; cost is slightly penalized per evaluation."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/no_leak_rerun_2026-07-11/original24_helmholtz5d_laplace2d_clean/batch_2026-07-11_10-19-06/run_laplace_2d_dirichlet_harmonic_2026-07-11_10-25-33/code/plan_plan_fem_quadratic_quad_40x40/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/no_leak_rerun_2026-07-11/original24_helmholtz5d_laplace2d_clean/batch_2026-07-11_10-19-06/run_laplace_2d_dirichlet_harmonic_2026-07-11_10-25-33/code/plan_plan_fem_quadratic_quad_40x40/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/no_leak_rerun_2026-07-11/original24_helmholtz5d_laplace2d_clean/batch_2026-07-11_10-19-06/run_laplace_2d_dirichlet_harmonic_2026-07-11_10-25-33/code/plan_plan_fem_quadratic_quad_40x40/saved_solver_Dense_R1_run.py"
+    }
+  }
+]

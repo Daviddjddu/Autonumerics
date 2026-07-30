@@ -1,0 +1,44 @@
+{
+  "plan_id": "plan_fd_rk4_256",
+  "description": "Fourth-order finite difference spatial discretization with classical explicit RK4 time stepping on a fine grid",
+  "literature_reference": "Strikwerda (2004), standard Runge-Kutta time integration for nonstiff semi-discrete systems.",
+  "spatial_discretization": {
+    "scheme": "finite_difference",
+    "Nx": 256,
+    "Ny": null,
+    "Nz": null,
+    "order": 4,
+    "extra_parameters": {
+      "boundary_condition": "periodic",
+      "derivative_approximation": "central_difference"
+    }
+  },
+  "time_stepping": {
+    "method": "RK4",
+    "dt": 0.005,
+    "Nt": 400,
+    "t_final": 2.0,
+    "explicit_or_implicit": "explicit",
+    "order": 4,
+    "extra_parameters": {
+      "cfl_condition": "dt <= dx / c",
+      "output_dt": 0.005
+    }
+  },
+  "_plan_evaluation": {
+    "plan_id": "plan_fd_rk4_256",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  "_llm_score": 98,
+  "_llm_score_rationale": "This plan uses a high-order (fourth) central finite difference scheme and RK4 time stepping on a fine grid, which is highly accurate and stable for linear, non-stiff, wave-like problems with periodic BCs. The computational cost is justified by the accuracy."
+}

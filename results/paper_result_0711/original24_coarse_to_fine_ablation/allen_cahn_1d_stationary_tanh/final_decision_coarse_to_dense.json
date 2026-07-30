@@ -1,0 +1,26 @@
+{
+  "best_plan_id": "plan_fd_be_200",
+  "reasoning": "All plans use appropriate boundary conditions and discretizations for the 1D Allen–Cahn equation with Dirichlet BCs. The Allen–Cahn equation is nonlinear and can be moderately stiff for small eps; implicit methods are generally preferred for stability and efficiency. Among the plans, plan_fd_be_200 (Backward Euler, Nx=200, dt=0.01) achieves the lowest L2 error (0.1634), outperforming all others in accuracy. Its runtime (0.0377s) is only moderately higher than the fastest implicit plan (plan_fd_cn_100, 0.0205s), but the accuracy gain is significant. The explicit plans (RK3, RK4) use very small dt for stability and are much slower with no accuracy advantage. The IMEX plan is stable but less accurate. Thus, plan_fd_be_200 offers the best balance of accuracy and efficiency for this problem.",
+  "ranking": [
+    {
+      "plan_id": "plan_fd_be_200",
+      "rank": 1
+    },
+    {
+      "plan_id": "plan_fd_rk3_150",
+      "rank": 2
+    },
+    {
+      "plan_id": "plan_fd_cn_100",
+      "rank": 3
+    },
+    {
+      "plan_id": "plan_fd_imex_100",
+      "rank": 4
+    },
+    {
+      "plan_id": "plan_fd_rk4_100",
+      "rank": 5
+    }
+  ]
+}

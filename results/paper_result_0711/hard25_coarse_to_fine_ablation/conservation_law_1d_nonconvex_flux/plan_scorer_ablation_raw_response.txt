@@ -1,0 +1,42 @@
+[
+  {
+    "plan_id": "plan_01_fv_upwind_rk3",
+    "score": 100,
+    "rationale": "Accepted with perfect scores in all evaluation categories; the upwind finite volume scheme with SSP RK3 is robust and suitable for conservation laws with shocks."
+  },
+  {
+    "plan_id": "plan_02_fv_godunov_tvd_muscl",
+    "score": 100,
+    "rationale": "Accepted with perfect scores; Godunov with MUSCL and TVD limiter is highly appropriate for nonconvex flux conservation laws, balancing accuracy and stability."
+  },
+  {
+    "plan_id": "plan_03_fv_weno5_explicit_rk3",
+    "score": 100,
+    "rationale": "Accepted with perfect scores; WENO5 with SSP RK3 is state-of-the-art for sharp shock resolution and nonconvex fluxes, though computationally more expensive."
+  },
+  {
+    "plan_id": "plan_04_fv_godunov_rk2_lowres",
+    "score": 100,
+    "rationale": "Accepted with perfect scores; while low resolution, this plan is efficient for quick, approximate solutions and remains stable for the problem class."
+  },
+  {
+    "plan_id": "plan_05_fv_upwind_lax_friedrichs",
+    "score": 100,
+    "rationale": "Accepted with perfect scores; Lax-Friedrichs flux splitting is robust for nonconvex fluxes, though more diffusive, and explicit Euler is stable at the chosen CFL."
+  },
+  {
+    "plan_id": "plan_06_fv_godunov_tvd_runge_kutta4",
+    "score": 100,
+    "rationale": "Accepted with perfect scores; Godunov with TVD limiter and RK4 provides high temporal accuracy and is suitable for this conservation law."
+  },
+  {
+    "plan_id": "plan_07_fv_upwind_ssprk2_coarse",
+    "score": 100,
+    "rationale": "Accepted with perfect scores; coarse grid upwind with SSP RK2 is efficient for prototyping and remains stable for the given PDE."
+  },
+  {
+    "plan_id": "plan_08_fv_weno3_ssprk3",
+    "score": 100,
+    "rationale": "Accepted with perfect scores; WENO3 with SSP RK3 is a robust, moderately high-accuracy choice for nonconvex conservation laws."
+  }
+]

@@ -1,0 +1,47 @@
+[
+  {
+    "plan_id": "plan_fd_cn_100x100",
+    "score": 100,
+    "rationale": "Crank-Nicolson is unconditionally stable for diffusion, second-order accurate, and the 100x100 grid provides good resolution. Fully compatible with periodic BCs and efficient for this problem."
+  },
+  {
+    "plan_id": "plan_fd_backward_euler_50x50",
+    "score": 90,
+    "rationale": "Backward Euler is robust and unconditionally stable but only first-order accurate in time. The 50x50 grid is lower resolution, which may limit accuracy for smooth initial data."
+  },
+  {
+    "plan_id": "plan_adi_cn_128x128",
+    "score": 100,
+    "rationale": "ADI Crank-Nicolson is highly efficient and stable for 2D problems, and the 128x128 grid ensures high spatial accuracy. Excellent choice for this PDE with periodic BCs."
+  },
+  {
+    "plan_id": "plan_spectral_fourier_64x64_rk4",
+    "score": 89,
+    "rationale": "Spectral Fourier is highly accurate for smooth periodic problems, but explicit RK4 is stability-restricted for diffusion, requiring small dt. Acceptable with modification, but less robust than implicit approaches."
+  },
+  {
+    "plan_id": "plan_fem_crank_nicolson_50x50",
+    "score": 95,
+    "rationale": "FEM with Crank-Nicolson is stable and accurate, but linear elements on a 50x50 mesh may be less efficient than spectral or higher-resolution FD for smooth periodic data."
+  },
+  {
+    "plan_id": "plan_fv_upwind_100x100_rk3",
+    "score": 83,
+    "rationale": "Upwind FV is robust for advection, but explicit time stepping is restrictive for diffusion, risking instability or requiring very small dt. Acceptable with modification, but not optimal for this diffusion-dominated case."
+  },
+  {
+    "plan_id": "plan_fd_imex_64x64",
+    "score": 100,
+    "rationale": "IMEX efficiently handles stiff diffusion implicitly and convection explicitly, balancing stability and efficiency. The 64x64 grid is reasonable for smooth solutions."
+  },
+  {
+    "plan_id": "plan_spectral_fourier_128x128_cn",
+    "score": 100,
+    "rationale": "Spectral Fourier with implicit Crank-Nicolson is optimal for smooth periodic convection-diffusion, providing high accuracy, stability, and efficiency."
+  },
+  {
+    "plan_id": "plan_fem_backward_euler_100x100",
+    "score": 90,
+    "rationale": "FEM with backward Euler is robust and stable, but only first-order accurate in time. The 100x100 mesh improves spatial resolution, but time accuracy is still limited."
+  }
+]

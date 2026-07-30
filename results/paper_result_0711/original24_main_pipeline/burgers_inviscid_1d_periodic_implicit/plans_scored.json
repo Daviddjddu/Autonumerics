@@ -1,0 +1,52 @@
+[
+  {
+    "plan_id": "plan_01_fv_upwind_explicit",
+    "score": 100,
+    "rationale": "Accepted by pre-execution evaluation with perfect scores; upwind finite volume with SSPRK is robust, stable, and efficient for inviscid Burgers with shocks."
+  },
+  {
+    "plan_id": "plan_02_fv_godunov_tvd_explicit",
+    "score": 100,
+    "rationale": "Accepted with perfect scores; Godunov/TVD with limiter and SSPRK is highly suitable for shock capturing and stability in transport-dominated problems."
+  },
+  {
+    "plan_id": "plan_03_fv_lax_friedrichs_explicit",
+    "score": 100,
+    "rationale": "Accepted with perfect scores; Lax-Friedrichs is robust and stable, though more diffusive, making it a safe baseline for inviscid Burgers."
+  },
+  {
+    "plan_id": "plan_04_fem_cg_implicit_midpoint",
+    "score": 100,
+    "rationale": "Accepted with perfect scores; implicit midpoint with CG FEM is stable and suitable for nonlinear convection, though less common for shocks."
+  },
+  {
+    "plan_id": "plan_05_spectral_fourier_explicit_rk4",
+    "score": 90,
+    "rationale": "Accepted with modification; spectral Fourier with explicit RK4 is accurate for smooth solutions but less robust for shocks, as noted in red flags."
+  },
+  {
+    "plan_id": "plan_06_spectral_fourier_imex",
+    "score": 100,
+    "rationale": "Accepted with perfect scores; IMEX with Fourier spectral is stable and efficient for periodic, smooth transport, though explicit treatment of nonlinearity may limit shock resolution."
+  },
+  {
+    "plan_id": "plan_07_fv_weno_explicit",
+    "score": 100,
+    "rationale": "Accepted with perfect scores; WENO5 with SSPRK is state-of-the-art for high-resolution shock capturing in transport-dominated PDEs."
+  },
+  {
+    "plan_id": "plan_08_fv_godunov_implicit_euler",
+    "score": 100,
+    "rationale": "Accepted with perfect scores; implicit Godunov is robust and allows larger time steps, though first-order accuracy may limit resolution."
+  },
+  {
+    "plan_id": "plan_09_fv_central_flux_explicit_rk2",
+    "score": 100,
+    "rationale": "Accepted with perfect scores; central flux with SSPRK2 is less dissipative and suitable for smooth transport, though may be less robust for shocks."
+  },
+  {
+    "plan_id": "plan_10_fem_dg_explicit_ssprk",
+    "score": 90,
+    "rationale": "Accepted with modification; DG FEM with SSPRK is high-order and accurate, but flagged for lack of explicit shock-capturing, which is important for inviscid Burgers."
+  }
+]

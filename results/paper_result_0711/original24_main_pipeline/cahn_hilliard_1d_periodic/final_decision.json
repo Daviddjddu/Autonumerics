@@ -1,0 +1,26 @@
+{
+  "best_plan_id": "plan_fd_implicit_euler_200",
+  "reasoning": "All plans use appropriate discretizations and boundary conditions for the 1D Cahn–Hilliard equation with periodic BCs. Among the evaluated plans, 'plan_fd_implicit_euler_200' achieves the lowest residual_l2 (2.27e-13) and relative_residual (1.19e-10), which are orders of magnitude smaller than all other plans, indicating a highly accurate solution. Its runtime (12.17s) is also reasonable and faster than most other accurate plans. While 'plan_fd_adaptive_imex_128' and 'plan_fd_semi_implicit_128' use more advanced time-stepping, their residuals are much larger. 'plan_fd_cn_100' and 'plan_fd_spectral_64' have extremely large residuals, indicating either instability or severe inaccuracy. Therefore, 'plan_fd_implicit_euler_200' is the clear best choice, balancing accuracy and efficiency.",
+  "ranking": [
+    {
+      "plan_id": "plan_fd_implicit_euler_200",
+      "rank": 1
+    },
+    {
+      "plan_id": "plan_fd_adaptive_imex_128",
+      "rank": 2
+    },
+    {
+      "plan_id": "plan_fd_semi_implicit_128",
+      "rank": 3
+    },
+    {
+      "plan_id": "plan_fd_spectral_64",
+      "rank": 4
+    },
+    {
+      "plan_id": "plan_fd_cn_100",
+      "rank": 5
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+[
+  {
+    "plan_id": "plan_fd_roe_rk3_250",
+    "duplicate_of": "plan_fd_muscl_rk3_300",
+    "signature": [
+      "finite_difference",
+      2,
+      "TVD Runge-Kutta 3rd order",
+      "explicit",
+      3
+    ]
+  },
+  {
+    "plan_id": "plan_fd_hllc_rk3_350",
+    "duplicate_of": "plan_fd_muscl_rk3_300",
+    "signature": [
+      "finite_difference",
+      2,
+      "TVD Runge-Kutta 3rd order",
+      "explicit",
+      3
+    ]
+  },
+  {
+    "plan_id": "plan_fd_upwind_rk3_500",
+    "duplicate_of": "plan_fd_rk3_tvd_200",
+    "signature": [
+      "finite_difference",
+      1,
+      "TVD Runge-Kutta 3rd order",
+      "explicit",
+      3
+    ]
+  }
+]

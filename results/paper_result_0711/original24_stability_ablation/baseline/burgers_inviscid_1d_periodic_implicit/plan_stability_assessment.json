@@ -1,0 +1,91 @@
+[
+  {
+    "plan_id": "plan_01_fv_upwind_explicit",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "The spatial discretization is compatible with transport/shock-capturing needs."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "plan_02_fv_godunov_tvd_explicit",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "The spatial discretization is compatible with transport/shock-capturing needs."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "plan_04_fd_weno5_explicit",
+    "stability_score": 75.0,
+    "stability_label": "moderate_risk",
+    "strengths": [
+      "No major structural incompatibility was detected by the pre-execution evaluator."
+    ],
+    "issues": [
+      "Transport-like PDE lacks a clearly upwind/conservative/shock-capturing discretization."
+    ]
+  },
+  {
+    "plan_id": "plan_05_fd_lax_friedrichs_explicit",
+    "stability_score": 75.0,
+    "stability_label": "moderate_risk",
+    "strengths": [
+      "No major structural incompatibility was detected by the pre-execution evaluator."
+    ],
+    "issues": [
+      "Transport-like PDE lacks a clearly upwind/conservative/shock-capturing discretization."
+    ]
+  },
+  {
+    "plan_id": "plan_06_spectral_fourier_explicit",
+    "stability_score": 75.0,
+    "stability_label": "moderate_risk",
+    "strengths": [
+      "Periodic boundary conditions are compatible with spectral discretization."
+    ],
+    "issues": [
+      "Transport-like PDE lacks a clearly upwind/conservative/shock-capturing discretization."
+    ]
+  },
+  {
+    "plan_id": "plan_07_fv_upwind_implicit_euler",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "The spatial discretization is compatible with transport/shock-capturing needs."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "plan_08_fv_godunov_tvd_implicit_crank_nicolson",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "The spatial discretization is compatible with transport/shock-capturing needs."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "plan_09_fem_discontinuous_galerkin_explicit",
+    "stability_score": 75.0,
+    "stability_label": "moderate_risk",
+    "strengths": [
+      "No major structural incompatibility was detected by the pre-execution evaluator."
+    ],
+    "issues": [
+      "Transport-like PDE lacks a clearly upwind/conservative/shock-capturing discretization."
+    ]
+  },
+  {
+    "plan_id": "plan_10_fem_continuous_galerkin_implicit",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "No major structural incompatibility was detected by the pre-execution evaluator."
+    ],
+    "issues": []
+  }
+]

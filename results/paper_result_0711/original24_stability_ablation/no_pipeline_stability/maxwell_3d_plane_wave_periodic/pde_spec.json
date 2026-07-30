@@ -1,0 +1,137 @@
+{
+  "equation_type": "Maxwell",
+  "governing_equation": "E_t = curl B, B_t = -curl E, div E = 0, div B = 0, c = 1",
+  "spatial_dimension": 3,
+  "time_dependent": true,
+  "spatial_variables": [
+    "x",
+    "y",
+    "z"
+  ],
+  "time_variable": "t",
+  "t_span": [
+    0.0,
+    1.0
+  ],
+  "final_time": 1.0,
+  "domain": {
+    "bounds": {
+      "x": [
+        0.0,
+        6.283185307179586
+      ],
+      "y": [
+        0.0,
+        6.283185307179586
+      ],
+      "z": [
+        0.0,
+        6.283185307179586
+      ]
+    },
+    "geometry": null,
+    "domain_mask": null,
+    "x_min": 0.0,
+    "x_max": 6.283185307179586,
+    "y_min": 0.0,
+    "y_max": 6.283185307179586,
+    "z_min": 0.0,
+    "z_max": 6.283185307179586
+  },
+  "initial_condition": "{'E': (0, np.sin(x), 0), 'B': (0, 0, np.sin(x))}",
+  "boundary_conditions": {
+    "type": "periodic",
+    "values": {}
+  },
+  "parameters": {
+    "c": 1.0
+  },
+  "source_terms": {},
+  "analytic_solution_status": "provided",
+  "analytic_solution_source_text": "Use the plane-wave exact solution (depending only on x): E(x,y,z,t)=(0, sin(x−c t), 0),  B(x,y,z,t)=(0, 0, sin(x−c t))",
+  "analytic_solution": {
+    "type": "explicit",
+    "expression": {
+      "E": "(0, np.sin(x - c*t), 0)",
+      "B": "(0, 0, np.sin(x - c*t))"
+    },
+    "space_variables": [
+      "x",
+      "y",
+      "z"
+    ]
+  },
+  "missing_required_information": [],
+  "notes": null,
+  "problem_features": [
+    {
+      "name": "spatial_dimension",
+      "value": 3.0,
+      "description": "Number of spatial dimensions"
+    },
+    {
+      "name": "operator_order",
+      "value": 2.0,
+      "description": "Highest stated spatial derivative order"
+    },
+    {
+      "name": "time_dependent",
+      "value": 1.0,
+      "description": "Whether the PDE evolves in time"
+    },
+    {
+      "name": "linear",
+      "value": 0.0,
+      "description": "Whether the PDE is linear"
+    },
+    {
+      "name": "stiff",
+      "value": 0.0,
+      "description": "Whether stiffness is indicated"
+    },
+    {
+      "name": "periodic_bc",
+      "value": 1.0,
+      "description": "Whether periodic boundary conditions are present"
+    },
+    {
+      "name": "analytic_solution_available",
+      "value": 1.0,
+      "description": "Whether an exact or manufactured solution is available"
+    },
+    {
+      "name": "parameter_count",
+      "value": 1.0,
+      "description": "Number of explicit PDE parameters"
+    },
+    {
+      "name": "transport_dominated_hint",
+      "value": 0.0,
+      "description": "Whether transport or conservation structure appears"
+    },
+    {
+      "name": "diffusion_dominated_hint",
+      "value": 0.0,
+      "description": "Whether diffusion or elliptic structure appears"
+    },
+    {
+      "name": "wave_like_hint",
+      "value": 0.0,
+      "description": "Whether oscillatory or wave structure appears"
+    },
+    {
+      "name": "reaction_term_hint",
+      "value": 0.0,
+      "description": "Whether a reaction/source mechanism appears"
+    },
+    {
+      "name": "high_order_operator_hint",
+      "value": 0.0,
+      "description": "Whether higher-order spatial operators are likely"
+    }
+  ],
+  "id": "maxwell_3d_plane_wave_periodic",
+  "family": "maxwell",
+  "dimension": 3,
+  "description": "Solve the 3D source-free Maxwell system on [0,2π]**3, t∈[0,1], with periodic BCs:\nE_t = curl B,  B_t = −curl E, with div E = div B = 0 and wave speed c=1.\nUse the plane-wave exact solution (depending only on x):\nE(x,y,z,t)=(0, np.sin(x−c t), 0),  B(x,y,z,t)=(0, 0, np.sin(x−c t)),\nso the initial condition at t=0 is E(x,y,z,0)=(0,sin x,0), B(x,y,z,0)=(0,0,sin x)."
+}

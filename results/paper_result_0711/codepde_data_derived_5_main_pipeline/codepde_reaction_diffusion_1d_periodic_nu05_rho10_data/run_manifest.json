@@ -1,0 +1,74 @@
+{
+  "problem_id": "codepde_reaction_diffusion_1d_periodic_nu05_rho10_data",
+  "problem_catalog": "data_derived_5",
+  "seed": 1,
+  "model_config": {
+    "formulator": "gpt-4.1",
+    "planner": "gpt-4.1-mini",
+    "selector": "gpt-4.1",
+    "coder": "gpt-4.1",
+    "critic": "gpt-4.1",
+    "reasoner": "gpt-4.1"
+  },
+  "output_dir": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_reaction_diffusion_1d_periodic_nu05_rho10_data_2026-07-11_00-46-42",
+  "family": "reaction_diffusion",
+  "dimension": 1,
+  "time_dependent": true,
+  "method_candidates": [
+    "finite_difference_implicit",
+    "crank_nicolson"
+  ],
+  "num_raw_plans": 10,
+  "num_deduped_plans": 10,
+  "num_dedup_dropped": 0,
+  "num_evaluator_accept": 7,
+  "num_evaluator_accept_with_modification": 0,
+  "num_evaluator_reject": 3,
+  "num_selected_plans": 5,
+  "best_plan_id": "plan_spectral_imex_1024",
+  "runnable_solver_scripts": [
+    {
+      "plan_id": "plan_spectral_imex_1024",
+      "pde_spec_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_reaction_diffusion_1d_periodic_nu05_rho10_data_2026-07-11_00-46-42/code/plan_plan_spectral_imex_1024/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_reaction_diffusion_1d_periodic_nu05_rho10_data_2026-07-11_00-46-42/code/plan_plan_spectral_imex_1024/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_reaction_diffusion_1d_periodic_nu05_rho10_data_2026-07-11_00-46-42/code/plan_plan_spectral_imex_1024/saved_solver_Dense_R1_run.py"
+    },
+    {
+      "plan_id": "plan_fd_semiimplicit_1024",
+      "pde_spec_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_reaction_diffusion_1d_periodic_nu05_rho10_data_2026-07-11_00-46-42/code/plan_plan_fd_semiimplicit_1024/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_reaction_diffusion_1d_periodic_nu05_rho10_data_2026-07-11_00-46-42/code/plan_plan_fd_semiimplicit_1024/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_reaction_diffusion_1d_periodic_nu05_rho10_data_2026-07-11_00-46-42/code/plan_plan_fd_semiimplicit_1024/saved_solver_Dense_R1_run.py"
+    },
+    {
+      "plan_id": "plan_fd_backward_euler_512",
+      "pde_spec_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_reaction_diffusion_1d_periodic_nu05_rho10_data_2026-07-11_00-46-42/code/plan_plan_fd_backward_euler_512/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_reaction_diffusion_1d_periodic_nu05_rho10_data_2026-07-11_00-46-42/code/plan_plan_fd_backward_euler_512/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_reaction_diffusion_1d_periodic_nu05_rho10_data_2026-07-11_00-46-42/code/plan_plan_fd_backward_euler_512/saved_solver_Dense_R1_run.py"
+    },
+    {
+      "plan_id": "plan_fv_cn_512",
+      "pde_spec_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_reaction_diffusion_1d_periodic_nu05_rho10_data_2026-07-11_00-46-42/code/plan_plan_fv_cn_512/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_reaction_diffusion_1d_periodic_nu05_rho10_data_2026-07-11_00-46-42/code/plan_plan_fv_cn_512/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_reaction_diffusion_1d_periodic_nu05_rho10_data_2026-07-11_00-46-42/code/plan_plan_fv_cn_512/saved_solver_Dense_R1_run.py"
+    }
+  ],
+  "stage_times_s": {
+    "formulator_s": 3.0622591972351074,
+    "planner_s": 25.918049097061157,
+    "selector_scoring_s": 10.173358917236328,
+    "codegen_execution_s": 1204.471760749817,
+    "final_selection_s": 2.9282920360565186,
+    "final_report_s": 4.7476420402526855
+  },
+  "api_cost_totals": {
+    "requests": 16,
+    "input_tokens": 68195,
+    "cached_input_tokens": 18816,
+    "cache_write_tokens": 0,
+    "output_tokens": 23794,
+    "total_tokens": 91989,
+    "estimated_cost_usd": 0.2769932,
+    "unestimated_requests": 0
+  },
+  "api_cost_report_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_reaction_diffusion_1d_periodic_nu05_rho10_data_2026-07-11_00-46-42/api_cost_report.json"
+}

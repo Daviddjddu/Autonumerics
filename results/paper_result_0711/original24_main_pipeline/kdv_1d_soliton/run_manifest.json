@@ -1,0 +1,80 @@
+{
+  "problem_id": "kdv_1d_soliton",
+  "problem_catalog": "original24",
+  "seed": 0,
+  "model_config": {
+    "formulator": "gpt-4.1",
+    "planner": "gpt-4.1-mini",
+    "selector": "gpt-4.1",
+    "coder": "gpt-4.1",
+    "critic": "gpt-4.1",
+    "reasoner": "gpt-4.1"
+  },
+  "output_dir": "corrected_results/kdv_main_rerun_2026-07-11/run_kdv_1d_soliton_2026-07-11_17-56-51",
+  "family": "kdv",
+  "dimension": 1,
+  "time_dependent": true,
+  "method_candidates": [
+    "finite_difference",
+    "runge_kutta"
+  ],
+  "num_raw_plans": 10,
+  "num_deduped_plans": 9,
+  "num_dedup_dropped": 1,
+  "num_evaluator_accept": 3,
+  "num_evaluator_accept_with_modification": 6,
+  "num_evaluator_reject": 0,
+  "num_selected_plans": 5,
+  "best_plan_id": "plan_fd_rk4_medium",
+  "runnable_solver_scripts": [
+    {
+      "plan_id": "plan_fd_imex_cn_lowres",
+      "pde_spec_path": "corrected_results/kdv_main_rerun_2026-07-11/run_kdv_1d_soliton_2026-07-11_17-56-51/code/plan_plan_fd_imex_cn_lowres/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/kdv_main_rerun_2026-07-11/run_kdv_1d_soliton_2026-07-11_17-56-51/code/plan_plan_fd_imex_cn_lowres/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/kdv_main_rerun_2026-07-11/run_kdv_1d_soliton_2026-07-11_17-56-51/code/plan_plan_fd_imex_cn_lowres/saved_solver_Dense_R1_run.py"
+    },
+    {
+      "plan_id": "plan_spectral_imex_cn",
+      "pde_spec_path": "corrected_results/kdv_main_rerun_2026-07-11/run_kdv_1d_soliton_2026-07-11_17-56-51/code/plan_plan_spectral_imex_cn/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/kdv_main_rerun_2026-07-11/run_kdv_1d_soliton_2026-07-11_17-56-51/code/plan_plan_spectral_imex_cn/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/kdv_main_rerun_2026-07-11/run_kdv_1d_soliton_2026-07-11_17-56-51/code/plan_plan_spectral_imex_cn/saved_solver_Dense_R1_run.py"
+    },
+    {
+      "plan_id": "plan_fd_imex_sdirk_medium",
+      "pde_spec_path": "corrected_results/kdv_main_rerun_2026-07-11/run_kdv_1d_soliton_2026-07-11_17-56-51/code/plan_plan_fd_imex_sdirk_medium/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/kdv_main_rerun_2026-07-11/run_kdv_1d_soliton_2026-07-11_17-56-51/code/plan_plan_fd_imex_sdirk_medium/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/kdv_main_rerun_2026-07-11/run_kdv_1d_soliton_2026-07-11_17-56-51/code/plan_plan_fd_imex_sdirk_medium/saved_solver_Dense_R1_run.py"
+    },
+    {
+      "plan_id": "plan_fd_rk4_medium",
+      "pde_spec_path": "corrected_results/kdv_main_rerun_2026-07-11/run_kdv_1d_soliton_2026-07-11_17-56-51/code/plan_plan_fd_rk4_medium/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/kdv_main_rerun_2026-07-11/run_kdv_1d_soliton_2026-07-11_17-56-51/code/plan_plan_fd_rk4_medium/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/kdv_main_rerun_2026-07-11/run_kdv_1d_soliton_2026-07-11_17-56-51/code/plan_plan_fd_rk4_medium/saved_solver_Dense_R1_run.py"
+    },
+    {
+      "plan_id": "plan_fd_rk3_highres",
+      "pde_spec_path": "corrected_results/kdv_main_rerun_2026-07-11/run_kdv_1d_soliton_2026-07-11_17-56-51/code/plan_plan_fd_rk3_highres/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/kdv_main_rerun_2026-07-11/run_kdv_1d_soliton_2026-07-11_17-56-51/code/plan_plan_fd_rk3_highres/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/kdv_main_rerun_2026-07-11/run_kdv_1d_soliton_2026-07-11_17-56-51/code/plan_plan_fd_rk3_highres/saved_solver_Dense_R1_run.py"
+    }
+  ],
+  "stage_times_s": {
+    "formulator_s": 2.4074361324310303,
+    "planner_s": 65.94504499435425,
+    "selector_scoring_s": 4.800734043121338,
+    "codegen_execution_s": 136.74969601631165,
+    "final_selection_s": 2.618987798690796,
+    "final_report_s": 4.809908866882324
+  },
+  "api_cost_totals": {
+    "requests": 13,
+    "input_tokens": 44601,
+    "cached_input_tokens": 11520,
+    "cache_write_tokens": 0,
+    "output_tokens": 20308,
+    "total_tokens": 64909,
+    "estimated_cost_usd": 0.2121236,
+    "unestimated_requests": 0
+  },
+  "api_cost_report_path": "corrected_results/kdv_main_rerun_2026-07-11/run_kdv_1d_soliton_2026-07-11_17-56-51/api_cost_report.json"
+}

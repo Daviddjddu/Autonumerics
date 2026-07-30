@@ -1,0 +1,254 @@
+{
+  "abstain": false,
+  "abstention_reason": null,
+  "batch_job_label": "original24_main_agent_batch_gpt41_v2_20260713",
+  "blind_evaluator_version": "0.2.0-sidecar",
+  "candidate_pool_scope": "main",
+  "equivalent_preferred_set": [
+    "candidate_D"
+  ],
+  "evaluator_mode_version": "agent_blind_evaluator_v2",
+  "experiment_label": "original24_main_agent_batch_gpt41_v2_20260713",
+  "global_warnings": [
+    "No candidate provides solution arrays, error diagnostics, or refinement evidence; accuracy cannot be directly verified for any candidate."
+  ],
+  "input_manifest_hash": "1de042539f996a09e9b7ae9c4b960589944c6a624f3a800e24ba9fad450edb1f",
+  "locked": true,
+  "mode": "agent_blind_evaluator",
+  "model": "gpt-4.1",
+  "problem_id": "cahn_hilliard_1d_periodic",
+  "prompt_sha256": "918d0d891a98865f8381822ce95d89cfb869bac9a41aaa5059882e22308cbc09",
+  "ranking": [
+    {
+      "candidate_id": "candidate_D",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 1,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Solver runtime is low (0.0046s); spectral method is efficient for this problem size."
+        ],
+        "implementation_fidelity": [
+          "Plan and code summary match PDE, domain, BCs, and method; no evidence of missing terms or parameter mismatch."
+        ],
+        "method_pde_compatibility": [
+          "Spectral (Fourier) method is highly compatible with periodic 1D Cahn\u2013Hilliard; semi-implicit IMEX RK2 is appropriate for stiff linear and nonlinear terms."
+        ],
+        "numerical_verification": [
+          "No solution or error diagnostics, but spectral method with periodic BCs is well-suited and plan/code are consistent with stable semi-implicit IMEX RK2 for short time.",
+          "No evidence of instability or failure in execution."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 3,
+        "implementation_fidelity": 16,
+        "method_pde_compatibility": 22,
+        "numerical_verification": 23,
+        "total": 64
+      },
+      "strengths": [
+        "Spectral method leverages periodicity and is highly accurate for smooth solutions.",
+        "Semi-implicit IMEX RK2 is appropriate for stiff nonlinear PDEs.",
+        "Efficient execution."
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "No solution or error output; accuracy cannot be directly verified."
+      ],
+      "weaknesses": [
+        "No direct numerical diagnostics or refinement evidence.",
+        "Moderate grid resolution (64 modes) without refinement study."
+      ]
+    },
+    {
+      "candidate_id": "candidate_E",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 2,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Very fast solver runtime (0.0028s); adaptive time stepping may improve efficiency."
+        ],
+        "implementation_fidelity": [
+          "Plan and code summary match PDE, BCs, and method; no evidence of missing terms."
+        ],
+        "method_pde_compatibility": [
+          "Finite difference with periodic BCs and IMEX RK is suitable for Cahn\u2013Hilliard; adaptive dt is a good choice for stability."
+        ],
+        "numerical_verification": [
+          "No diagnostics, but adaptive IMEX RK is stable and appropriate for stiff nonlinear PDEs; execution succeeded."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 4,
+        "implementation_fidelity": 15,
+        "method_pde_compatibility": 19,
+        "numerical_verification": 21,
+        "total": 59
+      },
+      "strengths": [
+        "Adaptive IMEX RK is robust for stiff nonlinear PDEs.",
+        "Efficient execution."
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "No solution or error output; accuracy cannot be directly verified."
+      ],
+      "weaknesses": [
+        "No direct numerical diagnostics or refinement evidence.",
+        "Finite difference less accurate than spectral for smooth periodic problems."
+      ]
+    },
+    {
+      "candidate_id": "candidate_A",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 3,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Efficient runtime (0.0043s); moderate grid size."
+        ],
+        "implementation_fidelity": [
+          "Plan and code summary match PDE, BCs, and method; no evidence of missing terms."
+        ],
+        "method_pde_compatibility": [
+          "Finite difference with periodic BCs and IMEX Euler is reasonable for Cahn\u2013Hilliard, though lower order than RK2/3."
+        ],
+        "numerical_verification": [
+          "No diagnostics, but semi-implicit IMEX Euler is stable for short time and moderate stiffness; execution succeeded."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 3,
+        "implementation_fidelity": 15,
+        "method_pde_compatibility": 18,
+        "numerical_verification": 20,
+        "total": 56
+      },
+      "strengths": [
+        "Semi-implicit IMEX is appropriate for stiff PDEs.",
+        "Efficient execution."
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "No solution or error output; accuracy cannot be directly verified."
+      ],
+      "weaknesses": [
+        "No direct numerical diagnostics or refinement evidence.",
+        "Lower order time stepping than RK2/3."
+      ]
+    },
+    {
+      "candidate_id": "candidate_B",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 4,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Solver runtime is moderate (0.071s); higher than others."
+        ],
+        "implementation_fidelity": [
+          "Plan and code summary match PDE, BCs, and method; no evidence of missing terms."
+        ],
+        "method_pde_compatibility": [
+          "Finite difference with periodic BCs and Crank-Nicolson is reasonable for Cahn\u2013Hilliard, but may require care for nonlinear terms."
+        ],
+        "numerical_verification": [
+          "No diagnostics, but Crank-Nicolson is stable for stiff PDEs; execution succeeded."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 2,
+        "implementation_fidelity": 15,
+        "method_pde_compatibility": 17,
+        "numerical_verification": 19,
+        "total": 53
+      },
+      "strengths": [
+        "Crank-Nicolson is stable for stiff PDEs.",
+        "Plan and code are consistent."
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "No solution or error output; accuracy cannot be directly verified."
+      ],
+      "weaknesses": [
+        "No direct numerical diagnostics or refinement evidence.",
+        "Crank-Nicolson can be less robust for nonlinear stiff PDEs without careful nonlinear solve."
+      ]
+    },
+    {
+      "candidate_id": "candidate_C",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 3,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Fastest solver runtime (0.013s) among all candidates."
+        ],
+        "implementation_fidelity": [
+          "Plan and code summary match PDE, BCs, and method; no evidence of missing terms."
+        ],
+        "method_pde_compatibility": [
+          "Finite difference with periodic BCs and backward Euler is robust for stiff PDEs, but lower order and may be diffusive."
+        ],
+        "numerical_verification": [
+          "No diagnostics, but backward Euler is unconditionally stable for stiff PDEs; execution succeeded."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 5,
+        "implementation_fidelity": 15,
+        "method_pde_compatibility": 17,
+        "numerical_verification": 19,
+        "total": 56
+      },
+      "strengths": [
+        "Backward Euler is robust for stiff PDEs.",
+        "Very efficient execution."
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "No solution or error output; accuracy cannot be directly verified."
+      ],
+      "weaknesses": [
+        "No direct numerical diagnostics or refinement evidence.",
+        "Lower order time stepping and possible excessive diffusion."
+      ]
+    }
+  ],
+  "seed": 20260713,
+  "selected_candidate_id": "candidate_D",
+  "selection_basis": [
+    "Candidate_D uses a spectral method, which is highly compatible with the periodic Cahn\u2013Hilliard PDE and is likely to be more accurate for smooth solutions.",
+    "All candidates lack direct numerical diagnostics or refinement evidence, so selection is based on method suitability, implementation fidelity, and execution success.",
+    "Candidate_D's method is best matched to the problem structure and is efficient, with no evidence of instability or failure."
+  ],
+  "temperature": 0.0,
+  "timestamp_utc": "2026-07-13T17:44:09.854325+00:00"
+}

@@ -1,0 +1,81 @@
+{
+  "problem_id": "reaction_diffusion_2d_linear_dirichlet",
+  "problem_catalog": "analytic",
+  "seed": 1,
+  "model_config": {
+    "formulator": "gpt-4.1",
+    "planner": "gpt-4.1-mini",
+    "selector": "gpt-4.1",
+    "coder": "gpt-4.1",
+    "critic": "gpt-4.1",
+    "reasoner": "gpt-4.1"
+  },
+  "output_dir": "corrected_results/original24_quality_rerun_2026-07-11/batch_2026-07-11_10-48-15/run_reaction_diffusion_2d_linear_dirichlet_2026-07-11_10-53-06",
+  "family": "reaction_diffusion",
+  "dimension": 2,
+  "time_dependent": true,
+  "method_candidates": [
+    "finite_difference_implicit",
+    "crank_nicolson",
+    "adi"
+  ],
+  "num_raw_plans": 10,
+  "num_deduped_plans": 10,
+  "num_dedup_dropped": 0,
+  "num_evaluator_accept": 9,
+  "num_evaluator_accept_with_modification": 0,
+  "num_evaluator_reject": 1,
+  "num_selected_plans": 5,
+  "best_plan_id": "plan_fd_crank_nicolson_mediumres",
+  "runnable_solver_scripts": [
+    {
+      "plan_id": "plan_fd_crank_nicolson_mediumres",
+      "pde_spec_path": "corrected_results/original24_quality_rerun_2026-07-11/batch_2026-07-11_10-48-15/run_reaction_diffusion_2d_linear_dirichlet_2026-07-11_10-53-06/code/plan_plan_fd_crank_nicolson_mediumres/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24_quality_rerun_2026-07-11/batch_2026-07-11_10-48-15/run_reaction_diffusion_2d_linear_dirichlet_2026-07-11_10-53-06/code/plan_plan_fd_crank_nicolson_mediumres/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24_quality_rerun_2026-07-11/batch_2026-07-11_10-48-15/run_reaction_diffusion_2d_linear_dirichlet_2026-07-11_10-53-06/code/plan_plan_fd_crank_nicolson_mediumres/saved_solver_Dense_R1_run.py"
+    },
+    {
+      "plan_id": "plan_fd_adi_highres",
+      "pde_spec_path": "corrected_results/original24_quality_rerun_2026-07-11/batch_2026-07-11_10-48-15/run_reaction_diffusion_2d_linear_dirichlet_2026-07-11_10-53-06/code/plan_plan_fd_adi_highres/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24_quality_rerun_2026-07-11/batch_2026-07-11_10-48-15/run_reaction_diffusion_2d_linear_dirichlet_2026-07-11_10-53-06/code/plan_plan_fd_adi_highres/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24_quality_rerun_2026-07-11/batch_2026-07-11_10-48-15/run_reaction_diffusion_2d_linear_dirichlet_2026-07-11_10-53-06/code/plan_plan_fd_adi_highres/saved_solver_Dense_R1_run.py"
+    },
+    {
+      "plan_id": "plan_fem_crank_nicolson_mediumres",
+      "pde_spec_path": "corrected_results/original24_quality_rerun_2026-07-11/batch_2026-07-11_10-48-15/run_reaction_diffusion_2d_linear_dirichlet_2026-07-11_10-53-06/code/plan_plan_fem_crank_nicolson_mediumres/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24_quality_rerun_2026-07-11/batch_2026-07-11_10-48-15/run_reaction_diffusion_2d_linear_dirichlet_2026-07-11_10-53-06/code/plan_plan_fem_crank_nicolson_mediumres/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24_quality_rerun_2026-07-11/batch_2026-07-11_10-48-15/run_reaction_diffusion_2d_linear_dirichlet_2026-07-11_10-53-06/code/plan_plan_fem_crank_nicolson_mediumres/saved_solver_Dense_R1_run.py"
+    },
+    {
+      "plan_id": "plan_spectral_chebyshev_crank_nicolson",
+      "pde_spec_path": "corrected_results/original24_quality_rerun_2026-07-11/batch_2026-07-11_10-48-15/run_reaction_diffusion_2d_linear_dirichlet_2026-07-11_10-53-06/code/plan_plan_spectral_chebyshev_crank_nicolson/saved_solver_Dense_R2_pde_spec.json",
+      "plan_path": "corrected_results/original24_quality_rerun_2026-07-11/batch_2026-07-11_10-48-15/run_reaction_diffusion_2d_linear_dirichlet_2026-07-11_10-53-06/code/plan_plan_spectral_chebyshev_crank_nicolson/saved_solver_Dense_R2_plan.json",
+      "solver_script_path": "corrected_results/original24_quality_rerun_2026-07-11/batch_2026-07-11_10-48-15/run_reaction_diffusion_2d_linear_dirichlet_2026-07-11_10-53-06/code/plan_plan_spectral_chebyshev_crank_nicolson/saved_solver_Dense_R2_run.py"
+    },
+    {
+      "plan_id": "plan_finite_volume_roe_implicit",
+      "pde_spec_path": "corrected_results/original24_quality_rerun_2026-07-11/batch_2026-07-11_10-48-15/run_reaction_diffusion_2d_linear_dirichlet_2026-07-11_10-53-06/code/plan_plan_finite_volume_roe_implicit/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24_quality_rerun_2026-07-11/batch_2026-07-11_10-48-15/run_reaction_diffusion_2d_linear_dirichlet_2026-07-11_10-53-06/code/plan_plan_finite_volume_roe_implicit/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24_quality_rerun_2026-07-11/batch_2026-07-11_10-48-15/run_reaction_diffusion_2d_linear_dirichlet_2026-07-11_10-53-06/code/plan_plan_finite_volume_roe_implicit/saved_solver_Dense_R1_run.py"
+    }
+  ],
+  "stage_times_s": {
+    "formulator_s": 2.2552711963653564,
+    "planner_s": 35.084223985672,
+    "selector_scoring_s": 5.249250650405884,
+    "codegen_execution_s": 538.0437169075012,
+    "final_selection_s": 3.7498092651367188,
+    "final_report_s": 5.3712687492370605
+  },
+  "api_cost_totals": {
+    "requests": 14,
+    "input_tokens": 48636,
+    "cached_input_tokens": 11520,
+    "cache_write_tokens": 0,
+    "output_tokens": 22665,
+    "total_tokens": 71301,
+    "estimated_cost_usd": 0.243592,
+    "unestimated_requests": 0
+  },
+  "api_cost_report_path": "corrected_results/original24_quality_rerun_2026-07-11/batch_2026-07-11_10-48-15/run_reaction_diffusion_2d_linear_dirichlet_2026-07-11_10-53-06/api_cost_report.json"
+}

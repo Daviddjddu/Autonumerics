@@ -1,0 +1,26 @@
+{
+  "best_plan_id": "plan_spectral_rk4_64",
+  "reasoning": "All plans use appropriate numerical methods for the linearized 1D shallow-water equations with periodic boundary conditions. No plan violates stability or accuracy principles, and all use reasonable time steps and spatial resolutions. The analytic solution is available for this problem, so the L2 error is the primary metric. 'plan_spectral_rk4_64' achieves an exceptionally low L2 error (2.28e-11), orders of magnitude better than all other plans, while also having the fastest runtime (17.75s). The next best plan in terms of accuracy is 'plan_fd_cn_256' (L2 error 4.17e-4), but it is both less accurate and slower (35.39s). Thus, 'plan_spectral_rk4_64' is the clear best choice, with the other plans ranked according to their L2 error.",
+  "ranking": [
+    {
+      "plan_id": "plan_spectral_rk4_64",
+      "rank": 1
+    },
+    {
+      "plan_id": "plan_fd_cn_256",
+      "rank": 2
+    },
+    {
+      "plan_id": "plan_spectral_cn_128",
+      "rank": 3
+    },
+    {
+      "plan_id": "plan_fd_rk4_128",
+      "rank": 4
+    },
+    {
+      "plan_id": "plan_fd_imex_64",
+      "rank": 5
+    }
+  ]
+}

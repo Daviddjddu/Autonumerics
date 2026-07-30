@@ -1,0 +1,10 @@
+{
+  "id": "euler_1d_sod_shock_tube",
+  "family": "euler",
+  "dimension": 1,
+  "order": 1,
+  "time_dependent": true,
+  "linear": false,
+  "stiff": false,
+  "description": "Solve the 1D compressible Euler equations in conservative form U_t + F(U)_x = 0\non x in [0,1], t in [0,0.2].\nTake gamma = 1.4 and use outflow boundary conditions.\nUse primitive-variable initial data (rho,u,p) = (1,0,1) for x < 0.5 and\n(rho,u,p) = (0.125,0,0.1) for x >= 0.5.\nTake U = [rho, rho*u, E]^T with E = p/(gamma-1) + 0.5*rho*u^2.\nReference solution: Sod shock-tube Riemann solution."
+}

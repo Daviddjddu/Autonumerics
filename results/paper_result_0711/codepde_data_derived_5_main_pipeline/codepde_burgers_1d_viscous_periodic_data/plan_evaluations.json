@@ -1,0 +1,179 @@
+[
+  {
+    "plan_id": "plan_01_fv_upwind_explicit",
+    "verdict": "reject",
+    "total_score": 74.8,
+    "stability_score": 28,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [
+      "Explicit time stepping for diffusion-like dynamics is stability-restrictive.",
+      "Explicit diffusion proxy exceeds a conservative parabolic stability scale."
+    ],
+    "recommended_changes": [
+      "Use implicit, Crank-Nicolson, ADI, IMEX, or reduce dt substantially.",
+      "Reduce dt, use implicit/ADI/Crank-Nicolson, or use IMEX splitting."
+    ],
+    "reasoning_summary": "The spatial discretization is compatible with transport/shock-capturing needs.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {
+      "diffusion_ratio_dt_k_d_over_dx2": 32.768,
+      "transport_cfl_dt_a_over_dx": 0.128
+    }
+  },
+  {
+    "plan_id": "plan_02_fv_godunov_tvd_explicit",
+    "verdict": "reject",
+    "total_score": 74.8,
+    "stability_score": 28,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [
+      "Explicit time stepping for diffusion-like dynamics is stability-restrictive.",
+      "Explicit diffusion proxy exceeds a conservative parabolic stability scale."
+    ],
+    "recommended_changes": [
+      "Use implicit, Crank-Nicolson, ADI, IMEX, or reduce dt substantially.",
+      "Reduce dt, use implicit/ADI/Crank-Nicolson, or use IMEX splitting."
+    ],
+    "reasoning_summary": "The spatial discretization is compatible with transport/shock-capturing needs.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {
+      "diffusion_ratio_dt_k_d_over_dx2": 65.536,
+      "transport_cfl_dt_a_over_dx": 0.128
+    }
+  },
+  {
+    "plan_id": "plan_03_finite_difference_crank_nicolson",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  {
+    "plan_id": "plan_04_spectral_fourier_explicit_rk4",
+    "verdict": "reject",
+    "total_score": 65.05,
+    "stability_score": 3,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [
+      "Explicit time stepping for diffusion-like dynamics is stability-restrictive.",
+      "Transport-like PDE lacks a clearly upwind/conservative/shock-capturing discretization.",
+      "Explicit diffusion proxy exceeds a conservative parabolic stability scale."
+    ],
+    "recommended_changes": [
+      "Use implicit, Crank-Nicolson, ADI, IMEX, or reduce dt substantially.",
+      "Use upwind finite volume, TVD, WENO, Godunov, or a limiter-based method.",
+      "Reduce dt, use implicit/ADI/Crank-Nicolson, or use IMEX splitting."
+    ],
+    "reasoning_summary": "Periodic boundary conditions are compatible with spectral discretization.",
+    "operator_compatibility_score": 90,
+    "stability_proxies": {
+      "diffusion_ratio_dt_k_d_over_dx2": 26.2144,
+      "transport_cfl_dt_a_over_dx": 0.0512
+    }
+  },
+  {
+    "plan_id": "plan_05_spectral_fourier_imex",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "Periodic boundary conditions are compatible with spectral discretization.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  {
+    "plan_id": "plan_06_fem_linear_lagrange_backward_euler",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  {
+    "plan_id": "plan_07_fem_quadratic_lagrange_crank_nicolson",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  {
+    "plan_id": "plan_08_finite_difference_weno5_explicit_ssprk3",
+    "verdict": "reject",
+    "total_score": 65.05,
+    "stability_score": 3,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [
+      "Explicit time stepping for diffusion-like dynamics is stability-restrictive.",
+      "Transport-like PDE lacks a clearly upwind/conservative/shock-capturing discretization.",
+      "Explicit diffusion proxy exceeds a conservative parabolic stability scale."
+    ],
+    "recommended_changes": [
+      "Use implicit, Crank-Nicolson, ADI, IMEX, or reduce dt substantially.",
+      "Use upwind finite volume, TVD, WENO, Godunov, or a limiter-based method.",
+      "Reduce dt, use implicit/ADI/Crank-Nicolson, or use IMEX splitting."
+    ],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 90,
+    "stability_proxies": {
+      "diffusion_ratio_dt_k_d_over_dx2": 52.4288,
+      "transport_cfl_dt_a_over_dx": 0.1024
+    }
+  },
+  {
+    "plan_id": "plan_10_finite_difference_central_explicit_rk4",
+    "verdict": "reject",
+    "total_score": 65.05,
+    "stability_score": 3,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [
+      "Explicit time stepping for diffusion-like dynamics is stability-restrictive.",
+      "Transport-like PDE lacks a clearly upwind/conservative/shock-capturing discretization.",
+      "Explicit diffusion proxy exceeds a conservative parabolic stability scale."
+    ],
+    "recommended_changes": [
+      "Use implicit, Crank-Nicolson, ADI, IMEX, or reduce dt substantially.",
+      "Use upwind finite volume, TVD, WENO, Godunov, or a limiter-based method.",
+      "Reduce dt, use implicit/ADI/Crank-Nicolson, or use IMEX splitting."
+    ],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 90,
+    "stability_proxies": {
+      "diffusion_ratio_dt_k_d_over_dx2": 32.768,
+      "transport_cfl_dt_a_over_dx": 0.128
+    }
+  }
+]

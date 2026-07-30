@@ -1,0 +1,378 @@
+[
+  {
+    "plan_id": "plan_fd_cn_50x50",
+    "plan": {
+      "plan_id": "plan_fd_cn_50x50",
+      "description": "Finite difference spatial discretization with Crank-Nicolson implicit time stepping on a 50x50 grid",
+      "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 50,
+        "Ny": 50,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "grid_spacing_x": 0.24,
+          "grid_spacing_y": 0.24
+        }
+      },
+      "time_stepping": {
+        "method": "Crank-Nicolson",
+        "dt": 0.01,
+        "Nt": 100,
+        "t_final": 1.0,
+        "explicit_or_implicit": "implicit",
+        "order": 2,
+        "extra_parameters": {
+          "stability": "unconditionally stable for diffusion",
+          "notes": "Implicit scheme allows moderate dt despite diffusion"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_cn_50x50",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Crank-Nicolson is unconditionally stable for diffusion, second-order accurate in time, and the grid is sufficiently resolved for this problem. Pre-execution evaluation found no issues."
+    },
+    "metrics": {
+      "runtime_s": 33.94392490386963,
+      "l2_error": 0.03258140491437493,
+      "max_error": 0.007868297483179743,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/fokker_planck_ablation_rerun_2026-07-11/stability/ablation_2026-07-11_16-11-35/baseline/run_fokker_planck_2d_ou_gaussian_2026-07-11_16-14-18/code/plan_plan_fd_cn_50x50/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 34.07231283187866
+  },
+  {
+    "plan_id": "plan_fd_backward_euler_100x100",
+    "plan": {
+      "plan_id": "plan_fd_backward_euler_100x100",
+      "description": "Second-order finite difference in space with backward Euler implicit time stepping on a 100x100 grid",
+      "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 100,
+        "Ny": 100,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "grid_spacing_x": 0.12,
+          "grid_spacing_y": 0.12
+        }
+      },
+      "time_stepping": {
+        "method": "Backward Euler",
+        "dt": 0.02,
+        "Nt": 50,
+        "t_final": 1.0,
+        "explicit_or_implicit": "implicit",
+        "order": 1,
+        "extra_parameters": {
+          "stability": "unconditionally stable, suitable for stiff diffusion",
+          "notes": "Robust but first-order in time"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_backward_euler_100x100",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Backward Euler is robust and unconditionally stable; the 100x100 grid gives high spatial resolution. Although only first-order in time, the plan is fully accepted by pre-execution evaluation."
+    },
+    "error": "plan run exceeded 120 seconds",
+    "plan_timed_out": true,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 120.0,
+    "coarse_precheck_attempted": false,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": false,
+    "dense_evaluation_passed": false,
+    "last_failed_phase": "plan_timeout",
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 0
+  },
+  {
+    "plan_id": "plan_fd_explicit_rk4_80x80",
+    "plan": {
+      "plan_id": "plan_fd_explicit_rk4_80x80",
+      "description": "Finite difference spatial discretization with explicit classical Runge-Kutta 4th order time stepping on 80x80 grid",
+      "literature_reference": "Strikwerda (2004), standard Runge-Kutta time integration for nonstiff semi-discrete systems.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 80,
+        "Ny": 80,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "grid_spacing_x": 0.15,
+          "grid_spacing_y": 0.15
+        }
+      },
+      "time_stepping": {
+        "method": "RK4",
+        "dt": 0.0005,
+        "Nt": 2000,
+        "t_final": 1.0,
+        "explicit_or_implicit": "explicit",
+        "order": 4,
+        "extra_parameters": {
+          "stability": "CFL limited by diffusion term",
+          "notes": "Small dt required for stability"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_explicit_rk4_80x80",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Explicit RK4 is high-order and accurate, but requires a very small timestep for stability. Pre-execution evaluation found no structural issues, so it receives a top score."
+    },
+    "metrics": {
+      "runtime_s": 15.908401727676392,
+      "l2_error": 0.005755447041080279,
+      "max_error": 0.001756702725503656,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 1,
+      "restart_round": 2,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/fokker_planck_ablation_rerun_2026-07-11/stability/ablation_2026-07-11_16-11-35/baseline/run_fokker_planck_2d_ou_gaussian_2026-07-11_16-14-18/code/plan_plan_fd_explicit_rk4_80x80/code_Dense_R2_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 1,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 85.57999610900879
+  },
+  {
+    "plan_id": "plan_fd_semi_implicit_60x60",
+    "plan": {
+      "plan_id": "plan_fd_semi_implicit_60x60",
+      "description": "Finite difference with semi-implicit IMEX time stepping: implicit diffusion, explicit drift on 60x60 grid",
+      "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 60,
+        "Ny": 60,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "grid_spacing_x": 0.2,
+          "grid_spacing_y": 0.2
+        }
+      },
+      "time_stepping": {
+        "method": "IMEX (implicit-explicit)",
+        "dt": 0.01,
+        "Nt": 100,
+        "t_final": 1.0,
+        "explicit_or_implicit": "semi-implicit",
+        "order": 2,
+        "extra_parameters": {
+          "implicit_terms": "diffusion",
+          "explicit_terms": "drift",
+          "notes": "Balances stability and efficiency"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_semi_implicit_60x60",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "IMEX (semi-implicit) is well-suited for drift-diffusion problems, balancing stability and efficiency. Pre-execution evaluation found no issues."
+    },
+    "metrics": {
+      "runtime_s": 44.95077300071716,
+      "l2_error": 0.008476387155105378,
+      "max_error": 0.0035297122360872235,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/fokker_planck_ablation_rerun_2026-07-11/stability/ablation_2026-07-11_16-11-35/baseline/run_fokker_planck_2d_ou_gaussian_2026-07-11_16-14-18/code/plan_plan_fd_semi_implicit_60x60/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 45.070765018463135
+  },
+  {
+    "plan_id": "plan_fem_crank_nicolson_80x80",
+    "plan": {
+      "plan_id": "plan_fem_crank_nicolson_80x80",
+      "description": "Finite element method with quadratic elements and Crank-Nicolson time stepping on 80x80 mesh",
+      "literature_reference": null,
+      "spatial_discretization": {
+        "scheme": "fem",
+        "Nx": 80,
+        "Ny": 80,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "element_type": "quadratic_triangles",
+          "mesh_type": "structured"
+        }
+      },
+      "time_stepping": {
+        "method": "Crank-Nicolson",
+        "dt": 0.01,
+        "Nt": 100,
+        "t_final": 1.0,
+        "explicit_or_implicit": "implicit",
+        "order": 2,
+        "extra_parameters": {
+          "notes": "Higher-order FEM with second-order time stepping"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fem_crank_nicolson_80x80",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Quadratic FEM with Crank-Nicolson is highly accurate and stable, and the mesh is well-resolved. Pre-execution evaluation found no issues."
+    },
+    "metrics": {
+      "runtime_s": 16.388542890548706,
+      "l2_error": 0.022922348555402216,
+      "max_error": 0.003077224284951219,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/fokker_planck_ablation_rerun_2026-07-11/stability/ablation_2026-07-11_16-11-35/baseline/run_fokker_planck_2d_ou_gaussian_2026-07-11_16-14-18/code/plan_plan_fem_crank_nicolson_80x80/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 16.509838819503784
+  }
+]

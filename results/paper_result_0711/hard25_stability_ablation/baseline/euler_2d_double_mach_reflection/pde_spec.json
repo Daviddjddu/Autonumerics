@@ -1,0 +1,122 @@
+{
+  "equation_type": "compressible Euler equations (2D, conservative form)",
+  "governing_equation": "U_t + F(U)_x + G(U)_y = 0, where U = [rho, rho*u, rho*v, E], F(U) = [rho*u, rho*u**2 + p, rho*u*v, (E + p)*u], G(U) = [rho*v, rho*u*v, rho*v**2 + p, (E + p)*v], p = (gamma - 1)*(E - 0.5*rho*(u**2 + v**2))",
+  "spatial_dimension": 2,
+  "time_dependent": true,
+  "spatial_variables": [
+    "x",
+    "y"
+  ],
+  "time_variable": "t",
+  "t_span": [
+    0.0,
+    0.2
+  ],
+  "final_time": 0.2,
+  "domain": {
+    "bounds": {
+      "x": [
+        0.0,
+        4.0
+      ],
+      "y": [
+        0.0,
+        1.0
+      ]
+    },
+    "x_min": 0.0,
+    "x_max": 4.0,
+    "y_min": 0.0,
+    "y_max": 1.0
+  },
+  "initial_condition": "For x < 1/6 + y/np.sqrt(3): rho=8.0, u=8.25*np.cos(np.pi/6), v=-8.25*np.sin(np.pi/6), p=116.5; For x >= 1/6 + y/np.sqrt(3): rho=1.4, u=0, v=0, p=1; E = p/(gamma-1) + 0.5*rho*(u**2 + v**2)",
+  "boundary_conditions": {
+    "type": "mixed",
+    "values": {
+      "left": "inflow (post-shock state: rho=8.0, u=8.25*np.cos(np.pi/6), v=-8.25*np.sin(np.pi/6), p=116.5)",
+      "right": "outflow",
+      "bottom": "reflective wall for x > 1/6; post-shock inflow for x <= 1/6",
+      "top": "time-dependent continuation of the incident shock"
+    }
+  },
+  "parameters": {
+    "gamma": 1.4
+  },
+  "source_terms": {},
+  "analytic_solution_status": "not_provided",
+  "analytic_solution_source_text": null,
+  "analytic_solution": null,
+  "missing_required_information": [],
+  "notes": "Reference solution is the double Mach reflection benchmark; no analytic or manufactured solution is provided.",
+  "problem_features": [
+    {
+      "name": "spatial_dimension",
+      "value": 2.0,
+      "description": "Number of spatial dimensions"
+    },
+    {
+      "name": "operator_order",
+      "value": 2.0,
+      "description": "Highest stated spatial derivative order"
+    },
+    {
+      "name": "time_dependent",
+      "value": 1.0,
+      "description": "Whether the PDE evolves in time"
+    },
+    {
+      "name": "linear",
+      "value": 0.0,
+      "description": "Whether the PDE is linear"
+    },
+    {
+      "name": "stiff",
+      "value": 0.0,
+      "description": "Whether stiffness is indicated"
+    },
+    {
+      "name": "periodic_bc",
+      "value": 0.0,
+      "description": "Whether periodic boundary conditions are present"
+    },
+    {
+      "name": "analytic_solution_available",
+      "value": 0.0,
+      "description": "Whether an exact or manufactured solution is available"
+    },
+    {
+      "name": "parameter_count",
+      "value": 1.0,
+      "description": "Number of explicit PDE parameters"
+    },
+    {
+      "name": "transport_dominated_hint",
+      "value": 0.0,
+      "description": "Whether transport or conservation structure appears"
+    },
+    {
+      "name": "diffusion_dominated_hint",
+      "value": 0.0,
+      "description": "Whether diffusion or elliptic structure appears"
+    },
+    {
+      "name": "wave_like_hint",
+      "value": 0.0,
+      "description": "Whether oscillatory or wave structure appears"
+    },
+    {
+      "name": "reaction_term_hint",
+      "value": 0.0,
+      "description": "Whether a reaction/source mechanism appears"
+    },
+    {
+      "name": "high_order_operator_hint",
+      "value": 0.0,
+      "description": "Whether higher-order spatial operators are likely"
+    }
+  ],
+  "id": "euler_2d_double_mach_reflection",
+  "family": "euler",
+  "dimension": 2,
+  "description": "Solve the 2D compressible Euler equations in conservative form\nU_t + F(U)_x + G(U)_y = 0 on [0,4]x[0,1], t in [0,0.2].\nTake gamma = 1.4.\nA Mach 10 shock is initially located along the line x = 1/6 + y/np.sqrt(3).\nUse state ahead of the shock (rho,u,v,p) = (1.4, 0, 0, 1) and state behind\nthe shock (rho,u,v,p) = (8.0, 8.25*np.cos(np.pi/6), -8.25*np.sin(np.pi/6), 116.5).\nUse left inflow with post-shock state, right outflow, bottom reflective wall\nfor x > 1/6 with post-shock inflow for x <= 1/6, and top boundary given by\ntime-dependent continuation of the incident shock.\nReference solution: double Mach reflection benchmark."
+}

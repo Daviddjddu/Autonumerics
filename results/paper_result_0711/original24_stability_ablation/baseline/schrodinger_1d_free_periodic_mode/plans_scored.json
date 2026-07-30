@@ -1,0 +1,52 @@
+[
+  {
+    "plan_id": "plan_01_fourier_spectral_crank_nicolson",
+    "score": 100,
+    "rationale": "Fourier spectral with Crank-Nicolson is a gold-standard for linear Schrödinger with periodic BCs, offering unconditional stability, spectral accuracy, and efficiency; pre-execution evaluation is fully positive."
+  },
+  {
+    "plan_id": "plan_02_fourier_spectral_split_step",
+    "score": 100,
+    "rationale": "Fourier spectral with Strang splitting is highly efficient and accurate for this linear, periodic problem; pre-execution evaluation is fully positive."
+  },
+  {
+    "plan_id": "plan_03_pseudospectral_runge_kutta4",
+    "score": 100,
+    "rationale": "Pseudospectral with RK4 is high-order and accurate for smooth periodic problems, and the small dt ensures stability; pre-execution evaluation is fully positive."
+  },
+  {
+    "plan_id": "plan_04_finite_difference_crank_nicolson",
+    "score": 100,
+    "rationale": "Finite difference with Crank-Nicolson is robust, unconditionally stable, and second-order accurate; pre-execution evaluation is fully positive."
+  },
+  {
+    "plan_id": "plan_05_finite_difference_leapfrog",
+    "score": 100,
+    "rationale": "Leapfrog with central differences is symplectic and stable for this problem with small dt; pre-execution evaluation is fully positive."
+  },
+  {
+    "plan_id": "plan_06_finite_element_crank_nicolson",
+    "score": 100,
+    "rationale": "FEM with Crank-Nicolson is stable and accurate, and periodic BCs are handled; pre-execution evaluation is fully positive."
+  },
+  {
+    "plan_id": "plan_07_finite_element_imex_runge_kutta",
+    "score": 100,
+    "rationale": "FEM with IMEX Runge-Kutta is stable and efficient for linear problems; pre-execution evaluation is fully positive."
+  },
+  {
+    "plan_id": "plan_08_fourier_spectral_leapfrog",
+    "score": 100,
+    "rationale": "Fourier spectral with leapfrog is symplectic and stable for this linear periodic problem with chosen dt; pre-execution evaluation is fully positive."
+  },
+  {
+    "plan_id": "plan_09_pseudospectral_exponential_integrator",
+    "score": 100,
+    "rationale": "Pseudospectral with ETD-RK4 is highly accurate and stable for linear Schrödinger; pre-execution evaluation is fully positive."
+  },
+  {
+    "plan_id": "plan_10_finite_volume_runge_kutta",
+    "score": 100,
+    "rationale": "Finite volume with RK2 is less common for Schrödinger but feasible and stable here; pre-execution evaluation is fully positive."
+  }
+]

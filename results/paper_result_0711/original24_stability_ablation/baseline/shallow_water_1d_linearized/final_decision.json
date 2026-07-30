@@ -1,0 +1,26 @@
+{
+  "best_plan_id": "plan_fd_spectral_rk4_high",
+  "reasoning": "All plans use appropriate discretizations and time-stepping methods for the linearized 1D shallow water system with periodic boundary conditions. No plan violates stability or accuracy principles. The analytic solution is available, so L2 error is the primary metric. 'plan_fd_spectral_rk4_high' achieves an L2 error of 3.66e-10, which is orders of magnitude lower than all other plans, while also having the fastest runtime (10.80s). The next most accurate plan, 'plan_fd_central_cranknicolson_high', has an L2 error of 6.17e-4 and is slower. The remaining plans have much larger errors. Thus, 'plan_fd_spectral_rk4_high' is the clear best choice, balancing both accuracy and efficiency.",
+  "ranking": [
+    {
+      "plan_id": "plan_fd_spectral_rk4_high",
+      "rank": 1
+    },
+    {
+      "plan_id": "plan_fd_central_cranknicolson_high",
+      "rank": 2
+    },
+    {
+      "plan_id": "plan_fd_rk4_medium",
+      "rank": 3
+    },
+    {
+      "plan_id": "plan_fd_fd2_rk3_high",
+      "rank": 4
+    },
+    {
+      "plan_id": "plan_fd_fd4_rk4_medium",
+      "rank": 5
+    }
+  ]
+}

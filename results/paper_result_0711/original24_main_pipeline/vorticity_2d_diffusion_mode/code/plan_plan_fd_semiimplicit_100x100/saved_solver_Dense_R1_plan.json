@@ -1,0 +1,43 @@
+{
+  "plan_id": "plan_fd_semiimplicit_100x100",
+  "description": "Finite difference with second-order central differences and semi-implicit Crank-Nicolson/explicit Euler splitting on a 100x100 grid",
+  "literature_reference": null,
+  "spatial_discretization": {
+    "scheme": "finite_difference",
+    "Nx": 100,
+    "Ny": 100,
+    "Nz": null,
+    "order": 2,
+    "extra_parameters": {
+      "stencil": "central_5_point_laplacian",
+      "boundary_conditions": "periodic"
+    }
+  },
+  "time_stepping": {
+    "method": "Semi-implicit CN/Euler",
+    "dt": 0.01,
+    "Nt": 50,
+    "t_final": 0.5,
+    "explicit_or_implicit": "semi-implicit",
+    "order": 2,
+    "extra_parameters": {
+      "notes": "Implicit diffusion, explicit other terms (none here)"
+    }
+  },
+  "_plan_evaluation": {
+    "plan_id": "plan_fd_semiimplicit_100x100",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  "_llm_score": 100,
+  "_llm_score_rationale": "Semi-implicit Crank-Nicolson/explicit Euler splitting is robust and efficient for pure diffusion. The 100x100 grid ensures high spatial accuracy. Pre-execution evaluation is fully positive."
+}

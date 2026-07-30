@@ -1,0 +1,9 @@
+{
+  "best_plan_id": "plan_02_spectral_fourier_explicit_runge_kutta",
+  "reasoning": "Among the evaluated plans, plan_02_spectral_fourier_explicit_runge_kutta achieves an extremely small L2 error (1.09e-5) and max error (1.70e-5) with a reasonable runtime (16.7s). Since an analytic solution is available, the L2 error is the primary metric. Plan_09_discontinuous_galerkin_modal_lax_wendroff is much faster (14.9s) but has a vastly larger L2 error (0.93), making it much less accurate. Plan_06_spectral_element_method_radau_ii_a_implicit has catastrophic error (L2 error ~5e+147) and is also much slower. Plans 05 and 10 failed to execute. Therefore, plan_02 is the clear best choice, offering orders-of-magnitude better accuracy at only a modest computational cost.",
+  "ranking": [
+    {"plan_id": "plan_02_spectral_fourier_explicit_runge_kutta", "rank": 1},
+    {"plan_id": "plan_09_discontinuous_galerkin_modal_lax_wendroff", "rank": 2},
+    {"plan_id": "plan_06_spectral_element_method_radau_ii_a_implicit", "rank": 3}
+  ]
+}

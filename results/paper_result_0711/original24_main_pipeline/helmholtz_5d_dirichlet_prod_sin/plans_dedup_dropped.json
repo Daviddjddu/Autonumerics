@@ -1,0 +1,46 @@
+[
+  {
+    "plan_id": "plan_fd_sparse_grid_5d",
+    "duplicate_of": "plan_fd_loworder_5d",
+    "signature": [
+      "finite_difference",
+      2,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "plan_id": "plan_fem_discontinuous_5d",
+    "duplicate_of": "plan_fem_linear_5d",
+    "signature": [
+      "fem",
+      1,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "plan_id": "plan_fd_multigrid_5d",
+    "duplicate_of": "plan_fd_loworder_5d",
+    "signature": [
+      "finite_difference",
+      2,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "plan_id": "plan_fem_mixed_5d",
+    "duplicate_of": "plan_fem_linear_5d",
+    "signature": [
+      "fem",
+      1,
+      null,
+      null,
+      null
+    ]
+  }
+]

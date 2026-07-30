@@ -1,0 +1,26 @@
+{
+  "best_plan_id": "plan_fd_rk3_96x96",
+  "reasoning": "All plans use appropriate boundary conditions and discretizations for the 2D Allen-Cahn equation with periodic BCs. No plan violates stability or accuracy principles: explicit RK3 uses a sufficiently small dt for diffusion stability, and all implicit/semi-implicit methods use reasonable time steps. Among the plans, 'plan_fd_rk3_96x96' achieves an extremely low residual_l2 (1.64e-13) and relative_residual (8.29e-14), orders of magnitude better than the others, indicating much higher accuracy. Although its runtime (0.177 s) is higher than the rest, the accuracy gain is significant and justifies the cost. The next best plans (IMEX RK2, semi-implicit Euler, backward Euler, Crank-Nicolson) have much higher residuals. Therefore, 'plan_fd_rk3_96x96' is the best choice, with the others ranked by residual error.",
+  "ranking": [
+    {
+      "plan_id": "plan_fd_rk3_96x96",
+      "rank": 1
+    },
+    {
+      "plan_id": "plan_fd_semi_implicit_64x64",
+      "rank": 2
+    },
+    {
+      "plan_id": "plan_fd_imex_rk2_64x64",
+      "rank": 3
+    },
+    {
+      "plan_id": "plan_fd_backward_euler_32x32",
+      "rank": 4
+    },
+    {
+      "plan_id": "plan_fd_cn_64x64",
+      "rank": 5
+    }
+  ]
+}

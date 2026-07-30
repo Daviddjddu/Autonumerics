@@ -1,0 +1,103 @@
+[
+  {
+    "plan_id": "plan_fd_cartesian_100",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "No major structural incompatibility was detected by the pre-execution evaluator."
+    ],
+    "issues": [
+      "Curved or irregular domain may not be well represented by a plain Cartesian discretization."
+    ]
+  },
+  {
+    "plan_id": "plan_fem_triangular_mesh_p2",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "Grid is cheap but may be too coarse for multidimensional accuracy."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "plan_spectral_polar_chebyshev_50",
+    "stability_score": 100.0,
+    "stability_label": "high_risk",
+    "strengths": [
+      "No major structural incompatibility was detected by the pre-execution evaluator."
+    ],
+    "issues": [
+      "Curved or irregular domain may not be well represented by a plain Cartesian discretization.",
+      "Fourier-style spectral basis is usually incompatible with non-periodic Dirichlet boundaries."
+    ]
+  },
+  {
+    "plan_id": "plan_fdm_polar_80r_128theta",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "No major structural incompatibility was detected by the pre-execution evaluator."
+    ],
+    "issues": [
+      "Curved or irregular domain may not be well represented by a plain Cartesian discretization."
+    ]
+  },
+  {
+    "plan_id": "plan_fem_quadrilateral_mesh_p1",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "Grid is cheap but may be too coarse for multidimensional accuracy."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "plan_spectral_element_p3",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "Grid is cheap but may be too coarse for multidimensional accuracy."
+    ],
+    "issues": [
+      "Curved or irregular domain may not be well represented by a plain Cartesian discretization."
+    ]
+  },
+  {
+    "plan_id": "plan_meshless_rbf_collocation",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "Grid is cheap but may be too coarse for multidimensional accuracy."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "plan_fdm_embedded_boundary_120",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "No major structural incompatibility was detected by the pre-execution evaluator."
+    ],
+    "issues": [
+      "Curved or irregular domain may not be well represented by a plain Cartesian discretization."
+    ]
+  },
+  {
+    "plan_id": "plan_fvm_unstructured_triangles",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "Grid is cheap but may be too coarse for multidimensional accuracy. The spatial discretization is compatible with transport/shock-capturing needs."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "plan_isogeometric_analysis_nurbs",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "Grid is cheap but may be too coarse for multidimensional accuracy."
+    ],
+    "issues": []
+  }
+]

@@ -1,0 +1,145 @@
+[
+  {
+    "plan_id": "plan_fd_cn_1000",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  {
+    "plan_id": "plan_fd_backward_euler_500",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  {
+    "plan_id": "plan_fd_imex_rk_800",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  {
+    "plan_id": "plan_fd_explicit_rk4_2000",
+    "verdict": "reject",
+    "total_score": 72.1,
+    "stability_score": 28,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 82,
+    "red_flags": [
+      "Explicit time stepping for diffusion-like dynamics is stability-restrictive.",
+      "Explicit diffusion proxy exceeds a conservative parabolic stability scale."
+    ],
+    "recommended_changes": [
+      "Use implicit, Crank-Nicolson, ADI, IMEX, or reduce dt substantially.",
+      "Reduce dt, use implicit/ADI/Crank-Nicolson, or use IMEX splitting.",
+      "Time-history storage may be expensive; consider saving only diagnostics/final state."
+    ],
+    "reasoning_summary": "Time-history storage may be expensive; consider saving only diagnostics/final state.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {
+      "diffusion_ratio_dt_k_d_over_dx2": 40.00000000000001
+    }
+  },
+  {
+    "plan_id": "plan_fd_semiimplicit_euler_600",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  {
+    "plan_id": "plan_fd_cn_high_order_400",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  {
+    "plan_id": "plan_fd_explicit_rk3_1000",
+    "verdict": "reject",
+    "total_score": 74.8,
+    "stability_score": 28,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [
+      "Explicit time stepping for diffusion-like dynamics is stability-restrictive.",
+      "Explicit diffusion proxy exceeds a conservative parabolic stability scale."
+    ],
+    "recommended_changes": [
+      "Use implicit, Crank-Nicolson, ADI, IMEX, or reduce dt substantially.",
+      "Reduce dt, use implicit/ADI/Crank-Nicolson, or use IMEX splitting."
+    ],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {
+      "diffusion_ratio_dt_k_d_over_dx2": 50.00000000000001
+    }
+  },
+  {
+    "plan_id": "plan_fd_imex_rk3_1200",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  {
+    "plan_id": "plan_fd_semiimplicit_cn_700",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  }
+]

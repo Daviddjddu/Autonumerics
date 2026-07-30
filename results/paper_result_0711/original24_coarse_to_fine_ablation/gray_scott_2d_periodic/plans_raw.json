@@ -1,0 +1,268 @@
+[
+  {
+    "plan_id": "plan_fd_cn_100x100",
+    "description": "Implicit finite difference with Crank-Nicolson time stepping on a 100x100 grid for periodic 2D Gray-Scott system.",
+    "literature_reference": "Strikwerda (2004), Crank-Nicolson time discretization.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 100,
+      "Ny": 100,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "Crank-Nicolson",
+      "dt": 0.01,
+      "Nt": 100,
+      "t_final": 1.0,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "stability": "unconditionally stable for diffusion terms",
+        "notes": "Nonlinear reaction terms treated fully implicitly with Newton solver"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_backward_euler_50x50",
+    "description": "Low-resolution implicit finite difference with backward Euler time stepping on 50x50 grid for stable integration of stiff reaction-diffusion.",
+    "literature_reference": "Strikwerda (2004), implicit finite-difference schemes.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 50,
+      "Ny": 50,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "Backward Euler",
+      "dt": 0.02,
+      "Nt": 50,
+      "t_final": 1.0,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {
+        "stability": "unconditionally stable, suitable for stiff reaction terms"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_adi_cn_128x128",
+    "description": "Alternating Direction Implicit (ADI) scheme with Crank-Nicolson splitting on 128x128 grid for efficient 2D diffusion and reaction.",
+    "literature_reference": "Strikwerda (2004), implicit finite-difference schemes.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 128,
+      "Ny": 128,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "ADI Crank-Nicolson",
+      "dt": 0.01,
+      "Nt": 100,
+      "t_final": 1.0,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "notes": "ADI reduces 2D implicit solve to 1D tridiagonal solves per direction"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_spectral_imex_64x64",
+    "description": "Fourier spectral spatial discretization with IMEX Runge-Kutta time stepping on 64x64 grid exploiting periodicity and splitting diffusion and reaction.",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "spectral",
+      "Nx": 64,
+      "Ny": 64,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "boundary_conditions": "periodic",
+        "basis": "Fourier"
+      }
+    },
+    "time_stepping": {
+      "method": "IMEX Runge-Kutta",
+      "dt": 0.005,
+      "Nt": 200,
+      "t_final": 1.0,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 3,
+      "extra_parameters": {
+        "notes": "Diffusion treated implicitly, nonlinear reaction explicitly for efficiency and stability"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fem_backward_euler_50x50",
+    "description": "Low-order finite element method with backward Euler time stepping on 50x50 triangular mesh for robust reaction-diffusion solution.",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 50,
+      "Ny": 50,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "mesh_type": "triangular",
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "Backward Euler",
+      "dt": 0.02,
+      "Nt": 50,
+      "t_final": 1.0,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {
+        "notes": "Suitable for complex geometries and periodic BCs"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fem_cn_100x100",
+    "description": "Second-order finite element method with Crank-Nicolson time stepping on 100x100 mesh for accurate 2D Gray-Scott simulation.",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 100,
+      "Ny": 100,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "mesh_type": "triangular",
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "Crank-Nicolson",
+      "dt": 0.01,
+      "Nt": 100,
+      "t_final": 1.0,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "notes": "Higher order spatial and temporal accuracy"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fv_tvd_rk3_128x128",
+    "description": "Finite volume method with TVD Runge-Kutta 3 explicit time stepping on 128x128 grid for conservative reaction-diffusion approximation.",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 128,
+      "Ny": 128,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_conditions": "periodic",
+        "flux_limiter": "minmod"
+      }
+    },
+    "time_stepping": {
+      "method": "TVD Runge-Kutta 3",
+      "dt": 0.0001,
+      "Nt": 10000,
+      "t_final": 1.0,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "stability": "CFL limited by diffusion, very small dt required"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_semi_implicit_100x100",
+    "description": "Finite difference spatial discretization with semi-implicit time stepping treating diffusion implicitly and reaction explicitly on 100x100 grid.",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 100,
+      "Ny": 100,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "Semi-implicit Euler",
+      "dt": 0.01,
+      "Nt": 100,
+      "t_final": 1.0,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 1,
+      "extra_parameters": {
+        "notes": "Implicit diffusion step for stability, explicit reaction for efficiency"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_spectral_backward_euler_32x32",
+    "description": "Low-resolution Fourier spectral method with backward Euler time stepping on 32x32 grid for stable but coarse Gray-Scott simulation.",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "spectral",
+      "Nx": 32,
+      "Ny": 32,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "boundary_conditions": "periodic",
+        "basis": "Fourier"
+      }
+    },
+    "time_stepping": {
+      "method": "Backward Euler",
+      "dt": 0.02,
+      "Nt": 50,
+      "t_final": 1.0,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {
+        "notes": "Robust implicit time stepping for stiff reaction-diffusion"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fv_implicit_64x64",
+    "description": "Finite volume spatial discretization with fully implicit backward Euler time stepping on 64x64 grid for stable reaction-diffusion solution with periodic BCs.",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 64,
+      "Ny": 64,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "Backward Euler",
+      "dt": 0.01,
+      "Nt": 100,
+      "t_final": 1.0,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {
+        "notes": "Implicit solves handle stiffness, suitable for reaction-diffusion"
+      }
+    }
+  }
+]

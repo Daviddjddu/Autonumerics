@@ -1,0 +1,106 @@
+[
+  {
+    "plan_id": "plan_fv_tvd_runge_kutta_80x80",
+    "description": "Finite volume method with second-order TVD spatial reconstruction on 80x80 grid and explicit strong stability preserving Runge-Kutta time stepping.",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 80,
+      "Ny": 80,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "reconstruction": "TVD",
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "ssp_runge_kutta_3",
+      "dt": 0.0001,
+      "Nt": 10000,
+      "t_final": 1.0,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "output_dt": 0.01
+      }
+    },
+    "_plan_evaluation": {
+      "plan_id": "plan_fv_tvd_runge_kutta_80x80",
+      "verdict": "reject",
+      "total_score": 72.1,
+      "stability_score": 28,
+      "geometry_score": 100,
+      "resolution_score": 100,
+      "cost_score": 82,
+      "red_flags": [
+        "Explicit time stepping for diffusion-like dynamics is stability-restrictive.",
+        "Explicit diffusion proxy exceeds a conservative parabolic stability scale."
+      ],
+      "recommended_changes": [
+        "Use implicit, Crank-Nicolson, ADI, IMEX, or reduce dt substantially.",
+        "Reduce dt, use implicit/ADI/Crank-Nicolson, or use IMEX splitting.",
+        "Time-history storage may be expensive; consider saving only diagnostics/final state."
+      ],
+      "reasoning_summary": "Time-history storage may be expensive; consider saving only diagnostics/final state.",
+      "operator_compatibility_score": 100,
+      "stability_proxies": {
+        "diffusion_ratio_dt_k_d_over_dx2": 1.2799999999999998
+      }
+    },
+    "_llm_score": 72,
+    "_llm_score_rationale": "Explicit TVD Runge-Kutta is not efficient or stable for diffusion-dominated problems, as confirmed by the pre-execution rejection and red flags. The plan is penalized for stability and cost."
+  },
+  {
+    "plan_id": "plan_fd_explicit_runge_kutta_120x120",
+    "description": "High-resolution finite difference with 120x120 grid and explicit fourth-order Runge-Kutta time stepping with small dt for stability.",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 120,
+      "Ny": 120,
+      "Nz": null,
+      "order": 4,
+      "extra_parameters": {
+        "grid_spacing": 0.0083333333,
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "runge_kutta_4",
+      "dt": 5e-05,
+      "Nt": 20000,
+      "t_final": 1.0,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {
+        "output_dt": 0.01
+      }
+    },
+    "_plan_evaluation": {
+      "plan_id": "plan_fd_explicit_runge_kutta_120x120",
+      "verdict": "reject",
+      "total_score": 69.55,
+      "stability_score": 28,
+      "geometry_score": 100,
+      "resolution_score": 100,
+      "cost_score": 65,
+      "red_flags": [
+        "Explicit time stepping for diffusion-like dynamics is stability-restrictive.",
+        "Explicit diffusion proxy exceeds a conservative parabolic stability scale."
+      ],
+      "recommended_changes": [
+        "Use implicit, Crank-Nicolson, ADI, IMEX, or reduce dt substantially.",
+        "Reduce dt, use implicit/ADI/Crank-Nicolson, or use IMEX splitting.",
+        "Storing all time snapshots may be memory-heavy; prefer sparse snapshot storage."
+      ],
+      "reasoning_summary": "Storing all time snapshots may be memory-heavy; prefer sparse snapshot storage.",
+      "operator_compatibility_score": 100,
+      "stability_proxies": {
+        "diffusion_ratio_dt_k_d_over_dx2": 1.4400000000000002
+      }
+    },
+    "_llm_score": 70,
+    "_llm_score_rationale": "Explicit Runge-Kutta is not efficient or stable for diffusion-dominated systems, requiring a very small time step. The plan is penalized for stability and cost, as reflected in the pre-execution rejection."
+  }
+]

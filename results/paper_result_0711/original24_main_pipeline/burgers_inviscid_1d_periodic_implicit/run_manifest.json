@@ -1,0 +1,81 @@
+{
+  "problem_id": "burgers_inviscid_1d_periodic_implicit",
+  "problem_catalog": "original24",
+  "seed": 1,
+  "model_config": {
+    "formulator": "gpt-4.1",
+    "planner": "gpt-4.1-mini",
+    "selector": "gpt-4.1",
+    "coder": "gpt-4.1",
+    "critic": "gpt-4.1",
+    "reasoner": "gpt-4.1"
+  },
+  "output_dir": "corrected_results/original24/batch_2026-07-08_21-30-33/run_burgers_inviscid_1d_periodic_implicit_2026-07-08_22-00-41",
+  "family": "burgers_inviscid",
+  "dimension": 1,
+  "time_dependent": true,
+  "method_candidates": [
+    "finite_volume_upwind",
+    "finite_volume_godunov_tvd",
+    "explicit_ssprk"
+  ],
+  "num_raw_plans": 10,
+  "num_deduped_plans": 10,
+  "num_dedup_dropped": 0,
+  "num_evaluator_accept": 8,
+  "num_evaluator_accept_with_modification": 2,
+  "num_evaluator_reject": 0,
+  "num_selected_plans": 5,
+  "best_plan_id": "plan_06_spectral_fourier_imex",
+  "runnable_solver_scripts": [
+    {
+      "plan_id": "plan_01_fv_upwind_explicit",
+      "pde_spec_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_burgers_inviscid_1d_periodic_implicit_2026-07-08_22-00-41/code/plan_plan_01_fv_upwind_explicit/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_burgers_inviscid_1d_periodic_implicit_2026-07-08_22-00-41/code/plan_plan_01_fv_upwind_explicit/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_burgers_inviscid_1d_periodic_implicit_2026-07-08_22-00-41/code/plan_plan_01_fv_upwind_explicit/saved_solver_Dense_R1_run.py"
+    },
+    {
+      "plan_id": "plan_02_fv_godunov_tvd_explicit",
+      "pde_spec_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_burgers_inviscid_1d_periodic_implicit_2026-07-08_22-00-41/code/plan_plan_02_fv_godunov_tvd_explicit/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_burgers_inviscid_1d_periodic_implicit_2026-07-08_22-00-41/code/plan_plan_02_fv_godunov_tvd_explicit/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_burgers_inviscid_1d_periodic_implicit_2026-07-08_22-00-41/code/plan_plan_02_fv_godunov_tvd_explicit/saved_solver_Dense_R1_run.py"
+    },
+    {
+      "plan_id": "plan_03_fv_lax_friedrichs_explicit",
+      "pde_spec_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_burgers_inviscid_1d_periodic_implicit_2026-07-08_22-00-41/code/plan_plan_03_fv_lax_friedrichs_explicit/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_burgers_inviscid_1d_periodic_implicit_2026-07-08_22-00-41/code/plan_plan_03_fv_lax_friedrichs_explicit/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_burgers_inviscid_1d_periodic_implicit_2026-07-08_22-00-41/code/plan_plan_03_fv_lax_friedrichs_explicit/saved_solver_Dense_R1_run.py"
+    },
+    {
+      "plan_id": "plan_04_fem_cg_implicit_midpoint",
+      "pde_spec_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_burgers_inviscid_1d_periodic_implicit_2026-07-08_22-00-41/code/plan_plan_04_fem_cg_implicit_midpoint/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_burgers_inviscid_1d_periodic_implicit_2026-07-08_22-00-41/code/plan_plan_04_fem_cg_implicit_midpoint/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_burgers_inviscid_1d_periodic_implicit_2026-07-08_22-00-41/code/plan_plan_04_fem_cg_implicit_midpoint/saved_solver_Dense_R1_run.py"
+    },
+    {
+      "plan_id": "plan_06_spectral_fourier_imex",
+      "pde_spec_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_burgers_inviscid_1d_periodic_implicit_2026-07-08_22-00-41/code/plan_plan_06_spectral_fourier_imex/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_burgers_inviscid_1d_periodic_implicit_2026-07-08_22-00-41/code/plan_plan_06_spectral_fourier_imex/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_burgers_inviscid_1d_periodic_implicit_2026-07-08_22-00-41/code/plan_plan_06_spectral_fourier_imex/saved_solver_Dense_R1_run.py"
+    }
+  ],
+  "stage_times_s": {
+    "formulator_s": 1.407315969467163,
+    "planner_s": 38.106858015060425,
+    "selector_scoring_s": 6.573309898376465,
+    "codegen_execution_s": 130.57937788963318,
+    "final_selection_s": 3.677154779434204,
+    "final_report_s": 5.860410928726196
+  },
+  "api_cost_totals": {
+    "requests": 12,
+    "input_tokens": 38020,
+    "cached_input_tokens": 12288,
+    "cache_write_tokens": 0,
+    "output_tokens": 16728,
+    "total_tokens": 54748,
+    "estimated_cost_usd": 0.1734688,
+    "unestimated_requests": 0
+  },
+  "api_cost_report_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_burgers_inviscid_1d_periodic_implicit_2026-07-08_22-00-41/api_cost_report.json"
+}

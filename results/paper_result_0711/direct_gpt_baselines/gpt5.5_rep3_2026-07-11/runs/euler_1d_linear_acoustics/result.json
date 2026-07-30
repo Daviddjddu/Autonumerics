@@ -1,0 +1,6 @@
+{
+  "problem_id": "euler_1d_linear_acoustics",
+  "status": "failed",
+  "error": "u_exact shape (2, 256) != u_final shape (2, 401, 256)",
+  "traceback": "Traceback (most recent call last):\n  File \"./direct_gpt_5.5_rep3_2026-07-11/direct_gpt55_batch.py\", line 336, in _evaluate_one\n    exact = _align_exact_to_result(np.asarray(exact), u, coords, evaluator_spec)\n  File \"./paper_basis_0710/scripts/runner_single_prob.py\", line 876, in _align_exact_to_result\n    raise ValueError(f\"u_exact shape {u_exact.shape} != u_final shape {u_final.shape}\")\nValueError: u_exact shape (2, 256) != u_final shape (2, 401, 256)\n"
+}

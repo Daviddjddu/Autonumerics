@@ -1,0 +1,31 @@
+{
+  "absolute_residual_l2": 0.05838396911039182,
+  "candidate_returned_residual_used": false,
+  "condition": "baseline",
+  "current_solver_execution_seconds": 0.011681084011797793,
+  "delta_t": 0.001,
+  "expected_final_time": 0.2,
+  "experiment": "original24_stability",
+  "formula": "||sum_j T_j(u_h) - f||_L2 / (sum_j ||T_j(u_h)||_L2 + ||f||_L2 + eps)",
+  "new_metric_name": "independent_term_balanced_relative_residual",
+  "normalization_denominator": 6.150180186096574,
+  "normalization_epsilon": 1e-12,
+  "observed_final_time": 0.2,
+  "observed_previous_time": 0.199,
+  "old_solver_reported_relative_residual": 0.09310932756290545,
+  "plan_id": "plan_01_fd_cn_100",
+  "previous_solver_execution_seconds": 0.011578083998756483,
+  "previous_time": 0.199,
+  "problem_id": "burgers_1d_viscous_periodic",
+  "source_code_path": "./results/paper_result_0711/original24_stability_ablation/baseline/burgers_1d_viscous_periodic/code/plan_plan_01_fd_cn_100/code_Dense_R1_final.py",
+  "source_code_sha256": "483e33b722921c14e7a53784db6f221d00ff81abc04b6345851bb165bf5bb226",
+  "spatial_derivative_method": "evaluator-owned centered second-order periodic differences",
+  "status": "success",
+  "temporal_derivative_method": "independent two-replay backward difference",
+  "term_balanced_relative_residual": 0.009493050178005799,
+  "term_l2_norms": {
+    "minus_nu_u_xx": 2.0132102847953233,
+    "u_t": 1.2605167899950331,
+    "u_times_u_x": 2.876453111305218
+  }
+}

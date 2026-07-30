@@ -1,0 +1,389 @@
+[
+  {
+    "plan_id": "plan_fd_cn_50x50",
+    "plan": {
+      "plan_id": "plan_fd_cn_50x50",
+      "description": "Finite difference spatial discretization with Crank-Nicolson implicit time stepping, moderate resolution",
+      "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 50,
+        "Ny": 50,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "grid_type": "uniform",
+          "boundary_conditions": "periodic"
+        }
+      },
+      "time_stepping": {
+        "method": "Crank-Nicolson",
+        "dt": 0.01,
+        "Nt": 50,
+        "t_final": 0.5,
+        "explicit_or_implicit": "implicit",
+        "order": 2,
+        "extra_parameters": {
+          "stability_notes": "Unconditionally stable for diffusion; dt chosen for accuracy"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_cn_50x50",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Crank-Nicolson is unconditionally stable and second-order accurate for diffusion; the plan is accepted with perfect scores in all evaluation categories and is well-suited for this periodic, diffusion-dominated PDE."
+    },
+    "metrics": {
+      "runtime_s": 14.776103019714355,
+      "l2_error": 0.000256397527580452,
+      "max_error": 3.5476047835492075e-05,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study/stability/ablation_2026-07-09_02-44-26/baseline/run_vorticity_2d_diffusion_mode_2026-07-09_05-03-41/code/plan_plan_fd_cn_50x50/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1
+  },
+  {
+    "plan_id": "plan_fd_fe_100x100",
+    "plan": {
+      "plan_id": "plan_fd_fe_100x100",
+      "description": "Finite difference spatial discretization with fully implicit backward Euler time stepping, high resolution",
+      "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 100,
+        "Ny": 100,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "grid_type": "uniform",
+          "boundary_conditions": "periodic"
+        }
+      },
+      "time_stepping": {
+        "method": "Backward Euler",
+        "dt": 0.02,
+        "Nt": 25,
+        "t_final": 0.5,
+        "explicit_or_implicit": "implicit",
+        "order": 1,
+        "extra_parameters": {
+          "stability_notes": "Unconditionally stable; suitable for stiff diffusion"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_fe_100x100",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Backward Euler is unconditionally stable and robust for diffusion; the high spatial resolution offsets the lower (first) order in time, and the plan is accepted with perfect scores in all evaluation categories."
+    },
+    "metrics": {
+      "runtime_s": 19.34841227531433,
+      "l2_error": 2.4255527460479622e+30,
+      "max_error": 4.5551249554405854e+29,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study/stability/ablation_2026-07-09_02-44-26/baseline/run_vorticity_2d_diffusion_mode_2026-07-09_05-03-41/code/plan_plan_fd_fe_100x100/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1
+  },
+  {
+    "plan_id": "plan_fd_imex_80x80",
+    "plan": {
+      "plan_id": "plan_fd_imex_80x80",
+      "description": "Finite difference spatial discretization with IMEX RK scheme: implicit diffusion, explicit nonlinear terms (though linear here), medium resolution",
+      "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 80,
+        "Ny": 80,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "grid_type": "uniform",
+          "boundary_conditions": "periodic"
+        }
+      },
+      "time_stepping": {
+        "method": "IMEX RK (e.g., ARS(2,2,2))",
+        "dt": 0.005,
+        "Nt": 100,
+        "t_final": 0.5,
+        "explicit_or_implicit": "semi-implicit",
+        "order": 2,
+        "extra_parameters": {
+          "stability_notes": "Implicit treatment of diffusion allows larger dt than explicit"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_imex_80x80",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "IMEX RK is well-suited for diffusion, offering stability and efficiency; the plan is accepted with perfect scores and no red flags, making it highly suitable."
+    },
+    "metrics": {
+      "runtime_s": 33.35003304481506,
+      "l2_error": 3.0389374453113165,
+      "max_error": 0.42214224408436274,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study/stability/ablation_2026-07-09_02-44-26/baseline/run_vorticity_2d_diffusion_mode_2026-07-09_05-03-41/code/plan_plan_fd_imex_80x80/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 2,
+    "total_dense_attempts": 1
+  },
+  {
+    "plan_id": "plan_fd_rk4_64x64",
+    "plan": {
+      "plan_id": "plan_fd_rk4_64x64",
+      "description": "Finite difference spatial discretization with classical explicit RK4 time stepping, medium resolution",
+      "literature_reference": "Strikwerda (2004), standard Runge-Kutta time integration for nonstiff semi-discrete systems.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 64,
+        "Ny": 64,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "grid_type": "uniform",
+          "boundary_conditions": "periodic"
+        }
+      },
+      "time_stepping": {
+        "method": "RK4",
+        "dt": 0.0005,
+        "Nt": 1000,
+        "t_final": 0.5,
+        "explicit_or_implicit": "explicit",
+        "order": 4,
+        "extra_parameters": {
+          "stability_notes": "dt limited by diffusion CFL: dt <= dx^2/(4*nu)"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_rk4_64x64",
+        "verdict": "accept_with_modification",
+        "total_score": 89.5,
+        "stability_score": 70,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [
+          "Explicit time stepping for diffusion-like dynamics is stability-restrictive."
+        ],
+        "recommended_changes": [
+          "Use implicit, Crank-Nicolson, ADI, IMEX, or reduce dt substantially."
+        ],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {
+          "diffusion_ratio_dt_k_d_over_dx2": 0.2048
+        }
+      },
+      "_llm_score": 89,
+      "_llm_score_rationale": "Explicit RK4 is accurate but stability-restrictive for diffusion; the plan is accepted with modification due to explicit time stepping, as reflected in the lower stability score and red flags."
+    },
+    "metrics": {
+      "runtime_s": 23.264802932739258,
+      "l2_error": 0.0015861818076232952,
+      "max_error": 0.00022033831227064038,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study/stability/ablation_2026-07-09_02-44-26/baseline/run_vorticity_2d_diffusion_mode_2026-07-09_05-03-41/code/plan_plan_fd_rk4_64x64/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 2,
+    "total_dense_attempts": 1
+  },
+  {
+    "plan_id": "plan_fd_rk2_50x50",
+    "plan": {
+      "plan_id": "plan_fd_rk2_50x50",
+      "description": "Medium resolution finite difference with explicit second-order Runge-Kutta (Heun's method)",
+      "literature_reference": "Strikwerda (2004), standard Runge-Kutta time integration for nonstiff semi-discrete systems.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 50,
+        "Ny": 50,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "grid_type": "uniform",
+          "boundary_conditions": "periodic"
+        }
+      },
+      "time_stepping": {
+        "method": "RK2 (Heun)",
+        "dt": 0.001,
+        "Nt": 500,
+        "t_final": 0.5,
+        "explicit_or_implicit": "explicit",
+        "order": 2,
+        "extra_parameters": {
+          "stability_notes": "dt chosen to satisfy diffusion CFL condition"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_rk2_50x50",
+        "verdict": "accept_with_modification",
+        "total_score": 89.5,
+        "stability_score": 70,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [
+          "Explicit time stepping for diffusion-like dynamics is stability-restrictive."
+        ],
+        "recommended_changes": [
+          "Use implicit, Crank-Nicolson, ADI, IMEX, or reduce dt substantially."
+        ],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {
+          "diffusion_ratio_dt_k_d_over_dx2": 0.25
+        }
+      },
+      "_llm_score": 89,
+      "_llm_score_rationale": "Explicit RK2 is stability-restrictive for diffusion; the plan is accepted with modification, with stability concerns and recommendations for implicit or semi-implicit alternatives."
+    },
+    "metrics": {
+      "runtime_s": 11.945192098617554,
+      "l2_error": 0.002604717564791704,
+      "max_error": 0.0003603977222332577,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study/stability/ablation_2026-07-09_02-44-26/baseline/run_vorticity_2d_diffusion_mode_2026-07-09_05-03-41/code/plan_plan_fd_rk2_50x50/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1
+  }
+]

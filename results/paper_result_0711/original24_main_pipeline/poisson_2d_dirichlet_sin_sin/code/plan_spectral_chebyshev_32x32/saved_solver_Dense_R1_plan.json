@@ -1,0 +1,41 @@
+{
+  "plan_id": "spectral_chebyshev_32x32",
+  "description": "Chebyshev spectral collocation method with 32x32 points for high-accuracy solution of Poisson with Dirichlet BCs.",
+  "literature_reference": null,
+  "spatial_discretization": {
+    "scheme": "spectral",
+    "Nx": 32,
+    "Ny": 32,
+    "Nz": null,
+    "order": null,
+    "extra_parameters": {
+      "basis": "Chebyshev polynomials",
+      "collocation_type": "Gauss-Lobatto"
+    }
+  },
+  "time_stepping": {
+    "method": null,
+    "dt": null,
+    "Nt": null,
+    "t_final": null,
+    "explicit_or_implicit": null,
+    "order": null,
+    "extra_parameters": {}
+  },
+  "_plan_evaluation": {
+    "plan_id": "spectral_chebyshev_32x32",
+    "verdict": "accept",
+    "total_score": 98.8,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 92,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "Grid is cheap but may be too coarse for multidimensional accuracy.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  "_llm_score": 98,
+  "_llm_score_rationale": "Chebyshev spectral methods are highly accurate for smooth solutions and Dirichlet BCs, but the 32x32 grid may be marginal for 2D accuracy. Pre-execution evaluation notes possible coarseness but otherwise finds no issues."
+}

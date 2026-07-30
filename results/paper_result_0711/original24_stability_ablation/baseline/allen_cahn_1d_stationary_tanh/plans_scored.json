@@ -1,0 +1,52 @@
+[
+  {
+    "plan_id": "plan_fd_cn_100",
+    "score": 100,
+    "rationale": "Crank-Nicolson with central differences is stable, accurate, and efficient for this reaction-diffusion PDE. The plan is fully accepted with no red flags."
+  },
+  {
+    "plan_id": "plan_fd_be_200",
+    "score": 100,
+    "rationale": "Backward Euler with a fine grid is robust for stiff nonlinearities and provides high resolution; fully accepted with no issues."
+  },
+  {
+    "plan_id": "plan_fd_rk4_100",
+    "score": 100,
+    "rationale": "Explicit RK4 is stable here due to small dt, and the plan is fully accepted, though it is less efficient than implicit methods for stiff problems."
+  },
+  {
+    "plan_id": "plan_fd_rk3_150",
+    "score": 83,
+    "rationale": "Explicit SSP-RK3 is less stable for diffusion-dominated problems and flagged as stability-restrictive; accepted with modification, so score is reduced."
+  },
+  {
+    "plan_id": "plan_fd_imex_100",
+    "score": 100,
+    "rationale": "IMEX is well-suited for reaction-diffusion, balancing stability and efficiency; plan is fully accepted."
+  },
+  {
+    "plan_id": "plan_fem_cn_50",
+    "score": 100,
+    "rationale": "FEM with Crank-Nicolson is stable and accurate for this PDE; plan is fully accepted."
+  },
+  {
+    "plan_id": "plan_fem_be_100",
+    "score": 100,
+    "rationale": "FEM with quadratic elements and backward Euler is robust and accurate for stiff nonlinear PDEs; plan is fully accepted."
+  },
+  {
+    "plan_id": "plan_spectral_rk4_64",
+    "score": 100,
+    "rationale": "Spectral RK4 is accepted and suitable for smooth solutions, though explicit time stepping is less efficient for stiff terms."
+  },
+  {
+    "plan_id": "plan_spectral_imex_64",
+    "score": 100,
+    "rationale": "Spectral IMEX is efficient and stable for this problem; plan is fully accepted."
+  },
+  {
+    "plan_id": "plan_fvm_be_100",
+    "score": 100,
+    "rationale": "FVM with backward Euler is robust and conservative, suitable for this PDE; plan is fully accepted."
+  }
+]

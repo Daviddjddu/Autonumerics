@@ -1,0 +1,139 @@
+{
+  "equation_type": "Eikonal",
+  "governing_equation": "|grad(u)| = 1",
+  "spatial_dimension": 2,
+  "time_dependent": false,
+  "spatial_variables": [
+    "x",
+    "y"
+  ],
+  "time_variable": null,
+  "t_span": null,
+  "final_time": null,
+  "domain": {
+    "bounds": {
+      "x": [
+        0.0,
+        1.0
+      ],
+      "y": [
+        0.0,
+        1.0
+      ]
+    },
+    "exclusions": [
+      {
+        "type": "disk",
+        "center": [
+          0.5,
+          0.5
+        ],
+        "radius": 0.15
+      }
+    ],
+    "x_min": 0.0,
+    "x_max": 1.0,
+    "y_min": 0.0,
+    "y_max": 1.0
+  },
+  "initial_condition": null,
+  "boundary_conditions": {
+    "type": "Dirichlet and state-constraint",
+    "values": {
+      "Dirichlet_seed": {
+        "location": [
+          0.1,
+          0.1
+        ],
+        "value": 0.0,
+        "description": "u = 0 at the point source (0.1,0.1), represented numerically by fixing the nearest grid node or a small seed ball around the source"
+      },
+      "state_constraint_outer": {
+        "location": "boundary of [0,1]x[0,1]",
+        "description": "impenetrable/state-constraint boundary: characteristics may not exit the square"
+      },
+      "state_constraint_obstacle": {
+        "location": "boundary of disk B((0.5,0.5), 0.15)",
+        "description": "impenetrable/state-constraint boundary: characteristics may not enter the disk"
+      }
+    }
+  },
+  "parameters": {},
+  "source_terms": {},
+  "analytic_solution_status": "not_provided",
+  "analytic_solution_source_text": null,
+  "analytic_solution": null,
+  "missing_required_information": [],
+  "notes": "No analytic solution is assumed. The problem is well-posed as a static Eikonal equation with a point Dirichlet seed and state-constraint boundaries.",
+  "problem_features": [
+    {
+      "name": "spatial_dimension",
+      "value": 2.0,
+      "description": "Number of spatial dimensions"
+    },
+    {
+      "name": "operator_order",
+      "value": 2.0,
+      "description": "Highest stated spatial derivative order"
+    },
+    {
+      "name": "time_dependent",
+      "value": 0.0,
+      "description": "Whether the PDE evolves in time"
+    },
+    {
+      "name": "linear",
+      "value": 0.0,
+      "description": "Whether the PDE is linear"
+    },
+    {
+      "name": "stiff",
+      "value": 0.0,
+      "description": "Whether stiffness is indicated"
+    },
+    {
+      "name": "periodic_bc",
+      "value": 0.0,
+      "description": "Whether periodic boundary conditions are present"
+    },
+    {
+      "name": "analytic_solution_available",
+      "value": 0.0,
+      "description": "Whether an exact or manufactured solution is available"
+    },
+    {
+      "name": "parameter_count",
+      "value": 0.0,
+      "description": "Number of explicit PDE parameters"
+    },
+    {
+      "name": "transport_dominated_hint",
+      "value": 0.0,
+      "description": "Whether transport or conservation structure appears"
+    },
+    {
+      "name": "diffusion_dominated_hint",
+      "value": 0.0,
+      "description": "Whether diffusion or elliptic structure appears"
+    },
+    {
+      "name": "wave_like_hint",
+      "value": 0.0,
+      "description": "Whether oscillatory or wave structure appears"
+    },
+    {
+      "name": "reaction_term_hint",
+      "value": 0.0,
+      "description": "Whether a reaction/source mechanism appears"
+    },
+    {
+      "name": "high_order_operator_hint",
+      "value": 0.0,
+      "description": "Whether higher-order spatial operators are likely"
+    }
+  ],
+  "id": "eikonal_2d_point_source_obstacle",
+  "family": "eikonal",
+  "dimension": 2,
+  "description": "Solve the 2D static Eikonal equation |grad(u)| = 1 in\nOmega = [0,1]x[0,1] with B((0.5,0.5), 0.15) removed.\nUse Dirichlet seed data u = 0 at the point source (0.1,0.1), represented\nnumerically by fixing the nearest grid node or a small seed ball around the source.\nTreat the removed disk and the outer square boundary as impenetrable/state-constraint\nboundaries: characteristics may travel around the obstacle but not through it or out of\nthe square.\nInterpret u as the travel-time distance function around the obstacle.\nNo analytic solution is assumed."
+}

@@ -1,0 +1,6 @@
+plan_id,status,evaluator_verdict,evaluator_total_score,evaluator_stability_score,evaluator_geometry_score,evaluator_resolution_score,evaluator_cost_score,stability_score,stability_label,runtime_s,l2_error,residual_l2,relative_residual,num_attempts,restarts_used,error
+plan_01_fv_upwind_explicit,success,accept,100.0,100,100,100,100,100.0,low_risk,17.787214040756226,,0.008155448466490684,0.004610569300907289,2,0,
+plan_02_fv_godunov_tvd_explicit,success,accept,100.0,100,100,100,100,100.0,low_risk,65.35767984390259,,2.748265628351665e+16,1.0,4,0,
+plan_03_fv_lax_friedrichs_explicit,success,accept,100.0,100,100,100,100,100.0,low_risk,12.124333143234253,,0.011117319260640584,0.006312299711763129,2,0,
+plan_04_fem_cg_implicit_midpoint,success,accept,100.0,100,100,100,100,100.0,low_risk,14.030526876449585,,0.000729855573271888,0.00041178681555608494,2,0,
+plan_06_spectral_fourier_imex,success,accept,100.0,100,100,100,100,100.0,low_risk,21.277689933776855,,1.0541603955083635e-10,5.947463145369168e-11,2,0,

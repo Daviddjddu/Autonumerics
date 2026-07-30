@@ -1,0 +1,26 @@
+{
+  "best_plan_id": "plan_fd_rk4_100",
+  "reasoning": "All plans use appropriate discretizations and boundary conditions for the 1D Allen–Cahn equation with Dirichlet BCs. No plan violates stability or accuracy principles: the explicit RK4 plan uses a sufficiently small dt (0.0001) for stability with diffusion and nonlinear reaction, as noted in its description. The implicit and semi-implicit plans (Crank-Nicolson, Backward Euler, IMEX) are also stable. Comparing accuracy, plan_fd_rk4_100 achieves the lowest l2_error (0.00069) and max_error (0.0031), significantly outperforming all others. Its runtime (15.35s) is also the fastest among all plans. The next most accurate plan, plan_fem_cn_50, has a higher l2_error (0.0030) and a longer runtime (25.38s). All other plans have much larger errors. Therefore, plan_fd_rk4_100 is the clear best choice, balancing both accuracy and efficiency.",
+  "ranking": [
+    {
+      "plan_id": "plan_fd_rk4_100",
+      "rank": 1
+    },
+    {
+      "plan_id": "plan_fem_cn_50",
+      "rank": 2
+    },
+    {
+      "plan_id": "plan_fd_imex_100",
+      "rank": 3
+    },
+    {
+      "plan_id": "plan_fd_cn_100",
+      "rank": 4
+    },
+    {
+      "plan_id": "plan_fd_be_200",
+      "rank": 5
+    }
+  ]
+}

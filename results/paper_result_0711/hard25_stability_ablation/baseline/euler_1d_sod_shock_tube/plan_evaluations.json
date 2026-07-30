@@ -1,0 +1,118 @@
+[
+  {
+    "plan_id": "plan_fd_rk3_weno5",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  {
+    "plan_id": "plan_fd_rusanov_rk2",
+    "verdict": "accept_with_modification",
+    "total_score": 90.25,
+    "stability_score": 75,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [
+      "Transport-like PDE lacks a clearly upwind/conservative/shock-capturing discretization."
+    ],
+    "recommended_changes": [
+      "Use upwind finite volume, TVD, WENO, Godunov, or a limiter-based method."
+    ],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 90,
+    "stability_proxies": {
+      "transport_cfl_dt_a_over_dx": 0.1
+    }
+  },
+  {
+    "plan_id": "plan_fd_lax_friedrichs_forward_euler",
+    "verdict": "accept_with_modification",
+    "total_score": 90.25,
+    "stability_score": 75,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [
+      "Transport-like PDE lacks a clearly upwind/conservative/shock-capturing discretization."
+    ],
+    "recommended_changes": [
+      "Use upwind finite volume, TVD, WENO, Godunov, or a limiter-based method."
+    ],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 90,
+    "stability_proxies": {
+      "transport_cfl_dt_a_over_dx": 0.01
+    }
+  },
+  {
+    "plan_id": "plan_fd_hllc_rk4",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  {
+    "plan_id": "plan_fd_weno3_rk3",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  {
+    "plan_id": "plan_fd_rusanov_rk3_high_res",
+    "verdict": "accept_with_modification",
+    "total_score": 90.25,
+    "stability_score": 75,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [
+      "Transport-like PDE lacks a clearly upwind/conservative/shock-capturing discretization."
+    ],
+    "recommended_changes": [
+      "Use upwind finite volume, TVD, WENO, Godunov, or a limiter-based method."
+    ],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 90,
+    "stability_proxies": {
+      "transport_cfl_dt_a_over_dx": 0.075
+    }
+  },
+  {
+    "plan_id": "plan_fd_lax_wendroff_rk2",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  }
+]

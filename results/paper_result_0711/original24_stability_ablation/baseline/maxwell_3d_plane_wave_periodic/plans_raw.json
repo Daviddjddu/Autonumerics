@@ -1,0 +1,283 @@
+[
+  {
+    "plan_id": "plan_fd_rk4_medium",
+    "description": "3D finite difference with 4th-order central differences in space and classical explicit RK4 time stepping for Maxwell with periodic BCs",
+    "literature_reference": "Strikwerda (2004), standard Runge-Kutta time integration for nonstiff semi-discrete systems",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 64,
+      "Ny": 64,
+      "Nz": 64,
+      "order": 4,
+      "extra_parameters": {
+        "stencil": "central",
+        "periodic": true
+      }
+    },
+    "time_stepping": {
+      "method": "RK4",
+      "dt": 0.01,
+      "Nt": 100,
+      "t_final": 1.0,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {
+        "cfl_condition": "dt <= dx/(sqrt(3)*c) for stability",
+        "output_dt": 0.01
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_rk3_lowres",
+    "description": "Low-resolution 3D finite difference with 2nd-order central differences and 3rd-order SSP Runge-Kutta explicit time stepping",
+    "literature_reference": "Strikwerda (2004), SSP RK methods for hyperbolic systems",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 32,
+      "Ny": 32,
+      "Nz": 32,
+      "order": 2,
+      "extra_parameters": {
+        "stencil": "central",
+        "periodic": true
+      }
+    },
+    "time_stepping": {
+      "method": "SSP RK3",
+      "dt": 0.02,
+      "Nt": 50,
+      "t_final": 1.0,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "cfl_condition": "dt <= dx/(sqrt(3)*c)",
+        "output_dt": 0.02
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_crank_nicolson_highres",
+    "description": "3D finite difference with 2nd-order central differences in space and implicit Crank-Nicolson time stepping for unconditional stability",
+    "literature_reference": "Strikwerda (2004), Crank-Nicolson implicit schemes for wave equations",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 128,
+      "Ny": 128,
+      "Nz": 128,
+      "order": 2,
+      "extra_parameters": {
+        "stencil": "central",
+        "periodic": true
+      }
+    },
+    "time_stepping": {
+      "method": "Crank-Nicolson",
+      "dt": 0.05,
+      "Nt": 20,
+      "t_final": 1.0,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "linear_solver": "FFT-based Poisson solver for curl operators",
+        "output_dt": 0.05
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_imex_rk_medium",
+    "description": "3D finite difference with 4th-order central differences and IMEX RK time stepping treating curl terms explicitly",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 64,
+      "Ny": 64,
+      "Nz": 64,
+      "order": 4,
+      "extra_parameters": {
+        "stencil": "central",
+        "periodic": true
+      }
+    },
+    "time_stepping": {
+      "method": "IMEX RK",
+      "dt": 0.01,
+      "Nt": 100,
+      "t_final": 1.0,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 3,
+      "extra_parameters": {
+        "explicit_terms": "curl operators",
+        "implicit_terms": "none (non-stiff)",
+        "output_dt": 0.01
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_rk4_highres",
+    "description": "High-resolution 3D finite difference with 6th-order central differences and classical RK4 explicit time stepping",
+    "literature_reference": "Strikwerda (2004), high-order finite difference and RK4 time integration",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 128,
+      "Ny": 128,
+      "Nz": 128,
+      "order": 6,
+      "extra_parameters": {
+        "stencil": "central",
+        "periodic": true
+      }
+    },
+    "time_stepping": {
+      "method": "RK4",
+      "dt": 0.005,
+      "Nt": 200,
+      "t_final": 1.0,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {
+        "cfl_condition": "dt <= dx/(sqrt(3)*c)",
+        "output_dt": 0.005
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_rk2_lowres",
+    "description": "Low-resolution 3D finite difference with 2nd-order central differences and explicit RK2 (Heun's method) time stepping",
+    "literature_reference": "Strikwerda (2004), classical RK2 for wave equations",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 32,
+      "Ny": 32,
+      "Nz": 32,
+      "order": 2,
+      "extra_parameters": {
+        "stencil": "central",
+        "periodic": true
+      }
+    },
+    "time_stepping": {
+      "method": "RK2",
+      "dt": 0.02,
+      "Nt": 50,
+      "t_final": 1.0,
+      "explicit_or_implicit": "explicit",
+      "order": 2,
+      "extra_parameters": {
+        "cfl_condition": "dt <= dx/(sqrt(3)*c)",
+        "output_dt": 0.02
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_backward_euler_coarse",
+    "description": "Coarse 3D finite difference with 2nd-order central differences and implicit backward Euler time stepping for unconditional stability",
+    "literature_reference": "Strikwerda (2004), implicit backward Euler for parabolic and wave-like PDEs",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 32,
+      "Ny": 32,
+      "Nz": 32,
+      "order": 2,
+      "extra_parameters": {
+        "stencil": "central",
+        "periodic": true
+      }
+    },
+    "time_stepping": {
+      "method": "Backward Euler",
+      "dt": 0.1,
+      "Nt": 10,
+      "t_final": 1.0,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {
+        "linear_solver": "FFT-based solver",
+        "output_dt": 0.1
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_rk3_medium",
+    "description": "Medium-resolution 3D finite difference with 4th-order central differences and 3rd-order explicit Runge-Kutta time stepping",
+    "literature_reference": "Strikwerda (2004), standard RK3 explicit schemes",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 64,
+      "Ny": 64,
+      "Nz": 64,
+      "order": 4,
+      "extra_parameters": {
+        "stencil": "central",
+        "periodic": true
+      }
+    },
+    "time_stepping": {
+      "method": "RK3",
+      "dt": 0.01,
+      "Nt": 100,
+      "t_final": 1.0,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "cfl_condition": "dt <= dx/(sqrt(3)*c)",
+        "output_dt": 0.01
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_rk4_lowres",
+    "description": "Low-resolution 3D finite difference with 4th-order central differences and classical RK4 explicit time stepping",
+    "literature_reference": "Strikwerda (2004), RK4 time integration",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 32,
+      "Ny": 32,
+      "Nz": 32,
+      "order": 4,
+      "extra_parameters": {
+        "stencil": "central",
+        "periodic": true
+      }
+    },
+    "time_stepping": {
+      "method": "RK4",
+      "dt": 0.02,
+      "Nt": 50,
+      "t_final": 1.0,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {
+        "cfl_condition": "dt <= dx/(sqrt(3)*c)",
+        "output_dt": 0.02
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_rk4_medium_eno",
+    "description": "Medium-resolution 3D finite difference with 3rd-order ENO spatial discretization and classical RK4 explicit time stepping",
+    "literature_reference": "Not directly from retrieved_context; ENO schemes for wave-like PDEs",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 64,
+      "Ny": 64,
+      "Nz": 64,
+      "order": 3,
+      "extra_parameters": {
+        "stencil": "ENO",
+        "periodic": true
+      }
+    },
+    "time_stepping": {
+      "method": "RK4",
+      "dt": 0.008,
+      "Nt": 125,
+      "t_final": 1.0,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {
+        "cfl_condition": "dt <= dx/(sqrt(3)*c)",
+        "output_dt": 0.008
+      }
+    }
+  }
+]

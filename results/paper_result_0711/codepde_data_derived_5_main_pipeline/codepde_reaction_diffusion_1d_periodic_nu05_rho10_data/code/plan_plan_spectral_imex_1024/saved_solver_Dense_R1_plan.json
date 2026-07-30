@@ -1,0 +1,45 @@
+{
+  "plan_id": "plan_spectral_imex_1024",
+  "description": "Fourier spectral spatial discretization with IMEX time stepping: implicit for diffusion, explicit for nonlinear reaction, high resolution Nx=1024, periodic BCs.",
+  "literature_reference": null,
+  "spatial_discretization": {
+    "scheme": "spectral",
+    "Nx": 1024,
+    "Ny": null,
+    "Nz": null,
+    "order": null,
+    "extra_parameters": {
+      "basis": "Fourier",
+      "boundary_condition": "periodic"
+    }
+  },
+  "time_stepping": {
+    "method": "IMEX Runge-Kutta",
+    "dt": 0.01,
+    "Nt": 100,
+    "t_final": 1.0,
+    "explicit_or_implicit": "semi-implicit",
+    "order": 2,
+    "extra_parameters": {
+      "implicit_part": "diffusion",
+      "explicit_part": "reaction",
+      "output_dt": 0.01
+    }
+  },
+  "_plan_evaluation": {
+    "plan_id": "plan_spectral_imex_1024",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "Periodic boundary conditions are compatible with spectral discretization.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  "_llm_score": 100,
+  "_llm_score_rationale": "Spectral IMEX is highly suitable for periodic, diffusion-reaction problems, offering high spatial accuracy and stable time integration. Pre-execution evaluation is fully positive."
+}

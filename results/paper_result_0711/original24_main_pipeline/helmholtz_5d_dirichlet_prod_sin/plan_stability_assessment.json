@@ -1,0 +1,72 @@
+[
+  {
+    "plan_id": "plan_fd_loworder_5d",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "Grid is cheap but may be too coarse for multidimensional accuracy."
+    ],
+    "issues": [
+      "Grid spacing cannot be inferred from the plan/domain.",
+      "Grid resolution appears low for a multidimensional PDE."
+    ]
+  },
+  {
+    "plan_id": "plan_fd_highorder_5d",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "Grid is cheap but may be too coarse for multidimensional accuracy."
+    ],
+    "issues": [
+      "Grid spacing cannot be inferred from the plan/domain."
+    ]
+  },
+  {
+    "plan_id": "plan_fem_linear_5d",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "Grid is cheap but may be too coarse for multidimensional accuracy."
+    ],
+    "issues": [
+      "Grid spacing cannot be inferred from the plan/domain.",
+      "Grid resolution appears low for a multidimensional PDE."
+    ]
+  },
+  {
+    "plan_id": "plan_fem_quadratic_5d",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "Grid is cheap but may be too coarse for multidimensional accuracy."
+    ],
+    "issues": [
+      "Grid spacing cannot be inferred from the plan/domain.",
+      "Grid resolution appears low for a multidimensional PDE."
+    ]
+  },
+  {
+    "plan_id": "plan_fd_spectral_5d",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "Grid is cheap but may be too coarse for multidimensional accuracy."
+    ],
+    "issues": [
+      "Grid spacing cannot be inferred from the plan/domain."
+    ]
+  },
+  {
+    "plan_id": "plan_fem_hp_5d",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "Grid is cheap but may be too coarse for multidimensional accuracy."
+    ],
+    "issues": [
+      "Grid spacing cannot be inferred from the plan/domain.",
+      "Grid resolution appears low for a multidimensional PDE."
+    ]
+  }
+]

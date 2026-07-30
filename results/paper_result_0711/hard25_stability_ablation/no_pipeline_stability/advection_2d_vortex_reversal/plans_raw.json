@@ -1,0 +1,249 @@
+[
+  {
+    "plan_id": "plan_01_finite_volume_upwind_runge_kutta",
+    "description": "Use a finite volume method with a first-order upwind scheme for spatial discretization on a uniform 100x100 grid. Time integration is performed with a third-order strong stability preserving Runge-Kutta (SSP-RK3) explicit method with fixed time step to capture the time-dependent velocity field accurately.",
+    "literature_reference": "Shu, C.-W. (1988). Total-variation-diminishing time discretizations. SIAM Journal on Scientific and Statistical Computing, 9(6), 1073-1084.",
+    "spatial_discretization": {
+      "scheme": "finite volume upwind",
+      "Nx": 100,
+      "Ny": 100,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "flux_type": "upwind",
+        "mesh_type": "uniform Cartesian"
+      }
+    },
+    "time_stepping": {
+      "method": "SSP-RK3",
+      "dt": 0.005,
+      "Nt": null,
+      "t_final": 8.0,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_02_spectral_fourier_explicit_runge_kutta",
+    "description": "Apply a spectral method using Fourier basis functions in both spatial directions to exploit periodic boundary conditions. Use a pseudospectral approach with 64x64 modes. Time integration is done with a classical explicit fourth-order Runge-Kutta method with a small time step to maintain stability.",
+    "literature_reference": "Canuto, C., Hussaini, M. Y., Quarteroni, A., & Zang, T. A. (2006). Spectral Methods: Fundamentals in Single Domains. Springer.",
+    "spatial_discretization": {
+      "scheme": "spectral Fourier",
+      "Nx": 64,
+      "Ny": 64,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "basis": "Fourier",
+        "periodic": true
+      }
+    },
+    "time_stepping": {
+      "method": "RK4",
+      "dt": 0.002,
+      "Nt": null,
+      "t_final": 8.0,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_03_discontinuous_galerkin_rusanov_implicit_euler",
+    "description": "Use a discontinuous Galerkin method with piecewise linear polynomials (order 1) on a 50x50 mesh. Numerical flux is Rusanov flux. Time stepping is implicit Euler to allow larger time steps and stable integration over the full time interval.",
+    "literature_reference": "Cockburn, B., & Shu, C.-W. (2001). Runge–Kutta Discontinuous Galerkin Methods for Convection-Dominated Problems. Journal of Scientific Computing, 16(3), 173–261.",
+    "spatial_discretization": {
+      "scheme": "discontinuous Galerkin",
+      "Nx": 50,
+      "Ny": 50,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "numerical_flux": "Rusanov",
+        "mesh_type": "uniform Cartesian"
+      }
+    },
+    "time_stepping": {
+      "method": "implicit Euler",
+      "dt": 0.05,
+      "Nt": null,
+      "t_final": 8.0,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_04_finite_difference_weno5_ssp_rk3",
+    "description": "Employ a fifth-order Weighted Essentially Non-Oscillatory (WENO5) finite difference scheme for spatial discretization on a 128x128 uniform grid. Time integration uses a third-order SSP Runge-Kutta explicit method to handle sharp gradients and maintain stability.",
+    "literature_reference": "Jiang, G.-S., & Shu, C.-W. (1996). Efficient implementation of weighted ENO schemes. Journal of Computational Physics, 126(1), 202–228.",
+    "spatial_discretization": {
+      "scheme": "finite difference WENO5",
+      "Nx": 128,
+      "Ny": 128,
+      "Nz": null,
+      "order": 5,
+      "extra_parameters": {
+        "mesh_type": "uniform Cartesian"
+      }
+    },
+    "time_stepping": {
+      "method": "SSP-RK3",
+      "dt": 0.003,
+      "Nt": null,
+      "t_final": 8.0,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_05_finite_volume_muscl_hancock_rk2",
+    "description": "Use a finite volume method with MUSCL-Hancock reconstruction (second-order spatial accuracy) on a 100x100 grid. Time stepping is a second-order explicit Runge-Kutta method (Heun's method) with CFL-based time step.",
+    "literature_reference": "Van Leer, B. (1979). Towards the ultimate conservative difference scheme. V. A second-order sequel to Godunov's method. Journal of Computational Physics, 32(1), 101–136.",
+    "spatial_discretization": {
+      "scheme": "finite volume MUSCL-Hancock",
+      "Nx": 100,
+      "Ny": 100,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "limiter": "van Leer",
+        "mesh_type": "uniform Cartesian"
+      }
+    },
+    "time_stepping": {
+      "method": "RK2 Heun",
+      "dt": 0.006,
+      "Nt": null,
+      "t_final": 8.0,
+      "explicit_or_implicit": "explicit",
+      "order": 2,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_06_spectral_element_method_radau_ii_a_implicit",
+    "description": "Apply a spectral element method with polynomial degree 4 on a 16x16 element mesh. Use Radau IIA implicit Runge-Kutta method of order 3 for time integration to handle stiffness and allow larger time steps.",
+    "literature_reference": "Deville, M. O., Fischer, P. F., & Mund, E. H. (2002). High-Order Methods for Incompressible Fluid Flow. Cambridge University Press.",
+    "spatial_discretization": {
+      "scheme": "spectral element",
+      "Nx": 16,
+      "Ny": 16,
+      "Nz": null,
+      "order": 4,
+      "extra_parameters": {
+        "element_type": "quadrilateral",
+        "mesh_type": "structured"
+      }
+    },
+    "time_stepping": {
+      "method": "Radau IIA implicit RK",
+      "dt": 0.1,
+      "Nt": null,
+      "t_final": 8.0,
+      "explicit_or_implicit": "implicit",
+      "order": 3,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_07_finite_difference_central_flux_lax_friedrichs_rk4",
+    "description": "Use a second-order central finite difference scheme with Lax-Friedrichs flux splitting on a 100x100 grid. Time integration is explicit classical fourth-order Runge-Kutta with a CFL-limited time step.",
+    "literature_reference": "LeVeque, R. J. (2002). Finite Volume Methods for Hyperbolic Problems. Cambridge University Press.",
+    "spatial_discretization": {
+      "scheme": "finite difference central with Lax-Friedrichs flux",
+      "Nx": 100,
+      "Ny": 100,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "flux_splitting": "Lax-Friedrichs",
+        "mesh_type": "uniform Cartesian"
+      }
+    },
+    "time_stepping": {
+      "method": "RK4",
+      "dt": 0.004,
+      "Nt": null,
+      "t_final": 8.0,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_08_finite_volume_eno3_tvdrk3",
+    "description": "Implement a third-order Essentially Non-Oscillatory (ENO3) finite volume scheme on a 80x80 grid with TVD Runge-Kutta third-order time stepping to capture sharp gradients and maintain stability.",
+    "literature_reference": "Harten, A., Engquist, B., Osher, S., & Chakravarthy, S. (1987). Uniformly high order accurate essentially non-oscillatory schemes, III. Journal of Computational Physics, 71(2), 231–303.",
+    "spatial_discretization": {
+      "scheme": "finite volume ENO3",
+      "Nx": 80,
+      "Ny": 80,
+      "Nz": null,
+      "order": 3,
+      "extra_parameters": {
+        "mesh_type": "uniform Cartesian"
+      }
+    },
+    "time_stepping": {
+      "method": "TVD RK3",
+      "dt": 0.007,
+      "Nt": null,
+      "t_final": 8.0,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_09_discontinuous_galerkin_modal_lax_wendroff",
+    "description": "Use a modal discontinuous Galerkin method with polynomial degree 2 on a 60x60 mesh. Time integration is performed with the explicit Lax-Wendroff method of second order to achieve good accuracy with moderate computational cost.",
+    "literature_reference": "Qiu, J., & Shu, C.-W. (2005). Runge–Kutta discontinuous Galerkin method using WENO limiters. SIAM Journal on Scientific Computing, 26(3), 907–929.",
+    "spatial_discretization": {
+      "scheme": "discontinuous Galerkin modal",
+      "Nx": 60,
+      "Ny": 60,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "numerical_flux": "Lax-Wendroff",
+        "mesh_type": "uniform Cartesian"
+      }
+    },
+    "time_stepping": {
+      "method": "Lax-Wendroff",
+      "dt": 0.01,
+      "Nt": null,
+      "t_final": 8.0,
+      "explicit_or_implicit": "explicit",
+      "order": 2,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_10_finite_volume_kurganov_tadmor_rk3",
+    "description": "Apply the central-upwind finite volume scheme of Kurganov and Tadmor on a 90x90 grid for spatial discretization. Time integration uses a third-order SSP Runge-Kutta explicit method to balance accuracy and stability.",
+    "literature_reference": "Kurganov, A., & Tadmor, E. (2000). New high-resolution central schemes for nonlinear conservation laws and convection–diffusion equations. Journal of Computational Physics, 160(1), 241–282.",
+    "spatial_discretization": {
+      "scheme": "finite volume central-upwind",
+      "Nx": 90,
+      "Ny": 90,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "mesh_type": "uniform Cartesian"
+      }
+    },
+    "time_stepping": {
+      "method": "SSP-RK3",
+      "dt": 0.005,
+      "Nt": null,
+      "t_final": 8.0,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {}
+    }
+  }
+]

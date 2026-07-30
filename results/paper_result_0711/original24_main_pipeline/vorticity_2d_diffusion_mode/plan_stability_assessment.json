@@ -1,0 +1,72 @@
+[
+  {
+    "plan_id": "plan_fd_cn_50x50",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "No major structural incompatibility was detected by the pre-execution evaluator."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "plan_fd_be_100x100",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "No major structural incompatibility was detected by the pre-execution evaluator."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "plan_fd_rk4_64x64",
+    "stability_score": 70.0,
+    "stability_label": "moderate_risk",
+    "strengths": [
+      "No major structural incompatibility was detected by the pre-execution evaluator."
+    ],
+    "issues": [
+      "Explicit time stepping for diffusion-like dynamics is stability-restrictive."
+    ]
+  },
+  {
+    "plan_id": "plan_fd_imex_80x80",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "No major structural incompatibility was detected by the pre-execution evaluator."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "plan_fd_rk3_50x50",
+    "stability_score": 70.0,
+    "stability_label": "moderate_risk",
+    "strengths": [
+      "No major structural incompatibility was detected by the pre-execution evaluator."
+    ],
+    "issues": [
+      "Explicit time stepping for diffusion-like dynamics is stability-restrictive."
+    ]
+  },
+  {
+    "plan_id": "plan_fd_semiimplicit_100x100",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "No major structural incompatibility was detected by the pre-execution evaluator."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "plan_fd_rk2_80x80",
+    "stability_score": 28.0,
+    "stability_label": "high_risk",
+    "strengths": [
+      "No major structural incompatibility was detected by the pre-execution evaluator."
+    ],
+    "issues": [
+      "Explicit time stepping for diffusion-like dynamics is stability-restrictive.",
+      "Explicit diffusion proxy exceeds a conservative parabolic stability scale."
+    ]
+  }
+]

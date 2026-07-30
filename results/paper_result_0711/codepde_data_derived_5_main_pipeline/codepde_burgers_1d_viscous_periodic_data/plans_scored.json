@@ -1,0 +1,47 @@
+[
+  {
+    "plan_id": "plan_01_fv_upwind_explicit",
+    "score": 28,
+    "rationale": "Explicit time stepping is highly restrictive for diffusion-dominated problems, leading to poor stability despite good geometric and resolution properties. Pre-execution evaluation flags major stability issues."
+  },
+  {
+    "plan_id": "plan_02_fv_godunov_tvd_explicit",
+    "score": 28,
+    "rationale": "Although the spatial discretization is suitable for transport, explicit time stepping is unstable for the viscous Burgers equation. Pre-execution evaluation flags severe stability limitations."
+  },
+  {
+    "plan_id": "plan_03_finite_difference_crank_nicolson",
+    "score": 100,
+    "rationale": "IMEX Crank-Nicolson is well-suited for viscous Burgers, providing stability and accuracy with reasonable efficiency. Pre-execution evaluation fully accepts this plan."
+  },
+  {
+    "plan_id": "plan_04_spectral_fourier_explicit_rk4",
+    "score": 3,
+    "rationale": "Explicit RK4 is extremely unstable for diffusion-dominated problems, despite high spatial accuracy. Pre-execution evaluation flags critical stability issues."
+  },
+  {
+    "plan_id": "plan_05_spectral_fourier_imex",
+    "score": 100,
+    "rationale": "IMEX spectral method is ideal for periodic, viscous Burgers, combining stability, high accuracy, and efficiency. Fully accepted by pre-execution evaluation."
+  },
+  {
+    "plan_id": "plan_06_fem_linear_lagrange_backward_euler",
+    "score": 100,
+    "rationale": "Fully implicit backward Euler is robust and stable for diffusion, though lower order. Pre-execution evaluation fully accepts this plan."
+  },
+  {
+    "plan_id": "plan_07_fem_quadratic_lagrange_crank_nicolson",
+    "score": 100,
+    "rationale": "Crank-Nicolson with quadratic FEM offers improved accuracy and stability for this PDE. Pre-execution evaluation fully accepts this plan."
+  },
+  {
+    "plan_id": "plan_08_finite_difference_weno5_explicit_ssprk3",
+    "score": 3,
+    "rationale": "Despite high-order WENO spatial accuracy, explicit time stepping is unstable for diffusion. Pre-execution evaluation flags severe stability issues."
+  },
+  {
+    "plan_id": "plan_10_finite_difference_central_explicit_rk4",
+    "score": 3,
+    "rationale": "Explicit RK4 with central differences is unstable for the viscous Burgers equation. Pre-execution evaluation flags critical stability issues."
+  }
+]

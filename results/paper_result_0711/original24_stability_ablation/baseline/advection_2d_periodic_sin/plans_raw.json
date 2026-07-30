@@ -1,0 +1,290 @@
+[
+  {
+    "plan_id": "plan_01_fv_upwind_lowres",
+    "description": "Low-resolution finite volume upwind scheme with explicit Euler time stepping for 2D linear advection on periodic domain.",
+    "literature_reference": "LeVeque (2002), finite-volume and upwind ideas for transport.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 50,
+      "Ny": 50,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "flux_type": "upwind",
+        "grid_type": "uniform"
+      }
+    },
+    "time_stepping": {
+      "method": "explicit_euler",
+      "dt": 0.005,
+      "Nt": 100,
+      "t_final": 0.5,
+      "explicit_or_implicit": "explicit",
+      "order": 1,
+      "extra_parameters": {
+        "cfl_estimate": 0.8,
+        "output_dt": 0.005
+      }
+    }
+  },
+  {
+    "plan_id": "plan_02_fv_godunov_tvd_mediumres",
+    "description": "Medium-resolution finite volume Godunov scheme with TVD limiter and third-order SSP Runge-Kutta time stepping for 2D advection.",
+    "literature_reference": "LeVeque (2002), Godunov/TVD finite-volume schemes.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 100,
+      "Ny": 100,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "flux_type": "godunov",
+        "limiter": "minmod",
+        "grid_type": "uniform"
+      }
+    },
+    "time_stepping": {
+      "method": "ssp_rk3",
+      "dt": 0.0025,
+      "Nt": 200,
+      "t_final": 0.5,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "cfl_estimate": 0.8,
+        "output_dt": 0.0025
+      }
+    }
+  },
+  {
+    "plan_id": "plan_03_spectral_fourier_highres",
+    "description": "High-resolution Fourier spectral method in space with classical fourth-order explicit Runge-Kutta time stepping for smooth periodic advection.",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "spectral",
+      "Nx": 128,
+      "Ny": 128,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "basis": "Fourier",
+        "periodic": true
+      }
+    },
+    "time_stepping": {
+      "method": "rk4",
+      "dt": 0.001,
+      "Nt": 500,
+      "t_final": 0.5,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {
+        "cfl_estimate": 0.8,
+        "output_dt": 0.001
+      }
+    }
+  },
+  {
+    "plan_id": "plan_04_fem_linear_lowres",
+    "description": "Low-resolution linear finite element method with mass lumping and explicit SSPRK3 time stepping for 2D advection with periodic BCs.",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 40,
+      "Ny": 40,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "element_type": "linear_triangles",
+        "mass_lumping": true,
+        "periodic_bc": true
+      }
+    },
+    "time_stepping": {
+      "method": "ssp_rk3",
+      "dt": 0.006,
+      "Nt": 83,
+      "t_final": 0.5,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "cfl_estimate": 0.8,
+        "output_dt": 0.006
+      }
+    }
+  },
+  {
+    "plan_id": "plan_05_fv_weno_highorder_highres",
+    "description": "High-resolution finite volume fifth-order WENO scheme with third-order SSPRK time stepping for sharp and accurate advection solution.",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 128,
+      "Ny": 128,
+      "Nz": null,
+      "order": 5,
+      "extra_parameters": {
+        "flux_type": "upwind",
+        "reconstruction": "WENO5",
+        "grid_type": "uniform"
+      }
+    },
+    "time_stepping": {
+      "method": "ssp_rk3",
+      "dt": 0.001,
+      "Nt": 500,
+      "t_final": 0.5,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "cfl_estimate": 0.8,
+        "output_dt": 0.001
+      }
+    }
+  },
+  {
+    "plan_id": "plan_06_fd_upwind_mediumres",
+    "description": "Medium-resolution finite difference first-order upwind scheme with explicit Euler time stepping for 2D advection with periodic BCs.",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 100,
+      "Ny": 100,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "difference_type": "upwind",
+        "grid_type": "uniform"
+      }
+    },
+    "time_stepping": {
+      "method": "explicit_euler",
+      "dt": 0.0025,
+      "Nt": 200,
+      "t_final": 0.5,
+      "explicit_or_implicit": "explicit",
+      "order": 1,
+      "extra_parameters": {
+        "cfl_estimate": 0.8,
+        "output_dt": 0.0025
+      }
+    }
+  },
+  {
+    "plan_id": "plan_07_fd_central_imex_mediumres",
+    "description": "Medium-resolution finite difference second-order central scheme with IMEX RK time stepping treating advection explicitly and artificial diffusion implicitly.",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 100,
+      "Ny": 100,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "difference_type": "central",
+        "grid_type": "uniform"
+      }
+    },
+    "time_stepping": {
+      "method": "imex_rk",
+      "dt": 0.005,
+      "Nt": 100,
+      "t_final": 0.5,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 2,
+      "extra_parameters": {
+        "implicit_part": "artificial_diffusion",
+        "explicit_part": "advection",
+        "cfl_estimate": 0.8,
+        "output_dt": 0.005
+      }
+    }
+  },
+  {
+    "plan_id": "plan_08_fv_godunov_tvd_lowres",
+    "description": "Low-resolution finite volume Godunov scheme with superbee limiter and explicit Euler time stepping for robust advection solution.",
+    "literature_reference": "LeVeque (2002), Godunov/TVD finite-volume schemes.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 50,
+      "Ny": 50,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "flux_type": "godunov",
+        "limiter": "superbee",
+        "grid_type": "uniform"
+      }
+    },
+    "time_stepping": {
+      "method": "explicit_euler",
+      "dt": 0.005,
+      "Nt": 100,
+      "t_final": 0.5,
+      "explicit_or_implicit": "explicit",
+      "order": 1,
+      "extra_parameters": {
+        "cfl_estimate": 0.8,
+        "output_dt": 0.005
+      }
+    }
+  },
+  {
+    "plan_id": "plan_09_spectral_fourier_mediumres_ssprk3",
+    "description": "Medium-resolution Fourier spectral method with third-order SSPRK explicit time stepping for smooth periodic advection.",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "spectral",
+      "Nx": 64,
+      "Ny": 64,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "basis": "Fourier",
+        "periodic": true
+      }
+    },
+    "time_stepping": {
+      "method": "ssp_rk3",
+      "dt": 0.002,
+      "Nt": 250,
+      "t_final": 0.5,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "cfl_estimate": 0.8,
+        "output_dt": 0.002
+      }
+    }
+  },
+  {
+    "plan_id": "plan_10_fem_discontinuous_galerkin_mediumres",
+    "description": "Medium-resolution discontinuous Galerkin FEM with upwind numerical flux and explicit SSPRK3 time stepping for 2D advection with periodic BCs.",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 50,
+      "Ny": 50,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "method": "discontinuous_galerkin",
+        "numerical_flux": "upwind",
+        "periodic_bc": true,
+        "element_type": "quadrilateral"
+      }
+    },
+    "time_stepping": {
+      "method": "ssp_rk3",
+      "dt": 0.003,
+      "Nt": 167,
+      "t_final": 0.5,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "cfl_estimate": 0.8,
+        "output_dt": 0.003
+      }
+    }
+  }
+]

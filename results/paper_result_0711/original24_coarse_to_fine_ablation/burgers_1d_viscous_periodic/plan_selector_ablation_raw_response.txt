@@ -1,0 +1,11 @@
+{
+  "best_plan_id": "plan_09_spectral_fourier_imex_rk",
+  "reasoning": "All plans use stable and appropriate discretizations and time-stepping for the 1D viscous Burgers equation with periodic BCs. Plan_09_spectral_fourier_imex_rk achieves by far the lowest residual_l2 (0.00466) and relative_residual (0.00744), indicating much higher accuracy than all other plans. Its runtime (0.0221 s) is also very competitive, faster than most implicit FD/FEM plans and only slightly slower than the least accurate plan_08_fd_backward_euler. The spectral Fourier method is especially well-suited for smooth, periodic problems like this one, and the IMEX RK scheme efficiently handles the stiff diffusion and nonlinear convection. No stability or consistency violations are present. Therefore, plan_09 is the clear best choice, with plan_01_fd_crank_nicolson and plan_05_fem_crank_nicolson as less accurate but still reasonable alternatives.",
+  "ranking": [
+    {"plan_id": "plan_09_spectral_fourier_imex_rk", "rank": 1},
+    {"plan_id": "plan_01_fd_crank_nicolson", "rank": 2},
+    {"plan_id": "plan_05_fem_crank_nicolson", "rank": 3},
+    {"plan_id": "plan_08_fd_backward_euler", "rank": 4},
+    {"plan_id": "plan_06_fv_upwind_imex_euler", "rank": 5}
+  ]
+}

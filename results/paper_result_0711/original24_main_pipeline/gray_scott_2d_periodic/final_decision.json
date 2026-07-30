@@ -1,0 +1,26 @@
+{
+  "best_plan_id": "plan_spectral_fourier_64x64",
+  "reasoning": "All admissible plans use stable, appropriate methods for the 2D Gray-Scott reaction-diffusion system with periodic BCs. The failed plan_fd_implicit_euler_80x80 is discarded due to instability. Among the remaining, plan_spectral_fourier_64x64 achieves a much lower residual_l2 (1.19e-5) and relative_residual (1.20e-5) than the others, indicating significantly higher accuracy, despite a somewhat longer runtime (77.4s). The next best, plan_fd_cn_100x100, has a residual_l2 of 0.00372, over two orders of magnitude worse, but is faster (43.4s). However, per instructions, a moderately slower method is acceptable if it is significantly more accurate. The ADI and FEM plans are both less accurate. Therefore, plan_spectral_fourier_64x64 is the best choice.",
+  "ranking": [
+    {
+      "plan_id": "plan_spectral_fourier_64x64",
+      "rank": 1
+    },
+    {
+      "plan_id": "plan_fd_cn_100x100",
+      "rank": 2
+    },
+    {
+      "plan_id": "plan_adi_100x100",
+      "rank": 3
+    },
+    {
+      "plan_id": "plan_fem_crank_nicolson_50x50",
+      "rank": 4
+    },
+    {
+      "plan_id": "plan_fd_implicit_euler_80x80",
+      "rank": 5
+    }
+  ]
+}

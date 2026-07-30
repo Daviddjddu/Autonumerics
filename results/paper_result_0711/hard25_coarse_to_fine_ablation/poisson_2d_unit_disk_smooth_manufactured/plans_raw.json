@@ -1,0 +1,266 @@
+[
+  {
+    "plan_id": "plan_01_fem_linear_p2",
+    "description": "Conforming Galerkin finite element method with quadratic (P2) elements on a triangular mesh of the unit disk.",
+    "literature_reference": "Brenner & Scott (2008), conforming Galerkin finite elements.",
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 5000,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "element_type": "triangular",
+        "mesh_generation": "unstructured mesh conforming to unit disk",
+        "mesh_quality": "quasi-uniform"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_02_fem_linear_p1",
+    "description": "Conforming Galerkin finite element method with linear (P1) elements on a refined triangular mesh of the unit disk.",
+    "literature_reference": "Brenner & Scott (2008), conforming Galerkin finite elements.",
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 10000,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "element_type": "triangular",
+        "mesh_generation": "unstructured mesh conforming to unit disk",
+        "mesh_quality": "quasi-uniform"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_03_fd_five_point_stencil",
+    "description": "Finite difference method using a five-point Laplacian stencil on a uniform Cartesian grid with embedded boundary treatment for the unit disk.",
+    "literature_reference": "Strikwerda (2004), finite-difference elliptic discretizations.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 101,
+      "Ny": 101,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_treatment": "ghost points with Dirichlet condition u=0 on circle",
+        "grid_type": "uniform Cartesian",
+        "domain_embedding": "unit disk embedded in square [-1,1]^2"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_04_fd_nine_point_stencil",
+    "description": "Finite difference method using a nine-point compact stencil for higher accuracy on a uniform Cartesian grid with embedded boundary handling.",
+    "literature_reference": "Strikwerda (2004), finite-difference elliptic discretizations.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 101,
+      "Ny": 101,
+      "Nz": null,
+      "order": 4,
+      "extra_parameters": {
+        "boundary_treatment": "ghost points with Dirichlet condition u=0 on circle",
+        "grid_type": "uniform Cartesian",
+        "domain_embedding": "unit disk embedded in square [-1,1]^2"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_05_fem_higher_order_p3",
+    "description": "High-order conforming Galerkin finite element method with cubic (P3) elements on a high-quality triangular mesh of the unit disk for increased accuracy.",
+    "literature_reference": "Brenner & Scott (2008), conforming Galerkin finite elements.",
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 3000,
+      "Ny": null,
+      "Nz": null,
+      "order": 3,
+      "extra_parameters": {
+        "element_type": "triangular",
+        "mesh_generation": "unstructured mesh conforming to unit disk",
+        "mesh_quality": "high quality"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_06_fd_polar_coordinates",
+    "description": "Finite difference discretization in polar coordinates (r, theta) with second-order accuracy, using uniform grids in r and theta and enforcing Dirichlet boundary at r=1.",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 100,
+      "Ny": 64,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "coordinate_system": "polar",
+        "r_grid": "uniform in [0,1]",
+        "theta_grid": "uniform in [0,2*pi)",
+        "boundary_condition": "u=0 at r=1"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_07_fem_mixed_formulation_p1",
+    "description": "Mixed finite element method using lowest-order Raviart-Thomas elements for flux and piecewise linear elements for potential on a triangular mesh of the unit disk.",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 4000,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "element_type": "triangular",
+        "mixed_elements": [
+          "Raviart-Thomas",
+          "Lagrange P1"
+        ],
+        "mesh_generation": "unstructured mesh conforming to unit disk"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_08_fem_discontinuous_galerkin_p1",
+    "description": "Discontinuous Galerkin finite element method with piecewise linear elements on a triangular mesh, enforcing Dirichlet boundary weakly for the Poisson problem on the unit disk.",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 6000,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "element_type": "triangular",
+        "dg_method": "interior penalty",
+        "mesh_generation": "unstructured mesh conforming to unit disk"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_09_fd_finite_volume_cartesian",
+    "description": "Finite volume method on a uniform Cartesian grid with embedded boundary cut-cell treatment for the unit disk, second-order accurate discretization of Laplacian.",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 101,
+      "Ny": 101,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_treatment": "cut-cell method enforcing u=0 on circle",
+        "grid_type": "uniform Cartesian",
+        "domain_embedding": "unit disk embedded in square [-1,1]^2"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_10_fem_spectral_element_p4",
+    "description": "Spectral element method using high-order (P4) Lagrange polynomials on quadrilateral elements mapped to approximate the unit disk geometry.",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 2000,
+      "Ny": null,
+      "Nz": null,
+      "order": 4,
+      "extra_parameters": {
+        "element_type": "quadrilateral",
+        "mesh_generation": "curvilinear mesh approximating unit disk",
+        "spectral_element": true
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  }
+]

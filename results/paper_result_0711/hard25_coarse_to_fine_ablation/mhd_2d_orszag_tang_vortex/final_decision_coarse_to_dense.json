@@ -1,0 +1,26 @@
+{
+  "best_plan_id": "plan_fd_rk3_128",
+  "reasoning": "All evaluated solver plans failed due to either numerical instability or implementation errors (e.g., shape/index errors). None of the plans produced a valid solution or metrics for comparison. Therefore, no plan can be selected as the best.",
+  "ranking": [
+    {
+      "plan_id": "plan_fd_rk3_128",
+      "rank": 1
+    },
+    {
+      "plan_id": "plan_fd_implicit_euler_64",
+      "rank": 2
+    },
+    {
+      "plan_id": "plan_fd_imex_rk_128",
+      "rank": 3
+    },
+    {
+      "plan_id": "plan_fv_rusanov_128_rk3",
+      "rank": 4
+    },
+    {
+      "plan_id": "plan_fv_weno5_rk3_128",
+      "rank": 5
+    }
+  ]
+}

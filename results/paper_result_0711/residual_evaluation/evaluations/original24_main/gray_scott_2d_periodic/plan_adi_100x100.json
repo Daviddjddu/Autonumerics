@@ -1,0 +1,51 @@
+{
+  "candidate_returned_residual_used": false,
+  "complete_system_field_coverage": true,
+  "condition": null,
+  "current_solver_execution_seconds": 0.5057426669955021,
+  "delta_t": 0.0010000000000000009,
+  "equation_metrics": {
+    "u_equation": {
+      "absolute_residual_l2": 0.0017669908402961375,
+      "normalization_denominator": 0.014293210397969538,
+      "normalization_epsilon": 1e-12,
+      "term_balanced_relative_residual": 0.1236244896071181,
+      "term_l2_norms": {
+        "minus_Du_laplacian_u": 0.0042548783704355435,
+        "minus_feed_one_minus_u": 0.0019185218545065166,
+        "u_t": 0.004975780417115799,
+        "u_v2": 0.0031440297549116783
+      }
+    },
+    "v_equation": {
+      "absolute_residual_l2": 0.0008479658495966024,
+      "normalization_denominator": 0.009065702142275638,
+      "normalization_epsilon": 1e-12,
+      "term_balanced_relative_residual": 0.09353559562058911,
+      "term_l2_norms": {
+        "feed_plus_kill_times_v": 0.0024647554245831034,
+        "minus_Dv_laplacian_v": 0.001516990667116148,
+        "minus_u_v2": 0.0031440297549116783,
+        "v_t": 0.0019399262946647078
+      }
+    }
+  },
+  "expected_final_time": 1.0,
+  "experiment": "original24_main",
+  "formula": "||sum_j T_j(u_h) - f||_L2 / (sum_j ||T_j(u_h)||_L2 + ||f||_L2 + eps)",
+  "new_metric_name": "independent_term_balanced_relative_residual",
+  "normalization_epsilon": 1e-12,
+  "observed_final_time": 1.0,
+  "observed_previous_time": 0.999,
+  "old_solver_reported_relative_residual": 0.005834557083052714,
+  "plan_id": "plan_adi_100x100",
+  "previous_solver_execution_seconds": 0.505214499993599,
+  "previous_time": 0.999,
+  "problem_id": "gray_scott_2d_periodic",
+  "source_code_path": "./results/paper_result_0711/original24_main_pipeline/gray_scott_2d_periodic/code/plan_plan_adi_100x100/saved_solver_Dense_R1_run.py",
+  "source_code_sha256": "ef1ba4a4021418160aadd0d8c426d7f7e4d0a0a1227187f9ebf1f3236317d0da",
+  "spatial_derivative_method": "evaluator-owned centered second-order periodic differences",
+  "status": "success",
+  "temporal_derivative_method": "independent two-replay backward difference",
+  "term_balanced_relative_residual": 0.10961733913646787
+}

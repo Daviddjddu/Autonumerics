@@ -1,0 +1,9 @@
+{
+  "best_plan_id": "plan_fd_central_diff_rk4_300",
+  "reasoning": "All plans use explicit time stepping with reasonable CFL numbers and are appropriate for the 1D Euler shock-tube problem. The plan 'plan_fd_lax_wendroff_rk2_150' has extremely large residual errors, indicating instability or severe inaccuracy, and is thus discarded. 'plan_fd_weno5_rk4_400' exceeded the runtime budget (over 120s), making it impractical. Of the remaining plans, 'plan_fd_central_diff_rk4_300' achieves a much lower residual_l2 (0.016) and relative_residual (0.016) than both 'plan_fd_muscl_rk3_300' (residual_l2 0.675, relative_residual 0.389) and 'plan_fd_weno3_rk3_300' (residual_l2 0.785, relative_residual 0.452), while also being faster than the MUSCL and WENO3 plans. Although central differences are not always optimal for shocks, the inclusion of artificial viscosity and the very low residuals indicate this plan is both stable and highly accurate for this test. Therefore, 'plan_fd_central_diff_rk4_300' is the best plan, followed by 'plan_fd_muscl_rk3_300' and 'plan_fd_weno3_rk3_300'.",
+  "ranking": [
+    {"plan_id": "plan_fd_central_diff_rk4_300", "rank": 1},
+    {"plan_id": "plan_fd_muscl_rk3_300", "rank": 2},
+    {"plan_id": "plan_fd_weno3_rk3_300", "rank": 3}
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "candidate_returned_residual_used": false,
+  "formula": "||sum_j T_j(u_h) - f||_L2 / (sum_j ||T_j(u_h)||_L2 + ||f||_L2 + eps)",
+  "frozen_execution_status": "success",
+  "frozen_runtime_s": 0.0008871250320225954,
+  "initial_residual_replay_diagnostic": {
+    "delta_t": 0.001,
+    "observed_previous_time": 1.0,
+    "requested_previous_time": 0.999,
+    "status": "previous_time_not_honored"
+  },
+  "model": "gpt-4.1",
+  "new_metric_name": "independent_term_balanced_relative_residual",
+  "normalization_epsilon": 1e-12,
+  "old_solver_reported_relative_residual": 0.003704372831376477,
+  "problem_id": "gray_scott_2d_periodic",
+  "replicate": "gpt4.1_rep1_2026-07-11",
+  "residual_metric_status": "success",
+  "residual_replay_diagnostic": {
+    "complete_system_field_coverage": true,
+    "current_solver_execution_seconds": 0.0006434160022763535,
+    "delta_t": 0.001,
+    "equation_metrics": {
+      "u_equation": {
+        "absolute_residual_l2": 0.006694104100027762,
+        "normalization_denominator": 0.018264819774169404,
+        "normalization_epsilon": 1e-12,
+        "term_balanced_relative_residual": 0.3665026089934237,
+        "term_l2_norms": {
+          "minus_Du_laplacian_u": 0.004211003443361215,
+          "minus_feed_one_minus_u": 0.0019153132903000488,
+          "u_t": 0.008959108493592605,
+          "u_v2": 0.0031793945459155344
+        }
+      },
+      "v_equation": {
+        "absolute_residual_l2": 0.0009298628489483956,
+        "normalization_denominator": 0.00946908793024615,
+        "normalization_epsilon": 1e-12,
+        "term_balanced_relative_residual": 0.09819983252856156,
+        "term_l2_norms": {
+          "feed_plus_kill_times_v": 0.0024716201670159595,
+          "minus_Dv_laplacian_v": 0.001663862223863503,
+          "minus_u_v2": 0.0031793945459155344,
+          "v_t": 0.002154210992451153
+        }
+      }
+    },
+    "expected_final_time": 1.0,
+    "observed_final_time": 1.0,
+    "observed_previous_time": 0.999,
+    "previous_solver_execution_seconds": 0.0006409999914467335,
+    "previous_time": 0.999,
+    "spatial_derivative_method": "evaluator-owned centered second-order periodic differences",
+    "status": "success",
+    "temporal_derivative_method": "independent two-replay backward difference",
+    "term_balanced_relative_residual": 0.2682977539112319
+  },
+  "solution_leakage_check": "passed",
+  "solver_input": "solver_visible_pde_spec.json",
+  "source_artifacts": {
+    "code": {
+      "path": "./results/paper_result_0711/direct_gpt_baselines/gpt4.1_rep1_2026-07-11/runs/gray_scott_2d_periodic/generated_solver.py",
+      "sha256": "adaa47a84257a5025216561199878b4f305c98f4c455ee4b584c6ded4c707dac"
+    },
+    "evaluator_spec": {
+      "path": "./results/paper_result_0711/direct_gpt_baselines/gpt4.1_rep1_2026-07-11/runs/gray_scott_2d_periodic/evaluator_only_pde_spec.json",
+      "sha256": "668767f2938a049467abcc3ce334c77baa5a82bb664f3b7dc84767d0a3bd75ab"
+    },
+    "plan": {
+      "path": "./results/paper_result_0711/direct_gpt_baselines/gpt4.1_rep1_2026-07-11/runs/gray_scott_2d_periodic/direct_plan.json",
+      "sha256": "9c442f209a55ee733512905b73e6097b6138a937b0183b980450b9e21636c35d"
+    },
+    "result": {
+      "path": "./results/paper_result_0711/direct_gpt_baselines/gpt4.1_rep1_2026-07-11/runs/gray_scott_2d_periodic/result.json",
+      "sha256": "097ac0d959ade2d8f70835f7ea7f7dd69c2e2380be2ff1867f01808e532bfbc1"
+    },
+    "solver_spec": {
+      "path": "./results/paper_result_0711/direct_gpt_baselines/gpt4.1_rep1_2026-07-11/runs/gray_scott_2d_periodic/solver_visible_pde_spec.json",
+      "sha256": "1ff7ecf72592c0de35b6228b38bbd06b25c8c5005f744c5494a1cd8487ab5a1c"
+    }
+  },
+  "term_balanced_relative_residual": 0.2682977539112319,
+  "time_horizon_adapter": {
+    "adapted_source_sha256": "becae882e5ab00bf2c22601350a500105939e4f547b8418f4cecda8cc727191c",
+    "applied": true,
+    "frozen_source_modified": false,
+    "replacements": [
+      {
+        "frozen_literal": [
+          0.0,
+          1.0
+        ],
+        "line": 13,
+        "replacement": "pde_spec t_span",
+        "targets": [
+          "t0",
+          "t1"
+        ]
+      }
+    ],
+    "rule": "Replace only literal time-span assignments whose variable names denote time bounds and whose values exactly match the frozen PDE spec."
+  }
+}

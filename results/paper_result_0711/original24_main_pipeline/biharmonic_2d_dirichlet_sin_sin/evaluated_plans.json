@@ -1,0 +1,316 @@
+[
+  {
+    "plan_id": "plan_03_fd_finite_difference_13pt_stencil",
+    "metrics": {
+      "runtime_s": 22.00267195701599,
+      "l2_error": 0.9999656421368269,
+      "max_error": 0.9989383887527112,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 2,
+      "restarts_used": 1,
+      "restart_round": 2
+    },
+    "plan": {
+      "plan_id": "plan_03_fd_finite_difference_13pt_stencil",
+      "description": "Finite difference method using a 13-point stencil for the biharmonic operator with Dirichlet and Laplacian zero boundary conditions",
+      "literature_reference": "Strikwerda (2004), finite-difference elliptic discretizations.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 50,
+        "Ny": 50,
+        "Nz": null,
+        "order": 4,
+        "extra_parameters": {
+          "stencil": "13-point",
+          "boundary_conditions": "Navier (u=0, Laplacian u=0)"
+        }
+      },
+      "time_stepping": {
+        "method": null,
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": null,
+        "order": null,
+        "extra_parameters": {}
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_03_fd_finite_difference_13pt_stencil",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "The 13-point finite difference stencil is a well-established, stable, and accurate method for the biharmonic operator on structured grids, with full acceptance and no red flags. It is efficient and highly suitable for this problem."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/original24_quality_rerun_2026-07-11/batch_2026-07-11_10-48-15/run_biharmonic_2d_dirichlet_sin_sin_2026-07-11_10-48-15/code/plan_plan_03_fd_finite_difference_13pt_stencil/saved_solver_Dense_R2_pde_spec.json",
+      "plan_path": "corrected_results/original24_quality_rerun_2026-07-11/batch_2026-07-11_10-48-15/run_biharmonic_2d_dirichlet_sin_sin_2026-07-11_10-48-15/code/plan_plan_03_fd_finite_difference_13pt_stencil/saved_solver_Dense_R2_plan.json",
+      "solver_script_path": "corrected_results/original24_quality_rerun_2026-07-11/batch_2026-07-11_10-48-15/run_biharmonic_2d_dirichlet_sin_sin_2026-07-11_10-48-15/code/plan_plan_03_fd_finite_difference_13pt_stencil/saved_solver_Dense_R2_run.py"
+    }
+  },
+  {
+    "plan_id": "plan_01_fem_conforming_biharmonic",
+    "metrics": {
+      "runtime_s": 67.02719283103943,
+      "l2_error": 0.9587423993772612,
+      "max_error": 0.9572292890056913,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 3,
+      "restarts_used": 0,
+      "restart_round": 1
+    },
+    "plan": {
+      "plan_id": "plan_01_fem_conforming_biharmonic",
+      "description": "Conforming Galerkin finite element method using Argyris elements for the biharmonic equation with Navier boundary conditions",
+      "literature_reference": "Brenner & Scott (2008), conforming Galerkin finite elements.",
+      "spatial_discretization": {
+        "scheme": "finite_element_galerkin",
+        "Nx": 40,
+        "Ny": 40,
+        "Nz": null,
+        "order": 5,
+        "extra_parameters": {
+          "element_type": "Argyris",
+          "mesh_type": "triangular",
+          "boundary_conditions": "Navier (u=0, Laplacian u=0)"
+        }
+      },
+      "time_stepping": {
+        "method": null,
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": null,
+        "order": null,
+        "extra_parameters": {}
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_01_fem_conforming_biharmonic",
+        "verdict": "accept_with_modification",
+        "total_score": 95.2,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 82,
+        "cost_score": 92,
+        "red_flags": [
+          "Resolution may be marginal for sharp gradients, waves, or high-order dynamics."
+        ],
+        "recommended_changes": [
+          "Increase resolution or use adaptive/shock-capturing discretization."
+        ],
+        "reasoning_summary": "Grid is cheap but may be too coarse for multidimensional accuracy.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 95,
+      "_llm_score_rationale": "Conforming FEM with Argyris elements is highly suitable and robust for the biharmonic equation with Navier BCs, as supported by Brenner & Scott. The main limitation is marginal resolution for sharp features, but overall accuracy and stability are excellent."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/original24_quality_rerun_2026-07-11/batch_2026-07-11_10-48-15/run_biharmonic_2d_dirichlet_sin_sin_2026-07-11_10-48-15/code/plan_plan_01_fem_conforming_biharmonic/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24_quality_rerun_2026-07-11/batch_2026-07-11_10-48-15/run_biharmonic_2d_dirichlet_sin_sin_2026-07-11_10-48-15/code/plan_plan_01_fem_conforming_biharmonic/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24_quality_rerun_2026-07-11/batch_2026-07-11_10-48-15/run_biharmonic_2d_dirichlet_sin_sin_2026-07-11_10-48-15/code/plan_plan_01_fem_conforming_biharmonic/saved_solver_Dense_R1_run.py"
+    }
+  },
+  {
+    "plan_id": "plan_02_fem_nonconforming_morley",
+    "metrics": {
+      "runtime_s": 47.38868284225464,
+      "l2_error": 0.813319883548367,
+      "max_error": 0.8109360255477027,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 4,
+      "restarts_used": 0,
+      "restart_round": 1
+    },
+    "plan": {
+      "plan_id": "plan_02_fem_nonconforming_morley",
+      "description": "Nonconforming Morley finite element method for biharmonic equation with simply supported boundary conditions",
+      "literature_reference": null,
+      "spatial_discretization": {
+        "scheme": "finite_element_galerkin",
+        "Nx": 30,
+        "Ny": 30,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "element_type": "Morley",
+          "mesh_type": "triangular",
+          "boundary_conditions": "Navier (u=0, Laplacian u=0)"
+        }
+      },
+      "time_stepping": {
+        "method": null,
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": null,
+        "order": null,
+        "extra_parameters": {}
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_02_fem_nonconforming_morley",
+        "verdict": "accept_with_modification",
+        "total_score": 95.2,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 82,
+        "cost_score": 92,
+        "red_flags": [
+          "Resolution may be marginal for sharp gradients, waves, or high-order dynamics."
+        ],
+        "recommended_changes": [
+          "Increase resolution or use adaptive/shock-capturing discretization."
+        ],
+        "reasoning_summary": "Grid is cheap but may be too coarse for multidimensional accuracy.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 95,
+      "_llm_score_rationale": "The Morley nonconforming FEM is a standard, stable, and efficient approach for biharmonic problems with Navier BCs. Like plan 01, resolution may be marginal, but method suitability and robustness are high."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/original24_quality_rerun_2026-07-11/batch_2026-07-11_10-48-15/run_biharmonic_2d_dirichlet_sin_sin_2026-07-11_10-48-15/code/plan_plan_02_fem_nonconforming_morley/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24_quality_rerun_2026-07-11/batch_2026-07-11_10-48-15/run_biharmonic_2d_dirichlet_sin_sin_2026-07-11_10-48-15/code/plan_plan_02_fem_nonconforming_morley/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24_quality_rerun_2026-07-11/batch_2026-07-11_10-48-15/run_biharmonic_2d_dirichlet_sin_sin_2026-07-11_10-48-15/code/plan_plan_02_fem_nonconforming_morley/saved_solver_Dense_R1_run.py"
+    }
+  },
+  {
+    "plan_id": "plan_04_fd_finite_difference_9pt_stencil_coarse",
+    "metrics": {
+      "runtime_s": 19.273149013519287,
+      "l2_error": 1.001824289025851,
+      "max_error": 1.0018242890278546,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 2,
+      "restarts_used": 0,
+      "restart_round": 1
+    },
+    "plan": {
+      "plan_id": "plan_04_fd_finite_difference_9pt_stencil_coarse",
+      "description": "Lower-order finite difference method with a 9-point stencil for biharmonic operator on a coarse grid",
+      "literature_reference": null,
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 25,
+        "Ny": 25,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "stencil": "9-point",
+          "boundary_conditions": "Navier (u=0, Laplacian u=0)"
+        }
+      },
+      "time_stepping": {
+        "method": null,
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": null,
+        "order": null,
+        "extra_parameters": {}
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_04_fd_finite_difference_9pt_stencil_coarse",
+        "verdict": "accept_with_modification",
+        "total_score": 95.2,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 82,
+        "cost_score": 92,
+        "red_flags": [
+          "Resolution may be marginal for sharp gradients, waves, or high-order dynamics."
+        ],
+        "recommended_changes": [
+          "Increase resolution or use adaptive/shock-capturing discretization."
+        ],
+        "reasoning_summary": "Grid is cheap but may be too coarse for multidimensional accuracy.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 95,
+      "_llm_score_rationale": "The 9-point stencil is a lower-order, more approximate scheme; while stable and efficient, its coarse resolution may limit accuracy for high-order dynamics, but it remains a robust and standard approach."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/original24_quality_rerun_2026-07-11/batch_2026-07-11_10-48-15/run_biharmonic_2d_dirichlet_sin_sin_2026-07-11_10-48-15/code/plan_plan_04_fd_finite_difference_9pt_stencil_coarse/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24_quality_rerun_2026-07-11/batch_2026-07-11_10-48-15/run_biharmonic_2d_dirichlet_sin_sin_2026-07-11_10-48-15/code/plan_plan_04_fd_finite_difference_9pt_stencil_coarse/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24_quality_rerun_2026-07-11/batch_2026-07-11_10-48-15/run_biharmonic_2d_dirichlet_sin_sin_2026-07-11_10-48-15/code/plan_plan_04_fd_finite_difference_9pt_stencil_coarse/saved_solver_Dense_R1_run.py"
+    }
+  },
+  {
+    "plan_id": "plan_05_spectral_chebyshev_collocation",
+    "metrics": {
+      "runtime_s": 14.14465618133545,
+      "l2_error": 916.6764669904346,
+      "max_error": 4359.14630330233,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 2,
+      "restarts_used": 0,
+      "restart_round": 1
+    },
+    "plan": {
+      "plan_id": "plan_05_spectral_chebyshev_collocation",
+      "description": "Spectral method using Chebyshev collocation points for high-accuracy solution of biharmonic equation with Navier boundary conditions",
+      "literature_reference": null,
+      "spatial_discretization": {
+        "scheme": "spectral",
+        "Nx": 40,
+        "Ny": 40,
+        "Nz": null,
+        "order": null,
+        "extra_parameters": {
+          "basis": "Chebyshev polynomials",
+          "collocation_type": "Gauss-Lobatto",
+          "boundary_conditions": "Navier (u=0, Laplacian u=0)"
+        }
+      },
+      "time_stepping": {
+        "method": null,
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": null,
+        "order": null,
+        "extra_parameters": {}
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_05_spectral_chebyshev_collocation",
+        "verdict": "accept_with_modification",
+        "total_score": 95.2,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 82,
+        "cost_score": 92,
+        "red_flags": [
+          "Resolution may be marginal for sharp gradients, waves, or high-order dynamics."
+        ],
+        "recommended_changes": [
+          "Increase resolution or use adaptive/shock-capturing discretization."
+        ],
+        "reasoning_summary": "Grid is cheap but may be too coarse for multidimensional accuracy.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 95,
+      "_llm_score_rationale": "Spectral Chebyshev collocation is highly accurate and stable for smooth solutions and Navier BCs, but the grid may be marginal for sharp features. Efficiency and suitability are excellent for problems with sufficient smoothness."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/original24_quality_rerun_2026-07-11/batch_2026-07-11_10-48-15/run_biharmonic_2d_dirichlet_sin_sin_2026-07-11_10-48-15/code/plan_plan_05_spectral_chebyshev_collocation/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24_quality_rerun_2026-07-11/batch_2026-07-11_10-48-15/run_biharmonic_2d_dirichlet_sin_sin_2026-07-11_10-48-15/code/plan_plan_05_spectral_chebyshev_collocation/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24_quality_rerun_2026-07-11/batch_2026-07-11_10-48-15/run_biharmonic_2d_dirichlet_sin_sin_2026-07-11_10-48-15/code/plan_plan_05_spectral_chebyshev_collocation/saved_solver_Dense_R1_run.py"
+    }
+  }
+]

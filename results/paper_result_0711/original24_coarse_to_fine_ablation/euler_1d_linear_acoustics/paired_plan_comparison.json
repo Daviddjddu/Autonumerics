@@ -1,0 +1,212 @@
+[
+  {
+    "problem_id": "euler_1d_linear_acoustics",
+    "plan_id": "plan_fd_10_spectral_etdrk4",
+    "coarse_success": true,
+    "direct_success": true,
+    "coarse_rejected_before_dense": false,
+    "coarse_execution_stage_runtime_s": 0.005949258804321289,
+    "direct_execution_stage_runtime_s": 0.005092144012451172,
+    "runtime_delta_s_direct_minus_coarse": -0.0008571147918701172,
+    "runtime_reduction_percent_vs_direct": -16.83210038393108,
+    "coarse_dense_attempted": true,
+    "direct_dense_attempted": true,
+    "coarse_total_coarse_attempts": 1,
+    "coarse_total_dense_attempts": 1,
+    "direct_total_dense_attempts": 1,
+    "coarse_metrics": {
+      "l2_error": 600478741742.131,
+      "max_error": 562963953375.3994,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 0.005949258804321289,
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "direct_metrics": {
+      "l2_error": 600478741742.131,
+      "max_error": 562963953375.3994,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 0.005092144012451172,
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "coarse_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 600478741742.131
+    },
+    "direct_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 600478741742.131
+    }
+  },
+  {
+    "problem_id": "euler_1d_linear_acoustics",
+    "plan_id": "plan_fd_5_spectral_rk4",
+    "coarse_success": true,
+    "direct_success": true,
+    "coarse_rejected_before_dense": false,
+    "coarse_execution_stage_runtime_s": 0.04248213768005371,
+    "direct_execution_stage_runtime_s": 0.02311396598815918,
+    "runtime_delta_s_direct_minus_coarse": -0.01936817169189453,
+    "runtime_reduction_percent_vs_direct": -83.79423808885267,
+    "coarse_dense_attempted": true,
+    "direct_dense_attempted": true,
+    "coarse_total_coarse_attempts": 1,
+    "coarse_total_dense_attempts": 1,
+    "direct_total_dense_attempts": 1,
+    "coarse_metrics": {
+      "l2_error": 1.2286164919248697,
+      "max_error": 1.8174995651463197,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 0.04248213768005371,
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "direct_metrics": {
+      "l2_error": 1.2286164919248697,
+      "max_error": 1.8174995651463197,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 0.02311396598815918,
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "coarse_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 1.2286164919248697
+    },
+    "direct_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 1.2286164919248697
+    }
+  },
+  {
+    "problem_id": "euler_1d_linear_acoustics",
+    "plan_id": "plan_fd_3_highorder_rk4",
+    "coarse_success": true,
+    "direct_success": true,
+    "coarse_rejected_before_dense": false,
+    "coarse_execution_stage_runtime_s": 0.16968393325805664,
+    "direct_execution_stage_runtime_s": 32.33869528770447,
+    "runtime_delta_s_direct_minus_coarse": 32.16901135444641,
+    "runtime_reduction_percent_vs_direct": 99.47529134447619,
+    "coarse_dense_attempted": true,
+    "direct_dense_attempted": true,
+    "coarse_total_coarse_attempts": 1,
+    "coarse_total_dense_attempts": 1,
+    "direct_total_dense_attempts": 3,
+    "coarse_metrics": {
+      "l2_error": 1.8185948637212555,
+      "max_error": 1.8185948637222813,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 0.16968393325805664,
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "direct_metrics": {
+      "l2_error": 1.8185948637212555,
+      "max_error": 1.8185948637222813,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 32.33869528770447,
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "coarse_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 1.8185948637212555
+    },
+    "direct_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 1.8185948637212555
+    }
+  },
+  {
+    "problem_id": "euler_1d_linear_acoustics",
+    "plan_id": "plan_fd_1_explicit_rk4",
+    "coarse_success": true,
+    "direct_success": true,
+    "coarse_rejected_before_dense": false,
+    "coarse_execution_stage_runtime_s": 0.026348114013671875,
+    "direct_execution_stage_runtime_s": 0.013565778732299805,
+    "runtime_delta_s_direct_minus_coarse": -0.01278233528137207,
+    "runtime_reduction_percent_vs_direct": -94.2248545668641,
+    "coarse_dense_attempted": true,
+    "direct_dense_attempted": true,
+    "coarse_total_coarse_attempts": 1,
+    "coarse_total_dense_attempts": 1,
+    "direct_total_dense_attempts": 1,
+    "coarse_metrics": {
+      "l2_error": 1.2286819814387673,
+      "max_error": 1.8178334767831228,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 0.026348114013671875,
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "direct_metrics": {
+      "l2_error": 1.2286819814387673,
+      "max_error": 1.8178334767831228,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 0.013565778732299805,
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "coarse_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 1.2286819814387673
+    },
+    "direct_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 1.2286819814387673
+    }
+  },
+  {
+    "problem_id": "euler_1d_linear_acoustics",
+    "plan_id": "plan_fd_6_finite_volume_rk3",
+    "coarse_success": false,
+    "direct_success": false,
+    "coarse_rejected_before_dense": true,
+    "coarse_execution_stage_runtime_s": 0.00311279296875,
+    "direct_execution_stage_runtime_s": 77.72288179397583,
+    "runtime_delta_s_direct_minus_coarse": 77.71976900100708,
+    "runtime_reduction_percent_vs_direct": 99.99599501086823,
+    "coarse_dense_attempted": false,
+    "direct_dense_attempted": true,
+    "coarse_total_coarse_attempts": 0,
+    "coarse_total_dense_attempts": 0,
+    "direct_total_dense_attempts": 0,
+    "coarse_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": null,
+      "analytic_skipped": null,
+      "residual_note": null
+    },
+    "direct_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": null,
+      "analytic_skipped": null,
+      "residual_note": null
+    },
+    "coarse_primary_quality": {
+      "metric_name": null,
+      "metric_value": null
+    },
+    "direct_primary_quality": {
+      "metric_name": null,
+      "metric_value": null
+    }
+  }
+]

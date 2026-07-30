@@ -1,0 +1,184 @@
+[
+  {
+    "plan_id": "plan_01_fd_euler",
+    "verdict": "reject",
+    "total_score": 69.55,
+    "stability_score": 28,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 65,
+    "red_flags": [
+      "Explicit time stepping for diffusion-like dynamics is stability-restrictive.",
+      "Explicit diffusion proxy exceeds a conservative parabolic stability scale."
+    ],
+    "recommended_changes": [
+      "Use implicit, Crank-Nicolson, ADI, IMEX, or reduce dt substantially.",
+      "Reduce dt, use implicit/ADI/Crank-Nicolson, or use IMEX splitting.",
+      "Storing all time snapshots may be memory-heavy; prefer sparse snapshot storage."
+    ],
+    "reasoning_summary": "Storing all time snapshots may be memory-heavy; prefer sparse snapshot storage.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {
+      "diffusion_ratio_dt_k_d_over_dx2": 3276.8
+    }
+  },
+  {
+    "plan_id": "plan_02_fd_crank_nicolson",
+    "verdict": "accept_with_modification",
+    "total_score": 97.3,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 82,
+    "red_flags": [],
+    "recommended_changes": [
+      "Time-history storage may be expensive; consider saving only diagnostics/final state."
+    ],
+    "reasoning_summary": "Time-history storage may be expensive; consider saving only diagnostics/final state.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  {
+    "plan_id": "plan_03_spectral_euler",
+    "verdict": "reject",
+    "total_score": 69.55,
+    "stability_score": 28,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 65,
+    "red_flags": [
+      "Explicit time stepping for diffusion-like dynamics is stability-restrictive.",
+      "Explicit diffusion proxy exceeds a conservative parabolic stability scale."
+    ],
+    "recommended_changes": [
+      "Use implicit, Crank-Nicolson, ADI, IMEX, or reduce dt substantially.",
+      "Reduce dt, use implicit/ADI/Crank-Nicolson, or use IMEX splitting.",
+      "Storing all time snapshots may be memory-heavy; prefer sparse snapshot storage."
+    ],
+    "reasoning_summary": "Periodic boundary conditions are compatible with spectral discretization. Storing all time snapshots may be memory-heavy; prefer sparse snapshot storage.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {
+      "diffusion_ratio_dt_k_d_over_dx2": 1638.4
+    }
+  },
+  {
+    "plan_id": "plan_04_spectral_etdrk4",
+    "verdict": "reject",
+    "total_score": 72.1,
+    "stability_score": 28,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 82,
+    "red_flags": [
+      "Explicit time stepping for diffusion-like dynamics is stability-restrictive.",
+      "Explicit diffusion proxy exceeds a conservative parabolic stability scale."
+    ],
+    "recommended_changes": [
+      "Use implicit, Crank-Nicolson, ADI, IMEX, or reduce dt substantially.",
+      "Reduce dt, use implicit/ADI/Crank-Nicolson, or use IMEX splitting.",
+      "Time-history storage may be expensive; consider saving only diagnostics/final state."
+    ],
+    "reasoning_summary": "Periodic boundary conditions are compatible with spectral discretization. Time-history storage may be expensive; consider saving only diagnostics/final state.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {
+      "diffusion_ratio_dt_k_d_over_dx2": 32768.0
+    }
+  },
+  {
+    "plan_id": "plan_05_fem_implicit_euler",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  {
+    "plan_id": "plan_06_fem_crank_nicolson",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  {
+    "plan_id": "plan_07_fdm_splitting_adams_bashforth",
+    "verdict": "accept_with_modification",
+    "total_score": 94.75,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 65,
+    "red_flags": [],
+    "recommended_changes": [
+      "Storing all time snapshots may be memory-heavy; prefer sparse snapshot storage."
+    ],
+    "reasoning_summary": "Storing all time snapshots may be memory-heavy; prefer sparse snapshot storage.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  {
+    "plan_id": "plan_08_pseudo_spectral_rk4",
+    "verdict": "reject",
+    "total_score": 69.55,
+    "stability_score": 28,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 65,
+    "red_flags": [
+      "Explicit time stepping for diffusion-like dynamics is stability-restrictive.",
+      "Explicit diffusion proxy exceeds a conservative parabolic stability scale."
+    ],
+    "recommended_changes": [
+      "Use implicit, Crank-Nicolson, ADI, IMEX, or reduce dt substantially.",
+      "Reduce dt, use implicit/ADI/Crank-Nicolson, or use IMEX splitting.",
+      "Storing all time snapshots may be memory-heavy; prefer sparse snapshot storage."
+    ],
+    "reasoning_summary": "Periodic boundary conditions are compatible with spectral discretization. Storing all time snapshots may be memory-heavy; prefer sparse snapshot storage.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {
+      "diffusion_ratio_dt_k_d_over_dx2": 26214.4
+    }
+  },
+  {
+    "plan_id": "plan_09_fdm_implicit_runge_kutta",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  {
+    "plan_id": "plan_10_fdm_adams_moulton",
+    "verdict": "accept_with_modification",
+    "total_score": 97.3,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 82,
+    "red_flags": [],
+    "recommended_changes": [
+      "Time-history storage may be expensive; consider saving only diagnostics/final state."
+    ],
+    "reasoning_summary": "Time-history storage may be expensive; consider saving only diagnostics/final state.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  }
+]

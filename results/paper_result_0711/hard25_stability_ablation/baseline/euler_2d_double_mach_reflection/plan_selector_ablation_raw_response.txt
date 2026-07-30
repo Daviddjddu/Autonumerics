@@ -1,0 +1,8 @@
+{
+  "best_plan_id": "plan_05_fv_second_order_godunov_tvd_imex_rk",
+  "reasoning": "Among the evaluated plans, only plan_05_fv_second_order_godunov_tvd_imex_rk completed successfully within the runtime budget and provided residual error metrics. All other plans exceeded the 120-second runtime limit and thus are not viable regardless of their theoretical accuracy or stability. Plan_05 uses a second-order Godunov finite volume method with MUSCL and TVD limiter, and a third-order IMEX Runge-Kutta time stepping, which is appropriate for the 2D compressible Euler equations and the double Mach reflection benchmark. The method is stability-aware (CFL=0.4, semi-implicit time stepping), and the spatial and temporal discretizations are consistent with best practices for this class of hyperbolic conservation laws. Although the residual errors are not small, no analytic solution is available for this benchmark, so residual error is the best available metric. The runtime is reasonable (89s), and no stability or boundary condition violations are present. Therefore, plan_05 is the best available plan.",
+  "ranking": [
+    {"plan_id": "plan_05_fv_second_order_godunov_tvd_imex_rk", "rank": 1},
+    {"plan_id": "plan_01_fv_first_order_upwind_rk3", "rank": 2}
+  ]
+}

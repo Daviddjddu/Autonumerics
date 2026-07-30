@@ -1,0 +1,30 @@
+{
+  "id": "burgers_inviscid_1d_periodic_implicit",
+  "family": "burgers_inviscid",
+  "dimension": 1,
+  "order": 1,
+  "time_dependent": true,
+  "linear": false,
+  "stiff": false,
+  "parameters": {},
+  "domain": {
+    "x": [
+      0.0,
+      "2*pi"
+    ]
+  },
+  "t_span": [
+    0.0,
+    0.3
+  ],
+  "boundary_conditions": {
+    "type": "periodic"
+  },
+  "analytic_solution": {
+    "expression": "u = sin(x - u*t)  # implicit (valid pre-shock); solve u - sin(x - u*t) = 0 pointwise",
+    "space_variables": [
+      "x"
+    ]
+  },
+  "description": "Solve the 1D inviscid Burgers equation\n    u_t + u u_x = 0 on x∈[0,2π], t∈[0,0.3], with periodic BCs and initial condition u(x,0)=sin(x).\n    Before shock formation, the exact solution is given implicitly by u(x,t)=sin(x−u(x,t)t).\n    For reference, obtain u(x,t) by solving the scalar equation u − sin(x − u t)=0 pointwise in (x,t)."
+}

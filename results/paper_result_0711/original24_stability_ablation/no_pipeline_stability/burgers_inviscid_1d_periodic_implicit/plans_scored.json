@@ -1,0 +1,52 @@
+[
+  {
+    "plan_id": "plan_01_finite_difference_upwind_explicit",
+    "score": 60,
+    "rationale": "This plan is robust and simple to implement, but first-order upwind and forward Euler are both low accuracy and highly diffusive for nonlinear hyperbolic problems like inviscid Burgers. Computational cost is low, but accuracy is limited."
+  },
+  {
+    "plan_id": "plan_02_finite_volume_weno5_runge_kutta4",
+    "score": 95,
+    "rationale": "WENO5 with RK4 is highly accurate and well-suited for capturing shocks and steep gradients in inviscid Burgers. Computational cost is moderate to high, but the accuracy and robustness for this problem are excellent."
+  },
+  {
+    "plan_id": "plan_03_spectral_fourier_runge_kutta3",
+    "score": 90,
+    "rationale": "Spectral Fourier methods are extremely accurate for smooth, periodic problems, and RK3 is a good explicit time integrator. However, spectral methods can struggle with discontinuities, but for this short time and smooth initial data, this is a top choice."
+  },
+  {
+    "plan_id": "plan_04_discontinuous_galerkin_p2_implicit_euler",
+    "score": 75,
+    "rationale": "DG(P2) is accurate and flexible, but backward Euler is only first-order in time and can be overly diffusive for hyperbolic problems. The implicit step allows larger dt, but at the cost of accuracy and increased implementation complexity."
+  },
+  {
+    "plan_id": "plan_05_finite_difference_central_2nd_order_crank_nicolson",
+    "score": 55,
+    "rationale": "Central differences are not monotonicity-preserving and can produce spurious oscillations for nonlinear hyperbolic equations. Crank-Nicolson is second-order but not TVD, making this plan less suitable for Burgers with potential shock formation."
+  },
+  {
+    "plan_id": "plan_06_finite_volume_muscl_hancock_runge_kutta2",
+    "score": 85,
+    "rationale": "MUSCL-Hancock with slope limiting is a robust, accurate, and efficient second-order method for hyperbolic conservation laws. RK2 is a reasonable time integrator, and the plan balances accuracy, cost, and clarity."
+  },
+  {
+    "plan_id": "plan_07_spectral_element_p3_implicit_bdf2",
+    "score": 80,
+    "rationale": "Spectral element methods are accurate and flexible, and BDF2 is a stable implicit time integrator. However, implicit methods for nonlinear hyperbolic problems can be challenging to implement and may introduce excessive numerical diffusion."
+  },
+  {
+    "plan_id": "plan_08_finite_difference_weno3_runge_kutta3",
+    "score": 80,
+    "rationale": "WENO3 with RK3 is a strong, robust choice for nonlinear hyperbolic PDEs, balancing accuracy and computational cost. Slightly less accurate than WENO5, but easier to implement and still very suitable."
+  },
+  {
+    "plan_id": "plan_09_finite_volume_godunov_first_order_explicit",
+    "score": 65,
+    "rationale": "Godunov's method is robust and captures shocks, but being first-order, it is diffusive and less accurate than higher-order schemes. Computational cost is low, and implementation is straightforward."
+  },
+  {
+    "plan_id": "plan_10_discontinuous_galerkin_p1_implicit_sdirk2",
+    "score": 70,
+    "rationale": "DG(P1) is robust, and SDIRK2 provides stable, second-order implicit time stepping. However, implicit methods for inviscid Burgers are less common and can be complex to implement, with moderate accuracy."
+  }
+]

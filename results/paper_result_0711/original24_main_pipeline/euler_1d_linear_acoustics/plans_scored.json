@@ -1,0 +1,37 @@
+[
+  {
+    "plan_id": "plan_fd_rk4_256",
+    "score": 98,
+    "rationale": "This plan uses a high-order (fourth) central finite difference scheme and RK4 time stepping on a fine grid, which is highly accurate and stable for linear, non-stiff, wave-like problems with periodic BCs. The computational cost is justified by the accuracy."
+  },
+  {
+    "plan_id": "plan_fd_upwind_euler_128",
+    "score": 85,
+    "rationale": "Upwind with forward Euler is robust but only first-order in time and second-order in space, leading to significant numerical diffusion for wave problems. Acceptable for stability, but accuracy is limited compared to higher-order alternatives."
+  },
+  {
+    "plan_id": "plan_fd_crank_nicolson_64",
+    "score": 88,
+    "rationale": "Crank-Nicolson is unconditionally stable and second-order accurate, but the coarse grid (Nx=64) limits spatial resolution for wave propagation. Suitable for stability, but accuracy is less than higher-resolution explicit schemes."
+  },
+  {
+    "plan_id": "plan_fd_rk3_512",
+    "score": 99,
+    "rationale": "Very high spatial and temporal resolution with a strong stability-preserving third-order RK method. This is nearly optimal for accuracy and stability for this problem, though computational cost is high, it is justified for wave propagation."
+  },
+  {
+    "plan_id": "plan_fd_rk2_128",
+    "score": 90,
+    "rationale": "Second-order central differences with RK2 is a standard, stable, and reasonably accurate approach for linear waves, but lower order and resolution than the top plans. Computational cost is moderate."
+  },
+  {
+    "plan_id": "plan_fd_lax_wendroff_256",
+    "score": 93,
+    "rationale": "Lax-Wendroff is second-order and specifically designed for wave propagation, providing good accuracy and stability on a fine grid. Slightly less accurate than higher-order schemes but efficient and well-suited for this problem."
+  },
+  {
+    "plan_id": "plan_fd_backward_euler_64",
+    "score": 75,
+    "rationale": "Backward Euler is robust and unconditionally stable, but only first-order in time and overly diffusive for wave problems, especially on a coarse grid. Not recommended for accuracy in oscillatory problems, but acceptable for stability."
+  }
+]

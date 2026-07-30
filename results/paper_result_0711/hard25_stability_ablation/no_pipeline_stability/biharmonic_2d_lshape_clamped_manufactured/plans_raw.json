@@ -1,0 +1,254 @@
+[
+  {
+    "plan_id": "plan_01_fem_lagrange_quad4",
+    "description": "Use a conforming finite element method with Lagrange elements of degree 4 on a mesh fitted to the L-shaped domain. This high-order FEM approach enforces clamped boundary conditions strongly and is suitable for biharmonic problems requiring C1 continuity approximated by mixed formulations or penalty methods.",
+    "literature_reference": "Brenner, S. C., & Scott, L. R. (2008). The Mathematical Theory of Finite Element Methods. Springer.",
+    "spatial_discretization": {
+      "scheme": "Finite Element Method (Lagrange elements, degree 4)",
+      "Nx": 100,
+      "Ny": null,
+      "Nz": null,
+      "order": 4,
+      "extra_parameters": {
+        "mesh_type": "unstructured triangular mesh fitted to L-shaped domain",
+        "mixed_formulation": true,
+        "penalty_parameter": 1000000.0
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_02_fem_argyris",
+    "description": "Apply the Argyris finite element method, a classical C1-conforming element of degree 5, on a triangular mesh of the L-shaped domain. This method directly approximates the biharmonic operator with strong enforcement of clamped boundary conditions.",
+    "literature_reference": "Argyris, J. H., Fried, I., & Scharpf, D. W. (1968). The TUBA family of plate elements for the matrix displacement method. The Aeronautical Journal.",
+    "spatial_discretization": {
+      "scheme": "Finite Element Method (Argyris element, degree 5)",
+      "Nx": 60,
+      "Ny": null,
+      "Nz": null,
+      "order": 5,
+      "extra_parameters": {
+        "mesh_type": "unstructured triangular mesh",
+        "C1_conforming": true
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_03_fem_mixed_formulation",
+    "description": "Use a mixed finite element formulation splitting the biharmonic equation into two coupled Poisson equations. Employ standard Lagrange elements of degree 2 for both variables on an unstructured triangular mesh conforming to the L-shaped domain.",
+    "literature_reference": "Boffi, D., Brezzi, F., & Fortin, M. (2013). Mixed Finite Element Methods and Applications. Springer.",
+    "spatial_discretization": {
+      "scheme": "Mixed Finite Element Method (Lagrange elements, degree 2)",
+      "Nx": 80,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "mesh_type": "unstructured triangular mesh",
+        "variables": [
+          "u",
+          "w = Delta u"
+        ]
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_04_spectral_fem_chebyshev",
+    "description": "Employ a spectral finite element method using high-order Chebyshev polynomials on a mapped quadrilateral mesh approximating the L-shaped domain. Use penalty terms to enforce clamped boundary conditions weakly.",
+    "literature_reference": "Canuto, C., Hussaini, M. Y., Quarteroni, A., & Zang, T. A. (2006). Spectral Methods: Fundamentals in Single Domains. Springer.",
+    "spatial_discretization": {
+      "scheme": "Spectral Finite Element Method (Chebyshev polynomials)",
+      "Nx": 40,
+      "Ny": 40,
+      "Nz": null,
+      "order": 10,
+      "extra_parameters": {
+        "domain_mapping": "L-shaped domain mapped to reference square",
+        "boundary_condition_enforcement": "penalty method"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_05_fdm_fourth_order",
+    "description": "Use a fourth-order finite difference method on a uniform Cartesian grid covering the bounding box of the L-shaped domain. Apply ghost points and extrapolation to enforce clamped boundary conditions on the irregular boundary.",
+    "literature_reference": "Lele, S. K. (1992). Compact finite difference schemes with spectral-like resolution. Journal of Computational Physics.",
+    "spatial_discretization": {
+      "scheme": "Finite Difference Method (fourth-order central differences)",
+      "Nx": 150,
+      "Ny": 150,
+      "Nz": null,
+      "order": 4,
+      "extra_parameters": {
+        "boundary_treatment": "ghost points with extrapolation",
+        "domain_masking": "exclude points inside removed L-shape"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_06_isogeometric_analysis",
+    "description": "Apply isogeometric analysis (IGA) using B-spline basis functions of degree 3 with C2 continuity on a NURBS parametrization of the L-shaped domain. This approach naturally enforces the required smoothness for the biharmonic operator and clamped boundary conditions.",
+    "literature_reference": "Cottrell, J. A., Hughes, T. J. R., & Bazilevs, Y. (2009). Isogeometric Analysis: Toward Integration of CAD and FEA. Wiley.",
+    "spatial_discretization": {
+      "scheme": "Isogeometric Analysis (B-splines, degree 3)",
+      "Nx": 30,
+      "Ny": 30,
+      "Nz": null,
+      "order": 3,
+      "extra_parameters": {
+        "continuity": "C2",
+        "domain_representation": "NURBS L-shaped domain"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_07_meshless_rbf_collocation",
+    "description": "Use a meshless radial basis function (RBF) collocation method with polyharmonic splines augmented by polynomials to approximate the biharmonic operator on scattered nodes inside the L-shaped domain. Enforce clamped boundary conditions via collocation on boundary nodes.",
+    "literature_reference": "Fasshauer, G. E. (2007). Meshfree Approximation Methods with MATLAB. World Scientific.",
+    "spatial_discretization": {
+      "scheme": "Meshless RBF Collocation (polyharmonic splines)",
+      "Nx": 800,
+      "Ny": null,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "node_distribution": "scattered quasi-uniform nodes",
+        "boundary_condition_enforcement": "collocation"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_08_discontinuous_galerkin",
+    "description": "Implement a discontinuous Galerkin (DG) method for the biharmonic equation using interior penalty formulation on an unstructured triangular mesh of the L-shaped domain. Use polynomial degree 3 elements and weakly enforce clamped boundary conditions.",
+    "literature_reference": "Arnold, D. N., Brezzi, F., Cockburn, B., & Marini, L. D. (2002). Unified analysis of discontinuous Galerkin methods for elliptic problems. SIAM Journal on Numerical Analysis.",
+    "spatial_discretization": {
+      "scheme": "Discontinuous Galerkin (interior penalty, degree 3)",
+      "Nx": 70,
+      "Ny": null,
+      "Nz": null,
+      "order": 3,
+      "extra_parameters": {
+        "mesh_type": "unstructured triangular mesh",
+        "penalty_parameter": 10
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_09_mimetic_finite_difference",
+    "description": "Use a mimetic finite difference method on a polygonal mesh conforming to the L-shaped domain. This method preserves key properties of the biharmonic operator and enforces clamped boundary conditions strongly.",
+    "literature_reference": "Lipnikov, K., Manzini, G., & Shashkov, M. (2014). Mimetic finite difference method. Journal of Computational Physics.",
+    "spatial_discretization": {
+      "scheme": "Mimetic Finite Difference Method",
+      "Nx": 100,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "mesh_type": "polygonal mesh fitted to L-shaped domain"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_10_virtual_element_method",
+    "description": "Apply the virtual element method (VEM) of order 3 on a polygonal mesh of the L-shaped domain. VEM can handle complex geometries and enforce clamped boundary conditions for biharmonic problems without explicit basis functions.",
+    "literature_reference": "Beirão da Veiga, L., Brezzi, F., Cangiani, A., Manzini, G., Marini, L. D., & Russo, A. (2013). Basic principles of virtual element methods. Mathematical Models and Methods in Applied Sciences.",
+    "spatial_discretization": {
+      "scheme": "Virtual Element Method (order 3)",
+      "Nx": 80,
+      "Ny": null,
+      "Nz": null,
+      "order": 3,
+      "extra_parameters": {
+        "mesh_type": "polygonal mesh conforming to L-shaped domain"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  }
+]

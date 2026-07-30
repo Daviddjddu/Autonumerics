@@ -1,0 +1,150 @@
+[
+  {
+    "plan_id": "plan_01_fem_lagrange_quad4",
+    "verdict": "accept",
+    "total_score": 98.8,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 92,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "Grid is cheap but may be too coarse for multidimensional accuracy.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  {
+    "plan_id": "plan_02_fem_argyris",
+    "verdict": "accept",
+    "total_score": 98.8,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 92,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "Grid is cheap but may be too coarse for multidimensional accuracy.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  {
+    "plan_id": "plan_03_fem_mixed_formulation",
+    "verdict": "accept",
+    "total_score": 98.8,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 92,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "Grid is cheap but may be too coarse for multidimensional accuracy.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  {
+    "plan_id": "plan_04_spectral_fem_chebyshev",
+    "verdict": "accept_with_modification",
+    "total_score": 95.2,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 82,
+    "cost_score": 92,
+    "red_flags": [
+      "Resolution may be marginal for sharp gradients, waves, or high-order dynamics."
+    ],
+    "recommended_changes": [
+      "Increase resolution or use adaptive/shock-capturing discretization."
+    ],
+    "reasoning_summary": "Grid is cheap but may be too coarse for multidimensional accuracy.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  {
+    "plan_id": "plan_05_fdm_fourth_order",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  {
+    "plan_id": "plan_06_isogeometric_analysis",
+    "verdict": "accept_with_modification",
+    "total_score": 95.2,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 82,
+    "cost_score": 92,
+    "red_flags": [
+      "Resolution may be marginal for sharp gradients, waves, or high-order dynamics."
+    ],
+    "recommended_changes": [
+      "Increase resolution or use adaptive/shock-capturing discretization."
+    ],
+    "reasoning_summary": "Grid is cheap but may be too coarse for multidimensional accuracy.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  {
+    "plan_id": "plan_07_meshless_rbf_collocation",
+    "verdict": "accept",
+    "total_score": 98.8,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 92,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "Grid is cheap but may be too coarse for multidimensional accuracy.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  {
+    "plan_id": "plan_08_discontinuous_galerkin",
+    "verdict": "accept",
+    "total_score": 98.8,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 92,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "Grid is cheap but may be too coarse for multidimensional accuracy.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  {
+    "plan_id": "plan_09_mimetic_finite_difference",
+    "verdict": "accept",
+    "total_score": 98.8,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 92,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "Grid is cheap but may be too coarse for multidimensional accuracy.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  {
+    "plan_id": "plan_10_virtual_element_method",
+    "verdict": "accept",
+    "total_score": 98.8,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 92,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "Grid is cheap but may be too coarse for multidimensional accuracy.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  }
+]

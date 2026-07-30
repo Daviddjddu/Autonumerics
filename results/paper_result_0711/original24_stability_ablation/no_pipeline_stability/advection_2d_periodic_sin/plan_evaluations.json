@@ -1,0 +1,180 @@
+[
+  {
+    "plan_id": "plan_01_fd_upwind_rk3",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "The spatial discretization is compatible with transport/shock-capturing needs.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {
+      "transport_cfl_dt_a_over_dx": 0.05999999999999999
+    }
+  },
+  {
+    "plan_id": "plan_02_spectral_fourier_rk4",
+    "verdict": "accept_with_modification",
+    "total_score": 90.25,
+    "stability_score": 75,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [
+      "Transport-like PDE lacks a clearly upwind/conservative/shock-capturing discretization."
+    ],
+    "recommended_changes": [
+      "Use upwind finite volume, TVD, WENO, Godunov, or a limiter-based method."
+    ],
+    "reasoning_summary": "Periodic boundary conditions are compatible with spectral discretization.",
+    "operator_compatibility_score": 90,
+    "stability_proxies": {
+      "transport_cfl_dt_a_over_dx": 0.096
+    }
+  },
+  {
+    "plan_id": "plan_03_finite_volume_weno5_rk3",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "The spatial discretization is compatible with transport/shock-capturing needs.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {
+      "transport_cfl_dt_a_over_dx": 0.036
+    }
+  },
+  {
+    "plan_id": "plan_04_discontinuous_galerkin_p2_rk3",
+    "verdict": "accept_with_modification",
+    "total_score": 85.45,
+    "stability_score": 75,
+    "geometry_score": 100,
+    "resolution_score": 82,
+    "cost_score": 92,
+    "red_flags": [
+      "Transport-like PDE lacks a clearly upwind/conservative/shock-capturing discretization.",
+      "Resolution may be marginal for sharp gradients, waves, or high-order dynamics."
+    ],
+    "recommended_changes": [
+      "Use upwind finite volume, TVD, WENO, Godunov, or a limiter-based method.",
+      "Increase resolution or use adaptive/shock-capturing discretization."
+    ],
+    "reasoning_summary": "Grid is cheap but may be too coarse for multidimensional accuracy.",
+    "operator_compatibility_score": 90,
+    "stability_proxies": {
+      "transport_cfl_dt_a_over_dx": 0.036
+    }
+  },
+  {
+    "plan_id": "plan_05_finite_difference_central_crank_nicolson",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  {
+    "plan_id": "plan_06_finite_volume_muscl_hancock_rk2",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "The spatial discretization is compatible with transport/shock-capturing needs.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {
+      "transport_cfl_dt_a_over_dx": 0.036
+    }
+  },
+  {
+    "plan_id": "plan_07_spectral_element_p4_rk4",
+    "verdict": "accept_with_modification",
+    "total_score": 84.05,
+    "stability_score": 75,
+    "geometry_score": 100,
+    "resolution_score": 75,
+    "cost_score": 92,
+    "red_flags": [
+      "Transport-like PDE lacks a clearly upwind/conservative/shock-capturing discretization.",
+      "Grid resolution appears low for a multidimensional PDE."
+    ],
+    "recommended_changes": [
+      "Use upwind finite volume, TVD, WENO, Godunov, or a limiter-based method.",
+      "Increase spatial resolution or justify the coarse grid with convergence checks."
+    ],
+    "reasoning_summary": "Periodic boundary conditions are compatible with spectral discretization. Grid is cheap but may be too coarse for multidimensional accuracy.",
+    "operator_compatibility_score": 90,
+    "stability_proxies": {
+      "transport_cfl_dt_a_over_dx": 0.0192
+    }
+  },
+  {
+    "plan_id": "plan_08_finite_difference_lax_wendroff",
+    "verdict": "accept_with_modification",
+    "total_score": 82.55,
+    "stability_score": 53,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [
+      "Transport-like PDE lacks a clearly upwind/conservative/shock-capturing discretization.",
+      "Explicit centered transport discretization may oscillate."
+    ],
+    "recommended_changes": [
+      "Use upwind finite volume, TVD, WENO, Godunov, or a limiter-based method.",
+      "Add numerical flux/limiter or switch to upwind/WENO/TVD reconstruction."
+    ],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 90,
+    "stability_proxies": {
+      "transport_cfl_dt_a_over_dx": 0.075
+    }
+  },
+  {
+    "plan_id": "plan_09_finite_volume_rusanov_rk3",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "The spatial discretization is compatible with transport/shock-capturing needs.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {
+      "transport_cfl_dt_a_over_dx": 0.036
+    }
+  },
+  {
+    "plan_id": "plan_10_discontinuous_galerkin_p1_implicit_euler",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  }
+]

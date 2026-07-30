@@ -1,0 +1,420 @@
+[
+  {
+    "plan_id": "plan_01_fv_upwind_explicit",
+    "plan": {
+      "plan_id": "plan_01_fv_upwind_explicit",
+      "description": "Explicit first-order upwind finite volume method with SSPRK3 time stepping for 1D inviscid Burgers with periodic BCs",
+      "literature_reference": "LeVeque (2002), finite-volume and upwind ideas for transport.",
+      "spatial_discretization": {
+        "scheme": "finite_volume",
+        "Nx": 200,
+        "Ny": null,
+        "Nz": null,
+        "order": 1,
+        "extra_parameters": {
+          "flux_type": "upwind",
+          "reconstruction": "piecewise_constant"
+        }
+      },
+      "time_stepping": {
+        "method": "SSPRK3",
+        "dt": 0.001,
+        "Nt": 300,
+        "t_final": 0.3,
+        "explicit_or_implicit": "explicit",
+        "order": 3,
+        "extra_parameters": {
+          "CFL": 0.5,
+          "output_dt": 0.001
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_01_fv_upwind_explicit",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "The spatial discretization is compatible with transport/shock-capturing needs.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {
+          "transport_cfl_dt_a_over_dx": 0.03183098861837907
+        }
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Accepted by pre-execution evaluation with perfect scores; upwind finite volume with SSPRK3 is robust, stable, and efficient for transport-dominated problems with shocks."
+    },
+    "metrics": {
+      "runtime_s": 8.84338092803955,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 0.00813042741303895,
+      "relative_residual": 0.004596736786150788,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": true,
+      "analytic_error_note": null,
+      "explicit_l2_required": false,
+      "quality_metric_valid": true,
+      "residual_note": "implicit analytic residual"
+    },
+    "final_code_path": "corrected_results/burgers_inviscid_implicit_fix_2026-07-11/stability/ablation_2026-07-11_22-53-56/baseline/run_burgers_inviscid_1d_periodic_implicit_2026-07-11_22-55-18/code/plan_plan_01_fv_upwind_explicit/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 9.062492847442627
+  },
+  {
+    "plan_id": "plan_02_fv_godunov_tvd_explicit",
+    "plan": {
+      "plan_id": "plan_02_fv_godunov_tvd_explicit",
+      "description": "Explicit second-order finite volume Godunov scheme with TVD limiter and SSPRK3 time stepping for shock capturing",
+      "literature_reference": "LeVeque (2002), Godunov/TVD finite-volume schemes.",
+      "spatial_discretization": {
+        "scheme": "finite_volume",
+        "Nx": 200,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "flux_type": "godunov",
+          "limiter": "minmod",
+          "reconstruction": "piecewise_linear"
+        }
+      },
+      "time_stepping": {
+        "method": "SSPRK3",
+        "dt": 0.0008,
+        "Nt": 375,
+        "t_final": 0.3,
+        "explicit_or_implicit": "explicit",
+        "order": 3,
+        "extra_parameters": {
+          "CFL": 0.4,
+          "output_dt": 0.0008
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_02_fv_godunov_tvd_explicit",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "The spatial discretization is compatible with transport/shock-capturing needs.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {
+          "transport_cfl_dt_a_over_dx": 0.025464790894703253
+        }
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Accepted by pre-execution evaluation with perfect scores; Godunov-TVD finite volume with limiter and SSPRK3 is highly suitable for inviscid Burgers, offering both stability and accuracy."
+    },
+    "metrics": {
+      "runtime_s": 31.670764923095703,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 5.938775528649738,
+      "relative_residual": 0.925580753754725,
+      "num_attempts": 2,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": true,
+      "analytic_error_note": null,
+      "explicit_l2_required": false,
+      "quality_metric_valid": true,
+      "residual_note": "implicit analytic residual"
+    },
+    "final_code_path": "corrected_results/burgers_inviscid_implicit_fix_2026-07-11/stability/ablation_2026-07-11_22-53-56/baseline/run_burgers_inviscid_1d_periodic_implicit_2026-07-11_22-55-18/code/plan_plan_02_fv_godunov_tvd_explicit/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 2,
+    "total_dense_attempts": 2,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 31.884801149368286
+  },
+  {
+    "plan_id": "plan_07_fv_upwind_implicit_euler",
+    "plan": {
+      "plan_id": "plan_07_fv_upwind_implicit_euler",
+      "description": "Implicit first-order upwind finite volume method with backward Euler time stepping for relaxed CFL constraints",
+      "literature_reference": null,
+      "spatial_discretization": {
+        "scheme": "finite_volume",
+        "Nx": 100,
+        "Ny": null,
+        "Nz": null,
+        "order": 1,
+        "extra_parameters": {
+          "flux_type": "upwind",
+          "reconstruction": "piecewise_constant"
+        }
+      },
+      "time_stepping": {
+        "method": "backward_euler",
+        "dt": 0.01,
+        "Nt": 30,
+        "t_final": 0.3,
+        "explicit_or_implicit": "implicit",
+        "order": 1,
+        "extra_parameters": {
+          "nonlinear_solver": "Newton",
+          "tolerance": 1e-06,
+          "output_dt": 0.01
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_07_fv_upwind_implicit_euler",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "The spatial discretization is compatible with transport/shock-capturing needs.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Accepted with perfect scores; implicit upwind finite volume is robust and stable, though implicitness is not strictly needed for non-stiff transport, it is efficient for relaxed CFL."
+    },
+    "metrics": {
+      "runtime_s": 9.417618989944458,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 0.017682829290016855,
+      "relative_residual": 0.010020617732816787,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": true,
+      "analytic_error_note": null,
+      "explicit_l2_required": false,
+      "quality_metric_valid": true,
+      "residual_note": "implicit analytic residual"
+    },
+    "final_code_path": "corrected_results/burgers_inviscid_implicit_fix_2026-07-11/stability/ablation_2026-07-11_22-53-56/baseline/run_burgers_inviscid_1d_periodic_implicit_2026-07-11_22-55-18/code/plan_plan_07_fv_upwind_implicit_euler/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 9.644954204559326
+  },
+  {
+    "plan_id": "plan_08_fv_godunov_tvd_implicit_crank_nicolson",
+    "plan": {
+      "plan_id": "plan_08_fv_godunov_tvd_implicit_crank_nicolson",
+      "description": "Second-order finite volume Godunov scheme with TVD limiter and Crank-Nicolson implicit time stepping",
+      "literature_reference": "LeVeque (2002), Godunov/TVD finite-volume schemes.",
+      "spatial_discretization": {
+        "scheme": "finite_volume",
+        "Nx": 150,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "flux_type": "godunov",
+          "limiter": "van_leer",
+          "reconstruction": "piecewise_linear"
+        }
+      },
+      "time_stepping": {
+        "method": "crank_nicolson",
+        "dt": 0.005,
+        "Nt": 60,
+        "t_final": 0.3,
+        "explicit_or_implicit": "implicit",
+        "order": 2,
+        "extra_parameters": {
+          "nonlinear_solver": "Newton",
+          "tolerance": 1e-06,
+          "output_dt": 0.005
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_08_fv_godunov_tvd_implicit_crank_nicolson",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "The spatial discretization is compatible with transport/shock-capturing needs.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Accepted with perfect scores; implicit Godunov-TVD with Crank-Nicolson is stable and accurate for transport/shock problems, though implicitness is not strictly necessary for this PDE."
+    },
+    "metrics": {
+      "runtime_s": 25.68538188934326,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 0.0013046470027415996,
+      "relative_residual": 0.0007359388900521985,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": true,
+      "analytic_error_note": null,
+      "explicit_l2_required": false,
+      "quality_metric_valid": true,
+      "residual_note": "implicit analytic residual"
+    },
+    "final_code_path": "corrected_results/burgers_inviscid_implicit_fix_2026-07-11/stability/ablation_2026-07-11_22-53-56/baseline/run_burgers_inviscid_1d_periodic_implicit_2026-07-11_22-55-18/code/plan_plan_08_fv_godunov_tvd_implicit_crank_nicolson/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 3,
+    "total_dense_attempts": 1,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 25.87423586845398
+  },
+  {
+    "plan_id": "plan_10_fem_continuous_galerkin_implicit",
+    "plan": {
+      "plan_id": "plan_10_fem_continuous_galerkin_implicit",
+      "description": "Implicit continuous Galerkin FEM with Newton nonlinear solver and backward Euler time stepping for stable shock capturing",
+      "literature_reference": null,
+      "spatial_discretization": {
+        "scheme": "fem",
+        "Nx": 100,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "method": "continuous_galerkin"
+        }
+      },
+      "time_stepping": {
+        "method": "backward_euler",
+        "dt": 0.01,
+        "Nt": 30,
+        "t_final": 0.3,
+        "explicit_or_implicit": "implicit",
+        "order": 1,
+        "extra_parameters": {
+          "nonlinear_solver": "Newton",
+          "tolerance": 1e-06,
+          "output_dt": 0.01
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_10_fem_continuous_galerkin_implicit",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Accepted with perfect scores; implicit CG-FEM is stable and suitable, though continuous Galerkin may require stabilization for sharp shocks, but no major incompatibility detected."
+    },
+    "metrics": {
+      "runtime_s": 8.184851169586182,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 0.002010473486952274,
+      "relative_residual": 0.0011346623966622222,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": true,
+      "analytic_error_note": null,
+      "explicit_l2_required": false,
+      "quality_metric_valid": true,
+      "residual_note": "implicit analytic residual"
+    },
+    "final_code_path": "corrected_results/burgers_inviscid_implicit_fix_2026-07-11/stability/ablation_2026-07-11_22-53-56/baseline/run_burgers_inviscid_1d_periodic_implicit_2026-07-11_22-55-18/code/plan_plan_10_fem_continuous_galerkin_implicit/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 8.411400079727173
+  }
+]

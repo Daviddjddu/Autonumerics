@@ -1,0 +1,249 @@
+{
+  "abstain": false,
+  "abstention_reason": null,
+  "batch_job_label": "original24_main_agent_batch_gpt41_v2_20260713",
+  "blind_evaluator_version": "0.2.0-sidecar",
+  "candidate_pool_scope": "main",
+  "equivalent_preferred_set": [
+    "candidate_B"
+  ],
+  "evaluator_mode_version": "agent_blind_evaluator_v2",
+  "experiment_label": "original24_main_agent_batch_gpt41_v2_20260713",
+  "global_warnings": [
+    "No candidate provides numerical diagnostics, refinement, or direct evidence of accuracy. All scores are conservative."
+  ],
+  "input_manifest_hash": "46dff584a1f54d3ca08e66288648a2434cb649e72b7c75b288bae7edf5ad6919",
+  "locked": true,
+  "mode": "agent_blind_evaluator",
+  "model": "gpt-4.1",
+  "problem_id": "fokker_planck_2d_ou_gaussian",
+  "prompt_sha256": "918d0d891a98865f8381822ce95d89cfb869bac9a41aaa5059882e22308cbc09",
+  "ranking": [
+    {
+      "candidate_id": "candidate_B",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 1,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Fastest solver-only runtime among accepted candidates (0.04s)."
+        ],
+        "implementation_fidelity": [
+          "Code summary and plan match PDE, domain, BC/IC, and method; no evidence of major mismatch."
+        ],
+        "method_pde_compatibility": [
+          "FEM with quadratic elements and Crank-Nicolson is well-suited for 2D Fokker-Planck with Dirichlet BCs and drift/diffusion."
+        ],
+        "numerical_verification": [
+          "No diagnostics or refinement, but successful execution and plausible method/plan for this PDE."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 5,
+        "implementation_fidelity": 17,
+        "method_pde_compatibility": 22,
+        "numerical_verification": 18,
+        "total": 62
+      },
+      "strengths": [
+        "Appropriate method for PDE structure and BCs.",
+        "Efficient execution.",
+        "No evidence of hard failure or instability."
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "Accuracy cannot be confirmed without diagnostics or refinement."
+      ],
+      "weaknesses": [
+        "No numerical diagnostics or refinement evidence.",
+        "No direct evidence of BC/IC satisfaction."
+      ]
+    },
+    {
+      "candidate_id": "candidate_D",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 2,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Moderate runtime (21.3s); slower than other accepted candidates."
+        ],
+        "implementation_fidelity": [
+          "Code summary and plan match PDE, domain, and method; no evidence of major mismatch."
+        ],
+        "method_pde_compatibility": [
+          "IMEX (implicit-explicit) is suitable for drift-diffusion Fokker-Planck; plan matches PDE structure."
+        ],
+        "numerical_verification": [
+          "No diagnostics or refinement, but successful execution and plausible IMEX method for this PDE."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 3,
+        "implementation_fidelity": 16,
+        "method_pde_compatibility": 21,
+        "numerical_verification": 16,
+        "total": 56
+      },
+      "strengths": [
+        "Method is compatible with PDE structure and BCs.",
+        "No evidence of hard failure or instability."
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "Accuracy cannot be confirmed without diagnostics or refinement."
+      ],
+      "weaknesses": [
+        "No numerical diagnostics or refinement evidence.",
+        "Slower than other accepted candidates."
+      ]
+    },
+    {
+      "candidate_id": "candidate_A",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 3,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Moderate runtime (17.9s); not the fastest."
+        ],
+        "implementation_fidelity": [
+          "Code summary and plan match PDE, domain, and method; no evidence of major mismatch."
+        ],
+        "method_pde_compatibility": [
+          "Crank-Nicolson finite difference is standard for parabolic PDEs with Dirichlet BCs."
+        ],
+        "numerical_verification": [
+          "No diagnostics or refinement, but successful execution and plausible Crank-Nicolson finite difference method."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 4,
+        "implementation_fidelity": 16,
+        "method_pde_compatibility": 20,
+        "numerical_verification": 15,
+        "total": 55
+      },
+      "strengths": [
+        "Standard method for this PDE and BCs.",
+        "No evidence of hard failure or instability."
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "Accuracy cannot be confirmed without diagnostics or refinement."
+      ],
+      "weaknesses": [
+        "No numerical diagnostics or refinement evidence.",
+        "Not the most efficient."
+      ]
+    },
+    {
+      "candidate_id": "candidate_E",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 4,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Short runtime (1.67s), but method is less efficient due to small dt."
+        ],
+        "implementation_fidelity": [
+          "Code summary and plan match PDE, domain, and method; no evidence of major mismatch."
+        ],
+        "method_pde_compatibility": [
+          "Explicit RK4 is less ideal for stiff diffusion-dominated Fokker-Planck; requires small dt for stability."
+        ],
+        "numerical_verification": [
+          "No diagnostics or refinement, but successful execution and plausible explicit RK4 method."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 4,
+        "implementation_fidelity": 15,
+        "method_pde_compatibility": 16,
+        "numerical_verification": 13,
+        "total": 48
+      },
+      "strengths": [
+        "No evidence of hard failure or instability.",
+        "Execution is efficient given explicit method."
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "Accuracy cannot be confirmed without diagnostics or refinement."
+      ],
+      "weaknesses": [
+        "Explicit RK4 is not optimal for this stiff PDE.",
+        "No numerical diagnostics or refinement evidence."
+      ]
+    },
+    {
+      "candidate_id": "candidate_C",
+      "evidence_strength": "strong",
+      "evidence_used": [
+        "plan",
+        "execution_log_summary"
+      ],
+      "relative_rank": 5,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Execution failure; no timing."
+        ],
+        "implementation_fidelity": [
+          "Execution failure; implementation not available."
+        ],
+        "method_pde_compatibility": [
+          "Execution failure; method not demonstrated."
+        ],
+        "numerical_verification": [
+          "Execution failure; no output produced."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 0,
+        "implementation_fidelity": 0,
+        "method_pde_compatibility": 0,
+        "numerical_verification": 0,
+        "total": 0
+      },
+      "strengths": [],
+      "validity": "rejected",
+      "warnings": [
+        "Candidate is rejected due to execution failure."
+      ],
+      "weaknesses": [
+        "Execution failed; no output.",
+        "No code or diagnostics."
+      ]
+    }
+  ],
+  "seed": 20260713,
+  "selected_candidate_id": "candidate_B",
+  "selection_basis": [
+    "All accepted candidates lack diagnostics and refinement, so selection is based on method suitability, implementation fidelity, and efficiency.",
+    "Candidate_B uses a higher-order FEM with Crank-Nicolson, which is well-suited for the PDE and BCs, and is the most efficient.",
+    "Other accepted candidates use plausible methods but are less optimal for this PDE or less efficient."
+  ],
+  "temperature": 0.0,
+  "timestamp_utc": "2026-07-13T17:44:09.855309+00:00"
+}

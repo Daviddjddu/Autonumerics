@@ -1,0 +1,109 @@
+[
+  {
+    "plan_id": "plan_01_finite_volume_upwind_runge_kutta",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "The spatial discretization is compatible with transport/shock-capturing needs."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "plan_02_spectral_fourier_explicit_runge_kutta",
+    "stability_score": 75.0,
+    "stability_label": "moderate_risk",
+    "strengths": [
+      "Periodic boundary conditions are compatible with spectral discretization."
+    ],
+    "issues": [
+      "Transport-like PDE lacks a clearly upwind/conservative/shock-capturing discretization."
+    ]
+  },
+  {
+    "plan_id": "plan_03_discontinuous_galerkin_rusanov_implicit_euler",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "No major structural incompatibility was detected by the pre-execution evaluator."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "plan_04_finite_difference_weno5_ssp_rk3",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "The spatial discretization is compatible with transport/shock-capturing needs."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "plan_05_finite_volume_muscl_hancock_rk2",
+    "stability_score": 75.0,
+    "stability_label": "moderate_risk",
+    "strengths": [
+      "No major structural incompatibility was detected by the pre-execution evaluator."
+    ],
+    "issues": [
+      "Transport-like PDE lacks a clearly upwind/conservative/shock-capturing discretization."
+    ]
+  },
+  {
+    "plan_id": "plan_06_spectral_element_method_radau_ii_a_implicit",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "Periodic boundary conditions are compatible with spectral discretization. Grid is cheap but may be too coarse for multidimensional accuracy."
+    ],
+    "issues": [
+      "Grid resolution appears low for a multidimensional PDE."
+    ]
+  },
+  {
+    "plan_id": "plan_07_finite_difference_central_flux_lax_friedrichs_rk4",
+    "stability_score": 53.0,
+    "stability_label": "high_risk",
+    "strengths": [
+      "No major structural incompatibility was detected by the pre-execution evaluator."
+    ],
+    "issues": [
+      "Transport-like PDE lacks a clearly upwind/conservative/shock-capturing discretization.",
+      "Explicit centered transport discretization may oscillate."
+    ]
+  },
+  {
+    "plan_id": "plan_08_finite_volume_eno3_tvdrk3",
+    "stability_score": 75.0,
+    "stability_label": "moderate_risk",
+    "strengths": [
+      "No major structural incompatibility was detected by the pre-execution evaluator."
+    ],
+    "issues": [
+      "Transport-like PDE lacks a clearly upwind/conservative/shock-capturing discretization."
+    ]
+  },
+  {
+    "plan_id": "plan_09_discontinuous_galerkin_modal_lax_wendroff",
+    "stability_score": 75.0,
+    "stability_label": "moderate_risk",
+    "strengths": [
+      "No major structural incompatibility was detected by the pre-execution evaluator."
+    ],
+    "issues": [
+      "Transport-like PDE lacks a clearly upwind/conservative/shock-capturing discretization."
+    ]
+  },
+  {
+    "plan_id": "plan_10_finite_volume_kurganov_tadmor_rk3",
+    "stability_score": 6.0,
+    "stability_label": "high_risk",
+    "strengths": [
+      "The spatial discretization is compatible with transport/shock-capturing needs."
+    ],
+    "issues": [
+      "Explicit time stepping for diffusion-like dynamics is stability-restrictive.",
+      "Explicit centered transport discretization may oscillate.",
+      "Explicit diffusion proxy exceeds a conservative parabolic stability scale."
+    ]
+  }
+]

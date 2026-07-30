@@ -1,0 +1,87 @@
+[
+  {
+    "plan_id": "FD_CN_100_implicit",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "No major structural incompatibility was detected by the pre-execution evaluator."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "FD_IMEX_RK4_128",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "No major structural incompatibility was detected by the pre-execution evaluator."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "FD_FE_256_explicit_RK3",
+    "stability_score": 72.0,
+    "stability_label": "moderate_risk",
+    "strengths": [
+      "No major structural incompatibility was detected by the pre-execution evaluator."
+    ],
+    "issues": [
+      "Explicit stepping for a high-order operator is vulnerable to severe timestep restrictions."
+    ]
+  },
+  {
+    "plan_id": "FD_Spectral_64_CN",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "Periodic boundary conditions are compatible with spectral discretization."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "FD_Spectral_128_IMEX_RK4",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "Periodic boundary conditions are compatible with spectral discretization."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "FD_FD_50_BackwardEuler",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "No major structural incompatibility was detected by the pre-execution evaluator."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "FD_FD_100_SemiImplicit_RK2",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "No major structural incompatibility was detected by the pre-execution evaluator."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "FD_FD_200_Explicit_RK4",
+    "stability_score": 72.0,
+    "stability_label": "moderate_risk",
+    "strengths": [
+      "No major structural incompatibility was detected by the pre-execution evaluator."
+    ],
+    "issues": [
+      "Explicit stepping for a high-order operator is vulnerable to severe timestep restrictions."
+    ]
+  },
+  {
+    "plan_id": "FD_Spectral_256_IMEX_RK3",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "Periodic boundary conditions are compatible with spectral discretization."
+    ],
+    "issues": []
+  }
+]

@@ -1,0 +1,24 @@
+[
+  {
+    "plan_id": "plan_fd_3d_rk4_low",
+    "duplicate_of": "plan_fd_3d_rk4_medium",
+    "signature": [
+      "finite_difference",
+      4,
+      "RK4",
+      "explicit",
+      4
+    ]
+  },
+  {
+    "plan_id": "plan_fd_3d_rk2_low",
+    "duplicate_of": "plan_fd_3d_rk2_medium",
+    "signature": [
+      "finite_difference",
+      2,
+      "RK2",
+      "explicit",
+      2
+    ]
+  }
+]

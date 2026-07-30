@@ -1,0 +1,83 @@
+{
+  "problem_id": "codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data",
+  "problem_catalog": "data_derived_5",
+  "seed": 1,
+  "model_config": {
+    "formulator": "gpt-4.1",
+    "planner": "gpt-4.1-mini",
+    "selector": "gpt-4.1",
+    "coder": "gpt-4.1",
+    "critic": "gpt-4.1",
+    "reasoner": "gpt-4.1"
+  },
+  "output_dir": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data_2026-07-11_01-07-33",
+  "family": "compressible_navier_stokes",
+  "dimension": 1,
+  "time_dependent": true,
+  "method_candidates": [
+    "finite_volume_upwind",
+    "finite_volume_godunov_tvd",
+    "explicit_ssprk",
+    "finite_difference_implicit",
+    "crank_nicolson"
+  ],
+  "num_raw_plans": 10,
+  "num_deduped_plans": 9,
+  "num_dedup_dropped": 1,
+  "num_evaluator_accept": 5,
+  "num_evaluator_accept_with_modification": 1,
+  "num_evaluator_reject": 3,
+  "num_selected_plans": 5,
+  "best_plan_id": "plan_03_fd_implicit_crank_nicolson",
+  "runnable_solver_scripts": [
+    {
+      "plan_id": "plan_03_fd_implicit_crank_nicolson",
+      "pde_spec_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data_2026-07-11_01-07-33/code/plan_plan_03_fd_implicit_crank_nicolson/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data_2026-07-11_01-07-33/code/plan_plan_03_fd_implicit_crank_nicolson/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data_2026-07-11_01-07-33/code/plan_plan_03_fd_implicit_crank_nicolson/saved_solver_Dense_R1_run.py"
+    },
+    {
+      "plan_id": "plan_04_fd_implicit_backward_euler",
+      "pde_spec_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data_2026-07-11_01-07-33/code/plan_plan_04_fd_implicit_backward_euler/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data_2026-07-11_01-07-33/code/plan_plan_04_fd_implicit_backward_euler/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data_2026-07-11_01-07-33/code/plan_plan_04_fd_implicit_backward_euler/saved_solver_Dense_R1_run.py"
+    },
+    {
+      "plan_id": "plan_06_fem_implicit_crank_nicolson",
+      "pde_spec_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data_2026-07-11_01-07-33/code/plan_plan_06_fem_implicit_crank_nicolson/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data_2026-07-11_01-07-33/code/plan_plan_06_fem_implicit_crank_nicolson/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data_2026-07-11_01-07-33/code/plan_plan_06_fem_implicit_crank_nicolson/saved_solver_Dense_R1_run.py"
+    },
+    {
+      "plan_id": "plan_08_fv_imex_scheme",
+      "pde_spec_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data_2026-07-11_01-07-33/code/plan_plan_08_fv_imex_scheme/saved_solver_Dense_R2_pde_spec.json",
+      "plan_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data_2026-07-11_01-07-33/code/plan_plan_08_fv_imex_scheme/saved_solver_Dense_R2_plan.json",
+      "solver_script_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data_2026-07-11_01-07-33/code/plan_plan_08_fv_imex_scheme/saved_solver_Dense_R2_run.py"
+    },
+    {
+      "plan_id": "plan_09_fd_semi_implicit_crank_nicolson",
+      "pde_spec_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data_2026-07-11_01-07-33/code/plan_plan_09_fd_semi_implicit_crank_nicolson/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data_2026-07-11_01-07-33/code/plan_plan_09_fd_semi_implicit_crank_nicolson/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data_2026-07-11_01-07-33/code/plan_plan_09_fd_semi_implicit_crank_nicolson/saved_solver_Dense_R1_run.py"
+    }
+  ],
+  "stage_times_s": {
+    "formulator_s": 4.290435791015625,
+    "planner_s": 23.03802514076233,
+    "selector_scoring_s": 12.686674118041992,
+    "codegen_execution_s": 813.0842461585999,
+    "final_selection_s": 2.8378047943115234,
+    "final_report_s": 4.813189268112183
+  },
+  "api_cost_totals": {
+    "requests": 24,
+    "input_tokens": 123758,
+    "cached_input_tokens": 21888,
+    "cache_write_tokens": 0,
+    "output_tokens": 64971,
+    "total_tokens": 188729,
+    "estimated_cost_usd": 0.7127336,
+    "unestimated_requests": 0
+  },
+  "api_cost_report_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data_2026-07-11_01-07-33/api_cost_report.json"
+}

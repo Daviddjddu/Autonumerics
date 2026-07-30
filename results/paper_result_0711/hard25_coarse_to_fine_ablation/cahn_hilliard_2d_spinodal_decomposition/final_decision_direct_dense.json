@@ -1,0 +1,26 @@
+{
+  "best_plan_id": "plan_fem_crank_nicolson_32x32",
+  "reasoning": "All plans use appropriate discretizations and boundary conditions for the 2D Cahn-Hilliard equation with periodic BCs. Among the evaluated plans, 'plan_fem_crank_nicolson_32x32' achieves the smallest residual_l2 (8.65e-10) and relative_residual (2.44e-10), which are orders of magnitude lower than all other plans, indicating much higher accuracy. Although its runtime (36.0s) is the highest, the accuracy gain is significant enough to justify the extra computational cost, especially since the next most accurate plan ('plan_fd_cn_64x64') has a residual_l2 of 3.48e-7 (about 400,000 times larger). The other plans have much larger residuals, indicating poor accuracy despite faster runtimes. Therefore, 'plan_fem_crank_nicolson_32x32' is the best choice for balancing stability, correctness, and accuracy, with moderate computational expense.",
+  "ranking": [
+    {
+      "plan_id": "plan_fem_crank_nicolson_32x32",
+      "rank": 1
+    },
+    {
+      "plan_id": "plan_fd_cn_64x64",
+      "rank": 2
+    },
+    {
+      "plan_id": "plan_fem_semi_implicit_64x64",
+      "rank": 3
+    },
+    {
+      "plan_id": "plan_fd_semi_implicit_128x128",
+      "rank": 4
+    },
+    {
+      "plan_id": "plan_spectral_imex_128x128",
+      "rank": 5
+    }
+  ]
+}

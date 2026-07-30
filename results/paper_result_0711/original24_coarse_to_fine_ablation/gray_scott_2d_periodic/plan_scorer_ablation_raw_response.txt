@@ -1,0 +1,52 @@
+[
+  {
+    "plan_id": "plan_fd_cn_100x100",
+    "score": 100,
+    "rationale": "Crank-Nicolson with implicit treatment of nonlinear reaction terms on a 100x100 grid is robust, accurate, and efficient for 2D reaction-diffusion with periodic BCs. Pre-execution evaluation fully accepts this plan."
+  },
+  {
+    "plan_id": "plan_fd_backward_euler_50x50",
+    "score": 95,
+    "rationale": "Backward Euler is robust and stable, but the 50x50 grid is relatively low resolution, limiting accuracy for pattern formation. Pre-execution evaluation accepts the plan."
+  },
+  {
+    "plan_id": "plan_adi_cn_128x128",
+    "score": 100,
+    "rationale": "ADI Crank-Nicolson is highly efficient for 2D diffusion, and the 128x128 grid provides excellent resolution. Fully accepted by pre-execution evaluation."
+  },
+  {
+    "plan_id": "plan_spectral_imex_64x64",
+    "score": 100,
+    "rationale": "Spectral IMEX is highly suitable for periodic, smooth problems, balancing stability and efficiency. Pre-execution evaluation fully accepts this plan."
+  },
+  {
+    "plan_id": "plan_fem_backward_euler_50x50",
+    "score": 95,
+    "rationale": "Backward Euler FEM is robust, but first-order accuracy and 50x50 grid may limit fine-scale pattern resolution. Pre-execution evaluation accepts the plan."
+  },
+  {
+    "plan_id": "plan_fem_cn_100x100",
+    "score": 100,
+    "rationale": "Second-order FEM with Crank-Nicolson on a 100x100 mesh is accurate, stable, and well-suited for this problem. Pre-execution evaluation fully accepts this plan."
+  },
+  {
+    "plan_id": "plan_fv_tvd_rk3_128x128",
+    "score": 70,
+    "rationale": "Explicit TVD Runge-Kutta is not efficient for diffusion-dominated problems due to severe timestep restrictions, as noted in the pre-execution rejection and red flags."
+  },
+  {
+    "plan_id": "plan_fd_semi_implicit_100x100",
+    "score": 98,
+    "rationale": "Semi-implicit FD is stable and efficient, though first-order time accuracy is slightly less favorable than Crank-Nicolson. Pre-execution evaluation fully accepts this plan."
+  },
+  {
+    "plan_id": "plan_spectral_backward_euler_32x32",
+    "score": 90,
+    "rationale": "Spectral method is stable and efficient for periodic BCs, but the 32x32 grid is likely too coarse for accurate 2D pattern formation. Pre-execution evaluation notes this but accepts the plan."
+  },
+  {
+    "plan_id": "plan_fv_implicit_64x64",
+    "score": 96,
+    "rationale": "Fully implicit FV is robust and stable, but 64x64 is moderate resolution. Pre-execution evaluation fully accepts this plan."
+  }
+]

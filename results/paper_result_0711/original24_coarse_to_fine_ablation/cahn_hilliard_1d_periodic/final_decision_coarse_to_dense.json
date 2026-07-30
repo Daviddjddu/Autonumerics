@@ -1,0 +1,26 @@
+{
+  "best_plan_id": "FD_IMEX_RK4_128",
+  "reasoning": "Among all evaluated plans, FD_IMEX_RK4_128 achieves the lowest residual_l2 (2.46e-7) and relative_residual (1.82e-4), indicating excellent accuracy. Although its runtime (104.9s) is higher than some other plans, the accuracy gain is orders of magnitude better. All other plans either have much higher residuals (e.g., FD_CN_100_implicit, FD_Spectral_128_IMEX_RK4, FD_Spectral_256_IMEX_RK3) or failed due to instability (FD_Spectral_64_CN). The IMEX RK4 scheme is well-suited for the stiff, nonlinear, high-order Cahn-Hilliard equation, and the spatial discretization (finite difference, 128 points, 4th order) is appropriate for the problem. Therefore, FD_IMEX_RK4_128 is the best plan, with FD_Spectral_128_IMEX_RK4 as the next best due to its reasonable runtime and spectral accuracy, but its residuals are much higher.",
+  "ranking": [
+    {
+      "plan_id": "FD_IMEX_RK4_128",
+      "rank": 1
+    },
+    {
+      "plan_id": "FD_Spectral_128_IMEX_RK4",
+      "rank": 2
+    },
+    {
+      "plan_id": "FD_CN_100_implicit",
+      "rank": 3
+    },
+    {
+      "plan_id": "FD_Spectral_64_CN",
+      "rank": 4
+    },
+    {
+      "plan_id": "FD_Spectral_256_IMEX_RK3",
+      "rank": 5
+    }
+  ]
+}

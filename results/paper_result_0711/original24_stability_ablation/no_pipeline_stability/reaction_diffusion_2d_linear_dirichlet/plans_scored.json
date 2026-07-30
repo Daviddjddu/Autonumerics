@@ -1,0 +1,52 @@
+[
+  {
+    "plan_id": "FD_explicit_Euler",
+    "score": 60,
+    "rationale": "Explicit finite difference with forward Euler is simple and clear, but requires a very small time step for stability, making it computationally expensive for this parabolic PDE. Accuracy is limited by first-order time stepping."
+  },
+  {
+    "plan_id": "FD_implicit_CrankNicolson",
+    "score": 85,
+    "rationale": "Crank-Nicolson is unconditionally stable and second-order accurate in time, and the spatial grid is reasonable. The plan is efficient and robust for linear reaction-diffusion problems, with direct solvers ensuring accuracy."
+  },
+  {
+    "plan_id": "FEM_linear_Lagrange_backward_Euler",
+    "score": 75,
+    "rationale": "Linear FEM with backward Euler is robust and flexible, but only first-order accurate in time. The mesh is adequate, and iterative solvers are efficient for moderate problem sizes, but accuracy is lower than Crank-Nicolson."
+  },
+  {
+    "plan_id": "FEM_quadratic_Lagrange_CrankNicolson",
+    "score": 92,
+    "rationale": "Quadratic FEM with Crank-Nicolson offers high spatial and temporal accuracy, and the refined mesh (~2000 elements) ensures excellent resolution. Computational cost is higher, but overall suitability and accuracy are excellent."
+  },
+  {
+    "plan_id": "Spectral_Chebyshev_backward_Euler",
+    "score": 83,
+    "rationale": "Spectral Chebyshev methods provide high spatial accuracy for smooth problems and backward Euler is stable, though only first-order in time. Implementation is more complex, but well-suited for this PDE."
+  },
+  {
+    "plan_id": "Spectral_Fourier_Exponential_Integrator",
+    "score": 90,
+    "rationale": "Spectral Fourier with ETD-RK4 is highly accurate for smooth problems and efficiently handles stiff linear terms. The high-order time integrator and fine grid make this plan both accurate and computationally efficient."
+  },
+  {
+    "plan_id": "FiniteVolume_upwind_RK3",
+    "score": 70,
+    "rationale": "Finite volume with RK3 is robust and moderately accurate, but upwinding is unnecessary for pure diffusion. The method is more suited for advection-dominated problems, making it less optimal here."
+  },
+  {
+    "plan_id": "DiscontinuousGalerkin_P1_backward_Euler",
+    "score": 72,
+    "rationale": "DG methods are flexible and handle complex geometries, but P1 elements and backward Euler limit accuracy. Computational cost is moderate, but for this smooth, linear problem, simpler methods may be preferable."
+  },
+  {
+    "plan_id": "",
+    "score": 75,
+    "rationale": "DG with P2 elements and explicit third-order time stepping offers higher accuracy than P1, but explicit schemes for diffusion require small time steps for stability, increasing computational cost."
+  },
+  {
+    "plan_id": "Meshless_RBF_collocation_backward_Euler",
+    "score": 68,
+    "rationale": "Meshless RBF methods are flexible and can achieve high accuracy, but are typically more computationally expensive and less standard for regular domains. Backward Euler is robust but only first-order accurate."
+  }
+]

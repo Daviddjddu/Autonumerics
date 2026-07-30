@@ -1,0 +1,16 @@
+Final Selection Summary:
+The selected solver plan is the linear Lagrange finite element method with Crank-Nicolson implicit time stepping (plan_05_fem_linear_lagrange_crank_nicolson). This plan was chosen because it achieved the lowest absolute residual (0.0617) and relative residual (0.0797) among all candidates, indicating superior accuracy in satisfying the PDE. Its runtime (16.29s) is moderate and represents a favorable balance between computational efficiency and solution quality. The plan fully respects the periodic boundary conditions and structural requirements of the 1D nonlinear advection equation.
+
+Observed Numerical Results:
+- Relative Residual: 0.0797
+- Absolute Residual: 0.0617
+- Relative L2 Error: Not available (analytic solution not provided)
+- Runtime: 16.29 seconds
+- Number of Attempts: 2
+- Restarts Used: 0
+
+RAG-Grounded Theoretical Analysis:
+The problem is a 1D nonlinear advection equation with periodic boundary conditions, transport-dominated structure, and no stiffness or diffusion. The selected plan employs a linear Lagrange finite element spatial discretization, which is compatible with periodic domains and can represent smooth solutions accurately at moderate resolution (Nx=80). The Crank-Nicolson implicit time integrator provides second-order accuracy in time and is unconditionally stable for linear problems, which is beneficial for transport equations where explicit schemes may be limited by CFL constraints. Although the retrieved method context (LeVeque, 2002) emphasizes upwind and conservative finite-volume schemes for transport, the finite element approach with Crank-Nicolson is theoretically justified for smooth, periodic advection problems, as it avoids artificial diffusion and maintains phase accuracy. The observed low residuals confirm that the numerical solution closely satisfies the PDE operator, which is the primary metric in the absence of an analytic solution.
+
+Stability Assessment:
+The selected plan was classified as "low risk" by both the legacy stability screen and the plan evaluator, with a perfect stability score (100). No structural incompatibilities or red flags were identified. The finite element–Crank-Nicolson combination is well-suited for the problem’s periodic, transport-dominated nature and does not introduce instability or spurious oscillations at the chosen resolution. The overall stability assessment for all generated plans indicated a predominance of low-risk configurations, with the selected plan among the most robust. No modifications or special precautions were required for stable execution.

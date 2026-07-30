@@ -1,0 +1,46 @@
+[
+  {
+    "plan_id": "fem_linear_quadrilateral_mesh_100x100",
+    "duplicate_of": "fem_linear_triangular_mesh_10000_elements",
+    "signature": [
+      "fem",
+      1,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "plan_id": "multigrid_fd_2nd_order_128x128",
+    "duplicate_of": "fd_2nd_order_uniform_50x50",
+    "signature": [
+      "finite_difference",
+      2,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "plan_id": "fem_discontinuous_linear_triangular_5000_elements",
+    "duplicate_of": "fem_linear_triangular_mesh_10000_elements",
+    "signature": [
+      "fem",
+      1,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "plan_id": "fem_mixed_method_raviart_thomas_order1",
+    "duplicate_of": "fem_linear_triangular_mesh_10000_elements",
+    "signature": [
+      "fem",
+      1,
+      null,
+      null,
+      null
+    ]
+  }
+]

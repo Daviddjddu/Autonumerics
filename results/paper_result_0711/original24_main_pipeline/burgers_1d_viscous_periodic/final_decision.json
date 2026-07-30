@@ -1,0 +1,26 @@
+{
+  "best_plan_id": "plan_07_fd_implicit_euler_200",
+  "reasoning": "All plans use appropriate methods for the viscous Burgers equation with periodic BCs and do not violate stability or boundary condition requirements. Among the evaluated plans, plan_07_fd_implicit_euler_200 achieves an extremely low residual_l2 (2.83e-14) and relative_residual (4.56e-14), which are orders of magnitude better than all other plans, indicating a highly accurate solution. Its runtime (17.84s) is comparable to the other accurate plans. While Backward Euler is only first-order accurate in time, the residuals here are so small that it clearly outperforms the others in accuracy for this problem. The next best plans (plan_01_fd_cn_100 and plan_05_fem_crank_nicolson_50) have higher residuals by at least an order of magnitude. Therefore, plan_07_fd_implicit_euler_200 is the best choice.",
+  "ranking": [
+    {
+      "plan_id": "plan_07_fd_implicit_euler_200",
+      "rank": 1
+    },
+    {
+      "plan_id": "plan_01_fd_cn_100",
+      "rank": 2
+    },
+    {
+      "plan_id": "plan_05_fem_crank_nicolson_50",
+      "rank": 3
+    },
+    {
+      "plan_id": "plan_03_fv_godunov_tvd_rk2_150",
+      "rank": 4
+    },
+    {
+      "plan_id": "plan_09_fem_imex_rk2_80",
+      "rank": 5
+    }
+  ]
+}

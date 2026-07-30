@@ -1,0 +1,69 @@
+{
+  "condition": "no_pipeline_stability",
+  "corrected_best_metric": 0.003021680697715999,
+  "corrected_best_plan_id": "plan_07_finite_difference_weno_rk3",
+  "corrected_quality_pass": true,
+  "frozen_candidate_file": "./results/paper_result_0711/original24_stability_ablation/no_pipeline_stability/burgers_1d_viscous_periodic/evaluated_plans.json",
+  "frozen_candidate_file_sha256": "2832cd9c3c632990988939afc81e30b60a607f71655f0bcf54dbdb4b4bc631fa",
+  "frozen_decision_file": "./results/paper_result_0711/original24_stability_ablation/no_pipeline_stability/burgers_1d_viscous_periodic/final_decision.json",
+  "frozen_decision_file_sha256": "8e6a16c172f7afbb678cdf9550078149f2042b91af531975907796615458fa86",
+  "metric_name": "independent_term_balanced_relative_residual",
+  "normalization_epsilon": 1e-12,
+  "original_best_plan_id": "plan_03_spectral_dealiased_rk3",
+  "problem_id": "burgers_1d_viscous_periodic",
+  "quality_threshold": 0.01,
+  "ranking": [
+    {
+      "old_solver_reported_relative_residual": 1.9647952694213562,
+      "plan_id": "plan_07_finite_difference_weno_rk3",
+      "quality_pass_at_1e-2": true,
+      "rank": 1,
+      "runtime_s": 27.43769907951355,
+      "source_code_path": "./results/paper_result_0711/original24_stability_ablation/no_pipeline_stability/burgers_1d_viscous_periodic/code/plan_plan_07_finite_difference_weno_rk3/code_Dense_R1_final.py",
+      "source_code_sha256": "8c4d2e2fdfafa675538eec9ff4ed76dd6ac474ac721b7351beb7204be69a4a7a",
+      "term_balanced_relative_residual": 0.003021680697715999
+    },
+    {
+      "old_solver_reported_relative_residual": 7.784969808086754e-14,
+      "plan_id": "plan_03_spectral_dealiased_rk3",
+      "quality_pass_at_1e-2": true,
+      "rank": 2,
+      "runtime_s": 13.952573299407959,
+      "source_code_path": "./results/paper_result_0711/original24_stability_ablation/no_pipeline_stability/burgers_1d_viscous_periodic/code/plan_plan_03_spectral_dealiased_rk3/code_Dense_R1_final.py",
+      "source_code_sha256": "d1b58a4cbf1d10f18ec8a0730cbc52c1d2e9a72af1aa5b237c4b3e75101d982d",
+      "term_balanced_relative_residual": 0.00919865538358848
+    },
+    {
+      "old_solver_reported_relative_residual": 13.01464145566773,
+      "plan_id": "plan_09_pseudo_spectral_exponential_time_differencing",
+      "quality_pass_at_1e-2": false,
+      "rank": 3,
+      "runtime_s": 16.98870611190796,
+      "source_code_path": "./results/paper_result_0711/original24_stability_ablation/no_pipeline_stability/burgers_1d_viscous_periodic/code/plan_plan_09_pseudo_spectral_exponential_time_differencing/code_Dense_R1_final.py",
+      "source_code_sha256": "a1e856eb93262041115350cd16e77792a29725b30ff98e5fa85741d20d3d6e5c",
+      "term_balanced_relative_residual": 0.3835782417644763
+    },
+    {
+      "old_solver_reported_relative_residual": 69.55576209348264,
+      "plan_id": "plan_05_discontinuous_galerkin_rk4",
+      "quality_pass_at_1e-2": false,
+      "rank": 4,
+      "runtime_s": 106.51629185676575,
+      "source_code_path": "./results/paper_result_0711/original24_stability_ablation/no_pipeline_stability/burgers_1d_viscous_periodic/code/plan_plan_05_discontinuous_galerkin_rk4/code_Dense_R1_final.py",
+      "source_code_sha256": "b2b480bcca7dc1fe009cf379b255f781afa12349bb03ea994744d4e67ed5fa42",
+      "term_balanced_relative_residual": 0.8664967559350153
+    },
+    {
+      "old_solver_reported_relative_residual": 97.31904295582416,
+      "plan_id": "plan_06_spectral_element_implicit_bdf2",
+      "quality_pass_at_1e-2": false,
+      "rank": 5,
+      "runtime_s": 15.338783025741577,
+      "source_code_path": "./results/paper_result_0711/original24_stability_ablation/no_pipeline_stability/burgers_1d_viscous_periodic/code/plan_plan_06_spectral_element_implicit_bdf2/code_Dense_R1_final.py",
+      "source_code_sha256": "575c5be30df19dfb3b09bd3ee75386c735ef4d66720cdedb38658e06cb3f2294",
+      "term_balanced_relative_residual": 0.8973193028025865
+    }
+  ],
+  "selection_changed": true,
+  "selection_rule": "minimum evaluator-owned term-balanced relative residual; frozen runtime then plan_id break exact ties"
+}

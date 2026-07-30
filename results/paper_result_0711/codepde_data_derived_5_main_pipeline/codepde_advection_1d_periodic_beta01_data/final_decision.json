@@ -1,0 +1,26 @@
+{
+  "best_plan_id": "plan_05_fem_linear_lagrange_crank_nicolson",
+  "reasoning": "All plans use appropriate discretizations and time-stepping for the 1D linear advection equation with periodic boundary conditions. No plan violates stability or boundary condition requirements. Among the plans, plan_05_fem_linear_lagrange_crank_nicolson achieves the lowest residual_l2 (0.0617) and relative_residual (0.0797), indicating significantly higher accuracy than the others. Its runtime (16.29s) is only moderately higher than the fastest plans and much lower than the high-order WENO plan, making it the best balance of accuracy and efficiency. The other plans have higher residuals with no significant runtime advantage.",
+  "ranking": [
+    {
+      "plan_id": "plan_05_fem_linear_lagrange_crank_nicolson",
+      "rank": 1
+    },
+    {
+      "plan_id": "plan_04_fv_upwind_implicit_euler",
+      "rank": 2
+    },
+    {
+      "plan_id": "plan_02_fv_godunov_tvd_rk3",
+      "rank": 3
+    },
+    {
+      "plan_id": "plan_07_fv_central_flux_rk2",
+      "rank": 4
+    },
+    {
+      "plan_id": "plan_10_fv_high_order_weno_ssprk3",
+      "rank": 5
+    }
+  ]
+}

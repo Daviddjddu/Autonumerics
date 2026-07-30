@@ -1,0 +1,282 @@
+[
+  {
+    "plan_id": "plan_01_fv_upwind_rusanov",
+    "description": "Finite volume method with Rusanov (local Lax-Friedrichs) flux and first-order upwind spatial discretization, explicit SSPRK3 time stepping",
+    "literature_reference": "LeVeque (2002), finite-volume and upwind ideas for transport.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 400,
+      "Ny": 100,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "flux": "Rusanov",
+        "reconstruction": "piecewise constant (first-order upwind)"
+      }
+    },
+    "time_stepping": {
+      "method": "SSP-RK3",
+      "dt": 0.00025,
+      "Nt": 800,
+      "t_final": 0.2,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL": 0.5,
+        "output_dt": 0.00025
+      }
+    }
+  },
+  {
+    "plan_id": "plan_02_fv_godunov_hllc_tvd_muscl",
+    "description": "Finite volume Godunov method with HLLC approximate Riemann solver, MUSCL reconstruction with minmod limiter, explicit SSPRK3 time stepping",
+    "literature_reference": "LeVeque (2002), Godunov/TVD finite-volume schemes.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 600,
+      "Ny": 150,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "flux": "HLLC",
+        "reconstruction": "MUSCL with minmod limiter"
+      }
+    },
+    "time_stepping": {
+      "method": "SSP-RK3",
+      "dt": 0.00015,
+      "Nt": 1333,
+      "t_final": 0.2,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL": 0.5,
+        "output_dt": 0.00015
+      }
+    }
+  },
+  {
+    "plan_id": "plan_03_fv_godunov_hll_tvd_weno5",
+    "description": "Finite volume Godunov method with HLL flux, fifth-order WENO reconstruction, explicit SSPRK3 time stepping",
+    "literature_reference": "LeVeque (2002), Godunov/TVD finite-volume schemes.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 800,
+      "Ny": 200,
+      "Nz": null,
+      "order": 5,
+      "extra_parameters": {
+        "flux": "HLL",
+        "reconstruction": "WENO5"
+      }
+    },
+    "time_stepping": {
+      "method": "SSP-RK3",
+      "dt": 0.0001,
+      "Nt": 2000,
+      "t_final": 0.2,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL": 0.5,
+        "output_dt": 0.0001
+      }
+    }
+  },
+  {
+    "plan_id": "plan_04_fv_godunov_hllc_tvd_muscl_implicit_euler",
+    "description": "Finite volume Godunov method with HLLC flux, MUSCL reconstruction, implicit backward Euler time stepping for larger stable time steps",
+    "literature_reference": "LeVeque (2002), Godunov/TVD finite-volume schemes.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 400,
+      "Ny": 100,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "flux": "HLLC",
+        "reconstruction": "MUSCL with minmod limiter"
+      }
+    },
+    "time_stepping": {
+      "method": "backward_euler",
+      "dt": 0.001,
+      "Nt": 200,
+      "t_final": 0.2,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {
+        "output_dt": 0.001
+      }
+    }
+  },
+  {
+    "plan_id": "plan_05_fv_upwind_rusanov_imex_ssprk",
+    "description": "IMEX scheme with explicit SSPRK3 for convective terms and implicit treatment of stiff source terms (if any), finite volume with Rusanov flux and first-order upwind",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 300,
+      "Ny": 75,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "flux": "Rusanov",
+        "reconstruction": "piecewise constant"
+      }
+    },
+    "time_stepping": {
+      "method": "IMEX SSPRK3",
+      "dt": 0.0003,
+      "Nt": 667,
+      "t_final": 0.2,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL": 0.5,
+        "output_dt": 0.0003
+      }
+    }
+  },
+  {
+    "plan_id": "plan_06_fv_godunov_hllc_tvd_muscl_ssprk_lowres",
+    "description": "Low resolution finite volume Godunov method with HLLC flux, MUSCL reconstruction, explicit SSPRK3 time stepping for fast prototyping",
+    "literature_reference": "LeVeque (2002), Godunov/TVD finite-volume schemes.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 200,
+      "Ny": 50,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "flux": "HLLC",
+        "reconstruction": "MUSCL with minmod limiter"
+      }
+    },
+    "time_stepping": {
+      "method": "SSP-RK3",
+      "dt": 0.0005,
+      "Nt": 400,
+      "t_final": 0.2,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL": 0.5,
+        "output_dt": 0.0005
+      }
+    }
+  },
+  {
+    "plan_id": "plan_07_fv_godunov_hllc_tvd_muscl_ssprk_highres",
+    "description": "High resolution finite volume Godunov method with HLLC flux, MUSCL reconstruction, explicit SSPRK3 time stepping for accurate shock capturing",
+    "literature_reference": "LeVeque (2002), Godunov/TVD finite-volume schemes.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 1000,
+      "Ny": 250,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "flux": "HLLC",
+        "reconstruction": "MUSCL with minmod limiter"
+      }
+    },
+    "time_stepping": {
+      "method": "SSP-RK3",
+      "dt": 8e-05,
+      "Nt": 2500,
+      "t_final": 0.2,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL": 0.5,
+        "output_dt": 8e-05
+      }
+    }
+  },
+  {
+    "plan_id": "plan_08_fv_godunov_hll_tvd_weno3_ssprk",
+    "description": "Finite volume Godunov method with HLL flux, third-order WENO reconstruction, explicit SSPRK3 time stepping",
+    "literature_reference": "LeVeque (2002), Godunov/TVD finite-volume schemes.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 500,
+      "Ny": 125,
+      "Nz": null,
+      "order": 3,
+      "extra_parameters": {
+        "flux": "HLL",
+        "reconstruction": "WENO3"
+      }
+    },
+    "time_stepping": {
+      "method": "SSP-RK3",
+      "dt": 0.00012,
+      "Nt": 1667,
+      "t_final": 0.2,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL": 0.5,
+        "output_dt": 0.00012
+      }
+    }
+  },
+  {
+    "plan_id": "plan_09_fv_godunov_hllc_tvd_muscl_ssprk_adaptive",
+    "description": "Finite volume Godunov method with HLLC flux, MUSCL reconstruction, explicit SSPRK3 time stepping with adaptive time stepping based on CFL condition",
+    "literature_reference": "LeVeque (2002), Godunov/TVD finite-volume schemes.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 600,
+      "Ny": 150,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "flux": "HLLC",
+        "reconstruction": "MUSCL with minmod limiter"
+      }
+    },
+    "time_stepping": {
+      "method": "SSP-RK3 adaptive",
+      "dt": 0.00015,
+      "Nt": null,
+      "t_final": 0.2,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL_max": 0.5,
+        "output_dt": 0.00015,
+        "adaptive": true
+      }
+    }
+  },
+  {
+    "plan_id": "plan_10_fv_godunov_hllc_tvd_muscl_ssprk_loworder",
+    "description": "Finite volume Godunov method with HLLC flux, MUSCL reconstruction, explicit SSPRK2 time stepping for reduced computational cost",
+    "literature_reference": "LeVeque (2002), Godunov/TVD finite-volume schemes.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 300,
+      "Ny": 75,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "flux": "HLLC",
+        "reconstruction": "MUSCL with minmod limiter"
+      }
+    },
+    "time_stepping": {
+      "method": "SSP-RK2",
+      "dt": 0.0003,
+      "Nt": 667,
+      "t_final": 0.2,
+      "explicit_or_implicit": "explicit",
+      "order": 2,
+      "extra_parameters": {
+        "CFL": 0.5,
+        "output_dt": 0.0003
+      }
+    }
+  }
+]

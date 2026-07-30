@@ -1,0 +1,70 @@
+{
+  "problem_features": [
+    {
+      "name": "spatial_dimension",
+      "value": 1.0,
+      "description": "Number of spatial dimensions"
+    },
+    {
+      "name": "operator_order",
+      "value": 2.0,
+      "description": "Highest stated spatial derivative order"
+    },
+    {
+      "name": "time_dependent",
+      "value": 1.0,
+      "description": "Whether the PDE evolves in time"
+    },
+    {
+      "name": "linear",
+      "value": 0.0,
+      "description": "Whether the PDE is linear"
+    },
+    {
+      "name": "stiff",
+      "value": 0.0,
+      "description": "Whether stiffness is indicated"
+    },
+    {
+      "name": "periodic_bc",
+      "value": 1.0,
+      "description": "Whether periodic boundary conditions are present"
+    },
+    {
+      "name": "analytic_solution_available",
+      "value": 1.0,
+      "description": "Whether an exact or manufactured solution is available"
+    },
+    {
+      "name": "parameter_count",
+      "value": 1.0,
+      "description": "Number of explicit PDE parameters"
+    },
+    {
+      "name": "transport_dominated_hint",
+      "value": 0.0,
+      "description": "Whether transport or conservation structure appears"
+    },
+    {
+      "name": "diffusion_dominated_hint",
+      "value": 0.0,
+      "description": "Whether diffusion or elliptic structure appears"
+    },
+    {
+      "name": "wave_like_hint",
+      "value": 0.0,
+      "description": "Whether oscillatory or wave structure appears"
+    },
+    {
+      "name": "reaction_term_hint",
+      "value": 0.0,
+      "description": "Whether a reaction/source mechanism appears"
+    },
+    {
+      "name": "high_order_operator_hint",
+      "value": 0.0,
+      "description": "Whether higher-order spatial operators are likely"
+    }
+  ],
+  "plan_features": []
+}

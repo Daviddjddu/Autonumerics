@@ -1,0 +1,47 @@
+[
+  {
+    "plan_id": "plan_fd_rk4_medium",
+    "score": 97,
+    "rationale": "High-order accurate in both space and time, stable for nonstiff Maxwell with periodic BCs, and efficient for medium resolution. Only minor concerns about time-history storage."
+  },
+  {
+    "plan_id": "plan_fd_rk3_lowres",
+    "score": 87,
+    "rationale": "Low spatial and temporal order and resolution limit accuracy, but the plan is efficient and stable for smooth solutions. Some risk of under-resolving wave features."
+  },
+  {
+    "plan_id": "plan_fd_crank_nicolson_highres",
+    "score": 88,
+    "rationale": "Unconditionally stable and accurate, but extremely high computational cost due to large grid and implicit solves. Suitable if maximum accuracy is required and resources allow."
+  },
+  {
+    "plan_id": "plan_fd_imex_rk_medium",
+    "score": 97,
+    "rationale": "High-order spatial discretization and stable time integration for nonstiff Maxwell; efficiency and accuracy are balanced, with only minor storage concerns."
+  },
+  {
+    "plan_id": "plan_fd_rk4_highres",
+    "score": 88,
+    "rationale": "Very high spatial and temporal accuracy, but computational and memory costs are extremely high for 128^3 grid. Use only if resources are ample and highest accuracy is needed."
+  },
+  {
+    "plan_id": "plan_fd_rk2_lowres",
+    "score": 100,
+    "rationale": "Accepted by pre-execution evaluation; stable, efficient, and compatible, though accuracy is limited. Best for quick, low-cost runs where high accuracy is not required."
+  },
+  {
+    "plan_id": "plan_fd_backward_euler_coarse",
+    "score": 100,
+    "rationale": "Accepted by pre-execution evaluation; unconditionally stable and efficient, but first-order time accuracy and coarse grid limit solution quality. Suitable for robust, low-accuracy needs."
+  },
+  {
+    "plan_id": "plan_fd_rk3_medium",
+    "score": 97,
+    "rationale": "Good balance of accuracy, stability, and efficiency for Maxwell with periodic BCs. Only minor concerns about storage overhead."
+  },
+  {
+    "plan_id": "plan_fd_rk4_medium_eno",
+    "score": 97,
+    "rationale": "ENO spatial discretization is robust for possible nonsmoothness, though not strictly needed for smooth Maxwell. High-order time integration and efficiency are well balanced."
+  }
+]

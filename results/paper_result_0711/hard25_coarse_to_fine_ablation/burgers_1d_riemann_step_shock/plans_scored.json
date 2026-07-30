@@ -1,0 +1,42 @@
+[
+  {
+    "plan_id": "plan_01_fv_first_order_upwind_euler",
+    "score": 100,
+    "rationale": "Accepted by pre-execution evaluation with perfect scores; robust, stable, and conservative for shocks, though only first-order accurate."
+  },
+  {
+    "plan_id": "plan_02_fv_second_order_godunov_muscl_rk2",
+    "score": 100,
+    "rationale": "Accepted with perfect scores; second-order Godunov/MUSCL with SSPRK(2) is highly suitable for shock-capturing and balances accuracy and stability."
+  },
+  {
+    "plan_id": "plan_03_fv_high_order_weno_rk3",
+    "score": 100,
+    "rationale": "Accepted with perfect scores; WENO-5 with SSPRK(3) is state-of-the-art for non-oscillatory shock resolution and high accuracy, albeit at higher cost."
+  },
+  {
+    "plan_id": "plan_04_fd_lax_friedrichs_first_order_explicit",
+    "score": 90,
+    "rationale": "Accepted with modification; Lax-Friedrichs is robust but more diffusive and less accurate at shocks than upwind/Godunov/WENO, as noted by red flags."
+  },
+  {
+    "plan_id": "plan_05_fv_godunov_tvd_rk3_medium_res",
+    "score": 100,
+    "rationale": "Accepted with perfect scores; Godunov with TVD limiter and SSPRK(3) is highly suitable for shock-capturing and balances accuracy, stability, and efficiency."
+  },
+  {
+    "plan_id": "plan_06_fv_first_order_upwind_runge_kutta_3",
+    "score": 100,
+    "rationale": "Accepted with perfect scores; upwind FV with SSPRK(3) is robust and stable, though limited to first-order spatial accuracy."
+  },
+  {
+    "plan_id": "plan_07_fv_second_order_godunov_tvd_rk4",
+    "score": 100,
+    "rationale": "Accepted with perfect scores; second-order Godunov/TVD with RK4 time stepping provides high accuracy and is well-suited for shocks."
+  },
+  {
+    "plan_id": "plan_08_fv_weno3_rk3_low_res",
+    "score": 100,
+    "rationale": "Accepted with perfect scores; WENO3 with SSPRK(3) is suitable for shock-capturing and balances moderate accuracy with efficiency."
+  }
+]

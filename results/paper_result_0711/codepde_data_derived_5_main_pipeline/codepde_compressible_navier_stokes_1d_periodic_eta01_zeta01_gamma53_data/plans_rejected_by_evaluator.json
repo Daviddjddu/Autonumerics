@@ -1,0 +1,163 @@
+[
+  {
+    "plan_id": "plan_01_fv_upwind_explicit",
+    "description": "Finite volume upwind scheme with explicit SSPRK time stepping for 1D compressible Navier-Stokes with periodic BCs",
+    "literature_reference": "LeVeque (2002), finite-volume and upwind ideas for transport.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 256,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "reconstruction": "piecewise_constant",
+        "flux_type": "upwind",
+        "periodic": true
+      }
+    },
+    "time_stepping": {
+      "method": "SSP-RK3",
+      "dt": 0.0005,
+      "Nt": 2000,
+      "t_final": 1.0,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL": 0.4,
+        "output_dt": 0.01
+      }
+    },
+    "_plan_evaluation": {
+      "plan_id": "plan_01_fv_upwind_explicit",
+      "verdict": "reject",
+      "total_score": 74.8,
+      "stability_score": 28,
+      "geometry_score": 100,
+      "resolution_score": 100,
+      "cost_score": 100,
+      "red_flags": [
+        "Explicit time stepping for diffusion-like dynamics is stability-restrictive.",
+        "Explicit diffusion proxy exceeds a conservative parabolic stability scale."
+      ],
+      "recommended_changes": [
+        "Use implicit, Crank-Nicolson, ADI, IMEX, or reduce dt substantially.",
+        "Reduce dt, use implicit/ADI/Crank-Nicolson, or use IMEX splitting."
+      ],
+      "reasoning_summary": "The spatial discretization is compatible with transport/shock-capturing needs.",
+      "operator_compatibility_score": 100,
+      "stability_proxies": {
+        "diffusion_ratio_dt_k_d_over_dx2": 8.192,
+        "transport_cfl_dt_a_over_dx": 0.064
+      }
+    },
+    "_llm_score": 74,
+    "_llm_score_rationale": "Rejected in plan evaluation due to explicit time stepping being unstable for diffusion-dominated problems; spatial discretization is compatible, but stability is a major concern."
+  },
+  {
+    "plan_id": "plan_02_fv_godunov_tvd_explicit",
+    "description": "Finite volume Godunov scheme with TVD limiter and explicit SSPRK time stepping for sharp shock capturing",
+    "literature_reference": "LeVeque (2002), Godunov/TVD finite-volume schemes.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 512,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "reconstruction": "MUSCL",
+        "limiter": "van_leer",
+        "flux_type": "approximate_riemann_solver",
+        "periodic": true
+      }
+    },
+    "time_stepping": {
+      "method": "SSP-RK3",
+      "dt": 0.00025,
+      "Nt": 4000,
+      "t_final": 1.0,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL": 0.3,
+        "output_dt": 0.01
+      }
+    },
+    "_plan_evaluation": {
+      "plan_id": "plan_02_fv_godunov_tvd_explicit",
+      "verdict": "reject",
+      "total_score": 74.8,
+      "stability_score": 28,
+      "geometry_score": 100,
+      "resolution_score": 100,
+      "cost_score": 100,
+      "red_flags": [
+        "Explicit time stepping for diffusion-like dynamics is stability-restrictive.",
+        "Explicit diffusion proxy exceeds a conservative parabolic stability scale."
+      ],
+      "recommended_changes": [
+        "Use implicit, Crank-Nicolson, ADI, IMEX, or reduce dt substantially.",
+        "Reduce dt, use implicit/ADI/Crank-Nicolson, or use IMEX splitting."
+      ],
+      "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+      "operator_compatibility_score": 100,
+      "stability_proxies": {
+        "diffusion_ratio_dt_k_d_over_dx2": 16.384
+      }
+    },
+    "_llm_score": 74,
+    "_llm_score_rationale": "Rejected in plan evaluation for the same reasons as plan 01: explicit time stepping is not robust for the viscous terms present in this PDE."
+  },
+  {
+    "plan_id": "plan_05_spectral_fourier_explicit_ssprk",
+    "description": "Fourier spectral method in space with explicit SSPRK time stepping exploiting periodicity and smooth initial data",
+    "literature_reference": "Trefethen (2000), spectral methods for periodic smooth problems.",
+    "spatial_discretization": {
+      "scheme": "spectral",
+      "Nx": 512,
+      "Ny": null,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "basis": "Fourier",
+        "periodic": true,
+        "dealiasing": "2/3_rule"
+      }
+    },
+    "time_stepping": {
+      "method": "SSP-RK3",
+      "dt": 0.0001,
+      "Nt": 10000,
+      "t_final": 1.0,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL": 0.2,
+        "output_dt": 0.01
+      }
+    },
+    "_plan_evaluation": {
+      "plan_id": "plan_05_spectral_fourier_explicit_ssprk",
+      "verdict": "reject",
+      "total_score": 74.8,
+      "stability_score": 28,
+      "geometry_score": 100,
+      "resolution_score": 100,
+      "cost_score": 100,
+      "red_flags": [
+        "Explicit time stepping for diffusion-like dynamics is stability-restrictive.",
+        "Explicit diffusion proxy exceeds a conservative parabolic stability scale."
+      ],
+      "recommended_changes": [
+        "Use implicit, Crank-Nicolson, ADI, IMEX, or reduce dt substantially.",
+        "Reduce dt, use implicit/ADI/Crank-Nicolson, or use IMEX splitting."
+      ],
+      "reasoning_summary": "Periodic boundary conditions are compatible with spectral discretization.",
+      "operator_compatibility_score": 100,
+      "stability_proxies": {
+        "diffusion_ratio_dt_k_d_over_dx2": 6.5536
+      }
+    },
+    "_llm_score": 74,
+    "_llm_score_rationale": "Rejected in plan evaluation due to explicit time stepping being unstable for the viscous terms, despite spectral accuracy in space and compatibility with periodic BCs."
+  }
+]

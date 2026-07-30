@@ -1,0 +1,98 @@
+[
+  {
+    "plan_id": "plan_01_fd_cn_implicit",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "No major structural incompatibility was detected by the pre-execution evaluator."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "plan_02_fd_backward_euler",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "No major structural incompatibility was detected by the pre-execution evaluator."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "plan_03_fd_semi_implicit_rk",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "No major structural incompatibility was detected by the pre-execution evaluator."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "plan_04_fd_explicit_rk4",
+    "stability_score": 72.0,
+    "stability_label": "moderate_risk",
+    "strengths": [
+      "Time-history storage may be expensive; consider saving only diagnostics/final state."
+    ],
+    "issues": [
+      "Explicit stepping for a high-order operator is vulnerable to severe timestep restrictions."
+    ]
+  },
+  {
+    "plan_id": "plan_05_fd_spectral_spatial_imex",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "Periodic boundary conditions are compatible with spectral discretization."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "plan_06_fd_spectral_cn",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "Periodic boundary conditions are compatible with spectral discretization."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "plan_07_fd_low_order_explicit",
+    "stability_score": 72.0,
+    "stability_label": "moderate_risk",
+    "strengths": [
+      "Storing all time snapshots may be memory-heavy; prefer sparse snapshot storage."
+    ],
+    "issues": [
+      "Explicit stepping for a high-order operator is vulnerable to severe timestep restrictions."
+    ]
+  },
+  {
+    "plan_id": "plan_08_fd_fem_implicit",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "No major structural incompatibility was detected by the pre-execution evaluator."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "plan_09_fd_fem_cn",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "No major structural incompatibility was detected by the pre-execution evaluator."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "plan_10_fd_spectral_explicit_rk3",
+    "stability_score": 72.0,
+    "stability_label": "moderate_risk",
+    "strengths": [
+      "Periodic boundary conditions are compatible with spectral discretization."
+    ],
+    "issues": [
+      "Explicit stepping for a high-order operator is vulnerable to severe timestep restrictions."
+    ]
+  }
+]

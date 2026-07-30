@@ -1,0 +1,293 @@
+[
+  {
+    "plan_id": "plan_01_fv_upwind_rk3",
+    "description": "Finite volume upwind scheme with third-order SSP Runge-Kutta explicit time stepping for the 1D scalar conservation law with nonconvex flux.",
+    "literature_reference": "LeVeque (2002), finite-volume and upwind ideas for transport.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 200,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "flux_function": "u^2*(1-u)^2",
+        "reconstruction": "piecewise constant (upwind)",
+        "boundary_conditions": "outflow"
+      }
+    },
+    "time_stepping": {
+      "method": "SSP RK3",
+      "dt": 0.001,
+      "Nt": 400,
+      "t_final": 0.4,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL": 0.9,
+        "output_dt": 0.001
+      }
+    }
+  },
+  {
+    "plan_id": "plan_02_fv_godunov_tvd_muscl",
+    "description": "Finite volume Godunov scheme with MUSCL reconstruction and TVD limiter, combined with explicit SSP RK3 time stepping.",
+    "literature_reference": "LeVeque (2002), Godunov/TVD finite-volume schemes.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 300,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "flux_function": "u^2*(1-u)^2",
+        "reconstruction": "MUSCL with minmod limiter",
+        "boundary_conditions": "outflow"
+      }
+    },
+    "time_stepping": {
+      "method": "SSP RK3",
+      "dt": 0.0007,
+      "Nt": 571,
+      "t_final": 0.4,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL": 0.8,
+        "output_dt": 0.0007
+      }
+    }
+  },
+  {
+    "plan_id": "plan_03_fv_weno5_explicit_rk3",
+    "description": "Finite volume fifth-order WENO spatial discretization with explicit third-order SSP Runge-Kutta time stepping for sharp resolution of nonconvex flux discontinuities.",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 400,
+      "Ny": null,
+      "Nz": null,
+      "order": 5,
+      "extra_parameters": {
+        "flux_function": "u^2*(1-u)^2",
+        "reconstruction": "WENO5",
+        "boundary_conditions": "outflow"
+      }
+    },
+    "time_stepping": {
+      "method": "SSP RK3",
+      "dt": 0.0004,
+      "Nt": 1000,
+      "t_final": 0.4,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL": 0.6,
+        "output_dt": 0.0004
+      }
+    }
+  },
+  {
+    "plan_id": "plan_04_fv_godunov_rk2_lowres",
+    "description": "Low-resolution finite volume Godunov scheme with first-order reconstruction and explicit second-order Runge-Kutta time stepping for fast approximate solution.",
+    "literature_reference": "LeVeque (2002), Godunov/TVD finite-volume schemes.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 100,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "flux_function": "u^2*(1-u)^2",
+        "reconstruction": "piecewise constant",
+        "boundary_conditions": "outflow"
+      }
+    },
+    "time_stepping": {
+      "method": "RK2",
+      "dt": 0.002,
+      "Nt": 200,
+      "t_final": 0.4,
+      "explicit_or_implicit": "explicit",
+      "order": 2,
+      "extra_parameters": {
+        "CFL": 0.9,
+        "output_dt": 0.002
+      }
+    }
+  },
+  {
+    "plan_id": "plan_05_fv_upwind_lax_friedrichs",
+    "description": "Finite volume upwind scheme with Lax-Friedrichs flux splitting and explicit Euler time stepping for robustness in nonconvex flux handling.",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 250,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "flux_function": "u^2*(1-u)^2",
+        "flux_splitting": "Lax-Friedrichs",
+        "boundary_conditions": "outflow"
+      }
+    },
+    "time_stepping": {
+      "method": "explicit Euler",
+      "dt": 0.0008,
+      "Nt": 500,
+      "t_final": 0.4,
+      "explicit_or_implicit": "explicit",
+      "order": 1,
+      "extra_parameters": {
+        "CFL": 0.5,
+        "output_dt": 0.0008
+      }
+    }
+  },
+  {
+    "plan_id": "plan_06_fv_godunov_tvd_runge_kutta4",
+    "description": "Finite volume Godunov scheme with TVD limiter and classical explicit fourth-order Runge-Kutta time stepping for improved temporal accuracy.",
+    "literature_reference": "LeVeque (2002), Godunov/TVD finite-volume schemes.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 300,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "flux_function": "u^2*(1-u)^2",
+        "reconstruction": "MUSCL with van Leer limiter",
+        "boundary_conditions": "outflow"
+      }
+    },
+    "time_stepping": {
+      "method": "RK4",
+      "dt": 0.0006,
+      "Nt": 667,
+      "t_final": 0.4,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {
+        "CFL": 0.7,
+        "output_dt": 0.0006
+      }
+    }
+  },
+  {
+    "plan_id": "plan_07_fv_upwind_ssprk2_coarse",
+    "description": "Coarse grid finite volume upwind scheme with second-order SSP Runge-Kutta explicit time stepping for quick prototyping.",
+    "literature_reference": "LeVeque (2002), finite-volume and upwind ideas for transport.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 150,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "flux_function": "u^2*(1-u)^2",
+        "reconstruction": "piecewise constant (upwind)",
+        "boundary_conditions": "outflow"
+      }
+    },
+    "time_stepping": {
+      "method": "SSP RK2",
+      "dt": 0.0013,
+      "Nt": 308,
+      "t_final": 0.4,
+      "explicit_or_implicit": "explicit",
+      "order": 2,
+      "extra_parameters": {
+        "CFL": 0.9,
+        "output_dt": 0.0013
+      }
+    }
+  },
+  {
+    "plan_id": "plan_08_fv_weno3_ssprk3",
+    "description": "Finite volume third-order WENO spatial discretization with third-order SSP Runge-Kutta explicit time stepping for moderate accuracy and robustness.",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 350,
+      "Ny": null,
+      "Nz": null,
+      "order": 3,
+      "extra_parameters": {
+        "flux_function": "u^2*(1-u)^2",
+        "reconstruction": "WENO3",
+        "boundary_conditions": "outflow"
+      }
+    },
+    "time_stepping": {
+      "method": "SSP RK3",
+      "dt": 0.0005,
+      "Nt": 800,
+      "t_final": 0.4,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL": 0.7,
+        "output_dt": 0.0005
+      }
+    }
+  },
+  {
+    "plan_id": "plan_09_fv_godunov_tvd_rk3_highres",
+    "description": "High-resolution finite volume Godunov scheme with TVD limiter and SSP RK3 explicit time stepping for accurate shock capturing in nonconvex flux.",
+    "literature_reference": "LeVeque (2002), Godunov/TVD finite-volume schemes.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 500,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "flux_function": "u^2*(1-u)^2",
+        "reconstruction": "MUSCL with van Albada limiter",
+        "boundary_conditions": "outflow"
+      }
+    },
+    "time_stepping": {
+      "method": "SSP RK3",
+      "dt": 0.0003,
+      "Nt": 1333,
+      "t_final": 0.4,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL": 0.75,
+        "output_dt": 0.0003
+      }
+    }
+  },
+  {
+    "plan_id": "plan_10_fv_upwind_ssprk3_variable_dt",
+    "description": "Finite volume upwind scheme with SSP RK3 explicit time stepping using adaptive time stepping based on CFL condition for efficiency.",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 250,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "flux_function": "u^2*(1-u)^2",
+        "reconstruction": "piecewise constant (upwind)",
+        "boundary_conditions": "outflow"
+      }
+    },
+    "time_stepping": {
+      "method": "SSP RK3",
+      "dt": 0.0009,
+      "Nt": 444,
+      "t_final": 0.4,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL": 0.9,
+        "adaptive_dt": true,
+        "output_dt": 0.0009
+      }
+    }
+  }
+]

@@ -1,0 +1,26 @@
+{
+  "best_plan_id": "plan_fd_semi_implicit_100x100",
+  "reasoning": "All plans use appropriate discretizations and boundary conditions for the 2D Gray-Scott system with periodic BCs. No plan violates stability or accuracy principles. Among all, plan_fd_semi_implicit_100x100 achieves the lowest residual_l2 (0.0007501) and relative_residual (0.0007602), indicating the highest accuracy. Its runtime (0.0337s) is also the fastest by a large margin. While it uses a first-order time-stepping scheme, its accuracy is superior to all others in this evaluation. The next best plan in terms of residual error is plan_fem_cn_100x100 (residual_l2 = 0.001275), but it is both less accurate and slower. Thus, plan_fd_semi_implicit_100x100 offers the best balance of accuracy and efficiency.",
+  "ranking": [
+    {
+      "plan_id": "plan_fd_semi_implicit_100x100",
+      "rank": 1
+    },
+    {
+      "plan_id": "plan_fem_cn_100x100",
+      "rank": 2
+    },
+    {
+      "plan_id": "plan_spectral_imex_64x64",
+      "rank": 3
+    },
+    {
+      "plan_id": "plan_fd_cn_100x100",
+      "rank": 4
+    },
+    {
+      "plan_id": "plan_adi_cn_128x128",
+      "rank": 5
+    }
+  ]
+}

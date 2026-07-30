@@ -1,0 +1,52 @@
+[
+  {
+    "plan_id": "plan_01_fd_explicit",
+    "score": 70,
+    "rationale": "Explicit RK4 with fine grid (128x128) and small dt is accurate and easy to implement, but explicit schemes for reaction-diffusion can be inefficient due to stiffness, leading to high computational cost."
+  },
+  {
+    "plan_id": "plan_02_fd_implicit_euler",
+    "score": 68,
+    "rationale": "Implicit Euler is stable for stiff problems and allows larger dt, but is only first-order accurate in time and uses a coarser grid (64x64), which may limit spatial accuracy for pattern formation."
+  },
+  {
+    "plan_id": "plan_03_fd_crank_nicolson",
+    "score": 80,
+    "rationale": "Crank-Nicolson is unconditionally stable and second-order accurate in time, with a reasonable grid (100x100) and dt, balancing accuracy, stability, and computational cost for this stiff PDE."
+  },
+  {
+    "plan_id": "plan_04_spectral_explicit",
+    "score": 85,
+    "rationale": "Fourier spectral with ETDRK4 is highly accurate for periodic, smooth problems like Gray-Scott, and the explicit exponential integrator handles stiffness well; the grid is fine and computational cost is reasonable."
+  },
+  {
+    "plan_id": "plan_05_spectral_implicit",
+    "score": 88,
+    "rationale": "IMEX RK with Fourier spectral is well-suited for stiff, periodic problems, offering high accuracy and efficiency; the grid (64x64) is moderate but sufficient for many pattern-forming regimes."
+  },
+  {
+    "plan_id": "plan_06_fem_crank_nicolson",
+    "score": 77,
+    "rationale": "FEM with Crank-Nicolson is robust and flexible, especially for complex geometries, but is more complex to implement for periodic BCs and less efficient than spectral/FDM for regular domains."
+  },
+  {
+    "plan_id": "plan_07_fem_backward_euler",
+    "score": 65,
+    "rationale": "Backward Euler FEM is stable but only first-order accurate in time, and the grid is not especially fine; implementation is more involved than FDM or spectral for this regular, periodic domain."
+  },
+  {
+    "plan_id": "plan_08_fdm_splitting",
+    "score": 83,
+    "rationale": "Operator splitting with implicit diffusion and explicit reaction is efficient and accurate for stiff reaction-diffusion systems; the grid is fine and the method is well-suited to periodic domains."
+  },
+  {
+    "plan_id": "plan_09_discontinuous_galerkin",
+    "score": 72,
+    "rationale": "DG methods are high-order and flexible, but explicit time stepping is costly for stiff problems, and the grid (32x32) may be too coarse for detailed pattern formation; implementation is also more complex."
+  },
+  {
+    "plan_id": "plan_10_chebyshev_spectral",
+    "score": 75,
+    "rationale": "Chebyshev spectral with IMEX is accurate for smooth solutions, but periodic extension is less natural than Fourier for periodic BCs, and implementation is more involved; grid is moderate."
+  }
+]

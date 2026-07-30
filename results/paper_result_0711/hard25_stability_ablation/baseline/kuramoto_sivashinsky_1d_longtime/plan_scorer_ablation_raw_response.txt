@@ -1,0 +1,52 @@
+[
+  {
+    "plan_id": "plan_01_etdrk4_spectral",
+    "score": 100,
+    "rationale": "ETDRK4 with Fourier spectral discretization is a gold-standard method for the stiff, periodic Kuramoto-Sivashinsky equation, offering excellent stability, high accuracy, and efficiency for long-time integration."
+  },
+  {
+    "plan_id": "plan_02_pseudospectral_rk4_explicit",
+    "score": 90,
+    "rationale": "Explicit RK4 with pseudospectral discretization is accurate but suffers from severe timestep restrictions due to stiffness; stability is a concern, but the plan is otherwise sound with recommended modifications."
+  },
+  {
+    "plan_id": "plan_03_finite_difference_implicit_crank_nicolson",
+    "score": 100,
+    "rationale": "Implicit Crank-Nicolson with second-order finite differences is robust and stable for stiff, high-order PDEs, though less accurate than spectral methods for smooth periodic problems."
+  },
+  {
+    "plan_id": "plan_04_finite_volume_upwind_semi_implicit",
+    "score": 100,
+    "rationale": "Semi-implicit IMEX with upwind finite volume is stable and robust for nonlinear convection and stiff linear terms, providing a good balance of stability and efficiency."
+  },
+  {
+    "plan_id": "plan_05_spectral_dealiasing_imex_bdf2",
+    "score": 100,
+    "rationale": "IMEX BDF2 with Fourier spectral and dealiasing is highly suitable for stiff, periodic KS equations, combining stability, accuracy, and computational efficiency."
+  },
+  {
+    "plan_id": "plan_06_fem_galerkin_implicit",
+    "score": 100,
+    "rationale": "Implicit FEM Galerkin is robust and stable for stiff problems, though typically less efficient than spectral methods for smooth periodic solutions."
+  },
+  {
+    "plan_id": "plan_07_fourier_spectral_etdrk2",
+    "score": 100,
+    "rationale": "ETDRK2 with Fourier spectral discretization is stable and efficient for stiff, periodic KS equations, offering moderate accuracy at lower cost than ETDRK4."
+  },
+  {
+    "plan_id": "plan_08_finite_difference_explicit_runge_kutta",
+    "score": 90,
+    "rationale": "Explicit RK4 with high-order finite differences is accurate but suffers from severe timestep restrictions due to stiffness, limiting efficiency and robustness."
+  },
+  {
+    "plan_id": "plan_09_spectral_chebyshev_imex",
+    "score": 100,
+    "rationale": "IMEX with Chebyshev spectral discretization is stable and accurate for stiff problems, though Fourier spectral is typically preferred for periodic domains."
+  },
+  {
+    "plan_id": "plan_10_finite_volume_tvd_runge_kutta",
+    "score": 80,
+    "rationale": "Explicit TVD Runge-Kutta with finite volume is robust for nonlinear convection but is penalized for poor stability and efficiency on stiff, high-order KS equations."
+  }
+]

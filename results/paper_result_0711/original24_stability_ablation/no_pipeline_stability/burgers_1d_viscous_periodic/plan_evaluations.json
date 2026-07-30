@@ -1,0 +1,193 @@
+[
+  {
+    "plan_id": "plan_01_fd_explicit_rk4",
+    "verdict": "reject",
+    "total_score": 72.05,
+    "stability_score": 23,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [
+      "Explicit time stepping for diffusion-like dynamics is stability-restrictive.",
+      "Transport-like PDE lacks a clearly upwind/conservative/shock-capturing discretization.",
+      "Explicit centered transport discretization may oscillate."
+    ],
+    "recommended_changes": [
+      "Use implicit, Crank-Nicolson, ADI, IMEX, or reduce dt substantially.",
+      "Use upwind finite volume, TVD, WENO, Godunov, or a limiter-based method.",
+      "Add numerical flux/limiter or switch to upwind/WENO/TVD reconstruction."
+    ],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 90,
+    "stability_proxies": {
+      "diffusion_ratio_dt_k_d_over_dx2": 0.16384,
+      "transport_cfl_dt_a_over_dx": 0.00128
+    }
+  },
+  {
+    "plan_id": "plan_02_fd_implicit_crank_nicolson",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  {
+    "plan_id": "plan_03_spectral_dealiased_rk3",
+    "verdict": "accept_with_modification",
+    "total_score": 79.75,
+    "stability_score": 45,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [
+      "Explicit time stepping for diffusion-like dynamics is stability-restrictive.",
+      "Transport-like PDE lacks a clearly upwind/conservative/shock-capturing discretization."
+    ],
+    "recommended_changes": [
+      "Use implicit, Crank-Nicolson, ADI, IMEX, or reduce dt substantially.",
+      "Use upwind finite volume, TVD, WENO, Godunov, or a limiter-based method."
+    ],
+    "reasoning_summary": "Periodic boundary conditions are compatible with spectral discretization.",
+    "operator_compatibility_score": 90,
+    "stability_proxies": {
+      "diffusion_ratio_dt_k_d_over_dx2": 0.08192,
+      "transport_cfl_dt_a_over_dx": 0.00064
+    }
+  },
+  {
+    "plan_id": "plan_04_fvm_upwind_implicit_euler",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "The spatial discretization is compatible with transport/shock-capturing needs.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  {
+    "plan_id": "plan_05_discontinuous_galerkin_rk4",
+    "verdict": "accept_with_modification",
+    "total_score": 76.15,
+    "stability_score": 45,
+    "geometry_score": 100,
+    "resolution_score": 82,
+    "cost_score": 100,
+    "red_flags": [
+      "Explicit time stepping for diffusion-like dynamics is stability-restrictive.",
+      "Transport-like PDE lacks a clearly upwind/conservative/shock-capturing discretization.",
+      "Resolution may be marginal for sharp gradients, waves, or high-order dynamics."
+    ],
+    "recommended_changes": [
+      "Use implicit, Crank-Nicolson, ADI, IMEX, or reduce dt substantially.",
+      "Use upwind finite volume, TVD, WENO, Godunov, or a limiter-based method.",
+      "Increase resolution or use adaptive/shock-capturing discretization."
+    ],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 90,
+    "stability_proxies": {
+      "diffusion_ratio_dt_k_d_over_dx2": 0.012799999999999999,
+      "transport_cfl_dt_a_over_dx": 0.00032
+    }
+  },
+  {
+    "plan_id": "plan_06_spectral_element_implicit_bdf2",
+    "verdict": "accept_with_modification",
+    "total_score": 96.4,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 82,
+    "cost_score": 100,
+    "red_flags": [
+      "Resolution may be marginal for sharp gradients, waves, or high-order dynamics."
+    ],
+    "recommended_changes": [
+      "Increase resolution or use adaptive/shock-capturing discretization."
+    ],
+    "reasoning_summary": "Periodic boundary conditions are compatible with spectral discretization.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  {
+    "plan_id": "plan_07_finite_difference_weno_rk3",
+    "verdict": "accept_with_modification",
+    "total_score": 89.5,
+    "stability_score": 70,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [
+      "Explicit time stepping for diffusion-like dynamics is stability-restrictive."
+    ],
+    "recommended_changes": [
+      "Use implicit, Crank-Nicolson, ADI, IMEX, or reduce dt substantially."
+    ],
+    "reasoning_summary": "The spatial discretization is compatible with transport/shock-capturing needs.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {
+      "diffusion_ratio_dt_k_d_over_dx2": 0.11999999999999998,
+      "transport_cfl_dt_a_over_dx": 0.0006
+    }
+  },
+  {
+    "plan_id": "plan_08_finite_volume_central_scheme_rk2",
+    "verdict": "accept_with_modification",
+    "total_score": 81.8,
+    "stability_score": 48,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [
+      "Explicit time stepping for diffusion-like dynamics is stability-restrictive.",
+      "Explicit centered transport discretization may oscillate."
+    ],
+    "recommended_changes": [
+      "Use implicit, Crank-Nicolson, ADI, IMEX, or reduce dt substantially.",
+      "Add numerical flux/limiter or switch to upwind/WENO/TVD reconstruction."
+    ],
+    "reasoning_summary": "The spatial discretization is compatible with transport/shock-capturing needs.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {
+      "diffusion_ratio_dt_k_d_over_dx2": 0.06399999999999999,
+      "transport_cfl_dt_a_over_dx": 0.0008
+    }
+  },
+  {
+    "plan_id": "plan_09_pseudo_spectral_exponential_time_differencing",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "Periodic boundary conditions are compatible with spectral discretization.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  {
+    "plan_id": "plan_10_finite_element_crank_nicolson",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  }
+]

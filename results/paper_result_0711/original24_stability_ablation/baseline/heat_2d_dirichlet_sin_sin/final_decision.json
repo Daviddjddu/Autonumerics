@@ -1,0 +1,26 @@
+{
+  "best_plan_id": "plan_spectral_chebyshev_crank_nicolson",
+  "reasoning": "All plans use stable, implicit time-stepping (Crank-Nicolson or ADI) and appropriate boundary conditions for the 2D heat equation with homogeneous Dirichlet BCs. No plan violates stability or accuracy principles. The analytic solution is available, so L2 error is the primary metric. The spectral Chebyshev Crank-Nicolson plan achieves orders of magnitude lower L2 error (6.41e-8) than all other plans, with a runtime (21.9s) that is faster than all but the ADI plan (19.3s). The ADI plan, while faster, has an L2 error (1.62e-5) that is over 200 times larger. The next most accurate plan (FD Crank-Nicolson) is much less accurate (6.74e-5) and slower (34.3s). Thus, the spectral Chebyshev Crank-Nicolson plan provides vastly superior accuracy with competitive efficiency, making it the clear best choice.",
+  "ranking": [
+    {
+      "plan_id": "plan_spectral_chebyshev_crank_nicolson",
+      "rank": 1
+    },
+    {
+      "plan_id": "plan_fd_adi_highres",
+      "rank": 2
+    },
+    {
+      "plan_id": "plan_fd_crank_nicolson_mediumres",
+      "rank": 3
+    },
+    {
+      "plan_id": "plan_finite_volume_crank_nicolson_mediumres",
+      "rank": 4
+    },
+    {
+      "plan_id": "plan_fem_crank_nicolson_mediumres",
+      "rank": 5
+    }
+  ]
+}

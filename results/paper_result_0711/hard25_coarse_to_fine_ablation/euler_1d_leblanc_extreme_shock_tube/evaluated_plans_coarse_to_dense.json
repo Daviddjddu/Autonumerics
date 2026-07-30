@@ -1,0 +1,375 @@
+[
+  {
+    "plan_id": "plan_fd_rusanov_fv_euler_forward",
+    "plan": {
+      "plan_id": "plan_fd_rusanov_fv_euler_forward",
+      "description": "First-order finite volume method with Rusanov flux and forward Euler explicit time stepping for robust shock capturing",
+      "literature_reference": "LeVeque, R. J. (2002). Finite Volume Methods for Hyperbolic Problems.",
+      "spatial_discretization": {
+        "scheme": "finite_volume",
+        "Nx": 300,
+        "Ny": null,
+        "Nz": null,
+        "order": 1,
+        "extra_parameters": {
+          "flux": "Rusanov",
+          "grid_spacing": 0.03
+        }
+      },
+      "time_stepping": {
+        "method": "Forward Euler",
+        "dt": 2e-05,
+        "Nt": 3000,
+        "t_final": 0.06,
+        "explicit_or_implicit": "explicit",
+        "order": 1,
+        "extra_parameters": {
+          "CFL": 0.5,
+          "output_dt": 0.001
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_rusanov_fv_euler_forward",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "The spatial discretization is compatible with transport/shock-capturing needs.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {
+          "transport_cfl_dt_a_over_dx": 0.0006666666666666668
+        }
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "First-order Rusanov finite volume with explicit Euler is robust and conservative, ensuring stability for strong shocks. While low-order, it is fully compatible and reliable for this benchmark."
+    },
+    "branch_name": "coarse_to_dense",
+    "metrics": {
+      "branch_name": "coarse_to_dense",
+      "runtime_s": 0.3416121006011963,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 1.7287428026055895,
+      "relative_residual": 0.9973104303118172,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1,
+    "execution_stage_runtime_s": 0.3416121006011963
+  },
+  {
+    "plan_id": "plan_fd_muscl_hancock_rk4",
+    "plan": {
+      "plan_id": "plan_fd_muscl_hancock_rk4",
+      "description": "Second-order MUSCL-Hancock finite volume scheme with fourth-order explicit Runge-Kutta time stepping",
+      "literature_reference": "LeVeque, R. J. (2002). Finite Volume Methods for Hyperbolic Problems.",
+      "spatial_discretization": {
+        "scheme": "finite_volume",
+        "Nx": 400,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "reconstruction": "MUSCL",
+          "limiter": "minmod",
+          "grid_spacing": 0.0225
+        }
+      },
+      "time_stepping": {
+        "method": "RK4",
+        "dt": 3e-05,
+        "Nt": 2000,
+        "t_final": 0.06,
+        "explicit_or_implicit": "explicit",
+        "order": 4,
+        "extra_parameters": {
+          "CFL": 0.6,
+          "output_dt": 0.001
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_muscl_hancock_rk4",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "The spatial discretization is compatible with transport/shock-capturing needs.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {
+          "transport_cfl_dt_a_over_dx": 0.0013333333333333335
+        }
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "MUSCL-Hancock with RK4 provides second-order accuracy and strong shock-capturing properties, with no flagged issues. It balances accuracy, stability, and efficiency for the LeBlanc problem."
+    },
+    "branch_name": "coarse_to_dense",
+    "metrics": {
+      "branch_name": "coarse_to_dense",
+      "runtime_s": 1.5594518184661865,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 0.5927364569940914,
+      "relative_residual": 0.3433525738617011,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1,
+    "execution_stage_runtime_s": 1.5594518184661865
+  },
+  {
+    "plan_id": "plan_fd_lax_friedrichs_rk2",
+    "plan": {
+      "plan_id": "plan_fd_lax_friedrichs_rk2",
+      "description": "First-order Lax-Friedrichs finite difference scheme with second-order explicit Runge-Kutta time stepping",
+      "literature_reference": "Strikwerda, J. C. (2004). Finite Difference Schemes and Partial Differential Equations.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 300,
+        "Ny": null,
+        "Nz": null,
+        "order": 1,
+        "extra_parameters": {
+          "flux_splitting": "Lax-Friedrichs",
+          "grid_spacing": 0.03
+        }
+      },
+      "time_stepping": {
+        "method": "RK2",
+        "dt": 2.5e-05,
+        "Nt": 2400,
+        "t_final": 0.06,
+        "explicit_or_implicit": "explicit",
+        "order": 2,
+        "extra_parameters": {
+          "CFL": 0.5,
+          "output_dt": 0.001
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_lax_friedrichs_rk2",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Lax-Friedrichs with RK2 is robust and dissipative, ensuring stability for shocks. While only first-order accurate, the plan is fully compatible and reliable per the evaluation."
+    },
+    "branch_name": "coarse_to_dense",
+    "metrics": {
+      "branch_name": "coarse_to_dense",
+      "runtime_s": 0.2789428234100342,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 0.8364689353513092,
+      "relative_residual": 0.48199728394489405,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1,
+    "execution_stage_runtime_s": 0.2789428234100342
+  },
+  {
+    "plan_id": "plan_fd_central_diff_rk4",
+    "plan": {
+      "plan_id": "plan_fd_central_diff_rk4",
+      "description": "Fourth-order central finite difference spatial discretization with fourth-order explicit Runge-Kutta time stepping (less dissipative, may require filtering)",
+      "literature_reference": "Strikwerda, J. C. (2004). Finite Difference Schemes and Partial Differential Equations.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 500,
+        "Ny": null,
+        "Nz": null,
+        "order": 4,
+        "extra_parameters": {
+          "flux_splitting": "central",
+          "grid_spacing": 0.018
+        }
+      },
+      "time_stepping": {
+        "method": "RK4",
+        "dt": 2e-05,
+        "Nt": 3000,
+        "t_final": 0.06,
+        "explicit_or_implicit": "explicit",
+        "order": 4,
+        "extra_parameters": {
+          "CFL": 0.4,
+          "filtering": "spectral_filter",
+          "output_dt": 0.001
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_central_diff_rk4",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Fourth-order central differences with RK4 can be accurate but may require filtering for stability near shocks. The evaluation found no major issues, so it receives a high score."
+    },
+    "branch_name": "coarse_to_dense",
+    "error": "Solver failed after 1 attempts in Coarse_R2.\nFailure: Traceback (most recent call last):\n  File \"./runner_single_prob.py\", line 1082, in run_generated_solver\n    result = env[\"solve_pde\"](solver_pde_spec, plan)\n  File \"<string>\", line 162, in solve_pde\nIndexError: index 61 is out of bounds for axis 0 with size 61\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"./runner_single_prob.py\", line 1184, in run_with_critic\n    result = run_generated_solver(code, pde_spec, plan)\n  File \"./runner_single_prob.py\", line 1084, in run_generated_solver\n    raise RuntimeError(f\"Solver execution failed with runtime error: {e}\") from e\nRuntimeError: Solver execution failed with runtime error: index 61 is out of bounds for axis 0 with size 61\n",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": false,
+    "dense_evaluation_passed": false,
+    "last_failed_phase": "coarse",
+    "coarse_failure_rounds": 2,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 0,
+    "execution_stage_runtime_s": 0.7608392238616943
+  },
+  {
+    "plan_id": "plan_fd_rusanov_fv_implicit_euler",
+    "plan": {
+      "plan_id": "plan_fd_rusanov_fv_implicit_euler",
+      "description": "First-order finite volume with Rusanov flux and implicit backward Euler time stepping for larger stable time steps",
+      "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+      "spatial_discretization": {
+        "scheme": "finite_volume",
+        "Nx": 300,
+        "Ny": null,
+        "Nz": null,
+        "order": 1,
+        "extra_parameters": {
+          "flux": "Rusanov",
+          "grid_spacing": 0.03
+        }
+      },
+      "time_stepping": {
+        "method": "Backward Euler",
+        "dt": 0.0001,
+        "Nt": 600,
+        "t_final": 0.06,
+        "explicit_or_implicit": "implicit",
+        "order": 1,
+        "extra_parameters": {
+          "nonlinear_solver": "Newton",
+          "output_dt": 0.001
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_rusanov_fv_implicit_euler",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "The spatial discretization is compatible with transport/shock-capturing needs.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Implicit Euler with Rusanov flux is robust and stable, especially for stiff or extreme shock problems. While only first-order, it is highly reliable for this scenario."
+    },
+    "branch_name": "coarse_to_dense",
+    "metrics": {
+      "branch_name": "coarse_to_dense",
+      "runtime_s": 0.053529977798461914,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 0.0,
+      "relative_residual": 0.0,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1,
+    "execution_stage_runtime_s": 0.053529977798461914
+  }
+]

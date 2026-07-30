@@ -1,0 +1,223 @@
+[
+  {
+    "plan_id": "plan_fd_rk3_lowres",
+    "description": "Low-resolution finite difference with 3rd-order SSP Runge-Kutta explicit time stepping for shock capturing",
+    "literature_reference": "Strikwerda (2004), standard Runge-Kutta time integration for nonstiff semi-discrete systems.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 200,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "flux_reconstruction": "MUSCL with minmod limiter",
+        "conservative_form": true
+      }
+    },
+    "time_stepping": {
+      "method": "SSP Runge-Kutta 3rd order",
+      "dt": 0.0005,
+      "Nt": 200,
+      "t_final": 0.1,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL": 0.5,
+        "output_dt": 0.001
+      }
+    },
+    "_plan_evaluation": {
+      "plan_id": "plan_fd_rk3_lowres",
+      "verdict": "accept",
+      "total_score": 100.0,
+      "stability_score": 100,
+      "geometry_score": 100,
+      "resolution_score": 100,
+      "cost_score": 100,
+      "red_flags": [],
+      "recommended_changes": [],
+      "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+      "operator_compatibility_score": 100,
+      "stability_proxies": {}
+    },
+    "_llm_score": 100,
+    "_llm_score_rationale": "Pre-execution evaluation fully accepts this plan with perfect scores in all categories. The explicit SSP RK3 with MUSCL limiter is robust for hyperbolic conservation laws and suitable for MHD shock tubes at this resolution."
+  },
+  {
+    "plan_id": "plan_fd_rk4_medres",
+    "description": "Medium-resolution finite difference with classical 4th-order Runge-Kutta explicit time stepping and WENO5 spatial reconstruction",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 400,
+      "Ny": null,
+      "Nz": null,
+      "order": 5,
+      "extra_parameters": {
+        "flux_reconstruction": "WENO5",
+        "conservative_form": true
+      }
+    },
+    "time_stepping": {
+      "method": "classical Runge-Kutta 4th order",
+      "dt": 0.00025,
+      "Nt": 400,
+      "t_final": 0.1,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {
+        "CFL": 0.4,
+        "output_dt": 0.001
+      }
+    },
+    "_plan_evaluation": {
+      "plan_id": "plan_fd_rk4_medres",
+      "verdict": "accept",
+      "total_score": 100.0,
+      "stability_score": 100,
+      "geometry_score": 100,
+      "resolution_score": 100,
+      "cost_score": 100,
+      "red_flags": [],
+      "recommended_changes": [],
+      "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+      "operator_compatibility_score": 100,
+      "stability_proxies": {}
+    },
+    "_llm_score": 100,
+    "_llm_score_rationale": "Accepted with perfect scores by pre-execution evaluation. Medium resolution with WENO5 and RK4 is highly accurate and robust for MHD shocks, balancing efficiency and accuracy well."
+  },
+  {
+    "plan_id": "plan_fd_rk2_lowres_roe",
+    "description": "Low-resolution finite difference with Roe approximate Riemann solver and 2nd-order TVD Runge-Kutta explicit time stepping",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 200,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "flux_solver": "Roe approximate Riemann solver",
+        "limiter": "van Leer",
+        "conservative_form": true
+      }
+    },
+    "time_stepping": {
+      "method": "TVD Runge-Kutta 2nd order",
+      "dt": 0.0005,
+      "Nt": 200,
+      "t_final": 0.1,
+      "explicit_or_implicit": "explicit",
+      "order": 2,
+      "extra_parameters": {
+        "CFL": 0.5,
+        "output_dt": 0.001
+      }
+    },
+    "_plan_evaluation": {
+      "plan_id": "plan_fd_rk2_lowres_roe",
+      "verdict": "accept",
+      "total_score": 100.0,
+      "stability_score": 100,
+      "geometry_score": 100,
+      "resolution_score": 100,
+      "cost_score": 100,
+      "red_flags": [],
+      "recommended_changes": [],
+      "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+      "operator_compatibility_score": 100,
+      "stability_proxies": {}
+    },
+    "_llm_score": 100,
+    "_llm_score_rationale": "Accepted with perfect scores by pre-execution evaluation. Roe solver with TVD RK2 and van Leer limiter is a standard, robust choice for shock-capturing in MHD, though accuracy is limited by resolution."
+  },
+  {
+    "plan_id": "plan_fd_implicit_euler_lowres",
+    "description": "Low-resolution finite difference with first-order implicit Euler time stepping for enhanced stability at larger time steps",
+    "literature_reference": "Strikwerda (2004), implicit finite difference schemes for stability.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 200,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "flux_reconstruction": "MUSCL with minmod limiter",
+        "conservative_form": true
+      }
+    },
+    "time_stepping": {
+      "method": "implicit Euler",
+      "dt": 0.001,
+      "Nt": 100,
+      "t_final": 0.1,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {
+        "nonlinear_solver": "Newton-Raphson",
+        "output_dt": 0.001
+      }
+    },
+    "_plan_evaluation": {
+      "plan_id": "plan_fd_implicit_euler_lowres",
+      "verdict": "accept",
+      "total_score": 100.0,
+      "stability_score": 100,
+      "geometry_score": 100,
+      "resolution_score": 100,
+      "cost_score": 100,
+      "red_flags": [],
+      "recommended_changes": [],
+      "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+      "operator_compatibility_score": 100,
+      "stability_proxies": {}
+    },
+    "_llm_score": 100,
+    "_llm_score_rationale": "Accepted with perfect scores by pre-execution evaluation. Implicit Euler is stable but only first-order accurate; however, for short time integration and robustness, this is acceptable."
+  },
+  {
+    "plan_id": "plan_fd_crank_nicolson_medres",
+    "description": "Medium-resolution finite difference with Crank-Nicolson semi-implicit time stepping for improved accuracy and stability",
+    "literature_reference": "Strikwerda (2004), Crank-Nicolson method for parabolic and hyperbolic PDEs.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 400,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "flux_reconstruction": "MUSCL with van Leer limiter",
+        "conservative_form": true
+      }
+    },
+    "time_stepping": {
+      "method": "Crank-Nicolson",
+      "dt": 0.0005,
+      "Nt": 200,
+      "t_final": 0.1,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "nonlinear_solver": "Newton-Krylov",
+        "output_dt": 0.001
+      }
+    },
+    "_plan_evaluation": {
+      "plan_id": "plan_fd_crank_nicolson_medres",
+      "verdict": "accept",
+      "total_score": 100.0,
+      "stability_score": 100,
+      "geometry_score": 100,
+      "resolution_score": 100,
+      "cost_score": 100,
+      "red_flags": [],
+      "recommended_changes": [],
+      "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+      "operator_compatibility_score": 100,
+      "stability_proxies": {}
+    },
+    "_llm_score": 100,
+    "_llm_score_rationale": "Accepted with perfect scores by pre-execution evaluation. Crank-Nicolson is stable and second-order accurate, and with medium resolution and MUSCL limiter, it is suitable for the MHD shock tube."
+  }
+]

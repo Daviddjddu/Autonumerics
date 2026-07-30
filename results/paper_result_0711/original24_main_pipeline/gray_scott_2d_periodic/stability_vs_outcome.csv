@@ -1,0 +1,8 @@
+plan_id,status,evaluator_verdict,evaluator_total_score,evaluator_stability_score,evaluator_geometry_score,evaluator_resolution_score,evaluator_cost_score,stability_score,stability_label,runtime_s,l2_error,residual_l2,relative_residual,num_attempts,restarts_used,error
+plan_fd_cn_100x100,success,accept,100.0,100,100,100,100,100.0,low_risk,43.374714851379395,,0.0037200893769067595,0.0037339560534895254,3,0,
+plan_fd_implicit_euler_80x80,failed,accept,100.0,100,100,100,100,100.0,low_risk,,,,,,,"Solver failed after 3 attempts in Dense_R2.
+Failure: Stability Error: Numerical instability detected during solver execution: underflow encountered in square; underflow encountered in multiply; underflow encountered in square
+Hint: Reduce time step (dt) or check CFL."
+plan_adi_100x100,success,accept,100.0,100,100,100,100,100.0,low_risk,60.208078145980835,,0.0058111103746226,0.005834557083052714,3,0,
+plan_spectral_fourier_64x64,success,accept,100.0,100,100,100,100,100.0,low_risk,77.41949510574341,,1.1905542240021478e-05,1.1961888873364707e-05,4,0,
+plan_fem_crank_nicolson_50x50,success,accept,100.0,100,100,100,100,100.0,low_risk,64.72647309303284,,0.13410957778726473,0.13459235048171345,2,0,

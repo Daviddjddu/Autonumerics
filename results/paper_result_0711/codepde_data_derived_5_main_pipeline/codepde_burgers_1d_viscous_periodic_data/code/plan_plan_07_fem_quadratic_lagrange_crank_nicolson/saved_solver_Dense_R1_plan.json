@@ -1,0 +1,43 @@
+{
+  "plan_id": "plan_07_fem_quadratic_lagrange_crank_nicolson",
+  "description": "Finite element method with quadratic Lagrange elements and Crank-Nicolson time stepping for improved accuracy",
+  "literature_reference": null,
+  "spatial_discretization": {
+    "scheme": "fem",
+    "Nx": 128,
+    "Ny": null,
+    "Nz": null,
+    "order": 2,
+    "extra_parameters": {
+      "element_type": "quadratic_lagrange",
+      "periodic_bc": true
+    }
+  },
+  "time_stepping": {
+    "method": "crank_nicolson",
+    "dt": 0.0025,
+    "Nt": 800,
+    "t_final": 2.0,
+    "explicit_or_implicit": "implicit",
+    "order": 2,
+    "extra_parameters": {
+      "output_dt": 0.01
+    }
+  },
+  "_plan_evaluation": {
+    "plan_id": "plan_07_fem_quadratic_lagrange_crank_nicolson",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  "_llm_score": 100,
+  "_llm_score_rationale": "Crank-Nicolson with quadratic FEM offers improved accuracy and stability for this PDE. Pre-execution evaluation fully accepts this plan."
+}

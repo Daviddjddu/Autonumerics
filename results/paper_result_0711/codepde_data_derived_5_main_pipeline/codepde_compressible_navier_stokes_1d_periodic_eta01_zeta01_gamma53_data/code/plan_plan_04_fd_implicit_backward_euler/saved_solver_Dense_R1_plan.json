@@ -1,0 +1,45 @@
+{
+  "plan_id": "plan_04_fd_implicit_backward_euler",
+  "description": "Second-order finite difference with fully implicit backward Euler time stepping for stability with viscous terms",
+  "literature_reference": null,
+  "spatial_discretization": {
+    "scheme": "finite_difference",
+    "Nx": 128,
+    "Ny": null,
+    "Nz": null,
+    "order": 2,
+    "extra_parameters": {
+      "periodic": true,
+      "stencil": "central"
+    }
+  },
+  "time_stepping": {
+    "method": "Backward Euler",
+    "dt": 0.01,
+    "Nt": 100,
+    "t_final": 1.0,
+    "explicit_or_implicit": "implicit",
+    "order": 1,
+    "extra_parameters": {
+      "output_dt": 0.01,
+      "nonlinear_solver": "Newton",
+      "linear_solver": "BiCGSTAB"
+    }
+  },
+  "_plan_evaluation": {
+    "plan_id": "plan_04_fd_implicit_backward_euler",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  "_llm_score": 100,
+  "_llm_score_rationale": "Accepted in plan evaluation; fully implicit backward Euler is robust and stable for viscous terms, though only first-order accurate in time."
+}

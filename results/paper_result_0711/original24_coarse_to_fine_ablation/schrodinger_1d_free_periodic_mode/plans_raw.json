@@ -1,0 +1,314 @@
+[
+  {
+    "plan_id": "plan_01_fourier_spectral_crank_nicolson",
+    "description": "Fourier spectral spatial discretization with Crank-Nicolson implicit time stepping for unconditionally stable, second-order accurate solution of the linear Schrödinger equation with periodic BCs.",
+    "literature_reference": "Trefethen, L. N. (2000). Spectral Methods in MATLAB.",
+    "spatial_discretization": {
+      "scheme": "spectral",
+      "Nx": 128,
+      "Ny": null,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "basis": "Fourier",
+        "domain": [
+          0.0,
+          6.283185307179586
+        ]
+      }
+    },
+    "time_stepping": {
+      "method": "Crank-Nicolson",
+      "dt": 0.01,
+      "Nt": 100,
+      "t_final": 1.0,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "stability": "unconditionally stable for linear Schrödinger",
+        "notes": "Second-order accurate in time, suitable for linear dispersive PDEs"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_02_fourier_pseudospectral_runge_kutta4",
+    "description": "Fourier pseudospectral spatial discretization combined with classical explicit fourth-order Runge-Kutta time stepping for high accuracy on smooth periodic solutions.",
+    "literature_reference": "Trefethen, L. N. (2000). Spectral Methods in MATLAB.",
+    "spatial_discretization": {
+      "scheme": "spectral",
+      "Nx": 256,
+      "Ny": null,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "basis": "Fourier pseudospectral",
+        "domain": [
+          0.0,
+          6.283185307179586
+        ]
+      }
+    },
+    "time_stepping": {
+      "method": "RK4",
+      "dt": 0.001,
+      "Nt": 1000,
+      "t_final": 1.0,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {
+        "stability": "CFL limited by highest wavenumber; dt chosen conservatively",
+        "notes": "High order in time and space, suitable for smooth periodic problems"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_03_finite_difference_implicit_midpoint",
+    "description": "Second-order central finite difference spatial discretization with implicit midpoint time stepping (symplectic integrator) preserving unitary evolution for the Schrödinger equation with periodic BCs.",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 128,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_condition": "periodic",
+        "domain": [
+          0.0,
+          6.283185307179586
+        ]
+      }
+    },
+    "time_stepping": {
+      "method": "implicit midpoint",
+      "dt": 0.01,
+      "Nt": 100,
+      "t_final": 1.0,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "stability": "unconditionally stable, symplectic",
+        "notes": "Preserves norm and energy properties of linear Schrödinger"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_04_finite_difference_explicit_leapfrog",
+    "description": "Second-order central finite difference spatial discretization with explicit leapfrog time stepping, conditionally stable with CFL restriction, suitable for oscillatory Schrödinger dynamics with periodic BCs.",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 256,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_condition": "periodic",
+        "domain": [
+          0.0,
+          6.283185307179586
+        ]
+      }
+    },
+    "time_stepping": {
+      "method": "leapfrog",
+      "dt": 0.0005,
+      "Nt": 2000,
+      "t_final": 1.0,
+      "explicit_or_implicit": "explicit",
+      "order": 2,
+      "extra_parameters": {
+        "stability": "CFL limited; dt chosen for stability",
+        "notes": "Second-order accurate, time-reversible, suitable for wave-like PDEs"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_05_finite_element_crank_nicolson",
+    "description": "Continuous Galerkin finite element method (linear elements) for spatial discretization with Crank-Nicolson time stepping, suitable for periodic domain by mesh identification.",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 64,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "boundary_condition": "periodic via mesh identification",
+        "domain": [
+          0.0,
+          6.283185307179586
+        ]
+      }
+    },
+    "time_stepping": {
+      "method": "Crank-Nicolson",
+      "dt": 0.01,
+      "Nt": 100,
+      "t_final": 1.0,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "stability": "unconditionally stable",
+        "notes": "Suitable for linear Schrödinger, moderate spatial resolution"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_06_fourier_spectral_split_step",
+    "description": "Fourier spectral spatial discretization combined with a split-step (Strang splitting) method separating linear dispersion and potential (zero here) for efficient time stepping with periodic BCs.",
+    "literature_reference": "Trefethen, L. N. (2000). Spectral Methods in MATLAB.",
+    "spatial_discretization": {
+      "scheme": "spectral",
+      "Nx": 128,
+      "Ny": null,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "basis": "Fourier",
+        "domain": [
+          0.0,
+          6.283185307179586
+        ]
+      }
+    },
+    "time_stepping": {
+      "method": "split-step (Strang)",
+      "dt": 0.005,
+      "Nt": 200,
+      "t_final": 1.0,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 2,
+      "extra_parameters": {
+        "stability": "conditionally stable, dt chosen for accuracy",
+        "notes": "Efficient for linear Schrödinger with periodic BCs"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_07_finite_volume_upwind_runge_kutta",
+    "description": "Finite volume spatial discretization with periodic BCs and explicit third-order Runge-Kutta time stepping, adapted for dispersive PDE by central flux and high resolution.",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 128,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_condition": "periodic",
+        "domain": [
+          0.0,
+          6.283185307179586
+        ],
+        "flux_type": "central"
+      }
+    },
+    "time_stepping": {
+      "method": "RK3",
+      "dt": 0.001,
+      "Nt": 1000,
+      "t_final": 1.0,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "stability": "CFL limited, dt chosen conservatively",
+        "notes": "Finite volume less common for Schrödinger but possible with central flux"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_08_fourier_spectral_imex_euler",
+    "description": "Fourier spectral spatial discretization with IMEX Euler time stepping treating linear dispersion implicitly for stability and any nonlinear terms explicitly (none here), periodic BCs.",
+    "literature_reference": "Trefethen, L. N. (2000). Spectral Methods in MATLAB.",
+    "spatial_discretization": {
+      "scheme": "spectral",
+      "Nx": 128,
+      "Ny": null,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "basis": "Fourier",
+        "domain": [
+          0.0,
+          6.283185307179586
+        ]
+      }
+    },
+    "time_stepping": {
+      "method": "IMEX Euler",
+      "dt": 0.01,
+      "Nt": 100,
+      "t_final": 1.0,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 1,
+      "extra_parameters": {
+        "stability": "unconditionally stable for linear part",
+        "notes": "Low order but stable and simple"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_09_finite_difference_spectral_filter_runge_kutta",
+    "description": "Second-order finite difference spatial discretization with spectral filtering to reduce aliasing combined with explicit RK4 time stepping for smooth periodic solution.",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 256,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_condition": "periodic",
+        "domain": [
+          0.0,
+          6.283185307179586
+        ],
+        "spectral_filter": "exponential"
+      }
+    },
+    "time_stepping": {
+      "method": "RK4",
+      "dt": 0.001,
+      "Nt": 1000,
+      "t_final": 1.0,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {
+        "stability": "CFL limited, dt chosen conservatively",
+        "notes": "Spectral filtering reduces Gibbs and aliasing errors"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_10_finite_element_crank_nicolson_high_order",
+    "description": "High-order (cubic) continuous Galerkin finite element spatial discretization with Crank-Nicolson time stepping for improved accuracy on periodic domain.",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 32,
+      "Ny": null,
+      "Nz": null,
+      "order": 3,
+      "extra_parameters": {
+        "boundary_condition": "periodic via mesh identification",
+        "domain": [
+          0.0,
+          6.283185307179586
+        ]
+      }
+    },
+    "time_stepping": {
+      "method": "Crank-Nicolson",
+      "dt": 0.01,
+      "Nt": 100,
+      "t_final": 1.0,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "stability": "unconditionally stable",
+        "notes": "Higher spatial order improves accuracy with fewer elements"
+      }
+    }
+  }
+]

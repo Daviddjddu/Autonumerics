@@ -1,0 +1,26 @@
+{
+  "best_plan_id": "plan_04_fv_godunov_rk2_lowres",
+  "reasoning": "All plans use appropriate finite volume methods and outflow boundary conditions, suitable for the 1D scalar conservation law with nonconvex flux. All time steps are within typical explicit CFL limits for such problems. Among the evaluated plans, plan_04_fv_godunov_rk2_lowres achieves the lowest residual_l2 (0.1328) and lowest relative_residual (0.1619), indicating the most accurate solution among the candidates. Its runtime (0.31s) is also very fast, making it both the most accurate and efficient. Although it uses a lower spatial resolution and lower-order time stepping than some other plans, the metrics show it outperforms higher-order, higher-resolution plans in this case. Thus, plan_04 is ranked highest. Plan_01_fv_upwind_rk3 is next best, with the second lowest residuals and a very fast runtime, but not as accurate as plan_04. The other plans have higher residuals and/or much longer runtimes.",
+  "ranking": [
+    {
+      "plan_id": "plan_04_fv_godunov_rk2_lowres",
+      "rank": 1
+    },
+    {
+      "plan_id": "plan_01_fv_upwind_rk3",
+      "rank": 2
+    },
+    {
+      "plan_id": "plan_05_fv_upwind_lax_friedrichs",
+      "rank": 3
+    },
+    {
+      "plan_id": "plan_02_fv_godunov_tvd_muscl",
+      "rank": 4
+    },
+    {
+      "plan_id": "plan_03_fv_weno5_explicit_rk3",
+      "rank": 5
+    }
+  ]
+}

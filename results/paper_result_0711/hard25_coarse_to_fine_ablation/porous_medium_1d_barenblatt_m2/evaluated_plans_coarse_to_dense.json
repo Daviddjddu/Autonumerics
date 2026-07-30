@@ -1,0 +1,328 @@
+[
+  {
+    "plan_id": "plan_fd_be_200",
+    "plan": {
+      "plan_id": "plan_fd_be_200",
+      "description": "Finite difference spatial discretization with backward Euler implicit time stepping, high resolution",
+      "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 200,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "grid_spacing": 0.04,
+          "boundary_conditions": "homogeneous Dirichlet"
+        }
+      },
+      "time_stepping": {
+        "method": "Backward Euler",
+        "dt": 0.005,
+        "Nt": 400,
+        "t_final": 3.0,
+        "explicit_or_implicit": "implicit",
+        "order": 1,
+        "extra_parameters": {
+          "stability_notes": "Unconditionally stable, suitable for nonlinear diffusion"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_be_200",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 98,
+      "_llm_score_rationale": "Backward Euler is robust and unconditionally stable for nonlinear diffusion. High spatial resolution (Nx=200) improves accuracy, though time stepping is only first order. Computational cost is higher but justified by accuracy gain."
+    },
+    "branch_name": "coarse_to_dense",
+    "error": "Solver failed after 1 attempts in Coarse_R2.\nFailure: Stability Error: Numerical instability detected during solver execution: underflow encountered in square; underflow encountered in square; underflow encountered in square\nHint: Reduce time step (dt) or check CFL.",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": false,
+    "dense_evaluation_passed": false,
+    "last_failed_phase": "coarse",
+    "coarse_failure_rounds": 2,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 0,
+    "execution_stage_runtime_s": 0.16814422607421875
+  },
+  {
+    "plan_id": "plan_fd_cn_100",
+    "plan": {
+      "plan_id": "plan_fd_cn_100",
+      "description": "Finite difference spatial discretization with Crank-Nicolson implicit time stepping, medium resolution",
+      "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 100,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "grid_spacing": 0.08,
+          "boundary_conditions": "homogeneous Dirichlet"
+        }
+      },
+      "time_stepping": {
+        "method": "Crank-Nicolson",
+        "dt": 0.01,
+        "Nt": 200,
+        "t_final": 3.0,
+        "explicit_or_implicit": "implicit",
+        "order": 2,
+        "extra_parameters": {
+          "stability_notes": "Unconditionally stable for linear diffusion; nonlinear iteration required for (u^2)_xx term"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_cn_100",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 97,
+      "_llm_score_rationale": "Crank-Nicolson is unconditionally stable and second-order accurate, well-suited for nonlinear diffusion. Medium spatial resolution (Nx=100) is adequate, and implicitness ensures robustness. Nonlinear iteration is required but standard. Efficiency is good."
+    },
+    "branch_name": "coarse_to_dense",
+    "error": "Solver failed after 1 attempts in Coarse_R2.\nFailure: Stability Error: Numerical instability detected during solver execution: overflow encountered in square; invalid value encountered in subtract; invalid value encountered in add\nHint: Reduce time step (dt) or check CFL.",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": false,
+    "last_failed_phase": "coarse",
+    "coarse_failure_rounds": 1,
+    "dense_failure_rounds": 1,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 0,
+    "execution_stage_runtime_s": 23.985363960266113
+  },
+  {
+    "plan_id": "plan_fd_imex_rk2_100",
+    "plan": {
+      "plan_id": "plan_fd_imex_rk2_100",
+      "description": "Finite difference spatial discretization with IMEX 2nd order Runge-Kutta time stepping, medium resolution",
+      "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 100,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "grid_spacing": 0.08,
+          "boundary_conditions": "homogeneous Dirichlet"
+        }
+      },
+      "time_stepping": {
+        "method": "IMEX RK2",
+        "dt": 0.01,
+        "Nt": 200,
+        "t_final": 3.0,
+        "explicit_or_implicit": "semi-implicit",
+        "order": 2,
+        "extra_parameters": {
+          "stability_notes": "Second order IMEX RK balances stability and accuracy for nonlinear diffusion"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_imex_rk2_100",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 95,
+      "_llm_score_rationale": "IMEX RK2 balances stability and second-order accuracy for nonlinear diffusion. Medium resolution is adequate, and semi-implicitness improves efficiency over fully explicit methods. Well-suited for this problem."
+    },
+    "branch_name": "coarse_to_dense",
+    "error": "Solver failed after 1 attempts in Coarse_R2.\nFailure: Stability Error: Numerical instability detected during solver execution: overflow encountered in square; invalid value encountered in subtract; invalid value encountered in add\nHint: Reduce time step (dt) or check CFL.",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": false,
+    "dense_evaluation_passed": false,
+    "last_failed_phase": "coarse",
+    "coarse_failure_rounds": 2,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 0,
+    "execution_stage_runtime_s": 0.004288911819458008
+  },
+  {
+    "plan_id": "plan_fd_imex_100",
+    "plan": {
+      "plan_id": "plan_fd_imex_100",
+      "description": "Finite difference spatial discretization with IMEX time stepping: implicit for diffusion term, explicit for nonlinear terms",
+      "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 100,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "grid_spacing": 0.08,
+          "boundary_conditions": "homogeneous Dirichlet"
+        }
+      },
+      "time_stepping": {
+        "method": "IMEX Euler",
+        "dt": 0.01,
+        "Nt": 200,
+        "t_final": 3.0,
+        "explicit_or_implicit": "semi-implicit",
+        "order": 1,
+        "extra_parameters": {
+          "stability_notes": "Implicit treatment of diffusion stabilizes stiff terms; explicit nonlinear terms handled with stability-limited dt"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_imex_100",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 93,
+      "_llm_score_rationale": "IMEX Euler offers stability for stiff diffusion while treating nonlinear terms explicitly. Medium resolution and first-order time accuracy are reasonable, but higher-order IMEX would be preferable. Efficient and robust for moderate accuracy needs."
+    },
+    "branch_name": "coarse_to_dense",
+    "metrics": {
+      "branch_name": "coarse_to_dense",
+      "runtime_s": 25.535429000854492,
+      "l2_error": 0.399914116423407,
+      "max_error": 0.17794502062825304,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 3,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 3,
+    "execution_stage_runtime_s": 25.535429000854492
+  },
+  {
+    "plan_id": "plan_fd_cn_50_high_order",
+    "plan": {
+      "plan_id": "plan_fd_cn_50_high_order",
+      "description": "Finite difference spatial discretization with 4th order central differences and Crank-Nicolson time stepping, low resolution",
+      "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 50,
+        "Ny": null,
+        "Nz": null,
+        "order": 4,
+        "extra_parameters": {
+          "grid_spacing": 0.16,
+          "boundary_conditions": "homogeneous Dirichlet"
+        }
+      },
+      "time_stepping": {
+        "method": "Crank-Nicolson",
+        "dt": 0.02,
+        "Nt": 100,
+        "t_final": 3.0,
+        "explicit_or_implicit": "implicit",
+        "order": 2,
+        "extra_parameters": {
+          "stability_notes": "Higher spatial order improves accuracy; implicit time stepping ensures stability"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_cn_50_high_order",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 90,
+      "_llm_score_rationale": "Fourth-order spatial accuracy compensates for low resolution (Nx=50), and Crank-Nicolson ensures stability. However, coarse grid may still limit solution quality for sharp Barenblatt fronts. Efficient but less accurate than higher-resolution plans."
+    },
+    "branch_name": "coarse_to_dense",
+    "metrics": {
+      "branch_name": "coarse_to_dense",
+      "runtime_s": 27.398970127105713,
+      "l2_error": 0.003166654012567307,
+      "max_error": 0.0027036661376562895,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 3,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 3,
+    "execution_stage_runtime_s": 27.398970127105713
+  }
+]

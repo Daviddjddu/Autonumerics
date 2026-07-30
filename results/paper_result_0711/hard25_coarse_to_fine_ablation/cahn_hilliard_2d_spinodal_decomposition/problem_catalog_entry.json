@@ -1,0 +1,15 @@
+{
+  "id": "cahn_hilliard_2d_spinodal_decomposition",
+  "family": "cahn_hilliard",
+  "dimension": 2,
+  "order": 4,
+  "time_dependent": true,
+  "linear": false,
+  "stiff": true,
+  "description": "Solve the 2D Cahn-Hilliard equation u_t = Delta(-eps^2*Delta u + u^3 - u)\non [0,1]x[0,1], t in [0,0.05].\nTake eps = 0.02 and use periodic boundary conditions.\nInitial condition: u(x,y,0) = 0.05*cos(2*pi*x)*cos(2*pi*y) + 0.01*cos(6*pi*x)*cos(4*pi*y).\nNo analytic solution is assumed.",
+  "targets": [
+    "fourth order",
+    "stiffness",
+    "computation saving"
+  ]
+}

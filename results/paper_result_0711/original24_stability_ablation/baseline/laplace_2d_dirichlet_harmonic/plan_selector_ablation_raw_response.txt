@@ -1,0 +1,11 @@
+{
+  "best_plan_id": "plan_fd_highorder_100x100",
+  "reasoning": "All plans use appropriate discretizations and boundary conditions for the 2D Laplace equation with Dirichlet BCs. Analytic error metrics are available (l2_error, max_error). The plan_fd_highorder_100x100 achieves the lowest l2_error (2.53e-6) and max_error (1.44e-6), which are significantly better than all other plans. Although its runtime (49.04s) is higher than the next most accurate plan (plan_fd_loworder_50x50, l2_error 1.92e-4, runtime 14.03s), the accuracy improvement is orders of magnitude and justifies the additional computational cost. No plan violates stability or accuracy principles. Therefore, plan_fd_highorder_100x100 is the best choice, with other plans ranked by l2_error.",
+  "ranking": [
+    {"plan_id": "plan_fd_highorder_100x100", "rank": 1},
+    {"plan_id": "plan_fd_loworder_50x50", "rank": 2},
+    {"plan_id": "plan_fem_quadratic_40x40", "rank": 3},
+    {"plan_id": "plan_fem_linear_20x20", "rank": 4},
+    {"plan_id": "plan_fd_spectral_like_128x128", "rank": 5}
+  ]
+}

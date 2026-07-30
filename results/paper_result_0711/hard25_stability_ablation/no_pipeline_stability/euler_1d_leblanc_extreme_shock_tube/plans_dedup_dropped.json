@@ -1,0 +1,24 @@
+[
+  {
+    "plan_id": "plan_4_fvm_lax_friedrichs_explicit",
+    "duplicate_of": "plan_1_fvm_rusanov_explicit",
+    "signature": [
+      "finite volume",
+      1,
+      "forward Euler",
+      "explicit",
+      1
+    ]
+  },
+  {
+    "plan_id": "plan_9_fvm_ausm_plus_rk3",
+    "duplicate_of": "plan_2_fvm_hllc_rk3",
+    "signature": [
+      "finite volume",
+      2,
+      "SSP-RK3",
+      "explicit",
+      3
+    ]
+  }
+]

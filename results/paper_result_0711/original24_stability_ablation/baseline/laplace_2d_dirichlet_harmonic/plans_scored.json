@@ -1,0 +1,37 @@
+[
+  {
+    "plan_id": "plan_fd_loworder_50x50",
+    "score": 100,
+    "rationale": "Standard 5-point finite difference discretization on a 50x50 grid is robust, stable, and efficient for 2D Laplace with Dirichlet BCs. Pre-execution evaluation found no issues."
+  },
+  {
+    "plan_id": "plan_fd_highorder_100x100",
+    "score": 100,
+    "rationale": "Higher-order 9-point stencil with a 100x100 grid offers improved accuracy while maintaining stability and efficiency. Pre-execution evaluation found no issues."
+  },
+  {
+    "plan_id": "plan_fem_linear_20x20",
+    "score": 93.8,
+    "rationale": "Linear FEM on a 20x20 grid is stable and efficient but may lack sufficient resolution for high accuracy in 2D; flagged in pre-execution evaluation."
+  },
+  {
+    "plan_id": "plan_fem_quadratic_40x40",
+    "score": 98.8,
+    "rationale": "Quadratic FEM on a 40x40 grid provides high accuracy and stability for the Laplace problem at moderate computational cost. Pre-execution evaluation found no major issues."
+  },
+  {
+    "plan_id": "plan_fem_hp_refinement_20x20",
+    "score": 93.8,
+    "rationale": "hp-FEM with adaptive polynomial order up to 3 on a 20x20 grid is stable and potentially accurate, but the coarse mesh may limit resolution; flagged in pre-execution evaluation."
+  },
+  {
+    "plan_id": "plan_fd_spectral_like_128x128",
+    "score": 100,
+    "rationale": "High-order compact finite difference on a 128x128 grid yields spectral-like accuracy, excellent stability, and is well-suited for this elliptic PDE. Pre-execution evaluation found no issues."
+  },
+  {
+    "plan_id": "plan_fem_spectral_element_16x16",
+    "score": 93.8,
+    "rationale": "Spectral element FEM with high-order polynomials on a 16x16 grid is stable and accurate per element, but the coarse mesh may limit global resolution; flagged in pre-execution evaluation."
+  }
+]

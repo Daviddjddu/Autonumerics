@@ -1,0 +1,261 @@
+[
+  {
+    "plan_id": "fd_13pt_biharmonic_dirichlet",
+    "description": "Finite difference 13-point stencil for biharmonic operator with clamped Dirichlet BCs",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 64,
+      "Ny": 64,
+      "Nz": null,
+      "order": 4,
+      "extra_parameters": {
+        "stencil": "13-point biharmonic",
+        "boundary_condition_implementation": "ghost points enforcing u=0 and du/dn=0"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "fem_lagrange_quad_order2",
+    "description": "Finite element method with quadratic Lagrange elements for biharmonic equation with clamped BCs",
+    "literature_reference": "Brenner & Scott (2008), The Mathematical Theory of Finite Element Methods",
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 32,
+      "Ny": 32,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "element_type": "Lagrange quadratic",
+        "mesh_type": "structured quadrilateral",
+        "boundary_condition_implementation": "strong enforcement of u=0 and du/dn=0"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "spectral_chebyshev_collocation",
+    "description": "Spectral method using Chebyshev collocation points with tau method for clamped BCs",
+    "literature_reference": "Trefethen (2000), Spectral Methods in MATLAB",
+    "spatial_discretization": {
+      "scheme": "spectral",
+      "Nx": 40,
+      "Ny": 40,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "basis": "Chebyshev polynomials",
+        "boundary_condition_implementation": "tau method enforcing u=0 and du/dn=0"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "mixed_fem_c0_ipdg",
+    "description": "Mixed finite element method with C0 interior penalty DG for biharmonic with clamped BCs",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 24,
+      "Ny": 24,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "method_variant": "C0 interior penalty discontinuous Galerkin",
+        "mesh_type": "triangular unstructured",
+        "boundary_condition_implementation": "weak enforcement via penalty terms"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "fd_9pt_laplacian_squared",
+    "description": "Finite difference 9-point stencil for Laplacian squared operator with strong Dirichlet BCs",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 128,
+      "Ny": 128,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "stencil": "9-point Laplacian squared",
+        "boundary_condition_implementation": "ghost points for u=0 and du/dn=0"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "imex_fem_biharmonic",
+    "description": "IMEX approach treating biharmonic operator implicitly and source term explicitly with FEM",
+    "literature_reference": "Ascher, Ruuth, and Wetton (1995), IMEX time stepping",
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 40,
+      "Ny": 40,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "element_type": "Lagrange quadratic",
+        "mesh_type": "structured quadrilateral",
+        "boundary_condition_implementation": "strong enforcement"
+      }
+    },
+    "time_stepping": {
+      "method": "IMEX backward Euler / explicit",
+      "dt": 0.01,
+      "Nt": 100,
+      "t_final": 1.0,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 1,
+      "extra_parameters": {
+        "notes": "Though problem steady, IMEX used for pseudo-time stepping to steady state"
+      }
+    }
+  },
+  {
+    "plan_id": "semi_implicit_fd_biharmonic",
+    "description": "Semi-implicit finite difference scheme with implicit biharmonic operator and explicit source",
+    "literature_reference": "Hundsdorfer and Verwer (2003), semi-implicit splitting methods",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 50,
+      "Ny": 50,
+      "Nz": null,
+      "order": 4,
+      "extra_parameters": {
+        "stencil": "13-point biharmonic",
+        "boundary_condition_implementation": "ghost points"
+      }
+    },
+    "time_stepping": {
+      "method": "semi-implicit Euler",
+      "dt": 0.02,
+      "Nt": 50,
+      "t_final": 1.0,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 1,
+      "extra_parameters": {
+        "notes": "Pseudo-time stepping to steady state"
+      }
+    }
+  },
+  {
+    "plan_id": "spectral_fem_hybrid",
+    "description": "Hybrid spectral-fem approach: spectral in x, quadratic FEM in y for biharmonic",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "hybrid",
+      "Nx": 32,
+      "Ny": 32,
+      "Nz": null,
+      "order": 3,
+      "extra_parameters": {
+        "x_direction": "Chebyshev spectral",
+        "y_direction": "quadratic FEM",
+        "boundary_condition_implementation": "strong enforcement in FEM, tau method spectral"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "mixed_fem_c1_elements",
+    "description": "Finite element method using C1 continuous Hermite elements for biharmonic with clamped BCs",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 20,
+      "Ny": 20,
+      "Nz": null,
+      "order": 3,
+      "extra_parameters": {
+        "element_type": "Hermite cubic (C1 continuous)",
+        "mesh_type": "structured quadrilateral",
+        "boundary_condition_implementation": "strong enforcement of u=0 and du/dn=0"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "fd_compact_scheme_biharmonic",
+    "description": "Compact finite difference scheme for biharmonic operator with clamped BCs",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 80,
+      "Ny": 80,
+      "Nz": null,
+      "order": 6,
+      "extra_parameters": {
+        "stencil": "compact 6th order",
+        "boundary_condition_implementation": "ghost points enforcing u=0 and du/dn=0"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  }
+]

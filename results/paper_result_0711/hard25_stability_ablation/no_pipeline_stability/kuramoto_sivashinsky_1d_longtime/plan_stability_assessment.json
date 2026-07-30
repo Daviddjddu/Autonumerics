@@ -1,0 +1,108 @@
+[
+  {
+    "plan_id": "plan_01_spectral_ETDRK4",
+    "stability_score": 72.0,
+    "stability_label": "moderate_risk",
+    "strengths": [
+      "Periodic boundary conditions are compatible with spectral discretization."
+    ],
+    "issues": [
+      "Explicit stepping for a high-order operator is vulnerable to severe timestep restrictions."
+    ]
+  },
+  {
+    "plan_id": "plan_02_finite_difference_4th_order_RK4",
+    "stability_score": 72.0,
+    "stability_label": "moderate_risk",
+    "strengths": [
+      "No major structural incompatibility was detected by the pre-execution evaluator."
+    ],
+    "issues": [
+      "Explicit stepping for a high-order operator is vulnerable to severe timestep restrictions."
+    ]
+  },
+  {
+    "plan_id": "plan_03_pseudospectral_Crank_Nicolson_AB2",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "Periodic boundary conditions are compatible with spectral discretization."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "plan_04_finite_volume_upwind_RK3",
+    "stability_score": 42.0,
+    "stability_label": "high_risk",
+    "strengths": [
+      "No major structural incompatibility was detected by the pre-execution evaluator."
+    ],
+    "issues": [
+      "Explicit time stepping for diffusion-like dynamics is stability-restrictive.",
+      "Explicit stepping for a high-order operator is vulnerable to severe timestep restrictions."
+    ]
+  },
+  {
+    "plan_id": "plan_05_spectral_deferred_correction",
+    "stability_score": 72.0,
+    "stability_label": "moderate_risk",
+    "strengths": [
+      "Periodic boundary conditions are compatible with spectral discretization."
+    ],
+    "issues": [
+      "Explicit stepping for a high-order operator is vulnerable to severe timestep restrictions."
+    ]
+  },
+  {
+    "plan_id": "plan_06_finite_difference_2nd_order_IMEX",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "No major structural incompatibility was detected by the pre-execution evaluator."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "plan_07_chebyshev_collocation_BDF2",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "Periodic boundary conditions are compatible with spectral discretization."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "plan_08_discontinuous_galerkin_RKDG",
+    "stability_score": 72.0,
+    "stability_label": "moderate_risk",
+    "strengths": [
+      "No major structural incompatibility was detected by the pre-execution evaluator."
+    ],
+    "issues": [
+      "Explicit stepping for a high-order operator is vulnerable to severe timestep restrictions."
+    ]
+  },
+  {
+    "plan_id": "plan_09_pseudospectral_ETD_RK3",
+    "stability_score": 72.0,
+    "stability_label": "moderate_risk",
+    "strengths": [
+      "Periodic boundary conditions are compatible with spectral discretization."
+    ],
+    "issues": [
+      "Explicit stepping for a high-order operator is vulnerable to severe timestep restrictions."
+    ]
+  },
+  {
+    "plan_id": "plan_10_finite_difference_6th_order_RKF45_adaptive",
+    "stability_score": 52.0,
+    "stability_label": "high_risk",
+    "strengths": [
+      "No major structural incompatibility was detected by the pre-execution evaluator."
+    ],
+    "issues": [
+      "Explicit stepping for a high-order operator is vulnerable to severe timestep restrictions.",
+      "Timestep dt is missing."
+    ]
+  }
+]

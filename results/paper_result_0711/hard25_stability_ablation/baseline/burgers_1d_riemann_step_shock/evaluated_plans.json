@@ -1,0 +1,336 @@
+[
+  {
+    "plan_id": "plan_01_fv_first_order_upwind",
+    "plan": {
+      "plan_id": "plan_01_fv_first_order_upwind",
+      "description": "First-order finite volume upwind scheme with explicit Euler time stepping for robustness and simplicity.",
+      "literature_reference": "LeVeque (2002), finite-volume and upwind ideas for transport.",
+      "spatial_discretization": {
+        "scheme": "finite_volume",
+        "Nx": 200,
+        "Ny": null,
+        "Nz": null,
+        "order": 1,
+        "extra_parameters": {
+          "reconstruction": "piecewise_constant",
+          "flux": "upwind"
+        }
+      },
+      "time_stepping": {
+        "method": "explicit_euler",
+        "dt": 0.0025,
+        "Nt": 240,
+        "t_final": 0.6,
+        "explicit_or_implicit": "explicit",
+        "order": 1,
+        "extra_parameters": {
+          "cfl": 0.9,
+          "output_dt": 0.01
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_01_fv_first_order_upwind",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "The spatial discretization is compatible with transport/shock-capturing needs.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {
+          "transport_cfl_dt_a_over_dx": 0.25
+        }
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Accepted by the pre-execution evaluator with perfect scores; the first-order upwind finite volume method is robust and stable for shocks, though low order limits accuracy."
+    },
+    "error": "Solver failed after 1 attempts in Coarse_R2.\nFailure: Stability Error: Numerical instability detected during solver execution: underflow encountered in square; underflow encountered in square; underflow encountered in multiply\nHint: Reduce time step (dt) or check CFL.",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": false,
+    "dense_evaluation_passed": false,
+    "last_failed_phase": "coarse",
+    "coarse_failure_rounds": 2,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 0,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 20.932169914245605
+  },
+  {
+    "plan_id": "plan_03_fv_tvd_muscl_rk3",
+    "plan": {
+      "plan_id": "plan_03_fv_tvd_muscl_rk3",
+      "description": "Second-order finite volume MUSCL scheme with minmod limiter and third-order SSP Runge-Kutta time stepping for improved accuracy and shock resolution.",
+      "literature_reference": "LeVeque (2002), Godunov/TVD finite-volume schemes.",
+      "spatial_discretization": {
+        "scheme": "finite_volume",
+        "Nx": 400,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "reconstruction": "MUSCL",
+          "limiter": "minmod",
+          "flux": "roe_approximate_riemann"
+        }
+      },
+      "time_stepping": {
+        "method": "ssp_runge_kutta_3",
+        "dt": 0.00125,
+        "Nt": 480,
+        "t_final": 0.6,
+        "explicit_or_implicit": "explicit",
+        "order": 3,
+        "extra_parameters": {
+          "cfl": 0.9,
+          "output_dt": 0.01
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_03_fv_tvd_muscl_rk3",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "The spatial discretization is compatible with transport/shock-capturing needs.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {
+          "transport_cfl_dt_a_over_dx": 0.25
+        }
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Accepted with perfect scores; second-order TVD MUSCL with RK3 is highly suitable for Burgers shocks, balancing accuracy, stability, and efficiency."
+    },
+    "error": "Solver failed after 1 attempts in Coarse_R2.\nFailure: Shape/Index Error: Solver execution failed with runtime error: operands could not be broadcast together with shapes (100,) (98,) \nHint: Rebuild coarse-grid array sizes and boundary indexing carefully.",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": false,
+    "dense_evaluation_passed": false,
+    "last_failed_phase": "coarse",
+    "coarse_failure_rounds": 2,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 0,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 21.301072120666504
+  },
+  {
+    "plan_id": "plan_04_fv_weno5_rk3",
+    "plan": {
+      "plan_id": "plan_04_fv_weno5_rk3",
+      "description": "Fifth-order finite volume WENO spatial discretization with third-order SSP Runge-Kutta time stepping for high-order shock capturing.",
+      "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+      "spatial_discretization": {
+        "scheme": "finite_volume",
+        "Nx": 400,
+        "Ny": null,
+        "Nz": null,
+        "order": 5,
+        "extra_parameters": {
+          "reconstruction": "WENO5",
+          "flux": "roe_approximate_riemann"
+        }
+      },
+      "time_stepping": {
+        "method": "ssp_runge_kutta_3",
+        "dt": 0.001,
+        "Nt": 600,
+        "t_final": 0.6,
+        "explicit_or_implicit": "explicit",
+        "order": 3,
+        "extra_parameters": {
+          "cfl": 0.6,
+          "output_dt": 0.01
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_04_fv_weno5_rk3",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "The spatial discretization is compatible with transport/shock-capturing needs.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {
+          "transport_cfl_dt_a_over_dx": 0.2
+        }
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Accepted with perfect scores; WENO5 with RK3 is state-of-the-art for shock capturing, offering high accuracy and stability for this transport-dominated PDE."
+    },
+    "error": "Solver failed after 1 attempts in Coarse_R2.\nFailure: Traceback (most recent call last):\n  File \"./runner_single_prob.py\", line 1135, in run_generated_solver\n    result = env[\"solve_pde\"](solver_pde_spec, plan)\n  File \"<string>\", line 213, in solve_pde\n  File \"<string>\", line 159, in spatial_rhs\n  File \"<string>\", line 105, in numerical_flux\nIndexError: index 104 is out of bounds for axis 0 with size 104\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"./runner_single_prob.py\", line 1237, in run_with_critic\n    result = run_generated_solver(code, pde_spec, plan)\n  File \"./runner_single_prob.py\", line 1137, in run_generated_solver\n    raise RuntimeError(f\"Solver execution failed with runtime error: {e}\") from e\nRuntimeError: Solver execution failed with runtime error: index 104 is out of bounds for axis 0 with size 104\n",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": false,
+    "dense_evaluation_passed": false,
+    "last_failed_phase": "coarse",
+    "coarse_failure_rounds": 2,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 0,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 32.267269134521484
+  },
+  {
+    "plan_id": "plan_08_fv_tvd_rusanov_rk2",
+    "plan": {
+      "plan_id": "plan_08_fv_tvd_rusanov_rk2",
+      "description": "Second-order finite volume TVD scheme with Rusanov flux and second-order SSP Runge-Kutta time stepping for a balance of accuracy and efficiency.",
+      "literature_reference": "LeVeque (2002), Godunov/TVD finite-volume schemes.",
+      "spatial_discretization": {
+        "scheme": "finite_volume",
+        "Nx": 250,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "reconstruction": "MUSCL",
+          "limiter": "superbee",
+          "flux": "rusanov"
+        }
+      },
+      "time_stepping": {
+        "method": "ssp_runge_kutta_2",
+        "dt": 0.002,
+        "Nt": 300,
+        "t_final": 0.6,
+        "explicit_or_implicit": "explicit",
+        "order": 2,
+        "extra_parameters": {
+          "cfl": 0.9,
+          "output_dt": 0.01
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_08_fv_tvd_rusanov_rk2",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "The spatial discretization is compatible with transport/shock-capturing needs.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {
+          "transport_cfl_dt_a_over_dx": 0.25
+        }
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Accepted with perfect scores; TVD finite volume with Rusanov flux and RK2 is well-suited for shock capturing in Burgers, balancing accuracy and efficiency."
+    },
+    "metrics": {
+      "runtime_s": 11.203262090682983,
+      "l2_error": 0.04133153607755956,
+      "max_error": 0.5247727990785445,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 1,
+      "restart_round": 2,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "analytic_error_note": null,
+      "explicit_l2_required": true,
+      "quality_metric_valid": true,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/hard25_l2_check_2026-07-11/burgers_stability/ablation_2026-07-11_17-48-29/baseline/run_burgers_1d_riemann_step_shock_2026-07-11_17-50-46/code/plan_plan_08_fv_tvd_rusanov_rk2/code_Dense_R2_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 1,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 23.978900909423828
+  },
+  {
+    "plan_id": "plan_09_fv_eno3_rk3",
+    "plan": {
+      "plan_id": "plan_09_fv_eno3_rk3",
+      "description": "Third-order finite volume ENO scheme with third-order SSP Runge-Kutta time stepping for non-oscillatory high-order shock capturing.",
+      "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+      "spatial_discretization": {
+        "scheme": "finite_volume",
+        "Nx": 350,
+        "Ny": null,
+        "Nz": null,
+        "order": 3,
+        "extra_parameters": {
+          "reconstruction": "ENO3",
+          "flux": "roe_approximate_riemann"
+        }
+      },
+      "time_stepping": {
+        "method": "ssp_runge_kutta_3",
+        "dt": 0.0012,
+        "Nt": 500,
+        "t_final": 0.6,
+        "explicit_or_implicit": "explicit",
+        "order": 3,
+        "extra_parameters": {
+          "cfl": 0.9,
+          "output_dt": 0.01
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_09_fv_eno3_rk3",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "The spatial discretization is compatible with transport/shock-capturing needs.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {
+          "transport_cfl_dt_a_over_dx": 0.21
+        }
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Accepted with perfect scores; ENO3 with RK3 is a high-quality, non-oscillatory method for shocks, providing strong accuracy and stability."
+    },
+    "error": "Solver failed after 1 attempts in Coarse_R2.\nFailure: Stability Error: Numerical instability detected during solver execution: underflow encountered in square; underflow encountered in square; underflow encountered in multiply\nHint: Reduce time step (dt) or check CFL.",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": false,
+    "dense_evaluation_passed": false,
+    "last_failed_phase": "coarse",
+    "coarse_failure_rounds": 2,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 0,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 25.89005208015442
+  }
+]

@@ -1,0 +1,281 @@
+[
+  {
+    "plan_id": "plan_01_fast_marching_2d",
+    "plan": {
+      "plan_id": "plan_01_fast_marching_2d",
+      "description": "Use the Fast Marching Method on a uniform Cartesian grid to solve the static Eikonal equation with the obstacle represented by removing grid points inside the disk. Dirichlet seed is set at the nearest grid node to (0.1,0.1). State-constraint boundaries are enforced by disallowing updates inside the obstacle and outside the domain.",
+      "literature_reference": "Sethian, J.A. (1996). A Fast Marching Level Set Method for Monotonically Advancing Fronts. Proceedings of the National Academy of Sciences.",
+      "spatial_discretization": {
+        "scheme": "Cartesian grid with upwind finite differences",
+        "Nx": 200,
+        "Ny": 200,
+        "Nz": null,
+        "order": 1,
+        "extra_parameters": {
+          "grid_spacing": 0.005,
+          "obstacle_mask": "exclude points inside disk B((0.5,0.5),0.15)"
+        }
+      },
+      "time_stepping": {
+        "method": null,
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": null,
+        "order": null,
+        "extra_parameters": {}
+      },
+      "_llm_score": 95,
+      "_llm_score_rationale": "The Fast Marching Method is highly efficient and accurate for static Eikonal equations on Cartesian grids, especially with obstacles handled via masking. Implementation is straightforward, and the method is well-suited for this problem."
+    },
+    "metrics": {
+      "runtime_s": 26.90945792198181,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 0.01961755121094666,
+      "relative_residual": 0.028062286742221807,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "final_code_path": "corrected_results/ablation_study_hard25/stability/ablation_2026-07-09_23-20-50/no_pipeline_stability/run_eikonal_2d_point_source_obstacle_2026-07-10_02-46-38/code/plan_plan_01_fast_marching_2d/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1
+  },
+  {
+    "plan_id": "plan_05_level_set_fast_marching",
+    "plan": {
+      "plan_id": "plan_05_level_set_fast_marching",
+      "description": "Represent the obstacle implicitly via a level set function on a uniform Cartesian grid and solve the Eikonal equation using the Fast Marching Method with first-order upwind differences. Dirichlet seed is set at the closest grid node to (0.1,0.1). State-constraint boundaries are enforced by masking the obstacle region defined by the level set.",
+      "literature_reference": "Sethian, J.A. (1999). Level Set Methods and Fast Marching Methods.",
+      "spatial_discretization": {
+        "scheme": "Cartesian grid with first-order upwind finite differences",
+        "Nx": 250,
+        "Ny": 250,
+        "Nz": null,
+        "order": 1,
+        "extra_parameters": {
+          "level_set_representation": "signed distance function for obstacle",
+          "grid_spacing": 0.004
+        }
+      },
+      "time_stepping": {
+        "method": null,
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": null,
+        "order": null,
+        "extra_parameters": {}
+      },
+      "_llm_score": 94,
+      "_llm_score_rationale": "Using a level set to represent the obstacle with Fast Marching is robust and accurate, especially for curved boundaries. Slightly more setup than direct masking, but very suitable for this problem."
+    },
+    "metrics": {
+      "runtime_s": 24.736188173294067,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 0.004368769685245219,
+      "relative_residual": 0.006272340284797319,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "final_code_path": "corrected_results/ablation_study_hard25/stability/ablation_2026-07-09_23-20-50/no_pipeline_stability/run_eikonal_2d_point_source_obstacle_2026-07-10_02-46-38/code/plan_plan_05_level_set_fast_marching/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1
+  },
+  {
+    "plan_id": "plan_02_fast_sweeping_2d",
+    "plan": {
+      "plan_id": "plan_02_fast_sweeping_2d",
+      "description": "Apply the Fast Sweeping Method on a uniform Cartesian grid with second-order upwind finite differences. The obstacle is represented by masking grid points inside the disk. Dirichlet seed is fixed at the nearest grid node to (0.1,0.1). State-constraint boundaries are enforced by preventing updates inside the obstacle and outside the domain.",
+      "literature_reference": "Zhao, H. (2005). A Fast Sweeping Method for Eikonal Equations. Mathematics of Computation.",
+      "spatial_discretization": {
+        "scheme": "Cartesian grid with second-order upwind finite differences",
+        "Nx": 150,
+        "Ny": 150,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "grid_spacing": 0.0067,
+          "obstacle_mask": "exclude points inside disk B((0.5,0.5),0.15)"
+        }
+      },
+      "time_stepping": {
+        "method": null,
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": null,
+        "order": null,
+        "extra_parameters": {}
+      },
+      "_llm_score": 90,
+      "_llm_score_rationale": "Fast Sweeping is also efficient and can achieve higher accuracy with second-order upwinding, but may converge more slowly near complex obstacles compared to Fast Marching. Still, it is a strong and practical choice."
+    },
+    "error": "Solver failed after 5 attempts in Coarse_R2.\nFailure: Stability Error: Numerical instability detected during solver execution: invalid value encountered in subtract; invalid value encountered in subtract\nHint: Reduce time step (dt) or check CFL.",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": false,
+    "dense_evaluation_passed": false,
+    "last_failed_phase": "coarse",
+    "coarse_failure_rounds": 2,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 0
+  },
+  {
+    "plan_id": "plan_09_hybrid_fast_marching_finite_element",
+    "plan": {
+      "plan_id": "plan_09_hybrid_fast_marching_finite_element",
+      "description": "Combine Fast Marching Method on a coarse Cartesian grid with a finite element refinement near the obstacle boundary. Use linear finite elements on an unstructured mesh refined around the obstacle boundary to capture curvature effects. Dirichlet seed is set at the nearest node to (0.1,0.1). State-constraint boundaries enforced by mesh conformity and masking.",
+      "literature_reference": "Sethian, J.A., & Vladimirsky, A. (2003). Ordered Upwind Methods for Static Hamilton-Jacobi Equations.",
+      "spatial_discretization": {
+        "scheme": "Hybrid: Fast Marching on coarse grid + Finite Element refinement",
+        "Nx": 100,
+        "Ny": 100,
+        "Nz": null,
+        "order": 1,
+        "extra_parameters": {
+          "refinement_zone": "around obstacle boundary",
+          "mesh_type": "unstructured triangular near obstacle"
+        }
+      },
+      "time_stepping": {
+        "method": null,
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": null,
+        "order": null,
+        "extra_parameters": {}
+      },
+      "_llm_score": 88,
+      "_llm_score_rationale": "Hybrid approaches can offer high accuracy near obstacles and efficiency elsewhere, but are more complex to implement and require careful coupling between methods."
+    },
+    "metrics": {
+      "runtime_s": 19.129645109176636,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 0.010101010101010102,
+      "relative_residual": 1.0000500037503126e-08,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "final_code_path": "corrected_results/ablation_study_hard25/stability/ablation_2026-07-09_23-20-50/no_pipeline_stability/run_eikonal_2d_point_source_obstacle_2026-07-10_02-46-38/code/plan_plan_09_hybrid_fast_marching_finite_element/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1
+  },
+  {
+    "plan_id": "plan_07_fast_iterative_upwind",
+    "plan": {
+      "plan_id": "plan_07_fast_iterative_upwind",
+      "description": "Implement a fast iterative method using first-order upwind finite differences on a uniform Cartesian grid. The obstacle is handled by masking grid points inside the disk. Dirichlet seed is set at the nearest grid node to (0.1,0.1). State-constraint boundaries are enforced by preventing updates inside the obstacle and outside the domain.",
+      "literature_reference": "Qian, J., & Zhao, H. (2011). Fast Iterative Method for Eikonal Equations.",
+      "spatial_discretization": {
+        "scheme": "Finite difference, first-order upwind",
+        "Nx": 220,
+        "Ny": 220,
+        "Nz": null,
+        "order": 1,
+        "extra_parameters": {
+          "grid_spacing": 0.0045,
+          "obstacle_mask": "exclude points inside disk B((0.5,0.5),0.15)"
+        }
+      },
+      "time_stepping": {
+        "method": null,
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": null,
+        "order": null,
+        "extra_parameters": {
+          "iteration_tolerance": 1e-06,
+          "max_iterations": 1000
+        }
+      },
+      "_llm_score": 87,
+      "_llm_score_rationale": "Fast iterative upwind methods are efficient and easy to implement, offering good accuracy for Eikonal equations, but may require more iterations near obstacles compared to Fast Marching."
+    },
+    "metrics": {
+      "runtime_s": 28.636210203170776,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 0.017179114575027882,
+      "relative_residual": 6.449201324275852e-08,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "final_code_path": "corrected_results/ablation_study_hard25/stability/ablation_2026-07-09_23-20-50/no_pipeline_stability/run_eikonal_2d_point_source_obstacle_2026-07-10_02-46-38/code/plan_plan_07_fast_iterative_upwind/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1
+  }
+]

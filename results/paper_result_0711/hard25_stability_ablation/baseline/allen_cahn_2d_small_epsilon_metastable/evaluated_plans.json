@@ -1,0 +1,413 @@
+[
+  {
+    "plan_id": "plan_fd_cn_64x64",
+    "plan": {
+      "plan_id": "plan_fd_cn_64x64",
+      "description": "Finite difference spatial discretization with 64x64 grid and Crank-Nicolson implicit time stepping for stability and accuracy on stiff reaction-diffusion.",
+      "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 64,
+        "Ny": 64,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "grid_type": "uniform",
+          "domain": [
+            -1.0,
+            1.0,
+            -1.0,
+            1.0
+          ]
+        }
+      },
+      "time_stepping": {
+        "method": "Crank-Nicolson",
+        "dt": 0.001,
+        "Nt": 200,
+        "t_final": 0.2,
+        "explicit_or_implicit": "implicit",
+        "order": 2,
+        "extra_parameters": {
+          "stability": "unconditionally stable for linear diffusion; suitable for stiff reaction terms",
+          "nonlinear_solver": "Newton or fixed-point iteration per time step"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_cn_64x64",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Crank-Nicolson is a robust, unconditionally stable implicit method suitable for stiff reaction-diffusion problems like Allen-Cahn with small epsilon. The 64x64 grid is adequate for moderate accuracy, and the plan is fully accepted by the pre-execution evaluator."
+    },
+    "metrics": {
+      "runtime_s": 12.94278621673584,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 7.059682635956193e-05,
+      "relative_residual": 3.55719338958649e-05,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "final_code_path": "corrected_results/ablation_study_hard25/stability/ablation_2026-07-09_23-20-50/baseline/run_allen_cahn_2d_small_epsilon_metastable_2026-07-10_03-26-09/code/plan_plan_fd_cn_64x64/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1
+  },
+  {
+    "plan_id": "plan_fd_semi_implicit_128x128",
+    "plan": {
+      "plan_id": "plan_fd_semi_implicit_128x128",
+      "description": "Semi-implicit finite difference with implicit diffusion and explicit nonlinear reaction, 128x128 grid for higher spatial resolution.",
+      "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 128,
+        "Ny": 128,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "grid_type": "uniform",
+          "domain": [
+            -1.0,
+            1.0,
+            -1.0,
+            1.0
+          ]
+        }
+      },
+      "time_stepping": {
+        "method": "IMEX Euler",
+        "dt": 0.0005,
+        "Nt": 400,
+        "t_final": 0.2,
+        "explicit_or_implicit": "semi-implicit",
+        "order": 1,
+        "extra_parameters": {
+          "implicit_part": "diffusion",
+          "explicit_part": "nonlinear reaction",
+          "stability": "allows larger dt than fully explicit"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_semi_implicit_128x128",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Semi-implicit IMEX Euler with a fine 128x128 grid provides high spatial resolution and stability for stiff diffusion. Fully accepted by the evaluator, this plan balances accuracy and efficiency well."
+    },
+    "metrics": {
+      "runtime_s": 12.831990957260132,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 0.13588586663373864,
+      "relative_residual": 0.06848975799527454,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "final_code_path": "corrected_results/ablation_study_hard25/stability/ablation_2026-07-09_23-20-50/baseline/run_allen_cahn_2d_small_epsilon_metastable_2026-07-10_03-26-09/code/plan_plan_fd_semi_implicit_128x128/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1
+  },
+  {
+    "plan_id": "plan_fd_spectral_64x64_rk3",
+    "plan": {
+      "plan_id": "plan_fd_spectral_64x64_rk3",
+      "description": "Fourier spectral spatial discretization with 64x64 modes and explicit 3rd-order Runge-Kutta time stepping for periodic domain.",
+      "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+      "spatial_discretization": {
+        "scheme": "spectral",
+        "Nx": 64,
+        "Ny": 64,
+        "Nz": null,
+        "order": null,
+        "extra_parameters": {
+          "basis": "Fourier",
+          "periodic": true,
+          "domain": [
+            -1.0,
+            1.0,
+            -1.0,
+            1.0
+          ]
+        }
+      },
+      "time_stepping": {
+        "method": "RK3 SSP",
+        "dt": 5e-05,
+        "Nt": 4000,
+        "t_final": 0.2,
+        "explicit_or_implicit": "explicit",
+        "order": 3,
+        "extra_parameters": {
+          "stability": "dt limited by stiff diffusion term",
+          "notes": "Spectral accuracy in space, explicit time stepping requires small dt"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_spectral_64x64_rk3",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "Periodic boundary conditions are compatible with spectral discretization.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Spectral methods are ideal for periodic domains and provide high spatial accuracy. Explicit RK3 requires a small dt, but the plan is fully accepted and well-matched to the problem."
+    },
+    "metrics": {
+      "runtime_s": 22.537928342819214,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 3.501412015596726e-06,
+      "relative_residual": 1.7645377687594614e-06,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "final_code_path": "corrected_results/ablation_study_hard25/stability/ablation_2026-07-09_23-20-50/baseline/run_allen_cahn_2d_small_epsilon_metastable_2026-07-10_03-26-09/code/plan_plan_fd_spectral_64x64_rk3/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1
+  },
+  {
+    "plan_id": "plan_fd_spectral_imex_128x128",
+    "plan": {
+      "plan_id": "plan_fd_spectral_imex_128x128",
+      "description": "Fourier spectral spatial discretization 128x128 with IMEX time stepping: implicit linear diffusion, explicit nonlinear reaction.",
+      "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+      "spatial_discretization": {
+        "scheme": "spectral",
+        "Nx": 128,
+        "Ny": 128,
+        "Nz": null,
+        "order": null,
+        "extra_parameters": {
+          "basis": "Fourier",
+          "periodic": true,
+          "domain": [
+            -1.0,
+            1.0,
+            -1.0,
+            1.0
+          ]
+        }
+      },
+      "time_stepping": {
+        "method": "IMEX BDF2",
+        "dt": 0.001,
+        "Nt": 200,
+        "t_final": 0.2,
+        "explicit_or_implicit": "semi-implicit",
+        "order": 2,
+        "extra_parameters": {
+          "implicit_part": "linear diffusion",
+          "explicit_part": "nonlinear reaction",
+          "stability": "larger dt allowed due to implicit diffusion treatment"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_spectral_imex_128x128",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "Periodic boundary conditions are compatible with spectral discretization.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "IMEX BDF2 with spectral discretization is highly suitable for stiff, periodic Allen-Cahn problems, offering both stability and high accuracy. Fully accepted by the evaluator."
+    },
+    "metrics": {
+      "runtime_s": 57.77092790603638,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 0.0001341070248948057,
+      "relative_residual": 6.759319827962437e-05,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "final_code_path": "corrected_results/ablation_study_hard25/stability/ablation_2026-07-09_23-20-50/baseline/run_allen_cahn_2d_small_epsilon_metastable_2026-07-10_03-26-09/code/plan_plan_fd_spectral_imex_128x128/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 5,
+    "total_dense_attempts": 1
+  },
+  {
+    "plan_id": "plan_fem_crank_nicolson_50x50",
+    "plan": {
+      "plan_id": "plan_fem_crank_nicolson_50x50",
+      "description": "Finite element method with piecewise linear elements on 50x50 mesh and Crank-Nicolson time stepping for periodic domain.",
+      "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+      "spatial_discretization": {
+        "scheme": "fem",
+        "Nx": 50,
+        "Ny": 50,
+        "Nz": null,
+        "order": 1,
+        "extra_parameters": {
+          "element_type": "P1 (linear)",
+          "mesh_type": "structured quadrilateral",
+          "periodic_bc": true,
+          "domain": [
+            -1.0,
+            1.0,
+            -1.0,
+            1.0
+          ]
+        }
+      },
+      "time_stepping": {
+        "method": "Crank-Nicolson",
+        "dt": 0.002,
+        "Nt": 100,
+        "t_final": 0.2,
+        "explicit_or_implicit": "implicit",
+        "order": 2,
+        "extra_parameters": {
+          "nonlinear_solver": "Newton iteration",
+          "stability": "unconditionally stable for linear terms"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fem_crank_nicolson_50x50",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "FEM with Crank-Nicolson is robust and accurate for reaction-diffusion equations. The 50x50 mesh is reasonable, and the plan is fully accepted."
+    },
+    "metrics": {
+      "runtime_s": 20.421605110168457,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 5.077006235717517e-14,
+      "relative_residual": 2.5580911407546814e-14,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "final_code_path": "corrected_results/ablation_study_hard25/stability/ablation_2026-07-09_23-20-50/baseline/run_allen_cahn_2d_small_epsilon_metastable_2026-07-10_03-26-09/code/plan_plan_fem_crank_nicolson_50x50/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1
+  }
+]

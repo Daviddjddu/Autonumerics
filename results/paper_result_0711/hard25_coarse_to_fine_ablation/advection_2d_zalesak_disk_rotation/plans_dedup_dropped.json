@@ -1,0 +1,24 @@
+[
+  {
+    "plan_id": "plan_08_fv_higher_order_tvd_muscl",
+    "duplicate_of": "plan_02_fv_godunov_tvd_moderate",
+    "signature": [
+      "finite_volume",
+      2,
+      "ssp_runge_kutta_3",
+      "explicit",
+      3
+    ]
+  },
+  {
+    "plan_id": "plan_10_fv_upwind_adaptive_mesh",
+    "duplicate_of": "plan_02_fv_godunov_tvd_moderate",
+    "signature": [
+      "finite_volume",
+      2,
+      "ssp_runge_kutta_3",
+      "explicit",
+      3
+    ]
+  }
+]

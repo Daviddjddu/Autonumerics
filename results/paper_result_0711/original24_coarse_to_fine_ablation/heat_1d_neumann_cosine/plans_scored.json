@@ -1,0 +1,52 @@
+[
+  {
+    "plan_id": "plan_fd_backward_euler_lowres",
+    "score": 90,
+    "rationale": "Implicit backward Euler is robust and unconditionally stable for diffusion, but low spatial and temporal resolution limits accuracy. Efficient and reliable, but not optimal for high-accuracy needs."
+  },
+  {
+    "plan_id": "plan_fd_crank_nicolson_mediumres",
+    "score": 97,
+    "rationale": "Crank-Nicolson is unconditionally stable and second-order accurate in time and space. Medium resolution provides a good balance of accuracy and efficiency for this smooth problem."
+  },
+  {
+    "plan_id": "plan_fd_implicit_midpoint_highres",
+    "score": 98,
+    "rationale": "Implicit midpoint is unconditionally stable and second-order accurate. High spatial and temporal resolution yields excellent accuracy, though computational cost is higher."
+  },
+  {
+    "plan_id": "plan_fem_linear_crank_nicolson",
+    "score": 97,
+    "rationale": "Linear FEM with Crank-Nicolson is well-suited for Neumann BCs and smooth solutions, offering second-order accuracy and stability. Slightly lower spatial resolution than the highest FD plan but still highly suitable."
+  },
+  {
+    "plan_id": "plan_fem_quadratic_backward_euler",
+    "score": 93,
+    "rationale": "Quadratic FEM improves spatial accuracy, and backward Euler is robust, but only first-order accurate in time. Good for robustness, but not optimal for accuracy compared to CN or midpoint."
+  },
+  {
+    "plan_id": "plan_spectral_chebyshev_crank_nicolson",
+    "score": 100,
+    "rationale": "Spectral Chebyshev with Crank-Nicolson is ideal for smooth solutions and Neumann BCs, providing very high accuracy and unconditional stability with moderate computational cost."
+  },
+  {
+    "plan_id": "plan_finite_volume_implicit_euler",
+    "score": 90,
+    "rationale": "Finite volume with implicit Euler is robust and conservative, but only first-order accurate in time and lower spatial resolution. Suitable for robustness, but less accurate than higher-order or higher-resolution plans."
+  },
+  {
+    "plan_id": "plan_finite_volume_crank_nicolson_highres",
+    "score": 97,
+    "rationale": "High-resolution finite volume with Crank-Nicolson provides second-order accuracy and conservation, well-suited for diffusion with Neumann BCs. Efficient and accurate."
+  },
+  {
+    "plan_id": "plan_fd_explicit_euler_stable",
+    "score": 80,
+    "rationale": "Explicit Euler is stability-restricted for diffusion, requiring a very small time step and many steps, making it inefficient. Acceptable as a baseline, but not recommended for production use."
+  },
+  {
+    "plan_id": "plan_fd_imex_cn_fe",
+    "score": 97,
+    "rationale": "IMEX scheme reduces to Crank-Nicolson for pure diffusion, providing second-order accuracy and unconditional stability. Efficient and highly suitable for this problem."
+  }
+]

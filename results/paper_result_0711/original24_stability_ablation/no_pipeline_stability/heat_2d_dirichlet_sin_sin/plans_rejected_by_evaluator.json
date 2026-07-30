@@ -1,0 +1,29 @@
+[
+  {
+    "plan_id": "plan_meshless_rbf_collocation_runge_kutta4",
+    "description": "Use meshless radial basis function (RBF) collocation method with 1000 scattered points in the domain. Time integration with explicit classical Runge-Kutta 4 method with small dt for stability.",
+    "literature_reference": "Fasshauer, G. E. (2007). Meshfree Approximation Methods with MATLAB.",
+    "spatial_discretization": {
+      "scheme": "meshless_rbf_collocation",
+      "Nx": 1000,
+      "Ny": null,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "rbf_type": "gaussian",
+        "shape_parameter": 1.0
+      }
+    },
+    "time_stepping": {
+      "method": "runge_kutta_4",
+      "dt": 0.0001,
+      "Nt": 1000,
+      "t_final": 0.1,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {}
+    },
+    "_llm_score": 70,
+    "_llm_score_rationale": "Meshless RBF methods are flexible and accurate for smooth problems, but explicit RK4 requires small time steps for stability. Computational cost is high for 1000 points, and implementation is less standard."
+  }
+]

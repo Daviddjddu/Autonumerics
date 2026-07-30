@@ -1,0 +1,26 @@
+{
+  "best_plan_id": "plan_fd_adi_highres",
+  "reasoning": "All plans use appropriate implicit or semi-implicit methods with stable time steps for the 2D heat equation and enforce correct homogeneous Dirichlet boundary conditions. The analytic solution is available, so L2 error is the primary metric. 'plan_fd_adi_highres' achieves the lowest L2 error (1.62e-5), significantly outperforming all others. Although its runtime (34.85s) is higher than some alternatives, the accuracy gain is substantial and justifies the extra cost. The next best in accuracy is 'plan_fem_crank_nicolson_highres' (2.59e-5 L2 error, 41.82s), but it is both less accurate and slower. 'plan_finite_volume_crank_nicolson_highres' is fastest (11.51s) but has higher error (4.72e-5). All plans are numerically sane and stable. Therefore, 'plan_fd_adi_highres' is the best choice, with the others ranked by L2 error.",
+  "ranking": [
+    {
+      "plan_id": "plan_fd_adi_highres",
+      "rank": 1
+    },
+    {
+      "plan_id": "plan_fem_crank_nicolson_highres",
+      "rank": 2
+    },
+    {
+      "plan_id": "plan_finite_volume_crank_nicolson_highres",
+      "rank": 3
+    },
+    {
+      "plan_id": "plan_fd_crank_nicolson_mediumres",
+      "rank": 4
+    },
+    {
+      "plan_id": "plan_fd_imex_semi_implicit_mediumres",
+      "rank": 5
+    }
+  ]
+}

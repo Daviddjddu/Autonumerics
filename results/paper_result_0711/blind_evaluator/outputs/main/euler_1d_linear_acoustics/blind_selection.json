@@ -1,0 +1,256 @@
+{
+  "abstain": false,
+  "abstention_reason": null,
+  "batch_job_label": "original24_main_agent_batch_gpt41_v2_20260713",
+  "blind_evaluator_version": "0.2.0-sidecar",
+  "candidate_pool_scope": "main",
+  "equivalent_preferred_set": [
+    "candidate_A"
+  ],
+  "evaluator_mode_version": "agent_blind_evaluator_v2",
+  "experiment_label": "original24_main_agent_batch_gpt41_v2_20260713",
+  "global_warnings": [
+    "No candidate provides direct numerical diagnostics, refinement, or BC/IC error evidence; all accuracy claims are based on method and grid only."
+  ],
+  "input_manifest_hash": "9ab776435ff9dc75b86a61202b079461073f18523914db159eb0a51613cb2266",
+  "locked": true,
+  "mode": "agent_blind_evaluator",
+  "model": "gpt-4.1",
+  "problem_id": "euler_1d_linear_acoustics",
+  "prompt_sha256": "918d0d891a98865f8381822ce95d89cfb869bac9a41aaa5059882e22308cbc09",
+  "ranking": [
+    {
+      "candidate_id": "candidate_A",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 1,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Solver runtime is moderate (0.05s), not the fastest but reasonable for the grid size and method order."
+        ],
+        "implementation_fidelity": [
+          "Plan and code summary match the problem specification (PDE, BCs, IC, parameters, domain, time interval); no evidence of mismatch."
+        ],
+        "method_pde_compatibility": [
+          "Fourth-order finite difference and RK4 are well-suited for smooth, linear hyperbolic systems with periodic BCs."
+        ],
+        "numerical_verification": [
+          "No direct diagnostics, but high-order (4th) spatial and temporal discretization with fine grid and successful execution suggest moderate reliability."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 3,
+        "implementation_fidelity": 16,
+        "method_pde_compatibility": 20,
+        "numerical_verification": 18,
+        "total": 57
+      },
+      "strengths": [
+        "High-order accurate method for both space and time.",
+        "Grid resolution is fine for this class of problem.",
+        "Plan and code summary are consistent with the PDE and BCs."
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "Accuracy cannot be directly confirmed without diagnostics."
+      ],
+      "weaknesses": [
+        "No direct numerical diagnostics or refinement evidence.",
+        "No explicit verification of BC/IC satisfaction."
+      ]
+    },
+    {
+      "candidate_id": "candidate_E",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 2,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Solver runtime is higher (0.08s), likely due to the very fine grid and high-order method."
+        ],
+        "implementation_fidelity": [
+          "Plan and code summary match the problem specification (PDE, BCs, IC, parameters, domain, time interval); no evidence of mismatch."
+        ],
+        "method_pde_compatibility": [
+          "Fourth-order finite difference and SSP-RK3 are suitable for linear hyperbolic systems with periodic BCs."
+        ],
+        "numerical_verification": [
+          "No direct diagnostics, but high-order (4th) spatial and third-order temporal discretization with very fine grid and successful execution suggest moderate reliability."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 2,
+        "implementation_fidelity": 16,
+        "method_pde_compatibility": 20,
+        "numerical_verification": 18,
+        "total": 56
+      },
+      "strengths": [
+        "High-order accurate method for both space and time.",
+        "Very fine grid for potential accuracy.",
+        "Plan and code summary are consistent with the PDE and BCs."
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "Accuracy cannot be directly confirmed without diagnostics."
+      ],
+      "weaknesses": [
+        "No direct numerical diagnostics or refinement evidence.",
+        "No explicit verification of BC/IC satisfaction.",
+        "Slightly less efficient than candidate_A."
+      ]
+    },
+    {
+      "candidate_id": "candidate_D",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 3,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Solver runtime is fast (0.03s), efficient for the grid and method."
+        ],
+        "implementation_fidelity": [
+          "Plan and code summary match the problem specification (PDE, BCs, IC, parameters, domain, time interval); no evidence of mismatch."
+        ],
+        "method_pde_compatibility": [
+          "Lax-Wendroff is standard for linear hyperbolic PDEs, but less accurate and more dispersive than higher-order methods."
+        ],
+        "numerical_verification": [
+          "No direct diagnostics; second-order Lax-Wendroff is stable for linear hyperbolic PDEs with periodic BCs, but lower order and less robust for long time integration."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 4,
+        "implementation_fidelity": 16,
+        "method_pde_compatibility": 15,
+        "numerical_verification": 12,
+        "total": 47
+      },
+      "strengths": [
+        "Standard method for this PDE class.",
+        "Efficient execution."
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "Accuracy cannot be directly confirmed without diagnostics."
+      ],
+      "weaknesses": [
+        "Lower order of accuracy.",
+        "No direct diagnostics or refinement evidence."
+      ]
+    },
+    {
+      "candidate_id": "candidate_C",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 4,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Solver runtime is very fast (0.016s), most efficient among candidates."
+        ],
+        "implementation_fidelity": [
+          "Plan and code summary match the problem specification (PDE, BCs, IC, parameters, domain, time interval); no evidence of mismatch."
+        ],
+        "method_pde_compatibility": [
+          "Method is compatible but lower order than others; suitable for smooth solutions but less accurate."
+        ],
+        "numerical_verification": [
+          "No direct diagnostics; second-order central difference and RK2 are standard but less accurate for long time integration."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 5,
+        "implementation_fidelity": 16,
+        "method_pde_compatibility": 13,
+        "numerical_verification": 10,
+        "total": 44
+      },
+      "strengths": [
+        "Standard method for this PDE class.",
+        "Most efficient execution."
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "Accuracy cannot be directly confirmed without diagnostics."
+      ],
+      "weaknesses": [
+        "Lowest order of accuracy among accepted candidates.",
+        "No direct diagnostics or refinement evidence."
+      ]
+    },
+    {
+      "candidate_id": "candidate_B",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 5,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Solver runtime is fastest (0.012s), but grid is coarsest."
+        ],
+        "implementation_fidelity": [
+          "Plan and code summary match the problem specification (PDE, BCs, IC, parameters, domain, time interval); no evidence of mismatch."
+        ],
+        "method_pde_compatibility": [
+          "Crank-Nicolson is stable and compatible for linear PDEs, but implicitness is unnecessary for non-stiff, smooth hyperbolic problems; grid is coarser than others."
+        ],
+        "numerical_verification": [
+          "No direct diagnostics; second-order Crank-Nicolson is stable for linear problems, but coarse grid (Nx=64) and large time step (dt=0.02) may limit accuracy."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 5,
+        "implementation_fidelity": 16,
+        "method_pde_compatibility": 12,
+        "numerical_verification": 8,
+        "total": 41
+      },
+      "strengths": [
+        "Stable implicit method.",
+        "Fastest execution."
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "Accuracy cannot be directly confirmed without diagnostics."
+      ],
+      "weaknesses": [
+        "Coarsest grid and largest time step; likely least accurate.",
+        "No direct diagnostics or refinement evidence.",
+        "Implicit method unnecessary for this problem."
+      ]
+    }
+  ],
+  "seed": 20260713,
+  "selected_candidate_id": "candidate_A",
+  "selection_basis": [
+    "Candidate_A and candidate_E both use high-order spatial and temporal discretization and fine grids, but candidate_A is slightly more efficient and uses a higher-order time integrator (RK4 vs SSP-RK3).",
+    "All candidates lack direct numerical diagnostics or refinement evidence, so selection is based on method order, grid, and efficiency.",
+    "Lower-ranked candidates use lower-order methods or coarser grids, reducing expected accuracy."
+  ],
+  "temperature": 0.0,
+  "timestamp_utc": "2026-07-13T17:44:09.854972+00:00"
+}

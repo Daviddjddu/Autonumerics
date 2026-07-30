@@ -1,0 +1,384 @@
+[
+  {
+    "plan_id": "plan_fd_cn_100x100",
+    "plan": {
+      "plan_id": "plan_fd_cn_100x100",
+      "description": "Finite difference spatial discretization with Crank-Nicolson implicit time stepping on a 100x100 grid for 2D convection-diffusion with periodic BCs.",
+      "literature_reference": "Strikwerda (2004), Crank-Nicolson time discretization.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 100,
+        "Ny": 100,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "boundary_conditions": "periodic"
+        }
+      },
+      "time_stepping": {
+        "method": "Crank-Nicolson",
+        "dt": 0.005,
+        "Nt": 100,
+        "t_final": 0.5,
+        "explicit_or_implicit": "implicit",
+        "order": 2,
+        "extra_parameters": {
+          "stability_note": "Unconditionally stable for diffusion; dt chosen for accuracy and convection resolution",
+          "output_dt": 0.005
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_cn_100x100",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Crank-Nicolson is unconditionally stable for diffusion, second-order accurate, and the 100x100 grid provides good resolution. Fully compatible with periodic BCs and efficient for this problem."
+    },
+    "branch_name": "coarse_to_dense",
+    "metrics": {
+      "branch_name": "coarse_to_dense",
+      "runtime_s": 0.5403237342834473,
+      "l2_error": 0.00484113201050084,
+      "max_error": 0.0029741142183293823,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1,
+    "execution_stage_runtime_s": 0.5403237342834473
+  },
+  {
+    "plan_id": "plan_adi_cn_128x128",
+    "plan": {
+      "plan_id": "plan_adi_cn_128x128",
+      "description": "Alternating Direction Implicit (ADI) method with Crank-Nicolson splitting on 128x128 grid for efficient implicit solution of 2D convection-diffusion with periodic BCs.",
+      "literature_reference": "Strikwerda (2004), implicit finite-difference schemes.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 128,
+        "Ny": 128,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "boundary_conditions": "periodic"
+        }
+      },
+      "time_stepping": {
+        "method": "ADI Crank-Nicolson",
+        "dt": 0.01,
+        "Nt": 50,
+        "t_final": 0.5,
+        "explicit_or_implicit": "implicit",
+        "order": 2,
+        "extra_parameters": {
+          "stability_note": "Unconditionally stable for diffusion, efficient splitting for 2D",
+          "output_dt": 0.01
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_adi_cn_128x128",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "ADI Crank-Nicolson is highly efficient and stable for 2D problems, and the 128x128 grid ensures high spatial accuracy. Excellent choice for this PDE with periodic BCs."
+    },
+    "branch_name": "coarse_to_dense",
+    "metrics": {
+      "branch_name": "coarse_to_dense",
+      "runtime_s": 1.9250411987304688,
+      "l2_error": 1.4587269143057433,
+      "max_error": 0.9688664705792179,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 1,
+      "restart_round": 2,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 1,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1,
+    "execution_stage_runtime_s": 1.9250411987304688
+  },
+  {
+    "plan_id": "plan_fd_imex_64x64",
+    "plan": {
+      "plan_id": "plan_fd_imex_64x64",
+      "description": "Finite difference spatial discretization with IMEX time stepping: explicit RK3 for convection and implicit backward Euler for diffusion on 64x64 grid.",
+      "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 64,
+        "Ny": 64,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "boundary_conditions": "periodic"
+        }
+      },
+      "time_stepping": {
+        "method": "IMEX RK3/BW Euler",
+        "dt": 0.005,
+        "Nt": 100,
+        "t_final": 0.5,
+        "explicit_or_implicit": "semi-implicit",
+        "order": 3,
+        "extra_parameters": {
+          "stability_note": "Explicit convection with CFL dt, implicit diffusion unconditionally stable",
+          "output_dt": 0.005
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_imex_64x64",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "IMEX efficiently handles stiff diffusion implicitly and convection explicitly, balancing stability and efficiency. The 64x64 grid is reasonable for smooth solutions."
+    },
+    "branch_name": "coarse_to_dense",
+    "metrics": {
+      "branch_name": "coarse_to_dense",
+      "runtime_s": 0.05584597587585449,
+      "l2_error": 0.002221056524620659,
+      "max_error": 0.0014619228629765835,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 1,
+      "restart_round": 2,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 1,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1,
+    "execution_stage_runtime_s": 0.05584597587585449
+  },
+  {
+    "plan_id": "plan_spectral_fourier_128x128_cn",
+    "plan": {
+      "plan_id": "plan_spectral_fourier_128x128_cn",
+      "description": "Fourier spectral method with implicit Crank-Nicolson time stepping on 128x128 grid for smooth periodic convection-diffusion.",
+      "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+      "spatial_discretization": {
+        "scheme": "spectral",
+        "Nx": 128,
+        "Ny": 128,
+        "Nz": null,
+        "order": null,
+        "extra_parameters": {
+          "basis": "Fourier",
+          "boundary_conditions": "periodic"
+        }
+      },
+      "time_stepping": {
+        "method": "Crank-Nicolson",
+        "dt": 0.005,
+        "Nt": 100,
+        "t_final": 0.5,
+        "explicit_or_implicit": "implicit",
+        "order": 2,
+        "extra_parameters": {
+          "stability_note": "Unconditionally stable implicit time stepping",
+          "output_dt": 0.005
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_spectral_fourier_128x128_cn",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "Periodic boundary conditions are compatible with spectral discretization.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Spectral Fourier with implicit Crank-Nicolson is optimal for smooth periodic convection-diffusion, providing high accuracy, stability, and efficiency."
+    },
+    "branch_name": "coarse_to_dense",
+    "metrics": {
+      "branch_name": "coarse_to_dense",
+      "runtime_s": 0.005942106246948242,
+      "l2_error": Infinity,
+      "max_error": 4.028155058771624e+236,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1,
+    "execution_stage_runtime_s": 0.005942106246948242
+  },
+  {
+    "plan_id": "plan_fem_crank_nicolson_50x50",
+    "plan": {
+      "plan_id": "plan_fem_crank_nicolson_50x50",
+      "description": "Finite element method with linear elements and Crank-Nicolson implicit time stepping on 50x50 mesh for 2D convection-diffusion with periodic BCs.",
+      "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+      "spatial_discretization": {
+        "scheme": "fem",
+        "Nx": 50,
+        "Ny": 50,
+        "Nz": null,
+        "order": 1,
+        "extra_parameters": {
+          "element_type": "linear_triangles",
+          "boundary_conditions": "periodic"
+        }
+      },
+      "time_stepping": {
+        "method": "Crank-Nicolson",
+        "dt": 0.005,
+        "Nt": 100,
+        "t_final": 0.5,
+        "explicit_or_implicit": "implicit",
+        "order": 2,
+        "extra_parameters": {
+          "stability_note": "Unconditionally stable, suitable for smooth solutions",
+          "output_dt": 0.005
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fem_crank_nicolson_50x50",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 95,
+      "_llm_score_rationale": "FEM with Crank-Nicolson is stable and accurate, but linear elements on a 50x50 mesh may be less efficient than spectral or higher-resolution FD for smooth periodic data."
+    },
+    "branch_name": "coarse_to_dense",
+    "metrics": {
+      "branch_name": "coarse_to_dense",
+      "runtime_s": 0.026279926300048828,
+      "l2_error": 1.526477870704132,
+      "max_error": 1.0080955310961923,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1,
+    "execution_stage_runtime_s": 0.026279926300048828
+  }
+]

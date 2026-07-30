@@ -1,0 +1,115 @@
+{
+  "problem_id": "heat_2d_dirichlet_sin_sin",
+  "condition_name": "baseline",
+  "include_planner_stability": true,
+  "include_selector_stability": true,
+  "shared_pde_spec": true,
+  "shared_planner_output": true,
+  "shared_formulation_runtime_s": 2.563661813735962,
+  "use_coarse_grid": true,
+  "evaluation_mode": "full",
+  "method_candidates": [
+    "finite_difference_implicit",
+    "crank_nicolson",
+    "adi"
+  ],
+  "num_raw_generated_plans": 10,
+  "num_generated_plans": 9,
+  "num_low_risk_generated_plans": 8,
+  "num_evaluator_accept": 6,
+  "num_evaluator_accept_with_modification": 3,
+  "num_evaluator_reject": 0,
+  "mean_plan_evaluator_score": 97.05555555555556,
+  "num_selected_plans": 5,
+  "num_selected_plans_for_stability": 5,
+  "num_successful_candidate_plans": 5,
+  "num_first_try_stable_candidates": 5,
+  "num_restart_recovered_candidates": 0,
+  "stability_rate": 1.0,
+  "execution_stability_rate": 1.0,
+  "first_try_stability_rate": 1.0,
+  "restart_penalized_stability_rate": 1.0,
+  "selected_5_stability_rate": 1.0,
+  "execution_stability_breakdown": [
+    {
+      "execution_stability_label": "stable",
+      "execution_stability_score": 1.0,
+      "first_try_stable": true,
+      "needed_restart": false,
+      "attempt_budget": 6,
+      "estimated_attempts_used": 1
+    },
+    {
+      "execution_stability_label": "stable",
+      "execution_stability_score": 1.0,
+      "first_try_stable": true,
+      "needed_restart": false,
+      "attempt_budget": 6,
+      "estimated_attempts_used": 1
+    },
+    {
+      "execution_stability_label": "stable",
+      "execution_stability_score": 1.0,
+      "first_try_stable": true,
+      "needed_restart": false,
+      "attempt_budget": 6,
+      "estimated_attempts_used": 1
+    },
+    {
+      "execution_stability_label": "stable",
+      "execution_stability_score": 1.0,
+      "first_try_stable": true,
+      "needed_restart": false,
+      "attempt_budget": 6,
+      "estimated_attempts_used": 1
+    },
+    {
+      "execution_stability_label": "stable",
+      "execution_stability_score": 1.0,
+      "first_try_stable": true,
+      "needed_restart": false,
+      "attempt_budget": 6,
+      "estimated_attempts_used": 1
+    }
+  ],
+  "num_dense_evaluations": 5,
+  "num_coarse_rejected": 0,
+  "dense_eval_avoidance_rate": 0.0,
+  "coarse_to_dense_success_rate": 1.0,
+  "mean_total_coarse_attempts": 1.4,
+  "mean_total_dense_attempts": 1.0,
+  "mean_generated_plan_stability": 96.66666666666667,
+  "mean_selected_plan_stability": 100.0,
+  "low_risk_generated_plan_rate": 0.8888888888888888,
+  "top_ranked_plan_stability": {
+    "plan_id": "plan_fd_crank_nicolson_mediumres",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "No major structural incompatibility was detected by the pre-execution evaluator."
+    ],
+    "issues": []
+  },
+  "best_plan_id": "plan_spectral_chebyshev_crank_nicolson",
+  "best_metrics": {
+    "runtime_s": 21.903034210205078,
+    "l2_error": 6.409264088877829e-08,
+    "max_error": 5.240145772855698e-08,
+    "residual_l2": null,
+    "relative_residual": null,
+    "num_attempts": 1,
+    "dense_attempt_budget": 6,
+    "dense_attempts_per_round": 3,
+    "max_restart_rounds": 2,
+    "dense_retries": 2,
+    "restarts_used": 0,
+    "restart_round": 1,
+    "used_coarse_grid": true,
+    "evaluation_mode": "full",
+    "evaluation_level": "dense",
+    "analytic_skipped": false,
+    "residual_note": ""
+  },
+  "total_problem_runtime_s": 206.09481120109558,
+  "out_dir": "corrected_results/ablation_study/stability/ablation_2026-07-09_02-44-26/baseline/run_heat_2d_dirichlet_sin_sin_2026-07-09_03-34-01"
+}

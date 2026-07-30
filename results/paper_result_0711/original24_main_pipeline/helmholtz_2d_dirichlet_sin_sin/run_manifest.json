@@ -1,0 +1,80 @@
+{
+  "problem_id": "helmholtz_2d_dirichlet_sin_sin",
+  "problem_catalog": "original24",
+  "seed": 1,
+  "model_config": {
+    "formulator": "gpt-4.1",
+    "planner": "gpt-4.1-mini",
+    "selector": "gpt-4.1",
+    "coder": "gpt-4.1",
+    "critic": "gpt-4.1",
+    "reasoner": "gpt-4.1"
+  },
+  "output_dir": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_helmholtz_2d_dirichlet_sin_sin_2026-07-10_23-29-14",
+  "family": "helmholtz",
+  "dimension": 2,
+  "time_dependent": false,
+  "method_candidates": [
+    "finite_difference",
+    "finite_element_galerkin"
+  ],
+  "num_raw_plans": 10,
+  "num_deduped_plans": 5,
+  "num_dedup_dropped": 5,
+  "num_evaluator_accept": 5,
+  "num_evaluator_accept_with_modification": 0,
+  "num_evaluator_reject": 0,
+  "num_selected_plans": 5,
+  "best_plan_id": "plan_fem_linear_triangles_100x100",
+  "runnable_solver_scripts": [
+    {
+      "plan_id": "plan_fd_2nd_order_uniform_50x50",
+      "pde_spec_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_helmholtz_2d_dirichlet_sin_sin_2026-07-10_23-29-14/code/plan_plan_fd_2nd_order_uniform_50x50/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_helmholtz_2d_dirichlet_sin_sin_2026-07-10_23-29-14/code/plan_plan_fd_2nd_order_uniform_50x50/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_helmholtz_2d_dirichlet_sin_sin_2026-07-10_23-29-14/code/plan_plan_fd_2nd_order_uniform_50x50/saved_solver_Dense_R1_run.py"
+    },
+    {
+      "plan_id": "plan_fd_4th_order_uniform_50x50",
+      "pde_spec_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_helmholtz_2d_dirichlet_sin_sin_2026-07-10_23-29-14/code/plan_plan_fd_4th_order_uniform_50x50/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_helmholtz_2d_dirichlet_sin_sin_2026-07-10_23-29-14/code/plan_plan_fd_4th_order_uniform_50x50/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_helmholtz_2d_dirichlet_sin_sin_2026-07-10_23-29-14/code/plan_plan_fd_4th_order_uniform_50x50/saved_solver_Dense_R1_run.py"
+    },
+    {
+      "plan_id": "plan_fem_linear_triangles_100x100",
+      "pde_spec_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_helmholtz_2d_dirichlet_sin_sin_2026-07-10_23-29-14/code/plan_plan_fem_linear_triangles_100x100/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_helmholtz_2d_dirichlet_sin_sin_2026-07-10_23-29-14/code/plan_plan_fem_linear_triangles_100x100/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_helmholtz_2d_dirichlet_sin_sin_2026-07-10_23-29-14/code/plan_plan_fem_linear_triangles_100x100/saved_solver_Dense_R1_run.py"
+    },
+    {
+      "plan_id": "plan_fem_quadratic_triangles_50x50",
+      "pde_spec_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_helmholtz_2d_dirichlet_sin_sin_2026-07-10_23-29-14/code/plan_plan_fem_quadratic_triangles_50x50/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_helmholtz_2d_dirichlet_sin_sin_2026-07-10_23-29-14/code/plan_plan_fem_quadratic_triangles_50x50/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_helmholtz_2d_dirichlet_sin_sin_2026-07-10_23-29-14/code/plan_plan_fem_quadratic_triangles_50x50/saved_solver_Dense_R1_run.py"
+    },
+    {
+      "plan_id": "plan_fem_higher_order_quadrilateral_32x32",
+      "pde_spec_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_helmholtz_2d_dirichlet_sin_sin_2026-07-10_23-29-14/code/plan_plan_fem_higher_order_quadrilateral_32x32/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_helmholtz_2d_dirichlet_sin_sin_2026-07-10_23-29-14/code/plan_plan_fem_higher_order_quadrilateral_32x32/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_helmholtz_2d_dirichlet_sin_sin_2026-07-10_23-29-14/code/plan_plan_fem_higher_order_quadrilateral_32x32/saved_solver_Dense_R1_run.py"
+    }
+  ],
+  "stage_times_s": {
+    "formulator_s": 3.3688390254974365,
+    "planner_s": 35.04152798652649,
+    "selector_scoring_s": 4.850653171539307,
+    "codegen_execution_s": 105.09165096282959,
+    "final_selection_s": 3.2961578369140625,
+    "final_report_s": 4.402316093444824
+  },
+  "api_cost_totals": {
+    "requests": 10,
+    "input_tokens": 30045,
+    "cached_input_tokens": 7680,
+    "cache_write_tokens": 0,
+    "output_tokens": 11901,
+    "total_tokens": 41946,
+    "estimated_cost_usd": 0.1254036,
+    "unestimated_requests": 0
+  },
+  "api_cost_report_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_helmholtz_2d_dirichlet_sin_sin_2026-07-10_23-29-14/api_cost_report.json"
+}

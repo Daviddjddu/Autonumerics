@@ -1,0 +1,282 @@
+[
+  {
+    "plan_id": "plan_fd_backward_euler_lowres",
+    "description": "Low-resolution finite difference with implicit backward Euler time stepping for stability",
+    "literature_reference": "Strikwerda (2004), implicit finite-difference schemes",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 20,
+      "Ny": 20,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_type": "uniform",
+        "boundary_condition": "Dirichlet zero"
+      }
+    },
+    "time_stepping": {
+      "method": "backward_euler",
+      "dt": 0.005,
+      "Nt": 20,
+      "t_final": 0.1,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {
+        "stability": "unconditionally stable for diffusion",
+        "notes": "chosen dt for moderate temporal resolution"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_crank_nicolson_mediumres",
+    "description": "Medium-resolution finite difference with Crank-Nicolson time stepping for second-order accuracy in time",
+    "literature_reference": "Strikwerda (2004), Crank-Nicolson time discretization",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 50,
+      "Ny": 50,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_type": "uniform",
+        "boundary_condition": "Dirichlet zero"
+      }
+    },
+    "time_stepping": {
+      "method": "crank_nicolson",
+      "dt": 0.002,
+      "Nt": 50,
+      "t_final": 0.1,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "stability": "unconditionally stable, second-order accurate",
+        "notes": "dt chosen to balance accuracy and computational cost"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_adi_highres",
+    "description": "High-resolution finite difference with Alternating Direction Implicit (ADI) method for efficient implicit solution",
+    "literature_reference": "Strikwerda (2004), implicit finite-difference schemes",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 100,
+      "Ny": 100,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_type": "uniform",
+        "boundary_condition": "Dirichlet zero"
+      }
+    },
+    "time_stepping": {
+      "method": "ADI",
+      "dt": 0.005,
+      "Nt": 20,
+      "t_final": 0.1,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "stability": "unconditionally stable for diffusion",
+        "notes": "ADI splits implicit solves directionally for efficiency"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fem_backward_euler_mediumres",
+    "description": "Finite element method with linear elements and implicit backward Euler time stepping",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 40,
+      "Ny": 40,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "element_type": "triangular",
+        "boundary_condition": "Dirichlet zero"
+      }
+    },
+    "time_stepping": {
+      "method": "backward_euler",
+      "dt": 0.005,
+      "Nt": 20,
+      "t_final": 0.1,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {
+        "stability": "unconditionally stable",
+        "notes": "FEM spatial discretization suitable for complex geometries"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fem_crank_nicolson_highres",
+    "description": "High-resolution finite element method with Crank-Nicolson time stepping for improved temporal accuracy",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 80,
+      "Ny": 80,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "element_type": "quadratic",
+        "boundary_condition": "Dirichlet zero"
+      }
+    },
+    "time_stepping": {
+      "method": "crank_nicolson",
+      "dt": 0.001,
+      "Nt": 100,
+      "t_final": 0.1,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "stability": "unconditionally stable",
+        "notes": "Higher order FEM and time stepping for accuracy"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_spectral_chebyshev_crank_nicolson",
+    "description": "Spectral method with Chebyshev collocation in space and Crank-Nicolson time stepping",
+    "literature_reference": "Trefethen (2000), Spectral Methods in MATLAB",
+    "spatial_discretization": {
+      "scheme": "spectral",
+      "Nx": 40,
+      "Ny": 40,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "basis": "Chebyshev",
+        "boundary_condition": "Dirichlet zero enforced strongly"
+      }
+    },
+    "time_stepping": {
+      "method": "crank_nicolson",
+      "dt": 0.001,
+      "Nt": 100,
+      "t_final": 0.1,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "stability": "unconditionally stable",
+        "notes": "Spectral accuracy in space with implicit time stepping"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_finite_volume_backward_euler",
+    "description": "Finite volume discretization on uniform grid with implicit backward Euler time stepping",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 50,
+      "Ny": 50,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_type": "uniform",
+        "boundary_condition": "Dirichlet zero"
+      }
+    },
+    "time_stepping": {
+      "method": "backward_euler",
+      "dt": 0.002,
+      "Nt": 50,
+      "t_final": 0.1,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {
+        "stability": "unconditionally stable",
+        "notes": "Finite volume for conservation form, implicit time stepping"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_finite_volume_crank_nicolson",
+    "description": "Finite volume method with Crank-Nicolson time stepping for second-order accuracy",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 80,
+      "Ny": 80,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_type": "uniform",
+        "boundary_condition": "Dirichlet zero"
+      }
+    },
+    "time_stepping": {
+      "method": "crank_nicolson",
+      "dt": 0.00125,
+      "Nt": 80,
+      "t_final": 0.1,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "stability": "unconditionally stable",
+        "notes": "Balanced accuracy and stability"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_explicit_euler_lowres",
+    "description": "Low-resolution finite difference with explicit forward Euler time stepping for simplicity",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 20,
+      "Ny": 20,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_type": "uniform",
+        "boundary_condition": "Dirichlet zero"
+      }
+    },
+    "time_stepping": {
+      "method": "forward_euler",
+      "dt": 0.0005,
+      "Nt": 200,
+      "t_final": 0.1,
+      "explicit_or_implicit": "explicit",
+      "order": 1,
+      "extra_parameters": {
+        "stability": "dt chosen to satisfy CFL condition dt <= dx^2/(4*alpha)",
+        "notes": "Explicit method requires small dt for stability"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_spectral_fourier_crank_nicolson",
+    "description": "Fourier spectral method with Crank-Nicolson time stepping (not suitable for Dirichlet BC but included for diversity)",
+    "literature_reference": "Trefethen (2000), Spectral Methods in MATLAB",
+    "spatial_discretization": {
+      "scheme": "spectral",
+      "Nx": 64,
+      "Ny": 64,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "basis": "Fourier",
+        "boundary_condition": "Dirichlet zero approximated by penalty or tau method"
+      }
+    },
+    "time_stepping": {
+      "method": "crank_nicolson",
+      "dt": 0.0015,
+      "Nt": 67,
+      "t_final": 0.1,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "stability": "unconditionally stable",
+        "notes": "Fourier spectral method requires special treatment of Dirichlet BC"
+      }
+    }
+  }
+]

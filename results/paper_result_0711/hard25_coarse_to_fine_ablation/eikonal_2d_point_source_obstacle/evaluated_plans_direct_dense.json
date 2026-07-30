@@ -1,0 +1,301 @@
+[
+  {
+    "plan_id": "fem_linear_lagrange",
+    "plan": {
+      "plan_id": "fem_linear_lagrange",
+      "description": "Conforming linear Lagrange finite element method on an unstructured mesh respecting the obstacle boundary, solving the static Eikonal equation via variational inequality formulation.",
+      "literature_reference": "Brenner & Scott (2008), conforming Galerkin finite elements.",
+      "spatial_discretization": {
+        "scheme": "finite_element_galerkin",
+        "Nx": 100,
+        "Ny": 100,
+        "Nz": null,
+        "order": 1,
+        "extra_parameters": {
+          "mesh_type": "unstructured triangular mesh",
+          "mesh_refinement": "refined near obstacle boundary and source",
+          "obstacle_representation": "excluded region in mesh"
+        }
+      },
+      "time_stepping": {
+        "method": null,
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": null,
+        "order": null,
+        "extra_parameters": {
+          "solver": "nonlinear variational inequality solver",
+          "tolerance": 1e-08
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "fem_linear_lagrange",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "The linear Lagrange FEM on an unstructured mesh fits the geometry exactly, ensuring stability, accuracy, and efficiency. The plan is fully accepted with no red flags, making it the most suitable for the problem."
+    },
+    "branch_name": "direct_dense",
+    "metrics": {
+      "branch_name": "direct_dense",
+      "runtime_s": 0.08927416801452637,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 0.11334678655818409,
+      "relative_residual": 3.401965923306866e-07,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "coarse_precheck_attempted": false,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 1,
+    "execution_stage_runtime_s": 0.08927416801452637
+  },
+  {
+    "plan_id": "fem_quadratic_lagrange",
+    "plan": {
+      "plan_id": "fem_quadratic_lagrange",
+      "description": "Higher-order quadratic Lagrange finite element method on an unstructured mesh with obstacle, using a nonlinear solver for the static Eikonal equation.",
+      "literature_reference": "Brenner & Scott (2008), conforming Galerkin finite elements.",
+      "spatial_discretization": {
+        "scheme": "finite_element_galerkin",
+        "Nx": 80,
+        "Ny": 80,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "mesh_type": "unstructured triangular mesh",
+          "mesh_refinement": "adaptive refinement near obstacle and source",
+          "obstacle_representation": "excluded region in mesh"
+        }
+      },
+      "time_stepping": {
+        "method": null,
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": null,
+        "order": null,
+        "extra_parameters": {
+          "solver": "Newton nonlinear solver",
+          "line_search": true,
+          "tolerance": 1e-09
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "fem_quadratic_lagrange",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Quadratic Lagrange FEM offers higher-order accuracy and geometric fidelity on an unstructured mesh, with full acceptance and no red flags. It is highly suitable and may provide improved accuracy, justifying its computational cost."
+    },
+    "branch_name": "direct_dense",
+    "metrics": {
+      "branch_name": "direct_dense",
+      "runtime_s": 13.03521990776062,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 5.610066180688853e-13,
+      "relative_residual": 8.595255435378635e-13,
+      "num_attempts": 2,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "coarse_precheck_attempted": false,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 2,
+    "execution_stage_runtime_s": 13.03521990776062
+  },
+  {
+    "plan_id": "fd_upwind_fast_marching",
+    "plan": {
+      "plan_id": "fd_upwind_fast_marching",
+      "description": "Finite difference upwind scheme combined with the Fast Marching Method on a structured grid to solve the static Eikonal equation with obstacle.",
+      "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 200,
+        "Ny": 200,
+        "Nz": null,
+        "order": 1,
+        "extra_parameters": {
+          "grid_spacing": 0.005,
+          "obstacle_mask": "disk at (0.5,0.5) radius 0.15 excluded"
+        }
+      },
+      "time_stepping": {
+        "method": null,
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": null,
+        "order": null,
+        "extra_parameters": {}
+      },
+      "_plan_evaluation": {
+        "plan_id": "fd_upwind_fast_marching",
+        "verdict": "accept_with_modification",
+        "total_score": 93.0,
+        "stability_score": 100,
+        "geometry_score": 65,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [
+          "Curved or irregular domain may not be well represented by a plain Cartesian discretization."
+        ],
+        "recommended_changes": [
+          "Use FEM, finite volume on a fitted mesh, immersed boundary, or mapped coordinates."
+        ],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 93,
+      "_llm_score_rationale": "The Fast Marching Method with upwind finite differences is highly efficient and stable for Eikonal equations, but the use of a structured grid leads to suboptimal handling of the curved obstacle boundary, as noted in the evaluation. Still, it is robust and accurate for this class of problems."
+    },
+    "branch_name": "direct_dense",
+    "error": "Solver failed after 3 attempts in Dense_R2.\nFailure: Stability Error: Numerical instability detected during solver execution: invalid value encountered in scalar subtract; invalid value encountered in scalar subtract; invalid value encountered in scalar subtract\nHint: Reduce time step (dt) or check CFL.",
+    "coarse_precheck_attempted": false,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": false,
+    "last_failed_phase": "dense",
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 2,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 0,
+    "execution_stage_runtime_s": 71.10225510597229
+  },
+  {
+    "plan_id": "fd_second_order_eno",
+    "plan": {
+      "plan_id": "fd_second_order_eno",
+      "description": "Second-order finite difference ENO (Essentially Non-Oscillatory) scheme on a structured grid to approximate the Eikonal equation with obstacle, using iterative nonlinear solver.",
+      "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 180,
+        "Ny": 180,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "grid_spacing": 0.0055,
+          "obstacle_mask": "disk at (0.5,0.5) radius 0.15 excluded"
+        }
+      },
+      "time_stepping": {
+        "method": null,
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": null,
+        "order": null,
+        "extra_parameters": {
+          "solver": "nonlinear fixed point iteration",
+          "max_iterations": 2000,
+          "tolerance": 1e-07
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "fd_second_order_eno",
+        "verdict": "accept_with_modification",
+        "total_score": 93.0,
+        "stability_score": 100,
+        "geometry_score": 65,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [
+          "Curved or irregular domain may not be well represented by a plain Cartesian discretization."
+        ],
+        "recommended_changes": [
+          "Use FEM, finite volume on a fitted mesh, immersed boundary, or mapped coordinates."
+        ],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 93,
+      "_llm_score_rationale": "The second-order ENO scheme is stable and accurate for Eikonal equations, but, like the upwind plan, is penalized for less accurate representation of the curved obstacle on a structured grid. Otherwise, it is efficient and robust."
+    },
+    "branch_name": "direct_dense",
+    "metrics": {
+      "branch_name": "direct_dense",
+      "runtime_s": 34.19684028625488,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 1414213.5512002353,
+      "relative_residual": 1.4065521772863576,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 1,
+      "restart_round": 2,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "coarse_precheck_attempted": false,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 1,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 1,
+    "execution_stage_runtime_s": 34.19684028625488
+  }
+]

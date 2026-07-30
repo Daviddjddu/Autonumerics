@@ -1,0 +1,8 @@
+{
+  "best_plan_id": "plan_03_fv_upwind_ssprk_lowres",
+  "reasoning": "Among the evaluated plans, only plan_03_fv_upwind_ssprk_lowres completed successfully and provided residual error metrics. All other plans exceeded the runtime limit and did not produce results, so they cannot be considered. Plan_03 uses a stable, explicit SSP RK2 scheme with a conservative CFL number (0.5) and periodic boundary conditions, which are appropriate for the 2D ideal MHD equations specified. While the spatial and temporal resolution is relatively low, the plan does not violate stability or accuracy principles, and its residual errors are reported. Therefore, it is the only admissible and thus best plan.",
+  "ranking": [
+    {"plan_id": "plan_03_fv_upwind_ssprk_lowres", "rank": 1},
+    {"plan_id": "plan_01_fv_upwind_rungekutta", "rank": 2}
+  ]
+}

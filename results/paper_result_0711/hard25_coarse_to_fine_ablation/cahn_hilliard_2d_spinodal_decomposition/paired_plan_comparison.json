@@ -1,0 +1,212 @@
+[
+  {
+    "problem_id": "cahn_hilliard_2d_spinodal_decomposition",
+    "plan_id": "plan_fd_cn_64x64",
+    "coarse_success": false,
+    "direct_success": true,
+    "coarse_rejected_before_dense": true,
+    "coarse_execution_stage_runtime_s": 0.017573118209838867,
+    "direct_execution_stage_runtime_s": 21.844934940338135,
+    "runtime_delta_s_direct_minus_coarse": 21.827361822128296,
+    "runtime_reduction_percent_vs_direct": 99.91955518174885,
+    "coarse_dense_attempted": false,
+    "direct_dense_attempted": true,
+    "coarse_total_coarse_attempts": 0,
+    "coarse_total_dense_attempts": 0,
+    "direct_total_dense_attempts": 3,
+    "coarse_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": null,
+      "analytic_skipped": null,
+      "residual_note": null
+    },
+    "direct_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 3.47551816394645e-07,
+      "relative_residual": 1.737759081972356e-07,
+      "runtime_s": 21.844934940338135,
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "coarse_primary_quality": {
+      "metric_name": null,
+      "metric_value": null
+    },
+    "direct_primary_quality": {
+      "metric_name": "relative_residual",
+      "metric_value": 1.737759081972356e-07
+    }
+  },
+  {
+    "problem_id": "cahn_hilliard_2d_spinodal_decomposition",
+    "plan_id": "plan_fd_semi_implicit_128x128",
+    "coarse_success": true,
+    "direct_success": true,
+    "coarse_rejected_before_dense": false,
+    "coarse_execution_stage_runtime_s": 10.753353118896484,
+    "direct_execution_stage_runtime_s": 10.936158895492554,
+    "runtime_delta_s_direct_minus_coarse": 0.18280577659606934,
+    "runtime_reduction_percent_vs_direct": 1.6715720605652002,
+    "coarse_dense_attempted": true,
+    "direct_dense_attempted": true,
+    "coarse_total_coarse_attempts": 1,
+    "coarse_total_dense_attempts": 2,
+    "direct_total_dense_attempts": 2,
+    "coarse_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 1.734342605667267,
+      "relative_residual": 78.95219039252548,
+      "runtime_s": 10.753353118896484,
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "direct_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 1.9490985531919796,
+      "relative_residual": 88.42460377710393,
+      "runtime_s": 10.936158895492554,
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "coarse_primary_quality": {
+      "metric_name": "relative_residual",
+      "metric_value": 78.95219039252548
+    },
+    "direct_primary_quality": {
+      "metric_name": "relative_residual",
+      "metric_value": 88.42460377710393
+    }
+  },
+  {
+    "problem_id": "cahn_hilliard_2d_spinodal_decomposition",
+    "plan_id": "plan_spectral_imex_128x128",
+    "coarse_success": false,
+    "direct_success": true,
+    "coarse_rejected_before_dense": true,
+    "coarse_execution_stage_runtime_s": 0.010681867599487305,
+    "direct_execution_stage_runtime_s": 10.83390998840332,
+    "runtime_delta_s_direct_minus_coarse": 10.823228120803833,
+    "runtime_reduction_percent_vs_direct": 99.90140339350316,
+    "coarse_dense_attempted": false,
+    "direct_dense_attempted": true,
+    "coarse_total_coarse_attempts": 0,
+    "coarse_total_dense_attempts": 0,
+    "direct_total_dense_attempts": 2,
+    "coarse_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": null,
+      "analytic_skipped": null,
+      "residual_note": null
+    },
+    "direct_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 13687201.626601499,
+      "relative_residual": 18365826.796898074,
+      "runtime_s": 10.83390998840332,
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "coarse_primary_quality": {
+      "metric_name": null,
+      "metric_value": null
+    },
+    "direct_primary_quality": {
+      "metric_name": "relative_residual",
+      "metric_value": 18365826.796898074
+    }
+  },
+  {
+    "problem_id": "cahn_hilliard_2d_spinodal_decomposition",
+    "plan_id": "plan_fem_semi_implicit_64x64",
+    "coarse_success": true,
+    "direct_success": true,
+    "coarse_rejected_before_dense": false,
+    "coarse_execution_stage_runtime_s": 0.030364990234375,
+    "direct_execution_stage_runtime_s": 0.021780967712402344,
+    "runtime_delta_s_direct_minus_coarse": -0.008584022521972656,
+    "runtime_reduction_percent_vs_direct": -39.41065720915977,
+    "coarse_dense_attempted": true,
+    "direct_dense_attempted": true,
+    "coarse_total_coarse_attempts": 1,
+    "coarse_total_dense_attempts": 1,
+    "direct_total_dense_attempts": 1,
+    "coarse_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 0.07282331680419078,
+      "relative_residual": 157.8542804881326,
+      "runtime_s": 0.030364990234375,
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "direct_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 0.07282331680419078,
+      "relative_residual": 157.8542804881326,
+      "runtime_s": 0.021780967712402344,
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "coarse_primary_quality": {
+      "metric_name": "relative_residual",
+      "metric_value": 157.8542804881326
+    },
+    "direct_primary_quality": {
+      "metric_name": "relative_residual",
+      "metric_value": 157.8542804881326
+    }
+  },
+  {
+    "problem_id": "cahn_hilliard_2d_spinodal_decomposition",
+    "plan_id": "plan_fem_crank_nicolson_32x32",
+    "coarse_success": true,
+    "direct_success": true,
+    "coarse_rejected_before_dense": false,
+    "coarse_execution_stage_runtime_s": 0.00981903076171875,
+    "direct_execution_stage_runtime_s": 36.00522708892822,
+    "runtime_delta_s_direct_minus_coarse": 35.995408058166504,
+    "runtime_reduction_percent_vs_direct": 99.97272887423411,
+    "coarse_dense_attempted": true,
+    "direct_dense_attempted": true,
+    "coarse_total_coarse_attempts": 1,
+    "coarse_total_dense_attempts": 1,
+    "direct_total_dense_attempts": 2,
+    "coarse_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 1.7476985106819674,
+      "relative_residual": 78.82128874813425,
+      "runtime_s": 0.00981903076171875,
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "direct_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 8.64850558404456e-10,
+      "relative_residual": 2.4351757312839065e-10,
+      "runtime_s": 36.00522708892822,
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "coarse_primary_quality": {
+      "metric_name": "relative_residual",
+      "metric_value": 78.82128874813425
+    },
+    "direct_primary_quality": {
+      "metric_name": "relative_residual",
+      "metric_value": 2.4351757312839065e-10
+    }
+  }
+]

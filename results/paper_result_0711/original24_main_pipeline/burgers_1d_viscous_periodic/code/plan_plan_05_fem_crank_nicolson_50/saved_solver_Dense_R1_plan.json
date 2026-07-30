@@ -1,0 +1,41 @@
+{
+  "plan_id": "plan_05_fem_crank_nicolson_50",
+  "description": "Finite element method with linear elements in space and Crank-Nicolson implicit time stepping for robust diffusion handling and moderate resolution.",
+  "literature_reference": "Brenner, S. C. & Scott, L. R. (2008). The Mathematical Theory of Finite Element Methods.",
+  "spatial_discretization": {
+    "scheme": "fem",
+    "Nx": 50,
+    "Ny": null,
+    "Nz": null,
+    "order": 1,
+    "extra_parameters": {
+      "element_type": "linear",
+      "periodic": true
+    }
+  },
+  "time_stepping": {
+    "method": "Crank-Nicolson",
+    "dt": 0.002,
+    "Nt": 100,
+    "t_final": 0.2,
+    "explicit_or_implicit": "implicit",
+    "order": 2,
+    "extra_parameters": {}
+  },
+  "_plan_evaluation": {
+    "plan_id": "plan_05_fem_crank_nicolson_50",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  "_llm_score": 100,
+  "_llm_score_rationale": "FEM with Crank-Nicolson is stable and robust for this PDE; moderate resolution but no structural issues per evaluation."
+}

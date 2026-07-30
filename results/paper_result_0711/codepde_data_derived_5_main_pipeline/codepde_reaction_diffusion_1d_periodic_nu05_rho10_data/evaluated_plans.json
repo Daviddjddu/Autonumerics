@@ -1,0 +1,259 @@
+[
+  {
+    "plan_id": "plan_fd_cn_1024",
+    "error": "Solver failed after 3 attempts in Dense_R2.\nFailure: Traceback (most recent call last):\n  File \"./paper_basis_0710/scripts/runner_single_prob.py\", line 1192, in run_generated_solver\n    result = env[\"solve_pde\"](solver_pde_spec, plan)\n  File \"<string>\", line 121, in solve_pde\n  File \"<string>\", line 104, in solve_periodic_tridiag_jacobi\n  File \"/opt/miniconda3/envs/llm-pde/lib/python3.13/site-packages/numpy/lib/_twodim_base_impl.py\", line 326, in diag\n    return diagonal(v, k)\n  File \"/opt/miniconda3/envs/llm-pde/lib/python3.13/site-packages/numpy/_core/fromnumeric.py\", line 1666, in _diagonal_dispatcher\n    def _diagonal_dispatcher(a, offset=None, axis1=None, axis2=None):\n    \n  File \"./paper_basis_0710/scripts/runner_single_prob.py\", line 1010, in _timeout_handler\n    raise SolverTimeoutError(\"Solver execution timed out (exceeded 120 seconds).\")\nrunner_single_prob.SolverTimeoutError: Solver execution timed out (exceeded 120 seconds).\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"./paper_basis_0710/scripts/runner_single_prob.py\", line 1296, in run_with_critic\n    result = run_generated_solver(code, pde_spec, plan)\n  File \"./paper_basis_0710/scripts/runner_single_prob.py\", line 1194, in run_generated_solver\n    raise RuntimeError(f\"Solver execution failed with runtime error: {e}\") from e\nRuntimeError: Solver execution failed with runtime error: Solver execution timed out (exceeded 120 seconds).\n"
+  },
+  {
+    "plan_id": "plan_spectral_imex_1024",
+    "metrics": {
+      "runtime_s": 23.010441064834595,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 0.00045702587976429387,
+      "relative_residual": 0.0006249614600176939,
+      "num_attempts": 2,
+      "restarts_used": 0,
+      "restart_round": 1
+    },
+    "plan": {
+      "plan_id": "plan_spectral_imex_1024",
+      "description": "Fourier spectral spatial discretization with IMEX time stepping: implicit for diffusion, explicit for nonlinear reaction, high resolution Nx=1024, periodic BCs.",
+      "literature_reference": null,
+      "spatial_discretization": {
+        "scheme": "spectral",
+        "Nx": 1024,
+        "Ny": null,
+        "Nz": null,
+        "order": null,
+        "extra_parameters": {
+          "basis": "Fourier",
+          "boundary_condition": "periodic"
+        }
+      },
+      "time_stepping": {
+        "method": "IMEX Runge-Kutta",
+        "dt": 0.01,
+        "Nt": 100,
+        "t_final": 1.0,
+        "explicit_or_implicit": "semi-implicit",
+        "order": 2,
+        "extra_parameters": {
+          "implicit_part": "diffusion",
+          "explicit_part": "reaction",
+          "output_dt": 0.01
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_spectral_imex_1024",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "Periodic boundary conditions are compatible with spectral discretization.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Spectral IMEX is highly suitable for periodic, diffusion-reaction problems, offering high spatial accuracy and stable time integration. Pre-execution evaluation is fully positive."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_reaction_diffusion_1d_periodic_nu05_rho10_data_2026-07-11_00-46-42/code/plan_plan_spectral_imex_1024/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_reaction_diffusion_1d_periodic_nu05_rho10_data_2026-07-11_00-46-42/code/plan_plan_spectral_imex_1024/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_reaction_diffusion_1d_periodic_nu05_rho10_data_2026-07-11_00-46-42/code/plan_plan_spectral_imex_1024/saved_solver_Dense_R1_run.py"
+    }
+  },
+  {
+    "plan_id": "plan_fd_semiimplicit_1024",
+    "metrics": {
+      "runtime_s": 23.442545890808105,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 0.0009080882026211544,
+      "relative_residual": 0.001242880226131059,
+      "num_attempts": 2,
+      "restarts_used": 0,
+      "restart_round": 1
+    },
+    "plan": {
+      "plan_id": "plan_fd_semiimplicit_1024",
+      "description": "Finite difference spatial discretization with semi-implicit time stepping: implicit for diffusion term, explicit for nonlinear reaction, high resolution Nx=1024, periodic BCs.",
+      "literature_reference": null,
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 1024,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "boundary_condition": "periodic"
+        }
+      },
+      "time_stepping": {
+        "method": "Semi-implicit Euler",
+        "dt": 0.01,
+        "Nt": 100,
+        "t_final": 1.0,
+        "explicit_or_implicit": "semi-implicit",
+        "order": 1,
+        "extra_parameters": {
+          "output_dt": 0.01,
+          "nonlinear_solver": "fixed-point iteration",
+          "tolerance": 1e-06,
+          "max_iterations": 20
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_semiimplicit_1024",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 98,
+      "_llm_score_rationale": "Semi-implicit splitting (implicit for diffusion, explicit for reaction) is efficient and stable for this problem. High spatial resolution is a plus. Pre-execution evaluation is fully positive."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_reaction_diffusion_1d_periodic_nu05_rho10_data_2026-07-11_00-46-42/code/plan_plan_fd_semiimplicit_1024/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_reaction_diffusion_1d_periodic_nu05_rho10_data_2026-07-11_00-46-42/code/plan_plan_fd_semiimplicit_1024/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_reaction_diffusion_1d_periodic_nu05_rho10_data_2026-07-11_00-46-42/code/plan_plan_fd_semiimplicit_1024/saved_solver_Dense_R1_run.py"
+    }
+  },
+  {
+    "plan_id": "plan_fd_backward_euler_512",
+    "metrics": {
+      "runtime_s": 20.43359899520874,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 0.3732453471085672,
+      "relative_residual": 0.7390802195510084,
+      "num_attempts": 2,
+      "restarts_used": 0,
+      "restart_round": 1
+    },
+    "plan": {
+      "plan_id": "plan_fd_backward_euler_512",
+      "description": "Finite difference spatial discretization with backward Euler implicit time stepping, medium resolution (Nx=512), periodic BCs.",
+      "literature_reference": "Strikwerda (2004), implicit finite-difference schemes.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 512,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "boundary_condition": "periodic"
+        }
+      },
+      "time_stepping": {
+        "method": "Backward Euler",
+        "dt": 0.01,
+        "Nt": 100,
+        "t_final": 1.0,
+        "explicit_or_implicit": "implicit",
+        "order": 1,
+        "extra_parameters": {
+          "output_dt": 0.01,
+          "nonlinear_solver": "Newton-Raphson",
+          "tolerance": 1e-08,
+          "max_iterations": 50
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_backward_euler_512",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 95,
+      "_llm_score_rationale": "Backward Euler is unconditionally stable and robust, but only first-order accurate in time. Medium spatial resolution is acceptable but not optimal. Pre-execution evaluation is fully positive."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_reaction_diffusion_1d_periodic_nu05_rho10_data_2026-07-11_00-46-42/code/plan_plan_fd_backward_euler_512/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_reaction_diffusion_1d_periodic_nu05_rho10_data_2026-07-11_00-46-42/code/plan_plan_fd_backward_euler_512/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_reaction_diffusion_1d_periodic_nu05_rho10_data_2026-07-11_00-46-42/code/plan_plan_fd_backward_euler_512/saved_solver_Dense_R1_run.py"
+    }
+  },
+  {
+    "plan_id": "plan_fv_cn_512",
+    "metrics": {
+      "runtime_s": 20.97261691093445,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 0.1967804986134583,
+      "relative_residual": 0.3570074343598472,
+      "num_attempts": 2,
+      "restarts_used": 0,
+      "restart_round": 1
+    },
+    "plan": {
+      "plan_id": "plan_fv_cn_512",
+      "description": "Finite volume spatial discretization with Crank-Nicolson implicit time stepping, medium resolution Nx=512, periodic BCs.",
+      "literature_reference": "Strikwerda (2004), Crank-Nicolson time discretization.",
+      "spatial_discretization": {
+        "scheme": "finite_volume",
+        "Nx": 512,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "reconstruction": "piecewise constant",
+          "boundary_condition": "periodic"
+        }
+      },
+      "time_stepping": {
+        "method": "Crank-Nicolson",
+        "dt": 0.01,
+        "Nt": 100,
+        "t_final": 1.0,
+        "explicit_or_implicit": "implicit",
+        "order": 2,
+        "extra_parameters": {
+          "output_dt": 0.01,
+          "nonlinear_solver": "Newton-Raphson",
+          "tolerance": 1e-08,
+          "max_iterations": 50
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fv_cn_512",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 93,
+      "_llm_score_rationale": "Crank-Nicolson with finite volume is robust and second-order accurate, but the spatial resolution (Nx=512) is moderate compared to the highest-resolution plans. Pre-execution evaluation is fully positive."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_reaction_diffusion_1d_periodic_nu05_rho10_data_2026-07-11_00-46-42/code/plan_plan_fv_cn_512/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_reaction_diffusion_1d_periodic_nu05_rho10_data_2026-07-11_00-46-42/code/plan_plan_fv_cn_512/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_reaction_diffusion_1d_periodic_nu05_rho10_data_2026-07-11_00-46-42/code/plan_plan_fv_cn_512/saved_solver_Dense_R1_run.py"
+    }
+  }
+]

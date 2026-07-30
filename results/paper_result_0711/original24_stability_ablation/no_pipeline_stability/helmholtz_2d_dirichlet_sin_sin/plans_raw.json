@@ -1,0 +1,262 @@
+[
+  {
+    "plan_id": "plan_01_fdm_2nd_order",
+    "description": "Use a second-order finite difference method on a uniform grid with homogeneous Dirichlet boundary conditions. Solve the resulting linear system with a direct sparse solver.",
+    "literature_reference": "Strikwerda, J. C. (2004). Finite Difference Schemes and Partial Differential Equations.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 64,
+      "Ny": 64,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_type": "uniform",
+        "boundary_conditions": "Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_02_fem_linear_triangles",
+    "description": "Use linear Lagrange finite elements on a triangular mesh with homogeneous Dirichlet boundary conditions. Assemble and solve the linear system using a sparse direct solver.",
+    "literature_reference": "Ern, A., & Guermond, J.-L. (2004). Theory and Practice of Finite Elements.",
+    "spatial_discretization": {
+      "scheme": "finite_element",
+      "Nx": 32,
+      "Ny": 32,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "element_type": "triangular",
+        "mesh_type": "unstructured",
+        "boundary_conditions": "Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_03_fem_quadratic_triangles",
+    "description": "Use quadratic Lagrange finite elements on a triangular mesh for higher accuracy. Solve the resulting linear system with an iterative solver preconditioned by algebraic multigrid.",
+    "literature_reference": "Brenner, S. C., & Scott, L. R. (2008). The Mathematical Theory of Finite Element Methods.",
+    "spatial_discretization": {
+      "scheme": "finite_element",
+      "Nx": 24,
+      "Ny": 24,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "element_type": "triangular",
+        "mesh_type": "unstructured",
+        "boundary_conditions": "Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_04_spectral_chebyshev",
+    "description": "Use a spectral collocation method with Chebyshev polynomials on a tensor-product grid. Enforce Dirichlet boundary conditions strongly. Solve the dense linear system with a direct solver.",
+    "literature_reference": "Trefethen, L. N. (2000). Spectral Methods in MATLAB.",
+    "spatial_discretization": {
+      "scheme": "spectral_collocation",
+      "Nx": 32,
+      "Ny": 32,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "polynomial_basis": "Chebyshev",
+        "grid_type": "tensor_product",
+        "boundary_conditions": "Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_05_spectral_fourier_chebyshev",
+    "description": "Use a mixed spectral method with Fourier basis in x and Chebyshev in y to handle Dirichlet BCs in y and periodicity in x (approximate). Solve the linear system with a direct solver.",
+    "literature_reference": "Canuto, C., Hussaini, M. Y., Quarteroni, A., & Zang, T. A. (2006). Spectral Methods: Fundamentals in Single Domains.",
+    "spatial_discretization": {
+      "scheme": "spectral_collocation",
+      "Nx": 64,
+      "Ny": 32,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "basis_x": "Fourier",
+        "basis_y": "Chebyshev",
+        "boundary_conditions": "Dirichlet in y, periodic in x (approximate)"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_06_fvm_cell_centered",
+    "description": "Use a finite volume method on a uniform Cartesian grid with cell-centered unknowns and second-order accurate flux approximations. Enforce Dirichlet boundary conditions strongly. Solve the resulting linear system with a sparse direct solver.",
+    "literature_reference": "LeVeque, R. J. (2002). Finite Volume Methods for Hyperbolic Problems.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 64,
+      "Ny": 64,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_type": "uniform",
+        "unknown_location": "cell_centered",
+        "boundary_conditions": "Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_07_discontinuous_galerkin_p1",
+    "description": "Use a discontinuous Galerkin method with piecewise linear polynomials on a triangular mesh. Enforce Dirichlet boundary conditions weakly via numerical fluxes. Solve the resulting linear system with an iterative solver.",
+    "literature_reference": "Cockburn, B., & Shu, C.-W. (2001). Runge–Kutta Discontinuous Galerkin Methods for Convection-Dominated Problems.",
+    "spatial_discretization": {
+      "scheme": "discontinuous_galerkin",
+      "Nx": 32,
+      "Ny": 32,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "element_type": "triangular",
+        "mesh_type": "unstructured",
+        "boundary_conditions": "Dirichlet (weak enforcement)"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_08_multigrid_fdm_2nd_order",
+    "description": "Use a second-order finite difference discretization on a uniform grid combined with a geometric multigrid solver for efficient solution of the linear system with Dirichlet boundary conditions.",
+    "literature_reference": "Briggs, W. L., Henson, V. E., & McCormick, S. F. (2000). A Multigrid Tutorial.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 128,
+      "Ny": 128,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_type": "uniform",
+        "boundary_conditions": "Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_09_hp_fem_quadrilateral",
+    "description": "Use hp-adaptive finite element method with higher-order polynomials (order 3) on a quadrilateral mesh. Enforce Dirichlet boundary conditions strongly. Solve the linear system with a preconditioned iterative solver.",
+    "literature_reference": "Schwab, C. (1998). p- and hp- Finite Element Methods.",
+    "spatial_discretization": {
+      "scheme": "finite_element",
+      "Nx": 16,
+      "Ny": 16,
+      "Nz": null,
+      "order": 3,
+      "extra_parameters": {
+        "element_type": "quadrilateral",
+        "mesh_type": "structured",
+        "boundary_conditions": "Dirichlet",
+        "adaptivity": "hp-adaptive"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_10_meshless_rbf_collocation",
+    "description": "Use a meshless radial basis function (RBF) collocation method with Gaussian kernels to discretize the Helmholtz equation on scattered points in the domain. Enforce Dirichlet boundary conditions by collocation. Solve the dense linear system with a direct solver.",
+    "literature_reference": "Fasshauer, G. E. (2007). Meshfree Approximation Methods with MATLAB.",
+    "spatial_discretization": {
+      "scheme": "meshless_rbf",
+      "Nx": 100,
+      "Ny": null,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "rbf_type": "Gaussian",
+        "shape_parameter": 1.0,
+        "point_distribution": "scattered",
+        "boundary_conditions": "Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  }
+]

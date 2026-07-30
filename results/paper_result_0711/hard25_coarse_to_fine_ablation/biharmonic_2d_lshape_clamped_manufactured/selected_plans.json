@@ -1,0 +1,209 @@
+[
+  {
+    "plan_id": "plan_fd_biharmonic_2d_loworder",
+    "description": "Low-order finite difference discretization on a uniform grid with direct biharmonic operator approximation and clamped BC enforcement",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 50,
+      "Ny": 50,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_type": "uniform",
+        "domain_shape": "L-shaped domain with cutout handled by masking or ghost points"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    },
+    "_plan_evaluation": {
+      "plan_id": "plan_fd_biharmonic_2d_loworder",
+      "verdict": "accept",
+      "total_score": 100.0,
+      "stability_score": 100,
+      "geometry_score": 100,
+      "resolution_score": 100,
+      "cost_score": 100,
+      "red_flags": [],
+      "recommended_changes": [],
+      "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+      "operator_compatibility_score": 100,
+      "stability_proxies": {}
+    },
+    "_llm_score": 100,
+    "_llm_score_rationale": "Pre-execution evaluation fully accepts this plan. While low-order FD is less accurate on complex domains, the plan is robust, stable, and efficient for moderate accuracy requirements."
+  },
+  {
+    "plan_id": "plan_fem_biharmonic_2d_highorder",
+    "description": "High-order conforming finite element method using Argyris elements for biharmonic equation on L-shaped domain with clamped boundary conditions",
+    "literature_reference": "Brenner & Scott (2008), The Mathematical Theory of Finite Element Methods",
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 200,
+      "Ny": 200,
+      "Nz": null,
+      "order": 5,
+      "extra_parameters": {
+        "element_type": "Argyris",
+        "mesh_type": "unstructured triangular mesh conforming to L-shaped domain"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    },
+    "_plan_evaluation": {
+      "plan_id": "plan_fem_biharmonic_2d_highorder",
+      "verdict": "accept",
+      "total_score": 100.0,
+      "stability_score": 100,
+      "geometry_score": 100,
+      "resolution_score": 100,
+      "cost_score": 100,
+      "red_flags": [],
+      "recommended_changes": [],
+      "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+      "operator_compatibility_score": 100,
+      "stability_proxies": {}
+    },
+    "_llm_score": 100,
+    "_llm_score_rationale": "High-order conforming FEM with Argyris elements is the gold standard for biharmonic problems with clamped BCs, especially on irregular domains. Fully accepted by pre-execution evaluation."
+  },
+  {
+    "plan_id": "plan_fem_mixed_formulation",
+    "description": "Mixed finite element method splitting biharmonic into two Poisson problems with continuous Lagrange elements on unstructured mesh",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 150,
+      "Ny": 150,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "formulation": "mixed",
+        "mesh_type": "unstructured triangular mesh",
+        "element_type": "continuous Lagrange"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    },
+    "_plan_evaluation": {
+      "plan_id": "plan_fem_mixed_formulation",
+      "verdict": "accept",
+      "total_score": 100.0,
+      "stability_score": 100,
+      "geometry_score": 100,
+      "resolution_score": 100,
+      "cost_score": 100,
+      "red_flags": [],
+      "recommended_changes": [],
+      "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+      "operator_compatibility_score": 100,
+      "stability_proxies": {}
+    },
+    "_llm_score": 100,
+    "_llm_score_rationale": "Mixed FEM splitting into Poisson problems is a well-established, stable, and efficient approach for biharmonic equations. Fully accepted by pre-execution evaluation."
+  },
+  {
+    "plan_id": "plan_fvm_biharmonic_2d",
+    "description": "Finite volume discretization using cell-centered scheme with second-order accurate stencil for biharmonic operator on Cartesian grid with cutout",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 80,
+      "Ny": 80,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_type": "Cartesian",
+        "domain_shape": "L-shaped domain handled by masking cells",
+        "boundary_condition_implementation": "ghost cells enforcing clamped BC"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    },
+    "_plan_evaluation": {
+      "plan_id": "plan_fvm_biharmonic_2d",
+      "verdict": "accept",
+      "total_score": 100.0,
+      "stability_score": 100,
+      "geometry_score": 100,
+      "resolution_score": 100,
+      "cost_score": 100,
+      "red_flags": [],
+      "recommended_changes": [],
+      "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+      "operator_compatibility_score": 100,
+      "stability_proxies": {}
+    },
+    "_llm_score": 100,
+    "_llm_score_rationale": "Second-order FVM is robust and handles complex domains via masking. While not as high-order as FEM, it is efficient and fully accepted by pre-execution evaluation."
+  },
+  {
+    "plan_id": "plan_spectral_fem_biharmonic",
+    "description": "Spectral element method combining high-order polynomial basis on quadrilateral elements conforming to L-shaped domain with clamped BC",
+    "literature_reference": "Trefethen (2000), Spectral Methods in MATLAB",
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 64,
+      "Ny": 64,
+      "Nz": null,
+      "order": 8,
+      "extra_parameters": {
+        "element_type": "spectral element",
+        "mesh_type": "quadrilateral mesh conforming to L-shaped domain"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    },
+    "_plan_evaluation": {
+      "plan_id": "plan_spectral_fem_biharmonic",
+      "verdict": "accept",
+      "total_score": 100.0,
+      "stability_score": 100,
+      "geometry_score": 100,
+      "resolution_score": 100,
+      "cost_score": 100,
+      "red_flags": [],
+      "recommended_changes": [],
+      "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+      "operator_compatibility_score": 100,
+      "stability_proxies": {}
+    },
+    "_llm_score": 100,
+    "_llm_score_rationale": "Spectral element methods offer very high accuracy and are well-suited for smooth solutions and complex domains. Fully accepted by pre-execution evaluation."
+  }
+]

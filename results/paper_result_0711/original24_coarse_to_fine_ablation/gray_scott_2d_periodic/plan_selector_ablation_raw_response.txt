@@ -1,0 +1,10 @@
+{
+  "best_plan_id": "plan_fd_semi_implicit_100x100",
+  "reasoning": "All plans except 'plan_adi_cn_128x128' completed successfully; 'plan_adi_cn_128x128' failed due to numerical instability and is discarded. Among the remaining plans, 'plan_fd_semi_implicit_100x100' achieves the lowest residual_l2 (0.0007501) and relative_residual (0.0007602), indicating the highest accuracy. It also has the fastest runtime (0.027s), making it both the most accurate and efficient. All plans use appropriate boundary conditions and discretizations for the periodic reaction-diffusion system. While 'plan_fem_cn_100x100' and 'plan_spectral_imex_64x64' are also stable and accurate, their residuals are higher and runtimes slower than the best plan. 'plan_fd_cn_100x100' is much slower and less accurate. Therefore, 'plan_fd_semi_implicit_100x100' is the best choice.",
+  "ranking": [
+    {"plan_id": "plan_fd_semi_implicit_100x100", "rank": 1},
+    {"plan_id": "plan_fem_cn_100x100", "rank": 2},
+    {"plan_id": "plan_spectral_imex_64x64", "rank": 3},
+    {"plan_id": "plan_fd_cn_100x100", "rank": 4}
+  ]
+}

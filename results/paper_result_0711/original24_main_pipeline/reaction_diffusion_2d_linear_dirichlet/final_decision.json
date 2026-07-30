@@ -1,0 +1,26 @@
+{
+  "best_plan_id": "plan_fd_crank_nicolson_mediumres",
+  "reasoning": "All plans use appropriate implicit schemes and Dirichlet BCs for the reaction-diffusion problem, so none are discarded for stability or boundary condition violations. The analytic solution is available, so L2 error is the primary criterion. 'plan_fd_crank_nicolson_mediumres' achieves the lowest L2 error (0.0653), significantly outperforming all others. Its runtime (43.57s) is higher than the fastest plan, but the accuracy gain is substantial and justifies the moderate cost. The next best in accuracy is 'plan_finite_volume_roe_implicit' (L2 error 0.2935, runtime 33.58s), but its error is over 4x larger. The ADI and spectral Chebyshev plans are both much less accurate despite higher resolution or more advanced methods, likely due to implementation or parameter choices. Thus, 'plan_fd_crank_nicolson_mediumres' is the clear best choice, with 'plan_finite_volume_roe_implicit' as the runner-up.",
+  "ranking": [
+    {
+      "plan_id": "plan_fd_crank_nicolson_mediumres",
+      "rank": 1
+    },
+    {
+      "plan_id": "plan_finite_volume_roe_implicit",
+      "rank": 2
+    },
+    {
+      "plan_id": "plan_fem_crank_nicolson_mediumres",
+      "rank": 3
+    },
+    {
+      "plan_id": "plan_fd_adi_highres",
+      "rank": 4
+    },
+    {
+      "plan_id": "plan_spectral_chebyshev_crank_nicolson",
+      "rank": 5
+    }
+  ]
+}

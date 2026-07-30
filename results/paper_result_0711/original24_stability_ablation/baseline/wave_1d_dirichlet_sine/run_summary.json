@@ -1,0 +1,120 @@
+{
+  "problem_id": "wave_1d_dirichlet_sine",
+  "condition_name": "baseline",
+  "include_planner_stability": true,
+  "include_selector_stability": true,
+  "shared_pde_spec": true,
+  "shared_planner_output": true,
+  "shared_formulation_runtime_s": 3.0627899169921875,
+  "use_coarse_grid": true,
+  "evaluation_mode": "full",
+  "method_candidates": [
+    "leapfrog_or_centered_time",
+    "runge_kutta"
+  ],
+  "num_raw_generated_plans": 10,
+  "num_generated_plans": 9,
+  "num_low_risk_generated_plans": 9,
+  "num_evaluator_accept": 9,
+  "num_evaluator_accept_with_modification": 0,
+  "num_evaluator_reject": 0,
+  "mean_plan_evaluator_score": 100.0,
+  "num_selected_plans": 5,
+  "num_selected_plans_for_stability": 5,
+  "num_successful_candidate_plans": 5,
+  "num_first_try_stable_candidates": 5,
+  "num_restart_recovered_candidates": 0,
+  "stability_rate": 1.0,
+  "execution_stability_rate": 1.0,
+  "first_try_stability_rate": 1.0,
+  "restart_penalized_stability_rate": 1.0,
+  "selected_5_stability_rate": 1.0,
+  "execution_stability_breakdown": [
+    {
+      "execution_stability_label": "stable",
+      "execution_stability_score": 1.0,
+      "first_try_stable": true,
+      "needed_restart": false,
+      "attempt_budget": 6,
+      "estimated_attempts_used": 1
+    },
+    {
+      "execution_stability_label": "stable",
+      "execution_stability_score": 1.0,
+      "first_try_stable": true,
+      "needed_restart": false,
+      "attempt_budget": 6,
+      "estimated_attempts_used": 1
+    },
+    {
+      "execution_stability_label": "stable",
+      "execution_stability_score": 1.0,
+      "first_try_stable": true,
+      "needed_restart": false,
+      "attempt_budget": 6,
+      "estimated_attempts_used": 1
+    },
+    {
+      "execution_stability_label": "stable",
+      "execution_stability_score": 1.0,
+      "first_try_stable": true,
+      "needed_restart": false,
+      "attempt_budget": 6,
+      "estimated_attempts_used": 1
+    },
+    {
+      "execution_stability_label": "stable",
+      "execution_stability_score": 1.0,
+      "first_try_stable": true,
+      "needed_restart": false,
+      "attempt_budget": 6,
+      "estimated_attempts_used": 1
+    }
+  ],
+  "num_dense_evaluations": 5,
+  "num_coarse_rejected": 0,
+  "dense_eval_avoidance_rate": 0.0,
+  "coarse_to_dense_success_rate": 1.0,
+  "mean_total_coarse_attempts": 1.2,
+  "mean_total_dense_attempts": 1.0,
+  "num_plan_timeouts": 0,
+  "plan_timeout_s": 120,
+  "mean_plan_wall_clock_runtime_s": 11.912917327880859,
+  "mean_generated_plan_stability": 100.0,
+  "mean_selected_plan_stability": 100.0,
+  "low_risk_generated_plan_rate": 1.0,
+  "top_ranked_plan_stability": {
+    "plan_id": "plan_01_fd_2nd_order_leapfrog",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "No major structural incompatibility was detected by the pre-execution evaluator."
+    ],
+    "issues": []
+  },
+  "best_plan_id": "plan_02_fd_4th_order_runge_kutta",
+  "best_metrics": {
+    "runtime_s": 8.434844970703125,
+    "l2_error": 1.1056443618537669e-11,
+    "max_error": 5.272256589639035e-11,
+    "residual_l2": null,
+    "relative_residual": null,
+    "num_attempts": 1,
+    "dense_attempt_budget": 6,
+    "dense_attempts_per_round": 3,
+    "max_restart_rounds": 2,
+    "dense_retries": 2,
+    "restarts_used": 0,
+    "restart_round": 1,
+    "used_coarse_grid": true,
+    "evaluation_mode": "full",
+    "evaluation_level": "dense",
+    "analytic_skipped": false,
+    "analytic_error_note": null,
+    "explicit_l2_required": true,
+    "quality_metric_valid": true,
+    "residual_note": ""
+  },
+  "total_problem_runtime_s": 66.45725297927856,
+  "out_dir": "corrected_results/original24_wave_euler_stability_rerun_2026-07-11/ablation_2026-07-11_20-40-06/baseline/run_wave_1d_dirichlet_sine_2026-07-11_20-41-43"
+}

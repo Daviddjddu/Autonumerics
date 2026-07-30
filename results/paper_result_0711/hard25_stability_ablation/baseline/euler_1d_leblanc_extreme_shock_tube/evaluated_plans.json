@@ -1,0 +1,378 @@
+[
+  {
+    "plan_id": "plan_fd_weno5_rk4_400",
+    "plan": {
+      "plan_id": "plan_fd_weno5_rk4_400",
+      "description": "High-order finite difference with 400 points, 5th-order WENO spatial discretization and classical 4th-order explicit Runge-Kutta time stepping",
+      "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 400,
+        "Ny": null,
+        "Nz": null,
+        "order": 5,
+        "extra_parameters": {
+          "flux_type": "WENO5",
+          "reconstruction": "WENO"
+        }
+      },
+      "time_stepping": {
+        "method": "classical Runge-Kutta 4th order",
+        "dt": 1.2e-05,
+        "Nt": 5000,
+        "t_final": 0.06,
+        "explicit_or_implicit": "explicit",
+        "order": 4,
+        "extra_parameters": {
+          "CFL": 0.6,
+          "output_dt": 0.001
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_weno5_rk4_400",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "High-order WENO5 with fine resolution and 4th-order time stepping is highly suitable for extreme shocks and discontinuities, offering excellent stability, accuracy, and robustness for the Euler equations in this regime."
+    },
+    "error": "plan run exceeded 120 seconds",
+    "plan_timed_out": true,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 120.0,
+    "coarse_precheck_attempted": false,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": false,
+    "dense_evaluation_passed": false,
+    "last_failed_phase": "plan_timeout",
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 0
+  },
+  {
+    "plan_id": "plan_fd_muscl_rk3_300",
+    "plan": {
+      "plan_id": "plan_fd_muscl_rk3_300",
+      "description": "Finite difference with 300 points, MUSCL reconstruction with minmod limiter and 3rd-order TVD Runge-Kutta explicit time stepping",
+      "literature_reference": "Strikwerda (2004)",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 300,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "flux_type": "Rusanov",
+          "reconstruction": "MUSCL minmod limiter"
+        }
+      },
+      "time_stepping": {
+        "method": "TVD Runge-Kutta 3rd order",
+        "dt": 2e-05,
+        "Nt": 3000,
+        "t_final": 0.06,
+        "explicit_or_implicit": "explicit",
+        "order": 3,
+        "extra_parameters": {
+          "CFL": 0.8,
+          "output_dt": 0.001
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_muscl_rk3_300",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "MUSCL with minmod limiter and TVD RK3 is a robust, well-established shock-capturing scheme, providing good accuracy and stability for the LeBlanc problem at moderate computational cost."
+    },
+    "metrics": {
+      "runtime_s": 85.79784607887268,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 0.6750444241537231,
+      "relative_residual": 0.3885208500587319,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "final_code_path": "corrected_results/ablation_study_hard25/stability_paired_rerun_next5/ablation_2026-07-10_13-20-27/baseline/run_euler_1d_leblanc_extreme_shock_tube_2026-07-10_14-00-44/code/plan_plan_fd_muscl_rk3_300/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 3,
+    "total_dense_attempts": 1,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 85.91576623916626
+  },
+  {
+    "plan_id": "plan_fd_weno3_rk3_300",
+    "plan": {
+      "plan_id": "plan_fd_weno3_rk3_300",
+      "description": "Finite difference with 300 points, 3rd-order WENO spatial discretization and 3rd-order TVD Runge-Kutta explicit time stepping",
+      "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 300,
+        "Ny": null,
+        "Nz": null,
+        "order": 3,
+        "extra_parameters": {
+          "flux_type": "WENO3",
+          "reconstruction": "WENO"
+        }
+      },
+      "time_stepping": {
+        "method": "TVD Runge-Kutta 3rd order",
+        "dt": 2e-05,
+        "Nt": 3000,
+        "t_final": 0.06,
+        "explicit_or_implicit": "explicit",
+        "order": 3,
+        "extra_parameters": {
+          "CFL": 0.7,
+          "output_dt": 0.001
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_weno3_rk3_300",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "WENO3 with TVD RK3 is a strong, robust choice for shock-dominated flows, balancing accuracy, stability, and efficiency for this problem."
+    },
+    "metrics": {
+      "runtime_s": 72.42573618888855,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 0.7850854631061396,
+      "relative_residual": 0.4515410512447362,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "final_code_path": "corrected_results/ablation_study_hard25/stability_paired_rerun_next5/ablation_2026-07-10_13-20-27/baseline/run_euler_1d_leblanc_extreme_shock_tube_2026-07-10_14-00-44/code/plan_plan_fd_weno3_rk3_300/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 3,
+    "total_dense_attempts": 1,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 72.54760074615479
+  },
+  {
+    "plan_id": "plan_fd_lax_wendroff_rk2_150",
+    "plan": {
+      "plan_id": "plan_fd_lax_wendroff_rk2_150",
+      "description": "Finite difference with 150 points, Lax-Wendroff scheme and 2nd-order explicit Runge-Kutta time stepping",
+      "literature_reference": "Strikwerda (2004)",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 150,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "flux_type": "Lax-Wendroff",
+          "reconstruction": "none"
+        }
+      },
+      "time_stepping": {
+        "method": "Heun's method (RK2)",
+        "dt": 3.3e-05,
+        "Nt": 1818,
+        "t_final": 0.06,
+        "explicit_or_implicit": "explicit",
+        "order": 2,
+        "extra_parameters": {
+          "CFL": 0.7,
+          "output_dt": 0.001
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_lax_wendroff_rk2_150",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Lax-Wendroff with RK2 is a classical, stable scheme for hyperbolic conservation laws; while it may introduce some oscillations near shocks, the evaluator found no major issues and the resolution is reasonable."
+    },
+    "metrics": {
+      "runtime_s": 22.213172912597656,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 3805102.2549291286,
+      "relative_residual": 1425.0847894304718,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "final_code_path": "corrected_results/ablation_study_hard25/stability_paired_rerun_next5/ablation_2026-07-10_13-20-27/baseline/run_euler_1d_leblanc_extreme_shock_tube_2026-07-10_14-00-44/code/plan_plan_fd_lax_wendroff_rk2_150/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 22.322054147720337
+  },
+  {
+    "plan_id": "plan_fd_central_diff_rk4_300",
+    "plan": {
+      "plan_id": "plan_fd_central_diff_rk4_300",
+      "description": "Finite difference with 300 points, central difference spatial discretization and classical 4th-order explicit Runge-Kutta time stepping with added artificial viscosity",
+      "literature_reference": "Strikwerda (2004)",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 300,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "flux_type": "central_difference",
+          "artificial_viscosity": "second_order"
+        }
+      },
+      "time_stepping": {
+        "method": "classical Runge-Kutta 4th order",
+        "dt": 1.5e-05,
+        "Nt": 4000,
+        "t_final": 0.06,
+        "explicit_or_implicit": "explicit",
+        "order": 4,
+        "extra_parameters": {
+          "CFL": 0.5,
+          "output_dt": 0.001
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_central_diff_rk4_300",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Central differences with added artificial viscosity and high-order time integration can be effective for shock problems if viscosity is tuned; the evaluator found no structural issues, so this plan is suitable."
+    },
+    "metrics": {
+      "runtime_s": 59.62846517562866,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 0.016003776913836802,
+      "relative_residual": 0.01558659736973494,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "final_code_path": "corrected_results/ablation_study_hard25/stability_paired_rerun_next5/ablation_2026-07-10_13-20-27/baseline/run_euler_1d_leblanc_extreme_shock_tube_2026-07-10_14-00-44/code/plan_plan_fd_central_diff_rk4_300/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 3,
+    "total_dense_attempts": 1,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 59.73740005493164
+  }
+]

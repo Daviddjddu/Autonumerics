@@ -1,0 +1,327 @@
+[
+  {
+    "plan_id": "plan_fd_loworder_5d",
+    "description": "Low-order finite difference discretization with second-order central differences on a moderate grid for the 5D Helmholtz equation with Dirichlet BCs.",
+    "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 16,
+      "Ny": 16,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "dimensions": 5,
+        "grid_shape": [
+          16,
+          16,
+          16,
+          16,
+          16
+        ],
+        "boundary_conditions": "homogeneous Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_fd_highorder_5d",
+    "description": "Higher-order finite difference discretization using fourth-order central differences on a finer 5D grid for improved accuracy.",
+    "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 32,
+      "Ny": 32,
+      "Nz": null,
+      "order": 4,
+      "extra_parameters": {
+        "dimensions": 5,
+        "grid_shape": [
+          32,
+          32,
+          32,
+          32,
+          32
+        ],
+        "boundary_conditions": "homogeneous Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_fem_linear_5d",
+    "description": "Conforming linear finite element method (Galerkin) on a structured 5D mesh with homogeneous Dirichlet boundary conditions.",
+    "literature_reference": "Brenner & Scott (2008), conforming Galerkin finite elements.",
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 10,
+      "Ny": 10,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "dimensions": 5,
+        "grid_shape": [
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "element_type": "simplex or hypercube",
+        "boundary_conditions": "homogeneous Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_fem_quadratic_5d",
+    "description": "Higher-order quadratic finite element method (Galerkin) on a structured 5D mesh to improve solution smoothness and accuracy.",
+    "literature_reference": "Brenner & Scott (2008), conforming Galerkin finite elements.",
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 8,
+      "Ny": 8,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "dimensions": 5,
+        "grid_shape": [
+          8,
+          8,
+          8,
+          8,
+          8
+        ],
+        "element_type": "simplex or hypercube",
+        "boundary_conditions": "homogeneous Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_fd_spectral_5d",
+    "description": "Spectral-like finite difference method using pseudospectral differentiation matrices on a moderate 5D grid with Dirichlet BCs.",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 24,
+      "Ny": 24,
+      "Nz": null,
+      "order": 6,
+      "extra_parameters": {
+        "dimensions": 5,
+        "grid_shape": [
+          24,
+          24,
+          24,
+          24,
+          24
+        ],
+        "boundary_conditions": "homogeneous Dirichlet",
+        "differentiation_type": "pseudospectral"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_fem_hp_5d",
+    "description": "hp-FEM approach combining mesh refinement and polynomial degree elevation for the 5D Helmholtz problem with Dirichlet BCs.",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 6,
+      "Ny": 6,
+      "Nz": null,
+      "order": 3,
+      "extra_parameters": {
+        "dimensions": 5,
+        "grid_shape": [
+          6,
+          6,
+          6,
+          6,
+          6
+        ],
+        "element_type": "simplex or hypercube",
+        "boundary_conditions": "homogeneous Dirichlet",
+        "hp_strategy": "polynomial degree 3 with mesh refinement"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_fd_sparse_grid_5d",
+    "description": "Sparse grid finite difference method to reduce curse of dimensionality for 5D Helmholtz with Dirichlet BCs, using second-order accuracy.",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 32,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "dimensions": 5,
+        "grid_shape": "sparse grid with effective resolution ~32 per dimension",
+        "boundary_conditions": "homogeneous Dirichlet",
+        "sparse_grid": true
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_fem_discontinuous_5d",
+    "description": "Discontinuous Galerkin finite element method with piecewise linear polynomials for the 5D Helmholtz equation with Dirichlet BCs.",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 12,
+      "Ny": 12,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "dimensions": 5,
+        "grid_shape": [
+          12,
+          12,
+          12,
+          12,
+          12
+        ],
+        "element_type": "simplex or hypercube",
+        "method_variant": "discontinuous Galerkin",
+        "boundary_conditions": "homogeneous Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_fd_multigrid_5d",
+    "description": "Second-order finite difference discretization combined with geometric multigrid solver for efficient solution of the 5D Helmholtz problem.",
+    "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 24,
+      "Ny": 24,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "dimensions": 5,
+        "grid_shape": [
+          24,
+          24,
+          24,
+          24,
+          24
+        ],
+        "boundary_conditions": "homogeneous Dirichlet",
+        "solver": "geometric multigrid"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_fem_mixed_5d",
+    "description": "Mixed finite element method formulation for the 5D Helmholtz equation with homogeneous Dirichlet BCs, using linear elements.",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 10,
+      "Ny": 10,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "dimensions": 5,
+        "grid_shape": [
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "element_type": "simplex or hypercube",
+        "formulation": "mixed FEM",
+        "boundary_conditions": "homogeneous Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  }
+]

@@ -1,0 +1,46 @@
+{
+  "plan_id": "plan_05_spectral_chebyshev_collocation",
+  "description": "Spectral method using Chebyshev collocation points for high-accuracy solution of biharmonic equation with Navier boundary conditions",
+  "literature_reference": null,
+  "spatial_discretization": {
+    "scheme": "spectral",
+    "Nx": 40,
+    "Ny": 40,
+    "Nz": null,
+    "order": null,
+    "extra_parameters": {
+      "basis": "Chebyshev polynomials",
+      "collocation_type": "Gauss-Lobatto",
+      "boundary_conditions": "Navier (u=0, Laplacian u=0)"
+    }
+  },
+  "time_stepping": {
+    "method": null,
+    "dt": null,
+    "Nt": null,
+    "t_final": null,
+    "explicit_or_implicit": null,
+    "order": null,
+    "extra_parameters": {}
+  },
+  "_plan_evaluation": {
+    "plan_id": "plan_05_spectral_chebyshev_collocation",
+    "verdict": "accept_with_modification",
+    "total_score": 95.2,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 82,
+    "cost_score": 92,
+    "red_flags": [
+      "Resolution may be marginal for sharp gradients, waves, or high-order dynamics."
+    ],
+    "recommended_changes": [
+      "Increase resolution or use adaptive/shock-capturing discretization."
+    ],
+    "reasoning_summary": "Grid is cheap but may be too coarse for multidimensional accuracy.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  "_llm_score": 95,
+  "_llm_score_rationale": "Spectral Chebyshev collocation is highly accurate and stable for smooth solutions and Navier BCs, but the grid may be marginal for sharp features. Efficiency and suitability are excellent for problems with sufficient smoothness."
+}

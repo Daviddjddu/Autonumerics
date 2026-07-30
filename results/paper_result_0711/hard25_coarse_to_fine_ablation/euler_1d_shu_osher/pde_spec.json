@@ -1,0 +1,127 @@
+{
+  "equation_type": "compressible Euler equations (1D, conservative form)",
+  "governing_equation": "U_t + F(U)_x = 0, with U = [rho, rho*u, E], F(U) = [rho*u, rho*u**2 + p, u*(E + p)], E = p/(gamma-1) + 0.5*rho*u**2",
+  "spatial_dimension": 1,
+  "time_dependent": true,
+  "spatial_variables": [
+    "x"
+  ],
+  "time_variable": "t",
+  "t_span": [
+    0.0,
+    1.8
+  ],
+  "final_time": 1.8,
+  "domain": {
+    "bounds": {
+      "x": [
+        -5.0,
+        5.0
+      ]
+    },
+    "x_min": -5.0,
+    "x_max": 5.0
+  },
+  "initial_condition": {
+    "type": "piecewise",
+    "expression": {
+      "x < -4": {
+        "rho": "3.857143",
+        "u": "2.629369",
+        "p": "10.333333"
+      },
+      "x >= -4": {
+        "rho": "1 + 0.2*np.sin(5*x)",
+        "u": "0",
+        "p": "1"
+      }
+    },
+    "space_variables": [
+      "x"
+    ]
+  },
+  "boundary_conditions": {
+    "type": "outflow",
+    "values": {}
+  },
+  "parameters": {
+    "gamma": 1.4
+  },
+  "source_terms": {},
+  "analytic_solution_status": "not_provided",
+  "analytic_solution_source_text": null,
+  "analytic_solution": null,
+  "missing_required_information": [],
+  "notes": "Reference solution is the Shu-Osher shock-entropy interaction benchmark; no analytic or manufactured solution is provided.",
+  "problem_features": [
+    {
+      "name": "spatial_dimension",
+      "value": 1.0,
+      "description": "Number of spatial dimensions"
+    },
+    {
+      "name": "operator_order",
+      "value": 2.0,
+      "description": "Highest stated spatial derivative order"
+    },
+    {
+      "name": "time_dependent",
+      "value": 1.0,
+      "description": "Whether the PDE evolves in time"
+    },
+    {
+      "name": "linear",
+      "value": 0.0,
+      "description": "Whether the PDE is linear"
+    },
+    {
+      "name": "stiff",
+      "value": 0.0,
+      "description": "Whether stiffness is indicated"
+    },
+    {
+      "name": "periodic_bc",
+      "value": 0.0,
+      "description": "Whether periodic boundary conditions are present"
+    },
+    {
+      "name": "analytic_solution_available",
+      "value": 0.0,
+      "description": "Whether an exact or manufactured solution is available"
+    },
+    {
+      "name": "parameter_count",
+      "value": 1.0,
+      "description": "Number of explicit PDE parameters"
+    },
+    {
+      "name": "transport_dominated_hint",
+      "value": 0.0,
+      "description": "Whether transport or conservation structure appears"
+    },
+    {
+      "name": "diffusion_dominated_hint",
+      "value": 0.0,
+      "description": "Whether diffusion or elliptic structure appears"
+    },
+    {
+      "name": "wave_like_hint",
+      "value": 0.0,
+      "description": "Whether oscillatory or wave structure appears"
+    },
+    {
+      "name": "reaction_term_hint",
+      "value": 0.0,
+      "description": "Whether a reaction/source mechanism appears"
+    },
+    {
+      "name": "high_order_operator_hint",
+      "value": 0.0,
+      "description": "Whether higher-order spatial operators are likely"
+    }
+  ],
+  "id": "euler_1d_shu_osher",
+  "family": "euler",
+  "dimension": 1,
+  "description": "Solve the 1D compressible Euler equations in conservative form U_t + F(U)_x = 0\non x in [-5,5], t in [0,1.8].\nTake gamma = 1.4 and use outflow boundary conditions.\nUse primitive-variable initial data (rho,u,p) = (3.857143, 2.629369, 10.333333)\nfor x < -4 and (rho,u,p) = (1 + 0.2*np.sin(5*x), 0, 1) for x >= -4.\nTake U = [rho, rho*u, E]**T with E = p/(gamma-1) + 0.5*rho*u**2.\nReference solution: Shu-Osher shock-entropy interaction benchmark."
+}

@@ -1,0 +1,15 @@
+{
+  "id": "eikonal_2d_point_source_obstacle",
+  "family": "eikonal",
+  "dimension": 2,
+  "order": 1,
+  "time_dependent": false,
+  "linear": false,
+  "stiff": false,
+  "description": "Solve the 2D static Eikonal equation |grad(u)| = 1 in\nOmega = [0,1]x[0,1] with B((0.5,0.5), 0.15) removed.\nUse Dirichlet seed data u = 0 at the point source (0.1,0.1), represented\nnumerically by fixing the nearest grid node or a small seed ball around the source.\nTreat the removed disk and the outer square boundary as impenetrable/state-constraint\nboundaries: characteristics may travel around the obstacle but not through it or out of\nthe square.\nInterpret u as the travel-time distance function around the obstacle.\nNo analytic solution is assumed.",
+  "targets": [
+    "nonsmooth solution",
+    "irregular domain",
+    "Hamilton-Jacobi handling"
+  ]
+}

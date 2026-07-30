@@ -1,0 +1,42 @@
+[
+  {
+    "plan_id": "plan_fd_weno5_rk3",
+    "score": 90,
+    "rationale": "High-order WENO with SSP-RK3 is well-suited for shock-entropy problems, but the pre-execution evaluation flagged a lack of explicit upwind/conservative structure, warranting a slight penalty despite otherwise excellent accuracy and robustness."
+  },
+  {
+    "plan_id": "plan_fv_muscl_rk2",
+    "score": 100,
+    "rationale": "Accepted without reservation; MUSCL with minmod limiter and TVD-RK2 is a standard, robust, and efficient shock-capturing scheme for 1D Euler, fully compatible with the problem's requirements."
+  },
+  {
+    "plan_id": "plan_fd_lf_rk4",
+    "score": 90,
+    "rationale": "While RK4 and Lax-Friedrichs are stable and accurate, the lack of explicit upwind/conservative shock-capturing structure is a minor concern per the evaluation, so a modest penalty is applied."
+  },
+  {
+    "plan_id": "plan_fv_eno3_rk3",
+    "score": 100,
+    "rationale": "Accepted without reservation; ENO3 with SSP-RK3 and HLLC flux is highly suitable for capturing shocks and complex wave interactions in the Euler equations."
+  },
+  {
+    "plan_id": "plan_fd_upwind_rk2",
+    "score": 100,
+    "rationale": "Accepted without reservation; first-order upwind with TVD-RK2 is robust and stable for shocks, though less accurate, but the evaluation found no issues."
+  },
+  {
+    "plan_id": "plan_fd_central_rk4",
+    "score": 100,
+    "rationale": "Accepted without reservation; central differences with artificial viscosity and RK4 can be stable and accurate for smooth and moderate shock problems, and the evaluation found no issues."
+  },
+  {
+    "plan_id": "plan_fv_rusanov_rk3",
+    "score": 100,
+    "rationale": "Accepted without reservation; finite volume with Rusanov flux, van Leer limiter, and SSP-RK3 is robust, conservative, and well-suited for the Euler shock-entropy problem."
+  },
+  {
+    "plan_id": "plan_fd_weno3_rk2",
+    "score": 90,
+    "rationale": "WENO3 with TVD-RK2 is generally suitable, but the evaluation flagged a lack of explicit upwind/conservative structure, so a modest penalty is applied."
+  }
+]

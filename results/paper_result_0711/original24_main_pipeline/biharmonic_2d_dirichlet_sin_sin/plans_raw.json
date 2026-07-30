@@ -1,0 +1,264 @@
+[
+  {
+    "plan_id": "plan_01_fem_conforming_biharmonic",
+    "description": "Conforming Galerkin finite element method using Argyris elements for the biharmonic equation with Navier boundary conditions",
+    "literature_reference": "Brenner & Scott (2008), conforming Galerkin finite elements.",
+    "spatial_discretization": {
+      "scheme": "finite_element_galerkin",
+      "Nx": 40,
+      "Ny": 40,
+      "Nz": null,
+      "order": 5,
+      "extra_parameters": {
+        "element_type": "Argyris",
+        "mesh_type": "triangular",
+        "boundary_conditions": "Navier (u=0, Laplacian u=0)"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_02_fem_nonconforming_morley",
+    "description": "Nonconforming Morley finite element method for biharmonic equation with simply supported boundary conditions",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_element_galerkin",
+      "Nx": 30,
+      "Ny": 30,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "element_type": "Morley",
+        "mesh_type": "triangular",
+        "boundary_conditions": "Navier (u=0, Laplacian u=0)"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_03_fd_finite_difference_13pt_stencil",
+    "description": "Finite difference method using a 13-point stencil for the biharmonic operator with Dirichlet and Laplacian zero boundary conditions",
+    "literature_reference": "Strikwerda (2004), finite-difference elliptic discretizations.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 50,
+      "Ny": 50,
+      "Nz": null,
+      "order": 4,
+      "extra_parameters": {
+        "stencil": "13-point",
+        "boundary_conditions": "Navier (u=0, Laplacian u=0)"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_04_fd_finite_difference_9pt_stencil_coarse",
+    "description": "Lower-order finite difference method with a 9-point stencil for biharmonic operator on a coarse grid",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 25,
+      "Ny": 25,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "stencil": "9-point",
+        "boundary_conditions": "Navier (u=0, Laplacian u=0)"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_05_spectral_chebyshev_collocation",
+    "description": "Spectral method using Chebyshev collocation points for high-accuracy solution of biharmonic equation with Navier boundary conditions",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "spectral",
+      "Nx": 40,
+      "Ny": 40,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "basis": "Chebyshev polynomials",
+        "collocation_type": "Gauss-Lobatto",
+        "boundary_conditions": "Navier (u=0, Laplacian u=0)"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_06_fem_mixed_formulation",
+    "description": "Mixed finite element method reformulating biharmonic as a system of two Poisson equations with conforming elements",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_element_galerkin",
+      "Nx": 35,
+      "Ny": 35,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "element_type": "Lagrange P2",
+        "mesh_type": "triangular",
+        "formulation": "mixed (splitting biharmonic into two Poisson)",
+        "boundary_conditions": "Navier (u=0, Laplacian u=0)"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_07_finite_volume_approximation",
+    "description": "Finite volume discretization approximating biharmonic operator via successive Laplacians on a structured grid",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 40,
+      "Ny": 40,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_type": "structured Cartesian",
+        "boundary_conditions": "Navier (u=0, Laplacian u=0)"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_08_fem_discontinuous_galerkin",
+    "description": "Discontinuous Galerkin finite element method for biharmonic equation with penalty terms enforcing Navier boundary conditions",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_element_galerkin",
+      "Nx": 30,
+      "Ny": 30,
+      "Nz": null,
+      "order": 3,
+      "extra_parameters": {
+        "element_type": "DG",
+        "mesh_type": "triangular",
+        "penalty_parameters": {
+          "interior_penalty": 10.0
+        },
+        "boundary_conditions": "Navier (u=0, Laplacian u=0)"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_09_fem_c0_ipdg",
+    "description": "C0 interior penalty Galerkin method using standard Lagrange elements to solve biharmonic with Navier BCs",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_element_galerkin",
+      "Nx": 40,
+      "Ny": 40,
+      "Nz": null,
+      "order": 3,
+      "extra_parameters": {
+        "element_type": "Lagrange P3",
+        "method_variant": "C0 interior penalty",
+        "mesh_type": "triangular",
+        "boundary_conditions": "Navier (u=0, Laplacian u=0)"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_10_fem_hybrid_high_order",
+    "description": "Hybrid high-order method combining polynomial reconstructions for biharmonic problem with simply supported BCs",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_element_galerkin",
+      "Nx": 36,
+      "Ny": 36,
+      "Nz": null,
+      "order": 4,
+      "extra_parameters": {
+        "method": "hybrid high-order (HHO)",
+        "mesh_type": "polygonal",
+        "boundary_conditions": "Navier (u=0, Laplacian u=0)"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  }
+]

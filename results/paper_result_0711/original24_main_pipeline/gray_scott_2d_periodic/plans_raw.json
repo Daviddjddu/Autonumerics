@@ -1,0 +1,277 @@
+[
+  {
+    "plan_id": "plan_fd_cn_100x100",
+    "description": "Finite difference spatial discretization with 100x100 grid and Crank-Nicolson implicit time stepping for stability and second-order accuracy.",
+    "literature_reference": "Strikwerda (2004), Crank-Nicolson time discretization.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 100,
+      "Ny": 100,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_spacing": 0.01,
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "crank_nicolson",
+      "dt": 0.01,
+      "Nt": 100,
+      "t_final": 1.0,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "output_dt": 0.01,
+        "nonlinear_solver": "Newton-Raphson"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_implicit_euler_80x80",
+    "description": "Finite difference spatial discretization with 80x80 grid and backward Euler implicit time stepping for robust stability with moderate accuracy.",
+    "literature_reference": "Strikwerda (2004), implicit finite-difference schemes.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 80,
+      "Ny": 80,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_spacing": 0.0125,
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "backward_euler",
+      "dt": 0.02,
+      "Nt": 50,
+      "t_final": 1.0,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {
+        "output_dt": 0.02,
+        "nonlinear_solver": "fixed_point_iteration"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_adi_100x100",
+    "description": "Alternating Direction Implicit (ADI) method with 100x100 finite difference grid for efficient implicit treatment of diffusion terms and periodic BCs.",
+    "literature_reference": "Strikwerda (2004), implicit finite-difference schemes.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 100,
+      "Ny": 100,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_spacing": 0.01,
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "adi",
+      "dt": 0.01,
+      "Nt": 100,
+      "t_final": 1.0,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "output_dt": 0.01
+      }
+    }
+  },
+  {
+    "plan_id": "plan_spectral_fourier_64x64",
+    "description": "Fourier spectral method in space with 64x64 modes and semi-implicit IMEX time stepping to treat diffusion implicitly and reaction explicitly, leveraging periodic BCs.",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "spectral",
+      "Nx": 64,
+      "Ny": 64,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "basis": "Fourier",
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "imex_bdf2",
+      "dt": 0.005,
+      "Nt": 200,
+      "t_final": 1.0,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 2,
+      "extra_parameters": {
+        "output_dt": 0.01
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fem_crank_nicolson_50x50",
+    "description": "Finite element method with bilinear elements on 50x50 mesh and Crank-Nicolson time stepping for second-order accuracy and flexibility in handling periodic BCs.",
+    "literature_reference": "Brenner & Scott (2008) for FEM; Strikwerda (2004) for Crank-Nicolson.",
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 50,
+      "Ny": 50,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "element_type": "bilinear",
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "crank_nicolson",
+      "dt": 0.02,
+      "Nt": 50,
+      "t_final": 1.0,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "output_dt": 0.02,
+        "nonlinear_solver": "Newton-Raphson"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fv_tvd_runge_kutta_80x80",
+    "description": "Finite volume method with second-order TVD spatial reconstruction on 80x80 grid and explicit strong stability preserving Runge-Kutta time stepping.",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 80,
+      "Ny": 80,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "reconstruction": "TVD",
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "ssp_runge_kutta_3",
+      "dt": 0.0001,
+      "Nt": 10000,
+      "t_final": 1.0,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "output_dt": 0.01
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_semi_implicit_100x100",
+    "description": "Finite difference with 100x100 grid using semi-implicit time stepping: implicit for diffusion terms and explicit for nonlinear reaction terms.",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 100,
+      "Ny": 100,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_spacing": 0.01,
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "semi_implicit_euler",
+      "dt": 0.005,
+      "Nt": 200,
+      "t_final": 1.0,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 1,
+      "extra_parameters": {
+        "output_dt": 0.01,
+        "nonlinear_solver": "fixed_point_iteration"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_spectral_chebyshev_50x50",
+    "description": "Chebyshev spectral method in space with 50x50 points and implicit-explicit time stepping, suitable for smooth periodic problems with high accuracy.",
+    "literature_reference": "Trefethen (2000), Spectral Methods in MATLAB.",
+    "spatial_discretization": {
+      "scheme": "spectral",
+      "Nx": 50,
+      "Ny": 50,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "basis": "Chebyshev",
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "imex_runge_kutta_2",
+      "dt": 0.002,
+      "Nt": 500,
+      "t_final": 1.0,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 2,
+      "extra_parameters": {
+        "output_dt": 0.01
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fem_backward_euler_40x40",
+    "description": "Low-order finite element method with 40x40 mesh and backward Euler implicit time stepping for a robust, stable baseline solution.",
+    "literature_reference": "Brenner & Scott (2008), Strikwerda (2004).",
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 40,
+      "Ny": 40,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "element_type": "bilinear",
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "backward_euler",
+      "dt": 0.05,
+      "Nt": 20,
+      "t_final": 1.0,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {
+        "output_dt": 0.05,
+        "nonlinear_solver": "fixed_point_iteration"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_explicit_runge_kutta_120x120",
+    "description": "High-resolution finite difference with 120x120 grid and explicit fourth-order Runge-Kutta time stepping with small dt for stability.",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 120,
+      "Ny": 120,
+      "Nz": null,
+      "order": 4,
+      "extra_parameters": {
+        "grid_spacing": 0.0083333333,
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "runge_kutta_4",
+      "dt": 5e-05,
+      "Nt": 20000,
+      "t_final": 1.0,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {
+        "output_dt": 0.01
+      }
+    }
+  }
+]

@@ -1,0 +1,46 @@
+{
+  "plan_id": "plan_fd_adaptive_imex_128",
+  "description": "Finite difference with 128 points and adaptive IMEX time stepping combining implicit linear and explicit nonlinear terms with adaptive dt control.",
+  "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+  "spatial_discretization": {
+    "scheme": "finite_difference",
+    "Nx": 128,
+    "Ny": null,
+    "Nz": null,
+    "order": 2,
+    "extra_parameters": {
+      "derivative_approximation": "central",
+      "boundary_conditions": "periodic"
+    }
+  },
+  "time_stepping": {
+    "method": "Adaptive IMEX RK",
+    "dt": 0.001,
+    "Nt": null,
+    "t_final": 0.1,
+    "explicit_or_implicit": "semi-implicit",
+    "order": 3,
+    "extra_parameters": {
+      "dt_adaptation": true,
+      "implicit_terms": "linear 4th order derivative",
+      "explicit_terms": "nonlinear 2nd order derivative",
+      "output_dt": 0.001
+    }
+  },
+  "_plan_evaluation": {
+    "plan_id": "plan_fd_adaptive_imex_128",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  "_llm_score": 99,
+  "_llm_score_rationale": "Adaptive IMEX is highly suitable for stiff, nonlinear PDEs, offering both stability and efficiency. Adaptive timestep control further enhances robustness. Pre-execution evaluation is perfect."
+}

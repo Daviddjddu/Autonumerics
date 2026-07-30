@@ -1,0 +1,26 @@
+{
+  "best_plan_id": "plan_fd_3d_rk2_medium",
+  "reasoning": "All plans use appropriate periodic boundary conditions and stable time steps for the Maxwell wave problem. Among the evaluated plans, 'plan_fd_3d_rk2_medium' achieves the lowest L2 error (0.00159) and max error (0.00225), indicating the highest accuracy. Its runtime (0.94s) is reasonable and much faster than the less accurate 'plan_fd_3d_rk4_medium' (3.66s). While 'plan_fd_3d_rk3_low' is faster (0.12s), its L2 error (0.00641) is about 4x higher. 'plan_fd_3d_backward_euler_low' is the fastest (0.027s) but has much higher error (0.0309), and backward Euler is known to overdamp wave problems. The IMEX plan and RK4 plan both have very high errors (1.68), likely due to implementation or method mismatch for this problem. Therefore, 'plan_fd_3d_rk2_medium' best balances accuracy and efficiency.",
+  "ranking": [
+    {
+      "plan_id": "plan_fd_3d_rk2_medium",
+      "rank": 1
+    },
+    {
+      "plan_id": "plan_fd_3d_rk3_low",
+      "rank": 2
+    },
+    {
+      "plan_id": "plan_fd_3d_backward_euler_low",
+      "rank": 3
+    },
+    {
+      "plan_id": "plan_fd_3d_rk4_medium",
+      "rank": 4
+    },
+    {
+      "plan_id": "plan_fd_3d_imex_rk_medium",
+      "rank": 5
+    }
+  ]
+}

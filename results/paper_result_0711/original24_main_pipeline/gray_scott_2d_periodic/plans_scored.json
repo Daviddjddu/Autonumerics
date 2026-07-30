@@ -1,0 +1,52 @@
+[
+  {
+    "plan_id": "plan_fd_cn_100x100",
+    "score": 100,
+    "rationale": "Crank-Nicolson with finite differences is highly stable and accurate for diffusion-dominated systems with periodic BCs. The grid and time step are well-matched, and the plan is fully accepted by the pre-execution evaluation."
+  },
+  {
+    "plan_id": "plan_fd_implicit_euler_80x80",
+    "score": 100,
+    "rationale": "Backward Euler is robust and unconditionally stable for stiff/diffusive problems, though only first-order accurate in time. The plan is fully accepted by the pre-execution evaluation."
+  },
+  {
+    "plan_id": "plan_adi_100x100",
+    "score": 100,
+    "rationale": "ADI is efficient and stable for multidimensional diffusion, and the plan is fully accepted. The grid and time step are appropriate for the problem."
+  },
+  {
+    "plan_id": "plan_spectral_fourier_64x64",
+    "score": 100,
+    "rationale": "Fourier spectral methods are optimal for periodic domains and smooth solutions, and IMEX time stepping is well-suited for reaction-diffusion. Fully accepted by the pre-execution evaluation."
+  },
+  {
+    "plan_id": "plan_fem_crank_nicolson_50x50",
+    "score": 100,
+    "rationale": "FEM with Crank-Nicolson is robust and accurate, and the plan is fully accepted. The mesh is somewhat coarser than FD plans but still reasonable."
+  },
+  {
+    "plan_id": "plan_fv_tvd_runge_kutta_80x80",
+    "score": 72,
+    "rationale": "Explicit TVD Runge-Kutta is not efficient or stable for diffusion-dominated problems, as confirmed by the pre-execution rejection and red flags. The plan is penalized for stability and cost."
+  },
+  {
+    "plan_id": "plan_fd_semi_implicit_100x100",
+    "score": 100,
+    "rationale": "Semi-implicit splitting is well-suited for reaction-diffusion, balancing stability and efficiency. The plan is fully accepted by the pre-execution evaluation."
+  },
+  {
+    "plan_id": "plan_spectral_chebyshev_50x50",
+    "score": 100,
+    "rationale": "Spectral Chebyshev methods offer high accuracy for smooth solutions, and IMEX time stepping is appropriate. The plan is fully accepted by the pre-execution evaluation."
+  },
+  {
+    "plan_id": "plan_fem_backward_euler_40x40",
+    "score": 99,
+    "rationale": "Backward Euler FEM is robust and stable, but the coarse mesh slightly limits accuracy. The plan is nearly optimal, as reflected in the pre-execution evaluation."
+  },
+  {
+    "plan_id": "plan_fd_explicit_runge_kutta_120x120",
+    "score": 70,
+    "rationale": "Explicit Runge-Kutta is not efficient or stable for diffusion-dominated systems, requiring a very small time step. The plan is penalized for stability and cost, as reflected in the pre-execution rejection."
+  }
+]

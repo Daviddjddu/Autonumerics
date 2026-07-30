@@ -1,0 +1,26 @@
+{
+  "best_plan_id": "plan_04_fv_godunov_hllc_tvd_muscl_implicit_euler",
+  "reasoning": "All evaluated solver plans failed to execute due to syntax errors, shape/index errors, or numerical instability. None produced valid results or metrics. Therefore, no plan can be selected as the best.",
+  "ranking": [
+    {
+      "plan_id": "plan_04_fv_godunov_hllc_tvd_muscl_implicit_euler",
+      "rank": 1
+    },
+    {
+      "plan_id": "plan_05_fv_upwind_rusanov_imex_ssprk",
+      "rank": 2
+    },
+    {
+      "plan_id": "plan_09_fv_godunov_hllc_tvd_muscl_ssprk_adaptive",
+      "rank": 3
+    },
+    {
+      "plan_id": "plan_10_fv_godunov_hllc_tvd_muscl_ssprk_loworder",
+      "rank": 4
+    },
+    {
+      "plan_id": "plan_01_fv_upwind_rusanov",
+      "rank": 5
+    }
+  ]
+}

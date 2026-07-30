@@ -1,0 +1,11 @@
+{
+  "best_plan_id": "plan_5_discontinuous_galerkin_p3_runge_kutta",
+  "reasoning": "Among all evaluated plans, plan_5_discontinuous_galerkin_p3_runge_kutta achieves the lowest residual_l2 (408.28) and the lowest relative_residual (3.69), indicating the highest numerical accuracy. Its runtime (49.07s) is only moderately higher than plan_1 (43.11s), which is less accurate (residual_l2 = 520.87, relative_residual = 4.71). The next closest in accuracy is plan_4, but it has a higher residual_l2 (415.15) and much higher relative_residual (13.43) with a longer runtime (54.82s). The higher-order WENO7 plan (plan_9) is much slower (110.84s) and less accurate (residual_l2 = 884.23, relative_residual = 8.04). Therefore, plan_5 offers the best balance of accuracy and efficiency.",
+  "ranking": [
+    {"plan_id": "plan_5_discontinuous_galerkin_p3_runge_kutta", "rank": 1},
+    {"plan_id": "plan_4_discontinuous_galerkin_p2_runge_kutta", "rank": 2},
+    {"plan_id": "plan_1_fvm_weno5_runge_kutta", "rank": 3},
+    {"plan_id": "plan_3_fvm_roe_flux_runge_kutta", "rank": 4},
+    {"plan_id": "plan_9_fvm_weno7_runge_kutta", "rank": 5}
+  ]
+}

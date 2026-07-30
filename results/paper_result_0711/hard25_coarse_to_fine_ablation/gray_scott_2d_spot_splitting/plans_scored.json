@@ -1,0 +1,42 @@
+[
+  {
+    "plan_id": "plan_fd_cn_100x100",
+    "score": 97,
+    "rationale": "Crank-Nicolson is unconditionally stable for diffusion and second-order accurate; 100x100 grid is sufficient for pattern formation. Minor deduction for potential storage/cost issues as flagged."
+  },
+  {
+    "plan_id": "plan_fd_rk4_200x200",
+    "score": 70,
+    "rationale": "High spatial resolution and accuracy, but explicit RK4 is not well-suited for diffusion-dominated problems due to severe time step restrictions and flagged stability issues."
+  },
+  {
+    "plan_id": "plan_fd_semiimplicit_128x128",
+    "score": 100,
+    "rationale": "Semi-implicit IMEX is highly suitable for reaction-diffusion, balancing stability and efficiency; grid and time step are well-chosen with no flagged issues."
+  },
+  {
+    "plan_id": "plan_fd_backward_euler_64x64",
+    "score": 90,
+    "rationale": "Fully implicit and robust for stiff reaction-diffusion, but lower spatial resolution (64x64) may limit accuracy for fine pattern details."
+  },
+  {
+    "plan_id": "plan_fd_rk3_150x150",
+    "score": 70,
+    "rationale": "Good spatial resolution, but explicit RK3 is not recommended for diffusion-dominated systems due to stability and efficiency concerns, as flagged."
+  },
+  {
+    "plan_id": "plan_fd_imex_rk2_100x100",
+    "score": 100,
+    "rationale": "IMEX RK2 is a strong choice for this problem, providing a good balance of stability, accuracy, and efficiency with no flagged issues."
+  },
+  {
+    "plan_id": "plan_fd_rk2_80x80",
+    "score": 70,
+    "rationale": "Coarser grid and explicit RK2 are both limiting: stability is problematic for diffusion, and spatial resolution may be insufficient for detailed patterns."
+  },
+  {
+    "plan_id": "plan_fd_imex_rk3_150x150",
+    "score": 97,
+    "rationale": "High-order IMEX with fine grid is excellent for accuracy and stability; minor deduction for potential storage/cost issues as flagged."
+  }
+]

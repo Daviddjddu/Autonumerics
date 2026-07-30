@@ -1,0 +1,1260 @@
+{
+  "candidate_returned_residual_used": false,
+  "external_model_calls": false,
+  "formula": "||sum_j T_j(u_h) - f||_L2 / (sum_j ||T_j(u_h)||_L2 + ||f||_L2 + eps)",
+  "frozen_artifacts_modified": false,
+  "frozen_inputs_unchanged": true,
+  "model_problem_aggregates": [
+    {
+      "execution_success_count": 3,
+      "median_term_balanced_relative_residual": 0.0004704758126895416,
+      "metric_invalid_count": 0,
+      "metric_valid_count": 3,
+      "model": "gpt-4.1",
+      "problem_id": "burgers_1d_viscous_periodic",
+      "term_balanced_relative_residual_values": [
+        0.00047047581290203766,
+        0.0004704758126895416,
+        0.00034895495502944404
+      ]
+    },
+    {
+      "execution_success_count": 3,
+      "median_term_balanced_relative_residual": 0.9984614824318581,
+      "metric_invalid_count": 0,
+      "metric_valid_count": 3,
+      "model": "gpt-4.1",
+      "problem_id": "cahn_hilliard_1d_periodic",
+      "term_balanced_relative_residual_values": [
+        0.9990655514881428,
+        0.9984614824318581,
+        0.9984614824318581
+      ]
+    },
+    {
+      "execution_success_count": 3,
+      "median_term_balanced_relative_residual": 0.2682977539112319,
+      "metric_invalid_count": 0,
+      "metric_valid_count": 3,
+      "model": "gpt-4.1",
+      "problem_id": "gray_scott_2d_periodic",
+      "term_balanced_relative_residual_values": [
+        0.2682977539112319,
+        0.2682977539112319,
+        0.017073003465756232
+      ]
+    },
+    {
+      "execution_success_count": 3,
+      "median_term_balanced_relative_residual": 0.002273165318842935,
+      "metric_invalid_count": 0,
+      "metric_valid_count": 3,
+      "model": "gpt-5.5",
+      "problem_id": "burgers_1d_viscous_periodic",
+      "term_balanced_relative_residual_values": [
+        0.002273165318842935,
+        0.0005530632397403812,
+        0.0023148761184093422
+      ]
+    },
+    {
+      "execution_success_count": 1,
+      "median_term_balanced_relative_residual": 0.00096719029189935,
+      "metric_invalid_count": 0,
+      "metric_valid_count": 1,
+      "model": "gpt-5.5",
+      "problem_id": "cahn_hilliard_1d_periodic",
+      "term_balanced_relative_residual_values": [
+        0.00096719029189935
+      ]
+    },
+    {
+      "execution_success_count": 0,
+      "median_term_balanced_relative_residual": null,
+      "metric_invalid_count": 0,
+      "metric_valid_count": 0,
+      "model": "gpt-5.5",
+      "problem_id": "gray_scott_2d_periodic",
+      "term_balanced_relative_residual_values": []
+    }
+  ],
+  "normalization_epsilon": 1e-12,
+  "num_execution_success_candidates": 13,
+  "num_metric_success": 13,
+  "output_root": "./results/paper_result_0711/residual_evaluation/evaluations/direct_gpt_original24",
+  "residual_problem_ids": [
+    "burgers_1d_viscous_periodic",
+    "cahn_hilliard_1d_periodic",
+    "gray_scott_2d_periodic"
+  ],
+  "results": [
+    {
+      "candidate_returned_residual_used": false,
+      "formula": "||sum_j T_j(u_h) - f||_L2 / (sum_j ||T_j(u_h)||_L2 + ||f||_L2 + eps)",
+      "frozen_execution_status": "success",
+      "frozen_runtime_s": 0.03258079203078523,
+      "initial_residual_replay_diagnostic": {
+        "absolute_residual_l2": 0.0028751438550227494,
+        "current_solver_execution_seconds": 0.030696250003529713,
+        "delta_t": 0.0002,
+        "expected_final_time": 0.2,
+        "normalization_denominator": 6.111140628649939,
+        "normalization_epsilon": 1e-12,
+        "observed_final_time": 0.2,
+        "observed_previous_time": 0.1998,
+        "previous_solver_execution_seconds": 0.03140170800907072,
+        "previous_time": 0.1998,
+        "spatial_derivative_method": "evaluator-owned centered second-order periodic differences",
+        "status": "success",
+        "temporal_derivative_method": "independent two-replay backward difference",
+        "term_balanced_relative_residual": 0.00047047581290203766,
+        "term_l2_norms": {
+          "minus_nu_u_xx": 2.0474451717801663,
+          "u_t": 1.2373371014221692,
+          "u_times_u_x": 2.8263583554466036
+        }
+      },
+      "model": "gpt-4.1",
+      "new_metric_name": "independent_term_balanced_relative_residual",
+      "normalization_epsilon": 1e-12,
+      "old_solver_reported_relative_residual": 4.254179434242777e-13,
+      "problem_id": "burgers_1d_viscous_periodic",
+      "replicate": "gpt4.1_rep1_2026-07-11",
+      "residual_metric_status": "success",
+      "residual_replay_diagnostic": {
+        "absolute_residual_l2": 0.0028751438550227494,
+        "current_solver_execution_seconds": 0.030696250003529713,
+        "delta_t": 0.0002,
+        "expected_final_time": 0.2,
+        "normalization_denominator": 6.111140628649939,
+        "normalization_epsilon": 1e-12,
+        "observed_final_time": 0.2,
+        "observed_previous_time": 0.1998,
+        "previous_solver_execution_seconds": 0.03140170800907072,
+        "previous_time": 0.1998,
+        "spatial_derivative_method": "evaluator-owned centered second-order periodic differences",
+        "status": "success",
+        "temporal_derivative_method": "independent two-replay backward difference",
+        "term_balanced_relative_residual": 0.00047047581290203766,
+        "term_l2_norms": {
+          "minus_nu_u_xx": 2.0474451717801663,
+          "u_t": 1.2373371014221692,
+          "u_times_u_x": 2.8263583554466036
+        }
+      },
+      "solution_leakage_check": "passed",
+      "solver_input": "solver_visible_pde_spec.json",
+      "source_artifacts": {
+        "code": {
+          "path": "./results/paper_result_0711/direct_gpt_baselines/gpt4.1_rep1_2026-07-11/runs/burgers_1d_viscous_periodic/generated_solver.py",
+          "sha256": "01f9c78a8a3494a3816484bf42cfbb17b9bd3778f820ceb2badb0af302d688f3"
+        },
+        "evaluator_spec": {
+          "path": "./results/paper_result_0711/direct_gpt_baselines/gpt4.1_rep1_2026-07-11/runs/burgers_1d_viscous_periodic/evaluator_only_pde_spec.json",
+          "sha256": "9abdf33dfb5b189a116ab13c929d91d542fc6e0aaf704c42ce52c5d360976c5e"
+        },
+        "plan": {
+          "path": "./results/paper_result_0711/direct_gpt_baselines/gpt4.1_rep1_2026-07-11/runs/burgers_1d_viscous_periodic/direct_plan.json",
+          "sha256": "4f963ad67faf09f1c3b339a0b8bcff7df357b761e46ab3a12451f51978003315"
+        },
+        "result": {
+          "path": "./results/paper_result_0711/direct_gpt_baselines/gpt4.1_rep1_2026-07-11/runs/burgers_1d_viscous_periodic/result.json",
+          "sha256": "e6f943ccc3d2fe4324462c17ebb8e1367a35930c8a68357feffe274d99c3bef1"
+        },
+        "solver_spec": {
+          "path": "./results/paper_result_0711/direct_gpt_baselines/gpt4.1_rep1_2026-07-11/runs/burgers_1d_viscous_periodic/solver_visible_pde_spec.json",
+          "sha256": "e89ca7ff1aa9abfd92554001fdb0f74a3e5fc95efc5e2673adefcd2d50c3561a"
+        }
+      },
+      "term_balanced_relative_residual": 0.00047047581290203766,
+      "time_horizon_adapter": {
+        "applied": false,
+        "reason": "initial replay honored the requested time horizon",
+        "replacements": []
+      }
+    },
+    {
+      "candidate_returned_residual_used": false,
+      "formula": "||sum_j T_j(u_h) - f||_L2 / (sum_j ||T_j(u_h)||_L2 + ||f||_L2 + eps)",
+      "frozen_execution_status": "success",
+      "frozen_runtime_s": 0.18034695798996836,
+      "initial_residual_replay_diagnostic": {
+        "absolute_residual_l2": 5764.973587474941,
+        "current_solver_execution_seconds": 0.17192641699512023,
+        "delta_t": 0.0001,
+        "expected_final_time": 0.1,
+        "normalization_denominator": 5770.365697113481,
+        "normalization_epsilon": 1e-12,
+        "observed_final_time": 0.1,
+        "observed_previous_time": 0.0999,
+        "previous_solver_execution_seconds": 0.17506675000186078,
+        "previous_time": 0.0999,
+        "spatial_derivative_method": "evaluator-owned centered second-order periodic differences",
+        "status": "success",
+        "temporal_derivative_method": "independent two-replay backward difference",
+        "term_balanced_relative_residual": 0.9990655514881428,
+        "term_l2_norms": {
+          "eps2_u_xxxx": 2696.1077644571924,
+          "u3_minus_u_xx": 3074.198539816167,
+          "u_t": 0.059392840120686886
+        }
+      },
+      "model": "gpt-4.1",
+      "new_metric_name": "independent_term_balanced_relative_residual",
+      "normalization_epsilon": 1e-12,
+      "old_solver_reported_relative_residual": 752.7030357429976,
+      "problem_id": "cahn_hilliard_1d_periodic",
+      "replicate": "gpt4.1_rep1_2026-07-11",
+      "residual_metric_status": "success",
+      "residual_replay_diagnostic": {
+        "absolute_residual_l2": 5764.973587474941,
+        "current_solver_execution_seconds": 0.17192641699512023,
+        "delta_t": 0.0001,
+        "expected_final_time": 0.1,
+        "normalization_denominator": 5770.365697113481,
+        "normalization_epsilon": 1e-12,
+        "observed_final_time": 0.1,
+        "observed_previous_time": 0.0999,
+        "previous_solver_execution_seconds": 0.17506675000186078,
+        "previous_time": 0.0999,
+        "spatial_derivative_method": "evaluator-owned centered second-order periodic differences",
+        "status": "success",
+        "temporal_derivative_method": "independent two-replay backward difference",
+        "term_balanced_relative_residual": 0.9990655514881428,
+        "term_l2_norms": {
+          "eps2_u_xxxx": 2696.1077644571924,
+          "u3_minus_u_xx": 3074.198539816167,
+          "u_t": 0.059392840120686886
+        }
+      },
+      "solution_leakage_check": "passed",
+      "solver_input": "solver_visible_pde_spec.json",
+      "source_artifacts": {
+        "code": {
+          "path": "./results/paper_result_0711/direct_gpt_baselines/gpt4.1_rep1_2026-07-11/runs/cahn_hilliard_1d_periodic/generated_solver.py",
+          "sha256": "f1f176c7393ed99abfcb41cb9ac54fb5e14d85f85ac975d9a4c2aa27cc2bcf16"
+        },
+        "evaluator_spec": {
+          "path": "./results/paper_result_0711/direct_gpt_baselines/gpt4.1_rep1_2026-07-11/runs/cahn_hilliard_1d_periodic/evaluator_only_pde_spec.json",
+          "sha256": "01fd581da1b9f1fa337d5ac96c372e2a536c6c03e6009a536423879c16d78aa7"
+        },
+        "plan": {
+          "path": "./results/paper_result_0711/direct_gpt_baselines/gpt4.1_rep1_2026-07-11/runs/cahn_hilliard_1d_periodic/direct_plan.json",
+          "sha256": "862eaedf34cb256c1b2d9695f65c6fb7b40f03cf416bb64903aa2974ae44b672"
+        },
+        "result": {
+          "path": "./results/paper_result_0711/direct_gpt_baselines/gpt4.1_rep1_2026-07-11/runs/cahn_hilliard_1d_periodic/result.json",
+          "sha256": "799b251a7de5da49103c58269d636deb0d8e6137c33f878bf87ab227a88a1a55"
+        },
+        "solver_spec": {
+          "path": "./results/paper_result_0711/direct_gpt_baselines/gpt4.1_rep1_2026-07-11/runs/cahn_hilliard_1d_periodic/solver_visible_pde_spec.json",
+          "sha256": "1864c2a0a3c17d0700e98c8c767aff4ed6bb03a29c6fb0eeeb81b57b5fca0604"
+        }
+      },
+      "term_balanced_relative_residual": 0.9990655514881428,
+      "time_horizon_adapter": {
+        "applied": false,
+        "reason": "initial replay honored the requested time horizon",
+        "replacements": []
+      }
+    },
+    {
+      "candidate_returned_residual_used": false,
+      "formula": "||sum_j T_j(u_h) - f||_L2 / (sum_j ||T_j(u_h)||_L2 + ||f||_L2 + eps)",
+      "frozen_execution_status": "success",
+      "frozen_runtime_s": 0.0008871250320225954,
+      "initial_residual_replay_diagnostic": {
+        "delta_t": 0.001,
+        "observed_previous_time": 1.0,
+        "requested_previous_time": 0.999,
+        "status": "previous_time_not_honored"
+      },
+      "model": "gpt-4.1",
+      "new_metric_name": "independent_term_balanced_relative_residual",
+      "normalization_epsilon": 1e-12,
+      "old_solver_reported_relative_residual": 0.003704372831376477,
+      "problem_id": "gray_scott_2d_periodic",
+      "replicate": "gpt4.1_rep1_2026-07-11",
+      "residual_metric_status": "success",
+      "residual_replay_diagnostic": {
+        "complete_system_field_coverage": true,
+        "current_solver_execution_seconds": 0.0006434160022763535,
+        "delta_t": 0.001,
+        "equation_metrics": {
+          "u_equation": {
+            "absolute_residual_l2": 0.006694104100027762,
+            "normalization_denominator": 0.018264819774169404,
+            "normalization_epsilon": 1e-12,
+            "term_balanced_relative_residual": 0.3665026089934237,
+            "term_l2_norms": {
+              "minus_Du_laplacian_u": 0.004211003443361215,
+              "minus_feed_one_minus_u": 0.0019153132903000488,
+              "u_t": 0.008959108493592605,
+              "u_v2": 0.0031793945459155344
+            }
+          },
+          "v_equation": {
+            "absolute_residual_l2": 0.0009298628489483956,
+            "normalization_denominator": 0.00946908793024615,
+            "normalization_epsilon": 1e-12,
+            "term_balanced_relative_residual": 0.09819983252856156,
+            "term_l2_norms": {
+              "feed_plus_kill_times_v": 0.0024716201670159595,
+              "minus_Dv_laplacian_v": 0.001663862223863503,
+              "minus_u_v2": 0.0031793945459155344,
+              "v_t": 0.002154210992451153
+            }
+          }
+        },
+        "expected_final_time": 1.0,
+        "observed_final_time": 1.0,
+        "observed_previous_time": 0.999,
+        "previous_solver_execution_seconds": 0.0006409999914467335,
+        "previous_time": 0.999,
+        "spatial_derivative_method": "evaluator-owned centered second-order periodic differences",
+        "status": "success",
+        "temporal_derivative_method": "independent two-replay backward difference",
+        "term_balanced_relative_residual": 0.2682977539112319
+      },
+      "solution_leakage_check": "passed",
+      "solver_input": "solver_visible_pde_spec.json",
+      "source_artifacts": {
+        "code": {
+          "path": "./results/paper_result_0711/direct_gpt_baselines/gpt4.1_rep1_2026-07-11/runs/gray_scott_2d_periodic/generated_solver.py",
+          "sha256": "adaa47a84257a5025216561199878b4f305c98f4c455ee4b584c6ded4c707dac"
+        },
+        "evaluator_spec": {
+          "path": "./results/paper_result_0711/direct_gpt_baselines/gpt4.1_rep1_2026-07-11/runs/gray_scott_2d_periodic/evaluator_only_pde_spec.json",
+          "sha256": "668767f2938a049467abcc3ce334c77baa5a82bb664f3b7dc84767d0a3bd75ab"
+        },
+        "plan": {
+          "path": "./results/paper_result_0711/direct_gpt_baselines/gpt4.1_rep1_2026-07-11/runs/gray_scott_2d_periodic/direct_plan.json",
+          "sha256": "9c442f209a55ee733512905b73e6097b6138a937b0183b980450b9e21636c35d"
+        },
+        "result": {
+          "path": "./results/paper_result_0711/direct_gpt_baselines/gpt4.1_rep1_2026-07-11/runs/gray_scott_2d_periodic/result.json",
+          "sha256": "097ac0d959ade2d8f70835f7ea7f7dd69c2e2380be2ff1867f01808e532bfbc1"
+        },
+        "solver_spec": {
+          "path": "./results/paper_result_0711/direct_gpt_baselines/gpt4.1_rep1_2026-07-11/runs/gray_scott_2d_periodic/solver_visible_pde_spec.json",
+          "sha256": "1ff7ecf72592c0de35b6228b38bbd06b25c8c5005f744c5494a1cd8487ab5a1c"
+        }
+      },
+      "term_balanced_relative_residual": 0.2682977539112319,
+      "time_horizon_adapter": {
+        "adapted_source_sha256": "becae882e5ab00bf2c22601350a500105939e4f547b8418f4cecda8cc727191c",
+        "applied": true,
+        "frozen_source_modified": false,
+        "replacements": [
+          {
+            "frozen_literal": [
+              0.0,
+              1.0
+            ],
+            "line": 13,
+            "replacement": "pde_spec t_span",
+            "targets": [
+              "t0",
+              "t1"
+            ]
+          }
+        ],
+        "rule": "Replace only literal time-span assignments whose variable names denote time bounds and whose values exactly match the frozen PDE spec."
+      }
+    },
+    {
+      "candidate_returned_residual_used": false,
+      "formula": "||sum_j T_j(u_h) - f||_L2 / (sum_j ||T_j(u_h)||_L2 + ||f||_L2 + eps)",
+      "frozen_execution_status": "success",
+      "frozen_runtime_s": 0.03244924999307841,
+      "initial_residual_replay_diagnostic": {
+        "absolute_residual_l2": 0.002875143853724612,
+        "current_solver_execution_seconds": 0.05198304200894199,
+        "delta_t": 0.0002,
+        "expected_final_time": 0.2,
+        "normalization_denominator": 6.111140628650907,
+        "normalization_epsilon": 1e-12,
+        "observed_final_time": 0.2,
+        "observed_previous_time": 0.1998,
+        "previous_solver_execution_seconds": 0.03248758299741894,
+        "previous_time": 0.1998,
+        "spatial_derivative_method": "evaluator-owned centered second-order periodic differences",
+        "status": "success",
+        "temporal_derivative_method": "independent two-replay backward difference",
+        "term_balanced_relative_residual": 0.0004704758126895416,
+        "term_l2_norms": {
+          "minus_nu_u_xx": 2.047445171780164,
+          "u_t": 1.2373371014231442,
+          "u_times_u_x": 2.8263583554465987
+        }
+      },
+      "model": "gpt-4.1",
+      "new_metric_name": "independent_term_balanced_relative_residual",
+      "normalization_epsilon": 1e-12,
+      "old_solver_reported_relative_residual": 5264.342590755559,
+      "problem_id": "burgers_1d_viscous_periodic",
+      "replicate": "gpt4.1_rep2_2026-07-11",
+      "residual_metric_status": "success",
+      "residual_replay_diagnostic": {
+        "absolute_residual_l2": 0.002875143853724612,
+        "current_solver_execution_seconds": 0.05198304200894199,
+        "delta_t": 0.0002,
+        "expected_final_time": 0.2,
+        "normalization_denominator": 6.111140628650907,
+        "normalization_epsilon": 1e-12,
+        "observed_final_time": 0.2,
+        "observed_previous_time": 0.1998,
+        "previous_solver_execution_seconds": 0.03248758299741894,
+        "previous_time": 0.1998,
+        "spatial_derivative_method": "evaluator-owned centered second-order periodic differences",
+        "status": "success",
+        "temporal_derivative_method": "independent two-replay backward difference",
+        "term_balanced_relative_residual": 0.0004704758126895416,
+        "term_l2_norms": {
+          "minus_nu_u_xx": 2.047445171780164,
+          "u_t": 1.2373371014231442,
+          "u_times_u_x": 2.8263583554465987
+        }
+      },
+      "solution_leakage_check": "passed",
+      "solver_input": "solver_visible_pde_spec.json",
+      "source_artifacts": {
+        "code": {
+          "path": "./results/paper_result_0711/direct_gpt_baselines/gpt4.1_rep2_2026-07-11/runs/burgers_1d_viscous_periodic/generated_solver.py",
+          "sha256": "e504d20a8a58eb3e6a480c68e2cffa01864ec2a67075479af5e6341e897c294f"
+        },
+        "evaluator_spec": {
+          "path": "./results/paper_result_0711/direct_gpt_baselines/gpt4.1_rep2_2026-07-11/runs/burgers_1d_viscous_periodic/evaluator_only_pde_spec.json",
+          "sha256": "9abdf33dfb5b189a116ab13c929d91d542fc6e0aaf704c42ce52c5d360976c5e"
+        },
+        "plan": {
+          "path": "./results/paper_result_0711/direct_gpt_baselines/gpt4.1_rep2_2026-07-11/runs/burgers_1d_viscous_periodic/direct_plan.json",
+          "sha256": "4f963ad67faf09f1c3b339a0b8bcff7df357b761e46ab3a12451f51978003315"
+        },
+        "result": {
+          "path": "./results/paper_result_0711/direct_gpt_baselines/gpt4.1_rep2_2026-07-11/runs/burgers_1d_viscous_periodic/result.json",
+          "sha256": "8472e7ca60f807cca757154979b7e5989a8a78d692fc69e31eee045771269251"
+        },
+        "solver_spec": {
+          "path": "./results/paper_result_0711/direct_gpt_baselines/gpt4.1_rep2_2026-07-11/runs/burgers_1d_viscous_periodic/solver_visible_pde_spec.json",
+          "sha256": "e89ca7ff1aa9abfd92554001fdb0f74a3e5fc95efc5e2673adefcd2d50c3561a"
+        }
+      },
+      "term_balanced_relative_residual": 0.0004704758126895416,
+      "time_horizon_adapter": {
+        "applied": false,
+        "reason": "initial replay honored the requested time horizon",
+        "replacements": []
+      }
+    },
+    {
+      "candidate_returned_residual_used": false,
+      "formula": "||sum_j T_j(u_h) - f||_L2 / (sum_j ||T_j(u_h)||_L2 + ||f||_L2 + eps)",
+      "frozen_execution_status": "success",
+      "frozen_runtime_s": 0.35203524999087676,
+      "initial_residual_replay_diagnostic": {
+        "absolute_residual_l2": 3190.8512740743354,
+        "current_solver_execution_seconds": 0.3525765840022359,
+        "delta_t": 0.0001,
+        "expected_final_time": 0.1,
+        "normalization_denominator": 3195.768019315759,
+        "normalization_epsilon": 1e-12,
+        "observed_final_time": 0.1,
+        "observed_previous_time": 0.0999,
+        "previous_solver_execution_seconds": 0.3575537080032518,
+        "previous_time": 0.0999,
+        "spatial_derivative_method": "evaluator-owned centered second-order periodic differences",
+        "status": "success",
+        "temporal_derivative_method": "independent two-replay backward difference",
+        "term_balanced_relative_residual": 0.9984614824318581,
+        "term_l2_norms": {
+          "eps2_u_xxxx": 1095.2430476360323,
+          "u3_minus_u_xx": 2100.4323074704284,
+          "u_t": 0.09266420929702782
+        }
+      },
+      "model": "gpt-4.1",
+      "new_metric_name": "independent_term_balanced_relative_residual",
+      "normalization_epsilon": 1e-12,
+      "old_solver_reported_relative_residual": 1278.238842199875,
+      "problem_id": "cahn_hilliard_1d_periodic",
+      "replicate": "gpt4.1_rep2_2026-07-11",
+      "residual_metric_status": "success",
+      "residual_replay_diagnostic": {
+        "absolute_residual_l2": 3190.8512740743354,
+        "current_solver_execution_seconds": 0.3525765840022359,
+        "delta_t": 0.0001,
+        "expected_final_time": 0.1,
+        "normalization_denominator": 3195.768019315759,
+        "normalization_epsilon": 1e-12,
+        "observed_final_time": 0.1,
+        "observed_previous_time": 0.0999,
+        "previous_solver_execution_seconds": 0.3575537080032518,
+        "previous_time": 0.0999,
+        "spatial_derivative_method": "evaluator-owned centered second-order periodic differences",
+        "status": "success",
+        "temporal_derivative_method": "independent two-replay backward difference",
+        "term_balanced_relative_residual": 0.9984614824318581,
+        "term_l2_norms": {
+          "eps2_u_xxxx": 1095.2430476360323,
+          "u3_minus_u_xx": 2100.4323074704284,
+          "u_t": 0.09266420929702782
+        }
+      },
+      "solution_leakage_check": "passed",
+      "solver_input": "solver_visible_pde_spec.json",
+      "source_artifacts": {
+        "code": {
+          "path": "./results/paper_result_0711/direct_gpt_baselines/gpt4.1_rep2_2026-07-11/runs/cahn_hilliard_1d_periodic/generated_solver.py",
+          "sha256": "080ca5e0907212b0d4567f720bf4d12195d676774d97a7e5128229f2142e2594"
+        },
+        "evaluator_spec": {
+          "path": "./results/paper_result_0711/direct_gpt_baselines/gpt4.1_rep2_2026-07-11/runs/cahn_hilliard_1d_periodic/evaluator_only_pde_spec.json",
+          "sha256": "c3f8ffda88cb96e347641e356f96eaf5f103c36af809cb005beb0b9434b5a816"
+        },
+        "plan": {
+          "path": "./results/paper_result_0711/direct_gpt_baselines/gpt4.1_rep2_2026-07-11/runs/cahn_hilliard_1d_periodic/direct_plan.json",
+          "sha256": "862eaedf34cb256c1b2d9695f65c6fb7b40f03cf416bb64903aa2974ae44b672"
+        },
+        "result": {
+          "path": "./results/paper_result_0711/direct_gpt_baselines/gpt4.1_rep2_2026-07-11/runs/cahn_hilliard_1d_periodic/result.json",
+          "sha256": "637a2af373bec79569311eee0bc56f4abce71743056cb686f1665c4003d8df4c"
+        },
+        "solver_spec": {
+          "path": "./results/paper_result_0711/direct_gpt_baselines/gpt4.1_rep2_2026-07-11/runs/cahn_hilliard_1d_periodic/solver_visible_pde_spec.json",
+          "sha256": "070b50d5c6968a33658ee216b69afb3591ef2f20f84041db4e4456bd337c879d"
+        }
+      },
+      "term_balanced_relative_residual": 0.9984614824318581,
+      "time_horizon_adapter": {
+        "applied": false,
+        "reason": "initial replay honored the requested time horizon",
+        "replacements": []
+      }
+    },
+    {
+      "candidate_returned_residual_used": false,
+      "formula": "||sum_j T_j(u_h) - f||_L2 / (sum_j ||T_j(u_h)||_L2 + ||f||_L2 + eps)",
+      "frozen_execution_status": "success",
+      "frozen_runtime_s": 0.0010060829808935523,
+      "initial_residual_replay_diagnostic": {
+        "delta_t": 0.001,
+        "observed_previous_time": 1.0,
+        "requested_previous_time": 0.999,
+        "status": "previous_time_not_honored"
+      },
+      "model": "gpt-4.1",
+      "new_metric_name": "independent_term_balanced_relative_residual",
+      "normalization_epsilon": 1e-12,
+      "old_solver_reported_relative_residual": 0.003704372831376477,
+      "problem_id": "gray_scott_2d_periodic",
+      "replicate": "gpt4.1_rep2_2026-07-11",
+      "residual_metric_status": "success",
+      "residual_replay_diagnostic": {
+        "complete_system_field_coverage": true,
+        "current_solver_execution_seconds": 0.0006457920098910108,
+        "delta_t": 0.001,
+        "equation_metrics": {
+          "u_equation": {
+            "absolute_residual_l2": 0.006694104100027762,
+            "normalization_denominator": 0.018264819774169404,
+            "normalization_epsilon": 1e-12,
+            "term_balanced_relative_residual": 0.3665026089934237,
+            "term_l2_norms": {
+              "minus_Du_laplacian_u": 0.004211003443361215,
+              "minus_feed_one_minus_u": 0.0019153132903000488,
+              "u_t": 0.008959108493592605,
+              "u_v2": 0.0031793945459155344
+            }
+          },
+          "v_equation": {
+            "absolute_residual_l2": 0.0009298628489483956,
+            "normalization_denominator": 0.00946908793024615,
+            "normalization_epsilon": 1e-12,
+            "term_balanced_relative_residual": 0.09819983252856156,
+            "term_l2_norms": {
+              "feed_plus_kill_times_v": 0.0024716201670159595,
+              "minus_Dv_laplacian_v": 0.001663862223863503,
+              "minus_u_v2": 0.0031793945459155344,
+              "v_t": 0.002154210992451153
+            }
+          }
+        },
+        "expected_final_time": 1.0,
+        "observed_final_time": 1.0,
+        "observed_previous_time": 0.999,
+        "previous_solver_execution_seconds": 0.0006565410003531724,
+        "previous_time": 0.999,
+        "spatial_derivative_method": "evaluator-owned centered second-order periodic differences",
+        "status": "success",
+        "temporal_derivative_method": "independent two-replay backward difference",
+        "term_balanced_relative_residual": 0.2682977539112319
+      },
+      "solution_leakage_check": "passed",
+      "solver_input": "solver_visible_pde_spec.json",
+      "source_artifacts": {
+        "code": {
+          "path": "./results/paper_result_0711/direct_gpt_baselines/gpt4.1_rep2_2026-07-11/runs/gray_scott_2d_periodic/generated_solver.py",
+          "sha256": "adaa47a84257a5025216561199878b4f305c98f4c455ee4b584c6ded4c707dac"
+        },
+        "evaluator_spec": {
+          "path": "./results/paper_result_0711/direct_gpt_baselines/gpt4.1_rep2_2026-07-11/runs/gray_scott_2d_periodic/evaluator_only_pde_spec.json",
+          "sha256": "668767f2938a049467abcc3ce334c77baa5a82bb664f3b7dc84767d0a3bd75ab"
+        },
+        "plan": {
+          "path": "./results/paper_result_0711/direct_gpt_baselines/gpt4.1_rep2_2026-07-11/runs/gray_scott_2d_periodic/direct_plan.json",
+          "sha256": "9c442f209a55ee733512905b73e6097b6138a937b0183b980450b9e21636c35d"
+        },
+        "result": {
+          "path": "./results/paper_result_0711/direct_gpt_baselines/gpt4.1_rep2_2026-07-11/runs/gray_scott_2d_periodic/result.json",
+          "sha256": "4390503dcc1e225e0e95960f54d66ce2234602ef9edaf353d4054d99644b32e5"
+        },
+        "solver_spec": {
+          "path": "./results/paper_result_0711/direct_gpt_baselines/gpt4.1_rep2_2026-07-11/runs/gray_scott_2d_periodic/solver_visible_pde_spec.json",
+          "sha256": "1ff7ecf72592c0de35b6228b38bbd06b25c8c5005f744c5494a1cd8487ab5a1c"
+        }
+      },
+      "term_balanced_relative_residual": 0.2682977539112319,
+      "time_horizon_adapter": {
+        "adapted_source_sha256": "becae882e5ab00bf2c22601350a500105939e4f547b8418f4cecda8cc727191c",
+        "applied": true,
+        "frozen_source_modified": false,
+        "replacements": [
+          {
+            "frozen_literal": [
+              0.0,
+              1.0
+            ],
+            "line": 13,
+            "replacement": "pde_spec t_span",
+            "targets": [
+              "t0",
+              "t1"
+            ]
+          }
+        ],
+        "rule": "Replace only literal time-span assignments whose variable names denote time bounds and whose values exactly match the frozen PDE spec."
+      }
+    },
+    {
+      "candidate_returned_residual_used": false,
+      "formula": "||sum_j T_j(u_h) - f||_L2 / (sum_j ||T_j(u_h)||_L2 + ||f||_L2 + eps)",
+      "frozen_execution_status": "success",
+      "frozen_runtime_s": 0.013567166985012591,
+      "initial_residual_replay_diagnostic": {
+        "absolute_residual_l2": 0.0021323826481346167,
+        "current_solver_execution_seconds": 0.01066674999310635,
+        "delta_t": 9.999999999998899e-05,
+        "expected_final_time": 0.2,
+        "normalization_denominator": 6.11076764321828,
+        "normalization_epsilon": 1e-12,
+        "observed_final_time": 0.2,
+        "observed_previous_time": 0.19990000000000002,
+        "previous_solver_execution_seconds": 0.010530083993216977,
+        "previous_time": 0.19990000000000002,
+        "spatial_derivative_method": "evaluator-owned centered second-order periodic differences",
+        "status": "success",
+        "temporal_derivative_method": "independent two-replay backward difference",
+        "term_balanced_relative_residual": 0.00034895495502944404,
+        "term_l2_norms": {
+          "minus_nu_u_xx": 2.047445171780164,
+          "u_t": 1.236964115990517,
+          "u_times_u_x": 2.8263583554465987
+        }
+      },
+      "model": "gpt-4.1",
+      "new_metric_name": "independent_term_balanced_relative_residual",
+      "normalization_epsilon": 1e-12,
+      "old_solver_reported_relative_residual": 0.0023749805856222114,
+      "problem_id": "burgers_1d_viscous_periodic",
+      "replicate": "gpt4.1_rep3_2026-07-11",
+      "residual_metric_status": "success",
+      "residual_replay_diagnostic": {
+        "absolute_residual_l2": 0.0021323826481346167,
+        "current_solver_execution_seconds": 0.01066674999310635,
+        "delta_t": 9.999999999998899e-05,
+        "expected_final_time": 0.2,
+        "normalization_denominator": 6.11076764321828,
+        "normalization_epsilon": 1e-12,
+        "observed_final_time": 0.2,
+        "observed_previous_time": 0.19990000000000002,
+        "previous_solver_execution_seconds": 0.010530083993216977,
+        "previous_time": 0.19990000000000002,
+        "spatial_derivative_method": "evaluator-owned centered second-order periodic differences",
+        "status": "success",
+        "temporal_derivative_method": "independent two-replay backward difference",
+        "term_balanced_relative_residual": 0.00034895495502944404,
+        "term_l2_norms": {
+          "minus_nu_u_xx": 2.047445171780164,
+          "u_t": 1.236964115990517,
+          "u_times_u_x": 2.8263583554465987
+        }
+      },
+      "solution_leakage_check": "passed",
+      "solver_input": "solver_visible_pde_spec.json",
+      "source_artifacts": {
+        "code": {
+          "path": "./results/paper_result_0711/direct_gpt_baselines/gpt4.1_rep3_2026-07-11/runs/burgers_1d_viscous_periodic/generated_solver.py",
+          "sha256": "fc7cda1271ebcd355adf528dc97eaebd434b8a244b3b2ab01cb103df2d7d74d2"
+        },
+        "evaluator_spec": {
+          "path": "./results/paper_result_0711/direct_gpt_baselines/gpt4.1_rep3_2026-07-11/runs/burgers_1d_viscous_periodic/evaluator_only_pde_spec.json",
+          "sha256": "9abdf33dfb5b189a116ab13c929d91d542fc6e0aaf704c42ce52c5d360976c5e"
+        },
+        "plan": {
+          "path": "./results/paper_result_0711/direct_gpt_baselines/gpt4.1_rep3_2026-07-11/runs/burgers_1d_viscous_periodic/direct_plan.json",
+          "sha256": "4f963ad67faf09f1c3b339a0b8bcff7df357b761e46ab3a12451f51978003315"
+        },
+        "result": {
+          "path": "./results/paper_result_0711/direct_gpt_baselines/gpt4.1_rep3_2026-07-11/runs/burgers_1d_viscous_periodic/result.json",
+          "sha256": "e1201dfe8d2790f15ba9eea6feb655901af821b4fff2e710a0ed6b74def22c10"
+        },
+        "solver_spec": {
+          "path": "./results/paper_result_0711/direct_gpt_baselines/gpt4.1_rep3_2026-07-11/runs/burgers_1d_viscous_periodic/solver_visible_pde_spec.json",
+          "sha256": "e89ca7ff1aa9abfd92554001fdb0f74a3e5fc95efc5e2673adefcd2d50c3561a"
+        }
+      },
+      "term_balanced_relative_residual": 0.00034895495502944404,
+      "time_horizon_adapter": {
+        "applied": false,
+        "reason": "initial replay honored the requested time horizon",
+        "replacements": []
+      }
+    },
+    {
+      "candidate_returned_residual_used": false,
+      "formula": "||sum_j T_j(u_h) - f||_L2 / (sum_j ||T_j(u_h)||_L2 + ||f||_L2 + eps)",
+      "frozen_execution_status": "success",
+      "frozen_runtime_s": 0.3676447500474751,
+      "initial_residual_replay_diagnostic": {
+        "absolute_residual_l2": 3190.8512740743354,
+        "current_solver_execution_seconds": 0.3523549160017865,
+        "delta_t": 0.0001,
+        "expected_final_time": 0.1,
+        "normalization_denominator": 3195.768019315759,
+        "normalization_epsilon": 1e-12,
+        "observed_final_time": 0.1,
+        "observed_previous_time": 0.0999,
+        "previous_solver_execution_seconds": 0.34882116700464394,
+        "previous_time": 0.0999,
+        "spatial_derivative_method": "evaluator-owned centered second-order periodic differences",
+        "status": "success",
+        "temporal_derivative_method": "independent two-replay backward difference",
+        "term_balanced_relative_residual": 0.9984614824318581,
+        "term_l2_norms": {
+          "eps2_u_xxxx": 1095.2430476360323,
+          "u3_minus_u_xx": 2100.4323074704284,
+          "u_t": 0.09266420929702782
+        }
+      },
+      "model": "gpt-4.1",
+      "new_metric_name": "independent_term_balanced_relative_residual",
+      "normalization_epsilon": 1e-12,
+      "old_solver_reported_relative_residual": 1278.238842199875,
+      "problem_id": "cahn_hilliard_1d_periodic",
+      "replicate": "gpt4.1_rep3_2026-07-11",
+      "residual_metric_status": "success",
+      "residual_replay_diagnostic": {
+        "absolute_residual_l2": 3190.8512740743354,
+        "current_solver_execution_seconds": 0.3523549160017865,
+        "delta_t": 0.0001,
+        "expected_final_time": 0.1,
+        "normalization_denominator": 3195.768019315759,
+        "normalization_epsilon": 1e-12,
+        "observed_final_time": 0.1,
+        "observed_previous_time": 0.0999,
+        "previous_solver_execution_seconds": 0.34882116700464394,
+        "previous_time": 0.0999,
+        "spatial_derivative_method": "evaluator-owned centered second-order periodic differences",
+        "status": "success",
+        "temporal_derivative_method": "independent two-replay backward difference",
+        "term_balanced_relative_residual": 0.9984614824318581,
+        "term_l2_norms": {
+          "eps2_u_xxxx": 1095.2430476360323,
+          "u3_minus_u_xx": 2100.4323074704284,
+          "u_t": 0.09266420929702782
+        }
+      },
+      "solution_leakage_check": "passed",
+      "solver_input": "solver_visible_pde_spec.json",
+      "source_artifacts": {
+        "code": {
+          "path": "./results/paper_result_0711/direct_gpt_baselines/gpt4.1_rep3_2026-07-11/runs/cahn_hilliard_1d_periodic/generated_solver.py",
+          "sha256": "080ca5e0907212b0d4567f720bf4d12195d676774d97a7e5128229f2142e2594"
+        },
+        "evaluator_spec": {
+          "path": "./results/paper_result_0711/direct_gpt_baselines/gpt4.1_rep3_2026-07-11/runs/cahn_hilliard_1d_periodic/evaluator_only_pde_spec.json",
+          "sha256": "c3f8ffda88cb96e347641e356f96eaf5f103c36af809cb005beb0b9434b5a816"
+        },
+        "plan": {
+          "path": "./results/paper_result_0711/direct_gpt_baselines/gpt4.1_rep3_2026-07-11/runs/cahn_hilliard_1d_periodic/direct_plan.json",
+          "sha256": "862eaedf34cb256c1b2d9695f65c6fb7b40f03cf416bb64903aa2974ae44b672"
+        },
+        "result": {
+          "path": "./results/paper_result_0711/direct_gpt_baselines/gpt4.1_rep3_2026-07-11/runs/cahn_hilliard_1d_periodic/result.json",
+          "sha256": "6ef716b29c4ee56706cab1acab786ea297b2515e0f1d6aae651afe2cb77041c2"
+        },
+        "solver_spec": {
+          "path": "./results/paper_result_0711/direct_gpt_baselines/gpt4.1_rep3_2026-07-11/runs/cahn_hilliard_1d_periodic/solver_visible_pde_spec.json",
+          "sha256": "070b50d5c6968a33658ee216b69afb3591ef2f20f84041db4e4456bd337c879d"
+        }
+      },
+      "term_balanced_relative_residual": 0.9984614824318581,
+      "time_horizon_adapter": {
+        "applied": false,
+        "reason": "initial replay honored the requested time horizon",
+        "replacements": []
+      }
+    },
+    {
+      "candidate_returned_residual_used": false,
+      "formula": "||sum_j T_j(u_h) - f||_L2 / (sum_j ||T_j(u_h)||_L2 + ||f||_L2 + eps)",
+      "frozen_execution_status": "success",
+      "frozen_runtime_s": 0.0016521249781362712,
+      "initial_residual_replay_diagnostic": {
+        "delta_t": 0.001,
+        "observed_previous_time": 1.0,
+        "requested_previous_time": 0.999,
+        "status": "previous_time_not_honored"
+      },
+      "model": "gpt-4.1",
+      "new_metric_name": "independent_term_balanced_relative_residual",
+      "normalization_epsilon": 1e-12,
+      "old_solver_reported_relative_residual": 0.004976357897061342,
+      "problem_id": "gray_scott_2d_periodic",
+      "replicate": "gpt4.1_rep3_2026-07-11",
+      "residual_metric_status": "success",
+      "residual_replay_diagnostic": {
+        "complete_system_field_coverage": true,
+        "current_solver_execution_seconds": 0.00109833299939055,
+        "delta_t": 0.001,
+        "equation_metrics": {
+          "u_equation": {
+            "absolute_residual_l2": 0.0003654803748895992,
+            "normalization_denominator": 0.0151605382898696,
+            "normalization_epsilon": 1e-12,
+            "term_balanced_relative_residual": 0.024107348162816636,
+            "term_l2_norms": {
+              "minus_Du_laplacian_u": 0.005435894569532026,
+              "minus_feed_one_minus_u": 0.0019308949393767002,
+              "u_t": 0.004614567597197477,
+              "u_v2": 0.003179181182763397
+            }
+          },
+          "v_equation": {
+            "absolute_residual_l2": 1.2003659857290861e-05,
+            "normalization_denominator": 0.008920625713310149,
+            "normalization_epsilon": 1e-12,
+            "term_balanced_relative_residual": 0.0013456073870895208,
+            "term_l2_norms": {
+              "feed_plus_kill_times_v": 0.002481715776903061,
+              "minus_Dv_laplacian_v": 0.0017901680401431362,
+              "minus_u_v2": 0.003179181182763397,
+              "v_t": 0.0014695607125005544
+            }
+          }
+        },
+        "expected_final_time": 1.0,
+        "observed_final_time": 1.0,
+        "observed_previous_time": 0.999,
+        "previous_solver_execution_seconds": 0.0011404169927118346,
+        "previous_time": 0.999,
+        "spatial_derivative_method": "evaluator-owned centered second-order periodic differences",
+        "status": "success",
+        "temporal_derivative_method": "independent two-replay backward difference",
+        "term_balanced_relative_residual": 0.017073003465756232
+      },
+      "solution_leakage_check": "passed",
+      "solver_input": "solver_visible_pde_spec.json",
+      "source_artifacts": {
+        "code": {
+          "path": "./results/paper_result_0711/direct_gpt_baselines/gpt4.1_rep3_2026-07-11/runs/gray_scott_2d_periodic/generated_solver.py",
+          "sha256": "7a76a22083922d762ff8c22fe99068bf123e99e2fc0da1dc0c10cc22efe8d140"
+        },
+        "evaluator_spec": {
+          "path": "./results/paper_result_0711/direct_gpt_baselines/gpt4.1_rep3_2026-07-11/runs/gray_scott_2d_periodic/evaluator_only_pde_spec.json",
+          "sha256": "668767f2938a049467abcc3ce334c77baa5a82bb664f3b7dc84767d0a3bd75ab"
+        },
+        "plan": {
+          "path": "./results/paper_result_0711/direct_gpt_baselines/gpt4.1_rep3_2026-07-11/runs/gray_scott_2d_periodic/direct_plan.json",
+          "sha256": "9c442f209a55ee733512905b73e6097b6138a937b0183b980450b9e21636c35d"
+        },
+        "result": {
+          "path": "./results/paper_result_0711/direct_gpt_baselines/gpt4.1_rep3_2026-07-11/runs/gray_scott_2d_periodic/result.json",
+          "sha256": "b927f3102e16c1872d65cb2fec444f1826dd99ccfb3075d5e6d3404241a61e09"
+        },
+        "solver_spec": {
+          "path": "./results/paper_result_0711/direct_gpt_baselines/gpt4.1_rep3_2026-07-11/runs/gray_scott_2d_periodic/solver_visible_pde_spec.json",
+          "sha256": "1ff7ecf72592c0de35b6228b38bbd06b25c8c5005f744c5494a1cd8487ab5a1c"
+        }
+      },
+      "term_balanced_relative_residual": 0.017073003465756232,
+      "time_horizon_adapter": {
+        "adapted_source_sha256": "5a22f5023894b2edcc24be3f5b3086e19bc26b4ef34c24ff74dcad0a62e1e8ce",
+        "applied": true,
+        "frozen_source_modified": false,
+        "replacements": [
+          {
+            "frozen_literal": [
+              0.0,
+              1.0
+            ],
+            "line": 13,
+            "replacement": "pde_spec t_span",
+            "targets": [
+              "t0",
+              "t1"
+            ]
+          }
+        ],
+        "rule": "Replace only literal time-span assignments whose variable names denote time bounds and whose values exactly match the frozen PDE spec."
+      }
+    },
+    {
+      "candidate_returned_residual_used": false,
+      "formula": "||sum_j T_j(u_h) - f||_L2 / (sum_j ||T_j(u_h)||_L2 + ||f||_L2 + eps)",
+      "frozen_execution_status": "success",
+      "frozen_runtime_s": 0.0714869590010494,
+      "initial_residual_replay_diagnostic": {
+        "absolute_residual_l2": 0.013806038078892625,
+        "current_solver_execution_seconds": 0.07032933399023023,
+        "delta_t": 0.00020000000000000573,
+        "expected_final_time": 0.2,
+        "normalization_denominator": 6.073486149225628,
+        "normalization_epsilon": 1e-12,
+        "observed_final_time": 0.2,
+        "observed_previous_time": 0.1998,
+        "previous_solver_execution_seconds": 0.07141445799788926,
+        "previous_time": 0.1998,
+        "spatial_derivative_method": "evaluator-owned centered second-order periodic differences",
+        "status": "success",
+        "temporal_derivative_method": "independent two-replay backward difference",
+        "term_balanced_relative_residual": 0.002273165318842935,
+        "term_l2_norms": {
+          "minus_nu_u_xx": 2.031357775241187,
+          "u_t": 1.22971452835212,
+          "u_times_u_x": 2.812413845631321
+        }
+      },
+      "model": "gpt-5.5",
+      "new_metric_name": "independent_term_balanced_relative_residual",
+      "normalization_epsilon": 1e-12,
+      "old_solver_reported_relative_residual": 3.7305107182066094e-06,
+      "problem_id": "burgers_1d_viscous_periodic",
+      "replicate": "gpt5.5_rep1_2026-07-11",
+      "residual_metric_status": "success",
+      "residual_replay_diagnostic": {
+        "absolute_residual_l2": 0.013806038078892625,
+        "current_solver_execution_seconds": 0.07032933399023023,
+        "delta_t": 0.00020000000000000573,
+        "expected_final_time": 0.2,
+        "normalization_denominator": 6.073486149225628,
+        "normalization_epsilon": 1e-12,
+        "observed_final_time": 0.2,
+        "observed_previous_time": 0.1998,
+        "previous_solver_execution_seconds": 0.07141445799788926,
+        "previous_time": 0.1998,
+        "spatial_derivative_method": "evaluator-owned centered second-order periodic differences",
+        "status": "success",
+        "temporal_derivative_method": "independent two-replay backward difference",
+        "term_balanced_relative_residual": 0.002273165318842935,
+        "term_l2_norms": {
+          "minus_nu_u_xx": 2.031357775241187,
+          "u_t": 1.22971452835212,
+          "u_times_u_x": 2.812413845631321
+        }
+      },
+      "solution_leakage_check": "passed",
+      "solver_input": "solver_visible_pde_spec.json",
+      "source_artifacts": {
+        "code": {
+          "path": "./results/paper_result_0711/direct_gpt_baselines/gpt5.5_rep1_2026-07-11/runs/burgers_1d_viscous_periodic/generated_solver.py",
+          "sha256": "7fe1a4cdca1e817c3e0b26aef8d42c71b693d51b7219b28caa5f56cb4df93e34"
+        },
+        "evaluator_spec": {
+          "path": "./results/paper_result_0711/direct_gpt_baselines/gpt5.5_rep1_2026-07-11/runs/burgers_1d_viscous_periodic/evaluator_only_pde_spec.json",
+          "sha256": "9abdf33dfb5b189a116ab13c929d91d542fc6e0aaf704c42ce52c5d360976c5e"
+        },
+        "plan": {
+          "path": "./results/paper_result_0711/direct_gpt_baselines/gpt5.5_rep1_2026-07-11/runs/burgers_1d_viscous_periodic/direct_plan.json",
+          "sha256": "c27738b2aad110267f2935d568828a63c39a311f580c73c0e208a4b7f23e39f0"
+        },
+        "result": {
+          "path": "./results/paper_result_0711/direct_gpt_baselines/gpt5.5_rep1_2026-07-11/runs/burgers_1d_viscous_periodic/result.json",
+          "sha256": "5cbfd5c0f2c5f86f5082dd375412556550bc804c9045afc49cef7f86ee74bd65"
+        },
+        "solver_spec": {
+          "path": "./results/paper_result_0711/direct_gpt_baselines/gpt5.5_rep1_2026-07-11/runs/burgers_1d_viscous_periodic/solver_visible_pde_spec.json",
+          "sha256": "e89ca7ff1aa9abfd92554001fdb0f74a3e5fc95efc5e2673adefcd2d50c3561a"
+        }
+      },
+      "term_balanced_relative_residual": 0.002273165318842935,
+      "time_horizon_adapter": {
+        "applied": false,
+        "reason": "initial replay honored the requested time horizon",
+        "replacements": []
+      }
+    },
+    {
+      "candidate_returned_residual_used": false,
+      "formula": "||sum_j T_j(u_h) - f||_L2 / (sum_j ||T_j(u_h)||_L2 + ||f||_L2 + eps)",
+      "frozen_execution_status": "success",
+      "frozen_runtime_s": 0.3933244170038961,
+      "initial_residual_replay_diagnostic": {
+        "absolute_residual_l2": 0.0033608598784312426,
+        "current_solver_execution_seconds": 0.3876882499898784,
+        "delta_t": 7.010164738871505e-05,
+        "expected_final_time": 0.2,
+        "normalization_denominator": 6.076809371761711,
+        "normalization_epsilon": 1e-12,
+        "observed_final_time": 0.2,
+        "observed_previous_time": 0.1999298983526113,
+        "previous_solver_execution_seconds": 0.3941816669976106,
+        "previous_time": 0.1999298983526113,
+        "spatial_derivative_method": "evaluator-owned centered second-order periodic differences",
+        "status": "success",
+        "temporal_derivative_method": "independent two-replay backward difference",
+        "term_balanced_relative_residual": 0.0005530632397403812,
+        "term_l2_norms": {
+          "minus_nu_u_xx": 2.038824271537504,
+          "u_t": 1.2292356895334113,
+          "u_times_u_x": 2.8087494106897957
+        }
+      },
+      "model": "gpt-5.5",
+      "new_metric_name": "independent_term_balanced_relative_residual",
+      "normalization_epsilon": 1e-12,
+      "old_solver_reported_relative_residual": 4.5527811536878505e-07,
+      "problem_id": "burgers_1d_viscous_periodic",
+      "replicate": "gpt5.5_rep2_2026-07-11",
+      "residual_metric_status": "success",
+      "residual_replay_diagnostic": {
+        "absolute_residual_l2": 0.0033608598784312426,
+        "current_solver_execution_seconds": 0.3876882499898784,
+        "delta_t": 7.010164738871505e-05,
+        "expected_final_time": 0.2,
+        "normalization_denominator": 6.076809371761711,
+        "normalization_epsilon": 1e-12,
+        "observed_final_time": 0.2,
+        "observed_previous_time": 0.1999298983526113,
+        "previous_solver_execution_seconds": 0.3941816669976106,
+        "previous_time": 0.1999298983526113,
+        "spatial_derivative_method": "evaluator-owned centered second-order periodic differences",
+        "status": "success",
+        "temporal_derivative_method": "independent two-replay backward difference",
+        "term_balanced_relative_residual": 0.0005530632397403812,
+        "term_l2_norms": {
+          "minus_nu_u_xx": 2.038824271537504,
+          "u_t": 1.2292356895334113,
+          "u_times_u_x": 2.8087494106897957
+        }
+      },
+      "solution_leakage_check": "passed",
+      "solver_input": "solver_visible_pde_spec.json",
+      "source_artifacts": {
+        "code": {
+          "path": "./results/paper_result_0711/direct_gpt_baselines/gpt5.5_rep2_2026-07-11/runs/burgers_1d_viscous_periodic/generated_solver.py",
+          "sha256": "e82df6fc086c7383322ea0410e3e212a18e6af5b1322d452fec99b29e1d27330"
+        },
+        "evaluator_spec": {
+          "path": "./results/paper_result_0711/direct_gpt_baselines/gpt5.5_rep2_2026-07-11/runs/burgers_1d_viscous_periodic/evaluator_only_pde_spec.json",
+          "sha256": "9abdf33dfb5b189a116ab13c929d91d542fc6e0aaf704c42ce52c5d360976c5e"
+        },
+        "plan": {
+          "path": "./results/paper_result_0711/direct_gpt_baselines/gpt5.5_rep2_2026-07-11/runs/burgers_1d_viscous_periodic/direct_plan.json",
+          "sha256": "c27738b2aad110267f2935d568828a63c39a311f580c73c0e208a4b7f23e39f0"
+        },
+        "result": {
+          "path": "./results/paper_result_0711/direct_gpt_baselines/gpt5.5_rep2_2026-07-11/runs/burgers_1d_viscous_periodic/result.json",
+          "sha256": "fd3d102d118a809050ed9411c50627bbc266283a0a8ac3a0f5b20c36c54e3971"
+        },
+        "solver_spec": {
+          "path": "./results/paper_result_0711/direct_gpt_baselines/gpt5.5_rep2_2026-07-11/runs/burgers_1d_viscous_periodic/solver_visible_pde_spec.json",
+          "sha256": "e89ca7ff1aa9abfd92554001fdb0f74a3e5fc95efc5e2673adefcd2d50c3561a"
+        }
+      },
+      "term_balanced_relative_residual": 0.0005530632397403812,
+      "time_horizon_adapter": {
+        "applied": false,
+        "reason": "initial replay honored the requested time horizon",
+        "replacements": []
+      }
+    },
+    {
+      "candidate_returned_residual_used": false,
+      "formula": "||sum_j T_j(u_h) - f||_L2 / (sum_j ||T_j(u_h)||_L2 + ||f||_L2 + eps)",
+      "frozen_execution_status": "success",
+      "frozen_runtime_s": 0.03077825001673773,
+      "initial_residual_replay_diagnostic": {
+        "absolute_residual_l2": 0.00010408823179790953,
+        "current_solver_execution_seconds": 0.031031499995151535,
+        "delta_t": 0.00010000000000000286,
+        "expected_final_time": 0.1,
+        "normalization_denominator": 0.107619185872413,
+        "normalization_epsilon": 1e-12,
+        "observed_final_time": 0.1,
+        "observed_previous_time": 0.0999,
+        "previous_solver_execution_seconds": 0.030813625009614043,
+        "previous_time": 0.0999,
+        "spatial_derivative_method": "evaluator-owned centered second-order periodic differences",
+        "status": "success",
+        "temporal_derivative_method": "independent two-replay backward difference",
+        "term_balanced_relative_residual": 0.00096719029189935,
+        "term_l2_norms": {
+          "eps2_u_xxxx": 0.0002117910583791673,
+          "u3_minus_u_xx": 0.053649845993729274,
+          "u_t": 0.05375754881930454
+        }
+      },
+      "model": "gpt-5.5",
+      "new_metric_name": "independent_term_balanced_relative_residual",
+      "normalization_epsilon": 1e-12,
+      "old_solver_reported_relative_residual": 4.128868748315941e-06,
+      "problem_id": "cahn_hilliard_1d_periodic",
+      "replicate": "gpt5.5_rep2_2026-07-11",
+      "residual_metric_status": "success",
+      "residual_replay_diagnostic": {
+        "absolute_residual_l2": 0.00010408823179790953,
+        "current_solver_execution_seconds": 0.031031499995151535,
+        "delta_t": 0.00010000000000000286,
+        "expected_final_time": 0.1,
+        "normalization_denominator": 0.107619185872413,
+        "normalization_epsilon": 1e-12,
+        "observed_final_time": 0.1,
+        "observed_previous_time": 0.0999,
+        "previous_solver_execution_seconds": 0.030813625009614043,
+        "previous_time": 0.0999,
+        "spatial_derivative_method": "evaluator-owned centered second-order periodic differences",
+        "status": "success",
+        "temporal_derivative_method": "independent two-replay backward difference",
+        "term_balanced_relative_residual": 0.00096719029189935,
+        "term_l2_norms": {
+          "eps2_u_xxxx": 0.0002117910583791673,
+          "u3_minus_u_xx": 0.053649845993729274,
+          "u_t": 0.05375754881930454
+        }
+      },
+      "solution_leakage_check": "passed",
+      "solver_input": "solver_visible_pde_spec.json",
+      "source_artifacts": {
+        "code": {
+          "path": "./results/paper_result_0711/direct_gpt_baselines/gpt5.5_rep2_2026-07-11/runs/cahn_hilliard_1d_periodic/generated_solver.py",
+          "sha256": "f2491e1e0ce5261385f0a70cff0e4f3dc75e5fa1a4ce2d25559fb027dff773f7"
+        },
+        "evaluator_spec": {
+          "path": "./results/paper_result_0711/direct_gpt_baselines/gpt5.5_rep2_2026-07-11/runs/cahn_hilliard_1d_periodic/evaluator_only_pde_spec.json",
+          "sha256": "c3f8ffda88cb96e347641e356f96eaf5f103c36af809cb005beb0b9434b5a816"
+        },
+        "plan": {
+          "path": "./results/paper_result_0711/direct_gpt_baselines/gpt5.5_rep2_2026-07-11/runs/cahn_hilliard_1d_periodic/direct_plan.json",
+          "sha256": "4886246c401a482eec9c50b2f6f8fd083fab3981a4dae91d3d1bf6d534b8c1cb"
+        },
+        "result": {
+          "path": "./results/paper_result_0711/direct_gpt_baselines/gpt5.5_rep2_2026-07-11/runs/cahn_hilliard_1d_periodic/result.json",
+          "sha256": "7f01785200b29eabcd44d6fbbae3134da54af1102915904d874fdbb47c150ed5"
+        },
+        "solver_spec": {
+          "path": "./results/paper_result_0711/direct_gpt_baselines/gpt5.5_rep2_2026-07-11/runs/cahn_hilliard_1d_periodic/solver_visible_pde_spec.json",
+          "sha256": "070b50d5c6968a33658ee216b69afb3591ef2f20f84041db4e4456bd337c879d"
+        }
+      },
+      "term_balanced_relative_residual": 0.00096719029189935,
+      "time_horizon_adapter": {
+        "applied": false,
+        "reason": "initial replay honored the requested time horizon",
+        "replacements": []
+      }
+    },
+    {
+      "candidate_returned_residual_used": false,
+      "formula": "||sum_j T_j(u_h) - f||_L2 / (sum_j ||T_j(u_h)||_L2 + ||f||_L2 + eps)",
+      "frozen_execution_status": "success",
+      "frozen_runtime_s": 0.11719183303648606,
+      "initial_residual_replay_diagnostic": {
+        "absolute_residual_l2": 0.014058980206055028,
+        "current_solver_execution_seconds": 0.11439445900032297,
+        "delta_t": 0.00015455950540957386,
+        "expected_final_time": 0.2,
+        "normalization_denominator": 6.073318608390845,
+        "normalization_epsilon": 1e-12,
+        "observed_final_time": 0.2,
+        "observed_previous_time": 0.19984544049459044,
+        "previous_solver_execution_seconds": 0.11556062499585096,
+        "previous_time": 0.19984544049459044,
+        "spatial_derivative_method": "evaluator-owned centered second-order periodic differences",
+        "status": "success",
+        "temporal_derivative_method": "independent two-replay backward difference",
+        "term_balanced_relative_residual": 0.0023148761184093422,
+        "term_l2_norms": {
+          "minus_nu_u_xx": 2.0313577752636323,
+          "u_t": 1.2295469874923315,
+          "u_times_u_x": 2.812413845633881
+        }
+      },
+      "model": "gpt-5.5",
+      "new_metric_name": "independent_term_balanced_relative_residual",
+      "normalization_epsilon": 1e-12,
+      "old_solver_reported_relative_residual": 2.2481355830011834e-06,
+      "problem_id": "burgers_1d_viscous_periodic",
+      "replicate": "gpt5.5_rep3_2026-07-11",
+      "residual_metric_status": "success",
+      "residual_replay_diagnostic": {
+        "absolute_residual_l2": 0.014058980206055028,
+        "current_solver_execution_seconds": 0.11439445900032297,
+        "delta_t": 0.00015455950540957386,
+        "expected_final_time": 0.2,
+        "normalization_denominator": 6.073318608390845,
+        "normalization_epsilon": 1e-12,
+        "observed_final_time": 0.2,
+        "observed_previous_time": 0.19984544049459044,
+        "previous_solver_execution_seconds": 0.11556062499585096,
+        "previous_time": 0.19984544049459044,
+        "spatial_derivative_method": "evaluator-owned centered second-order periodic differences",
+        "status": "success",
+        "temporal_derivative_method": "independent two-replay backward difference",
+        "term_balanced_relative_residual": 0.0023148761184093422,
+        "term_l2_norms": {
+          "minus_nu_u_xx": 2.0313577752636323,
+          "u_t": 1.2295469874923315,
+          "u_times_u_x": 2.812413845633881
+        }
+      },
+      "solution_leakage_check": "passed",
+      "solver_input": "solver_visible_pde_spec.json",
+      "source_artifacts": {
+        "code": {
+          "path": "./results/paper_result_0711/direct_gpt_baselines/gpt5.5_rep3_2026-07-11/runs/burgers_1d_viscous_periodic/generated_solver.py",
+          "sha256": "69aa58023852dece2fd371c5ffbaca90e61a08fc1b229d8fa249e9023f1e576b"
+        },
+        "evaluator_spec": {
+          "path": "./results/paper_result_0711/direct_gpt_baselines/gpt5.5_rep3_2026-07-11/runs/burgers_1d_viscous_periodic/evaluator_only_pde_spec.json",
+          "sha256": "9abdf33dfb5b189a116ab13c929d91d542fc6e0aaf704c42ce52c5d360976c5e"
+        },
+        "plan": {
+          "path": "./results/paper_result_0711/direct_gpt_baselines/gpt5.5_rep3_2026-07-11/runs/burgers_1d_viscous_periodic/direct_plan.json",
+          "sha256": "c27738b2aad110267f2935d568828a63c39a311f580c73c0e208a4b7f23e39f0"
+        },
+        "result": {
+          "path": "./results/paper_result_0711/direct_gpt_baselines/gpt5.5_rep3_2026-07-11/runs/burgers_1d_viscous_periodic/result.json",
+          "sha256": "d574c7ec104f03899cec27f6667cf2bbfbfcdcec8d1777e16b2a9ff53a61c48b"
+        },
+        "solver_spec": {
+          "path": "./results/paper_result_0711/direct_gpt_baselines/gpt5.5_rep3_2026-07-11/runs/burgers_1d_viscous_periodic/solver_visible_pde_spec.json",
+          "sha256": "e89ca7ff1aa9abfd92554001fdb0f74a3e5fc95efc5e2673adefcd2d50c3561a"
+        }
+      },
+      "term_balanced_relative_residual": 0.0023148761184093422,
+      "time_horizon_adapter": {
+        "applied": false,
+        "reason": "initial replay honored the requested time horizon",
+        "replacements": []
+      }
+    }
+  ],
+  "scope": "Direct GPT Original24 term-balanced residual evaluation",
+  "solver_generation_repeated": false,
+  "source_root": "./results/paper_result_0711/direct_gpt_baselines",
+  "status_counts": {
+    "success": 13
+  }
+}

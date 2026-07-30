@@ -1,0 +1,94 @@
+[
+  {
+    "plan_id": "plan_fem_p2_mesh_adapt",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  {
+    "plan_id": "plan_fem_p1_uniform_mesh",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  {
+    "plan_id": "plan_fd_5pt_stencil_cartesian_masked",
+    "verdict": "accept_with_modification",
+    "total_score": 93.0,
+    "stability_score": 100,
+    "geometry_score": 65,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [
+      "Curved or irregular domain may not be well represented by a plain Cartesian discretization."
+    ],
+    "recommended_changes": [
+      "Use FEM, finite volume on a fitted mesh, immersed boundary, or mapped coordinates."
+    ],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  {
+    "plan_id": "plan_fd_9pt_stencil_cartesian_masked",
+    "verdict": "accept_with_modification",
+    "total_score": 93.0,
+    "stability_score": 100,
+    "geometry_score": 65,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [
+      "Curved or irregular domain may not be well represented by a plain Cartesian discretization."
+    ],
+    "recommended_changes": [
+      "Use FEM, finite volume on a fitted mesh, immersed boundary, or mapped coordinates."
+    ],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  {
+    "plan_id": "plan_fem_p3_curvilinear_mesh",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  {
+    "plan_id": "plan_fem_hp_adaptive",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  }
+]

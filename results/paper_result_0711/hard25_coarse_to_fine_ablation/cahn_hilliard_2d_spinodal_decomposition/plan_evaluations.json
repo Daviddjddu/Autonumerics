@@ -1,0 +1,168 @@
+[
+  {
+    "plan_id": "plan_fd_cn_64x64",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  {
+    "plan_id": "plan_fd_semi_implicit_128x128",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  {
+    "plan_id": "plan_spectral_explicit_64x64",
+    "verdict": "accept_with_modification",
+    "total_score": 87.5,
+    "stability_score": 72,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 82,
+    "red_flags": [
+      "Explicit stepping for a high-order operator is vulnerable to severe timestep restrictions."
+    ],
+    "recommended_changes": [
+      "Use semi-implicit, IMEX, ETD, or spectral implicit treatment.",
+      "Time-history storage may be expensive; consider saving only diagnostics/final state."
+    ],
+    "reasoning_summary": "Periodic boundary conditions are compatible with spectral discretization. Time-history storage may be expensive; consider saving only diagnostics/final state.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  {
+    "plan_id": "plan_spectral_imex_128x128",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "Periodic boundary conditions are compatible with spectral discretization.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  {
+    "plan_id": "plan_fem_crank_nicolson_32x32",
+    "verdict": "accept_with_modification",
+    "total_score": 95.2,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 82,
+    "cost_score": 92,
+    "red_flags": [
+      "Resolution may be marginal for sharp gradients, waves, or high-order dynamics."
+    ],
+    "recommended_changes": [
+      "Increase resolution or use adaptive/shock-capturing discretization."
+    ],
+    "reasoning_summary": "Grid is cheap but may be too coarse for multidimensional accuracy.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  {
+    "plan_id": "plan_fem_semi_implicit_64x64",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  {
+    "plan_id": "plan_fd_backward_euler_32x32",
+    "verdict": "accept_with_modification",
+    "total_score": 95.2,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 82,
+    "cost_score": 92,
+    "red_flags": [
+      "Resolution may be marginal for sharp gradients, waves, or high-order dynamics."
+    ],
+    "recommended_changes": [
+      "Increase resolution or use adaptive/shock-capturing discretization."
+    ],
+    "reasoning_summary": "Grid is cheap but may be too coarse for multidimensional accuracy.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  {
+    "plan_id": "plan_fd_explicit_rk3_128x128",
+    "verdict": "accept_with_modification",
+    "total_score": 84.95,
+    "stability_score": 72,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 65,
+    "red_flags": [
+      "Explicit stepping for a high-order operator is vulnerable to severe timestep restrictions."
+    ],
+    "recommended_changes": [
+      "Use semi-implicit, IMEX, ETD, or spectral implicit treatment.",
+      "Storing all time snapshots may be memory-heavy; prefer sparse snapshot storage."
+    ],
+    "reasoning_summary": "Storing all time snapshots may be memory-heavy; prefer sparse snapshot storage.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  {
+    "plan_id": "plan_spectral_etdrk4_64x64",
+    "verdict": "accept_with_modification",
+    "total_score": 90.2,
+    "stability_score": 72,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [
+      "Explicit stepping for a high-order operator is vulnerable to severe timestep restrictions."
+    ],
+    "recommended_changes": [
+      "Use semi-implicit, IMEX, ETD, or spectral implicit treatment."
+    ],
+    "reasoning_summary": "Periodic boundary conditions are compatible with spectral discretization.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  {
+    "plan_id": "plan_fem_fully_implicit_32x32",
+    "verdict": "accept_with_modification",
+    "total_score": 95.2,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 82,
+    "cost_score": 92,
+    "red_flags": [
+      "Resolution may be marginal for sharp gradients, waves, or high-order dynamics."
+    ],
+    "recommended_changes": [
+      "Increase resolution or use adaptive/shock-capturing discretization."
+    ],
+    "reasoning_summary": "Grid is cheap but may be too coarse for multidimensional accuracy.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  }
+]

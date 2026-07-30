@@ -1,0 +1,395 @@
+[
+  {
+    "plan_id": "plan_01_fv_upwind_lowres",
+    "plan": {
+      "plan_id": "plan_01_fv_upwind_lowres",
+      "description": "Low-resolution finite volume upwind scheme with explicit Euler time stepping for 2D linear advection on periodic domain.",
+      "literature_reference": "LeVeque (2002), finite-volume and upwind ideas for transport.",
+      "spatial_discretization": {
+        "scheme": "finite_volume",
+        "Nx": 50,
+        "Ny": 50,
+        "Nz": null,
+        "order": 1,
+        "extra_parameters": {
+          "flux_type": "upwind",
+          "grid_type": "uniform"
+        }
+      },
+      "time_stepping": {
+        "method": "explicit_euler",
+        "dt": 0.005,
+        "Nt": 100,
+        "t_final": 0.5,
+        "explicit_or_implicit": "explicit",
+        "order": 1,
+        "extra_parameters": {
+          "cfl_estimate": 0.8,
+          "output_dt": 0.005
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_01_fv_upwind_lowres",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "The spatial discretization is compatible with transport/shock-capturing needs.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {
+          "transport_cfl_dt_a_over_dx": 0.075
+        }
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Accepted by pre-execution evaluation with perfect scores; upwind finite volume is robust and stable for advection, though low resolution may limit accuracy for fine features."
+    },
+    "metrics": {
+      "runtime_s": 16.914899110794067,
+      "l2_error": 0.08826501692360413,
+      "max_error": 0.0880017735406301,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study/stability/ablation_2026-07-09_02-44-26/baseline/run_advection_2d_periodic_sin_2026-07-09_02-45-03/code/plan_plan_01_fv_upwind_lowres/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1
+  },
+  {
+    "plan_id": "plan_02_fv_godunov_tvd_mediumres",
+    "plan": {
+      "plan_id": "plan_02_fv_godunov_tvd_mediumres",
+      "description": "Medium-resolution finite volume Godunov scheme with TVD limiter and third-order SSP Runge-Kutta time stepping for 2D advection.",
+      "literature_reference": "LeVeque (2002), Godunov/TVD finite-volume schemes.",
+      "spatial_discretization": {
+        "scheme": "finite_volume",
+        "Nx": 100,
+        "Ny": 100,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "flux_type": "godunov",
+          "limiter": "minmod",
+          "grid_type": "uniform"
+        }
+      },
+      "time_stepping": {
+        "method": "ssp_rk3",
+        "dt": 0.0025,
+        "Nt": 200,
+        "t_final": 0.5,
+        "explicit_or_implicit": "explicit",
+        "order": 3,
+        "extra_parameters": {
+          "cfl_estimate": 0.8,
+          "output_dt": 0.0025
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_02_fv_godunov_tvd_mediumres",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "The spatial discretization is compatible with transport/shock-capturing needs.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {
+          "transport_cfl_dt_a_over_dx": 0.075
+        }
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Accepted with perfect scores; Godunov/TVD with medium resolution and SSPRK3 is highly suitable for advection, balancing stability, accuracy, and efficiency."
+    },
+    "metrics": {
+      "runtime_s": 16.65790319442749,
+      "l2_error": 0.004126548285765864,
+      "max_error": 0.015015457109720964,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study/stability/ablation_2026-07-09_02-44-26/baseline/run_advection_2d_periodic_sin_2026-07-09_02-45-03/code/plan_plan_02_fv_godunov_tvd_mediumres/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1
+  },
+  {
+    "plan_id": "plan_05_fv_weno_highorder_highres",
+    "plan": {
+      "plan_id": "plan_05_fv_weno_highorder_highres",
+      "description": "High-resolution finite volume fifth-order WENO scheme with third-order SSPRK time stepping for sharp and accurate advection solution.",
+      "literature_reference": null,
+      "spatial_discretization": {
+        "scheme": "finite_volume",
+        "Nx": 128,
+        "Ny": 128,
+        "Nz": null,
+        "order": 5,
+        "extra_parameters": {
+          "flux_type": "upwind",
+          "reconstruction": "WENO5",
+          "grid_type": "uniform"
+        }
+      },
+      "time_stepping": {
+        "method": "ssp_rk3",
+        "dt": 0.001,
+        "Nt": 500,
+        "t_final": 0.5,
+        "explicit_or_implicit": "explicit",
+        "order": 3,
+        "extra_parameters": {
+          "cfl_estimate": 0.8,
+          "output_dt": 0.001
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_05_fv_weno_highorder_highres",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "The spatial discretization is compatible with transport/shock-capturing needs.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {
+          "transport_cfl_dt_a_over_dx": 0.0384
+        }
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Accepted with perfect scores; high-order WENO finite volume with high resolution and SSPRK3 is state-of-the-art for advection, offering excellent stability, accuracy, and robustness."
+    },
+    "metrics": {
+      "runtime_s": 68.80115604400635,
+      "l2_error": 10652215.250105055,
+      "max_error": 68393596.12055752,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 1,
+      "restart_round": 2,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study/stability/ablation_2026-07-09_02-44-26/baseline/run_advection_2d_periodic_sin_2026-07-09_02-45-03/code/plan_plan_05_fv_weno_highorder_highres/code_Dense_R2_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 1,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 2,
+    "total_dense_attempts": 1
+  },
+  {
+    "plan_id": "plan_07_fd_central_imex_mediumres",
+    "plan": {
+      "plan_id": "plan_07_fd_central_imex_mediumres",
+      "description": "Medium-resolution finite difference second-order central scheme with IMEX RK time stepping treating advection explicitly and artificial diffusion implicitly.",
+      "literature_reference": null,
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 100,
+        "Ny": 100,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "difference_type": "central",
+          "grid_type": "uniform"
+        }
+      },
+      "time_stepping": {
+        "method": "imex_rk",
+        "dt": 0.005,
+        "Nt": 100,
+        "t_final": 0.5,
+        "explicit_or_implicit": "semi-implicit",
+        "order": 2,
+        "extra_parameters": {
+          "implicit_part": "artificial_diffusion",
+          "explicit_part": "advection",
+          "cfl_estimate": 0.8,
+          "output_dt": 0.005
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_07_fd_central_imex_mediumres",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Accepted with perfect scores; central finite difference with IMEX time stepping is stable and efficient for this non-stiff advection problem, though artificial diffusion is not strictly necessary."
+    },
+    "metrics": {
+      "runtime_s": 28.364917039871216,
+      "l2_error": 0.08499610455002105,
+      "max_error": 0.08499082259758528,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study/stability/ablation_2026-07-09_02-44-26/baseline/run_advection_2d_periodic_sin_2026-07-09_02-45-03/code/plan_plan_07_fd_central_imex_mediumres/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1
+  },
+  {
+    "plan_id": "plan_08_fv_godunov_tvd_lowres",
+    "plan": {
+      "plan_id": "plan_08_fv_godunov_tvd_lowres",
+      "description": "Low-resolution finite volume Godunov scheme with superbee limiter and explicit Euler time stepping for robust advection solution.",
+      "literature_reference": "LeVeque (2002), Godunov/TVD finite-volume schemes.",
+      "spatial_discretization": {
+        "scheme": "finite_volume",
+        "Nx": 50,
+        "Ny": 50,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "flux_type": "godunov",
+          "limiter": "superbee",
+          "grid_type": "uniform"
+        }
+      },
+      "time_stepping": {
+        "method": "explicit_euler",
+        "dt": 0.005,
+        "Nt": 100,
+        "t_final": 0.5,
+        "explicit_or_implicit": "explicit",
+        "order": 1,
+        "extra_parameters": {
+          "cfl_estimate": 0.8,
+          "output_dt": 0.005
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_08_fv_godunov_tvd_lowres",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "The spatial discretization is compatible with transport/shock-capturing needs.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {
+          "transport_cfl_dt_a_over_dx": 0.075
+        }
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Accepted with perfect scores; Godunov/TVD at low resolution is robust and stable for advection, though accuracy may be limited for fine features."
+    },
+    "metrics": {
+      "runtime_s": 49.50403094291687,
+      "l2_error": 0.015651115046023116,
+      "max_error": 0.041130770664106864,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study/stability/ablation_2026-07-09_02-44-26/baseline/run_advection_2d_periodic_sin_2026-07-09_02-45-03/code/plan_plan_08_fv_godunov_tvd_lowres/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 2,
+    "total_dense_attempts": 1
+  }
+]

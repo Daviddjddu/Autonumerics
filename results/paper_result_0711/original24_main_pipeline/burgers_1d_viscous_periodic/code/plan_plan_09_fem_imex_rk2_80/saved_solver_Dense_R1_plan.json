@@ -1,0 +1,44 @@
+{
+  "plan_id": "plan_09_fem_imex_rk2_80",
+  "description": "Finite element method with linear elements and IMEX RK2 time stepping treating convection explicitly and diffusion implicitly for efficiency.",
+  "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+  "spatial_discretization": {
+    "scheme": "fem",
+    "Nx": 80,
+    "Ny": null,
+    "Nz": null,
+    "order": 1,
+    "extra_parameters": {
+      "element_type": "linear",
+      "periodic": true
+    }
+  },
+  "time_stepping": {
+    "method": "IMEX RK2",
+    "dt": 0.001,
+    "Nt": 200,
+    "t_final": 0.2,
+    "explicit_or_implicit": "semi-implicit",
+    "order": 2,
+    "extra_parameters": {
+      "implicit_part": "diffusion",
+      "explicit_part": "convection"
+    }
+  },
+  "_plan_evaluation": {
+    "plan_id": "plan_09_fem_imex_rk2_80",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  "_llm_score": 100,
+  "_llm_score_rationale": "FEM with IMEX RK2 efficiently handles convection and diffusion; pre-execution found no issues."
+}

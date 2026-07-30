@@ -1,0 +1,252 @@
+{
+  "abstain": false,
+  "abstention_reason": null,
+  "batch_job_label": "original24_main_agent_batch_gpt41_v2_20260713",
+  "blind_evaluator_version": "0.2.0-sidecar",
+  "candidate_pool_scope": "main",
+  "equivalent_preferred_set": [
+    "candidate_D"
+  ],
+  "evaluator_mode_version": "agent_blind_evaluator_v2",
+  "experiment_label": "original24_main_agent_batch_gpt41_v2_20260713",
+  "global_warnings": [
+    "No candidate provides direct numerical diagnostics, solution arrays, or refinement evidence; accuracy cannot be directly confirmed for any candidate."
+  ],
+  "input_manifest_hash": "15749a5739903fc271f7629c0c8f1fdf58d326687e554ddd2c3ea7697272bfa4",
+  "locked": true,
+  "mode": "agent_blind_evaluator",
+  "model": "gpt-4.1",
+  "problem_id": "helmholtz_5d_dirichlet_prod_sin",
+  "prompt_sha256": "918d0d891a98865f8381822ce95d89cfb869bac9a41aaa5059882e22308cbc09",
+  "ranking": [
+    {
+      "candidate_id": "candidate_D",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 1,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Solver runtime is higher (12.8s), but grid is much finer (32^5); no evidence of inefficiency beyond expected for problem size."
+        ],
+        "implementation_fidelity": [
+          "Code summary and plan indicate correct PDE, BCs, and discretization; no evidence of parameter or domain mismatch."
+        ],
+        "method_pde_compatibility": [
+          "Fourth-order finite difference is well-suited for the 5D Helmholtz equation with Dirichlet BCs; plan and code summary match problem specification."
+        ],
+        "numerical_verification": [
+          "No diagnostics or refinement evidence, but successful execution on a fine 5D grid with higher-order (4th) finite differences is consistent with stable, accurate solution for this elliptic PDE."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 2,
+        "implementation_fidelity": 16,
+        "method_pde_compatibility": 22,
+        "numerical_verification": 18,
+        "total": 58
+      },
+      "strengths": [
+        "Higher-order accurate scheme on a fine grid",
+        "Consistent with problem specification",
+        "No execution failures"
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "No solution or BC/IC error output; accuracy cannot be directly confirmed"
+      ],
+      "weaknesses": [
+        "No direct numerical diagnostics or refinement evidence"
+      ]
+    },
+    {
+      "candidate_id": "candidate_C",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 2,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Solver runtime is low (2.6s) for a moderate grid (24^5), indicating good efficiency."
+        ],
+        "implementation_fidelity": [
+          "Plan and code summary match problem and discretization; no evidence of mismatch."
+        ],
+        "method_pde_compatibility": [
+          "Pseudospectral finite difference is appropriate for smooth solutions of the 5D Helmholtz equation with Dirichlet BCs."
+        ],
+        "numerical_verification": [
+          "No diagnostics or refinement, but successful execution with a spectral-like (6th order) finite difference on a moderate grid is consistent with stable solution."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 4,
+        "implementation_fidelity": 15,
+        "method_pde_compatibility": 21,
+        "numerical_verification": 16,
+        "total": 56
+      },
+      "strengths": [
+        "High-order method suitable for smooth solutions",
+        "Efficient execution"
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "No solution or BC/IC error output; accuracy cannot be directly confirmed"
+      ],
+      "weaknesses": [
+        "No direct numerical diagnostics or refinement evidence",
+        "Grid is less fine than candidate_D"
+      ]
+    },
+    {
+      "candidate_id": "candidate_A",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 3,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Solver runtime (9s) is reasonable for grid size (16^5)."
+        ],
+        "implementation_fidelity": [
+          "Plan and code summary match problem and discretization; no evidence of mismatch."
+        ],
+        "method_pde_compatibility": [
+          "Second-order finite difference is standard for this PDE, but less accurate than higher-order or spectral methods."
+        ],
+        "numerical_verification": [
+          "No diagnostics or refinement, but successful execution with standard second-order finite difference on a moderate grid is consistent with a basic solution."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 3,
+        "implementation_fidelity": 15,
+        "method_pde_compatibility": 18,
+        "numerical_verification": 13,
+        "total": 49
+      },
+      "strengths": [
+        "Standard, robust method",
+        "No execution failures"
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "No solution or BC/IC error output; accuracy cannot be directly confirmed"
+      ],
+      "weaknesses": [
+        "Lower-order accuracy",
+        "No direct numerical diagnostics or refinement evidence"
+      ]
+    },
+    {
+      "candidate_id": "candidate_B",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 4,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Very fast runtime (0.017s) for a small grid."
+        ],
+        "implementation_fidelity": [
+          "Plan and code summary match problem and discretization; no evidence of mismatch."
+        ],
+        "method_pde_compatibility": [
+          "Quadratic FEM is appropriate for smooth solutions, but grid is very coarse for 5D Helmholtz."
+        ],
+        "numerical_verification": [
+          "No diagnostics or refinement, but successful execution with quadratic FEM on a coarse grid (8^5) is consistent with a basic solution."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 5,
+        "implementation_fidelity": 14,
+        "method_pde_compatibility": 17,
+        "numerical_verification": 11,
+        "total": 47
+      },
+      "strengths": [
+        "Higher-order FEM",
+        "Very efficient"
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "No solution or BC/IC error output; accuracy cannot be directly confirmed"
+      ],
+      "weaknesses": [
+        "Very coarse grid for 5D problem",
+        "No direct numerical diagnostics or refinement evidence"
+      ]
+    },
+    {
+      "candidate_id": "candidate_E",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 5,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Very fast runtime (0.013s) for a small grid."
+        ],
+        "implementation_fidelity": [
+          "Plan and code summary match problem and discretization; no evidence of mismatch."
+        ],
+        "method_pde_compatibility": [
+          "Linear FEM is appropriate but less accurate for smooth solutions, especially on a coarse grid."
+        ],
+        "numerical_verification": [
+          "No diagnostics or refinement, but successful execution with linear FEM on a coarse grid (10^5) is consistent with a basic solution."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 5,
+        "implementation_fidelity": 14,
+        "method_pde_compatibility": 16,
+        "numerical_verification": 10,
+        "total": 45
+      },
+      "strengths": [
+        "Standard FEM approach",
+        "Very efficient"
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "No solution or BC/IC error output; accuracy cannot be directly confirmed"
+      ],
+      "weaknesses": [
+        "Very coarse grid for 5D problem",
+        "No direct numerical diagnostics or refinement evidence"
+      ]
+    }
+  ],
+  "seed": 20260713,
+  "selected_candidate_id": "candidate_D",
+  "selection_basis": [
+    "All candidates lack direct numerical diagnostics or refinement evidence; selection is based on method suitability, grid resolution, and execution success.",
+    "Candidate_D uses a higher-order (4th) finite difference scheme on the finest grid, which is most likely to yield the most accurate solution for this smooth 5D Helmholtz problem.",
+    "Other candidates use lower-order or coarser discretizations, or less suitable methods for high accuracy in this context."
+  ],
+  "temperature": 0.0,
+  "timestamp_utc": "2026-07-13T17:44:09.856813+00:00"
+}

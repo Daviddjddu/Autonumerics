@@ -1,0 +1,166 @@
+[
+  {
+    "plan_id": "plan_01_spectral_ETDRK4",
+    "verdict": "accept_with_modification",
+    "total_score": 90.2,
+    "stability_score": 72,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [
+      "Explicit stepping for a high-order operator is vulnerable to severe timestep restrictions."
+    ],
+    "recommended_changes": [
+      "Use semi-implicit, IMEX, ETD, or spectral implicit treatment."
+    ],
+    "reasoning_summary": "Periodic boundary conditions are compatible with spectral discretization.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  {
+    "plan_id": "plan_02_finite_difference_RK4",
+    "verdict": "accept_with_modification",
+    "total_score": 90.2,
+    "stability_score": 72,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [
+      "Explicit stepping for a high-order operator is vulnerable to severe timestep restrictions."
+    ],
+    "recommended_changes": [
+      "Use semi-implicit, IMEX, ETD, or spectral implicit treatment."
+    ],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  {
+    "plan_id": "plan_03_pseudospectral_IMEX",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "Periodic boundary conditions are compatible with spectral discretization.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  {
+    "plan_id": "plan_04_finite_volume_RK3",
+    "verdict": "accept_with_modification",
+    "total_score": 90.2,
+    "stability_score": 72,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [
+      "Explicit stepping for a high-order operator is vulnerable to severe timestep restrictions."
+    ],
+    "recommended_changes": [
+      "Use semi-implicit, IMEX, ETD, or spectral implicit treatment."
+    ],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  {
+    "plan_id": "plan_05_compact_finite_difference_CrankNicolson",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  {
+    "plan_id": "plan_06_spectral_deferred_correction",
+    "verdict": "accept_with_modification",
+    "total_score": 90.2,
+    "stability_score": 72,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [
+      "Explicit stepping for a high-order operator is vulnerable to severe timestep restrictions."
+    ],
+    "recommended_changes": [
+      "Use semi-implicit, IMEX, ETD, or spectral implicit treatment."
+    ],
+    "reasoning_summary": "Periodic boundary conditions are compatible with spectral discretization.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  {
+    "plan_id": "plan_07_discontinuous_galerkin_RKDG",
+    "verdict": "accept_with_modification",
+    "total_score": 90.2,
+    "stability_score": 72,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [
+      "Explicit stepping for a high-order operator is vulnerable to severe timestep restrictions."
+    ],
+    "recommended_changes": [
+      "Use semi-implicit, IMEX, ETD, or spectral implicit treatment."
+    ],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  {
+    "plan_id": "plan_08_pseudospectral_Rosenbrock",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "Periodic boundary conditions are compatible with spectral discretization.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  {
+    "plan_id": "plan_09_finite_difference_IMEX_BDF2",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  {
+    "plan_id": "plan_10_pseudo_spectral_Splitting",
+    "verdict": "accept_with_modification",
+    "total_score": 90.2,
+    "stability_score": 72,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [
+      "Explicit stepping for a high-order operator is vulnerable to severe timestep restrictions."
+    ],
+    "recommended_changes": [
+      "Use semi-implicit, IMEX, ETD, or spectral implicit treatment."
+    ],
+    "reasoning_summary": "Periodic boundary conditions are compatible with spectral discretization.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  }
+]

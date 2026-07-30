@@ -1,0 +1,282 @@
+[
+  {
+    "plan_id": "plan_fd_cn_50x50",
+    "description": "Finite difference spatial discretization with Crank-Nicolson implicit time stepping on a 50x50 grid",
+    "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 50,
+      "Ny": 50,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_spacing_x": 0.24,
+        "grid_spacing_y": 0.24
+      }
+    },
+    "time_stepping": {
+      "method": "Crank-Nicolson",
+      "dt": 0.01,
+      "Nt": 100,
+      "t_final": 1.0,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "stability": "unconditionally stable for diffusion",
+        "notes": "Implicit scheme allows moderate dt despite diffusion"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_backward_euler_100x100",
+    "description": "Second-order finite difference in space with backward Euler implicit time stepping on a 100x100 grid",
+    "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 100,
+      "Ny": 100,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_spacing_x": 0.12,
+        "grid_spacing_y": 0.12
+      }
+    },
+    "time_stepping": {
+      "method": "Backward Euler",
+      "dt": 0.02,
+      "Nt": 50,
+      "t_final": 1.0,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {
+        "stability": "unconditionally stable, suitable for stiff diffusion",
+        "notes": "Robust but first-order in time"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_explicit_rk4_80x80",
+    "description": "Finite difference spatial discretization with explicit classical Runge-Kutta 4th order time stepping on 80x80 grid",
+    "literature_reference": "Strikwerda (2004), standard Runge-Kutta time integration for nonstiff semi-discrete systems.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 80,
+      "Ny": 80,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_spacing_x": 0.15,
+        "grid_spacing_y": 0.15
+      }
+    },
+    "time_stepping": {
+      "method": "RK4",
+      "dt": 0.0005,
+      "Nt": 2000,
+      "t_final": 1.0,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {
+        "stability": "CFL limited by diffusion term",
+        "notes": "Small dt required for stability"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_semi_implicit_60x60",
+    "description": "Finite difference with semi-implicit IMEX time stepping: implicit diffusion, explicit drift on 60x60 grid",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 60,
+      "Ny": 60,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_spacing_x": 0.2,
+        "grid_spacing_y": 0.2
+      }
+    },
+    "time_stepping": {
+      "method": "IMEX (implicit-explicit)",
+      "dt": 0.01,
+      "Nt": 100,
+      "t_final": 1.0,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 2,
+      "extra_parameters": {
+        "implicit_terms": "diffusion",
+        "explicit_terms": "drift",
+        "notes": "Balances stability and efficiency"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fem_backward_euler_40x40",
+    "description": "Finite element method with linear elements and backward Euler time stepping on 40x40 triangular mesh",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 40,
+      "Ny": 40,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "element_type": "linear_triangles",
+        "mesh_type": "structured"
+      }
+    },
+    "time_stepping": {
+      "method": "Backward Euler",
+      "dt": 0.02,
+      "Nt": 50,
+      "t_final": 1.0,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {
+        "notes": "Robust FEM approach for diffusion-drift PDE"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fem_crank_nicolson_80x80",
+    "description": "Finite element method with quadratic elements and Crank-Nicolson time stepping on 80x80 mesh",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 80,
+      "Ny": 80,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "element_type": "quadratic_triangles",
+        "mesh_type": "structured"
+      }
+    },
+    "time_stepping": {
+      "method": "Crank-Nicolson",
+      "dt": 0.01,
+      "Nt": 100,
+      "t_final": 1.0,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "notes": "Higher-order FEM with second-order time stepping"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fv_upwind_50x50_rk3",
+    "description": "Finite volume method with upwind flux for drift and central difference for diffusion, third-order Runge-Kutta explicit time stepping on 50x50 grid",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 50,
+      "Ny": 50,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "flux_scheme": "upwind for drift, central for diffusion",
+        "grid_spacing_x": 0.24,
+        "grid_spacing_y": 0.24
+      }
+    },
+    "time_stepping": {
+      "method": "RK3 SSP",
+      "dt": 0.001,
+      "Nt": 1000,
+      "t_final": 1.0,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "stability": "CFL limited by drift and diffusion",
+        "notes": "Strong stability preserving RK method"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_spectral_chebyshev_cn_64x64",
+    "description": "Spectral method using Chebyshev collocation in 2D with Crank-Nicolson time stepping on 64x64 points",
+    "literature_reference": "Trefethen, L. N. (2000). Spectral Methods in MATLAB.",
+    "spatial_discretization": {
+      "scheme": "spectral",
+      "Nx": 64,
+      "Ny": 64,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "basis": "Chebyshev",
+        "domain": "[-6,6]^2"
+      }
+    },
+    "time_stepping": {
+      "method": "Crank-Nicolson",
+      "dt": 0.005,
+      "Nt": 200,
+      "t_final": 1.0,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "notes": "High accuracy spectral spatial discretization"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_spectral_fourier_imex_64x64",
+    "description": "Fourier spectral method with IMEX time stepping: implicit diffusion, explicit drift on 64x64 grid with periodic extension",
+    "literature_reference": "Trefethen, L. N. (2000). Spectral Methods in MATLAB.",
+    "spatial_discretization": {
+      "scheme": "spectral",
+      "Nx": 64,
+      "Ny": 64,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "basis": "Fourier",
+        "domain": "[-6,6]^2 extended periodically"
+      }
+    },
+    "time_stepping": {
+      "method": "IMEX",
+      "dt": 0.01,
+      "Nt": 100,
+      "t_final": 1.0,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 2,
+      "extra_parameters": {
+        "implicit_terms": "diffusion",
+        "explicit_terms": "drift",
+        "notes": "Spectral accuracy with stable time stepping"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_low_order_explicit_euler_40x40",
+    "description": "Low-order finite difference with explicit forward Euler time stepping on 40x40 grid for exploratory simulation",
+    "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 40,
+      "Ny": 40,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_spacing_x": 0.3,
+        "grid_spacing_y": 0.3
+      }
+    },
+    "time_stepping": {
+      "method": "Forward Euler",
+      "dt": 0.0001,
+      "Nt": 10000,
+      "t_final": 1.0,
+      "explicit_or_implicit": "explicit",
+      "order": 1,
+      "extra_parameters": {
+        "stability": "very small dt due to explicit diffusion",
+        "notes": "Low cost but requires many steps"
+      }
+    }
+  }
+]

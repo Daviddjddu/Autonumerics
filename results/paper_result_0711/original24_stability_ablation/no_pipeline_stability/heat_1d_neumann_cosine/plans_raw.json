@@ -1,0 +1,247 @@
+[
+  {
+    "plan_id": "plan_01_fdm_explicit",
+    "description": "Use a second-order central finite difference scheme in space with 51 grid points and explicit forward Euler time stepping with stability-respecting time step.",
+    "literature_reference": "Smith, G. D. (1985). Numerical Solution of Partial Differential Equations: Finite Difference Methods.",
+    "spatial_discretization": {
+      "scheme": "finite difference",
+      "Nx": 51,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_condition_implementation": "ghost points for Neumann"
+      }
+    },
+    "time_stepping": {
+      "method": "forward Euler",
+      "dt": 0.0002,
+      "Nt": 1000,
+      "t_final": 0.2,
+      "explicit_or_implicit": "explicit",
+      "order": 1,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_02_fdm_crank_nicolson",
+    "description": "Second-order central finite difference in space with 101 points combined with Crank-Nicolson implicit time stepping for unconditional stability and second-order accuracy in time.",
+    "literature_reference": "Crank, J., & Nicolson, P. (1996). A practical method for numerical evaluation of solutions of partial differential equations of the heat-conduction type.",
+    "spatial_discretization": {
+      "scheme": "finite difference",
+      "Nx": 101,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_condition_implementation": "ghost points for Neumann"
+      }
+    },
+    "time_stepping": {
+      "method": "Crank-Nicolson",
+      "dt": 0.005,
+      "Nt": 40,
+      "t_final": 0.2,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_03_fem_linear",
+    "description": "Use linear finite elements on a uniform mesh with 50 elements and implicit backward Euler time stepping for robustness.",
+    "literature_reference": "Thomée, V. (2006). Galerkin Finite Element Methods for Parabolic Problems.",
+    "spatial_discretization": {
+      "scheme": "finite element",
+      "Nx": 51,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "mesh_type": "uniform",
+        "boundary_condition_implementation": "natural Neumann"
+      }
+    },
+    "time_stepping": {
+      "method": "backward Euler",
+      "dt": 0.01,
+      "Nt": 20,
+      "t_final": 0.2,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_04_fem_quadratic",
+    "description": "Quadratic finite elements with 25 elements and second-order implicit trapezoidal rule time stepping for improved spatial and temporal accuracy.",
+    "literature_reference": "Quarteroni, A., Sacco, R., & Saleri, F. (2007). Numerical Mathematics.",
+    "spatial_discretization": {
+      "scheme": "finite element",
+      "Nx": 51,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "mesh_type": "uniform",
+        "boundary_condition_implementation": "natural Neumann"
+      }
+    },
+    "time_stepping": {
+      "method": "trapezoidal rule",
+      "dt": 0.005,
+      "Nt": 40,
+      "t_final": 0.2,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_05_spectral_chebyshev",
+    "description": "Use Chebyshev spectral collocation method with 32 points and implicit backward Euler time stepping to handle smooth initial data and Neumann BCs.",
+    "literature_reference": "Trefethen, L. N. (2000). Spectral Methods in MATLAB.",
+    "spatial_discretization": {
+      "scheme": "spectral collocation (Chebyshev)",
+      "Nx": 32,
+      "Ny": null,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "boundary_condition_implementation": "Neumann enforced via tau method"
+      }
+    },
+    "time_stepping": {
+      "method": "backward Euler",
+      "dt": 0.002,
+      "Nt": 100,
+      "t_final": 0.2,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_06_spectral_fourier",
+    "description": "Fourier spectral method with 64 modes exploiting periodic extension and Neumann BCs approximated by even extension; use implicit second-order backward differentiation formula (BDF2) for time stepping.",
+    "literature_reference": "Canuto, C., Hussaini, M. Y., Quarteroni, A., & Zang, T. A. (2006). Spectral Methods: Fundamentals in Single Domains.",
+    "spatial_discretization": {
+      "scheme": "spectral Fourier",
+      "Nx": 64,
+      "Ny": null,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "boundary_condition_implementation": "even extension to mimic Neumann"
+      }
+    },
+    "time_stepping": {
+      "method": "BDF2",
+      "dt": 0.002,
+      "Nt": 100,
+      "t_final": 0.2,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_07_fdm_implicit_euler_coarse",
+    "description": "Coarse grid finite difference with 21 points and implicit backward Euler time stepping with large time step for fast approximate solution.",
+    "literature_reference": "Morton, K. W., & Mayers, D. F. (2005). Numerical Solution of Partial Differential Equations.",
+    "spatial_discretization": {
+      "scheme": "finite difference",
+      "Nx": 21,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_condition_implementation": "ghost points for Neumann"
+      }
+    },
+    "time_stepping": {
+      "method": "backward Euler",
+      "dt": 0.02,
+      "Nt": 10,
+      "t_final": 0.2,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_08_fdm_runge_kutta4",
+    "description": "Use second-order finite difference in space with 101 points and classical explicit fourth-order Runge-Kutta time stepping with small time step for accuracy.",
+    "literature_reference": "Butcher, J. C. (2008). Numerical Methods for Ordinary Differential Equations.",
+    "spatial_discretization": {
+      "scheme": "finite difference",
+      "Nx": 101,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_condition_implementation": "ghost points for Neumann"
+      }
+    },
+    "time_stepping": {
+      "method": "RK4",
+      "dt": 0.0001,
+      "Nt": 2000,
+      "t_final": 0.2,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_09_fdm_adaptive_bdf",
+    "description": "Finite difference with 51 points and adaptive time stepping using variable-order BDF method for efficient stiff integration.",
+    "literature_reference": "Hairer, E., Nørsett, S. P., & Wanner, G. (1993). Solving Ordinary Differential Equations II: Stiff and Differential-Algebraic Problems.",
+    "spatial_discretization": {
+      "scheme": "finite difference",
+      "Nx": 51,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_condition_implementation": "ghost points for Neumann"
+      }
+    },
+    "time_stepping": {
+      "method": "variable-order BDF",
+      "dt": null,
+      "Nt": null,
+      "t_final": 0.2,
+      "explicit_or_implicit": "implicit",
+      "order": null,
+      "extra_parameters": {
+        "adaptive_time_stepping": true,
+        "tolerance": 1e-06
+      }
+    }
+  },
+  {
+    "plan_id": "plan_10_discontinuous_galerkin",
+    "description": "Use a discontinuous Galerkin method with piecewise linear polynomials on 40 elements and explicit strong stability preserving Runge-Kutta (SSP-RK3) time stepping.",
+    "literature_reference": "Cockburn, B., & Shu, C.-W. (2001). Runge-Kutta Discontinuous Galerkin Methods for Convection-Dominated Problems.",
+    "spatial_discretization": {
+      "scheme": "discontinuous Galerkin",
+      "Nx": 40,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "boundary_condition_implementation": "weak enforcement of Neumann"
+      }
+    },
+    "time_stepping": {
+      "method": "SSP-RK3",
+      "dt": 0.0005,
+      "Nt": 400,
+      "t_final": 0.2,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {}
+    }
+  }
+]

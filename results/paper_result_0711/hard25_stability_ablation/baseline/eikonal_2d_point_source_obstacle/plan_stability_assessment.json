@@ -1,0 +1,46 @@
+[
+  {
+    "plan_id": "plan_fd_upwind_fast_marching",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "No major structural incompatibility was detected by the pre-execution evaluator."
+    ],
+    "issues": [
+      "Curved or irregular domain may not be well represented by a plain Cartesian discretization."
+    ]
+  },
+  {
+    "plan_id": "plan_fem_linear_lagrange",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "Grid size is underspecified, so runtime and memory cost are uncertain."
+    ],
+    "issues": [
+      "Grid spacing cannot be inferred from the plan/domain."
+    ]
+  },
+  {
+    "plan_id": "plan_fem_quadratic_lagrange",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "Grid size is underspecified, so runtime and memory cost are uncertain."
+    ],
+    "issues": [
+      "Grid spacing cannot be inferred from the plan/domain."
+    ]
+  },
+  {
+    "plan_id": "plan_fd_second_order_eno",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "No major structural incompatibility was detected by the pre-execution evaluator."
+    ],
+    "issues": [
+      "Curved or irregular domain may not be well represented by a plain Cartesian discretization."
+    ]
+  }
+]

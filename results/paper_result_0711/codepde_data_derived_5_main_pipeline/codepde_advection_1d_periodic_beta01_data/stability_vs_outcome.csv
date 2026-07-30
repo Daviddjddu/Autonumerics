@@ -1,0 +1,6 @@
+plan_id,status,evaluator_verdict,evaluator_total_score,evaluator_stability_score,evaluator_geometry_score,evaluator_resolution_score,evaluator_cost_score,stability_score,stability_label,runtime_s,l2_error,residual_l2,relative_residual,num_attempts,restarts_used,error
+plan_02_fv_godunov_tvd_rk3,success,accept,100.0,100,100,100,100,100.0,low_risk,13.963138818740845,,0.1018761293615994,0.13149502679742675,2,0,
+plan_10_fv_high_order_weno_ssprk3,success,accept,100.0,100,100,100,100,100.0,low_risk,48.95414996147156,,0.10374880110797562,0.133901416098335,3,0,
+plan_04_fv_upwind_implicit_euler,success,accept,100.0,100,100,100,100,100.0,low_risk,14.134930849075317,,0.0975203990524626,0.12600172029952905,2,0,
+plan_05_fem_linear_lagrange_crank_nicolson,success,accept,100.0,100,100,100,100,100.0,low_risk,16.286406993865967,,0.06174707251882206,0.0796926857228727,2,0,
+plan_07_fv_central_flux_rk2,success,accept,100.0,100,100,100,100,100.0,low_risk,15.276194095611572,,0.10299128295470268,0.13292374189495712,2,0,

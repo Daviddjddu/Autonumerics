@@ -1,0 +1,26 @@
+{
+  "best_plan_id": "plan_fem_backward_euler_50x50",
+  "reasoning": "All plans use stable implicit or semi-implicit time stepping, appropriate for the reaction-diffusion system with periodic BCs. No plan violates stability or boundary condition requirements. Among all, plan_fem_backward_euler_50x50 achieves the lowest residual_l2 (0.000308) and relative_residual (0.000309), indicating significantly higher accuracy than the others, despite a higher runtime (53.47s). The next best (plan_fd_cn_100x100) has a residual_l2 of 0.00195, which is over 6 times larger. Since accuracy is prioritized when differences are significant, plan_fem_backward_euler_50x50 is the best choice. The other plans are ranked by increasing residual error.",
+  "ranking": [
+    {
+      "plan_id": "plan_fem_backward_euler_50x50",
+      "rank": 1
+    },
+    {
+      "plan_id": "plan_fd_cn_100x100",
+      "rank": 2
+    },
+    {
+      "plan_id": "plan_adi_cn_128x128",
+      "rank": 3
+    },
+    {
+      "plan_id": "plan_fd_implicit_euler_80x80",
+      "rank": 4
+    },
+    {
+      "plan_id": "plan_spectral_imex_64x64",
+      "rank": 5
+    }
+  ]
+}

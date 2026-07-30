@@ -1,0 +1,320 @@
+[
+  {
+    "plan_id": "plan_01_etdrk4_spectral",
+    "description": "Fourier spectral spatial discretization with ETDRK4 exponential time differencing for stiff nonlinear KS equation",
+    "literature_reference": "Trefethen (2000), spectral methods in MATLAB; ETDRK4 method for KS equation",
+    "spatial_discretization": {
+      "scheme": "fourier_spectral",
+      "Nx": 512,
+      "Ny": null,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "domain": [
+          0.0,
+          100.53096491487338
+        ],
+        "periodic": true
+      }
+    },
+    "time_stepping": {
+      "method": "ETDRK4",
+      "dt": 0.25,
+      "Nt": 400,
+      "t_final": 100.0,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 4,
+      "extra_parameters": {
+        "stability": "ETDRK4 handles stiffness from 4th order derivative",
+        "notes": "dt chosen for stability and accuracy balancing long-time integration"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_02_pseudospectral_rk4_explicit",
+    "description": "Fourier pseudospectral spatial discretization with explicit classical RK4 time stepping",
+    "literature_reference": "Trefethen (2000), pseudospectral treatment of nonlinear terms",
+    "spatial_discretization": {
+      "scheme": "pseudospectral",
+      "Nx": 256,
+      "Ny": null,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "domain": [
+          0.0,
+          100.53096491487338
+        ],
+        "periodic": true,
+        "dealising": "2/3-rule"
+      }
+    },
+    "time_stepping": {
+      "method": "RK4",
+      "dt": 0.01,
+      "Nt": 10000,
+      "t_final": 100.0,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {
+        "stability": "small dt due to stiffness from 4th order derivative",
+        "notes": "explicit method limited by CFL condition"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_03_finite_difference_implicit_crank_nicolson",
+    "description": "Second-order finite difference spatial discretization with implicit Crank-Nicolson time stepping",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 512,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "domain": [
+          0.0,
+          100.53096491487338
+        ],
+        "periodic": true,
+        "operators": [
+          "second_derivative",
+          "fourth_derivative"
+        ]
+      }
+    },
+    "time_stepping": {
+      "method": "Crank-Nicolson",
+      "dt": 0.5,
+      "Nt": 200,
+      "t_final": 100.0,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "notes": "Implicit method allows larger dt overcoming stiffness"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_04_finite_volume_upwind_semi_implicit",
+    "description": "Finite volume discretization with upwind for nonlinear convection and semi-implicit treatment of linear terms",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 256,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "domain": [
+          0.0,
+          100.53096491487338
+        ],
+        "periodic": true,
+        "flux_treatment": "upwind for nonlinear term"
+      }
+    },
+    "time_stepping": {
+      "method": "IMEX RK2",
+      "dt": 0.1,
+      "Nt": 1000,
+      "t_final": 100.0,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 2,
+      "extra_parameters": {
+        "notes": "Explicit for nonlinear convection, implicit for stiff linear terms"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_05_spectral_dealiasing_imex_bdf2",
+    "description": "Fourier spectral with 2/3 dealiasing and IMEX BDF2 time stepping for stiff KS equation",
+    "literature_reference": "Trefethen (2000), spectral methods; IMEX BDF2 for stiff PDEs",
+    "spatial_discretization": {
+      "scheme": "fourier_spectral",
+      "Nx": 384,
+      "Ny": null,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "domain": [
+          0.0,
+          100.53096491487338
+        ],
+        "periodic": true,
+        "dealiasing": "2/3-rule"
+      }
+    },
+    "time_stepping": {
+      "method": "IMEX BDF2",
+      "dt": 0.2,
+      "Nt": 500,
+      "t_final": 100.0,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 2,
+      "extra_parameters": {
+        "notes": "Implicit linear terms, explicit nonlinear terms"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_06_fem_galerkin_implicit",
+    "description": "1D periodic finite element method with Galerkin discretization and implicit backward Euler time stepping",
+    "literature_reference": "Brenner & Scott (2008), finite element methods",
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 128,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "domain": [
+          0.0,
+          100.53096491487338
+        ],
+        "periodic": true,
+        "element_type": "Lagrange quadratic"
+      }
+    },
+    "time_stepping": {
+      "method": "Backward Euler",
+      "dt": 1.0,
+      "Nt": 100,
+      "t_final": 100.0,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {
+        "notes": "Robust implicit method for stiff problem"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_07_fourier_spectral_etdrk2",
+    "description": "Fourier spectral spatial discretization with second-order ETDRK2 exponential time differencing",
+    "literature_reference": "Trefethen (2000), spectral methods; ETDRK2 method",
+    "spatial_discretization": {
+      "scheme": "fourier_spectral",
+      "Nx": 256,
+      "Ny": null,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "domain": [
+          0.0,
+          100.53096491487338
+        ],
+        "periodic": true
+      }
+    },
+    "time_stepping": {
+      "method": "ETDRK2",
+      "dt": 0.5,
+      "Nt": 200,
+      "t_final": 100.0,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 2,
+      "extra_parameters": {
+        "notes": "Lower cost alternative to ETDRK4 with moderate accuracy"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_08_finite_difference_explicit_runge_kutta",
+    "description": "Fourth-order finite difference spatial discretization with explicit RK4 time stepping",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 512,
+      "Ny": null,
+      "Nz": null,
+      "order": 4,
+      "extra_parameters": {
+        "domain": [
+          0.0,
+          100.53096491487338
+        ],
+        "periodic": true,
+        "operators": [
+          "second_derivative",
+          "fourth_derivative"
+        ]
+      }
+    },
+    "time_stepping": {
+      "method": "RK4",
+      "dt": 0.005,
+      "Nt": 20000,
+      "t_final": 100.0,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {
+        "stability": "very small dt required due to stiffness",
+        "notes": "High order spatial and temporal accuracy"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_09_spectral_chebyshev_imex",
+    "description": "Chebyshev spectral spatial discretization with IMEX time stepping for stiff KS equation",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "spectral",
+      "Nx": 256,
+      "Ny": null,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "domain": [
+          0.0,
+          100.53096491487338
+        ],
+        "periodic": true,
+        "basis": "Chebyshev"
+      }
+    },
+    "time_stepping": {
+      "method": "IMEX RK3",
+      "dt": 0.1,
+      "Nt": 1000,
+      "t_final": 100.0,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 3,
+      "extra_parameters": {
+        "notes": "Chebyshev basis for spectral accuracy with IMEX time stepping"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_10_finite_volume_tvd_runge_kutta",
+    "description": "Finite volume discretization with TVD Runge-Kutta explicit time stepping for nonlinear convection and central differencing for diffusion",
+    "literature_reference": "LeVeque (2002), finite volume methods for nonlinear PDEs",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 256,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "domain": [
+          0.0,
+          100.53096491487338
+        ],
+        "periodic": true,
+        "flux_limiter": "minmod"
+      }
+    },
+    "time_stepping": {
+      "method": "TVD RK3",
+      "dt": 0.01,
+      "Nt": 10000,
+      "t_final": 100.0,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "stability": "small dt for stability due to explicit scheme",
+        "notes": "Robust nonlinear convection handling"
+      }
+    }
+  }
+]

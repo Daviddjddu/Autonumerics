@@ -1,0 +1,40 @@
+{
+  "plan_id": "plan_fd_highorder_100x100",
+  "description": "Higher-order finite difference discretization with 100x100 grid using 9-point Laplacian stencil",
+  "literature_reference": "Strikwerda (2004), finite-difference elliptic discretizations",
+  "spatial_discretization": {
+    "scheme": "finite_difference",
+    "Nx": 100,
+    "Ny": 100,
+    "Nz": null,
+    "order": 4,
+    "extra_parameters": {
+      "stencil": "9-point Laplacian"
+    }
+  },
+  "time_stepping": {
+    "method": null,
+    "dt": null,
+    "Nt": null,
+    "t_final": null,
+    "explicit_or_implicit": null,
+    "order": null,
+    "extra_parameters": {}
+  },
+  "_plan_evaluation": {
+    "plan_id": "plan_fd_highorder_100x100",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  "_llm_score": 100,
+  "_llm_score_rationale": "Higher-order 9-point stencil with finer grid improves accuracy while maintaining stability and efficiency for elliptic problems; pre-execution evaluation is fully positive."
+}

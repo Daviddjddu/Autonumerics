@@ -1,0 +1,242 @@
+[
+  {
+    "plan_id": "plan_01_FD_CN",
+    "description": "Use a second-order central finite difference spatial discretization with 128 grid points and Crank-Nicolson implicit time-stepping for stability and accuracy on the linear Schrödinger equation with periodic boundary conditions.",
+    "literature_reference": "Taha and Ablowitz, J. Comput. Phys., 1984",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 128,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_condition": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "Crank-Nicolson",
+      "dt": 0.005,
+      "Nt": 200,
+      "t_final": 1.0,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_02_FD_RK4",
+    "description": "Use a fourth-order Runge-Kutta explicit time-stepping with second-order central finite differences in space on 256 grid points for high spatial resolution and accuracy with periodic BCs.",
+    "literature_reference": "Standard RK4 method for time integration",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 256,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_condition": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "RK4",
+      "dt": 0.001,
+      "Nt": 1000,
+      "t_final": 1.0,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_03_Spectral_ETDRK4",
+    "description": "Use Fourier spectral method in space with 128 modes and exponential time differencing Runge-Kutta 4 (ETDRK4) for efficient and accurate integration of the linear Schrödinger equation with periodic BCs.",
+    "literature_reference": "Cox and Matthews, J. Comput. Phys., 2002",
+    "spatial_discretization": {
+      "scheme": "Fourier_spectral",
+      "Nx": 128,
+      "Ny": null,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "boundary_condition": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "ETDRK4",
+      "dt": 0.01,
+      "Nt": 100,
+      "t_final": 1.0,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_04_Spectral_SplitStep",
+    "description": "Use Fourier spectral spatial discretization with 256 modes and Strang splitting (split-step Fourier method) for time integration, well-suited for linear Schrödinger with periodic BCs.",
+    "literature_reference": "Feit, Fleck, and Steiger, J. Comput. Phys., 1982",
+    "spatial_discretization": {
+      "scheme": "Fourier_spectral",
+      "Nx": 256,
+      "Ny": null,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "boundary_condition": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "Strang_splitting",
+      "dt": 0.005,
+      "Nt": 200,
+      "t_final": 1.0,
+      "explicit_or_implicit": "explicit",
+      "order": 2,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_05_FEM_CrankNicolson",
+    "description": "Use linear finite element method (FEM) spatial discretization with 100 elements and Crank-Nicolson implicit time-stepping for stable and accurate solution with periodic boundary conditions.",
+    "literature_reference": "Thomée, Galerkin Finite Element Methods for Parabolic Problems, 2006",
+    "spatial_discretization": {
+      "scheme": "finite_element",
+      "Nx": 100,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "boundary_condition": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "Crank-Nicolson",
+      "dt": 0.01,
+      "Nt": 100,
+      "t_final": 1.0,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_06_FEM_BackwardEuler",
+    "description": "Use quadratic finite element method (FEM) with 50 elements and backward Euler implicit time-stepping for robust but lower order time integration with periodic BCs.",
+    "literature_reference": "Thomée, Galerkin Finite Element Methods for Parabolic Problems, 2006",
+    "spatial_discretization": {
+      "scheme": "finite_element",
+      "Nx": 50,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_condition": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "Backward_Euler",
+      "dt": 0.02,
+      "Nt": 50,
+      "t_final": 1.0,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_07_FD_SpectralDeferredCorrection",
+    "description": "Use second-order finite difference spatial discretization with 128 points and spectral deferred correction (SDC) time-stepping of order 4 for high accuracy with periodic BCs.",
+    "literature_reference": "Dutt, Greengard, and Rokhlin, J. Comput. Phys., 2000",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 128,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_condition": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "Spectral_Deferred_Correction",
+      "dt": 0.005,
+      "Nt": 200,
+      "t_final": 1.0,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_08_FD_IMEX",
+    "description": "Use second-order finite difference spatial discretization with 128 points and an implicit-explicit (IMEX) Runge-Kutta time-stepping scheme to treat linear terms implicitly and maintain stability with periodic BCs.",
+    "literature_reference": "Ascher, Ruuth, and Spiteri, SIAM J. Numer. Anal., 1997",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 128,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_condition": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "IMEX_Runge_Kutta",
+      "dt": 0.01,
+      "Nt": 100,
+      "t_final": 1.0,
+      "explicit_or_implicit": "implicit-explicit",
+      "order": 3,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_09_Spectral_Leapfrog",
+    "description": "Use Fourier spectral spatial discretization with 128 modes and Leapfrog explicit time-stepping for second-order time accuracy with periodic BCs.",
+    "literature_reference": "Standard Leapfrog method for Schrödinger equation",
+    "spatial_discretization": {
+      "scheme": "Fourier_spectral",
+      "Nx": 128,
+      "Ny": null,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "boundary_condition": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "Leapfrog",
+      "dt": 0.005,
+      "Nt": 200,
+      "t_final": 1.0,
+      "explicit_or_implicit": "explicit",
+      "order": 2,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_10_FD_RK3",
+    "description": "Use second-order finite difference spatial discretization with 64 points and third-order strong stability preserving Runge-Kutta (SSP-RK3) explicit time-stepping for moderate accuracy and stability with periodic BCs.",
+    "literature_reference": "Gottlieb, Shu, and Tadmor, SIAM Rev., 2001",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 64,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_condition": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "SSP_RK3",
+      "dt": 0.002,
+      "Nt": 500,
+      "t_final": 1.0,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {}
+    }
+  }
+]

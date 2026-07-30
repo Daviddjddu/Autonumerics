@@ -1,0 +1,10 @@
+{
+  "id": "kuramoto_sivashinsky_1d_longtime",
+  "family": "kuramoto_sivashinsky",
+  "dimension": 1,
+  "order": 4,
+  "time_dependent": true,
+  "linear": false,
+  "stiff": true,
+  "description": "Solve the 1D Kuramoto-Sivashinsky equation u_t + u*u_x + u_xx + u_xxxx = 0\non x in [0,32*pi], t in [0,100].\nUse periodic boundary conditions.\nInitial condition: u(x,0) = cos(x/16)*(1 + sin(x/16)).\nNo analytic solution is assumed."
+}

@@ -1,0 +1,258 @@
+[
+  {
+    "plan_id": "plan_fd_cartesian_100",
+    "description": "Finite difference method on a Cartesian grid with 100x100 points, using a 5-point stencil to discretize the Laplacian on the unit disk domain embedded in a square. Dirichlet boundary conditions enforced by masking outside the disk.",
+    "literature_reference": "Strikwerda, J.C. (2004). Finite Difference Schemes and Partial Differential Equations.",
+    "spatial_discretization": {
+      "scheme": "finite_difference_5_point_stencil",
+      "Nx": 100,
+      "Ny": 100,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "domain_embedding": "square containing unit disk",
+        "boundary_enforcement": "masking outside disk, Dirichlet u=0 on boundary"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_fem_triangular_mesh_p2",
+    "description": "Finite element method using quadratic (P2) triangular elements on an unstructured mesh conforming to the unit disk boundary, enforcing homogeneous Dirichlet boundary conditions strongly.",
+    "literature_reference": "Brenner, S.C., Scott, L.R. (2008). The Mathematical Theory of Finite Element Methods.",
+    "spatial_discretization": {
+      "scheme": "finite_element",
+      "Nx": 500,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "mesh_type": "unstructured triangular mesh",
+        "mesh_generation": "conforming to unit disk boundary"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_spectral_polar_chebyshev_50",
+    "description": "Spectral method in polar coordinates using Chebyshev polynomials in radial direction (50 points) and Fourier series in angular direction, enforcing Dirichlet boundary conditions at r=1.",
+    "literature_reference": "Boyd, J.P. (2001). Chebyshev and Fourier Spectral Methods.",
+    "spatial_discretization": {
+      "scheme": "spectral_chebyshev_fourier",
+      "Nx": 50,
+      "Ny": 64,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "coordinate_system": "polar",
+        "radial_basis": "Chebyshev",
+        "angular_basis": "Fourier",
+        "boundary_condition": "Dirichlet at r=1"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_fdm_polar_80r_128theta",
+    "description": "Finite difference method in polar coordinates with 80 radial and 128 angular grid points, second-order accurate discretization of Laplacian, Dirichlet boundary conditions at r=1.",
+    "literature_reference": "LeVeque, R.J. (2007). Finite Difference Methods for Ordinary and Partial Differential Equations.",
+    "spatial_discretization": {
+      "scheme": "finite_difference_polar",
+      "Nx": 80,
+      "Ny": 128,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "coordinate_system": "polar",
+        "boundary_condition": "Dirichlet at r=1"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_fem_quadrilateral_mesh_p1",
+    "description": "Finite element method with linear (P1) quadrilateral elements on a structured mesh mapped to approximate the unit disk, enforcing homogeneous Dirichlet boundary conditions.",
+    "literature_reference": "Ciarlet, P.G. (2002). The Finite Element Method for Elliptic Problems.",
+    "spatial_discretization": {
+      "scheme": "finite_element",
+      "Nx": 400,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "mesh_type": "structured quadrilateral mesh",
+        "geometry_mapping": "approximate unit disk",
+        "boundary_condition": "Dirichlet u=0"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_spectral_element_p3",
+    "description": "Spectral element method with cubic polynomial basis (p=3) on a mesh of curved quadrilateral elements conforming to the unit disk boundary, enforcing Dirichlet boundary conditions strongly.",
+    "literature_reference": "Patera, A.T. (1984). A spectral element method for fluid dynamics: Laminar flow in a channel expansion.",
+    "spatial_discretization": {
+      "scheme": "spectral_element",
+      "Nx": 64,
+      "Ny": null,
+      "Nz": null,
+      "order": 3,
+      "extra_parameters": {
+        "element_type": "curved quadrilaterals",
+        "mesh_generation": "conforming to unit disk"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_meshless_rbf_collocation",
+    "description": "Meshless radial basis function (RBF) collocation method using Gaussian RBFs with shape parameter tuned for accuracy on scattered nodes inside the unit disk, enforcing Dirichlet boundary conditions via collocation on boundary nodes.",
+    "literature_reference": "Fasshauer, G.E. (2007). Meshfree Approximation Methods with MATLAB.",
+    "spatial_discretization": {
+      "scheme": "meshless_rbf_collocation",
+      "Nx": 400,
+      "Ny": null,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "rbf_type": "Gaussian",
+        "shape_parameter": 0.1,
+        "node_distribution": "scattered inside unit disk",
+        "boundary_condition": "collocation enforcing u=0"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_fdm_embedded_boundary_120",
+    "description": "Finite difference method on a 120x120 Cartesian grid using an embedded boundary method to accurately impose Dirichlet boundary conditions on the curved unit disk boundary.",
+    "literature_reference": "Mittal, R., Iaccarino, G. (2005). Immersed boundary methods.",
+    "spatial_discretization": {
+      "scheme": "finite_difference_embedded_boundary",
+      "Nx": 120,
+      "Ny": 120,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "embedded_boundary_method": "cut-cell or ghost-cell approach",
+        "boundary_condition": "Dirichlet u=0 on disk boundary"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_fvm_unstructured_triangles",
+    "description": "Finite volume method on an unstructured triangular mesh conforming to the unit disk, using cell-centered unknowns and second-order accurate flux approximations, enforcing Dirichlet boundary conditions strongly.",
+    "literature_reference": "Eymard, R., Gallouët, T., Herbin, R. (2000). Finite volume methods.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 600,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "mesh_type": "unstructured triangular",
+        "boundary_condition": "Dirichlet u=0"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_isogeometric_analysis_nurbs",
+    "description": "Isogeometric analysis using NURBS basis functions to represent the unit disk geometry exactly and solve the Poisson equation with homogeneous Dirichlet boundary conditions, using quadratic basis functions.",
+    "literature_reference": "Hughes, T.J.R., Cottrell, J.A., Bazilevs, Y. (2005). Isogeometric analysis: CAD, finite elements, NURBS, exact geometry and mesh refinement.",
+    "spatial_discretization": {
+      "scheme": "isogeometric_analysis",
+      "Nx": 100,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "geometry_representation": "NURBS exact unit disk",
+        "basis_functions": "quadratic",
+        "boundary_condition": "Dirichlet u=0"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  }
+]

@@ -1,0 +1,46 @@
+{
+  "plan_id": "plan_fv_cn_512",
+  "description": "Finite volume spatial discretization with Crank-Nicolson implicit time stepping, medium resolution Nx=512, periodic BCs.",
+  "literature_reference": "Strikwerda (2004), Crank-Nicolson time discretization.",
+  "spatial_discretization": {
+    "scheme": "finite_volume",
+    "Nx": 512,
+    "Ny": null,
+    "Nz": null,
+    "order": 2,
+    "extra_parameters": {
+      "reconstruction": "piecewise constant",
+      "boundary_condition": "periodic"
+    }
+  },
+  "time_stepping": {
+    "method": "Crank-Nicolson",
+    "dt": 0.01,
+    "Nt": 100,
+    "t_final": 1.0,
+    "explicit_or_implicit": "implicit",
+    "order": 2,
+    "extra_parameters": {
+      "output_dt": 0.01,
+      "nonlinear_solver": "Newton-Raphson",
+      "tolerance": 1e-08,
+      "max_iterations": 50
+    }
+  },
+  "_plan_evaluation": {
+    "plan_id": "plan_fv_cn_512",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  "_llm_score": 93,
+  "_llm_score_rationale": "Crank-Nicolson with finite volume is robust and second-order accurate, but the spatial resolution (Nx=512) is moderate compared to the highest-resolution plans. Pre-execution evaluation is fully positive."
+}

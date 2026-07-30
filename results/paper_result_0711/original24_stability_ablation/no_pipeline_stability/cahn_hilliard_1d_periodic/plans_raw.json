@@ -1,0 +1,255 @@
+[
+  {
+    "plan_id": "plan_01_spectral_euler",
+    "description": "Use a Fourier spectral method for spatial discretization with periodic boundary conditions and explicit forward Euler time stepping. Moderate spatial resolution with Nx=128 to resolve sharp interfaces.",
+    "literature_reference": "Shen, J., Tang, T., & Wang, L.-L. (2011). Spectral Methods: Algorithms, Analysis and Applications. Springer.",
+    "spatial_discretization": {
+      "scheme": "Fourier spectral",
+      "Nx": 128,
+      "Ny": null,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "periodic": true
+      }
+    },
+    "time_stepping": {
+      "method": "Forward Euler",
+      "dt": 1e-05,
+      "Nt": 10000,
+      "t_final": 0.1,
+      "explicit_or_implicit": "explicit",
+      "order": 1,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_02_spectral_ETD_RK4",
+    "description": "Fourier spectral spatial discretization combined with an exponential time differencing Runge-Kutta 4 (ETD-RK4) scheme for stable and accurate time integration of stiff terms.",
+    "literature_reference": "Cox, S. M., & Matthews, P. C. (2002). Exponential time differencing for stiff systems. Journal of Computational Physics, 176(2), 430-455.",
+    "spatial_discretization": {
+      "scheme": "Fourier spectral",
+      "Nx": 256,
+      "Ny": null,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "periodic": true
+      }
+    },
+    "time_stepping": {
+      "method": "ETD-RK4",
+      "dt": 0.001,
+      "Nt": 100,
+      "t_final": 0.1,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_03_finite_difference_implicit_euler",
+    "description": "Use a 4th-order central finite difference scheme for spatial derivatives with periodic boundary conditions and implicit backward Euler time stepping to handle stiffness.",
+    "literature_reference": "Hundsdorfer, W., & Verwer, J. G. (2003). Numerical Solution of Time-Dependent Advection-Diffusion-Reaction Equations. Springer.",
+    "spatial_discretization": {
+      "scheme": "4th-order central finite difference",
+      "Nx": 200,
+      "Ny": null,
+      "Nz": null,
+      "order": 4,
+      "extra_parameters": {
+        "periodic": true
+      }
+    },
+    "time_stepping": {
+      "method": "Backward Euler",
+      "dt": 0.001,
+      "Nt": 100,
+      "t_final": 0.1,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {
+        "linear_solver": "direct"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_04_finite_difference_Crank_Nicolson",
+    "description": "Apply 2nd-order central finite difference in space with periodic BCs and Crank-Nicolson implicit time stepping for second-order accuracy in time.",
+    "literature_reference": "Smith, G. D. (1985). Numerical Solution of Partial Differential Equations: Finite Difference Methods. Oxford University Press.",
+    "spatial_discretization": {
+      "scheme": "2nd-order central finite difference",
+      "Nx": 150,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "periodic": true
+      }
+    },
+    "time_stepping": {
+      "method": "Crank-Nicolson",
+      "dt": 0.0005,
+      "Nt": 200,
+      "t_final": 0.1,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "linear_solver": "iterative"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_05_finite_element_backward_euler",
+    "description": "Use continuous Galerkin finite element method with piecewise linear elements for spatial discretization and backward Euler implicit time stepping. Periodic BCs enforced via mesh identification.",
+    "literature_reference": "Thomée, V. (2006). Galerkin Finite Element Methods for Parabolic Problems. Springer.",
+    "spatial_discretization": {
+      "scheme": "Continuous Galerkin FEM (P1 elements)",
+      "Nx": 100,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "periodic": true
+      }
+    },
+    "time_stepping": {
+      "method": "Backward Euler",
+      "dt": 0.001,
+      "Nt": 100,
+      "t_final": 0.1,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {
+        "linear_solver": "direct"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_06_finite_element_Crank_Nicolson",
+    "description": "Continuous Galerkin finite element method with quadratic elements (P2) for spatial discretization and Crank-Nicolson time stepping for improved temporal accuracy.",
+    "literature_reference": "Ern, A., & Guermond, J.-L. (2004). Theory and Practice of Finite Elements. Springer.",
+    "spatial_discretization": {
+      "scheme": "Continuous Galerkin FEM (P2 elements)",
+      "Nx": 80,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "periodic": true
+      }
+    },
+    "time_stepping": {
+      "method": "Crank-Nicolson",
+      "dt": 0.0005,
+      "Nt": 200,
+      "t_final": 0.1,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "linear_solver": "iterative"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_07_pseudospectral_ETD_RK2",
+    "description": "Fourier pseudospectral spatial discretization with exponential time differencing 2nd order Runge-Kutta (ETD-RK2) for a balance of efficiency and stability.",
+    "literature_reference": "Kassam, A.-K., & Trefethen, L. N. (2005). Fourth-order time-stepping for stiff PDEs. SIAM Journal on Scientific Computing, 26(4), 1214-1233.",
+    "spatial_discretization": {
+      "scheme": "Fourier pseudospectral",
+      "Nx": 192,
+      "Ny": null,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "periodic": true
+      }
+    },
+    "time_stepping": {
+      "method": "ETD-RK2",
+      "dt": 0.0005,
+      "Nt": 200,
+      "t_final": 0.1,
+      "explicit_or_implicit": "explicit",
+      "order": 2,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_08_finite_volume_implicit_midpoint",
+    "description": "Finite volume method with uniform grid and periodic BCs, using implicit midpoint time stepping for second-order accuracy and stability.",
+    "literature_reference": "Eymard, R., Gallouët, T., & Herbin, R. (2000). Finite volume methods. Handbook of Numerical Analysis, 7, 713-1020.",
+    "spatial_discretization": {
+      "scheme": "Finite volume",
+      "Nx": 150,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "periodic": true,
+        "flux_type": "central"
+      }
+    },
+    "time_stepping": {
+      "method": "Implicit midpoint",
+      "dt": 0.001,
+      "Nt": 100,
+      "t_final": 0.1,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "linear_solver": "iterative"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_09_discontinuous_galerkin_RK3",
+    "description": "Discontinuous Galerkin method with polynomial degree 2 for spatial discretization and strong stability preserving Runge-Kutta 3rd order (SSP-RK3) explicit time stepping.",
+    "literature_reference": "Cockburn, B., & Shu, C.-W. (2001). Runge-Kutta Discontinuous Galerkin methods for convection-dominated problems. Journal of Scientific Computing, 16(3), 173-261.",
+    "spatial_discretization": {
+      "scheme": "Discontinuous Galerkin (degree 2)",
+      "Nx": 100,
+      "Ny": null,
+      "Nz": null,
+      "order": 3,
+      "extra_parameters": {
+        "periodic": true
+      }
+    },
+    "time_stepping": {
+      "method": "SSP-RK3",
+      "dt": 1e-05,
+      "Nt": 10000,
+      "t_final": 0.1,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_10_spectral_deferred_correction",
+    "description": "Fourier spectral spatial discretization combined with spectral deferred correction (SDC) time stepping for high-order accuracy in time and space.",
+    "literature_reference": "Dutt, A., Greengard, L., & Rokhlin, V. (2000). Spectral deferred correction methods for ordinary differential equations. BIT Numerical Mathematics, 40(2), 241-266.",
+    "spatial_discretization": {
+      "scheme": "Fourier spectral",
+      "Nx": 256,
+      "Ny": null,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "periodic": true
+      }
+    },
+    "time_stepping": {
+      "method": "Spectral deferred correction",
+      "dt": 0.001,
+      "Nt": 100,
+      "t_final": 0.1,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 4,
+      "extra_parameters": {
+        "correction_iterations": 3
+      }
+    }
+  }
+]

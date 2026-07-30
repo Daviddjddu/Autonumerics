@@ -1,0 +1,384 @@
+[
+  {
+    "plan_id": "plan_01_fourier_spectral_crank_nicolson",
+    "plan": {
+      "plan_id": "plan_01_fourier_spectral_crank_nicolson",
+      "description": "Fourier spectral spatial discretization with Crank-Nicolson implicit time stepping for unconditionally stable, second-order accurate solution of the linear Schrödinger equation with periodic BCs.",
+      "literature_reference": "Trefethen, L. N. (2000). Spectral Methods in MATLAB.",
+      "spatial_discretization": {
+        "scheme": "spectral",
+        "Nx": 128,
+        "Ny": null,
+        "Nz": null,
+        "order": null,
+        "extra_parameters": {
+          "basis": "Fourier",
+          "domain": [
+            0.0,
+            6.283185307179586
+          ]
+        }
+      },
+      "time_stepping": {
+        "method": "Crank-Nicolson",
+        "dt": 0.01,
+        "Nt": 100,
+        "t_final": 1.0,
+        "explicit_or_implicit": "implicit",
+        "order": 2,
+        "extra_parameters": {
+          "stability": "unconditionally stable for linear Schrödinger",
+          "notes": "Second-order accurate in time, suitable for linear dispersive PDEs"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_01_fourier_spectral_crank_nicolson",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "Periodic boundary conditions are compatible with spectral discretization.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Fourier spectral with Crank-Nicolson is a gold-standard for linear Schrödinger with periodic BCs: unconditionally stable, spectrally accurate in space, and efficient for this problem."
+    },
+    "branch_name": "coarse_to_dense",
+    "metrics": {
+      "branch_name": "coarse_to_dense",
+      "runtime_s": 0.004164218902587891,
+      "l2_error": 0.9588501630628232,
+      "max_error": 0.9588501630632061,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1,
+    "execution_stage_runtime_s": 0.004164218902587891
+  },
+  {
+    "plan_id": "plan_02_fourier_pseudospectral_runge_kutta4",
+    "plan": {
+      "plan_id": "plan_02_fourier_pseudospectral_runge_kutta4",
+      "description": "Fourier pseudospectral spatial discretization combined with classical explicit fourth-order Runge-Kutta time stepping for high accuracy on smooth periodic solutions.",
+      "literature_reference": "Trefethen, L. N. (2000). Spectral Methods in MATLAB.",
+      "spatial_discretization": {
+        "scheme": "spectral",
+        "Nx": 256,
+        "Ny": null,
+        "Nz": null,
+        "order": null,
+        "extra_parameters": {
+          "basis": "Fourier pseudospectral",
+          "domain": [
+            0.0,
+            6.283185307179586
+          ]
+        }
+      },
+      "time_stepping": {
+        "method": "RK4",
+        "dt": 0.001,
+        "Nt": 1000,
+        "t_final": 1.0,
+        "explicit_or_implicit": "explicit",
+        "order": 4,
+        "extra_parameters": {
+          "stability": "CFL limited by highest wavenumber; dt chosen conservatively",
+          "notes": "High order in time and space, suitable for smooth periodic problems"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_02_fourier_pseudospectral_runge_kutta4",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "Periodic boundary conditions are compatible with spectral discretization.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Fourier pseudospectral with RK4 is highly accurate for smooth periodic solutions; the small dt ensures stability and accuracy, though at higher computational cost."
+    },
+    "branch_name": "coarse_to_dense",
+    "error": "Solver failed after 1 attempts in Coarse_R2.\nFailure: Stability Error: Numerical instability detected during solver execution: underflow encountered in multiply; underflow encountered in multiply; underflow encountered in multiply\nHint: Reduce time step (dt) or check CFL.",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": false,
+    "dense_evaluation_passed": false,
+    "last_failed_phase": "coarse",
+    "coarse_failure_rounds": 2,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 0,
+    "execution_stage_runtime_s": 0.0993499755859375
+  },
+  {
+    "plan_id": "plan_06_fourier_spectral_split_step",
+    "plan": {
+      "plan_id": "plan_06_fourier_spectral_split_step",
+      "description": "Fourier spectral spatial discretization combined with a split-step (Strang splitting) method separating linear dispersion and potential (zero here) for efficient time stepping with periodic BCs.",
+      "literature_reference": "Trefethen, L. N. (2000). Spectral Methods in MATLAB.",
+      "spatial_discretization": {
+        "scheme": "spectral",
+        "Nx": 128,
+        "Ny": null,
+        "Nz": null,
+        "order": null,
+        "extra_parameters": {
+          "basis": "Fourier",
+          "domain": [
+            0.0,
+            6.283185307179586
+          ]
+        }
+      },
+      "time_stepping": {
+        "method": "split-step (Strang)",
+        "dt": 0.005,
+        "Nt": 200,
+        "t_final": 1.0,
+        "explicit_or_implicit": "semi-implicit",
+        "order": 2,
+        "extra_parameters": {
+          "stability": "conditionally stable, dt chosen for accuracy",
+          "notes": "Efficient for linear Schrödinger with periodic BCs"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_06_fourier_spectral_split_step",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "Periodic boundary conditions are compatible with spectral discretization.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 98,
+      "_llm_score_rationale": "Split-step Fourier is highly efficient and accurate for linear Schrödinger with periodic BCs; Strang splitting is second-order and well-suited here."
+    },
+    "branch_name": "coarse_to_dense",
+    "metrics": {
+      "branch_name": "coarse_to_dense",
+      "runtime_s": 0.002607107162475586,
+      "l2_error": 2.135891835746975e-14,
+      "max_error": 2.1885548574919252e-14,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1,
+    "execution_stage_runtime_s": 0.002607107162475586
+  },
+  {
+    "plan_id": "plan_03_finite_difference_implicit_midpoint",
+    "plan": {
+      "plan_id": "plan_03_finite_difference_implicit_midpoint",
+      "description": "Second-order central finite difference spatial discretization with implicit midpoint time stepping (symplectic integrator) preserving unitary evolution for the Schrödinger equation with periodic BCs.",
+      "literature_reference": null,
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 128,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "boundary_condition": "periodic",
+          "domain": [
+            0.0,
+            6.283185307179586
+          ]
+        }
+      },
+      "time_stepping": {
+        "method": "implicit midpoint",
+        "dt": 0.01,
+        "Nt": 100,
+        "t_final": 1.0,
+        "explicit_or_implicit": "implicit",
+        "order": 2,
+        "extra_parameters": {
+          "stability": "unconditionally stable, symplectic",
+          "notes": "Preserves norm and energy properties of linear Schrödinger"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_03_finite_difference_implicit_midpoint",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 95,
+      "_llm_score_rationale": "Implicit midpoint is symplectic and stable, and central finite difference is adequate, but spatial accuracy is limited compared to spectral methods for this smooth periodic problem."
+    },
+    "branch_name": "coarse_to_dense",
+    "metrics": {
+      "branch_name": "coarse_to_dense",
+      "runtime_s": 0.03224015235900879,
+      "l2_error": 0.9587620612138971,
+      "max_error": 0.9587620612142842,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1,
+    "execution_stage_runtime_s": 0.03224015235900879
+  },
+  {
+    "plan_id": "plan_10_finite_element_crank_nicolson_high_order",
+    "plan": {
+      "plan_id": "plan_10_finite_element_crank_nicolson_high_order",
+      "description": "High-order (cubic) continuous Galerkin finite element spatial discretization with Crank-Nicolson time stepping for improved accuracy on periodic domain.",
+      "literature_reference": null,
+      "spatial_discretization": {
+        "scheme": "fem",
+        "Nx": 32,
+        "Ny": null,
+        "Nz": null,
+        "order": 3,
+        "extra_parameters": {
+          "boundary_condition": "periodic via mesh identification",
+          "domain": [
+            0.0,
+            6.283185307179586
+          ]
+        }
+      },
+      "time_stepping": {
+        "method": "Crank-Nicolson",
+        "dt": 0.01,
+        "Nt": 100,
+        "t_final": 1.0,
+        "explicit_or_implicit": "implicit",
+        "order": 2,
+        "extra_parameters": {
+          "stability": "unconditionally stable",
+          "notes": "Higher spatial order improves accuracy with fewer elements"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_10_finite_element_crank_nicolson_high_order",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 93,
+      "_llm_score_rationale": "High-order FEM with Crank-Nicolson improves spatial accuracy and is robust, but is still generally less efficient and accurate than Fourier spectral for this periodic, smooth problem."
+    },
+    "branch_name": "coarse_to_dense",
+    "metrics": {
+      "branch_name": "coarse_to_dense",
+      "runtime_s": 0.006245851516723633,
+      "l2_error": 0.0016053494731071351,
+      "max_error": 0.001605349473111441,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1,
+    "execution_stage_runtime_s": 0.006245851516723633
+  }
+]

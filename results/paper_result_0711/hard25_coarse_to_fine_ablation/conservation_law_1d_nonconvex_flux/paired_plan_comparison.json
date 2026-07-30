@@ -1,0 +1,212 @@
+[
+  {
+    "problem_id": "conservation_law_1d_nonconvex_flux",
+    "plan_id": "plan_01_fv_upwind_rk3",
+    "coarse_success": true,
+    "direct_success": true,
+    "coarse_rejected_before_dense": false,
+    "coarse_execution_stage_runtime_s": 0.048789024353027344,
+    "direct_execution_stage_runtime_s": 0.024378299713134766,
+    "runtime_delta_s_direct_minus_coarse": -0.024410724639892578,
+    "runtime_reduction_percent_vs_direct": -100.13300733496332,
+    "coarse_dense_attempted": true,
+    "direct_dense_attempted": true,
+    "coarse_total_coarse_attempts": 1,
+    "coarse_total_dense_attempts": 1,
+    "direct_total_dense_attempts": 1,
+    "coarse_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 0.14995056034528753,
+      "relative_residual": 0.18367846249716738,
+      "runtime_s": 0.048789024353027344,
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "direct_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 0.14995056034528753,
+      "relative_residual": 0.18367846249716738,
+      "runtime_s": 0.024378299713134766,
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "coarse_primary_quality": {
+      "metric_name": "relative_residual",
+      "metric_value": 0.18367846249716738
+    },
+    "direct_primary_quality": {
+      "metric_name": "relative_residual",
+      "metric_value": 0.18367846249716738
+    }
+  },
+  {
+    "problem_id": "conservation_law_1d_nonconvex_flux",
+    "plan_id": "plan_02_fv_godunov_tvd_muscl",
+    "coarse_success": true,
+    "direct_success": true,
+    "coarse_rejected_before_dense": false,
+    "coarse_execution_stage_runtime_s": 0.6369040012359619,
+    "direct_execution_stage_runtime_s": 15.151347875595093,
+    "runtime_delta_s_direct_minus_coarse": 14.51444387435913,
+    "runtime_reduction_percent_vs_direct": 95.79638718307135,
+    "coarse_dense_attempted": true,
+    "direct_dense_attempted": true,
+    "coarse_total_coarse_attempts": 1,
+    "coarse_total_dense_attempts": 1,
+    "direct_total_dense_attempts": 2,
+    "coarse_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 0.19085928856852763,
+      "relative_residual": 0.23306144490606354,
+      "runtime_s": 0.6369040012359619,
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "direct_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 0.19071472568503123,
+      "relative_residual": 0.23332008778239777,
+      "runtime_s": 15.151347875595093,
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "coarse_primary_quality": {
+      "metric_name": "relative_residual",
+      "metric_value": 0.23306144490606354
+    },
+    "direct_primary_quality": {
+      "metric_name": "relative_residual",
+      "metric_value": 0.23332008778239777
+    }
+  },
+  {
+    "problem_id": "conservation_law_1d_nonconvex_flux",
+    "plan_id": "plan_03_fv_weno5_explicit_rk3",
+    "coarse_success": true,
+    "direct_success": true,
+    "coarse_rejected_before_dense": false,
+    "coarse_execution_stage_runtime_s": 6.2064292430877686,
+    "direct_execution_stage_runtime_s": 43.24676823616028,
+    "runtime_delta_s_direct_minus_coarse": 37.04033899307251,
+    "runtime_reduction_percent_vs_direct": 85.64880221986544,
+    "coarse_dense_attempted": true,
+    "direct_dense_attempted": true,
+    "coarse_total_coarse_attempts": 1,
+    "coarse_total_dense_attempts": 1,
+    "direct_total_dense_attempts": 1,
+    "coarse_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 0.21418526442665572,
+      "relative_residual": 0.26201539522597767,
+      "runtime_s": 6.2064292430877686,
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "direct_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 0.21418526442665572,
+      "relative_residual": 0.26201539522597767,
+      "runtime_s": 43.24676823616028,
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "coarse_primary_quality": {
+      "metric_name": "relative_residual",
+      "metric_value": 0.26201539522597767
+    },
+    "direct_primary_quality": {
+      "metric_name": "relative_residual",
+      "metric_value": 0.26201539522597767
+    }
+  },
+  {
+    "problem_id": "conservation_law_1d_nonconvex_flux",
+    "plan_id": "plan_04_fv_godunov_rk2_lowres",
+    "coarse_success": true,
+    "direct_success": true,
+    "coarse_rejected_before_dense": false,
+    "coarse_execution_stage_runtime_s": 0.41991400718688965,
+    "direct_execution_stage_runtime_s": 0.3122730255126953,
+    "runtime_delta_s_direct_minus_coarse": -0.10764098167419434,
+    "runtime_reduction_percent_vs_direct": -34.470150438856344,
+    "coarse_dense_attempted": true,
+    "direct_dense_attempted": true,
+    "coarse_total_coarse_attempts": 1,
+    "coarse_total_dense_attempts": 1,
+    "direct_total_dense_attempts": 1,
+    "coarse_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 0.13283967746357492,
+      "relative_residual": 0.16186157441355162,
+      "runtime_s": 0.41991400718688965,
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "direct_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 0.13283967746357492,
+      "relative_residual": 0.16186157441355162,
+      "runtime_s": 0.3122730255126953,
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "coarse_primary_quality": {
+      "metric_name": "relative_residual",
+      "metric_value": 0.16186157441355162
+    },
+    "direct_primary_quality": {
+      "metric_name": "relative_residual",
+      "metric_value": 0.16186157441355162
+    }
+  },
+  {
+    "problem_id": "conservation_law_1d_nonconvex_flux",
+    "plan_id": "plan_05_fv_upwind_lax_friedrichs",
+    "coarse_success": true,
+    "direct_success": true,
+    "coarse_rejected_before_dense": false,
+    "coarse_execution_stage_runtime_s": 0.09191513061523438,
+    "direct_execution_stage_runtime_s": 0.07066607475280762,
+    "runtime_delta_s_direct_minus_coarse": -0.021249055862426758,
+    "runtime_reduction_percent_vs_direct": -30.069670541001027,
+    "coarse_dense_attempted": true,
+    "direct_dense_attempted": true,
+    "coarse_total_coarse_attempts": 1,
+    "coarse_total_dense_attempts": 1,
+    "direct_total_dense_attempts": 1,
+    "coarse_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 0.16504072949251314,
+      "relative_residual": 0.2018036447597034,
+      "runtime_s": 0.09191513061523438,
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "direct_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 0.16504072949251314,
+      "relative_residual": 0.2018036447597034,
+      "runtime_s": 0.07066607475280762,
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "coarse_primary_quality": {
+      "metric_name": "relative_residual",
+      "metric_value": 0.2018036447597034
+    },
+    "direct_primary_quality": {
+      "metric_name": "relative_residual",
+      "metric_value": 0.2018036447597034
+    }
+  }
+]

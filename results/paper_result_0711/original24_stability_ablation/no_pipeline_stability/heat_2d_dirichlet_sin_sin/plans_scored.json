@@ -1,0 +1,52 @@
+[
+  {
+    "plan_id": "plan_fd_explicit_euler",
+    "score": 65,
+    "rationale": "Explicit FD Euler is simple and clear, but requires a very small time step for stability in 2D, making it computationally expensive. Accuracy is limited by first-order time stepping."
+  },
+  {
+    "plan_id": "plan_fd_crank_nicolson",
+    "score": 85,
+    "rationale": "Crank-Nicolson is unconditionally stable and second-order accurate in both space and time. The grid is sufficiently fine for this smooth problem, and implementation is standard."
+  },
+  {
+    "plan_id": "plan_fem_linear_lagrange_backward_euler",
+    "score": 78,
+    "rationale": "Linear FEM with backward Euler is robust and handles complex domains, but is only first-order accurate in time. Computational cost is moderate, and implementation is more involved than FD."
+  },
+  {
+    "plan_id": "plan_fem_quadratic_lagrange_bdf2",
+    "score": 88,
+    "rationale": "Quadratic FEM with BDF2 offers high spatial and temporal accuracy, suitable for smooth solutions. Computational cost is higher, but justified by accuracy. Implementation is more complex but standard in FEM codes."
+  },
+  {
+    "plan_id": "plan_spectral_chebyshev_backward_euler",
+    "score": 90,
+    "rationale": "Spectral Chebyshev methods are highly accurate for smooth problems on simple domains with Dirichlet BCs. Backward Euler is robust, and the grid is sufficient. Implementation is more advanced but well-suited here."
+  },
+  {
+    "plan_id": "plan_spectral_fourier_explicit_runge_kutta4",
+    "score": 60,
+    "rationale": "Fourier spectral methods are not appropriate for Dirichlet BCs (unless using a sine basis). The explicit RK4 is accurate but requires a very small time step for stability, making it inefficient."
+  },
+  {
+    "plan_id": "plan_fdm_adi_crank_nicolson",
+    "score": 87,
+    "rationale": "ADI Crank-Nicolson is efficient and unconditionally stable for 2D heat equations. It combines accuracy, efficiency, and reasonable implementation complexity."
+  },
+  {
+    "plan_id": "plan_fvm_upwind_backward_euler",
+    "score": 68,
+    "rationale": "FVM is robust, but upwind fluxes are unnecessary for pure diffusion and can reduce accuracy. Backward Euler is stable but only first-order in time."
+  },
+  {
+    "plan_id": "plan_meshless_rbf_collocation_runge_kutta4",
+    "score": 70,
+    "rationale": "Meshless RBF methods are flexible and accurate for smooth problems, but explicit RK4 requires small time steps for stability. Computational cost is high for 1000 points, and implementation is less standard."
+  },
+  {
+    "plan_id": "plan_discontinuous_galerkin_p1_backward_euler",
+    "score": 72,
+    "rationale": "DG methods are powerful but more suited for advection-dominated problems. For pure diffusion, they are less efficient than FEM or FD. Backward Euler is robust but only first-order in time."
+  }
+]

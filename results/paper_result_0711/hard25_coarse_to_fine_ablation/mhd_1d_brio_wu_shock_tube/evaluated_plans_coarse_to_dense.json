@@ -1,0 +1,298 @@
+[
+  {
+    "plan_id": "plan_fd_rk3_lowres",
+    "plan": {
+      "plan_id": "plan_fd_rk3_lowres",
+      "description": "Low-resolution finite difference with 3rd-order SSP Runge-Kutta explicit time stepping for shock capturing",
+      "literature_reference": "Strikwerda (2004), standard Runge-Kutta time integration for nonstiff semi-discrete systems.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 200,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "flux_reconstruction": "MUSCL with minmod limiter",
+          "conservative_form": true
+        }
+      },
+      "time_stepping": {
+        "method": "SSP Runge-Kutta 3rd order",
+        "dt": 0.0005,
+        "Nt": 200,
+        "t_final": 0.1,
+        "explicit_or_implicit": "explicit",
+        "order": 3,
+        "extra_parameters": {
+          "CFL": 0.5,
+          "output_dt": 0.001
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_rk3_lowres",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Pre-execution evaluation fully accepts this plan with perfect scores in all categories. The explicit SSP RK3 with MUSCL limiter is robust for hyperbolic conservation laws and suitable for MHD shock tubes at this resolution."
+    },
+    "branch_name": "coarse_to_dense",
+    "error": "Solver failed after 3 attempts in Dense_R2.\nFailure: Stability Error: Numerical instability detected during solver execution: overflow encountered in square; overflow encountered in square; overflow encountered in multiply\nHint: Reduce time step (dt) or check CFL.",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": false,
+    "last_failed_phase": "dense",
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 2,
+    "total_coarse_attempts": 2,
+    "total_dense_attempts": 0,
+    "execution_stage_runtime_s": 127.72834205627441
+  },
+  {
+    "plan_id": "plan_fd_rk4_medres",
+    "plan": {
+      "plan_id": "plan_fd_rk4_medres",
+      "description": "Medium-resolution finite difference with classical 4th-order Runge-Kutta explicit time stepping and WENO5 spatial reconstruction",
+      "literature_reference": null,
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 400,
+        "Ny": null,
+        "Nz": null,
+        "order": 5,
+        "extra_parameters": {
+          "flux_reconstruction": "WENO5",
+          "conservative_form": true
+        }
+      },
+      "time_stepping": {
+        "method": "classical Runge-Kutta 4th order",
+        "dt": 0.00025,
+        "Nt": 400,
+        "t_final": 0.1,
+        "explicit_or_implicit": "explicit",
+        "order": 4,
+        "extra_parameters": {
+          "CFL": 0.4,
+          "output_dt": 0.001
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_rk4_medres",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Accepted with perfect scores by pre-execution evaluation. Medium resolution with WENO5 and RK4 is highly accurate and robust for MHD shocks, balancing efficiency and accuracy well."
+    },
+    "branch_name": "coarse_to_dense",
+    "error": "Solver failed after 1 attempts in Coarse_R2.\nFailure: Traceback (most recent call last):\n  File \"./runner_single_prob.py\", line 1082, in run_generated_solver\n    result = env[\"solve_pde\"](solver_pde_spec, plan)\n  File \"<string>\", line 210, in solve_pde\n  File \"<string>\", line 198, in rhs\n  File \"<string>\", line 67, in weno5_flux_splitting\n  File \"<string>\", line 45, in flux\nNameError: name 'E' is not defined\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"./runner_single_prob.py\", line 1184, in run_with_critic\n    result = run_generated_solver(code, pde_spec, plan)\n  File \"./runner_single_prob.py\", line 1084, in run_generated_solver\n    raise RuntimeError(f\"Solver execution failed with runtime error: {e}\") from e\nRuntimeError: Solver execution failed with runtime error: name 'E' is not defined\n",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": false,
+    "dense_evaluation_passed": false,
+    "last_failed_phase": "coarse",
+    "coarse_failure_rounds": 2,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 0,
+    "execution_stage_runtime_s": 0.003782033920288086
+  },
+  {
+    "plan_id": "plan_fd_rk2_lowres_roe",
+    "plan": {
+      "plan_id": "plan_fd_rk2_lowres_roe",
+      "description": "Low-resolution finite difference with Roe approximate Riemann solver and 2nd-order TVD Runge-Kutta explicit time stepping",
+      "literature_reference": null,
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 200,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "flux_solver": "Roe approximate Riemann solver",
+          "limiter": "van Leer",
+          "conservative_form": true
+        }
+      },
+      "time_stepping": {
+        "method": "TVD Runge-Kutta 2nd order",
+        "dt": 0.0005,
+        "Nt": 200,
+        "t_final": 0.1,
+        "explicit_or_implicit": "explicit",
+        "order": 2,
+        "extra_parameters": {
+          "CFL": 0.5,
+          "output_dt": 0.001
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_rk2_lowres_roe",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Accepted with perfect scores by pre-execution evaluation. Roe solver with TVD RK2 and van Leer limiter is a standard, robust choice for shock-capturing in MHD, though accuracy is limited by resolution."
+    },
+    "branch_name": "coarse_to_dense",
+    "error": "Solver failed after 3 attempts in Dense_R2.\nFailure: Stability Error: Numerical instability detected during solver execution: overflow encountered in square; overflow encountered in square; overflow encountered in multiply\nHint: Reduce time step (dt) or check CFL.",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": false,
+    "last_failed_phase": "dense",
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 2,
+    "total_coarse_attempts": 2,
+    "total_dense_attempts": 0,
+    "execution_stage_runtime_s": 86.02514910697937
+  },
+  {
+    "plan_id": "plan_fd_implicit_euler_lowres",
+    "plan": {
+      "plan_id": "plan_fd_implicit_euler_lowres",
+      "description": "Low-resolution finite difference with first-order implicit Euler time stepping for enhanced stability at larger time steps",
+      "literature_reference": "Strikwerda (2004), implicit finite difference schemes for stability.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 200,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "flux_reconstruction": "MUSCL with minmod limiter",
+          "conservative_form": true
+        }
+      },
+      "time_stepping": {
+        "method": "implicit Euler",
+        "dt": 0.001,
+        "Nt": 100,
+        "t_final": 0.1,
+        "explicit_or_implicit": "implicit",
+        "order": 1,
+        "extra_parameters": {
+          "nonlinear_solver": "Newton-Raphson",
+          "output_dt": 0.001
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_implicit_euler_lowres",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Accepted with perfect scores by pre-execution evaluation. Implicit Euler is stable but only first-order accurate; however, for short time integration and robustness, this is acceptable."
+    },
+    "branch_name": "coarse_to_dense",
+    "error": "Solver failed after 1 attempts in Coarse_R2.\nFailure: Shape/Index Error: Solver execution failed with runtime error: operands could not be broadcast together with shapes (49,7) (50,7) \nHint: Rebuild coarse-grid array sizes and boundary indexing carefully.",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": false,
+    "last_failed_phase": "coarse",
+    "coarse_failure_rounds": 1,
+    "dense_failure_rounds": 1,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 0,
+    "execution_stage_runtime_s": 60.15556025505066
+  },
+  {
+    "plan_id": "plan_fd_crank_nicolson_medres",
+    "plan": {
+      "plan_id": "plan_fd_crank_nicolson_medres",
+      "description": "Medium-resolution finite difference with Crank-Nicolson semi-implicit time stepping for improved accuracy and stability",
+      "literature_reference": "Strikwerda (2004), Crank-Nicolson method for parabolic and hyperbolic PDEs.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 400,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "flux_reconstruction": "MUSCL with van Leer limiter",
+          "conservative_form": true
+        }
+      },
+      "time_stepping": {
+        "method": "Crank-Nicolson",
+        "dt": 0.0005,
+        "Nt": 200,
+        "t_final": 0.1,
+        "explicit_or_implicit": "implicit",
+        "order": 2,
+        "extra_parameters": {
+          "nonlinear_solver": "Newton-Krylov",
+          "output_dt": 0.001
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_crank_nicolson_medres",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Accepted with perfect scores by pre-execution evaluation. Crank-Nicolson is stable and second-order accurate, and with medium resolution and MUSCL limiter, it is suitable for the MHD shock tube."
+    },
+    "branch_name": "coarse_to_dense",
+    "error": "Solver failed after 1 attempts in Coarse_R2.\nFailure: Shape/Index Error: Solver execution failed with runtime error: operands could not be broadcast together with shapes (99,) (98,) \nHint: Rebuild coarse-grid array sizes and boundary indexing carefully.",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": false,
+    "dense_evaluation_passed": false,
+    "last_failed_phase": "coarse",
+    "coarse_failure_rounds": 2,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 0,
+    "execution_stage_runtime_s": 0.49361491203308105
+  }
+]

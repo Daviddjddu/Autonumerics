@@ -1,0 +1,395 @@
+[
+  {
+    "plan_id": "plan_01_fourier_spectral_crank_nicolson",
+    "plan": {
+      "plan_id": "plan_01_fourier_spectral_crank_nicolson",
+      "description": "Fourier spectral spatial discretization with Crank-Nicolson implicit time stepping for unconditionally stable, second-order accurate solution of the linear Schrödinger equation with periodic BCs.",
+      "literature_reference": "Trefethen (2000), spectral methods for smooth periodic problems.",
+      "spatial_discretization": {
+        "scheme": "fourier_spectral",
+        "Nx": 128,
+        "Ny": null,
+        "Nz": null,
+        "order": null,
+        "extra_parameters": {
+          "domain": [
+            0,
+            6.283185307179586
+          ],
+          "periodic": true
+        }
+      },
+      "time_stepping": {
+        "method": "crank_nicolson",
+        "dt": 0.01,
+        "Nt": 100,
+        "t_final": 1.0,
+        "explicit_or_implicit": "implicit",
+        "order": 2,
+        "extra_parameters": {
+          "stability": "unconditionally stable for linear Schrödinger",
+          "notes": "Implicit midpoint method preserves norm and phase accuracy"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_01_fourier_spectral_crank_nicolson",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "Periodic boundary conditions are compatible with spectral discretization.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Fourier spectral with Crank-Nicolson is a gold-standard for linear Schrödinger with periodic BCs, offering unconditional stability, spectral accuracy, and efficiency; pre-execution evaluation is fully positive."
+    },
+    "metrics": {
+      "runtime_s": 10.678446769714355,
+      "l2_error": 1.0416627600839062e-06,
+      "max_error": 1.0416627608096177e-06,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study/stability/ablation_2026-07-09_02-44-26/baseline/run_schrodinger_1d_free_periodic_mode_2026-07-09_04-53-10/code/plan_plan_01_fourier_spectral_crank_nicolson/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1
+  },
+  {
+    "plan_id": "plan_02_fourier_spectral_split_step",
+    "plan": {
+      "plan_id": "plan_02_fourier_spectral_split_step",
+      "description": "Fourier spectral spatial discretization combined with a Strang splitting method separating linear dispersion and potential (zero here) for efficient time stepping with dt=0.005.",
+      "literature_reference": "Trefethen (2000), spectral methods for smooth periodic problems.",
+      "spatial_discretization": {
+        "scheme": "fourier_spectral",
+        "Nx": 256,
+        "Ny": null,
+        "Nz": null,
+        "order": null,
+        "extra_parameters": {
+          "domain": [
+            0,
+            6.283185307179586
+          ],
+          "periodic": true
+        }
+      },
+      "time_stepping": {
+        "method": "strang_splitting",
+        "dt": 0.005,
+        "Nt": 200,
+        "t_final": 1.0,
+        "explicit_or_implicit": "semi-implicit",
+        "order": 2,
+        "extra_parameters": {
+          "notes": "Splitting exploits linearity and periodicity; stable for chosen dt"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_02_fourier_spectral_split_step",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "Periodic boundary conditions are compatible with spectral discretization.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Fourier spectral with Strang splitting is highly efficient and accurate for this linear, periodic problem; pre-execution evaluation is fully positive."
+    },
+    "metrics": {
+      "runtime_s": 9.836878061294556,
+      "l2_error": 1.261038232477737e-14,
+      "max_error": 2.040939023733885e-14,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study/stability/ablation_2026-07-09_02-44-26/baseline/run_schrodinger_1d_free_periodic_mode_2026-07-09_04-53-10/code/plan_plan_02_fourier_spectral_split_step/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1
+  },
+  {
+    "plan_id": "plan_03_pseudospectral_runge_kutta4",
+    "plan": {
+      "plan_id": "plan_03_pseudospectral_runge_kutta4",
+      "description": "Fourier pseudospectral spatial discretization with classical explicit 4th-order Runge-Kutta time stepping, dt chosen for stability and accuracy.",
+      "literature_reference": "Trefethen (2000), pseudospectral treatment of nonlinear terms.",
+      "spatial_discretization": {
+        "scheme": "pseudospectral",
+        "Nx": 128,
+        "Ny": null,
+        "Nz": null,
+        "order": null,
+        "extra_parameters": {
+          "domain": [
+            0,
+            6.283185307179586
+          ],
+          "periodic": true
+        }
+      },
+      "time_stepping": {
+        "method": "runge_kutta_4",
+        "dt": 0.001,
+        "Nt": 1000,
+        "t_final": 1.0,
+        "explicit_or_implicit": "explicit",
+        "order": 4,
+        "extra_parameters": {
+          "stability": "dt chosen to satisfy CFL-like condition for Schrödinger",
+          "notes": "High order explicit method with small dt for stability"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_03_pseudospectral_runge_kutta4",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "Periodic boundary conditions are compatible with spectral discretization.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Pseudospectral with RK4 is high-order and accurate for smooth periodic problems, and the small dt ensures stability; pre-execution evaluation is fully positive."
+    },
+    "metrics": {
+      "runtime_s": 41.1869478225708,
+      "l2_error": 0.958851077208023,
+      "max_error": 0.9588510772084177,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study/stability/ablation_2026-07-09_02-44-26/baseline/run_schrodinger_1d_free_periodic_mode_2026-07-09_04-53-10/code/plan_plan_03_pseudospectral_runge_kutta4/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 3,
+    "total_dense_attempts": 1
+  },
+  {
+    "plan_id": "plan_04_finite_difference_crank_nicolson",
+    "plan": {
+      "plan_id": "plan_04_finite_difference_crank_nicolson",
+      "description": "Second-order central finite difference spatial discretization with Crank-Nicolson implicit time stepping to ensure unconditional stability and norm preservation.",
+      "literature_reference": null,
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 256,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "domain": [
+            0,
+            6.283185307179586
+          ],
+          "periodic": true
+        }
+      },
+      "time_stepping": {
+        "method": "crank_nicolson",
+        "dt": 0.01,
+        "Nt": 100,
+        "t_final": 1.0,
+        "explicit_or_implicit": "implicit",
+        "order": 2,
+        "extra_parameters": {
+          "notes": "Implicit scheme stable for all dt; finite difference approximates Laplacian"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_04_finite_difference_crank_nicolson",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Finite difference with Crank-Nicolson is robust, unconditionally stable, and second-order accurate; pre-execution evaluation is fully positive."
+    },
+    "metrics": {
+      "runtime_s": 10.541818141937256,
+      "l2_error": 0.9588281365002744,
+      "max_error": 0.9588281365006701,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study/stability/ablation_2026-07-09_02-44-26/baseline/run_schrodinger_1d_free_periodic_mode_2026-07-09_04-53-10/code/plan_plan_04_finite_difference_crank_nicolson/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1
+  },
+  {
+    "plan_id": "plan_05_finite_difference_leapfrog",
+    "plan": {
+      "plan_id": "plan_05_finite_difference_leapfrog",
+      "description": "Second-order central finite difference spatial discretization with explicit leapfrog time stepping, dt chosen for stability under CFL condition.",
+      "literature_reference": null,
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 128,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "domain": [
+            0,
+            6.283185307179586
+          ],
+          "periodic": true
+        }
+      },
+      "time_stepping": {
+        "method": "leapfrog",
+        "dt": 0.0005,
+        "Nt": 2000,
+        "t_final": 1.0,
+        "explicit_or_implicit": "explicit",
+        "order": 2,
+        "extra_parameters": {
+          "stability": "dt respects CFL condition for explicit leapfrog",
+          "notes": "Leapfrog is time-reversible and symplectic, suitable for Schrödinger"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_05_finite_difference_leapfrog",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Leapfrog with central differences is symplectic and stable for this problem with small dt; pre-execution evaluation is fully positive."
+    },
+    "metrics": {
+      "runtime_s": 8.519644975662231,
+      "l2_error": 0.9587629943750219,
+      "max_error": 0.9587629943754067,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study/stability/ablation_2026-07-09_02-44-26/baseline/run_schrodinger_1d_free_periodic_mode_2026-07-09_04-53-10/code/plan_plan_05_finite_difference_leapfrog/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1
+  }
+]

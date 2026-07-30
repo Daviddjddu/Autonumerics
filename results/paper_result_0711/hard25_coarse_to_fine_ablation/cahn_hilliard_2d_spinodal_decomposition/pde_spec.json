@@ -1,0 +1,117 @@
+{
+  "equation_type": "Cahn-Hilliard",
+  "governing_equation": "u_t = Delta(-eps**2*Delta u + u**3 - u)",
+  "spatial_dimension": 2,
+  "time_dependent": true,
+  "spatial_variables": [
+    "x",
+    "y"
+  ],
+  "time_variable": "t",
+  "t_span": [
+    0.0,
+    0.05
+  ],
+  "final_time": 0.05,
+  "domain": {
+    "bounds": {
+      "x": [
+        0.0,
+        1.0
+      ],
+      "y": [
+        0.0,
+        1.0
+      ]
+    },
+    "x_min": 0.0,
+    "x_max": 1.0,
+    "y_min": 0.0,
+    "y_max": 1.0
+  },
+  "initial_condition": "0.05*np.cos(2*np.pi*x)*np.cos(2*np.pi*y) + 0.01*np.cos(6*np.pi*x)*np.cos(4*np.pi*y)",
+  "boundary_conditions": {
+    "type": "periodic",
+    "values": {}
+  },
+  "parameters": {
+    "eps": 0.02
+  },
+  "source_terms": {},
+  "analytic_solution_status": "not_provided",
+  "analytic_solution_source_text": null,
+  "analytic_solution": null,
+  "missing_required_information": [],
+  "notes": null,
+  "problem_features": [
+    {
+      "name": "spatial_dimension",
+      "value": 2.0,
+      "description": "Number of spatial dimensions"
+    },
+    {
+      "name": "operator_order",
+      "value": 2.0,
+      "description": "Highest stated spatial derivative order"
+    },
+    {
+      "name": "time_dependent",
+      "value": 1.0,
+      "description": "Whether the PDE evolves in time"
+    },
+    {
+      "name": "linear",
+      "value": 0.0,
+      "description": "Whether the PDE is linear"
+    },
+    {
+      "name": "stiff",
+      "value": 0.0,
+      "description": "Whether stiffness is indicated"
+    },
+    {
+      "name": "periodic_bc",
+      "value": 1.0,
+      "description": "Whether periodic boundary conditions are present"
+    },
+    {
+      "name": "analytic_solution_available",
+      "value": 0.0,
+      "description": "Whether an exact or manufactured solution is available"
+    },
+    {
+      "name": "parameter_count",
+      "value": 1.0,
+      "description": "Number of explicit PDE parameters"
+    },
+    {
+      "name": "transport_dominated_hint",
+      "value": 0.0,
+      "description": "Whether transport or conservation structure appears"
+    },
+    {
+      "name": "diffusion_dominated_hint",
+      "value": 0.0,
+      "description": "Whether diffusion or elliptic structure appears"
+    },
+    {
+      "name": "wave_like_hint",
+      "value": 0.0,
+      "description": "Whether oscillatory or wave structure appears"
+    },
+    {
+      "name": "reaction_term_hint",
+      "value": 0.0,
+      "description": "Whether a reaction/source mechanism appears"
+    },
+    {
+      "name": "high_order_operator_hint",
+      "value": 1.0,
+      "description": "Whether higher-order spatial operators are likely"
+    }
+  ],
+  "id": "cahn_hilliard_2d_spinodal_decomposition",
+  "family": "cahn_hilliard",
+  "dimension": 2,
+  "description": "Solve the 2D Cahn-Hilliard equation u_t = Delta(-eps**2*Delta u + u**3 - u)\non [0,1]x[0,1], t in [0,0.05].\nTake eps = 0.02 and use periodic boundary conditions.\nInitial condition: u(x,y,0) = 0.05*np.cos(2*np.pi*x)*np.cos(2*np.pi*y) + 0.01*np.cos(6*np.pi*x)*np.cos(4*np.pi*y).\nNo analytic solution is assumed."
+}

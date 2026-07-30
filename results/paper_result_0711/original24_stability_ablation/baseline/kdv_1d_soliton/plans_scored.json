@@ -1,0 +1,52 @@
+[
+  {
+    "plan_id": "plan_fd_rk4_medium",
+    "score": 90,
+    "rationale": "Explicit RK4 with 4th-order FD is accurate and efficient for smooth periodic problems, but explicit stepping for the KdV's high-order dispersive term imposes severe timestep restrictions, limiting stability and robustness. Acceptable with modification."
+  },
+  {
+    "plan_id": "plan_fd_rk3_high",
+    "score": 90,
+    "rationale": "High-resolution, high-order explicit FD with SSP-RK3 improves accuracy, but explicit time stepping for the dispersive term still limits stability and efficiency. Acceptable with modification."
+  },
+  {
+    "plan_id": "plan_fd_cn_implicit",
+    "score": 100,
+    "rationale": "Crank-Nicolson implicit time stepping with 4th-order FD provides robust stability for the dispersive KdV equation, with good accuracy and efficiency. Fully accepted."
+  },
+  {
+    "plan_id": "plan_fd_imex_rk_medium",
+    "score": 100,
+    "rationale": "IMEX RK4 with implicit treatment of the linear dispersive term and explicit nonlinear advection is highly suitable for KdV, balancing stability, accuracy, and efficiency. Fully accepted."
+  },
+  {
+    "plan_id": "plan_fd_loworder_euler",
+    "score": 70,
+    "rationale": "Low-order FD and explicit Euler require extremely small timesteps for stability, making this plan inefficient and less accurate, though robust as a baseline. Acceptable only with modification."
+  },
+  {
+    "plan_id": "plan_fd_spectral_pseudospectral_rk4",
+    "score": 90,
+    "rationale": "Spectral methods are highly accurate for smooth periodic problems, but explicit RK4 for the dispersive term is subject to severe timestep restrictions. Acceptable with modification."
+  },
+  {
+    "plan_id": "plan_fd_spectral_imex",
+    "score": 100,
+    "rationale": "Spectral IMEX with implicit dispersive term and explicit nonlinear term is ideal for KdV with periodic BCs, offering excellent stability, accuracy, and efficiency. Fully accepted."
+  },
+  {
+    "plan_id": "plan_fd_finite_volume_rk3",
+    "score": 85,
+    "rationale": "Finite volume with SSP-RK3 is robust for conservation laws, but explicit stepping for the high-order dispersive term limits stability and efficiency. Acceptable with modification."
+  },
+  {
+    "plan_id": "plan_fd_fem_crank_nicolson",
+    "score": 95,
+    "rationale": "FEM with Crank-Nicolson is robust and accurate for dispersive PDEs, though linear elements may limit spatial accuracy compared to spectral or high-order FD. Fully accepted."
+  },
+  {
+    "plan_id": "plan_fd_fem_imex_rk",
+    "score": 95,
+    "rationale": "FEM with IMEX RK4 is well-suited for KdV, combining stability and efficiency, with quadratic elements improving spatial accuracy. Fully accepted."
+  }
+]

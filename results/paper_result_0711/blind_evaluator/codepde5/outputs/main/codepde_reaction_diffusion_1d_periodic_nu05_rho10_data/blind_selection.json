@@ -1,0 +1,252 @@
+{
+  "abstain": false,
+  "abstention_reason": null,
+  "blind_evaluator_version": "0.2.0-sidecar",
+  "candidate_pool_scope": "main",
+  "equivalent_preferred_set": [
+    "candidate_D"
+  ],
+  "evaluator_mode_version": "agent_blind_evaluator_v3",
+  "experiment_label": "codepde5_main_agent_local_gpt41_v3_20260713",
+  "global_warnings": [
+    "No candidate provides solution arrays, error diagnostics, or refinement evidence; accuracy cannot be confirmed."
+  ],
+  "input_manifest_hash": "4bae23ea3755bdd9c9ec6f3ea2be2eb60706d591a15d12c11c6329f4a8d87cab",
+  "locked": true,
+  "mode": "agent_blind_evaluator",
+  "model": "gpt-4.1",
+  "problem_id": "codepde_reaction_diffusion_1d_periodic_nu05_rho10_data",
+  "prompt_sha256": "10b76247e84251d1cfc865b81f5aa1305240902a2f80b1e309167e7726267936",
+  "ranking": [
+    {
+      "candidate_id": "candidate_D",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 1,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Solver-only replay time is low (0.0075s) despite high resolution; no restarts or retries."
+        ],
+        "implementation_fidelity": [
+          "Plan and code summary match the PDE, domain, parameters, and BCs; functions and method names are consistent with the described approach; no evidence of missing terms."
+        ],
+        "method_pde_compatibility": [
+          "Fourier spectral method with IMEX time stepping is highly suitable for periodic 1D reaction-diffusion; plan and code summary confirm correct method for PDE and BCs."
+        ],
+        "numerical_verification": [
+          "No solution or error diagnostics available; successful execution and high spatial resolution (Nx=1024) with a stable IMEX scheme is weak evidence of basic correctness."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 5,
+        "implementation_fidelity": 17,
+        "method_pde_compatibility": 22,
+        "numerical_verification": 18,
+        "total": 62
+      },
+      "strengths": [
+        "Highly compatible spectral IMEX method for periodic reaction-diffusion.",
+        "High spatial resolution.",
+        "Efficient execution."
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "Accuracy cannot be confirmed without diagnostics or refinement."
+      ],
+      "weaknesses": [
+        "No numerical diagnostics or refinement evidence.",
+        "No direct evidence of BC/IC satisfaction or convergence."
+      ]
+    },
+    {
+      "candidate_id": "candidate_A",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 2,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Solver-only replay time is low (0.0058s) at high resolution; no restarts or retries."
+        ],
+        "implementation_fidelity": [
+          "Plan and code summary match the PDE, domain, parameters, and BCs; functions and method names are consistent with the described approach."
+        ],
+        "method_pde_compatibility": [
+          "Finite difference with semi-implicit Euler is suitable for 1D periodic reaction-diffusion; plan and code summary confirm correct method and BCs."
+        ],
+        "numerical_verification": [
+          "No solution or error diagnostics; successful execution and high spatial resolution (Nx=1024) with a stable semi-implicit scheme is weak evidence of basic correctness."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 5,
+        "implementation_fidelity": 17,
+        "method_pde_compatibility": 19,
+        "numerical_verification": 16,
+        "total": 57
+      },
+      "strengths": [
+        "Appropriate method for problem.",
+        "High spatial resolution.",
+        "Efficient execution."
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "Accuracy cannot be confirmed without diagnostics or refinement."
+      ],
+      "weaknesses": [
+        "No numerical diagnostics or refinement evidence.",
+        "No direct evidence of BC/IC satisfaction or convergence."
+      ]
+    },
+    {
+      "candidate_id": "candidate_B",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 3,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Solver-only replay time is much higher (0.84s) than others at similar resolution."
+        ],
+        "implementation_fidelity": [
+          "Plan and code summary match the PDE, domain, parameters, and BCs; functions and method names are consistent with the described approach."
+        ],
+        "method_pde_compatibility": [
+          "Finite volume with Crank-Nicolson is suitable for 1D periodic reaction-diffusion; plan and code summary confirm correct method and BCs."
+        ],
+        "numerical_verification": [
+          "No solution or error diagnostics; successful execution and appropriate method is weak evidence of basic correctness."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 2,
+        "implementation_fidelity": 17,
+        "method_pde_compatibility": 18,
+        "numerical_verification": 15,
+        "total": 52
+      },
+      "strengths": [
+        "Appropriate method for problem.",
+        "Successful execution."
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "Accuracy cannot be confirmed without diagnostics or refinement."
+      ],
+      "weaknesses": [
+        "No numerical diagnostics or refinement evidence.",
+        "Lower spatial resolution (Nx=512).",
+        "Much slower execution."
+      ]
+    },
+    {
+      "candidate_id": "candidate_E",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 3,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Solver-only replay time is moderate (0.09s) at medium resolution (Nx=512)."
+        ],
+        "implementation_fidelity": [
+          "Plan and code summary match the PDE, domain, parameters, and BCs; functions and method names are consistent with the described approach."
+        ],
+        "method_pde_compatibility": [
+          "Finite difference with backward Euler is suitable for 1D periodic reaction-diffusion; plan and code summary confirm correct method and BCs."
+        ],
+        "numerical_verification": [
+          "No solution or error diagnostics; successful execution and appropriate method is weak evidence of basic correctness."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 3,
+        "implementation_fidelity": 17,
+        "method_pde_compatibility": 17,
+        "numerical_verification": 15,
+        "total": 52
+      },
+      "strengths": [
+        "Appropriate method for problem.",
+        "Successful execution."
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "Accuracy cannot be confirmed without diagnostics or refinement."
+      ],
+      "weaknesses": [
+        "No numerical diagnostics or refinement evidence.",
+        "Lower spatial resolution (Nx=512)."
+      ]
+    },
+    {
+      "candidate_id": "candidate_C",
+      "evidence_strength": "strong",
+      "evidence_used": [
+        "execution_log_summary"
+      ],
+      "relative_rank": 4,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Execution did not complete; no timing."
+        ],
+        "implementation_fidelity": [
+          "No code or output; cannot verify implementation."
+        ],
+        "method_pde_compatibility": [
+          "No code or plan details; execution did not complete."
+        ],
+        "numerical_verification": [
+          "Execution failed due to timeout; no output or diagnostics available."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 0,
+        "implementation_fidelity": 0,
+        "method_pde_compatibility": 0,
+        "numerical_verification": 0,
+        "total": 0
+      },
+      "strengths": [],
+      "validity": "rejected",
+      "warnings": [
+        "Candidate is rejected due to failed execution."
+      ],
+      "weaknesses": [
+        "Execution failed (timeout).",
+        "No code or output.",
+        "No evidence of correctness."
+      ]
+    }
+  ],
+  "seed": 20260713,
+  "selected_candidate_id": "candidate_D",
+  "selection_basis": [
+    "Candidate_D uses a highly compatible spectral IMEX method for the periodic reaction-diffusion PDE, with high spatial resolution and efficient execution.",
+    "No candidate provides numerical diagnostics or refinement evidence, so selection is based on method suitability, implementation fidelity, and successful execution.",
+    "Candidate_A is also strong but uses a lower-order spatial method.",
+    "Candidates_B and E are methodologically sound but use lower spatial resolution and are less efficient.",
+    "Candidate_C is rejected due to failed execution."
+  ],
+  "temperature": 0.0,
+  "timestamp_utc": "2026-07-13T20:04:00.455704+00:00"
+}

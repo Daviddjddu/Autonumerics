@@ -1,0 +1,43 @@
+{
+  "plan_id": "plan_fem_quadratic_implicit_midpoint",
+  "description": "Quadratic finite element spatial discretization combined with implicit midpoint time stepping for symplectic energy preservation.",
+  "literature_reference": null,
+  "spatial_discretization": {
+    "scheme": "fem",
+    "Nx": 80,
+    "Ny": null,
+    "Nz": null,
+    "order": 2,
+    "extra_parameters": {
+      "boundary_conditions": "homogeneous Dirichlet"
+    }
+  },
+  "time_stepping": {
+    "method": "implicit midpoint",
+    "dt": 0.025,
+    "Nt": 200,
+    "t_final": 5.0,
+    "explicit_or_implicit": "implicit",
+    "order": 2,
+    "extra_parameters": {
+      "symplectic": true,
+      "output_dt": 0.025
+    }
+  },
+  "_plan_evaluation": {
+    "plan_id": "plan_fem_quadratic_implicit_midpoint",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  "_llm_score": 100,
+  "_llm_score_rationale": "Quadratic FEM with implicit midpoint is symplectic and accurate for wave propagation, preserving energy and stability. The plan is accepted and highly suitable."
+}

@@ -1,0 +1,55 @@
+{
+  "plan_id": "plan_fd_rk4_medium",
+  "description": "Medium-resolution finite difference with classical explicit RK4 time stepping",
+  "literature_reference": "Strikwerda (2004), standard Runge-Kutta time integration for nonstiff semi-discrete systems.",
+  "spatial_discretization": {
+    "scheme": "finite_difference",
+    "Nx": 256,
+    "Ny": null,
+    "Nz": null,
+    "order": 4,
+    "extra_parameters": {
+      "derivative_approximations": {
+        "u_x": "fourth_order_central",
+        "u_xxx": "fourth_order_central"
+      },
+      "domain": [
+        -20.0,
+        20.0
+      ],
+      "boundary_conditions": "periodic"
+    }
+  },
+  "time_stepping": {
+    "method": "RK4",
+    "dt": 0.001,
+    "Nt": 1000,
+    "t_final": 1.0,
+    "explicit_or_implicit": "explicit",
+    "order": 4,
+    "extra_parameters": {
+      "cfl_condition": "dt chosen to satisfy stability for nonlinear advection and dispersive terms",
+      "output_dt": 0.001
+    }
+  },
+  "_plan_evaluation": {
+    "plan_id": "plan_fd_rk4_medium",
+    "verdict": "accept_with_modification",
+    "total_score": 90.2,
+    "stability_score": 72,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [
+      "Explicit stepping for a high-order operator is vulnerable to severe timestep restrictions."
+    ],
+    "recommended_changes": [
+      "Use semi-implicit, IMEX, ETD, or spectral implicit treatment."
+    ],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  "_llm_score": 90,
+  "_llm_score_rationale": "Explicit RK4 with high-order finite differences is accurate and efficient for nonstiff problems, but the explicit treatment of the third derivative imposes severe timestep restrictions for stability. Acceptable, but a semi-implicit or spectral method would be preferable."
+}

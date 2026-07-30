@@ -1,0 +1,51 @@
+[
+  {
+    "plan_id": "fd_2nd_order_uniform_50x50",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "No major structural incompatibility was detected by the pre-execution evaluator."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "fd_4th_order_uniform_50x50",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "No major structural incompatibility was detected by the pre-execution evaluator."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "fem_linear_triangular_mesh_10000_elements",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "Grid size is underspecified, so runtime and memory cost are uncertain."
+    ],
+    "issues": [
+      "Grid spacing cannot be inferred from the plan/domain."
+    ]
+  },
+  {
+    "plan_id": "fem_quadratic_triangular_mesh_2500_elements",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "Grid size is underspecified, so runtime and memory cost are uncertain."
+    ],
+    "issues": [
+      "Grid spacing cannot be inferred from the plan/domain."
+    ]
+  },
+  {
+    "plan_id": "spectral_chebyshev_64x64",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "No major structural incompatibility was detected by the pre-execution evaluator."
+    ],
+    "issues": []
+  }
+]

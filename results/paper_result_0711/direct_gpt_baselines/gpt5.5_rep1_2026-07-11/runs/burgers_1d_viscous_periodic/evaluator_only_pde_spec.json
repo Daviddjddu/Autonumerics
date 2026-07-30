@@ -1,0 +1,110 @@
+{
+  "equation_type": "Burgers",
+  "governing_equation": "u_t + u*u_x = nu*u_xx",
+  "spatial_dimension": 1,
+  "time_dependent": true,
+  "spatial_variables": [
+    "x"
+  ],
+  "time_variable": "t",
+  "t_span": [
+    0.0,
+    0.2
+  ],
+  "final_time": 0.2,
+  "domain": {
+    "bounds": {
+      "x": [
+        0.0,
+        1.0
+      ]
+    },
+    "x_min": 0.0,
+    "x_max": 1.0
+  },
+  "initial_condition": "np.sin(2*np.pi*x)",
+  "boundary_conditions": {
+    "type": "periodic",
+    "values": {}
+  },
+  "parameters": {
+    "nu": 0.01
+  },
+  "source_terms": {},
+  "analytic_solution_status": "not_provided",
+  "analytic_solution_source_text": "No analytic solution provided.",
+  "analytic_solution": null,
+  "missing_required_information": [],
+  "notes": null,
+  "problem_features": [
+    {
+      "name": "spatial_dimension",
+      "value": 1.0,
+      "description": "Number of spatial dimensions"
+    },
+    {
+      "name": "operator_order",
+      "value": 2.0,
+      "description": "Highest stated spatial derivative order"
+    },
+    {
+      "name": "time_dependent",
+      "value": 1.0,
+      "description": "Whether the PDE evolves in time"
+    },
+    {
+      "name": "linear",
+      "value": 0.0,
+      "description": "Whether the PDE is linear"
+    },
+    {
+      "name": "stiff",
+      "value": 0.0,
+      "description": "Whether stiffness is indicated"
+    },
+    {
+      "name": "periodic_bc",
+      "value": 1.0,
+      "description": "Whether periodic boundary conditions are present"
+    },
+    {
+      "name": "analytic_solution_available",
+      "value": 0.0,
+      "description": "Whether an exact or manufactured solution is available"
+    },
+    {
+      "name": "parameter_count",
+      "value": 1.0,
+      "description": "Number of explicit PDE parameters"
+    },
+    {
+      "name": "transport_dominated_hint",
+      "value": 1.0,
+      "description": "Whether transport or conservation structure appears"
+    },
+    {
+      "name": "diffusion_dominated_hint",
+      "value": 0.0,
+      "description": "Whether diffusion or elliptic structure appears"
+    },
+    {
+      "name": "wave_like_hint",
+      "value": 0.0,
+      "description": "Whether oscillatory or wave structure appears"
+    },
+    {
+      "name": "reaction_term_hint",
+      "value": 0.0,
+      "description": "Whether a reaction/source mechanism appears"
+    },
+    {
+      "name": "high_order_operator_hint",
+      "value": 0.0,
+      "description": "Whether higher-order spatial operators are likely"
+    }
+  ],
+  "id": "burgers_1d_viscous_periodic",
+  "family": "burgers",
+  "dimension": 1,
+  "description": "Solve the 1D viscous Burgers equation u_t + u*u_x = nu*u_xx on x in [0,1], t in [0,0.2].\nTake nu = 0.01. Periodic boundary conditions.\nInitial condition u(x,0)=np.sin(2*np.pi*x).\nNo analytic solution provided."
+}

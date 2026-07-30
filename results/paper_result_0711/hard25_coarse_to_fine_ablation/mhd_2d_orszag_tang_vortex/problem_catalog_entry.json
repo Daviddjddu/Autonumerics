@@ -1,0 +1,15 @@
+{
+  "id": "mhd_2d_orszag_tang_vortex",
+  "family": "mhd",
+  "dimension": 2,
+  "order": 1,
+  "time_dependent": true,
+  "linear": false,
+  "stiff": false,
+  "description": "Solve the 2D ideal MHD equations on [0,1]x[0,1], t in [0,0.5].\nTake gamma = 5/3 and use periodic boundary conditions.\nInitial condition: rho = 25/(36*pi), p = 5/(12*pi), u(x,y,0) = -sin(2*pi*y),\nv(x,y,0) = sin(2*pi*x), B_x(x,y,0) = -sin(2*pi*y), and\nB_y(x,y,0) = sin(4*pi*x).\nReference solution: Orszag-Tang vortex benchmark.",
+  "targets": [
+    "2D shock interaction",
+    "multi-field coupling",
+    "history decimation"
+  ]
+}

@@ -1,0 +1,24 @@
+[
+  {
+    "plan_id": "plan_09_fv_upwind_explicit_lowres",
+    "duplicate_of": "plan_01_fv_upwind_explicit",
+    "signature": [
+      "finite_volume",
+      1,
+      "SSPRK3",
+      "explicit",
+      3
+    ]
+  },
+  {
+    "plan_id": "plan_10_fv_godunov_tvd_explicit_highres",
+    "duplicate_of": "plan_02_fv_godunov_tvd_explicit",
+    "signature": [
+      "finite_volume",
+      2,
+      "SSPRK3",
+      "explicit",
+      3
+    ]
+  }
+]

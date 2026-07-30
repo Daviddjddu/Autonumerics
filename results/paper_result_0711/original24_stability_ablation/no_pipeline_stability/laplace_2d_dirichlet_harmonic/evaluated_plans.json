@@ -1,0 +1,292 @@
+[
+  {
+    "plan_id": "plan_06_spectral_chebyshev",
+    "plan": {
+      "plan_id": "plan_06_spectral_chebyshev",
+      "description": "Use a spectral collocation method with Chebyshev points in both x and y directions with 40 points each to solve the Laplace equation with Dirichlet boundary conditions. The resulting dense linear system is solved using a direct solver.",
+      "literature_reference": "Trefethen, L. N. (2000). Spectral Methods in MATLAB.",
+      "spatial_discretization": {
+        "scheme": "spectral_chebyshev_collocation",
+        "Nx": 40,
+        "Ny": 40,
+        "Nz": null,
+        "order": null,
+        "extra_parameters": {
+          "collocation_points": "Chebyshev"
+        }
+      },
+      "time_stepping": {
+        "method": null,
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": null,
+        "order": null,
+        "extra_parameters": {}
+      },
+      "_llm_score": 90,
+      "_llm_score_rationale": "Spectral Chebyshev collocation is highly accurate for smooth problems on simple domains with Dirichlet boundaries. The method is efficient for moderate grid sizes, though the dense solver can become costly for much larger problems."
+    },
+    "metrics": {
+      "runtime_s": 20.893052101135254,
+      "l2_error": 1.3470321572962842,
+      "max_error": 0.9980004113786336,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study/stability_rerun/ablation_2026-07-09_13-51-01/no_pipeline_stability/run_laplace_2d_dirichlet_harmonic_2026-07-09_14-58-07/code/plan_plan_06_spectral_chebyshev/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1
+  },
+  {
+    "plan_id": "plan_02_fd_4th_order",
+    "plan": {
+      "plan_id": "plan_02_fd_4th_order",
+      "description": "Use a fourth-order accurate finite difference scheme on a uniform 50x50 grid to discretize the Laplace equation with Dirichlet boundary conditions. Solve the resulting linear system using an iterative solver such as conjugate gradient with an appropriate preconditioner.",
+      "literature_reference": "Lele, S. K. (1992). Compact finite difference schemes with spectral-like resolution.",
+      "spatial_discretization": {
+        "scheme": "finite_difference_central_4th_order",
+        "Nx": 50,
+        "Ny": 50,
+        "Nz": null,
+        "order": 4,
+        "extra_parameters": {
+          "grid_type": "uniform"
+        }
+      },
+      "time_stepping": {
+        "method": null,
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": null,
+        "order": null,
+        "extra_parameters": {}
+      },
+      "_llm_score": 85,
+      "_llm_score_rationale": "The fourth-order finite difference scheme offers higher accuracy on the same grid, which is advantageous for smooth solutions like this one. The use of an iterative solver is appropriate, though implementation is slightly more complex than second-order."
+    },
+    "metrics": {
+      "runtime_s": 84.08073496818542,
+      "l2_error": 0.00019995780168942872,
+      "max_error": 0.00011860155855997201,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study/stability_rerun/ablation_2026-07-09_13-51-01/no_pipeline_stability/run_laplace_2d_dirichlet_harmonic_2026-07-09_14-58-07/code/plan_plan_02_fd_4th_order/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 3,
+    "total_dense_attempts": 1
+  },
+  {
+    "plan_id": "plan_04_fem_quadratic_triangles",
+    "plan": {
+      "plan_id": "plan_04_fem_quadratic_triangles",
+      "description": "Use quadratic triangular finite elements on a uniform mesh with approximately 1000 elements to discretize the Laplace equation with Dirichlet boundary conditions. Solve the linear system using a multigrid preconditioned iterative solver.",
+      "literature_reference": "Ciarlet, P. G. (2002). The Finite Element Method for Elliptic Problems.",
+      "spatial_discretization": {
+        "scheme": "finite_element_quadratic_triangles",
+        "Nx": 32,
+        "Ny": 32,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "mesh_type": "uniform_triangular"
+        }
+      },
+      "time_stepping": {
+        "method": null,
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": null,
+        "order": null,
+        "extra_parameters": {}
+      },
+      "_llm_score": 83,
+      "_llm_score_rationale": "Quadratic FEM provides higher accuracy than linear FEM and is well-suited for smooth solutions. The multigrid-preconditioned solver is efficient, though implementation is more involved than FD or linear FEM."
+    },
+    "metrics": {
+      "runtime_s": 39.24113202095032,
+      "l2_error": 0.0004904273197096283,
+      "max_error": 0.0002960613931725642,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study/stability_rerun/ablation_2026-07-09_13-51-01/no_pipeline_stability/run_laplace_2d_dirichlet_harmonic_2026-07-09_14-58-07/code/plan_plan_04_fem_quadratic_triangles/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 2,
+    "total_dense_attempts": 1
+  },
+  {
+    "plan_id": "plan_10_boundary_element_method",
+    "plan": {
+      "plan_id": "plan_10_boundary_element_method",
+      "description": "Use the boundary element method (BEM) to solve the Laplace equation with Dirichlet boundary conditions by discretizing only the boundary into 200 elements. Solve the resulting dense linear system using a direct solver.",
+      "literature_reference": "Brebbia, C. A., Telles, J. C. F., & Wrobel, L. C. (2012). Boundary Element Techniques: Theory and Applications in Engineering.",
+      "spatial_discretization": {
+        "scheme": "boundary_element_method",
+        "Nx": 200,
+        "Ny": null,
+        "Nz": null,
+        "order": 1,
+        "extra_parameters": {
+          "element_type": "linear_boundary_elements"
+        }
+      },
+      "time_stepping": {
+        "method": null,
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": null,
+        "order": null,
+        "extra_parameters": {}
+      },
+      "_llm_score": 82,
+      "_llm_score_rationale": "BEM is highly efficient for Laplace problems with Dirichlet boundaries on simple domains, reducing the problem dimension. However, it requires dense linear algebra and is less commonly used for interior solutions on regular domains."
+    },
+    "metrics": {
+      "runtime_s": 17.087698936462402,
+      "l2_error": 0.003983886202574023,
+      "max_error": 0.0022635919860066744,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 1,
+      "restart_round": 2,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study/stability_rerun/ablation_2026-07-09_13-51-01/no_pipeline_stability/run_laplace_2d_dirichlet_harmonic_2026-07-09_14-58-07/code/plan_plan_10_boundary_element_method/code_Dense_R2_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 1,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1
+  },
+  {
+    "plan_id": "plan_01_fd_2nd_order",
+    "plan": {
+      "plan_id": "plan_01_fd_2nd_order",
+      "description": "Solve the 2D Laplace equation on a unit square with Dirichlet boundary conditions using a second-order central finite difference scheme on a uniform grid with 50x50 points. Since the problem is steady-state, no time stepping is needed. The resulting linear system is solved using a direct sparse solver.",
+      "literature_reference": "Strikwerda, J. C. (2004). Finite Difference Schemes and Partial Differential Equations.",
+      "spatial_discretization": {
+        "scheme": "finite_difference_central_2nd_order",
+        "Nx": 50,
+        "Ny": 50,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "grid_type": "uniform"
+        }
+      },
+      "time_stepping": {
+        "method": null,
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": null,
+        "order": null,
+        "extra_parameters": {}
+      },
+      "_llm_score": 80,
+      "_llm_score_rationale": "A standard, robust, and well-understood approach for 2D Laplace problems on simple domains. Second-order accuracy is sufficient for many applications, and the direct sparse solver is efficient for the grid size. Implementation is straightforward."
+    },
+    "metrics": {
+      "runtime_s": 76.88761687278748,
+      "l2_error": 0.00020005722562150925,
+      "max_error": 0.00011865135058752863,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study/stability_rerun/ablation_2026-07-09_13-51-01/no_pipeline_stability/run_laplace_2d_dirichlet_harmonic_2026-07-09_14-58-07/code/plan_plan_01_fd_2nd_order/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 5,
+    "total_dense_attempts": 1
+  }
+]

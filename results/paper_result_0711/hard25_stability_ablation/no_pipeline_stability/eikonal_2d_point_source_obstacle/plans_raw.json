@@ -1,0 +1,257 @@
+[
+  {
+    "plan_id": "plan_01_fast_marching_2d",
+    "description": "Use the Fast Marching Method on a uniform Cartesian grid to solve the static Eikonal equation with the obstacle represented by removing grid points inside the disk. Dirichlet seed is set at the nearest grid node to (0.1,0.1). State-constraint boundaries are enforced by disallowing updates inside the obstacle and outside the domain.",
+    "literature_reference": "Sethian, J.A. (1996). A Fast Marching Level Set Method for Monotonically Advancing Fronts. Proceedings of the National Academy of Sciences.",
+    "spatial_discretization": {
+      "scheme": "Cartesian grid with upwind finite differences",
+      "Nx": 200,
+      "Ny": 200,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "grid_spacing": 0.005,
+        "obstacle_mask": "exclude points inside disk B((0.5,0.5),0.15)"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_02_fast_sweeping_2d",
+    "description": "Apply the Fast Sweeping Method on a uniform Cartesian grid with second-order upwind finite differences. The obstacle is represented by masking grid points inside the disk. Dirichlet seed is fixed at the nearest grid node to (0.1,0.1). State-constraint boundaries are enforced by preventing updates inside the obstacle and outside the domain.",
+    "literature_reference": "Zhao, H. (2005). A Fast Sweeping Method for Eikonal Equations. Mathematics of Computation.",
+    "spatial_discretization": {
+      "scheme": "Cartesian grid with second-order upwind finite differences",
+      "Nx": 150,
+      "Ny": 150,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_spacing": 0.0067,
+        "obstacle_mask": "exclude points inside disk B((0.5,0.5),0.15)"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_03_finite_element_viscosity_solution",
+    "description": "Use a continuous Galerkin finite element method with linear Lagrange elements on an unstructured triangular mesh conforming to the square domain with the circular obstacle removed. Solve the static Eikonal equation via a viscosity solution approach using a nonlinear solver. Dirichlet seed is imposed strongly at the node closest to (0.1,0.1). State-constraint boundaries are naturally enforced by mesh geometry.",
+    "literature_reference": "Cockburn, B., & Shu, C.-W. (2001). Runge–Kutta Discontinuous Galerkin Methods for Convection-Dominated Problems.",
+    "spatial_discretization": {
+      "scheme": "Finite element method (linear Lagrange)",
+      "Nx": 5000,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "mesh_type": "unstructured triangular mesh with obstacle hole",
+        "mesh_generation": "conforming to domain and obstacle"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {
+        "nonlinear_solver": "Newton or fixed-point iteration"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_04_discontinuous_galerkin_hamilton_jacobi",
+    "description": "Employ a Discontinuous Galerkin (DG) method for Hamilton-Jacobi equations with a suitable numerical Hamiltonian on an unstructured triangular mesh that excludes the obstacle. Use piecewise linear polynomials and enforce Dirichlet seed strongly. State-constraint boundaries are enforced by boundary conditions on the mesh edges.",
+    "literature_reference": "Qiu, J., & Shu, C.-W. (2011). Runge–Kutta Discontinuous Galerkin Method Using WENO Limiters for Hamilton–Jacobi Equations.",
+    "spatial_discretization": {
+      "scheme": "Discontinuous Galerkin, piecewise linear",
+      "Nx": 3000,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "mesh_type": "unstructured triangular mesh with obstacle hole",
+        "numerical_hamiltonian": "Lax-Friedrichs"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_05_level_set_fast_marching",
+    "description": "Represent the obstacle implicitly via a level set function on a uniform Cartesian grid and solve the Eikonal equation using the Fast Marching Method with first-order upwind differences. Dirichlet seed is set at the closest grid node to (0.1,0.1). State-constraint boundaries are enforced by masking the obstacle region defined by the level set.",
+    "literature_reference": "Sethian, J.A. (1999). Level Set Methods and Fast Marching Methods.",
+    "spatial_discretization": {
+      "scheme": "Cartesian grid with first-order upwind finite differences",
+      "Nx": 250,
+      "Ny": 250,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "level_set_representation": "signed distance function for obstacle",
+        "grid_spacing": 0.004
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_06_order_2_finite_difference_viscosity",
+    "description": "Use a second-order accurate finite difference scheme with a viscosity solution approach on a uniform Cartesian grid. The obstacle is represented by masking grid points inside the disk. Dirichlet seed is fixed at the nearest grid node to (0.1,0.1). State-constraint boundaries are enforced by disallowing updates inside the obstacle and outside the domain.",
+    "literature_reference": "Crandall, M.G., & Lions, P.-L. (1984). Two Approximations of Solutions of Hamilton-Jacobi Equations.",
+    "spatial_discretization": {
+      "scheme": "Finite difference, second-order upwind",
+      "Nx": 180,
+      "Ny": 180,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_spacing": 0.0055,
+        "obstacle_mask": "exclude points inside disk B((0.5,0.5),0.15)"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_07_fast_iterative_upwind",
+    "description": "Implement a fast iterative method using first-order upwind finite differences on a uniform Cartesian grid. The obstacle is handled by masking grid points inside the disk. Dirichlet seed is set at the nearest grid node to (0.1,0.1). State-constraint boundaries are enforced by preventing updates inside the obstacle and outside the domain.",
+    "literature_reference": "Qian, J., & Zhao, H. (2011). Fast Iterative Method for Eikonal Equations.",
+    "spatial_discretization": {
+      "scheme": "Finite difference, first-order upwind",
+      "Nx": 220,
+      "Ny": 220,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "grid_spacing": 0.0045,
+        "obstacle_mask": "exclude points inside disk B((0.5,0.5),0.15)"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {
+        "iteration_tolerance": 1e-06,
+        "max_iterations": 1000
+      }
+    }
+  },
+  {
+    "plan_id": "plan_08_monotone_hamilton_jacobi_finite_volume",
+    "description": "Use a monotone finite volume scheme on a structured grid with first-order upwind fluxes to solve the static Eikonal equation. The obstacle is represented by removing cells inside the disk. Dirichlet seed is imposed at the cell containing (0.1,0.1). State-constraint boundaries are enforced by flux boundary conditions.",
+    "literature_reference": "Osher, S., & Fedkiw, R. (2003). Level Set Methods and Dynamic Implicit Surfaces.",
+    "spatial_discretization": {
+      "scheme": "Finite volume, first-order upwind",
+      "Nx": 160,
+      "Ny": 160,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "grid_spacing": 0.00625,
+        "obstacle_mask": "exclude cells inside disk B((0.5,0.5),0.15)"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_09_hybrid_fast_marching_finite_element",
+    "description": "Combine Fast Marching Method on a coarse Cartesian grid with a finite element refinement near the obstacle boundary. Use linear finite elements on an unstructured mesh refined around the obstacle boundary to capture curvature effects. Dirichlet seed is set at the nearest node to (0.1,0.1). State-constraint boundaries enforced by mesh conformity and masking.",
+    "literature_reference": "Sethian, J.A., & Vladimirsky, A. (2003). Ordered Upwind Methods for Static Hamilton-Jacobi Equations.",
+    "spatial_discretization": {
+      "scheme": "Hybrid: Fast Marching on coarse grid + Finite Element refinement",
+      "Nx": 100,
+      "Ny": 100,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "refinement_zone": "around obstacle boundary",
+        "mesh_type": "unstructured triangular near obstacle"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_10_fast_marching_3d_embedded_obstacle",
+    "description": "Embed the 2D domain in a thin 3D Cartesian grid (with Nz=3) to use a 3D Fast Marching Method implementation that handles complex obstacles via level set embedding. The obstacle is represented by a level set function in 3D. Dirichlet seed is fixed at the nearest grid node to (0.1,0.1,0). State-constraint boundaries are enforced by masking the obstacle and domain boundaries.",
+    "literature_reference": "Sethian, J.A. (1999). Level Set Methods and Fast Marching Methods.",
+    "spatial_discretization": {
+      "scheme": "3D Cartesian grid with first-order upwind finite differences",
+      "Nx": 150,
+      "Ny": 150,
+      "Nz": 3,
+      "order": 1,
+      "extra_parameters": {
+        "grid_spacing": 0.0067,
+        "level_set_representation": "3D signed distance for obstacle extrusion"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  }
+]

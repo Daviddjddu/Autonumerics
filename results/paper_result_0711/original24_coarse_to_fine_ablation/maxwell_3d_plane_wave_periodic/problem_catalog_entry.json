@@ -1,0 +1,53 @@
+{
+  "id": "maxwell_3d_plane_wave_periodic",
+  "family": "maxwell",
+  "dimension": 3,
+  "order": 1,
+  "time_dependent": true,
+  "linear": true,
+  "stiff": false,
+  "parameters": {
+    "c": 1.0
+  },
+  "domain": {
+    "x": [
+      0.0,
+      "2*pi"
+    ],
+    "y": [
+      0.0,
+      "2*pi"
+    ],
+    "z": [
+      0.0,
+      "2*pi"
+    ]
+  },
+  "t_span": [
+    0.0,
+    1.0
+  ],
+  "boundary_conditions": {
+    "type": "periodic"
+  },
+  "analytic_solution": {
+    "fields": {
+      "E": [
+        "0",
+        "sin(x - c*t)",
+        "0"
+      ],
+      "B": [
+        "0",
+        "0",
+        "sin(x - c*t)"
+      ]
+    },
+    "space_variables": [
+      "x",
+      "y",
+      "z"
+    ]
+  },
+  "description": "Solve the 3D source-free Maxwell system on [0,2π]^3, t∈[0,1], with periodic BCs:\nE_t = curl B,  B_t = −curl E, with div E = div B = 0 and wave speed c=1.\nUse the plane-wave exact solution (depending only on x):\nE(x,y,z,t)=(0, sin(x−c t), 0),  B(x,y,z,t)=(0, 0, sin(x−c t)),\nso the initial condition at t=0 is E(x,y,z,0)=(0,sin x,0), B(x,y,z,0)=(0,0,sin x)."
+}

@@ -1,0 +1,256 @@
+[
+  {
+    "plan_id": "plan_01_fd_euler",
+    "description": "Use a second-order central finite difference scheme for spatial discretization with 128x128 grid points and explicit forward Euler time stepping with a small time step to ensure stability. Suitable for periodic boundary conditions and simple implementation.",
+    "literature_reference": "Murray, J.D. Mathematical Biology II: Spatial Models and Biomedical Applications, 2003.",
+    "spatial_discretization": {
+      "scheme": "finite_difference_central",
+      "Nx": 128,
+      "Ny": 128,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "forward_euler",
+      "dt": 0.1,
+      "Nt": 40000,
+      "t_final": 4000.0,
+      "explicit_or_implicit": "explicit",
+      "order": 1,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_02_fd_crank_nicolson",
+    "description": "Apply second-order central finite differences in space with 100x100 grid and Crank-Nicolson implicit time stepping for better stability and accuracy over long time integration.",
+    "literature_reference": "Hundsdorfer, W., & Verwer, J.G. Numerical Solution of Time-Dependent Advection-Diffusion-Reaction Equations, 2003.",
+    "spatial_discretization": {
+      "scheme": "finite_difference_central",
+      "Nx": 100,
+      "Ny": 100,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "crank_nicolson",
+      "dt": 1.0,
+      "Nt": 4000,
+      "t_final": 4000.0,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "nonlinear_solver": "Newton-Raphson"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_03_spectral_euler",
+    "description": "Use Fourier spectral method for spatial discretization with 128x128 modes exploiting periodic boundary conditions, combined with explicit forward Euler time stepping with small dt for stability.",
+    "literature_reference": "Trefethen, L.N. Spectral Methods in MATLAB, 2000.",
+    "spatial_discretization": {
+      "scheme": "fourier_spectral",
+      "Nx": 128,
+      "Ny": 128,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "forward_euler",
+      "dt": 0.05,
+      "Nt": 80000,
+      "t_final": 4000.0,
+      "explicit_or_implicit": "explicit",
+      "order": 1,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_04_spectral_etdrk4",
+    "description": "Fourier spectral spatial discretization with 128x128 modes and exponential time differencing Runge-Kutta 4th order (ETDRK4) for efficient and stable integration of stiff reaction-diffusion system.",
+    "literature_reference": "Cox, S.M., & Matthews, P.C. Exponential time differencing for stiff systems, J. Comput. Phys., 2002.",
+    "spatial_discretization": {
+      "scheme": "fourier_spectral",
+      "Nx": 128,
+      "Ny": 128,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "ETDRK4",
+      "dt": 1.0,
+      "Nt": 4000,
+      "t_final": 4000.0,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_05_fem_implicit_euler",
+    "description": "Use continuous Galerkin finite element method with linear elements on a uniform triangular mesh of approximately 10000 elements, combined with implicit backward Euler time stepping for unconditional stability.",
+    "literature_reference": "Quarteroni, A., Sacco, R., & Saleri, F. Numerical Mathematics, 2007.",
+    "spatial_discretization": {
+      "scheme": "finite_element_linear",
+      "Nx": 100,
+      "Ny": 100,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "mesh_type": "triangular",
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "backward_euler",
+      "dt": 5.0,
+      "Nt": 800,
+      "t_final": 4000.0,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {
+        "nonlinear_solver": "Newton"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_06_fem_crank_nicolson",
+    "description": "Finite element method with quadratic elements on a structured mesh with 50x50 nodes, combined with Crank-Nicolson time stepping for second-order accuracy in time and space.",
+    "literature_reference": "Thomee, V. Galerkin Finite Element Methods for Parabolic Problems, 2006.",
+    "spatial_discretization": {
+      "scheme": "finite_element_quadratic",
+      "Nx": 50,
+      "Ny": 50,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "mesh_type": "structured",
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "crank_nicolson",
+      "dt": 2.0,
+      "Nt": 2000,
+      "t_final": 4000.0,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "nonlinear_solver": "Newton"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_07_fdm_splitting_adams_bashforth",
+    "description": "Use second-order finite difference spatial discretization on 150x150 grid with operator splitting: implicit diffusion solved by Crank-Nicolson and explicit reaction with Adams-Bashforth 2nd order for time stepping.",
+    "literature_reference": "Hundsdorfer, W., & Verwer, J.G. Numerical Solution of Time-Dependent Advection-Diffusion-Reaction Equations, 2003.",
+    "spatial_discretization": {
+      "scheme": "finite_difference_central",
+      "Nx": 150,
+      "Ny": 150,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "operator_splitting_cn_ab2",
+      "dt": 0.5,
+      "Nt": 8000,
+      "t_final": 4000.0,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 2,
+      "extra_parameters": {
+        "splitting": "diffusion implicit, reaction explicit"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_08_pseudo_spectral_rk4",
+    "description": "Pseudo-spectral method with 256x256 Fourier modes for high spatial accuracy and classical explicit Runge-Kutta 4th order time stepping with moderate time step for stability.",
+    "literature_reference": "Canuto, C., Hussaini, M.Y., Quarteroni, A., & Zang, T.A. Spectral Methods: Fundamentals in Single Domains, 2006.",
+    "spatial_discretization": {
+      "scheme": "pseudo_spectral_fourier",
+      "Nx": 256,
+      "Ny": 256,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "runge_kutta_4",
+      "dt": 0.2,
+      "Nt": 20000,
+      "t_final": 4000.0,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_09_fdm_implicit_runge_kutta",
+    "description": "Second-order finite difference spatial discretization on 80x80 grid with implicit two-stage Gauss-Legendre Runge-Kutta method for stiff time integration and high accuracy.",
+    "literature_reference": "Hairer, E., & Wanner, G. Solving Ordinary Differential Equations II: Stiff and Differential-Algebraic Problems, 1996.",
+    "spatial_discretization": {
+      "scheme": "finite_difference_central",
+      "Nx": 80,
+      "Ny": 80,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "implicit_runge_kutta_gauss_legendre",
+      "dt": 2.0,
+      "Nt": 2000,
+      "t_final": 4000.0,
+      "explicit_or_implicit": "implicit",
+      "order": 4,
+      "extra_parameters": {
+        "nonlinear_solver": "Newton"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_10_fdm_adams_moulton",
+    "description": "Use second-order finite difference spatial discretization on 120x120 grid with implicit Adams-Moulton 2nd order time stepping for stable and accurate long-time integration.",
+    "literature_reference": "Ascher, U.M., & Petzold, L.R. Computer Methods for Ordinary Differential Equations and Differential-Algebraic Equations, 1998.",
+    "spatial_discretization": {
+      "scheme": "finite_difference_central",
+      "Nx": 120,
+      "Ny": 120,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "adams_moulton_2",
+      "dt": 1.0,
+      "Nt": 4000,
+      "t_final": 4000.0,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "nonlinear_solver": "Newton"
+      }
+    }
+  }
+]

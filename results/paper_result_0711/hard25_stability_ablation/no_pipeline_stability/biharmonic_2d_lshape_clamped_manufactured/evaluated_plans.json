@@ -1,0 +1,296 @@
+[
+  {
+    "plan_id": "plan_02_fem_argyris",
+    "plan": {
+      "plan_id": "plan_02_fem_argyris",
+      "description": "Apply the Argyris finite element method, a classical C1-conforming element of degree 5, on a triangular mesh of the L-shaped domain. This method directly approximates the biharmonic operator with strong enforcement of clamped boundary conditions.",
+      "literature_reference": "Argyris, J. H., Fried, I., & Scharpf, D. W. (1968). The TUBA family of plate elements for the matrix displacement method. The Aeronautical Journal.",
+      "spatial_discretization": {
+        "scheme": "Finite Element Method (Argyris element, degree 5)",
+        "Nx": 60,
+        "Ny": null,
+        "Nz": null,
+        "order": 5,
+        "extra_parameters": {
+          "mesh_type": "unstructured triangular mesh",
+          "C1_conforming": true
+        }
+      },
+      "time_stepping": {
+        "method": null,
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": null,
+        "order": null,
+        "extra_parameters": {}
+      },
+      "_llm_score": 91,
+      "_llm_score_rationale": "Argyris elements are classical and optimal for biharmonic problems due to true C1 continuity, yielding high accuracy and strong enforcement of clamped BCs. Implementation is challenging but well-established for this PDE."
+    },
+    "metrics": {
+      "runtime_s": 19.279895067214966,
+      "l2_error": 2.2128180127618116,
+      "max_error": 0.04247223838290058,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study_hard25/stability_formulator_retest/ablation_2026-07-10_13-08-01/no_pipeline_stability/run_biharmonic_2d_lshape_clamped_manufactured_2026-07-10_13-15-51/code/plan_plan_02_fem_argyris/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 19.422264099121094
+  },
+  {
+    "plan_id": "plan_06_isogeometric_analysis",
+    "plan": {
+      "plan_id": "plan_06_isogeometric_analysis",
+      "description": "Apply isogeometric analysis (IGA) using B-spline basis functions of degree 3 with C2 continuity on a NURBS parametrization of the L-shaped domain. This approach naturally enforces the required smoothness for the biharmonic operator and clamped boundary conditions.",
+      "literature_reference": "Cottrell, J. A., Hughes, T. J. R., & Bazilevs, Y. (2009). Isogeometric Analysis: Toward Integration of CAD and FEA. Wiley.",
+      "spatial_discretization": {
+        "scheme": "Isogeometric Analysis (B-splines, degree 3)",
+        "Nx": 30,
+        "Ny": 30,
+        "Nz": null,
+        "order": 3,
+        "extra_parameters": {
+          "continuity": "C2",
+          "domain_representation": "NURBS L-shaped domain"
+        }
+      },
+      "time_stepping": {
+        "method": null,
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": null,
+        "order": null,
+        "extra_parameters": {}
+      },
+      "_llm_score": 88,
+      "_llm_score_rationale": "IGA with B-splines provides natural C2 continuity and excellent accuracy for biharmonic problems, especially with complex geometries. Implementation is advanced but increasingly supported in modern PDE software."
+    },
+    "metrics": {
+      "runtime_s": 21.19698166847229,
+      "l2_error": 0.5850747871641147,
+      "max_error": 0.021916743333227896,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study_hard25/stability_formulator_retest/ablation_2026-07-10_13-08-01/no_pipeline_stability/run_biharmonic_2d_lshape_clamped_manufactured_2026-07-10_13-15-51/code/plan_plan_06_isogeometric_analysis/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 21.312017917633057
+  },
+  {
+    "plan_id": "plan_03_fem_mixed_formulation",
+    "plan": {
+      "plan_id": "plan_03_fem_mixed_formulation",
+      "description": "Use a mixed finite element formulation splitting the biharmonic equation into two coupled Poisson equations. Employ standard Lagrange elements of degree 2 for both variables on an unstructured triangular mesh conforming to the L-shaped domain.",
+      "literature_reference": "Boffi, D., Brezzi, F., & Fortin, M. (2013). Mixed Finite Element Methods and Applications. Springer.",
+      "spatial_discretization": {
+        "scheme": "Mixed Finite Element Method (Lagrange elements, degree 2)",
+        "Nx": 80,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "mesh_type": "unstructured triangular mesh",
+          "variables": [
+            "u",
+            "w = Delta u"
+          ]
+        }
+      },
+      "time_stepping": {
+        "method": null,
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": null,
+        "order": null,
+        "extra_parameters": {}
+      },
+      "_llm_score": 85,
+      "_llm_score_rationale": "Mixed FEM with standard Lagrange elements is practical and widely used for biharmonic problems, offering good accuracy and easier implementation than C1 elements. Slightly less accurate than Argyris but more accessible."
+    },
+    "error": "plan run exceeded 120 seconds",
+    "plan_timed_out": true,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 120.0,
+    "coarse_precheck_attempted": false,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": false,
+    "dense_evaluation_passed": false,
+    "last_failed_phase": "plan_timeout",
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 0
+  },
+  {
+    "plan_id": "plan_01_fem_lagrange_quad4",
+    "plan": {
+      "plan_id": "plan_01_fem_lagrange_quad4",
+      "description": "Use a conforming finite element method with Lagrange elements of degree 4 on a mesh fitted to the L-shaped domain. This high-order FEM approach enforces clamped boundary conditions strongly and is suitable for biharmonic problems requiring C1 continuity approximated by mixed formulations or penalty methods.",
+      "literature_reference": "Brenner, S. C., & Scott, L. R. (2008). The Mathematical Theory of Finite Element Methods. Springer.",
+      "spatial_discretization": {
+        "scheme": "Finite Element Method (Lagrange elements, degree 4)",
+        "Nx": 100,
+        "Ny": null,
+        "Nz": null,
+        "order": 4,
+        "extra_parameters": {
+          "mesh_type": "unstructured triangular mesh fitted to L-shaped domain",
+          "mixed_formulation": true,
+          "penalty_parameter": 1000000.0
+        }
+      },
+      "time_stepping": {
+        "method": null,
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": null,
+        "order": null,
+        "extra_parameters": {}
+      },
+      "_llm_score": 82,
+      "_llm_score_rationale": "High-order FEM with Lagrange elements and mixed/penalty approach is accurate and flexible for complex domains, but C1 continuity is only approximated, and implementation is moderately complex. Computational cost is reasonable for degree 4."
+    },
+    "metrics": {
+      "runtime_s": 29.815190076828003,
+      "l2_error": 0.5903691164434708,
+      "max_error": 0.021743271935999998,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study_hard25/stability_formulator_retest/ablation_2026-07-10_13-08-01/no_pipeline_stability/run_biharmonic_2d_lshape_clamped_manufactured_2026-07-10_13-15-51/code/plan_plan_01_fem_lagrange_quad4/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 2,
+    "total_dense_attempts": 1,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 29.92610192298889
+  },
+  {
+    "plan_id": "plan_10_virtual_element_method",
+    "plan": {
+      "plan_id": "plan_10_virtual_element_method",
+      "description": "Apply the virtual element method (VEM) of order 3 on a polygonal mesh of the L-shaped domain. VEM can handle complex geometries and enforce clamped boundary conditions for biharmonic problems without explicit basis functions.",
+      "literature_reference": "Beirão da Veiga, L., Brezzi, F., Cangiani, A., Manzini, G., Marini, L. D., & Russo, A. (2013). Basic principles of virtual element methods. Mathematical Models and Methods in Applied Sciences.",
+      "spatial_discretization": {
+        "scheme": "Virtual Element Method (order 3)",
+        "Nx": 80,
+        "Ny": null,
+        "Nz": null,
+        "order": 3,
+        "extra_parameters": {
+          "mesh_type": "polygonal mesh conforming to L-shaped domain"
+        }
+      },
+      "time_stepping": {
+        "method": null,
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": null,
+        "order": null,
+        "extra_parameters": {}
+      },
+      "_llm_score": 80,
+      "_llm_score_rationale": "VEM is well-suited for polygonal meshes and complex domains, and can handle biharmonic problems without explicit basis functions. Accuracy is good, and implementation is increasingly supported, though less mature than FEM."
+    },
+    "metrics": {
+      "runtime_s": 18.78802990913391,
+      "l2_error": 0.9999578556246916,
+      "max_error": 0.0219243824052526,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study_hard25/stability_formulator_retest/ablation_2026-07-10_13-08-01/no_pipeline_stability/run_biharmonic_2d_lshape_clamped_manufactured_2026-07-10_13-15-51/code/plan_plan_10_virtual_element_method/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 18.89680290222168
+  }
+]

@@ -1,0 +1,266 @@
+[
+  {
+    "plan_id": "plan_fd_biharmonic_2d_loworder",
+    "description": "Low-order finite difference discretization on a uniform grid with direct biharmonic operator approximation and clamped BC enforcement",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 50,
+      "Ny": 50,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_type": "uniform",
+        "domain_shape": "L-shaped domain with cutout handled by masking or ghost points"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_fem_biharmonic_2d_highorder",
+    "description": "High-order conforming finite element method using Argyris elements for biharmonic equation on L-shaped domain with clamped boundary conditions",
+    "literature_reference": "Brenner & Scott (2008), The Mathematical Theory of Finite Element Methods",
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 200,
+      "Ny": 200,
+      "Nz": null,
+      "order": 5,
+      "extra_parameters": {
+        "element_type": "Argyris",
+        "mesh_type": "unstructured triangular mesh conforming to L-shaped domain"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_fem_mixed_formulation",
+    "description": "Mixed finite element method splitting biharmonic into two Poisson problems with continuous Lagrange elements on unstructured mesh",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 150,
+      "Ny": 150,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "formulation": "mixed",
+        "mesh_type": "unstructured triangular mesh",
+        "element_type": "continuous Lagrange"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_fvm_biharmonic_2d",
+    "description": "Finite volume discretization using cell-centered scheme with second-order accurate stencil for biharmonic operator on Cartesian grid with cutout",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 80,
+      "Ny": 80,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_type": "Cartesian",
+        "domain_shape": "L-shaped domain handled by masking cells",
+        "boundary_condition_implementation": "ghost cells enforcing clamped BC"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_spectral_fem_biharmonic",
+    "description": "Spectral element method combining high-order polynomial basis on quadrilateral elements conforming to L-shaped domain with clamped BC",
+    "literature_reference": "Trefethen (2000), Spectral Methods in MATLAB",
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 64,
+      "Ny": 64,
+      "Nz": null,
+      "order": 8,
+      "extra_parameters": {
+        "element_type": "spectral element",
+        "mesh_type": "quadrilateral mesh conforming to L-shaped domain"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_fem_imex_linearized",
+    "description": "Semi-implicit FEM solver using IMEX time stepping for linearized biharmonic problem as steady-state limit approach",
+    "literature_reference": "Ascher, Ruuth, and Wetton (1995), IMEX time stepping",
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 100,
+      "Ny": 100,
+      "Nz": null,
+      "order": 3,
+      "extra_parameters": {
+        "element_type": "continuous Lagrange",
+        "mesh_type": "unstructured triangular mesh"
+      }
+    },
+    "time_stepping": {
+      "method": "IMEX",
+      "dt": 0.01,
+      "Nt": 1000,
+      "t_final": 10.0,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 2,
+      "extra_parameters": {
+        "stiff_part": "biharmonic operator implicit",
+        "nonstiff_part": "forcing explicit",
+        "steady_state_approach": true
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fem_semi_implicit_splitting",
+    "description": "Semi-implicit splitting method for biharmonic using two Poisson solves per iteration with backward Euler time stepping",
+    "literature_reference": "Hundsdorfer and Verwer (2003), semi-implicit splitting methods",
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 120,
+      "Ny": 120,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "element_type": "continuous Lagrange",
+        "mesh_type": "unstructured triangular mesh"
+      }
+    },
+    "time_stepping": {
+      "method": "Backward Euler",
+      "dt": 0.005,
+      "Nt": 2000,
+      "t_final": 10.0,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {
+        "splitting": "biharmonic split into two Poisson solves",
+        "steady_state_approach": true
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fem_multigrid_solver",
+    "description": "High-resolution FEM with multigrid solver for efficient biharmonic solution on L-shaped domain with clamped BC",
+    "literature_reference": "Brenner & Scott (2008), multigrid methods for elliptic PDEs",
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 256,
+      "Ny": 256,
+      "Nz": null,
+      "order": 3,
+      "extra_parameters": {
+        "element_type": "continuous Lagrange",
+        "mesh_type": "unstructured triangular mesh",
+        "solver": "geometric multigrid"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_fd_compact_scheme",
+    "description": "Compact finite difference scheme of fourth order for biharmonic operator on structured grid with ghost points for clamped BC",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 100,
+      "Ny": 100,
+      "Nz": null,
+      "order": 4,
+      "extra_parameters": {
+        "grid_type": "uniform",
+        "boundary_condition_implementation": "ghost points for clamped BC",
+        "domain_shape": "L-shaped domain handled by masking"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_fem_discontinuous_galerkin",
+    "description": "Discontinuous Galerkin FEM with interior penalty for biharmonic equation on L-shaped domain enforcing clamped BC weakly",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 80,
+      "Ny": 80,
+      "Nz": null,
+      "order": 3,
+      "extra_parameters": {
+        "element_type": "discontinuous Galerkin",
+        "mesh_type": "unstructured triangular mesh",
+        "penalty_parameters": {
+          "interior_penalty": 10.0
+        }
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  }
+]

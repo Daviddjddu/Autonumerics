@@ -1,0 +1,304 @@
+[
+  {
+    "plan_id": "plan_fd_crank_nicolson_mediumres",
+    "metrics": {
+      "runtime_s": 24.917718172073364,
+      "l2_error": 6.736798486950268e-05,
+      "max_error": 5.524346116547729e-05,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 2,
+      "restarts_used": 0,
+      "restart_round": 1
+    },
+    "plan": {
+      "plan_id": "plan_fd_crank_nicolson_mediumres",
+      "description": "Medium-resolution finite difference with Crank-Nicolson time stepping for second-order accuracy in time.",
+      "literature_reference": "Strikwerda (2004), Crank-Nicolson time discretization.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 50,
+        "Ny": 50,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "grid_type": "uniform",
+          "boundary_conditions": "homogeneous_dirichlet"
+        }
+      },
+      "time_stepping": {
+        "method": "crank_nicolson",
+        "dt": 0.002,
+        "Nt": 50,
+        "t_final": 0.1,
+        "explicit_or_implicit": "implicit",
+        "order": 2,
+        "extra_parameters": {}
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_crank_nicolson_mediumres",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Crank-Nicolson with medium resolution provides second-order accuracy in time and space, is unconditionally stable, and is efficient for this problem. No major weaknesses."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_heat_2d_dirichlet_sin_sin_2026-07-08_21-48-51/code/plan_plan_fd_crank_nicolson_mediumres/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_heat_2d_dirichlet_sin_sin_2026-07-08_21-48-51/code/plan_plan_fd_crank_nicolson_mediumres/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_heat_2d_dirichlet_sin_sin_2026-07-08_21-48-51/code/plan_plan_fd_crank_nicolson_mediumres/saved_solver_Dense_R1_run.py"
+    }
+  },
+  {
+    "plan_id": "plan_fd_adi_highres",
+    "metrics": {
+      "runtime_s": 34.847519874572754,
+      "l2_error": 1.616357684014404e-05,
+      "max_error": 1.3264834606507847e-05,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 2,
+      "restarts_used": 0,
+      "restart_round": 1
+    },
+    "plan": {
+      "plan_id": "plan_fd_adi_highres",
+      "description": "High-resolution finite difference with Alternating Direction Implicit (ADI) method for efficient implicit time stepping.",
+      "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 100,
+        "Ny": 100,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "grid_type": "uniform",
+          "boundary_conditions": "homogeneous_dirichlet"
+        }
+      },
+      "time_stepping": {
+        "method": "adi",
+        "dt": 0.005,
+        "Nt": 20,
+        "t_final": 0.1,
+        "explicit_or_implicit": "implicit",
+        "order": 2,
+        "extra_parameters": {
+          "adi_variant": "Peaceman-Rachford"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_adi_highres",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "ADI is a reasonable multidimensional diffusion strategy.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "ADI is highly efficient and stable for multidimensional diffusion, and the high spatial resolution ensures excellent accuracy. Well-suited for this PDE."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_heat_2d_dirichlet_sin_sin_2026-07-08_21-48-51/code/plan_plan_fd_adi_highres/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_heat_2d_dirichlet_sin_sin_2026-07-08_21-48-51/code/plan_plan_fd_adi_highres/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_heat_2d_dirichlet_sin_sin_2026-07-08_21-48-51/code/plan_plan_fd_adi_highres/saved_solver_Dense_R1_run.py"
+    }
+  },
+  {
+    "plan_id": "plan_fem_crank_nicolson_highres",
+    "metrics": {
+      "runtime_s": 41.82146406173706,
+      "l2_error": 2.59364475966586e-05,
+      "max_error": 2.1282002340861084e-05,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 3,
+      "restarts_used": 0,
+      "restart_round": 1
+    },
+    "plan": {
+      "plan_id": "plan_fem_crank_nicolson_highres",
+      "description": "High-resolution finite element method with Crank-Nicolson time stepping for improved temporal accuracy.",
+      "literature_reference": "Brenner & Scott (2008); Strikwerda (2004).",
+      "spatial_discretization": {
+        "scheme": "fem",
+        "Nx": 80,
+        "Ny": 80,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "element_type": "Lagrange P2",
+          "mesh_type": "structured",
+          "boundary_conditions": "homogeneous_dirichlet"
+        }
+      },
+      "time_stepping": {
+        "method": "crank_nicolson",
+        "dt": 0.00125,
+        "Nt": 80,
+        "t_final": 0.1,
+        "explicit_or_implicit": "implicit",
+        "order": 2,
+        "extra_parameters": {}
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fem_crank_nicolson_highres",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "High-resolution FEM with Crank-Nicolson offers excellent accuracy, stability, and flexibility for the 2D heat equation. No significant drawbacks."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_heat_2d_dirichlet_sin_sin_2026-07-08_21-48-51/code/plan_plan_fem_crank_nicolson_highres/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_heat_2d_dirichlet_sin_sin_2026-07-08_21-48-51/code/plan_plan_fem_crank_nicolson_highres/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_heat_2d_dirichlet_sin_sin_2026-07-08_21-48-51/code/plan_plan_fem_crank_nicolson_highres/saved_solver_Dense_R1_run.py"
+    }
+  },
+  {
+    "plan_id": "plan_finite_volume_crank_nicolson_highres",
+    "metrics": {
+      "runtime_s": 11.513710021972656,
+      "l2_error": 4.722437888609044e-05,
+      "max_error": 3.8737544415190506e-05,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 2,
+      "restarts_used": 0,
+      "restart_round": 1
+    },
+    "plan": {
+      "plan_id": "plan_finite_volume_crank_nicolson_highres",
+      "description": "High-resolution finite volume with Crank-Nicolson time stepping for second-order accuracy.",
+      "literature_reference": "LeVeque (2002); Strikwerda (2004).",
+      "spatial_discretization": {
+        "scheme": "finite_volume",
+        "Nx": 60,
+        "Ny": 60,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "grid_type": "uniform",
+          "boundary_conditions": "homogeneous_dirichlet",
+          "flux_type": "central_diffusion_flux"
+        }
+      },
+      "time_stepping": {
+        "method": "crank_nicolson",
+        "dt": 0.00167,
+        "Nt": 60,
+        "t_final": 0.1,
+        "explicit_or_implicit": "implicit",
+        "order": 2,
+        "extra_parameters": {}
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_finite_volume_crank_nicolson_highres",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "High-resolution finite volume with Crank-Nicolson is accurate, stable, and efficient for this diffusion-dominated PDE. No major weaknesses."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_heat_2d_dirichlet_sin_sin_2026-07-08_21-48-51/code/plan_plan_finite_volume_crank_nicolson_highres/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_heat_2d_dirichlet_sin_sin_2026-07-08_21-48-51/code/plan_plan_finite_volume_crank_nicolson_highres/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_heat_2d_dirichlet_sin_sin_2026-07-08_21-48-51/code/plan_plan_finite_volume_crank_nicolson_highres/saved_solver_Dense_R1_run.py"
+    }
+  },
+  {
+    "plan_id": "plan_fd_imex_semi_implicit_mediumres",
+    "metrics": {
+      "runtime_s": 25.702723026275635,
+      "l2_error": 0.0004560598269897286,
+      "max_error": 0.0003739806584718286,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 2,
+      "restarts_used": 0,
+      "restart_round": 1
+    },
+    "plan": {
+      "plan_id": "plan_fd_imex_semi_implicit_mediumres",
+      "description": "Medium-resolution finite difference with IMEX scheme: implicit diffusion, explicit initial condition handling.",
+      "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 50,
+        "Ny": 50,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "grid_type": "uniform",
+          "boundary_conditions": "homogeneous_dirichlet"
+        }
+      },
+      "time_stepping": {
+        "method": "imex",
+        "dt": 0.002,
+        "Nt": 50,
+        "t_final": 0.1,
+        "explicit_or_implicit": "semi-implicit",
+        "order": 2,
+        "extra_parameters": {
+          "implicit_part": "diffusion",
+          "explicit_part": "initial_condition_handling"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_imex_semi_implicit_mediumres",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "IMEX with implicit diffusion is stable and efficient for this problem, and the medium resolution is sufficient. Well-matched to the PDE structure."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_heat_2d_dirichlet_sin_sin_2026-07-08_21-48-51/code/plan_plan_fd_imex_semi_implicit_mediumres/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_heat_2d_dirichlet_sin_sin_2026-07-08_21-48-51/code/plan_plan_fd_imex_semi_implicit_mediumres/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_heat_2d_dirichlet_sin_sin_2026-07-08_21-48-51/code/plan_plan_fd_imex_semi_implicit_mediumres/saved_solver_Dense_R1_run.py"
+    }
+  }
+]

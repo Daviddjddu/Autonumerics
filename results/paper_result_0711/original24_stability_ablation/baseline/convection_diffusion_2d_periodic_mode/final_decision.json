@@ -1,0 +1,26 @@
+{
+  "best_plan_id": "plan_spectral_cn_128x128",
+  "reasoning": "All plans use appropriate discretizations and time-stepping for the 2D convection-diffusion equation with periodic boundary conditions. No plan violates stability or boundary condition requirements. The analytic solution is available, so L2 error is the primary metric. 'plan_spectral_cn_128x128' achieves the lowest L2 error (0.000103), which is orders of magnitude better than all others, and also has the lowest max error. Its runtime (14.09s) is the fastest among all plans. 'plan_fd_semi_implicit_64x64' is much slower (113.86s) and less accurate (L2 error 0.0105). 'plan_fd_cn_100x100' and 'plan_fem_cn_50x50' are less accurate and slower or comparable in runtime. 'plan_adi_cn_128x128' is numerically unstable (L2 error ~1e105) and is discarded. Thus, 'plan_spectral_cn_128x128' is the clear best choice, with all other valid plans ranked by increasing L2 error.",
+  "ranking": [
+    {
+      "plan_id": "plan_spectral_cn_128x128",
+      "rank": 1
+    },
+    {
+      "plan_id": "plan_fd_semi_implicit_64x64",
+      "rank": 2
+    },
+    {
+      "plan_id": "plan_fem_cn_50x50",
+      "rank": 3
+    },
+    {
+      "plan_id": "plan_fd_cn_100x100",
+      "rank": 4
+    },
+    {
+      "plan_id": "plan_adi_cn_128x128",
+      "rank": 5
+    }
+  ]
+}

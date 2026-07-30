@@ -1,0 +1,266 @@
+[
+  {
+    "plan_id": "plan_fem_p2_mesh_adapt",
+    "description": "Use quadratic (P2) conforming finite element method on an unstructured mesh adapted to the unit disk geometry.",
+    "literature_reference": "Brenner & Scott (2008), conforming Galerkin finite elements.",
+    "spatial_discretization": {
+      "scheme": "finite_element_galerkin",
+      "Nx": 5000,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "mesh_type": "unstructured triangular",
+        "domain": "unit_disk",
+        "mesh_adaptivity": "geometry-conforming",
+        "basis_functions": "Lagrange P2"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_fem_p1_uniform_mesh",
+    "description": "Use linear (P1) conforming finite element method on a uniform triangular mesh approximating the unit disk.",
+    "literature_reference": "Brenner & Scott (2008), conforming Galerkin finite elements.",
+    "spatial_discretization": {
+      "scheme": "finite_element_galerkin",
+      "Nx": 2000,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "mesh_type": "uniform triangular",
+        "domain": "unit_disk",
+        "basis_functions": "Lagrange P1"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_fd_5pt_stencil_cartesian_masked",
+    "description": "Use second-order finite difference 5-point stencil on a Cartesian grid with points outside the unit disk masked out, enforcing Dirichlet boundary conditions on the disk boundary.",
+    "literature_reference": "Strikwerda (2004), finite-difference elliptic discretizations.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 101,
+      "Ny": 101,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "stencil": "5-point Laplacian",
+        "domain": "unit_disk embedded in square [-1,1]^2",
+        "boundary_condition_enforcement": "masking and Dirichlet on circle boundary"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_fd_9pt_stencil_cartesian_masked",
+    "description": "Use fourth-order finite difference 9-point stencil on a Cartesian grid with masking outside the unit disk and Dirichlet boundary conditions on the circular boundary.",
+    "literature_reference": "Strikwerda (2004), finite-difference elliptic discretizations.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 101,
+      "Ny": 101,
+      "Nz": null,
+      "order": 4,
+      "extra_parameters": {
+        "stencil": "9-point Laplacian",
+        "domain": "unit_disk embedded in square [-1,1]^2",
+        "boundary_condition_enforcement": "masking and Dirichlet on circle boundary"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_fem_p3_curvilinear_mesh",
+    "description": "Use cubic (P3) conforming finite element method on a curvilinear mesh fitted to the unit disk boundary for higher accuracy.",
+    "literature_reference": "Brenner & Scott (2008), conforming Galerkin finite elements.",
+    "spatial_discretization": {
+      "scheme": "finite_element_galerkin",
+      "Nx": 3000,
+      "Ny": null,
+      "Nz": null,
+      "order": 3,
+      "extra_parameters": {
+        "mesh_type": "curvilinear triangular",
+        "domain": "unit_disk",
+        "basis_functions": "Lagrange P3"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_fd_polar_coordinates_fdm",
+    "description": "Use second-order finite difference method in polar coordinates (r, theta) with radial and angular discretization adapted to the unit disk geometry and Dirichlet boundary at r=1.",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 100,
+      "Ny": 100,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "coordinate_system": "polar",
+        "radial_points": 100,
+        "angular_points": 100,
+        "boundary_condition": "Dirichlet at r=1"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_fem_mixed_order_p1p0",
+    "description": "Use mixed finite element method with P1 elements for u and P0 elements for flux variables on an unstructured mesh of the unit disk.",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_element_galerkin",
+      "Nx": 2500,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "mixed_method": true,
+        "flux_space_order": 0,
+        "domain": "unit_disk",
+        "mesh_type": "unstructured triangular"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_fem_discontinuous_galerkin_p1",
+    "description": "Use discontinuous Galerkin finite element method with linear (P1) polynomials on a triangular mesh fitted to the unit disk.",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_element_galerkin",
+      "Nx": 3000,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "method_variant": "discontinuous Galerkin",
+        "mesh_type": "unstructured triangular",
+        "domain": "unit_disk"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_fd_embedded_boundary_method",
+    "description": "Use finite difference method on a Cartesian grid with embedded boundary method to accurately impose Dirichlet conditions on the curved unit disk boundary.",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 101,
+      "Ny": 101,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "method": "embedded boundary",
+        "domain": "unit_disk embedded in square [-1,1]^2",
+        "boundary_condition_enforcement": "embedded boundary Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_fem_hp_adaptive",
+    "description": "Use hp-adaptive finite element method with variable polynomial order and mesh refinement near boundary layers on the unit disk.",
+    "literature_reference": "Brenner & Scott (2008), conforming Galerkin finite elements.",
+    "spatial_discretization": {
+      "scheme": "finite_element_galerkin",
+      "Nx": 4000,
+      "Ny": null,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "hp_adaptivity": true,
+        "mesh_type": "unstructured triangular",
+        "domain": "unit_disk",
+        "basis_functions": "variable order"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  }
+]

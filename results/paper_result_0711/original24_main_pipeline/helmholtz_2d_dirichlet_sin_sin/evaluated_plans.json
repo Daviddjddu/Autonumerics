@@ -1,0 +1,300 @@
+[
+  {
+    "plan_id": "plan_fd_2nd_order_uniform_50x50",
+    "metrics": {
+      "runtime_s": 19.56929612159729,
+      "l2_error": 0.0001511380822484727,
+      "max_error": 0.00015098281754977183,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 2,
+      "restarts_used": 0,
+      "restart_round": 1
+    },
+    "plan": {
+      "plan_id": "plan_fd_2nd_order_uniform_50x50",
+      "description": "Second-order central finite difference discretization on a 50x50 uniform grid with direct sparse solver for the linear Helmholtz equation.",
+      "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 50,
+        "Ny": 50,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "grid_type": "uniform",
+          "stencil": "5-point Laplacian"
+        }
+      },
+      "time_stepping": {
+        "method": null,
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": null,
+        "order": null,
+        "extra_parameters": {}
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_2nd_order_uniform_50x50",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Accepted by pre-execution evaluation with perfect scores in all categories; standard 2nd-order FD is robust, efficient, and suitable for this linear elliptic PDE."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_helmholtz_2d_dirichlet_sin_sin_2026-07-10_23-29-14/code/plan_plan_fd_2nd_order_uniform_50x50/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_helmholtz_2d_dirichlet_sin_sin_2026-07-10_23-29-14/code/plan_plan_fd_2nd_order_uniform_50x50/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_helmholtz_2d_dirichlet_sin_sin_2026-07-10_23-29-14/code/plan_plan_fd_2nd_order_uniform_50x50/saved_solver_Dense_R1_run.py"
+    }
+  },
+  {
+    "plan_id": "plan_fd_4th_order_uniform_50x50",
+    "metrics": {
+      "runtime_s": 27.25173020362854,
+      "l2_error": 1.0037283072414824,
+      "max_error": 1.0026972146573503,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 2,
+      "restarts_used": 0,
+      "restart_round": 1
+    },
+    "plan": {
+      "plan_id": "plan_fd_4th_order_uniform_50x50",
+      "description": "Fourth-order central finite difference discretization on a 50x50 uniform grid for improved spatial accuracy solving the Helmholtz equation.",
+      "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 50,
+        "Ny": 50,
+        "Nz": null,
+        "order": 4,
+        "extra_parameters": {
+          "grid_type": "uniform",
+          "stencil": "9-point Laplacian"
+        }
+      },
+      "time_stepping": {
+        "method": null,
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": null,
+        "order": null,
+        "extra_parameters": {}
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_4th_order_uniform_50x50",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Accepted by pre-execution evaluation with perfect scores; 4th-order FD offers higher accuracy at similar cost and is well-suited for smooth solutions on uniform grids."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_helmholtz_2d_dirichlet_sin_sin_2026-07-10_23-29-14/code/plan_plan_fd_4th_order_uniform_50x50/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_helmholtz_2d_dirichlet_sin_sin_2026-07-10_23-29-14/code/plan_plan_fd_4th_order_uniform_50x50/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_helmholtz_2d_dirichlet_sin_sin_2026-07-10_23-29-14/code/plan_plan_fd_4th_order_uniform_50x50/saved_solver_Dense_R1_run.py"
+    }
+  },
+  {
+    "plan_id": "plan_fem_linear_triangles_100x100",
+    "metrics": {
+      "runtime_s": 25.901670932769775,
+      "l2_error": 3.702465779745434e-05,
+      "max_error": 3.7015337626900013e-05,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 2,
+      "restarts_used": 0,
+      "restart_round": 1
+    },
+    "plan": {
+      "plan_id": "plan_fem_linear_triangles_100x100",
+      "description": "Linear Lagrange finite element method on a 100x100 structured triangular mesh with homogeneous Dirichlet boundary conditions.",
+      "literature_reference": "Brenner & Scott (2008), conforming Galerkin finite elements.",
+      "spatial_discretization": {
+        "scheme": "finite_element_galerkin",
+        "Nx": 100,
+        "Ny": 100,
+        "Nz": null,
+        "order": 1,
+        "extra_parameters": {
+          "element_type": "triangular",
+          "mesh_type": "structured",
+          "boundary_conditions": "homogeneous Dirichlet"
+        }
+      },
+      "time_stepping": {
+        "method": null,
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": null,
+        "order": null,
+        "extra_parameters": {}
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fem_linear_triangles_100x100",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Accepted by pre-execution evaluation with perfect scores; linear FEM on a fine mesh is robust, accurate, and efficient for the 2D Helmholtz equation with Dirichlet BCs."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_helmholtz_2d_dirichlet_sin_sin_2026-07-10_23-29-14/code/plan_plan_fem_linear_triangles_100x100/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_helmholtz_2d_dirichlet_sin_sin_2026-07-10_23-29-14/code/plan_plan_fem_linear_triangles_100x100/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_helmholtz_2d_dirichlet_sin_sin_2026-07-10_23-29-14/code/plan_plan_fem_linear_triangles_100x100/saved_solver_Dense_R1_run.py"
+    }
+  },
+  {
+    "plan_id": "plan_fem_quadratic_triangles_50x50",
+    "metrics": {
+      "runtime_s": 16.217753171920776,
+      "l2_error": 0.0001511380822484727,
+      "max_error": 0.00015098281754977183,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 2,
+      "restarts_used": 0,
+      "restart_round": 1
+    },
+    "plan": {
+      "plan_id": "plan_fem_quadratic_triangles_50x50",
+      "description": "Quadratic Lagrange finite element method on a 50x50 structured triangular mesh for higher spatial accuracy.",
+      "literature_reference": "Brenner & Scott (2008), conforming Galerkin finite elements.",
+      "spatial_discretization": {
+        "scheme": "finite_element_galerkin",
+        "Nx": 50,
+        "Ny": 50,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "element_type": "triangular",
+          "mesh_type": "structured",
+          "boundary_conditions": "homogeneous Dirichlet"
+        }
+      },
+      "time_stepping": {
+        "method": null,
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": null,
+        "order": null,
+        "extra_parameters": {}
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fem_quadratic_triangles_50x50",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Accepted by pre-execution evaluation with perfect scores; quadratic FEM provides higher accuracy per degree of freedom and is highly suitable for this problem."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_helmholtz_2d_dirichlet_sin_sin_2026-07-10_23-29-14/code/plan_plan_fem_quadratic_triangles_50x50/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_helmholtz_2d_dirichlet_sin_sin_2026-07-10_23-29-14/code/plan_plan_fem_quadratic_triangles_50x50/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_helmholtz_2d_dirichlet_sin_sin_2026-07-10_23-29-14/code/plan_plan_fem_quadratic_triangles_50x50/saved_solver_Dense_R1_run.py"
+    }
+  },
+  {
+    "plan_id": "plan_fem_higher_order_quadrilateral_32x32",
+    "metrics": {
+      "runtime_s": 16.147878170013428,
+      "l2_error": 0.00037761726785960755,
+      "max_error": 0.00037664855182006907,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 2,
+      "restarts_used": 0,
+      "restart_round": 1
+    },
+    "plan": {
+      "plan_id": "plan_fem_higher_order_quadrilateral_32x32",
+      "description": "Cubic (third-order) Lagrange finite element method on a 32x32 structured quadrilateral mesh for high accuracy solution of the Helmholtz equation.",
+      "literature_reference": "Brenner & Scott (2008), conforming Galerkin finite elements.",
+      "spatial_discretization": {
+        "scheme": "finite_element_galerkin",
+        "Nx": 32,
+        "Ny": 32,
+        "Nz": null,
+        "order": 3,
+        "extra_parameters": {
+          "element_type": "quadrilateral",
+          "mesh_type": "structured",
+          "boundary_conditions": "homogeneous Dirichlet"
+        }
+      },
+      "time_stepping": {
+        "method": null,
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": null,
+        "order": null,
+        "extra_parameters": {}
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fem_higher_order_quadrilateral_32x32",
+        "verdict": "accept",
+        "total_score": 98.8,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 92,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "Grid is cheap but may be too coarse for multidimensional accuracy.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 98,
+      "_llm_score_rationale": "Accepted by pre-execution evaluation with a slight deduction for cost and possible under-resolution due to the coarser 32x32 grid, despite high-order accuracy."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_helmholtz_2d_dirichlet_sin_sin_2026-07-10_23-29-14/code/plan_plan_fem_higher_order_quadrilateral_32x32/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_helmholtz_2d_dirichlet_sin_sin_2026-07-10_23-29-14/code/plan_plan_fem_higher_order_quadrilateral_32x32/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_helmholtz_2d_dirichlet_sin_sin_2026-07-10_23-29-14/code/plan_plan_fem_higher_order_quadrilateral_32x32/saved_solver_Dense_R1_run.py"
+    }
+  }
+]

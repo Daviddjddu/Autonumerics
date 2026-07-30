@@ -1,0 +1,8 @@
+{
+  "best_plan_id": "plan_fd_lax_wendroff_rk2",
+  "reasoning": "Among the plans that completed successfully, both 'plan_fd_lax_wendroff_rk2' and 'plan_fd_rusanov_rk2' are stable, use appropriate outflow boundary conditions, and employ explicit time stepping with reasonable dt and CFL for the 1D Euler equations. 'plan_fd_lax_wendroff_rk2' achieves a significantly lower residual_l2 (2.46 vs 5.94) and relative_residual (1.46 vs 5.52) compared to 'plan_fd_rusanov_rk2', indicating much higher accuracy. Although its runtime (74s) is longer than 'plan_fd_rusanov_rk2' (19s), the accuracy improvement is substantial and justifies the extra computational cost. All higher-order and higher-resolution plans (WENO5, HLLC, WENO3) failed to complete within the time budget, so they cannot be considered. Therefore, 'plan_fd_lax_wendroff_rk2' is the best available plan, with 'plan_fd_rusanov_rk2' as the next best due to its much higher residual error.",
+  "ranking": [
+    {"plan_id": "plan_fd_lax_wendroff_rk2", "rank": 1},
+    {"plan_id": "plan_fd_rusanov_rk2", "rank": 2}
+  ]
+}

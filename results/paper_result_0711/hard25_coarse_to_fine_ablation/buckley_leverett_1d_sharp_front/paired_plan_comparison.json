@@ -1,0 +1,212 @@
+[
+  {
+    "problem_id": "buckley_leverett_1d_sharp_front",
+    "plan_id": "plan_fd_weno5_rk4",
+    "coarse_success": false,
+    "direct_success": false,
+    "coarse_rejected_before_dense": true,
+    "coarse_execution_stage_runtime_s": 0.0038230419158935547,
+    "direct_execution_stage_runtime_s": 92.96022295951843,
+    "runtime_delta_s_direct_minus_coarse": 92.95639991760254,
+    "runtime_reduction_percent_vs_direct": 99.99588744325887,
+    "coarse_dense_attempted": false,
+    "direct_dense_attempted": true,
+    "coarse_total_coarse_attempts": 0,
+    "coarse_total_dense_attempts": 0,
+    "direct_total_dense_attempts": 0,
+    "coarse_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": null,
+      "analytic_skipped": null,
+      "residual_note": null
+    },
+    "direct_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": null,
+      "analytic_skipped": null,
+      "residual_note": null
+    },
+    "coarse_primary_quality": {
+      "metric_name": null,
+      "metric_value": null
+    },
+    "direct_primary_quality": {
+      "metric_name": null,
+      "metric_value": null
+    }
+  },
+  {
+    "problem_id": "buckley_leverett_1d_sharp_front",
+    "plan_id": "plan_fv_hllc_rk3",
+    "coarse_success": true,
+    "direct_success": true,
+    "coarse_rejected_before_dense": false,
+    "coarse_execution_stage_runtime_s": 0.1769580841064453,
+    "direct_execution_stage_runtime_s": 0.0725858211517334,
+    "runtime_delta_s_direct_minus_coarse": -0.10437226295471191,
+    "runtime_reduction_percent_vs_direct": -143.7915302170821,
+    "coarse_dense_attempted": true,
+    "direct_dense_attempted": true,
+    "coarse_total_coarse_attempts": 1,
+    "coarse_total_dense_attempts": 1,
+    "direct_total_dense_attempts": 1,
+    "coarse_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 0.0,
+      "relative_residual": 0.0,
+      "runtime_s": 0.1769580841064453,
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "direct_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 0.0,
+      "relative_residual": 0.0,
+      "runtime_s": 0.0725858211517334,
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "coarse_primary_quality": {
+      "metric_name": "relative_residual",
+      "metric_value": 0.0
+    },
+    "direct_primary_quality": {
+      "metric_name": "relative_residual",
+      "metric_value": 0.0
+    }
+  },
+  {
+    "problem_id": "buckley_leverett_1d_sharp_front",
+    "plan_id": "plan_fd_weno3_rk3",
+    "coarse_success": true,
+    "direct_success": true,
+    "coarse_rejected_before_dense": false,
+    "coarse_execution_stage_runtime_s": 0.48253965377807617,
+    "direct_execution_stage_runtime_s": 0.3923311233520508,
+    "runtime_delta_s_direct_minus_coarse": -0.09020853042602539,
+    "runtime_reduction_percent_vs_direct": -22.992958003252397,
+    "coarse_dense_attempted": true,
+    "direct_dense_attempted": true,
+    "coarse_total_coarse_attempts": 1,
+    "coarse_total_dense_attempts": 1,
+    "direct_total_dense_attempts": 1,
+    "coarse_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 3.052265465510285,
+      "relative_residual": 5.000994122142282,
+      "runtime_s": 0.48253965377807617,
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "direct_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 3.052265465510285,
+      "relative_residual": 5.000994122142282,
+      "runtime_s": 0.3923311233520508,
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "coarse_primary_quality": {
+      "metric_name": "relative_residual",
+      "metric_value": 5.000994122142282
+    },
+    "direct_primary_quality": {
+      "metric_name": "relative_residual",
+      "metric_value": 5.000994122142282
+    }
+  },
+  {
+    "problem_id": "buckley_leverett_1d_sharp_front",
+    "plan_id": "plan_fd_muscl_rk3",
+    "coarse_success": true,
+    "direct_success": true,
+    "coarse_rejected_before_dense": false,
+    "coarse_execution_stage_runtime_s": 3.1254069805145264,
+    "direct_execution_stage_runtime_s": 2.5047788619995117,
+    "runtime_delta_s_direct_minus_coarse": -0.6206281185150146,
+    "runtime_reduction_percent_vs_direct": -24.777760940523923,
+    "coarse_dense_attempted": true,
+    "direct_dense_attempted": true,
+    "coarse_total_coarse_attempts": 1,
+    "coarse_total_dense_attempts": 1,
+    "direct_total_dense_attempts": 1,
+    "coarse_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 17.291616465790582,
+      "relative_residual": 298.9999999948298,
+      "runtime_s": 3.1254069805145264,
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "direct_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 17.291616465790582,
+      "relative_residual": 298.9999999948298,
+      "runtime_s": 2.5047788619995117,
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "coarse_primary_quality": {
+      "metric_name": "relative_residual",
+      "metric_value": 298.9999999948298
+    },
+    "direct_primary_quality": {
+      "metric_name": "relative_residual",
+      "metric_value": 298.9999999948298
+    }
+  },
+  {
+    "problem_id": "buckley_leverett_1d_sharp_front",
+    "plan_id": "plan_fv_godunov_rk2",
+    "coarse_success": false,
+    "direct_success": false,
+    "coarse_rejected_before_dense": true,
+    "coarse_execution_stage_runtime_s": 0.1490309238433838,
+    "direct_execution_stage_runtime_s": 58.17915320396423,
+    "runtime_delta_s_direct_minus_coarse": 58.03012228012085,
+    "runtime_reduction_percent_vs_direct": 99.74384136647552,
+    "coarse_dense_attempted": false,
+    "direct_dense_attempted": true,
+    "coarse_total_coarse_attempts": 0,
+    "coarse_total_dense_attempts": 0,
+    "direct_total_dense_attempts": 0,
+    "coarse_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": null,
+      "analytic_skipped": null,
+      "residual_note": null
+    },
+    "direct_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": null,
+      "analytic_skipped": null,
+      "residual_note": null
+    },
+    "coarse_primary_quality": {
+      "metric_name": null,
+      "metric_value": null
+    },
+    "direct_primary_quality": {
+      "metric_name": null,
+      "metric_value": null
+    }
+  }
+]

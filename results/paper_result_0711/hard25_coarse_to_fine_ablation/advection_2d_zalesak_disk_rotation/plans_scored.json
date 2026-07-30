@@ -1,0 +1,42 @@
+[
+  {
+    "plan_id": "plan_01_fv_upwind_lowres",
+    "score": 100.0,
+    "rationale": "Accepted by pre-execution evaluation with perfect scores for stability, geometry, resolution, and cost. The upwind finite volume method is robust and appropriate for advection-dominated problems."
+  },
+  {
+    "plan_id": "plan_02_fv_godunov_tvd_moderate",
+    "score": 97.3,
+    "rationale": "Accepted with minor modification; high marks for stability and resolution, with a small cost penalty for time-history storage. Godunov/TVD schemes are highly suitable for sharp interface advection."
+  },
+  {
+    "plan_id": "plan_03_fv_weno_highres",
+    "score": 94.75,
+    "rationale": "Accepted with modification; excellent stability and resolution, but cost is penalized due to high memory/storage requirements. WENO is ideal for capturing sharp features in advection."
+  },
+  {
+    "plan_id": "plan_04_fd_upwind_explicit_ssprk",
+    "score": 80.55,
+    "rationale": "Accepted with modification; stability and geometry scores are lower due to lack of conservative/upwind structure and possible geometric mismatch. Resolution and cost are good."
+  },
+  {
+    "plan_id": "plan_05_fd_lax_wendroff",
+    "score": 80.55,
+    "rationale": "Accepted with modification; similar issues as plan_04 regarding stability and geometry. Lax-Wendroff is less robust for sharp interfaces compared to upwind/TVD/WENO."
+  },
+  {
+    "plan_id": "plan_06_spectral_fourier_pseudo",
+    "score": 78.0,
+    "rationale": "Accepted with modification; spectral methods are not ideal for non-smooth solutions like the Zalesak disk and may suffer from Gibbs phenomena. Lower stability and geometry scores reflect this."
+  },
+  {
+    "plan_id": "plan_07_fem_linear_upwind",
+    "score": 100.0,
+    "rationale": "Accepted with perfect scores; SUPG-stabilized FEM is robust for advection, and the IMEX time stepping is efficient and stable for this problem."
+  },
+  {
+    "plan_id": "plan_09_fv_central_scheme_lax_friedrichs",
+    "score": 97.3,
+    "rationale": "Accepted with modification; high stability and resolution, with a minor cost penalty for storage. Central schemes with Lax-Friedrichs flux are suitable for advection but may be slightly more diffusive than upwind/TVD."
+  }
+]

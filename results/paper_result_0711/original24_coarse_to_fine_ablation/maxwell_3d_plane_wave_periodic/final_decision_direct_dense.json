@@ -1,0 +1,26 @@
+{
+  "best_plan_id": "plan_fd_3d_rk2_medium",
+  "reasoning": "All plans use appropriate periodic boundary conditions and stable time steps for the Maxwell wave system. The analytic solution is available, so the primary criterion is the smallest relative L2 error. 'plan_fd_3d_rk2_medium' achieves the lowest l2_error (0.001589), which is significantly better than all other plans. Its runtime (0.90s) is reasonable and much faster than the next most accurate plan ('plan_fd_3d_rk3_low', l2_error 0.0064, runtime 0.09s), and vastly more accurate than the fastest plan ('plan_fd_3d_backward_euler_low', l2_error 0.0309, runtime 0.02s). The higher-order and IMEX plans ('plan_fd_3d_imex_rk_medium', 'plan_fd_3d_rk4_medium') have much larger errors (l2_error > 1.6), indicating a likely implementation or stability issue, so they are ruled out. Thus, 'plan_fd_3d_rk2_medium' best balances accuracy and efficiency.",
+  "ranking": [
+    {
+      "plan_id": "plan_fd_3d_rk2_medium",
+      "rank": 1
+    },
+    {
+      "plan_id": "plan_fd_3d_rk3_low",
+      "rank": 2
+    },
+    {
+      "plan_id": "plan_fd_3d_backward_euler_low",
+      "rank": 3
+    },
+    {
+      "plan_id": "plan_fd_3d_imex_rk_medium",
+      "rank": 4
+    },
+    {
+      "plan_id": "plan_fd_3d_rk4_medium",
+      "rank": 5
+    }
+  ]
+}

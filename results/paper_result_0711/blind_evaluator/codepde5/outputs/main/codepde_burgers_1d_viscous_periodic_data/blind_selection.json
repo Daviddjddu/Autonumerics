@@ -1,0 +1,208 @@
+{
+  "abstain": false,
+  "abstention_reason": null,
+  "blind_evaluator_version": "0.2.0-sidecar",
+  "candidate_pool_scope": "main",
+  "equivalent_preferred_set": [
+    "candidate_C"
+  ],
+  "evaluator_mode_version": "agent_blind_evaluator_v3",
+  "experiment_label": "codepde5_main_agent_local_gpt41_v3_20260713",
+  "global_warnings": [
+    "No candidate provides direct numerical diagnostics or refinement evidence; accuracy is inferred from method and execution success only."
+  ],
+  "input_manifest_hash": "36b9e2fa2ffd80a7b97f1498328d39ba2ba7f06f88f34f5a50846129310b3308",
+  "locked": true,
+  "mode": "agent_blind_evaluator",
+  "model": "gpt-4.1",
+  "problem_id": "codepde_burgers_1d_viscous_periodic_data",
+  "prompt_sha256": "10b76247e84251d1cfc865b81f5aa1305240902a2f80b1e309167e7726267936",
+  "ranking": [
+    {
+      "candidate_id": "candidate_C",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 1,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Solver-only runtime is moderate (0.19s), faster than most others except candidate_D."
+        ],
+        "implementation_fidelity": [
+          "Plan and code summary match the problem specification (periodic BC, correct PDE, time interval, and method); no evidence of missing terms or parameter mismatch."
+        ],
+        "method_pde_compatibility": [
+          "Fourier spectral method with IMEX RK3 is highly compatible with periodic, smooth, nonlinear viscous Burgers; explicit convection and implicit diffusion are appropriate."
+        ],
+        "numerical_verification": [
+          "No direct diagnostics, but spectral method with dealiasing and high spatial resolution (Nx=512) is well-suited for smooth periodic Burgers; successful execution with no instability or failure."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 4,
+        "implementation_fidelity": 17,
+        "method_pde_compatibility": 22,
+        "numerical_verification": 23,
+        "total": 66
+      },
+      "strengths": [
+        "Spectral method with dealiasing is highly accurate for periodic smooth problems.",
+        "IMEX RK3 time stepping is stable and appropriate.",
+        "Highest spatial resolution among candidates."
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "Accuracy cannot be directly verified due to missing diagnostics."
+      ],
+      "weaknesses": [
+        "No direct numerical diagnostics or refinement evidence.",
+        "No explicit BC/IC error checks."
+      ]
+    },
+    {
+      "candidate_id": "candidate_D",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 2,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Fastest solver-only runtime (0.024s) among all candidates."
+        ],
+        "implementation_fidelity": [
+          "Plan and code summary match the problem (periodic BC, correct PDE, time interval, and method)."
+        ],
+        "method_pde_compatibility": [
+          "Quadratic FEM and Crank-Nicolson are suitable for this PDE and periodic BCs."
+        ],
+        "numerical_verification": [
+          "No diagnostics, but quadratic FEM and Crank-Nicolson are stable and accurate for smooth periodic Burgers; successful execution with no instability."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 5,
+        "implementation_fidelity": 16,
+        "method_pde_compatibility": 19,
+        "numerical_verification": 20,
+        "total": 60
+      },
+      "strengths": [
+        "Quadratic FEM and Crank-Nicolson are robust and accurate for smooth problems.",
+        "Very efficient execution."
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "Accuracy cannot be directly verified due to missing diagnostics."
+      ],
+      "weaknesses": [
+        "No direct numerical diagnostics or refinement evidence.",
+        "Lower spatial resolution (Nx=128) than candidate_C."
+      ]
+    },
+    {
+      "candidate_id": "candidate_B",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 3,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Moderate solver-only runtime (0.46s), slower than candidate_C and candidate_D."
+        ],
+        "implementation_fidelity": [
+          "Plan and code summary match the problem (periodic BC, correct PDE, time interval, and method)."
+        ],
+        "method_pde_compatibility": [
+          "Finite difference with periodic BC and IMEX time stepping is appropriate for viscous Burgers."
+        ],
+        "numerical_verification": [
+          "No diagnostics, but central finite difference with IMEX Crank-Nicolson/explicit RK2 is stable for this problem; successful execution."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 3,
+        "implementation_fidelity": 16,
+        "method_pde_compatibility": 18,
+        "numerical_verification": 18,
+        "total": 55
+      },
+      "strengths": [
+        "IMEX scheme is appropriate for nonlinear convection-diffusion.",
+        "High spatial resolution (Nx=256)."
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "Accuracy cannot be directly verified due to missing diagnostics."
+      ],
+      "weaknesses": [
+        "No direct numerical diagnostics or refinement evidence.",
+        "Slower than other accepted candidates."
+      ]
+    },
+    {
+      "candidate_id": "candidate_A",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 4,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Solver-only runtime (0.33s) is moderate."
+        ],
+        "implementation_fidelity": [
+          "Plan and code summary match the problem (periodic BC, correct PDE, time interval, and method)."
+        ],
+        "method_pde_compatibility": [
+          "Linear FEM and backward Euler are compatible but less accurate than higher-order or spectral methods for smooth periodic problems."
+        ],
+        "numerical_verification": [
+          "No diagnostics, but linear FEM with backward Euler is stable for viscous Burgers; successful execution."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 4,
+        "implementation_fidelity": 16,
+        "method_pde_compatibility": 16,
+        "numerical_verification": 16,
+        "total": 52
+      },
+      "strengths": [
+        "Stable implicit method.",
+        "FEM is robust for general PDEs."
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "Accuracy cannot be directly verified due to missing diagnostics."
+      ],
+      "weaknesses": [
+        "Lowest spatial resolution (Nx=128) and lowest order among candidates.",
+        "No direct numerical diagnostics or refinement evidence."
+      ]
+    }
+  ],
+  "seed": 20260713,
+  "selected_candidate_id": "candidate_C",
+  "selection_basis": [
+    "Candidate_C uses a spectral method with dealiasing and high spatial resolution, which is best suited for the periodic, smooth viscous Burgers equation.",
+    "All candidates lack direct numerical diagnostics, so selection is based on method suitability, implementation fidelity, and available execution evidence.",
+    "Candidate_C is preferred due to superior method-PDE compatibility and spatial resolution, with no evidence of instability or failure."
+  ],
+  "temperature": 0.0,
+  "timestamp_utc": "2026-07-13T20:02:32.592745+00:00"
+}

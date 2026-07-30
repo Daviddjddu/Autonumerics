@@ -1,0 +1,47 @@
+{
+  "plan_id": "plan_08_fv_imex_scheme",
+  "description": "Finite volume spatial discretization with IMEX time stepping: explicit for convective terms, implicit for viscous terms",
+  "literature_reference": null,
+  "spatial_discretization": {
+    "scheme": "finite_volume",
+    "Nx": 512,
+    "Ny": null,
+    "Nz": null,
+    "order": 2,
+    "extra_parameters": {
+      "reconstruction": "MUSCL",
+      "limiter": "van_leer",
+      "flux_type": "approximate_riemann_solver",
+      "periodic": true
+    }
+  },
+  "time_stepping": {
+    "method": "IMEX RK (ARS(2,2,2))",
+    "dt": 0.001,
+    "Nt": 1000,
+    "t_final": 1.0,
+    "explicit_or_implicit": "semi-implicit",
+    "order": 2,
+    "extra_parameters": {
+      "output_dt": 0.01,
+      "implicit_solver": "Newton",
+      "linear_solver": "GMRES"
+    }
+  },
+  "_plan_evaluation": {
+    "plan_id": "plan_08_fv_imex_scheme",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  "_llm_score": 100,
+  "_llm_score_rationale": "Accepted in plan evaluation; IMEX splitting is well-suited for mixed hyperbolic-parabolic PDEs, providing both stability and efficiency."
+}

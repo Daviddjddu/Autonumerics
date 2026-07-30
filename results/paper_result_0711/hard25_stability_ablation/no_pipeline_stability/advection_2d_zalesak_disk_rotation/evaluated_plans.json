@@ -1,0 +1,263 @@
+[
+  {
+    "plan_id": "plan_02_finite_difference_weno5_runge_kutta",
+    "plan": {
+      "plan_id": "plan_02_finite_difference_weno5_runge_kutta",
+      "description": "Apply fifth-order WENO finite difference scheme for spatial discretization on a 200x200 uniform grid. Time integration with explicit third-order TVD Runge-Kutta method. High-order accurate capturing of sharp gradients and smooth solution regions.",
+      "literature_reference": "Jiang and Shu, 1996, 'Efficient Implementation of Weighted ENO Schemes'",
+      "spatial_discretization": {
+        "scheme": "finite difference WENO5",
+        "Nx": 200,
+        "Ny": 200,
+        "Nz": null,
+        "order": 5,
+        "extra_parameters": {
+          "grid_type": "uniform Cartesian"
+        }
+      },
+      "time_stepping": {
+        "method": "TVD RK3",
+        "dt": 0.002,
+        "Nt": null,
+        "t_final": 6.283185307179586,
+        "explicit_or_implicit": "explicit",
+        "order": 3,
+        "extra_parameters": {
+          "CFL": 0.4
+        }
+      },
+      "_llm_score": 92,
+      "_llm_score_rationale": "WENO5 is highly accurate for advection with discontinuities, preserves sharp gradients, and is well-suited for this problem. The 200x200 grid and third-order time stepping provide excellent resolution, though computational cost is higher."
+    },
+    "error": "plan run exceeded 120 seconds",
+    "plan_timed_out": true,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 120.0,
+    "coarse_precheck_attempted": false,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": false,
+    "dense_evaluation_passed": false,
+    "last_failed_phase": "plan_timeout",
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 0
+  },
+  {
+    "plan_id": "plan_03_discontinuous_galerkin_p3_runge_kutta",
+    "plan": {
+      "plan_id": "plan_03_discontinuous_galerkin_p3_runge_kutta",
+      "description": "Use a discontinuous Galerkin method with polynomial degree 3 (fourth-order accuracy) on a 50x50 mesh. Explicit SSP-RK3 time stepping. DG is well-suited for advection with complex initial conditions and inflow boundaries.",
+      "literature_reference": "Cockburn and Shu, 1998, 'The Runge-Kutta Discontinuous Galerkin Method for Conservation Laws V: Multidimensional Systems'",
+      "spatial_discretization": {
+        "scheme": "discontinuous Galerkin",
+        "Nx": 50,
+        "Ny": 50,
+        "Nz": null,
+        "order": 4,
+        "extra_parameters": {
+          "polynomial_degree": 3,
+          "mesh_type": "uniform quadrilateral"
+        }
+      },
+      "time_stepping": {
+        "method": "SSP-RK3",
+        "dt": 0.01,
+        "Nt": null,
+        "t_final": 6.283185307179586,
+        "explicit_or_implicit": "explicit",
+        "order": 3,
+        "extra_parameters": {
+          "CFL": 0.3
+        }
+      },
+      "_llm_score": 90,
+      "_llm_score_rationale": "DG with degree 3 polynomials achieves high-order accuracy and handles complex boundaries and sharp features well. The 50x50 mesh is moderate in cost, and implementation is more involved but justified by accuracy and suitability."
+    },
+    "metrics": {
+      "runtime_s": 32.50126504898071,
+      "l2_error": 0.77225554310033,
+      "max_error": 0.8288718978277807,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study_hard25/stability_paired_rerun_18_test3/ablation_2026-07-10_12-31-32/no_pipeline_stability/run_advection_2d_zalesak_disk_rotation_2026-07-10_12-54-19/code/plan_plan_03_discontinuous_galerkin_p3_runge_kutta/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 32.615720987319946
+  },
+  {
+    "plan_id": "plan_04_spectral_fourier_explicit_rk4",
+    "plan": {
+      "plan_id": "plan_04_spectral_fourier_explicit_rk4",
+      "description": "Use a Fourier spectral method on a 128x128 uniform grid with periodic extension for spatial discretization. Time integration with classical explicit fourth-order Runge-Kutta. Although the domain is not periodic, the slotted disk remains inside and boundary inflow is zero, so spectral accuracy is achievable.",
+      "literature_reference": "Canuto et al., 2006, 'Spectral Methods: Fundamentals in Single Domains'",
+      "spatial_discretization": {
+        "scheme": "spectral Fourier",
+        "Nx": 128,
+        "Ny": 128,
+        "Nz": null,
+        "order": null,
+        "extra_parameters": {
+          "domain": "[0,1]x[0,1]",
+          "boundary_treatment": "zero inflow enforced by initial condition"
+        }
+      },
+      "time_stepping": {
+        "method": "RK4",
+        "dt": 0.001,
+        "Nt": null,
+        "t_final": 6.283185307179586,
+        "explicit_or_implicit": "explicit",
+        "order": 4,
+        "extra_parameters": {
+          "CFL": 0.2
+        }
+      },
+      "_llm_score": 85,
+      "_llm_score_rationale": "Spectral Fourier methods offer excellent accuracy for smooth problems and, due to the zero inflow and compact support, can work well here. However, non-periodic boundaries and the slotted disk's discontinuity may introduce Gibbs phenomena."
+    },
+    "metrics": {
+      "runtime_s": 29.37747621536255,
+      "l2_error": 0.13355333277110187,
+      "max_error": 0.4791084251238527,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study_hard25/stability_paired_rerun_18_test3/ablation_2026-07-10_12-31-32/no_pipeline_stability/run_advection_2d_zalesak_disk_rotation_2026-07-10_12-54-19/code/plan_plan_04_spectral_fourier_explicit_rk4/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 29.496647834777832
+  },
+  {
+    "plan_id": "plan_08_finite_volume_kurganov_tadmor_central_scheme",
+    "plan": {
+      "plan_id": "plan_08_finite_volume_kurganov_tadmor_central_scheme",
+      "description": "Second-order central-upwind finite volume scheme by Kurganov and Tadmor on a 120x120 grid with explicit second-order Runge-Kutta time stepping. Non-oscillatory and robust for linear advection with complex initial data.",
+      "literature_reference": "Kurganov and Tadmor, 2000, 'New High-Resolution Central Schemes for Nonlinear Conservation Laws and Convection-Diffusion Equations'",
+      "spatial_discretization": {
+        "scheme": "finite volume central-upwind",
+        "Nx": 120,
+        "Ny": 120,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "grid_type": "uniform Cartesian"
+        }
+      },
+      "time_stepping": {
+        "method": "RK2",
+        "dt": 0.003,
+        "Nt": null,
+        "t_final": 6.283185307179586,
+        "explicit_or_implicit": "explicit",
+        "order": 2,
+        "extra_parameters": {
+          "CFL": 0.45
+        }
+      },
+      "_llm_score": 82,
+      "_llm_score_rationale": "The Kurganov-Tadmor central-upwind scheme is second-order, less diffusive than upwind, and handles discontinuities reasonably well. Computational cost is moderate and implementation is standard."
+    },
+    "error": "plan run exceeded 120 seconds",
+    "plan_timed_out": true,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 120.0,
+    "coarse_precheck_attempted": false,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": false,
+    "dense_evaluation_passed": false,
+    "last_failed_phase": "plan_timeout",
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 0
+  },
+  {
+    "plan_id": "plan_05_finite_volume_muscl_hancock",
+    "plan": {
+      "plan_id": "plan_05_finite_volume_muscl_hancock",
+      "description": "Second-order finite volume method using MUSCL-Hancock scheme with minmod limiter on a 150x150 grid. Time stepping with explicit second-order Runge-Kutta. Good balance between accuracy and robustness for advection with sharp features.",
+      "literature_reference": "Van Leer, 1979, 'Towards the Ultimate Conservative Difference Scheme. V. A Second-Order Sequel to Godunov's Method'",
+      "spatial_discretization": {
+        "scheme": "finite volume MUSCL-Hancock",
+        "Nx": 150,
+        "Ny": 150,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "limiter": "minmod",
+          "grid_type": "uniform Cartesian"
+        }
+      },
+      "time_stepping": {
+        "method": "RK2",
+        "dt": 0.004,
+        "Nt": null,
+        "t_final": 6.283185307179586,
+        "explicit_or_implicit": "explicit",
+        "order": 2,
+        "extra_parameters": {
+          "CFL": 0.5
+        }
+      },
+      "_llm_score": 80,
+      "_llm_score_rationale": "MUSCL-Hancock is a solid second-order method with good shock-capturing properties and moderate computational cost. It balances accuracy and efficiency, though not as sharp as WENO or high-order DG."
+    },
+    "error": "plan run exceeded 120 seconds",
+    "plan_timed_out": true,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 120.0,
+    "coarse_precheck_attempted": false,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": false,
+    "dense_evaluation_passed": false,
+    "last_failed_phase": "plan_timeout",
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 0
+  }
+]

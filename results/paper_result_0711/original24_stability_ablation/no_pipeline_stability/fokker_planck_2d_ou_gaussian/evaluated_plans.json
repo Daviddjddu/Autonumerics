@@ -1,0 +1,345 @@
+[
+  {
+    "plan_id": "plan_04_spectral_chebyshev_backward_euler",
+    "plan": {
+      "plan_id": "plan_04_spectral_chebyshev_backward_euler",
+      "description": "Spectral method using Chebyshev collocation points in both x and y directions (64x64) with backward Euler time stepping for high spatial accuracy on the bounded domain.",
+      "literature_reference": "Trefethen, L. N. (2000). Spectral Methods in MATLAB.",
+      "spatial_discretization": {
+        "scheme": "spectral_chebyshev",
+        "Nx": 64,
+        "Ny": 64,
+        "Nz": null,
+        "order": null,
+        "extra_parameters": {
+          "domain": [
+            -6.0,
+            6.0,
+            -6.0,
+            6.0
+          ]
+        }
+      },
+      "time_stepping": {
+        "method": "backward_euler",
+        "dt": 0.005,
+        "Nt": 200,
+        "t_final": 1.0,
+        "explicit_or_implicit": "implicit",
+        "order": 1,
+        "extra_parameters": {}
+      },
+      "_llm_score": 88,
+      "_llm_score_rationale": "Chebyshev spectral methods offer very high spatial accuracy for smooth solutions on bounded domains. Backward Euler is stable, and the plan is efficient for this problem, though implementation is more advanced."
+    },
+    "metrics": {
+      "runtime_s": 102.32591676712036,
+      "l2_error": 0.0007106125358730896,
+      "max_error": 0.00023695036488263765,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/fokker_planck_ablation_rerun_2026-07-11/stability/ablation_2026-07-11_16-11-35/no_pipeline_stability/run_fokker_planck_2d_ou_gaussian_2026-07-11_16-19-27/code/plan_plan_04_spectral_chebyshev_backward_euler/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 102.46330213546753
+  },
+  {
+    "plan_id": "plan_07_fem_quadratic_triangles_crank_nicolson",
+    "plan": {
+      "plan_id": "plan_07_fem_quadratic_triangles_crank_nicolson",
+      "description": "Finite element method with quadratic basis functions on triangular mesh (~3000 elements) and Crank-Nicolson time stepping for second-order accuracy in time and space.",
+      "literature_reference": "Ern, A., & Guermond, J.-L. (2004). Theory and Practice of Finite Elements.",
+      "spatial_discretization": {
+        "scheme": "finite_element_quadratic_triangles",
+        "Nx": 55,
+        "Ny": 55,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "mesh_type": "unstructured_triangular",
+          "domain": [
+            -6.0,
+            6.0,
+            -6.0,
+            6.0
+          ]
+        }
+      },
+      "time_stepping": {
+        "method": "crank_nicolson",
+        "dt": 0.01,
+        "Nt": 100,
+        "t_final": 1.0,
+        "explicit_or_implicit": "implicit",
+        "order": 2,
+        "extra_parameters": {
+          "linear_solver": "cg"
+        }
+      },
+      "_llm_score": 85,
+      "_llm_score_rationale": "Quadratic FEM with Crank-Nicolson provides high accuracy in both space and time, and is robust for this linear PDE. Computational cost is moderate, and the plan is well-suited for the problem."
+    },
+    "metrics": {
+      "runtime_s": 36.05901002883911,
+      "l2_error": 1.8209259439443384,
+      "max_error": 0.17661780545472738,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/fokker_planck_ablation_rerun_2026-07-11/stability/ablation_2026-07-11_16-11-35/no_pipeline_stability/run_fokker_planck_2d_ou_gaussian_2026-07-11_16-19-27/code/plan_plan_07_fem_quadratic_triangles_crank_nicolson/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 36.199012994766235
+  },
+  {
+    "plan_id": "plan_02_fdm_crank_nicolson",
+    "plan": {
+      "plan_id": "plan_02_fdm_crank_nicolson",
+      "description": "Finite difference method with central differences in space (100x100) and Crank-Nicolson implicit time stepping for stability and second-order accuracy in time.",
+      "literature_reference": "Crank, J., & Nicolson, P. (1996). A practical method for numerical evaluation of solutions of partial differential equations of the heat-conduction type.",
+      "spatial_discretization": {
+        "scheme": "finite_difference_central",
+        "Nx": 100,
+        "Ny": 100,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "domain": [
+            -6.0,
+            6.0,
+            -6.0,
+            6.0
+          ]
+        }
+      },
+      "time_stepping": {
+        "method": "crank_nicolson",
+        "dt": 0.01,
+        "Nt": 100,
+        "t_final": 1.0,
+        "explicit_or_implicit": "implicit",
+        "order": 2,
+        "extra_parameters": {
+          "linear_solver": "bicgstab"
+        }
+      },
+      "_llm_score": 83,
+      "_llm_score_rationale": "Crank-Nicolson is unconditionally stable and second-order accurate in time, making it well-suited for this linear parabolic PDE. The plan is efficient and clear, though solving large linear systems can be moderately costly."
+    },
+    "metrics": {
+      "runtime_s": 14.38614296913147,
+      "l2_error": 0.3452953632430485,
+      "max_error": 0.1199867384089264,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/fokker_planck_ablation_rerun_2026-07-11/stability/ablation_2026-07-11_16-11-35/no_pipeline_stability/run_fokker_planck_2d_ou_gaussian_2026-07-11_16-19-27/code/plan_plan_02_fdm_crank_nicolson/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 14.535238981246948
+  },
+  {
+    "plan_id": "plan_10_operator_splitting_fdm",
+    "plan": {
+      "plan_id": "plan_10_operator_splitting_fdm",
+      "description": "Operator splitting approach: treat diffusion with implicit backward Euler finite difference (80x80 grid) and convection with explicit upwind finite difference, alternating each substep to handle stiff terms efficiently.",
+      "literature_reference": "Marchuk, G. I. (1990). Splitting and alternating direction methods.",
+      "spatial_discretization": {
+        "scheme": "finite_difference_central_diffusion_upwind_convection",
+        "Nx": 80,
+        "Ny": 80,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "domain": [
+            -6.0,
+            6.0,
+            -6.0,
+            6.0
+          ]
+        }
+      },
+      "time_stepping": {
+        "method": "operator_splitting",
+        "dt": 0.001,
+        "Nt": 1000,
+        "t_final": 1.0,
+        "explicit_or_implicit": "mixed",
+        "order": null,
+        "extra_parameters": {
+          "splitting_sequence": [
+            "implicit_diffusion",
+            "explicit_convection"
+          ]
+        }
+      },
+      "_llm_score": 78,
+      "_llm_score_rationale": "Operator splitting with appropriate schemes for diffusion and convection is efficient and can be accurate if splitting error is controlled. The plan is suitable and moderately efficient for this PDE."
+    },
+    "metrics": {
+      "runtime_s": 17.795674800872803,
+      "l2_error": 0.9217536353637091,
+      "max_error": 0.2625985862012665,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/fokker_planck_ablation_rerun_2026-07-11/stability/ablation_2026-07-11_16-11-35/no_pipeline_stability/run_fokker_planck_2d_ou_gaussian_2026-07-11_16-19-27/code/plan_plan_10_operator_splitting_fdm/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 17.916112899780273
+  },
+  {
+    "plan_id": "plan_03_fem_linear_triangles_backward_euler",
+    "plan": {
+      "plan_id": "plan_03_fem_linear_triangles_backward_euler",
+      "description": "Use linear finite elements on an unstructured triangular mesh (approx. 5000 elements) with backward Euler implicit time stepping for robustness and handling Dirichlet boundary conditions naturally.",
+      "literature_reference": "Quarteroni, A., & Valli, A. (2008). Numerical Approximation of Partial Differential Equations.",
+      "spatial_discretization": {
+        "scheme": "finite_element_linear_triangles",
+        "Nx": 70,
+        "Ny": 70,
+        "Nz": null,
+        "order": 1,
+        "extra_parameters": {
+          "mesh_type": "unstructured_triangular",
+          "domain": [
+            -6.0,
+            6.0,
+            -6.0,
+            6.0
+          ]
+        }
+      },
+      "time_stepping": {
+        "method": "backward_euler",
+        "dt": 0.01,
+        "Nt": 100,
+        "t_final": 1.0,
+        "explicit_or_implicit": "implicit",
+        "order": 1,
+        "extra_parameters": {
+          "linear_solver": "gmres"
+        }
+      },
+      "_llm_score": 75,
+      "_llm_score_rationale": "FEM with linear triangles and backward Euler is robust and flexible for complex domains, but here the domain is simple. Backward Euler is only first-order accurate in time, but the method is stable and general."
+    },
+    "metrics": {
+      "runtime_s": 74.48466300964355,
+      "l2_error": 0.9801328250266335,
+      "max_error": 0.27116345757181876,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/fokker_planck_ablation_rerun_2026-07-11/stability/ablation_2026-07-11_16-11-35/no_pipeline_stability/run_fokker_planck_2d_ou_gaussian_2026-07-11_16-19-27/code/plan_plan_03_fem_linear_triangles_backward_euler/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 74.60933995246887
+  }
+]

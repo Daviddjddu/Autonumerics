@@ -1,0 +1,54 @@
+{
+  "plan_id": "plan_fd_loworder_5d",
+  "description": "Low-order finite difference discretization with second-order central differences on a moderate grid for the 5D Helmholtz equation with Dirichlet BCs.",
+  "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+  "spatial_discretization": {
+    "scheme": "finite_difference",
+    "Nx": 16,
+    "Ny": 16,
+    "Nz": null,
+    "order": 2,
+    "extra_parameters": {
+      "dimensions": 5,
+      "grid_shape": [
+        16,
+        16,
+        16,
+        16,
+        16
+      ],
+      "boundary_conditions": "homogeneous Dirichlet"
+    }
+  },
+  "time_stepping": {
+    "method": null,
+    "dt": null,
+    "Nt": null,
+    "t_final": null,
+    "explicit_or_implicit": null,
+    "order": null,
+    "extra_parameters": {}
+  },
+  "_plan_evaluation": {
+    "plan_id": "plan_fd_loworder_5d",
+    "verdict": "accept_with_modification",
+    "total_score": 89.8,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 55,
+    "cost_score": 92,
+    "red_flags": [
+      "Grid spacing cannot be inferred from the plan/domain.",
+      "Grid resolution appears low for a multidimensional PDE."
+    ],
+    "recommended_changes": [
+      "Specify Nx/Ny/Nz and domain bounds so stability proxies can be checked.",
+      "Increase spatial resolution or justify the coarse grid with convergence checks."
+    ],
+    "reasoning_summary": "Grid is cheap but may be too coarse for multidimensional accuracy.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  "_llm_score": 90,
+  "_llm_score_rationale": "This plan is stable and efficient, but the low-order scheme and moderate grid may not provide sufficient accuracy for a 5D Helmholtz problem. Acceptable with modifications to increase resolution."
+}

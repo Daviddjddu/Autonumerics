@@ -1,0 +1,399 @@
+[
+  {
+    "plan_id": "plan_fd_rk4_medium",
+    "plan": {
+      "plan_id": "plan_fd_rk4_medium",
+      "description": "Medium-resolution 4th-order finite difference spatial discretization with classical explicit RK4 time stepping, suitable for periodic wave propagation.",
+      "literature_reference": "Strikwerda (2004), standard Runge-Kutta time integration for nonstiff semi-discrete systems.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 128,
+        "Ny": null,
+        "Nz": null,
+        "order": 4,
+        "extra_parameters": {
+          "stencil": "centered",
+          "boundary_condition": "periodic"
+        }
+      },
+      "time_stepping": {
+        "method": "RK4",
+        "dt": 0.01,
+        "Nt": 200,
+        "t_final": 2.0,
+        "explicit_or_implicit": "explicit",
+        "order": 4,
+        "extra_parameters": {
+          "cfl_estimate": "dt chosen to satisfy CFL ~ 0.5 for wave speed sqrt(g*H)=1"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_rk4_medium",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Accepted by pre-execution evaluation with perfect scores; 4th-order centered FD and RK4 are highly suitable for smooth, periodic, linear wave problems, balancing accuracy, stability, and efficiency."
+    },
+    "branch_name": "direct_dense",
+    "metrics": {
+      "branch_name": "direct_dense",
+      "runtime_s": 0.051696062088012695,
+      "l2_error": 8.45884136045951e-07,
+      "max_error": 3.520120074873567e-07,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "analytic_error_note": null,
+      "explicit_l2_required": true,
+      "quality_metric_valid": true,
+      "residual_note": ""
+    },
+    "coarse_precheck_attempted": false,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 1,
+    "execution_stage_runtime_s": 0.051696062088012695
+  },
+  {
+    "plan_id": "plan_fd_central_crank_nicolson_high",
+    "plan": {
+      "plan_id": "plan_fd_central_crank_nicolson_high",
+      "description": "High-resolution 2nd-order centered finite difference spatial discretization with implicit Crank-Nicolson time stepping for unconditional stability and accuracy.",
+      "literature_reference": "Strikwerda (2004), Crank-Nicolson implicit schemes for wave equations.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 256,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "stencil": "centered",
+          "boundary_condition": "periodic"
+        }
+      },
+      "time_stepping": {
+        "method": "Crank-Nicolson",
+        "dt": 0.05,
+        "Nt": 40,
+        "t_final": 2.0,
+        "explicit_or_implicit": "implicit",
+        "order": 2,
+        "extra_parameters": {
+          "linear_solver": "direct or iterative solver for linear system"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_central_crank_nicolson_high",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Accepted with perfect scores; high-resolution centered FD with Crank-Nicolson is unconditionally stable and accurate for linear waves, though more costly than explicit methods."
+    },
+    "branch_name": "direct_dense",
+    "metrics": {
+      "branch_name": "direct_dense",
+      "runtime_s": 0.08588171005249023,
+      "l2_error": 0.001348745951558749,
+      "max_error": 0.0005612763610480243,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "analytic_error_note": null,
+      "explicit_l2_required": true,
+      "quality_metric_valid": true,
+      "residual_note": ""
+    },
+    "coarse_precheck_attempted": false,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 1,
+    "execution_stage_runtime_s": 0.08588171005249023
+  },
+  {
+    "plan_id": "plan_fd_spectral_rk4_high",
+    "plan": {
+      "plan_id": "plan_fd_spectral_rk4_high",
+      "description": "Fourier spectral spatial discretization with 4th-order explicit RK4 time stepping exploiting periodicity and smooth initial data.",
+      "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+      "spatial_discretization": {
+        "scheme": "spectral",
+        "Nx": 256,
+        "Ny": null,
+        "Nz": null,
+        "order": null,
+        "extra_parameters": {
+          "basis": "Fourier",
+          "boundary_condition": "periodic"
+        }
+      },
+      "time_stepping": {
+        "method": "RK4",
+        "dt": 0.005,
+        "Nt": 400,
+        "t_final": 2.0,
+        "explicit_or_implicit": "explicit",
+        "order": 4,
+        "extra_parameters": {
+          "cfl_estimate": "dt chosen for stability with spectral differentiation"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_spectral_rk4_high",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "Periodic boundary conditions are compatible with spectral discretization.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Accepted with perfect scores; spectral Fourier methods are optimal for smooth, periodic problems, and RK4 is stable and accurate at the chosen timestep."
+    },
+    "branch_name": "direct_dense",
+    "metrics": {
+      "branch_name": "direct_dense",
+      "runtime_s": 14.855751991271973,
+      "l2_error": 2.2803376952703156e-11,
+      "max_error": 9.488465568807669e-12,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 1,
+      "restart_round": 2,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "analytic_error_note": null,
+      "explicit_l2_required": true,
+      "quality_metric_valid": true,
+      "residual_note": ""
+    },
+    "coarse_precheck_attempted": false,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 1,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 1,
+    "execution_stage_runtime_s": 14.855751991271973
+  },
+  {
+    "plan_id": "plan_fd_central_rk2_medium",
+    "plan": {
+      "plan_id": "plan_fd_central_rk2_medium",
+      "description": "Medium-resolution 2nd-order centered finite difference spatial discretization with 2nd-order explicit RK2 time stepping for moderate accuracy and efficiency.",
+      "literature_reference": "Strikwerda (2004), standard Runge-Kutta time integration.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 128,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "stencil": "centered",
+          "boundary_condition": "periodic"
+        }
+      },
+      "time_stepping": {
+        "method": "RK2",
+        "dt": 0.01,
+        "Nt": 200,
+        "t_final": 2.0,
+        "explicit_or_implicit": "explicit",
+        "order": 2,
+        "extra_parameters": {
+          "cfl_estimate": "dt chosen to satisfy CFL ~ 0.5"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_central_rk2_medium",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Accepted with perfect scores; 2nd-order centered FD and RK2 provide moderate accuracy and efficiency, suitable for this problem."
+    },
+    "branch_name": "direct_dense",
+    "metrics": {
+      "branch_name": "direct_dense",
+      "runtime_s": 0.007628202438354492,
+      "l2_error": 0.0007698016214285898,
+      "max_error": 0.0006999980656813842,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "analytic_error_note": null,
+      "explicit_l2_required": true,
+      "quality_metric_valid": true,
+      "residual_note": ""
+    },
+    "coarse_precheck_attempted": false,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 1,
+    "execution_stage_runtime_s": 0.007628202438354492
+  },
+  {
+    "plan_id": "plan_fd_central_imex_rk4_medium",
+    "plan": {
+      "plan_id": "plan_fd_central_imex_rk4_medium",
+      "description": "Medium-resolution 2nd-order centered finite difference spatial discretization with IMEX RK4 time stepping treating linear terms implicitly and nonlinear terms explicitly.",
+      "literature_reference": "Not directly from retrieved_context; IMEX schemes recommended for linear wave systems with stiff components.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 128,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "stencil": "centered",
+          "boundary_condition": "periodic"
+        }
+      },
+      "time_stepping": {
+        "method": "IMEX RK4",
+        "dt": 0.02,
+        "Nt": 100,
+        "t_final": 2.0,
+        "explicit_or_implicit": "semi-implicit",
+        "order": 4,
+        "extra_parameters": {
+          "implicit_terms": "linear wave operator",
+          "explicit_terms": "none (linear system)",
+          "linear_solver": "direct"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_central_imex_rk4_medium",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Accepted with perfect scores; IMEX RK4 is stable and accurate, though for this linear, non-stiff problem, the benefit over explicit RK4 is marginal."
+    },
+    "branch_name": "direct_dense",
+    "metrics": {
+      "branch_name": "direct_dense",
+      "runtime_s": 0.007397890090942383,
+      "l2_error": 0.001755119901580522,
+      "max_error": 0.00073038759480476,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "analytic_error_note": null,
+      "explicit_l2_required": true,
+      "quality_metric_valid": true,
+      "residual_note": ""
+    },
+    "coarse_precheck_attempted": false,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 1,
+    "execution_stage_runtime_s": 0.007397890090942383
+  }
+]

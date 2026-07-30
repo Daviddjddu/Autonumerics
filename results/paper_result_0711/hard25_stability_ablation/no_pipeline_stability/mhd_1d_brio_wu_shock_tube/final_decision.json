@@ -1,0 +1,26 @@
+{
+  "best_plan_id": "plan_3_fvm_weno5_rk4",
+  "reasoning": "All evaluated solver plans failed to execute (error: execution_failed), and no numerical metrics are available for comparison. Therefore, no plan can be selected as the best.",
+  "ranking": [
+    {
+      "plan_id": "plan_3_fvm_weno5_rk4",
+      "rank": 1
+    },
+    {
+      "plan_id": "plan_8_dg_p3_rk4",
+      "rank": 2
+    },
+    {
+      "plan_id": "plan_7_dg_p2_rk3",
+      "rank": 3
+    },
+    {
+      "plan_id": "plan_2_fvm_hllc_rk3",
+      "rank": 4
+    },
+    {
+      "plan_id": "plan_6_fd_upwind_rk3",
+      "rank": 5
+    }
+  ]
+}

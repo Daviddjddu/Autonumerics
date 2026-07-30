@@ -1,0 +1,290 @@
+[
+  {
+    "plan_id": "plan_01_fv_upwind_explicit",
+    "description": "Finite volume upwind scheme with explicit SSPRK3 time stepping for 1D viscous Burgers with periodic BCs",
+    "literature_reference": "LeVeque (2002), finite-volume and upwind ideas for transport.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 256,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "flux_type": "upwind",
+        "reconstruction": "piecewise_constant",
+        "periodic_bc": true
+      }
+    },
+    "time_stepping": {
+      "method": "SSPRK3",
+      "dt": 0.0005,
+      "Nt": 4000,
+      "t_final": 2.0,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL": 0.4,
+        "output_dt": 0.01
+      }
+    }
+  },
+  {
+    "plan_id": "plan_02_fv_godunov_tvd_explicit",
+    "description": "Finite volume Godunov scheme with TVD MUSCL reconstruction and explicit SSPRK3 time stepping",
+    "literature_reference": "LeVeque (2002), Godunov/TVD finite-volume schemes.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 512,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "flux_type": "godunov",
+        "reconstruction": "MUSCL_TVD",
+        "limiter": "van_leer",
+        "periodic_bc": true
+      }
+    },
+    "time_stepping": {
+      "method": "SSPRK3",
+      "dt": 0.00025,
+      "Nt": 8000,
+      "t_final": 2.0,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL": 0.3,
+        "output_dt": 0.01
+      }
+    }
+  },
+  {
+    "plan_id": "plan_03_finite_difference_crank_nicolson",
+    "description": "Second-order central finite difference in space with Crank-Nicolson implicit time stepping for diffusion and explicit treatment of nonlinear convection",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 256,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "periodic_bc": true,
+        "stencil": "central"
+      }
+    },
+    "time_stepping": {
+      "method": "IMEX Crank-Nicolson / explicit RK2",
+      "dt": 0.001,
+      "Nt": 2000,
+      "t_final": 2.0,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 2,
+      "extra_parameters": {
+        "treat_diffusion_implicit": true,
+        "treat_convection_explicit": true,
+        "output_dt": 0.01
+      }
+    }
+  },
+  {
+    "plan_id": "plan_04_spectral_fourier_explicit_rk4",
+    "description": "Fourier spectral method in space with explicit classical RK4 time stepping for periodic viscous Burgers",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "spectral",
+      "Nx": 512,
+      "Ny": null,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "basis": "Fourier",
+        "periodic_bc": true,
+        "dealising": "2/3_rule"
+      }
+    },
+    "time_stepping": {
+      "method": "RK4",
+      "dt": 0.0001,
+      "Nt": 20000,
+      "t_final": 2.0,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {
+        "CFL": 0.2,
+        "output_dt": 0.01
+      }
+    }
+  },
+  {
+    "plan_id": "plan_05_spectral_fourier_imex",
+    "description": "Fourier spectral spatial discretization with IMEX time stepping: implicit diffusion and explicit nonlinear convection",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "spectral",
+      "Nx": 512,
+      "Ny": null,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "basis": "Fourier",
+        "periodic_bc": true,
+        "dealising": "2/3_rule"
+      }
+    },
+    "time_stepping": {
+      "method": "IMEX RK3",
+      "dt": 0.001,
+      "Nt": 2000,
+      "t_final": 2.0,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 3,
+      "extra_parameters": {
+        "implicit_diffusion": true,
+        "explicit_convection": true,
+        "output_dt": 0.01
+      }
+    }
+  },
+  {
+    "plan_id": "plan_06_fem_linear_lagrange_backward_euler",
+    "description": "Finite element method with linear Lagrange elements and fully implicit backward Euler time stepping",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 128,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "element_type": "linear_lagrange",
+        "periodic_bc": true
+      }
+    },
+    "time_stepping": {
+      "method": "backward_euler",
+      "dt": 0.005,
+      "Nt": 400,
+      "t_final": 2.0,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {
+        "output_dt": 0.01
+      }
+    }
+  },
+  {
+    "plan_id": "plan_07_fem_quadratic_lagrange_crank_nicolson",
+    "description": "Finite element method with quadratic Lagrange elements and Crank-Nicolson time stepping for improved accuracy",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 128,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "element_type": "quadratic_lagrange",
+        "periodic_bc": true
+      }
+    },
+    "time_stepping": {
+      "method": "crank_nicolson",
+      "dt": 0.0025,
+      "Nt": 800,
+      "t_final": 2.0,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "output_dt": 0.01
+      }
+    }
+  },
+  {
+    "plan_id": "plan_08_finite_difference_weno5_explicit_ssprk3",
+    "description": "Fifth-order WENO finite difference scheme with explicit SSPRK3 time stepping for convection-dominated viscous Burgers",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 512,
+      "Ny": null,
+      "Nz": null,
+      "order": 5,
+      "extra_parameters": {
+        "reconstruction": "WENO5",
+        "periodic_bc": true
+      }
+    },
+    "time_stepping": {
+      "method": "SSPRK3",
+      "dt": 0.0002,
+      "Nt": 10000,
+      "t_final": 2.0,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL": 0.3,
+        "output_dt": 0.01
+      }
+    }
+  },
+  {
+    "plan_id": "plan_09_finite_volume_hllc_roe_explicit_ssprk3",
+    "description": "Finite volume Roe approximate Riemann solver with HLLC flux and explicit SSPRK3 time stepping",
+    "literature_reference": "LeVeque (2002), finite-volume and upwind ideas for transport.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 512,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "flux_type": "roe",
+        "riemann_solver": "HLLC",
+        "reconstruction": "MUSCL_TVD",
+        "limiter": "minmod",
+        "periodic_bc": true
+      }
+    },
+    "time_stepping": {
+      "method": "SSPRK3",
+      "dt": 0.00025,
+      "Nt": 8000,
+      "t_final": 2.0,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL": 0.3,
+        "output_dt": 0.01
+      }
+    }
+  },
+  {
+    "plan_id": "plan_10_finite_difference_central_explicit_rk4",
+    "description": "Second-order central finite difference spatial discretization with explicit classical RK4 time stepping",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 256,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "stencil": "central",
+        "periodic_bc": true
+      }
+    },
+    "time_stepping": {
+      "method": "RK4",
+      "dt": 0.0005,
+      "Nt": 4000,
+      "t_final": 2.0,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {
+        "CFL": 0.4,
+        "output_dt": 0.01
+      }
+    }
+  }
+]

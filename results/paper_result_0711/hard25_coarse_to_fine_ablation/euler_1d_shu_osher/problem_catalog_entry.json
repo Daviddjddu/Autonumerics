@@ -1,0 +1,10 @@
+{
+  "id": "euler_1d_shu_osher",
+  "family": "euler",
+  "dimension": 1,
+  "order": 1,
+  "time_dependent": true,
+  "linear": false,
+  "stiff": false,
+  "description": "Solve the 1D compressible Euler equations in conservative form U_t + F(U)_x = 0\non x in [-5,5], t in [0,1.8].\nTake gamma = 1.4 and use outflow boundary conditions.\nUse primitive-variable initial data (rho,u,p) = (3.857143, 2.629369, 10.333333)\nfor x < -4 and (rho,u,p) = (1 + 0.2*sin(5*x), 0, 1) for x >= -4.\nTake U = [rho, rho*u, E]^T with E = p/(gamma-1) + 0.5*rho*u^2.\nReference solution: Shu-Osher shock-entropy interaction benchmark."
+}

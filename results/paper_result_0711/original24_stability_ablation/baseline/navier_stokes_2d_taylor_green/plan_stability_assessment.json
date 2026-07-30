@@ -1,0 +1,92 @@
+[
+  {
+    "plan_id": "plan_fd_implicit_cn_128",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "No major structural incompatibility was detected by the pre-execution evaluator."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "plan_fd_implicit_backward_euler_64",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "No major structural incompatibility was detected by the pre-execution evaluator."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "plan_adi_128",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "ADI is a reasonable multidimensional diffusion strategy."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "plan_spectral_pseudo_256",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "Periodic boundary conditions are compatible with spectral discretization. Time-history storage may be expensive; consider saving only diagnostics/final state."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "plan_fem_implicit_64",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "No major structural incompatibility was detected by the pre-execution evaluator."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "plan_fem_cn_128",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "No major structural incompatibility was detected by the pre-execution evaluator."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "plan_fv_explicit_runge_kutta_128",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "Time-history storage may be expensive; consider saving only diagnostics/final state."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "plan_fv_implicit_adi_64",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "ADI is a reasonable multidimensional diffusion strategy."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "plan_pseudo_spectral_imex_128",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "Periodic boundary conditions are compatible with spectral discretization."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "plan_fem_semi_implicit_cn_64",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "No major structural incompatibility was detected by the pre-execution evaluator."
+    ],
+    "issues": []
+  }
+]

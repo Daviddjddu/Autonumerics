@@ -1,0 +1,307 @@
+[
+  {
+    "plan_id": "plan_4_fvm_weno5_runge_kutta3",
+    "plan": {
+      "plan_id": "plan_4_fvm_weno5_runge_kutta3",
+      "description": "Apply fifth-order WENO finite volume scheme for spatial discretization to capture sharp gradients and nonconvex flux features. Time stepping with third-order SSP Runge-Kutta. Use 300 uniform cells, final time 0.4.",
+      "literature_reference": "Jiang, G.-S., & Shu, C.-W. (1996). Efficient implementation of weighted ENO schemes. Journal of Computational Physics.",
+      "spatial_discretization": {
+        "scheme": "finite_volume_WENO5",
+        "Nx": 300,
+        "Ny": null,
+        "Nz": null,
+        "order": 5,
+        "extra_parameters": {
+          "mesh_type": "uniform"
+        }
+      },
+      "time_stepping": {
+        "method": "ssp_runge_kutta_3",
+        "dt": 0.0005,
+        "Nt": null,
+        "t_final": 0.4,
+        "explicit_or_implicit": "explicit",
+        "order": 3,
+        "extra_parameters": {
+          "CFL": 0.6
+        }
+      },
+      "_llm_score": 95,
+      "_llm_score_rationale": "WENO5 with third-order time stepping is highly accurate, especially for problems with sharp gradients and nonconvex fluxes. The increased resolution and high order make it very suitable, though at higher computational cost."
+    },
+    "metrics": {
+      "runtime_s": 38.014569997787476,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 0.31445837431038476,
+      "relative_residual": 0.3878447314862964,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "final_code_path": "corrected_results/ablation_study_hard25/stability/ablation_2026-07-09_23-20-50/no_pipeline_stability/run_conservation_law_1d_nonconvex_flux_2026-07-10_02-37-48/code/plan_plan_4_fvm_weno5_runge_kutta3/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1
+  },
+  {
+    "plan_id": "plan_8_finite_difference_weno5_runge_kutta3",
+    "plan": {
+      "plan_id": "plan_8_finite_difference_weno5_runge_kutta3",
+      "description": "Fifth-order WENO finite difference scheme for spatial discretization combined with third-order SSP Runge-Kutta time stepping. Use 300 uniform points, final time 0.4.",
+      "literature_reference": "Shu, C.-W. (1998). Essentially Non-Oscillatory and Weighted Essentially Non-Oscillatory Schemes for Hyperbolic Conservation Laws. NASA/CR-97-206253.",
+      "spatial_discretization": {
+        "scheme": "finite_difference_WENO5",
+        "Nx": 300,
+        "Ny": null,
+        "Nz": null,
+        "order": 5,
+        "extra_parameters": {
+          "mesh_type": "uniform"
+        }
+      },
+      "time_stepping": {
+        "method": "ssp_runge_kutta_3",
+        "dt": 0.0005,
+        "Nt": null,
+        "t_final": 0.4,
+        "explicit_or_implicit": "explicit",
+        "order": 3,
+        "extra_parameters": {
+          "CFL": 0.6
+        }
+      },
+      "_llm_score": 94,
+      "_llm_score_rationale": "Fifth-order WENO finite difference with third-order time stepping is highly accurate for nonconvex conservation laws, capturing shocks and rarefactions well. Computational cost is higher, but suitability is excellent."
+    },
+    "metrics": {
+      "runtime_s": 74.35161018371582,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 0.783561167945145,
+      "relative_residual": 0.948608356713613,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "final_code_path": "corrected_results/ablation_study_hard25/stability/ablation_2026-07-09_23-20-50/no_pipeline_stability/run_conservation_law_1d_nonconvex_flux_2026-07-10_02-37-48/code/plan_plan_8_finite_difference_weno5_runge_kutta3/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 3,
+    "total_dense_attempts": 1
+  },
+  {
+    "plan_id": "plan_6_discontinuous_galerkin_p3_runge_kutta4",
+    "plan": {
+      "plan_id": "plan_6_discontinuous_galerkin_p3_runge_kutta4",
+      "description": "Fourth-order discontinuous Galerkin method (polynomial degree 3) with local Lax-Friedrichs flux. Time stepping with classical fourth-order explicit Runge-Kutta. 80 elements, final time 0.4.",
+      "literature_reference": "Hesthaven, J. S., & Warburton, T. (2008). Nodal Discontinuous Galerkin Methods: Algorithms, Analysis, and Applications. Springer.",
+      "spatial_discretization": {
+        "scheme": "discontinuous_galerkin",
+        "Nx": 80,
+        "Ny": null,
+        "Nz": null,
+        "order": 4,
+        "extra_parameters": {
+          "numerical_flux": "local Lax-Friedrichs",
+          "polynomial_degree": 3,
+          "mesh_type": "uniform"
+        }
+      },
+      "time_stepping": {
+        "method": "runge_kutta_4",
+        "dt": 0.0008,
+        "Nt": null,
+        "t_final": 0.4,
+        "explicit_or_implicit": "explicit",
+        "order": 4,
+        "extra_parameters": {
+          "CFL": 0.7
+        }
+      },
+      "_llm_score": 93,
+      "_llm_score_rationale": "Fourth-order DG with high-order time stepping is very accurate and efficient for smooth and discontinuous solutions. Slightly fewer elements may affect resolution of fine features, but overall this is an excellent, though more complex, choice."
+    },
+    "metrics": {
+      "runtime_s": 52.5112988948822,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 291.1378031812798,
+      "relative_residual": 485.3003385462581,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "final_code_path": "corrected_results/ablation_study_hard25/stability/ablation_2026-07-09_23-20-50/no_pipeline_stability/run_conservation_law_1d_nonconvex_flux_2026-07-10_02-37-48/code/plan_plan_6_discontinuous_galerkin_p3_runge_kutta4/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 3,
+    "total_dense_attempts": 1
+  },
+  {
+    "plan_id": "plan_5_discontinuous_galerkin_p2_runge_kutta3",
+    "plan": {
+      "plan_id": "plan_5_discontinuous_galerkin_p2_runge_kutta3",
+      "description": "Use a third-order (polynomial degree 2) discontinuous Galerkin method for spatial discretization with local Lax-Friedrichs numerical flux. Time integration with third-order SSP Runge-Kutta. 100 elements, final time 0.4.",
+      "literature_reference": "Cockburn, B., & Shu, C.-W. (1998). The Runge–Kutta Discontinuous Galerkin Method for Conservation Laws V: Multidimensional Systems. Journal of Computational Physics.",
+      "spatial_discretization": {
+        "scheme": "discontinuous_galerkin",
+        "Nx": 100,
+        "Ny": null,
+        "Nz": null,
+        "order": 3,
+        "extra_parameters": {
+          "numerical_flux": "local Lax-Friedrichs",
+          "polynomial_degree": 2,
+          "mesh_type": "uniform"
+        }
+      },
+      "time_stepping": {
+        "method": "ssp_runge_kutta_3",
+        "dt": 0.001,
+        "Nt": null,
+        "t_final": 0.4,
+        "explicit_or_implicit": "explicit",
+        "order": 3,
+        "extra_parameters": {
+          "CFL": 0.8
+        }
+      },
+      "_llm_score": 90,
+      "_llm_score_rationale": "DG methods are highly accurate and flexible for conservation laws. Third-order accuracy with a reasonable number of elements offers a strong balance of accuracy and efficiency, though implementation is more complex."
+    },
+    "metrics": {
+      "runtime_s": 35.23918700218201,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 40.86139670427292,
+      "relative_residual": 45.97043474682909,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "final_code_path": "corrected_results/ablation_study_hard25/stability/ablation_2026-07-09_23-20-50/no_pipeline_stability/run_conservation_law_1d_nonconvex_flux_2026-07-10_02-37-48/code/plan_plan_5_discontinuous_galerkin_p2_runge_kutta3/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 2,
+    "total_dense_attempts": 1
+  },
+  {
+    "plan_id": "plan_3_fvm_muscl_runge_kutta2",
+    "plan": {
+      "plan_id": "plan_3_fvm_muscl_runge_kutta2",
+      "description": "Use second-order MUSCL finite volume method with minmod slope limiter for spatial reconstruction. Time integration with second-order strong stability preserving Runge-Kutta (SSP RK2). 200 uniform cells, final time 0.4.",
+      "literature_reference": "van Leer, B. (1979). Towards the ultimate conservative difference scheme. V. A second-order sequel to Godunov's method. Journal of Computational Physics.",
+      "spatial_discretization": {
+        "scheme": "finite_volume_MUSCL",
+        "Nx": 200,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "slope_limiter": "minmod",
+          "mesh_type": "uniform"
+        }
+      },
+      "time_stepping": {
+        "method": "ssp_runge_kutta_2",
+        "dt": 0.001,
+        "Nt": null,
+        "t_final": 0.4,
+        "explicit_or_implicit": "explicit",
+        "order": 2,
+        "extra_parameters": {
+          "CFL": 0.9
+        }
+      },
+      "_llm_score": 88,
+      "_llm_score_rationale": "The MUSCL scheme with minmod limiter provides second-order accuracy and good shock capturing while controlling spurious oscillations. It balances accuracy, cost, and implementation clarity well for this problem."
+    },
+    "metrics": {
+      "runtime_s": 29.951929092407227,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 0.17904833027451286,
+      "relative_residual": 0.219090929380805,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "final_code_path": "corrected_results/ablation_study_hard25/stability/ablation_2026-07-09_23-20-50/no_pipeline_stability/run_conservation_law_1d_nonconvex_flux_2026-07-10_02-37-48/code/plan_plan_3_fvm_muscl_runge_kutta2/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 2,
+    "total_dense_attempts": 1
+  }
+]

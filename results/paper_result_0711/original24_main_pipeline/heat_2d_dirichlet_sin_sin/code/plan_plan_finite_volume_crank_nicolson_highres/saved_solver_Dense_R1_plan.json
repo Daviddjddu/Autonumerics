@@ -1,0 +1,42 @@
+{
+  "plan_id": "plan_finite_volume_crank_nicolson_highres",
+  "description": "High-resolution finite volume with Crank-Nicolson time stepping for second-order accuracy.",
+  "literature_reference": "LeVeque (2002); Strikwerda (2004).",
+  "spatial_discretization": {
+    "scheme": "finite_volume",
+    "Nx": 60,
+    "Ny": 60,
+    "Nz": null,
+    "order": 2,
+    "extra_parameters": {
+      "grid_type": "uniform",
+      "boundary_conditions": "homogeneous_dirichlet",
+      "flux_type": "central_diffusion_flux"
+    }
+  },
+  "time_stepping": {
+    "method": "crank_nicolson",
+    "dt": 0.00167,
+    "Nt": 60,
+    "t_final": 0.1,
+    "explicit_or_implicit": "implicit",
+    "order": 2,
+    "extra_parameters": {}
+  },
+  "_plan_evaluation": {
+    "plan_id": "plan_finite_volume_crank_nicolson_highres",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  "_llm_score": 100,
+  "_llm_score_rationale": "High-resolution finite volume with Crank-Nicolson is accurate, stable, and efficient for this diffusion-dominated PDE. No major weaknesses."
+}

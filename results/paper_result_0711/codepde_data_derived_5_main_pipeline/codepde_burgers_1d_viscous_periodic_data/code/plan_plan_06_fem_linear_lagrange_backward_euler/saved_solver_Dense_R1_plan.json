@@ -1,0 +1,43 @@
+{
+  "plan_id": "plan_06_fem_linear_lagrange_backward_euler",
+  "description": "Finite element method with linear Lagrange elements and fully implicit backward Euler time stepping",
+  "literature_reference": null,
+  "spatial_discretization": {
+    "scheme": "fem",
+    "Nx": 128,
+    "Ny": null,
+    "Nz": null,
+    "order": 1,
+    "extra_parameters": {
+      "element_type": "linear_lagrange",
+      "periodic_bc": true
+    }
+  },
+  "time_stepping": {
+    "method": "backward_euler",
+    "dt": 0.005,
+    "Nt": 400,
+    "t_final": 2.0,
+    "explicit_or_implicit": "implicit",
+    "order": 1,
+    "extra_parameters": {
+      "output_dt": 0.01
+    }
+  },
+  "_plan_evaluation": {
+    "plan_id": "plan_06_fem_linear_lagrange_backward_euler",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  "_llm_score": 100,
+  "_llm_score_rationale": "Fully implicit backward Euler is robust and stable for diffusion, though lower order. Pre-execution evaluation fully accepts this plan."
+}

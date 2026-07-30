@@ -1,0 +1,26 @@
+{
+  "best_plan_id": "plan_01_fv_upwind_explicit",
+  "reasoning": "All plans use appropriate discretizations and boundary conditions for the 1D inviscid Burgers equation with periodic BCs. Plan_02 is ruled out due to an extremely large residual (residual_l2 ~7e11, relative_residual ~1), indicating a failed or unstable run. Plan_04 and plan_08 have much higher residuals (residual_l2 5.94 and 0.56, relative_residual 0.89 and 0.31, respectively) than plan_01 (residual_l2 0.008, relative_residual 0.0045). Plan_03 is stable and efficient but has a higher residual (residual_l2 0.018, relative_residual 0.010) than plan_01. Plan_01 achieves the lowest residual errors and has a fast runtime (0.039s), making it the best balance of accuracy and efficiency. All plans are stable and appropriate, but plan_01 is clearly superior in residual error.",
+  "ranking": [
+    {
+      "plan_id": "plan_01_fv_upwind_explicit",
+      "rank": 1
+    },
+    {
+      "plan_id": "plan_03_fv_upwind_implicit_euler",
+      "rank": 2
+    },
+    {
+      "plan_id": "plan_08_fem_discontinuous_galerkin_implicit",
+      "rank": 3
+    },
+    {
+      "plan_id": "plan_04_fv_godunov_tvd_implicit_crank_nicolson",
+      "rank": 4
+    },
+    {
+      "plan_id": "plan_02_fv_godunov_tvd_explicit",
+      "rank": 5
+    }
+  ]
+}

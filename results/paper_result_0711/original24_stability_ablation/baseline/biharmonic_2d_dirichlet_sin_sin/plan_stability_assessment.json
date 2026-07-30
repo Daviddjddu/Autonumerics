@@ -1,0 +1,96 @@
+[
+  {
+    "plan_id": "fd_13pt_biharmonic_dirichlet",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "No major structural incompatibility was detected by the pre-execution evaluator."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "fem_lagrange_quad_order2",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "Grid is cheap but may be too coarse for multidimensional accuracy."
+    ],
+    "issues": [
+      "Resolution may be marginal for sharp gradients, waves, or high-order dynamics."
+    ]
+  },
+  {
+    "plan_id": "spectral_chebyshev_collocation",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "Grid is cheap but may be too coarse for multidimensional accuracy."
+    ],
+    "issues": [
+      "Resolution may be marginal for sharp gradients, waves, or high-order dynamics."
+    ]
+  },
+  {
+    "plan_id": "fd_9pt_laplacian_squared",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "No major structural incompatibility was detected by the pre-execution evaluator."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "imex_fem_biharmonic",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "Grid is cheap but may be too coarse for multidimensional accuracy."
+    ],
+    "issues": [
+      "Steady problem includes unnecessary time stepping.",
+      "Resolution may be marginal for sharp gradients, waves, or high-order dynamics."
+    ]
+  },
+  {
+    "plan_id": "semi_implicit_fd_biharmonic",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "No major structural incompatibility was detected by the pre-execution evaluator."
+    ],
+    "issues": [
+      "Steady problem includes unnecessary time stepping."
+    ]
+  },
+  {
+    "plan_id": "spectral_fem_hybrid",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "Grid is cheap but may be too coarse for multidimensional accuracy."
+    ],
+    "issues": [
+      "Resolution may be marginal for sharp gradients, waves, or high-order dynamics."
+    ]
+  },
+  {
+    "plan_id": "mixed_fem_c1_elements",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "Grid is cheap but may be too coarse for multidimensional accuracy."
+    ],
+    "issues": [
+      "Grid resolution appears low for a multidimensional PDE."
+    ]
+  },
+  {
+    "plan_id": "fd_compact_scheme_biharmonic",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "No major structural incompatibility was detected by the pre-execution evaluator."
+    ],
+    "issues": []
+  }
+]

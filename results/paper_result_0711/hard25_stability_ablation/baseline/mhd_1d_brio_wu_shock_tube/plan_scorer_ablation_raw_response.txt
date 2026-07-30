@@ -1,0 +1,32 @@
+[
+  {
+    "plan_id": "fd_rk3_weno5",
+    "score": 90,
+    "rationale": "High-order WENO5 with RK3 is well-suited for 1D MHD shock tubes, providing robust shock capturing and high accuracy, though the plan evaluation suggests minor modifications for optimal upwinding."
+  },
+  {
+    "plan_id": "fd_rk4_lf_flux",
+    "score": 85,
+    "rationale": "RK4 with Lax-Friedrichs flux is robust and simple but more diffusive and less accurate at shocks than WENO or HLLD-based schemes; plan evaluation recommends more advanced shock-capturing."
+  },
+  {
+    "plan_id": "fd_rk3_muscl_hll",
+    "score": 87,
+    "rationale": "MUSCL-HLL with RK3 is a standard, robust shock-capturing approach for hyperbolic systems, though not as high-order as WENO5; plan evaluation suggests minor improvements."
+  },
+  {
+    "plan_id": "fd_rk2_lf_lowres",
+    "score": 75,
+    "rationale": "Low resolution and second-order accuracy make this plan efficient but unsuitable for capturing fine shock structure in MHD; best for exploratory runs, as noted in the plan."
+  },
+  {
+    "plan_id": "fd_rk3_eno3_hllc",
+    "score": 88,
+    "rationale": "ENO3-HLLC with RK3 offers good shock resolution and stability for MHD, though WENO5/HLLD is generally preferred for the highest accuracy; plan evaluation suggests only minor modifications."
+  },
+  {
+    "plan_id": "fd_rk4_weno5_hlld",
+    "score": 100,
+    "rationale": "This plan combines state-of-the-art WENO5 spatial discretization, HLLD Riemann solver, and high-order RK4 time stepping, providing excellent stability, accuracy, and robustness for the Brio-Wu MHD shock tube."
+  }
+]

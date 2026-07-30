@@ -1,0 +1,46 @@
+{
+  "plan_id": "plan_fem_stabilized_128",
+  "description": "Finite element method with stabilized equal-order interpolation (P1-P1) on 128x128 mesh and Crank-Nicolson time stepping.",
+  "literature_reference": null,
+  "spatial_discretization": {
+    "scheme": "fem",
+    "Nx": 128,
+    "Ny": 128,
+    "Nz": null,
+    "order": 1,
+    "extra_parameters": {
+      "element_type": "P1-P1 stabilized",
+      "periodic_bc": true,
+      "mesh_type": "structured"
+    }
+  },
+  "time_stepping": {
+    "method": "Crank-Nicolson",
+    "dt": 0.01,
+    "Nt": 100,
+    "t_final": 1.0,
+    "explicit_or_implicit": "implicit",
+    "order": 2,
+    "extra_parameters": {
+      "stabilization": "SUPG",
+      "pressure_projection": false,
+      "output_dt": 0.01
+    }
+  },
+  "_plan_evaluation": {
+    "plan_id": "plan_fem_stabilized_128",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  "_llm_score": 96,
+  "_llm_score_rationale": "Stabilized FEM with Crank-Nicolson is robust and accurate for incompressible flow on periodic domains. The 128x128 mesh is sufficient. Pre-execution evaluation is positive."
+}

@@ -1,0 +1,310 @@
+[
+  {
+    "plan_id": "plan_01_fourier_spectral_crank_nicolson",
+    "description": "Fourier spectral spatial discretization with Crank-Nicolson implicit time stepping for unconditionally stable, second-order accurate solution of the linear Schrödinger equation with periodic BCs.",
+    "literature_reference": "Trefethen (2000), spectral methods for smooth periodic problems.",
+    "spatial_discretization": {
+      "scheme": "fourier_spectral",
+      "Nx": 128,
+      "Ny": null,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "domain": [
+          0,
+          6.283185307179586
+        ],
+        "periodic": true
+      }
+    },
+    "time_stepping": {
+      "method": "crank_nicolson",
+      "dt": 0.01,
+      "Nt": 100,
+      "t_final": 1.0,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "stability": "unconditionally stable for linear Schrödinger",
+        "notes": "Implicit midpoint method preserves norm and phase accuracy"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_02_fourier_spectral_split_step",
+    "description": "Fourier spectral spatial discretization combined with a Strang splitting method separating linear dispersion and potential (zero here) for efficient time stepping with dt=0.005.",
+    "literature_reference": "Trefethen (2000), spectral methods for smooth periodic problems.",
+    "spatial_discretization": {
+      "scheme": "fourier_spectral",
+      "Nx": 256,
+      "Ny": null,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "domain": [
+          0,
+          6.283185307179586
+        ],
+        "periodic": true
+      }
+    },
+    "time_stepping": {
+      "method": "strang_splitting",
+      "dt": 0.005,
+      "Nt": 200,
+      "t_final": 1.0,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 2,
+      "extra_parameters": {
+        "notes": "Splitting exploits linearity and periodicity; stable for chosen dt"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_03_pseudospectral_runge_kutta4",
+    "description": "Fourier pseudospectral spatial discretization with classical explicit 4th-order Runge-Kutta time stepping, dt chosen for stability and accuracy.",
+    "literature_reference": "Trefethen (2000), pseudospectral treatment of nonlinear terms.",
+    "spatial_discretization": {
+      "scheme": "pseudospectral",
+      "Nx": 128,
+      "Ny": null,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "domain": [
+          0,
+          6.283185307179586
+        ],
+        "periodic": true
+      }
+    },
+    "time_stepping": {
+      "method": "runge_kutta_4",
+      "dt": 0.001,
+      "Nt": 1000,
+      "t_final": 1.0,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {
+        "stability": "dt chosen to satisfy CFL-like condition for Schrödinger",
+        "notes": "High order explicit method with small dt for stability"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_04_finite_difference_crank_nicolson",
+    "description": "Second-order central finite difference spatial discretization with Crank-Nicolson implicit time stepping to ensure unconditional stability and norm preservation.",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 256,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "domain": [
+          0,
+          6.283185307179586
+        ],
+        "periodic": true
+      }
+    },
+    "time_stepping": {
+      "method": "crank_nicolson",
+      "dt": 0.01,
+      "Nt": 100,
+      "t_final": 1.0,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "notes": "Implicit scheme stable for all dt; finite difference approximates Laplacian"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_05_finite_difference_leapfrog",
+    "description": "Second-order central finite difference spatial discretization with explicit leapfrog time stepping, dt chosen for stability under CFL condition.",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 128,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "domain": [
+          0,
+          6.283185307179586
+        ],
+        "periodic": true
+      }
+    },
+    "time_stepping": {
+      "method": "leapfrog",
+      "dt": 0.0005,
+      "Nt": 2000,
+      "t_final": 1.0,
+      "explicit_or_implicit": "explicit",
+      "order": 2,
+      "extra_parameters": {
+        "stability": "dt respects CFL condition for explicit leapfrog",
+        "notes": "Leapfrog is time-reversible and symplectic, suitable for Schrödinger"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_06_finite_element_crank_nicolson",
+    "description": "Continuous Galerkin finite element method with piecewise linear elements in space and Crank-Nicolson time stepping for stable and accurate solution.",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 64,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "domain": [
+          0,
+          6.283185307179586
+        ],
+        "periodic": true,
+        "element_type": "Lagrange linear"
+      }
+    },
+    "time_stepping": {
+      "method": "crank_nicolson",
+      "dt": 0.01,
+      "Nt": 100,
+      "t_final": 1.0,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "notes": "FEM handles periodic BCs naturally; implicit time stepping stable"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_07_finite_element_imex_runge_kutta",
+    "description": "Finite element spatial discretization with IMEX Runge-Kutta time stepping treating linear Laplacian implicitly and zero potential explicitly for efficiency.",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 64,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "domain": [
+          0,
+          6.283185307179586
+        ],
+        "periodic": true,
+        "element_type": "Lagrange quadratic"
+      }
+    },
+    "time_stepping": {
+      "method": "imex_runge_kutta",
+      "dt": 0.01,
+      "Nt": 100,
+      "t_final": 1.0,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 3,
+      "extra_parameters": {
+        "notes": "IMEX exploits linearity; implicit Laplacian for stability"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_08_fourier_spectral_leapfrog",
+    "description": "Fourier spectral spatial discretization with explicit leapfrog time stepping, dt chosen for stability and symplectic integration.",
+    "literature_reference": "Trefethen (2000), spectral methods for smooth periodic problems.",
+    "spatial_discretization": {
+      "scheme": "fourier_spectral",
+      "Nx": 128,
+      "Ny": null,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "domain": [
+          0,
+          6.283185307179586
+        ],
+        "periodic": true
+      }
+    },
+    "time_stepping": {
+      "method": "leapfrog",
+      "dt": 0.001,
+      "Nt": 1000,
+      "t_final": 1.0,
+      "explicit_or_implicit": "explicit",
+      "order": 2,
+      "extra_parameters": {
+        "stability": "dt respects spectral CFL condition",
+        "notes": "Leapfrog preserves symplectic structure, suitable for Schrödinger"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_09_pseudospectral_exponential_integrator",
+    "description": "Fourier pseudospectral spatial discretization combined with exponential time differencing (ETD) Runge-Kutta method for efficient and stable integration.",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "pseudospectral",
+      "Nx": 256,
+      "Ny": null,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "domain": [
+          0,
+          6.283185307179586
+        ],
+        "periodic": true
+      }
+    },
+    "time_stepping": {
+      "method": "etd_runge_kutta4",
+      "dt": 0.005,
+      "Nt": 200,
+      "t_final": 1.0,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {
+        "notes": "ETD methods handle linear stiff terms exactly, improving stability"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_10_finite_volume_runge_kutta",
+    "description": "Finite volume spatial discretization with second-order Runge-Kutta explicit time stepping, adapted for periodic domain and Schrödinger operator.",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 128,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "domain": [
+          0,
+          6.283185307179586
+        ],
+        "periodic": true,
+        "flux_type": "central"
+      }
+    },
+    "time_stepping": {
+      "method": "runge_kutta_2",
+      "dt": 0.001,
+      "Nt": 1000,
+      "t_final": 1.0,
+      "explicit_or_implicit": "explicit",
+      "order": 2,
+      "extra_parameters": {
+        "stability": "dt chosen for explicit stability",
+        "notes": "Finite volume less common for Schrödinger but feasible with central flux"
+      }
+    }
+  }
+]

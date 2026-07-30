@@ -1,0 +1,96 @@
+[
+  {
+    "plan_id": "plan_01_fd_rk4_spectral_spatial",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "Periodic boundary conditions are compatible with spectral discretization. Time-history storage may be expensive; consider saving only diagnostics/final state."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "plan_02_fd_central_diff_rk3",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "Time-history storage may be expensive; consider saving only diagnostics/final state."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "plan_03_fd_upwind_runge_kutta_2nd_order",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "Time-history storage may be expensive; consider saving only diagnostics/final state."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "plan_04_fd_central_diff_imex_euler",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "No major structural incompatibility was detected by the pre-execution evaluator."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "plan_05_fem_crank_nicolson",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "No major structural incompatibility was detected by the pre-execution evaluator."
+    ],
+    "issues": [
+      "Grid resolution appears low for a multidimensional PDE."
+    ]
+  },
+  {
+    "plan_id": "plan_06_fem_backward_euler",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "No major structural incompatibility was detected by the pre-execution evaluator."
+    ],
+    "issues": [
+      "Grid resolution appears low for a multidimensional PDE."
+    ]
+  },
+  {
+    "plan_id": "plan_07_fd_spectral_element_rk4",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "Periodic boundary conditions are compatible with spectral discretization."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "plan_08_fd_central_diff_rk4_high_res",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "Very large spatial grid may create substantial memory/runtime burden. Storing all time snapshots may be memory-heavy; prefer sparse snapshot storage."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "plan_09_fd_upwind_rk3_low_res",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "No major structural incompatibility was detected by the pre-execution evaluator."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "plan_10_fd_central_diff_rk2_medium_res",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "No major structural incompatibility was detected by the pre-execution evaluator."
+    ],
+    "issues": []
+  }
+]

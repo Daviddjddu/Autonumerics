@@ -1,0 +1,390 @@
+[
+  {
+    "plan_id": "plan_01_fd_2nd_order_leapfrog",
+    "plan": {
+      "plan_id": "plan_01_fd_2nd_order_leapfrog",
+      "description": "Second-order central finite difference in space with leapfrog time stepping for the 1D wave equation under Dirichlet BCs.",
+      "literature_reference": "Strikwerda (2004), centered second-order wave time discretizations.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 100,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "boundary_condition": "homogeneous Dirichlet"
+        }
+      },
+      "time_stepping": {
+        "method": "leapfrog",
+        "dt": 0.0049,
+        "Nt": 1020,
+        "t_final": 5.0,
+        "explicit_or_implicit": "explicit",
+        "order": 2,
+        "extra_parameters": {
+          "cfl_condition": "dt <= dx / c",
+          "c": 1,
+          "dx": 0.01,
+          "notes": "dt chosen to satisfy CFL stability with c=1 and dx=0.01"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_01_fd_2nd_order_leapfrog",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Accepted by pre-execution evaluation with full marks; standard, stable, and efficient for the 1D wave equation with Dirichlet BCs."
+    },
+    "branch_name": "direct_dense",
+    "metrics": {
+      "branch_name": "direct_dense",
+      "runtime_s": 0.006381034851074219,
+      "l2_error": 1.270940157484102e-07,
+      "max_error": 1.2707801866351787e-07,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "coarse_precheck_attempted": false,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 1,
+    "execution_stage_runtime_s": 0.006381034851074219
+  },
+  {
+    "plan_id": "plan_02_fd_4th_order_runge_kutta",
+    "plan": {
+      "plan_id": "plan_02_fd_4th_order_runge_kutta",
+      "description": "Fourth-order finite difference spatial discretization with classical explicit 4th-order Runge-Kutta time integration.",
+      "literature_reference": "Strikwerda (2004), standard Runge-Kutta time integration for nonstiff semi-discrete systems.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 200,
+        "Ny": null,
+        "Nz": null,
+        "order": 4,
+        "extra_parameters": {
+          "boundary_condition": "homogeneous Dirichlet"
+        }
+      },
+      "time_stepping": {
+        "method": "RK4",
+        "dt": 0.0025,
+        "Nt": 2000,
+        "t_final": 5.0,
+        "explicit_or_implicit": "explicit",
+        "order": 4,
+        "extra_parameters": {
+          "cfl_condition": "dt <= dx / c",
+          "c": 1,
+          "dx": 0.005,
+          "notes": "dt chosen conservatively for stability with 4th order spatial discretization"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_02_fd_4th_order_runge_kutta",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Accepted with full marks; higher-order accuracy in both space and time, suitable for smooth wave problems, and stability is ensured by conservative dt."
+    },
+    "branch_name": "direct_dense",
+    "metrics": {
+      "branch_name": "direct_dense",
+      "runtime_s": 42.95271825790405,
+      "l2_error": 1.1054732250378748e-11,
+      "max_error": 5.272309325232705e-11,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 1,
+      "restart_round": 2,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "coarse_precheck_attempted": false,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 1,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 1,
+    "execution_stage_runtime_s": 42.95271825790405
+  },
+  {
+    "plan_id": "plan_03_fem_linear_elements_central_difference_time",
+    "plan": {
+      "plan_id": "plan_03_fem_linear_elements_central_difference_time",
+      "description": "Linear finite element spatial discretization with second-order central difference time stepping.",
+      "literature_reference": null,
+      "spatial_discretization": {
+        "scheme": "fem",
+        "Nx": 50,
+        "Ny": null,
+        "Nz": null,
+        "order": 1,
+        "extra_parameters": {
+          "element_type": "linear Lagrange",
+          "boundary_condition": "homogeneous Dirichlet"
+        }
+      },
+      "time_stepping": {
+        "method": "central_difference",
+        "dt": 0.01,
+        "Nt": 500,
+        "t_final": 5.0,
+        "explicit_or_implicit": "explicit",
+        "order": 2,
+        "extra_parameters": {
+          "cfl_condition": "dt <= dx / c",
+          "c": 1,
+          "dx": 0.02,
+          "notes": "Explicit central difference time stepping with FEM mass lumping"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_03_fem_linear_elements_central_difference_time",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Accepted with full marks; FEM with central difference is robust and standard for wave equations, and mass lumping is appropriate for explicit time stepping."
+    },
+    "branch_name": "direct_dense",
+    "metrics": {
+      "branch_name": "direct_dense",
+      "runtime_s": 0.0023419857025146484,
+      "l2_error": 2.09009961300746e-06,
+      "max_error": 2.0890257541594792e-06,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "coarse_precheck_attempted": false,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 1,
+    "execution_stage_runtime_s": 0.0023419857025146484
+  },
+  {
+    "plan_id": "plan_04_fem_quadratic_elements_implicit_midpoint",
+    "plan": {
+      "plan_id": "plan_04_fem_quadratic_elements_implicit_midpoint",
+      "description": "Quadratic finite element spatial discretization with implicit midpoint time stepping for improved stability.",
+      "literature_reference": null,
+      "spatial_discretization": {
+        "scheme": "fem",
+        "Nx": 40,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "element_type": "quadratic Lagrange",
+          "boundary_condition": "homogeneous Dirichlet"
+        }
+      },
+      "time_stepping": {
+        "method": "implicit_midpoint",
+        "dt": 0.05,
+        "Nt": 100,
+        "t_final": 5.0,
+        "explicit_or_implicit": "implicit",
+        "order": 2,
+        "extra_parameters": {
+          "notes": "Unconditionally stable implicit time stepping allowing larger dt"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_04_fem_quadratic_elements_implicit_midpoint",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Accepted with full marks; implicit midpoint is unconditionally stable, quadratic FEM gives higher spatial accuracy, and large dt increases efficiency."
+    },
+    "branch_name": "direct_dense",
+    "metrics": {
+      "branch_name": "direct_dense",
+      "runtime_s": 0.004415035247802734,
+      "l2_error": 1.0869504453469756,
+      "max_error": 1.086068926549922,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "coarse_precheck_attempted": false,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 1,
+    "execution_stage_runtime_s": 0.004415035247802734
+  },
+  {
+    "plan_id": "plan_05_spectral_chebyshev_collocation_runge_kutta",
+    "plan": {
+      "plan_id": "plan_05_spectral_chebyshev_collocation_runge_kutta",
+      "description": "Spectral Chebyshev collocation in space with explicit 4th-order Runge-Kutta time stepping.",
+      "literature_reference": "Trefethen (2000), spectral methods in MATLAB.",
+      "spatial_discretization": {
+        "scheme": "spectral",
+        "Nx": 64,
+        "Ny": null,
+        "Nz": null,
+        "order": null,
+        "extra_parameters": {
+          "collocation_points": "Chebyshev",
+          "boundary_condition": "homogeneous Dirichlet enforced via basis"
+        }
+      },
+      "time_stepping": {
+        "method": "RK4",
+        "dt": 0.001,
+        "Nt": 5000,
+        "t_final": 5.0,
+        "explicit_or_implicit": "explicit",
+        "order": 4,
+        "extra_parameters": {
+          "cfl_condition": "dt chosen small due to spectral accuracy and stiffness",
+          "notes": "High accuracy spectral method with small dt for stability"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_05_spectral_chebyshev_collocation_runge_kutta",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Accepted with full marks; spectral accuracy is ideal for smooth solutions, and small dt ensures stability for explicit RK4."
+    },
+    "branch_name": "direct_dense",
+    "metrics": {
+      "branch_name": "direct_dense",
+      "runtime_s": 0.06723308563232422,
+      "l2_error": 0.9999999999999943,
+      "max_error": 0.9992333045025371,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "coarse_precheck_attempted": false,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 1,
+    "execution_stage_runtime_s": 0.06723308563232422
+  }
+]

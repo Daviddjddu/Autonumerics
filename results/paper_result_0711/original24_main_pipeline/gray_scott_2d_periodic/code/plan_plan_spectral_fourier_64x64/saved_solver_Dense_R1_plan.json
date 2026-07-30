@@ -1,0 +1,43 @@
+{
+  "plan_id": "plan_spectral_fourier_64x64",
+  "description": "Fourier spectral method in space with 64x64 modes and semi-implicit IMEX time stepping to treat diffusion implicitly and reaction explicitly, leveraging periodic BCs.",
+  "literature_reference": null,
+  "spatial_discretization": {
+    "scheme": "spectral",
+    "Nx": 64,
+    "Ny": 64,
+    "Nz": null,
+    "order": null,
+    "extra_parameters": {
+      "basis": "Fourier",
+      "boundary_conditions": "periodic"
+    }
+  },
+  "time_stepping": {
+    "method": "imex_bdf2",
+    "dt": 0.005,
+    "Nt": 200,
+    "t_final": 1.0,
+    "explicit_or_implicit": "semi-implicit",
+    "order": 2,
+    "extra_parameters": {
+      "output_dt": 0.01
+    }
+  },
+  "_plan_evaluation": {
+    "plan_id": "plan_spectral_fourier_64x64",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "Periodic boundary conditions are compatible with spectral discretization.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  "_llm_score": 100,
+  "_llm_score_rationale": "Fourier spectral methods are optimal for periodic domains and smooth solutions, and IMEX time stepping is well-suited for reaction-diffusion. Fully accepted by the pre-execution evaluation."
+}

@@ -1,0 +1,80 @@
+{
+  "problem_id": "shallow_water_1d_linearized",
+  "problem_catalog": "original24",
+  "seed": 1,
+  "model_config": {
+    "formulator": "gpt-4.1",
+    "planner": "gpt-4.1-mini",
+    "selector": "gpt-4.1",
+    "coder": "gpt-4.1",
+    "critic": "gpt-4.1",
+    "reasoner": "gpt-4.1"
+  },
+  "output_dir": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_shallow_water_1d_linearized_2026-07-11_00-01-09",
+  "family": "shallow_water",
+  "dimension": 1,
+  "time_dependent": true,
+  "method_candidates": [
+    "finite_difference",
+    "runge_kutta"
+  ],
+  "num_raw_plans": 10,
+  "num_deduped_plans": 10,
+  "num_dedup_dropped": 0,
+  "num_evaluator_accept": 8,
+  "num_evaluator_accept_with_modification": 2,
+  "num_evaluator_reject": 0,
+  "num_selected_plans": 5,
+  "best_plan_id": "plan_spectral_rk4_64",
+  "runnable_solver_scripts": [
+    {
+      "plan_id": "plan_fd_rk4_128",
+      "pde_spec_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_shallow_water_1d_linearized_2026-07-11_00-01-09/code/plan_plan_fd_rk4_128/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_shallow_water_1d_linearized_2026-07-11_00-01-09/code/plan_plan_fd_rk4_128/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_shallow_water_1d_linearized_2026-07-11_00-01-09/code/plan_plan_fd_rk4_128/saved_solver_Dense_R1_run.py"
+    },
+    {
+      "plan_id": "plan_fd_cn_256",
+      "pde_spec_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_shallow_water_1d_linearized_2026-07-11_00-01-09/code/plan_plan_fd_cn_256/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_shallow_water_1d_linearized_2026-07-11_00-01-09/code/plan_plan_fd_cn_256/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_shallow_water_1d_linearized_2026-07-11_00-01-09/code/plan_plan_fd_cn_256/saved_solver_Dense_R1_run.py"
+    },
+    {
+      "plan_id": "plan_spectral_rk4_64",
+      "pde_spec_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_shallow_water_1d_linearized_2026-07-11_00-01-09/code/plan_plan_spectral_rk4_64/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_shallow_water_1d_linearized_2026-07-11_00-01-09/code/plan_plan_spectral_rk4_64/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_shallow_water_1d_linearized_2026-07-11_00-01-09/code/plan_plan_spectral_rk4_64/saved_solver_Dense_R1_run.py"
+    },
+    {
+      "plan_id": "plan_spectral_cn_128",
+      "pde_spec_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_shallow_water_1d_linearized_2026-07-11_00-01-09/code/plan_plan_spectral_cn_128/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_shallow_water_1d_linearized_2026-07-11_00-01-09/code/plan_plan_spectral_cn_128/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_shallow_water_1d_linearized_2026-07-11_00-01-09/code/plan_plan_spectral_cn_128/saved_solver_Dense_R1_run.py"
+    },
+    {
+      "plan_id": "plan_fd_imex_64",
+      "pde_spec_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_shallow_water_1d_linearized_2026-07-11_00-01-09/code/plan_plan_fd_imex_64/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_shallow_water_1d_linearized_2026-07-11_00-01-09/code/plan_plan_fd_imex_64/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_shallow_water_1d_linearized_2026-07-11_00-01-09/code/plan_plan_fd_imex_64/saved_solver_Dense_R1_run.py"
+    }
+  ],
+  "stage_times_s": {
+    "formulator_s": 3.5408248901367188,
+    "planner_s": 24.66320013999939,
+    "selector_scoring_s": 15.653717994689941,
+    "codegen_execution_s": 135.7555010318756,
+    "final_selection_s": 4.018595218658447,
+    "final_report_s": 7.584340810775757
+  },
+  "api_cost_totals": {
+    "requests": 11,
+    "input_tokens": 35634,
+    "cached_input_tokens": 10624,
+    "cache_write_tokens": 0,
+    "output_tokens": 14031,
+    "total_tokens": 49665,
+    "estimated_cost_usd": 0.1484344,
+    "unestimated_requests": 0
+  },
+  "api_cost_report_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_shallow_water_1d_linearized_2026-07-11_00-01-09/api_cost_report.json"
+}

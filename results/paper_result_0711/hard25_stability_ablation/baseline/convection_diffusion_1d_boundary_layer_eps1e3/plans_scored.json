@@ -1,0 +1,22 @@
+[
+  {
+    "plan_id": "plan_01_fem_linear_lagrange",
+    "score": 90,
+    "rationale": "Linear Lagrange FEM is robust and stable for elliptic problems, but with a strong boundary layer (eps=1e-3), uniform linear elements may require a very fine mesh or stabilization for accurate boundary layer resolution. Acceptable, but not optimal for sharp layers."
+  },
+  {
+    "plan_id": "plan_03_fem_quadratic_lagrange",
+    "score": 93,
+    "rationale": "Quadratic FEM offers improved accuracy for boundary layers compared to linear elements, especially on uniform meshes, though still may not fully resolve sharp layers without mesh adaptation or stabilization. Slightly higher score for better accuracy at similar cost."
+  },
+  {
+    "plan_id": "plan_04_fd_central_difference",
+    "score": 80,
+    "rationale": "Second-order central differences are formally accurate, but for convection-dominated problems (small eps), they are prone to nonphysical oscillations unless the mesh is extremely fine. Stability is a concern near the boundary layer."
+  },
+  {
+    "plan_id": "plan_05_fd_upwind_difference",
+    "score": 95,
+    "rationale": "Upwind differencing for the convection term stabilizes the solution and suppresses spurious oscillations in the boundary layer, making it highly robust for small eps. Slightly lower accuracy due to first-order upwinding, but overall most suitable for this problem."
+  }
+]

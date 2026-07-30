@@ -1,0 +1,311 @@
+[
+  {
+    "plan_id": "plan_fd_rk3_512",
+    "metrics": {
+      "runtime_s": 43.298304080963135,
+      "l2_error": 1.8185948530944287,
+      "max_error": 1.8185948530954552,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 2,
+      "restarts_used": 0,
+      "restart_round": 1
+    },
+    "plan": {
+      "plan_id": "plan_fd_rk3_512",
+      "description": "High-resolution fourth-order finite difference with third-order strong stability preserving RK3 explicit time stepping",
+      "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 512,
+        "Ny": null,
+        "Nz": null,
+        "order": 4,
+        "extra_parameters": {
+          "boundary_condition": "periodic",
+          "derivative_approximation": "central_difference"
+        }
+      },
+      "time_stepping": {
+        "method": "SSP-RK3",
+        "dt": 0.0025,
+        "Nt": 800,
+        "t_final": 2.0,
+        "explicit_or_implicit": "explicit",
+        "order": 3,
+        "extra_parameters": {
+          "cfl_condition": "dt <= dx / c",
+          "output_dt": 0.0025
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_rk3_512",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 99,
+      "_llm_score_rationale": "Very high spatial and temporal resolution with a strong stability-preserving third-order RK method. This is nearly optimal for accuracy and stability for this problem, though computational cost is high, it is justified for wave propagation."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/original24_rerun_5/batch_2026-07-09_10-38-22/run_euler_1d_linear_acoustics_2026-07-09_11-09-31/code/plan_plan_fd_rk3_512/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24_rerun_5/batch_2026-07-09_10-38-22/run_euler_1d_linear_acoustics_2026-07-09_11-09-31/code/plan_plan_fd_rk3_512/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24_rerun_5/batch_2026-07-09_10-38-22/run_euler_1d_linear_acoustics_2026-07-09_11-09-31/code/plan_plan_fd_rk3_512/saved_solver_Dense_R1_run.py"
+    }
+  },
+  {
+    "plan_id": "plan_fd_rk4_256",
+    "metrics": {
+      "runtime_s": 48.96598792076111,
+      "l2_error": 1.8185948637212555,
+      "max_error": 1.8185948637222813,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 2,
+      "restarts_used": 0,
+      "restart_round": 1
+    },
+    "plan": {
+      "plan_id": "plan_fd_rk4_256",
+      "description": "Fourth-order finite difference spatial discretization with classical explicit RK4 time stepping on a fine grid",
+      "literature_reference": "Strikwerda (2004), standard Runge-Kutta time integration for nonstiff semi-discrete systems.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 256,
+        "Ny": null,
+        "Nz": null,
+        "order": 4,
+        "extra_parameters": {
+          "boundary_condition": "periodic",
+          "derivative_approximation": "central_difference"
+        }
+      },
+      "time_stepping": {
+        "method": "RK4",
+        "dt": 0.005,
+        "Nt": 400,
+        "t_final": 2.0,
+        "explicit_or_implicit": "explicit",
+        "order": 4,
+        "extra_parameters": {
+          "cfl_condition": "dt <= dx / c",
+          "output_dt": 0.005
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_rk4_256",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 98,
+      "_llm_score_rationale": "This plan uses a high-order (fourth) central finite difference scheme and RK4 time stepping on a fine grid, which is highly accurate and stable for linear, non-stiff, wave-like problems with periodic BCs. The computational cost is justified by the accuracy."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/original24_rerun_5/batch_2026-07-09_10-38-22/run_euler_1d_linear_acoustics_2026-07-09_11-09-31/code/plan_plan_fd_rk4_256/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24_rerun_5/batch_2026-07-09_10-38-22/run_euler_1d_linear_acoustics_2026-07-09_11-09-31/code/plan_plan_fd_rk4_256/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24_rerun_5/batch_2026-07-09_10-38-22/run_euler_1d_linear_acoustics_2026-07-09_11-09-31/code/plan_plan_fd_rk4_256/saved_solver_Dense_R1_run.py"
+    }
+  },
+  {
+    "plan_id": "plan_fd_lax_wendroff_256",
+    "metrics": {
+      "runtime_s": 73.07312989234924,
+      "l2_error": 0.0001954598680477297,
+      "max_error": 0.0001777324487189369,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 2,
+      "restarts_used": 0,
+      "restart_round": 1
+    },
+    "plan": {
+      "plan_id": "plan_fd_lax_wendroff_256",
+      "description": "Second-order finite difference with Lax-Wendroff explicit time stepping for wave propagation",
+      "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 256,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "boundary_condition": "periodic",
+          "derivative_approximation": "central_difference"
+        }
+      },
+      "time_stepping": {
+        "method": "Lax-Wendroff",
+        "dt": 0.004,
+        "Nt": 500,
+        "t_final": 2.0,
+        "explicit_or_implicit": "explicit",
+        "order": 2,
+        "extra_parameters": {
+          "cfl_condition": "dt <= dx / c",
+          "output_dt": 0.004
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_lax_wendroff_256",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 93,
+      "_llm_score_rationale": "Lax-Wendroff is second-order and specifically designed for wave propagation, providing good accuracy and stability on a fine grid. Slightly less accurate than higher-order schemes but efficient and well-suited for this problem."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/original24_rerun_5/batch_2026-07-09_10-38-22/run_euler_1d_linear_acoustics_2026-07-09_11-09-31/code/plan_plan_fd_lax_wendroff_256/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24_rerun_5/batch_2026-07-09_10-38-22/run_euler_1d_linear_acoustics_2026-07-09_11-09-31/code/plan_plan_fd_lax_wendroff_256/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24_rerun_5/batch_2026-07-09_10-38-22/run_euler_1d_linear_acoustics_2026-07-09_11-09-31/code/plan_plan_fd_lax_wendroff_256/saved_solver_Dense_R1_run.py"
+    }
+  },
+  {
+    "plan_id": "plan_fd_rk2_128",
+    "metrics": {
+      "runtime_s": 48.94312500953674,
+      "l2_error": 0.0007977668004032798,
+      "max_error": 0.0007255330236456414,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 2,
+      "restarts_used": 0,
+      "restart_round": 1
+    },
+    "plan": {
+      "plan_id": "plan_fd_rk2_128",
+      "description": "Second-order central finite difference with explicit second-order RK2 (Heun's method) time stepping",
+      "literature_reference": "Strikwerda (2004), standard Runge-Kutta time integration for nonstiff semi-discrete systems.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 128,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "boundary_condition": "periodic",
+          "derivative_approximation": "central_difference"
+        }
+      },
+      "time_stepping": {
+        "method": "RK2",
+        "dt": 0.004,
+        "Nt": 500,
+        "t_final": 2.0,
+        "explicit_or_implicit": "explicit",
+        "order": 2,
+        "extra_parameters": {
+          "cfl_condition": "dt <= dx / c",
+          "output_dt": 0.004
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_rk2_128",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 90,
+      "_llm_score_rationale": "Second-order central differences with RK2 is a standard, stable, and reasonably accurate approach for linear waves, but lower order and resolution than the top plans. Computational cost is moderate."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/original24_rerun_5/batch_2026-07-09_10-38-22/run_euler_1d_linear_acoustics_2026-07-09_11-09-31/code/plan_plan_fd_rk2_128/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24_rerun_5/batch_2026-07-09_10-38-22/run_euler_1d_linear_acoustics_2026-07-09_11-09-31/code/plan_plan_fd_rk2_128/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24_rerun_5/batch_2026-07-09_10-38-22/run_euler_1d_linear_acoustics_2026-07-09_11-09-31/code/plan_plan_fd_rk2_128/saved_solver_Dense_R1_run.py"
+    }
+  },
+  {
+    "plan_id": "plan_fd_crank_nicolson_64",
+    "metrics": {
+      "runtime_s": 56.27341389656067,
+      "l2_error": 0.003277554554613911,
+      "max_error": 0.002982503121261637,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 2,
+      "restarts_used": 0,
+      "restart_round": 1
+    },
+    "plan": {
+      "plan_id": "plan_fd_crank_nicolson_64",
+      "description": "Second-order finite difference spatial discretization with implicit Crank-Nicolson time stepping on coarse grid",
+      "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 64,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "boundary_condition": "periodic",
+          "derivative_approximation": "central_difference"
+        }
+      },
+      "time_stepping": {
+        "method": "Crank-Nicolson",
+        "dt": 0.02,
+        "Nt": 100,
+        "t_final": 2.0,
+        "explicit_or_implicit": "implicit",
+        "order": 2,
+        "extra_parameters": {
+          "output_dt": 0.02
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_crank_nicolson_64",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 88,
+      "_llm_score_rationale": "Crank-Nicolson is unconditionally stable and second-order accurate, but the coarse grid (Nx=64) limits spatial resolution for wave propagation. Suitable for stability, but accuracy is less than higher-resolution explicit schemes."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/original24_rerun_5/batch_2026-07-09_10-38-22/run_euler_1d_linear_acoustics_2026-07-09_11-09-31/code/plan_plan_fd_crank_nicolson_64/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24_rerun_5/batch_2026-07-09_10-38-22/run_euler_1d_linear_acoustics_2026-07-09_11-09-31/code/plan_plan_fd_crank_nicolson_64/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24_rerun_5/batch_2026-07-09_10-38-22/run_euler_1d_linear_acoustics_2026-07-09_11-09-31/code/plan_plan_fd_crank_nicolson_64/saved_solver_Dense_R1_run.py"
+    }
+  }
+]

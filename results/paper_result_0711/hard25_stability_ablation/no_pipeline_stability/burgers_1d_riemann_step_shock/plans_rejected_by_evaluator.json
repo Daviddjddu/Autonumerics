@@ -1,0 +1,29 @@
+[
+  {
+    "plan_id": "plan_10_fvm_kurganov_tadmor_central_scheme",
+    "description": "Central-upwind finite volume scheme by Kurganov and Tadmor, second-order with minmod limiter, designed for non-oscillatory shock capturing without Riemann solvers. 350 cells. Time integration with SSP RK3 explicit method.",
+    "literature_reference": "Kurganov, A., & Tadmor, E. (2000). New high-resolution central schemes for nonlinear conservation laws and convection–diffusion equations.",
+    "spatial_discretization": {
+      "scheme": "Finite Volume Method (FVM) Kurganov-Tadmor central scheme",
+      "Nx": 350,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "limiter": "minmod",
+        "mesh_type": "uniform"
+      }
+    },
+    "time_stepping": {
+      "method": "SSP Runge-Kutta 3",
+      "dt": 0.0012,
+      "Nt": null,
+      "t_final": 0.6,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {}
+    },
+    "_llm_score": 90,
+    "_llm_score_rationale": "Kurganov-Tadmor central schemes are non-oscillatory, second-order, and avoid Riemann solvers, making them efficient and accurate for shocks. Implementation is clear and cost is moderate."
+  }
+]

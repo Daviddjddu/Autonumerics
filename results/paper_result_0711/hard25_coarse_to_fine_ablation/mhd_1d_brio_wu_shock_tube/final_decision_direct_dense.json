@@ -1,0 +1,26 @@
+{
+  "best_plan_id": "plan_fd_crank_nicolson_medres",
+  "reasoning": "All plans exceeded the runtime limit (480 seconds), so none completed successfully. However, among the plans, 'plan_fd_crank_nicolson_medres' uses a medium spatial resolution (Nx=400), a conservative finite difference scheme, and a second-order accurate Crank-Nicolson time integrator with a suitable time step (dt=0.0005). This method is appropriate for the nonlinear, hyperbolic MHD system, offering improved accuracy and stability over first-order implicit or low-resolution explicit methods. The use of a van Leer limiter and Newton-Krylov nonlinear solver is suitable for shock-capturing and handling nonlinearity. The other plans are either lower order, lower resolution, or use explicit methods that are not preferable for stiff or strongly nonlinear problems like MHD shock tubes. While no plan produced output metrics, 'plan_fd_crank_nicolson_medres' is the most methodologically robust and best balances accuracy and stability for this benchmark.",
+  "ranking": [
+    {
+      "plan_id": "plan_fd_crank_nicolson_medres",
+      "rank": 1
+    },
+    {
+      "plan_id": "plan_fd_rk4_medres",
+      "rank": 2
+    },
+    {
+      "plan_id": "plan_fd_rk3_lowres",
+      "rank": 3
+    },
+    {
+      "plan_id": "plan_fd_rk2_lowres_roe",
+      "rank": 4
+    },
+    {
+      "plan_id": "plan_fd_implicit_euler_lowres",
+      "rank": 5
+    }
+  ]
+}

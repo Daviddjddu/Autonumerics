@@ -1,0 +1,244 @@
+[
+  {
+    "plan_id": "plan_01_spectral_rk4",
+    "description": "Use a Fourier spectral method in space with periodic boundary conditions and classical explicit 4th-order Runge-Kutta time stepping. Suitable for smooth periodic solutions and high accuracy.",
+    "literature_reference": "Canuto et al., Spectral Methods in Fluid Dynamics, 1988",
+    "spatial_discretization": {
+      "scheme": "Fourier spectral",
+      "Nx": 64,
+      "Ny": 64,
+      "Nz": 64,
+      "order": null,
+      "extra_parameters": {
+        "dealising": "2/3 rule"
+      }
+    },
+    "time_stepping": {
+      "method": "RK4",
+      "dt": 0.01,
+      "Nt": 100,
+      "t_final": 1.0,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_02_finite_difference_central_2nd_rk3",
+    "description": "Use a second-order central finite difference scheme for spatial derivatives on a uniform grid with periodic BCs, combined with a strong stability preserving 3rd-order Runge-Kutta explicit time integrator.",
+    "literature_reference": "LeVeque, Finite Difference Methods for Ordinary and Partial Differential Equations, 2007",
+    "spatial_discretization": {
+      "scheme": "finite difference central",
+      "Nx": 100,
+      "Ny": 100,
+      "Nz": 100,
+      "order": 2,
+      "extra_parameters": {}
+    },
+    "time_stepping": {
+      "method": "SSP RK3",
+      "dt": 0.005,
+      "Nt": 200,
+      "t_final": 1.0,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_03_finite_volume_weno5_rk4",
+    "description": "Apply a 5th-order WENO finite volume scheme for spatial discretization to capture possible sharp gradients, combined with explicit 4th-order Runge-Kutta time stepping. Periodic BCs handled naturally by domain wrapping.",
+    "literature_reference": "Jiang and Shu, JCP 1996",
+    "spatial_discretization": {
+      "scheme": "finite volume WENO",
+      "Nx": 64,
+      "Ny": 64,
+      "Nz": 64,
+      "order": 5,
+      "extra_parameters": {
+        "reconstruction": "WENO5"
+      }
+    },
+    "time_stepping": {
+      "method": "RK4",
+      "dt": 0.008,
+      "Nt": 125,
+      "t_final": 1.0,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_04_discontinuous_galerkin_p3_ssp_rk3",
+    "description": "Use a 3rd-order Discontinuous Galerkin method in space with polynomial degree 3 and periodic BCs, combined with an explicit SSP RK3 time integrator for stability and accuracy.",
+    "literature_reference": "Cockburn and Shu, JCP 1998",
+    "spatial_discretization": {
+      "scheme": "discontinuous galerkin",
+      "Nx": 20,
+      "Ny": 20,
+      "Nz": 20,
+      "order": 3,
+      "extra_parameters": {
+        "basis": "Legendre polynomials"
+      }
+    },
+    "time_stepping": {
+      "method": "SSP RK3",
+      "dt": 0.01,
+      "Nt": 100,
+      "t_final": 1.0,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_05_finite_element_cg_p2_crank_nicolson",
+    "description": "Use continuous Galerkin finite elements with quadratic (P2) basis functions for spatial discretization and Crank-Nicolson implicit time stepping to allow larger time steps and unconditional stability.",
+    "literature_reference": "Quarteroni and Valli, Numerical Approximation of Partial Differential Equations, 1994",
+    "spatial_discretization": {
+      "scheme": "finite element continuous galerkin",
+      "Nx": 30,
+      "Ny": 30,
+      "Nz": 30,
+      "order": 2,
+      "extra_parameters": {
+        "element_type": "tetrahedral"
+      }
+    },
+    "time_stepping": {
+      "method": "Crank-Nicolson",
+      "dt": 0.02,
+      "Nt": 50,
+      "t_final": 1.0,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "linear_solver": "GMRES"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_06_spectral_element_p4_bdf2",
+    "description": "Employ a spectral element method with polynomial degree 4 for spatial discretization on a structured hexahedral mesh, combined with a 2nd-order backward differentiation formula (BDF2) implicit time stepping scheme.",
+    "literature_reference": "Patera, Spectral Element Methods, 1984",
+    "spatial_discretization": {
+      "scheme": "spectral element",
+      "Nx": 16,
+      "Ny": 16,
+      "Nz": 16,
+      "order": 4,
+      "extra_parameters": {
+        "element_shape": "hexahedral"
+      }
+    },
+    "time_stepping": {
+      "method": "BDF2",
+      "dt": 0.02,
+      "Nt": 50,
+      "t_final": 1.0,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "linear_solver": "direct"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_07_finite_difference_spectral-like_4th_rk4",
+    "description": "Use a 4th-order central finite difference scheme with periodic BCs to approximate spatial derivatives, combined with explicit 4th-order Runge-Kutta time stepping for high accuracy.",
+    "literature_reference": "Strikwerda, Finite Difference Schemes and Partial Differential Equations, 2004",
+    "spatial_discretization": {
+      "scheme": "finite difference central",
+      "Nx": 80,
+      "Ny": 80,
+      "Nz": 80,
+      "order": 4,
+      "extra_parameters": {}
+    },
+    "time_stepping": {
+      "method": "RK4",
+      "dt": 0.00625,
+      "Nt": 160,
+      "t_final": 1.0,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_08_mimetic_finite_difference_rk3",
+    "description": "Apply a mimetic finite difference method that preserves the divergence-free constraints discretely, combined with a 3rd-order explicit Runge-Kutta time integrator.",
+    "literature_reference": "Hyman and Shashkov, JCP 1997",
+    "spatial_discretization": {
+      "scheme": "mimetic finite difference",
+      "Nx": 50,
+      "Ny": 50,
+      "Nz": 50,
+      "order": 2,
+      "extra_parameters": {
+        "divergence_preserving": true
+      }
+    },
+    "time_stepping": {
+      "method": "RK3",
+      "dt": 0.01,
+      "Nt": 100,
+      "t_final": 1.0,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_09_mixed_finite_volume_finite_element_rk2",
+    "description": "Use a mixed finite volume method for the curl operators combined with finite element spaces for the fields, with 2nd-order explicit Runge-Kutta time stepping. This approach can better enforce divergence constraints.",
+    "literature_reference": "Bossavit, Computational Electromagnetism, 1998",
+    "spatial_discretization": {
+      "scheme": "mixed finite volume / finite element",
+      "Nx": 40,
+      "Ny": 40,
+      "Nz": 40,
+      "order": 2,
+      "extra_parameters": {
+        "element_type": "hexahedral"
+      }
+    },
+    "time_stepping": {
+      "method": "RK2",
+      "dt": 0.01,
+      "Nt": 100,
+      "t_final": 1.0,
+      "explicit_or_implicit": "explicit",
+      "order": 2,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_10_spectral_deferred_correction",
+    "description": "Use a Fourier spectral spatial discretization with periodic BCs combined with a spectral deferred correction (SDC) time stepping method to achieve high-order accuracy in time.",
+    "literature_reference": "Dutt, Greengard, and Rokhlin, BIT 2000",
+    "spatial_discretization": {
+      "scheme": "Fourier spectral",
+      "Nx": 48,
+      "Ny": 48,
+      "Nz": 48,
+      "order": null,
+      "extra_parameters": {
+        "dealising": "2/3 rule"
+      }
+    },
+    "time_stepping": {
+      "method": "Spectral Deferred Correction",
+      "dt": 0.01,
+      "Nt": 100,
+      "t_final": 1.0,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {
+        "correction_iterations": 3
+      }
+    }
+  }
+]

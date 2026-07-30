@@ -1,0 +1,81 @@
+{
+  "problem_id": "heat_2d_dirichlet_sin_sin",
+  "problem_catalog": "original24",
+  "seed": 1,
+  "model_config": {
+    "formulator": "gpt-4.1",
+    "planner": "gpt-4.1-mini",
+    "selector": "gpt-4.1",
+    "coder": "gpt-4.1",
+    "critic": "gpt-4.1",
+    "reasoner": "gpt-4.1"
+  },
+  "output_dir": "corrected_results/original24/batch_2026-07-08_21-30-33/run_heat_2d_dirichlet_sin_sin_2026-07-08_21-48-51",
+  "family": "heat",
+  "dimension": 2,
+  "time_dependent": true,
+  "method_candidates": [
+    "finite_difference_implicit",
+    "crank_nicolson",
+    "adi"
+  ],
+  "num_raw_plans": 10,
+  "num_deduped_plans": 10,
+  "num_dedup_dropped": 0,
+  "num_evaluator_accept": 8,
+  "num_evaluator_accept_with_modification": 2,
+  "num_evaluator_reject": 0,
+  "num_selected_plans": 5,
+  "best_plan_id": "plan_fd_adi_highres",
+  "runnable_solver_scripts": [
+    {
+      "plan_id": "plan_fd_crank_nicolson_mediumres",
+      "pde_spec_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_heat_2d_dirichlet_sin_sin_2026-07-08_21-48-51/code/plan_plan_fd_crank_nicolson_mediumres/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_heat_2d_dirichlet_sin_sin_2026-07-08_21-48-51/code/plan_plan_fd_crank_nicolson_mediumres/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_heat_2d_dirichlet_sin_sin_2026-07-08_21-48-51/code/plan_plan_fd_crank_nicolson_mediumres/saved_solver_Dense_R1_run.py"
+    },
+    {
+      "plan_id": "plan_fd_adi_highres",
+      "pde_spec_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_heat_2d_dirichlet_sin_sin_2026-07-08_21-48-51/code/plan_plan_fd_adi_highres/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_heat_2d_dirichlet_sin_sin_2026-07-08_21-48-51/code/plan_plan_fd_adi_highres/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_heat_2d_dirichlet_sin_sin_2026-07-08_21-48-51/code/plan_plan_fd_adi_highres/saved_solver_Dense_R1_run.py"
+    },
+    {
+      "plan_id": "plan_fem_crank_nicolson_highres",
+      "pde_spec_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_heat_2d_dirichlet_sin_sin_2026-07-08_21-48-51/code/plan_plan_fem_crank_nicolson_highres/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_heat_2d_dirichlet_sin_sin_2026-07-08_21-48-51/code/plan_plan_fem_crank_nicolson_highres/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_heat_2d_dirichlet_sin_sin_2026-07-08_21-48-51/code/plan_plan_fem_crank_nicolson_highres/saved_solver_Dense_R1_run.py"
+    },
+    {
+      "plan_id": "plan_finite_volume_crank_nicolson_highres",
+      "pde_spec_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_heat_2d_dirichlet_sin_sin_2026-07-08_21-48-51/code/plan_plan_finite_volume_crank_nicolson_highres/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_heat_2d_dirichlet_sin_sin_2026-07-08_21-48-51/code/plan_plan_finite_volume_crank_nicolson_highres/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_heat_2d_dirichlet_sin_sin_2026-07-08_21-48-51/code/plan_plan_finite_volume_crank_nicolson_highres/saved_solver_Dense_R1_run.py"
+    },
+    {
+      "plan_id": "plan_fd_imex_semi_implicit_mediumres",
+      "pde_spec_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_heat_2d_dirichlet_sin_sin_2026-07-08_21-48-51/code/plan_plan_fd_imex_semi_implicit_mediumres/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_heat_2d_dirichlet_sin_sin_2026-07-08_21-48-51/code/plan_plan_fd_imex_semi_implicit_mediumres/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_heat_2d_dirichlet_sin_sin_2026-07-08_21-48-51/code/plan_plan_fd_imex_semi_implicit_mediumres/saved_solver_Dense_R1_run.py"
+    }
+  ],
+  "stage_times_s": {
+    "formulator_s": 2.0385921001434326,
+    "planner_s": 55.517828941345215,
+    "selector_scoring_s": 7.252273082733154,
+    "codegen_execution_s": 138.80551290512085,
+    "final_selection_s": 4.196138858795166,
+    "final_report_s": 6.2143778800964355
+  },
+  "api_cost_totals": {
+    "requests": 11,
+    "input_tokens": 35370,
+    "cached_input_tokens": 12288,
+    "cache_write_tokens": 0,
+    "output_tokens": 17289,
+    "total_tokens": 52659,
+    "estimated_cost_usd": 0.1732584,
+    "unestimated_requests": 0
+  },
+  "api_cost_report_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_heat_2d_dirichlet_sin_sin_2026-07-08_21-48-51/api_cost_report.json"
+}

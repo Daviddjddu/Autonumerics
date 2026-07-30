@@ -1,0 +1,282 @@
+[
+  {
+    "plan_id": "plan_fd_implicit_cn_128",
+    "description": "Implicit finite difference spatial discretization with Crank-Nicolson time stepping on a 128x128 grid for periodic 2D Navier-Stokes",
+    "literature_reference": "Strikwerda (2004), implicit finite-difference schemes and Crank-Nicolson time discretization",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 128,
+      "Ny": 128,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "stencil": "centered 5-point Laplacian",
+        "periodic": true
+      }
+    },
+    "time_stepping": {
+      "method": "Crank-Nicolson",
+      "dt": 0.01,
+      "Nt": 100,
+      "t_final": 1.0,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "solver": "iterative linear solver for implicit step",
+        "output_dt": 0.01
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_implicit_backward_euler_64",
+    "description": "Low-resolution implicit finite difference with backward Euler time stepping on 64x64 grid for robustness",
+    "literature_reference": "Strikwerda (2004), implicit finite-difference schemes",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 64,
+      "Ny": 64,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "stencil": "centered 5-point Laplacian",
+        "periodic": true
+      }
+    },
+    "time_stepping": {
+      "method": "Backward Euler",
+      "dt": 0.02,
+      "Nt": 50,
+      "t_final": 1.0,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {
+        "solver": "direct or iterative linear solver",
+        "output_dt": 0.02
+      }
+    }
+  },
+  {
+    "plan_id": "plan_adi_128",
+    "description": "Alternating Direction Implicit (ADI) method with finite difference spatial discretization on 128x128 grid for efficient implicit treatment",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 128,
+      "Ny": 128,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "stencil": "centered 5-point Laplacian",
+        "periodic": true
+      }
+    },
+    "time_stepping": {
+      "method": "ADI",
+      "dt": 0.02,
+      "Nt": 50,
+      "t_final": 1.0,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "output_dt": 0.02
+      }
+    }
+  },
+  {
+    "plan_id": "plan_spectral_fourier_64",
+    "description": "Fourier spectral method in space with semi-implicit time stepping (implicit diffusion, explicit advection) on 64x64 grid",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "spectral",
+      "Nx": 64,
+      "Ny": 64,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "basis": "Fourier",
+        "periodic": true,
+        "dealiasing": "2/3 rule"
+      }
+    },
+    "time_stepping": {
+      "method": "IMEX (implicit diffusion, explicit nonlinear advection)",
+      "dt": 0.005,
+      "Nt": 200,
+      "t_final": 1.0,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 2,
+      "extra_parameters": {
+        "output_dt": 0.005
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fem_implicit_64",
+    "description": "Finite element method with implicit backward Euler time stepping on 64x64 structured mesh for periodic domain",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 64,
+      "Ny": 64,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "element_type": "quadrilateral",
+        "periodic": true,
+        "mixed_formulation": "velocity-pressure"
+      }
+    },
+    "time_stepping": {
+      "method": "Backward Euler",
+      "dt": 0.01,
+      "Nt": 100,
+      "t_final": 1.0,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {
+        "solver": "monolithic or segregated linear solver",
+        "output_dt": 0.01
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fem_implicit_cn_128",
+    "description": "Higher resolution finite element method with Crank-Nicolson time stepping on 128x128 mesh for improved accuracy",
+    "literature_reference": "Strikwerda (2004), Crank-Nicolson time discretization",
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 128,
+      "Ny": 128,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "element_type": "quadrilateral",
+        "periodic": true,
+        "mixed_formulation": "velocity-pressure"
+      }
+    },
+    "time_stepping": {
+      "method": "Crank-Nicolson",
+      "dt": 0.005,
+      "Nt": 200,
+      "t_final": 1.0,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "solver": "iterative linear solver",
+        "output_dt": 0.005
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fv_upwind_explicit_128",
+    "description": "Finite volume method with explicit upwind scheme for advection and explicit diffusion on 128x128 grid, small dt for stability",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 128,
+      "Ny": 128,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "flux_scheme": "upwind for advection",
+        "diffusion_scheme": "central difference",
+        "periodic": true
+      }
+    },
+    "time_stepping": {
+      "method": "Explicit RK2",
+      "dt": 0.001,
+      "Nt": 1000,
+      "t_final": 1.0,
+      "explicit_or_implicit": "explicit",
+      "order": 2,
+      "extra_parameters": {
+        "output_dt": 0.01
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fv_implicit_explicit_split_64",
+    "description": "Finite volume method with implicit diffusion and explicit advection splitting on 64x64 grid for moderate cost",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 64,
+      "Ny": 64,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "flux_scheme": "upwind for advection",
+        "diffusion_scheme": "central difference",
+        "periodic": true
+      }
+    },
+    "time_stepping": {
+      "method": "IMEX (implicit diffusion, explicit advection)",
+      "dt": 0.005,
+      "Nt": 200,
+      "t_final": 1.0,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 1,
+      "extra_parameters": {
+        "output_dt": 0.005
+      }
+    }
+  },
+  {
+    "plan_id": "plan_spectral_chebyshev_64",
+    "description": "Chebyshev spectral method in space with implicit-explicit time stepping on 64x64 grid for periodic domain approximation",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "spectral",
+      "Nx": 64,
+      "Ny": 64,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "basis": "Chebyshev",
+        "periodic": true,
+        "dealiasing": "none"
+      }
+    },
+    "time_stepping": {
+      "method": "IMEX",
+      "dt": 0.005,
+      "Nt": 200,
+      "t_final": 1.0,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 2,
+      "extra_parameters": {
+        "output_dt": 0.005
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_explicit_runge_kutta_256",
+    "description": "High-resolution finite difference with explicit 4th order Runge-Kutta time stepping on 256x256 grid, small dt for stability",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 256,
+      "Ny": 256,
+      "Nz": null,
+      "order": 4,
+      "extra_parameters": {
+        "stencil": "centered 9-point Laplacian",
+        "periodic": true
+      }
+    },
+    "time_stepping": {
+      "method": "Explicit RK4",
+      "dt": 0.0005,
+      "Nt": 2000,
+      "t_final": 1.0,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {
+        "output_dt": 0.01
+      }
+    }
+  }
+]

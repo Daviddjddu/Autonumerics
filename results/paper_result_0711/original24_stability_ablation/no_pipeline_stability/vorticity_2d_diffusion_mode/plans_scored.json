@@ -1,0 +1,52 @@
+[
+  {
+    "plan_id": "plan_01_fd_explicit",
+    "score": 65,
+    "rationale": "Second-order finite difference with explicit Euler is simple and clear, but explicit time stepping for diffusion is limited by a stringent stability condition, leading to a very small dt and high computational cost. Accuracy is moderate."
+  },
+  {
+    "plan_id": "plan_02_fd_implicit_crank_nicolson",
+    "score": 80,
+    "rationale": "Crank-Nicolson is unconditionally stable and second-order accurate in time, paired with a standard second-order FD scheme. This is efficient and robust for diffusion, though not as accurate as spectral methods for smooth periodic problems."
+  },
+  {
+    "plan_id": "plan_03_spectral_fourier_explicit_rk4",
+    "score": 92,
+    "rationale": "Fourier spectral methods are ideal for periodic, smooth problems and offer high spatial accuracy. RK4 is accurate but explicit, so dt is still limited by stability, though less so than Euler. Overall, this is highly suitable for the given PDE."
+  },
+  {
+    "plan_id": "plan_04_spectral_fourier_implicit_euler",
+    "score": 85,
+    "rationale": "Fourier spectral with implicit Euler is robust and allows large time steps, but backward Euler is only first-order in time. The high spatial resolution (128x128) increases cost but improves accuracy. Implementation is straightforward for linear diffusion."
+  },
+  {
+    "plan_id": "plan_05_fem_linear_lagrange_crank_nicolson",
+    "score": 75,
+    "rationale": "FEM with linear elements and Crank-Nicolson is accurate and stable, but for periodic, smooth problems, spectral or high-order FD methods are more efficient. Implementation is more complex due to FEM assembly."
+  },
+  {
+    "plan_id": "plan_06_fem_quadratic_lagrange_backward_euler",
+    "score": 70,
+    "rationale": "Quadratic FEM improves spatial accuracy, but backward Euler is only first-order in time. The mesh is coarser (32x32), which may limit accuracy. Implementation is more involved than FD or spectral."
+  },
+  {
+    "plan_id": "plan_07_fdm_fourth_order_explicit_rk3",
+    "score": 78,
+    "rationale": "Fourth-order compact FD with explicit RK3 is accurate and efficient for periodic problems, but explicit time stepping still imposes a small dt. Implementation is more complex than standard FD but manageable."
+  },
+  {
+    "plan_id": "plan_08_fdm_fourth_order_implicit_bdf2",
+    "score": 83,
+    "rationale": "Fourth-order FD with implicit BDF2 offers high spatial and temporal accuracy and good stability. This is a strong choice for diffusion with periodic BCs, though implementation is more complex than explicit methods."
+  },
+  {
+    "plan_id": "plan_09_pseudospectral_chebyshev_implicit",
+    "score": 60,
+    "rationale": "Chebyshev methods are best for non-periodic domains; mapping to periodic is possible but less natural than Fourier. Backward Euler is robust but only first-order in time. Not optimal for this problem."
+  },
+  {
+    "plan_id": "plan_10_discontinuous_galerkin_explicit_rk4",
+    "score": 68,
+    "rationale": "DG methods are flexible and high-order, but for smooth, periodic, linear diffusion, they are overkill and less efficient than spectral or compact FD. Explicit RK4 is accurate but dt is limited by stability."
+  }
+]

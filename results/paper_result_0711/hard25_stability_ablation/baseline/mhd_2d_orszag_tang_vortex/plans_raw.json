@@ -1,0 +1,296 @@
+[
+  {
+    "plan_id": "plan_01_fv_upwind_rungekutta",
+    "description": "Finite volume upwind scheme with 2nd-order spatial reconstruction and 3rd-order explicit SSP Runge-Kutta time stepping for the 2D ideal MHD equations with periodic BCs.",
+    "literature_reference": "LeVeque (2002), finite-volume and upwind ideas for transport.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 128,
+      "Ny": 128,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "reconstruction": "MUSCL",
+        "flux": "Rusanov (local Lax-Friedrichs)",
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "SSP RK3",
+      "dt": 0.001,
+      "Nt": 500,
+      "t_final": 0.5,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL": 0.4,
+        "output_dt": 0.01
+      }
+    }
+  },
+  {
+    "plan_id": "plan_02_fv_godunov_tvd_rungekutta",
+    "description": "Finite volume Godunov scheme with HLLD Riemann solver and 3rd-order TVD Runge-Kutta explicit time stepping for robust shock capturing in 2D ideal MHD.",
+    "literature_reference": "LeVeque (2002), Godunov/TVD finite-volume schemes.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 256,
+      "Ny": 256,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "riemann_solver": "HLLD",
+        "reconstruction": "piecewise linear (MUSCL)",
+        "limiter": "minmod",
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "TVD RK3",
+      "dt": 0.0005,
+      "Nt": 1000,
+      "t_final": 0.5,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL": 0.3,
+        "output_dt": 0.01
+      }
+    }
+  },
+  {
+    "plan_id": "plan_03_fv_upwind_ssprk_lowres",
+    "description": "Low-resolution finite volume upwind scheme with 1st-order spatial discretization and 2nd-order SSP Runge-Kutta explicit time stepping for fast exploratory runs.",
+    "literature_reference": "LeVeque (2002), finite-volume and upwind ideas for transport.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 64,
+      "Ny": 64,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "reconstruction": "piecewise constant",
+        "flux": "Rusanov",
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "SSP RK2",
+      "dt": 0.002,
+      "Nt": 250,
+      "t_final": 0.5,
+      "explicit_or_implicit": "explicit",
+      "order": 2,
+      "extra_parameters": {
+        "CFL": 0.5,
+        "output_dt": 0.01
+      }
+    }
+  },
+  {
+    "plan_id": "plan_04_fv_godunov_tvd_highorder",
+    "description": "High-order finite volume Godunov scheme with WENO5 spatial reconstruction and 4th-order explicit Runge-Kutta time stepping for accurate resolution of complex MHD structures.",
+    "literature_reference": "LeVeque (2002), Godunov/TVD finite-volume schemes.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 512,
+      "Ny": 512,
+      "Nz": null,
+      "order": 5,
+      "extra_parameters": {
+        "riemann_solver": "HLLD",
+        "reconstruction": "WENO5",
+        "limiter": "none (WENO nonlinear weights)",
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "RK4",
+      "dt": 0.00025,
+      "Nt": 2000,
+      "t_final": 0.5,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {
+        "CFL": 0.25,
+        "output_dt": 0.005
+      }
+    }
+  },
+  {
+    "plan_id": "plan_05_fv_upwind_imex",
+    "description": "Finite volume upwind scheme with IMEX time stepping: explicit SSP RK for convective terms and implicit for stiff source terms (if any), suitable for mild stiffness and periodic MHD.",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 128,
+      "Ny": 128,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "reconstruction": "MUSCL",
+        "flux": "Rusanov",
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "IMEX SSP RK(3,3,2)",
+      "dt": 0.001,
+      "Nt": 500,
+      "t_final": 0.5,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 2,
+      "extra_parameters": {
+        "CFL": 0.4,
+        "output_dt": 0.01
+      }
+    }
+  },
+  {
+    "plan_id": "plan_06_spectral_fourier_explicit",
+    "description": "Fourier spectral method in space with 2/3 dealiasing and explicit 4th-order Runge-Kutta time stepping, leveraging periodic BCs and smooth initial data for high accuracy.",
+    "literature_reference": "Trefethen (2000). Spectral Methods in MATLAB.",
+    "spatial_discretization": {
+      "scheme": "spectral",
+      "Nx": 128,
+      "Ny": 128,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "basis": "Fourier",
+        "dealiasing": "2/3 rule",
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "RK4",
+      "dt": 0.0005,
+      "Nt": 1000,
+      "t_final": 0.5,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {
+        "CFL": 0.3,
+        "output_dt": 0.01
+      }
+    }
+  },
+  {
+    "plan_id": "plan_07_fem_galerkin_implicit",
+    "description": "Continuous Galerkin finite element method with implicit backward Euler time stepping for stable integration of ideal MHD with periodic BCs on structured mesh.",
+    "literature_reference": "Brenner & Scott (2008). The Mathematical Theory of Finite Element Methods.",
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 64,
+      "Ny": 64,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "element_type": "quadrilateral",
+        "basis": "Lagrange P1",
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "Backward Euler",
+      "dt": 0.005,
+      "Nt": 100,
+      "t_final": 0.5,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {
+        "linear_solver": "GMRES with ILU preconditioning",
+        "output_dt": 0.01
+      }
+    }
+  },
+  {
+    "plan_id": "plan_08_fv_godunov_tvd_ssprk_lowres",
+    "description": "Low-resolution finite volume Godunov scheme with HLL Riemann solver and 2nd-order TVD Runge-Kutta explicit time stepping for efficient shock capturing.",
+    "literature_reference": "LeVeque (2002), Godunov/TVD finite-volume schemes.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 64,
+      "Ny": 64,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "riemann_solver": "HLL",
+        "reconstruction": "piecewise linear",
+        "limiter": "van Leer",
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "TVD RK2",
+      "dt": 0.002,
+      "Nt": 250,
+      "t_final": 0.5,
+      "explicit_or_implicit": "explicit",
+      "order": 2,
+      "extra_parameters": {
+        "CFL": 0.4,
+        "output_dt": 0.01
+      }
+    }
+  },
+  {
+    "plan_id": "plan_09_fv_upwind_ssprk_mediumres",
+    "description": "Medium-resolution finite volume upwind scheme with 2nd-order MUSCL reconstruction and 3rd-order SSP Runge-Kutta explicit time stepping for balanced accuracy and cost.",
+    "literature_reference": "LeVeque (2002), finite-volume and upwind ideas for transport.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 192,
+      "Ny": 192,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "reconstruction": "MUSCL",
+        "flux": "Rusanov",
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "SSP RK3",
+      "dt": 0.00075,
+      "Nt": 667,
+      "t_final": 0.5,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL": 0.4,
+        "output_dt": 0.01
+      }
+    }
+  },
+  {
+    "plan_id": "plan_10_fv_godunov_tvd_imex",
+    "description": "Finite volume Godunov scheme with HLLD solver and IMEX time stepping combining explicit SSP RK for convective fluxes and implicit treatment for stiff terms, suitable for ideal MHD with periodic BCs.",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 256,
+      "Ny": 256,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "riemann_solver": "HLLD",
+        "reconstruction": "piecewise linear (MUSCL)",
+        "limiter": "minmod",
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "IMEX SSP RK(3,3,2)",
+      "dt": 0.0005,
+      "Nt": 1000,
+      "t_final": 0.5,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 2,
+      "extra_parameters": {
+        "CFL": 0.3,
+        "output_dt": 0.01
+      }
+    }
+  }
+]

@@ -1,0 +1,299 @@
+[
+  {
+    "plan_id": "plan_03_spectral_chebyshev",
+    "plan": {
+      "plan_id": "plan_03_spectral_chebyshev",
+      "description": "Use a spectral collocation method with Chebyshev polynomials on a 40x40 grid. Enforce Navier boundary conditions strongly by modifying the differentiation matrices. Solve the resulting dense linear system using a direct solver.",
+      "literature_reference": "Trefethen, L.N., 'Spectral Methods in MATLAB', 2000.",
+      "spatial_discretization": {
+        "scheme": "spectral collocation",
+        "Nx": 40,
+        "Ny": 40,
+        "Nz": null,
+        "order": null,
+        "extra_parameters": {
+          "basis": "Chebyshev polynomials",
+          "collocation_points": "Gauss-Lobatto"
+        }
+      },
+      "time_stepping": {
+        "method": null,
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": null,
+        "order": null,
+        "extra_parameters": {}
+      },
+      "_llm_score": 90,
+      "_llm_score_rationale": "Spectral collocation with Chebyshev polynomials is highly accurate for smooth solutions on simple domains and allows strong enforcement of boundary conditions. The main drawback is the dense system, but for moderate grid sizes this is manageable."
+    },
+    "metrics": {
+      "runtime_s": 25.613866090774536,
+      "l2_error": 907.5278531270428,
+      "max_error": 2095.036486825113,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study/stability_rerun/ablation_2026-07-09_13-51-01/no_pipeline_stability/run_biharmonic_2d_dirichlet_sin_sin_2026-07-09_16-00-58/code/plan_plan_03_spectral_chebyshev/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1
+  },
+  {
+    "plan_id": "plan_05_fem_argyris_element",
+    "plan": {
+      "plan_id": "plan_05_fem_argyris_element",
+      "description": "Use the Argyris finite element method (fifth-order) on an unstructured triangular mesh with about 1000 elements to capture the biharmonic operator with high accuracy. Enforce Navier boundary conditions strongly. Solve the linear system with a direct sparse solver.",
+      "literature_reference": "Argyris, J.H., Fried, I., and Scharpf, D.W., 'The TUBA family of plate elements for the matrix displacement method', The Aeronautical Journal, 1968.",
+      "spatial_discretization": {
+        "scheme": "finite element",
+        "Nx": 32,
+        "Ny": 32,
+        "Nz": null,
+        "order": 5,
+        "extra_parameters": {
+          "element_type": "Argyris",
+          "mesh_type": "unstructured triangular",
+          "boundary_condition_implementation": "strong enforcement"
+        }
+      },
+      "time_stepping": {
+        "method": null,
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": null,
+        "order": null,
+        "extra_parameters": {}
+      },
+      "_llm_score": 85,
+      "_llm_score_rationale": "Argyris elements are specifically designed for biharmonic problems, offering very high accuracy and strong enforcement of BCs. However, implementation is complex and less common in standard FEM libraries."
+    },
+    "metrics": {
+      "runtime_s": 36.80343794822693,
+      "l2_error": 0.999894593853013,
+      "max_error": 0.9973294648132048,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study/stability_rerun/ablation_2026-07-09_13-51-01/no_pipeline_stability/run_biharmonic_2d_dirichlet_sin_sin_2026-07-09_16-00-58/code/plan_plan_05_fem_argyris_element/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1
+  },
+  {
+    "plan_id": "plan_07_isogeometric_analysis",
+    "plan": {
+      "plan_id": "plan_07_isogeometric_analysis",
+      "description": "Apply isogeometric analysis (IGA) using cubic B-splines with maximum continuity (C2) on a 30x30 control point grid. Enforce Navier boundary conditions strongly and solve the resulting linear system with a direct solver.",
+      "literature_reference": "Cottrell, J.A., Hughes, T.J.R., and Bazilevs, Y., 'Isogeometric Analysis: Toward Integration of CAD and FEA', 2009.",
+      "spatial_discretization": {
+        "scheme": "isogeometric analysis",
+        "Nx": 30,
+        "Ny": 30,
+        "Nz": null,
+        "order": 3,
+        "extra_parameters": {
+          "basis": "cubic B-splines",
+          "continuity": "C2"
+        }
+      },
+      "time_stepping": {
+        "method": null,
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": null,
+        "order": null,
+        "extra_parameters": {}
+      },
+      "_llm_score": 83,
+      "_llm_score_rationale": "IGA with cubic B-splines provides high accuracy and smoothness, making it well-suited for biharmonic problems. Implementation is more involved, but strong BC enforcement and direct solvers are feasible for moderate sizes."
+    },
+    "metrics": {
+      "runtime_s": 29.99194312095642,
+      "l2_error": 1.0001410401534863,
+      "max_error": 0.9972096053374137,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study/stability_rerun/ablation_2026-07-09_13-51-01/no_pipeline_stability/run_biharmonic_2d_dirichlet_sin_sin_2026-07-09_16-00-58/code/plan_plan_07_isogeometric_analysis/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1
+  },
+  {
+    "plan_id": "plan_04_fdm_4th_order",
+    "plan": {
+      "plan_id": "plan_04_fdm_4th_order",
+      "description": "Employ a fourth-order finite difference scheme on a 60x60 uniform grid using a 25-point stencil for the biharmonic operator. Solve the resulting sparse linear system with a multigrid solver tailored for biharmonic problems.",
+      "literature_reference": "Levin, D., 'High-order finite difference methods for the biharmonic equation', J. Comput. Phys., 1998.",
+      "spatial_discretization": {
+        "scheme": "finite difference",
+        "Nx": 60,
+        "Ny": 60,
+        "Nz": null,
+        "order": 4,
+        "extra_parameters": {
+          "stencil": "25-point biharmonic stencil",
+          "grid_type": "uniform"
+        }
+      },
+      "time_stepping": {
+        "method": null,
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": null,
+        "order": null,
+        "extra_parameters": {}
+      },
+      "_llm_score": 80,
+      "_llm_score_rationale": "Fourth-order FDM with a 25-point stencil provides high accuracy and efficiency for smooth solutions. The multigrid solver is well-suited for large sparse systems, though implementation is more complex than standard FDM."
+    },
+    "metrics": {
+      "runtime_s": 29.953853845596313,
+      "l2_error": 1.0260510860607698e+16,
+      "max_error": 2.9994487202561894e+17,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study/stability_rerun/ablation_2026-07-09_13-51-01/no_pipeline_stability/run_biharmonic_2d_dirichlet_sin_sin_2026-07-09_16-00-58/code/plan_plan_04_fdm_4th_order/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1
+  },
+  {
+    "plan_id": "plan_02_fem_lagrange_p2",
+    "plan": {
+      "plan_id": "plan_02_fem_lagrange_p2",
+      "description": "Apply a finite element method using quadratic (P2) Lagrange elements on a structured triangular mesh with approximately 2000 elements. Enforce Navier boundary conditions weakly and solve the resulting linear system with a conjugate gradient solver preconditioned by algebraic multigrid.",
+      "literature_reference": "Brenner, S.C. and Scott, L.R., 'The Mathematical Theory of Finite Element Methods', 2008.",
+      "spatial_discretization": {
+        "scheme": "finite element",
+        "Nx": 45,
+        "Ny": 45,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "element_type": "Lagrange P2",
+          "mesh_type": "structured triangular",
+          "boundary_condition_implementation": "weak enforcement"
+        }
+      },
+      "time_stepping": {
+        "method": null,
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": null,
+        "order": null,
+        "extra_parameters": {}
+      },
+      "_llm_score": 78,
+      "_llm_score_rationale": "Quadratic FEM is well-suited for biharmonic problems and structured meshes, offering good accuracy and flexibility. Weak enforcement of Navier BCs is standard, and the use of AMG-preconditioned CG is efficient for large systems."
+    },
+    "metrics": {
+      "runtime_s": 30.20817995071411,
+      "l2_error": 0.0008500532151734628,
+      "max_error": 0.0008500532152575513,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study/stability_rerun/ablation_2026-07-09_13-51-01/no_pipeline_stability/run_biharmonic_2d_dirichlet_sin_sin_2026-07-09_16-00-58/code/plan_plan_02_fem_lagrange_p2/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1
+  }
+]

@@ -1,0 +1,26 @@
+{
+  "best_plan_id": "plan_fd_rk3_lowres",
+  "reasoning": "All evaluated solver plans failed due to either numerical instability, runtime errors, or implementation errors (e.g., shape/index errors, undefined variables). No plan produced a valid solution or error/residual metrics. According to the evaluation principles, all plans must be discarded as none are viable for selection.",
+  "ranking": [
+    {
+      "plan_id": "plan_fd_rk3_lowres",
+      "rank": 1
+    },
+    {
+      "plan_id": "plan_fd_rk4_medres",
+      "rank": 2
+    },
+    {
+      "plan_id": "plan_fd_rk2_lowres_roe",
+      "rank": 3
+    },
+    {
+      "plan_id": "plan_fd_implicit_euler_lowres",
+      "rank": 4
+    },
+    {
+      "plan_id": "plan_fd_crank_nicolson_medres",
+      "rank": 5
+    }
+  ]
+}

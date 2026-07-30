@@ -1,0 +1,233 @@
+[
+  {
+    "plan_id": "plan_01_fd_upwind_rk3",
+    "description": "Use a second-order upwind finite difference scheme in space with periodic boundary conditions, combined with a third-order strong stability preserving Runge-Kutta (SSP RK3) explicit time integrator.",
+    "literature_reference": "Shu & Osher, 1988, SIAM J. Numer. Anal.",
+    "spatial_discretization": {
+      "scheme": "finite_difference_upwind",
+      "Nx": 100,
+      "Ny": 100,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "c_x": 0.3,
+        "c_y": 0.2
+      }
+    },
+    "time_stepping": {
+      "method": "SSP_RK3",
+      "dt": 0.002,
+      "Nt": null,
+      "t_final": 0.5,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_02_spectral_fourier_rk4",
+    "description": "Use a Fourier spectral method in space exploiting periodicity, combined with a classical explicit fourth-order Runge-Kutta time stepping.",
+    "literature_reference": "Canuto et al., Spectral Methods in Fluid Dynamics, 1988",
+    "spatial_discretization": {
+      "scheme": "spectral_fourier",
+      "Nx": 64,
+      "Ny": 64,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {}
+    },
+    "time_stepping": {
+      "method": "RK4",
+      "dt": 0.005,
+      "Nt": null,
+      "t_final": 0.5,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_03_finite_volume_weno5_rk3",
+    "description": "Apply a fifth-order WENO finite volume scheme for spatial discretization with periodic BCs, combined with a third-order SSP Runge-Kutta explicit time integrator.",
+    "literature_reference": "Jiang & Shu, 1996, J. Comput. Phys.",
+    "spatial_discretization": {
+      "scheme": "finite_volume_weno5",
+      "Nx": 80,
+      "Ny": 80,
+      "Nz": null,
+      "order": 5,
+      "extra_parameters": {}
+    },
+    "time_stepping": {
+      "method": "SSP_RK3",
+      "dt": 0.0015,
+      "Nt": null,
+      "t_final": 0.5,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_04_discontinuous_galerkin_p2_rk3",
+    "description": "Use a second-order (polynomial degree 2) Discontinuous Galerkin method in space with periodic BCs, combined with an explicit third-order SSP Runge-Kutta time stepping.",
+    "literature_reference": "Cockburn & Shu, 1998, J. Sci. Comput.",
+    "spatial_discretization": {
+      "scheme": "discontinuous_galerkin",
+      "Nx": 40,
+      "Ny": 40,
+      "Nz": null,
+      "order": 3,
+      "extra_parameters": {
+        "polynomial_degree": 2
+      }
+    },
+    "time_stepping": {
+      "method": "SSP_RK3",
+      "dt": 0.003,
+      "Nt": null,
+      "t_final": 0.5,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_05_finite_difference_central_crank_nicolson",
+    "description": "Use a second-order central finite difference scheme in space with periodic BCs, combined with an implicit Crank-Nicolson time stepping method for unconditional stability.",
+    "literature_reference": "Crank & Nicolson, 1947, Proc. Camb. Phil. Soc.",
+    "spatial_discretization": {
+      "scheme": "finite_difference_central",
+      "Nx": 100,
+      "Ny": 100,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {}
+    },
+    "time_stepping": {
+      "method": "Crank-Nicolson",
+      "dt": 0.01,
+      "Nt": null,
+      "t_final": 0.5,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_06_finite_volume_muscl_hancock_rk2",
+    "description": "Use a second-order MUSCL-Hancock finite volume scheme with slope limiting for spatial discretization and a second-order explicit Runge-Kutta time stepping.",
+    "literature_reference": "van Leer, 1979, J. Comput. Phys.",
+    "spatial_discretization": {
+      "scheme": "finite_volume_muscl_hancock",
+      "Nx": 120,
+      "Ny": 120,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "limiter": "minmod"
+      }
+    },
+    "time_stepping": {
+      "method": "RK2",
+      "dt": 0.001,
+      "Nt": null,
+      "t_final": 0.5,
+      "explicit_or_implicit": "explicit",
+      "order": 2,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_07_spectral_element_p4_rk4",
+    "description": "Use a spectral element method with polynomial degree 4 in space and periodic BCs, combined with a classical explicit fourth-order Runge-Kutta time stepping.",
+    "literature_reference": "Patera, 1984, J. Comput. Phys.",
+    "spatial_discretization": {
+      "scheme": "spectral_element",
+      "Nx": 16,
+      "Ny": 16,
+      "Nz": null,
+      "order": 5,
+      "extra_parameters": {
+        "polynomial_degree": 4
+      }
+    },
+    "time_stepping": {
+      "method": "RK4",
+      "dt": 0.004,
+      "Nt": null,
+      "t_final": 0.5,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_08_finite_difference_lax_wendroff",
+    "description": "Use a second-order Lax-Wendroff finite difference scheme in space and time, suitable for linear advection with periodic BCs.",
+    "literature_reference": "Lax & Wendroff, 1960, Commun. Pure Appl. Math.",
+    "spatial_discretization": {
+      "scheme": "finite_difference_central",
+      "Nx": 100,
+      "Ny": 100,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {}
+    },
+    "time_stepping": {
+      "method": "Lax-Wendroff",
+      "dt": 0.0025,
+      "Nt": null,
+      "t_final": 0.5,
+      "explicit_or_implicit": "explicit",
+      "order": 2,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_09_finite_volume_rusanov_rk3",
+    "description": "Use a first-order finite volume scheme with Rusanov (local Lax-Friedrichs) flux for spatial discretization and third-order SSP Runge-Kutta explicit time stepping.",
+    "literature_reference": "Rusanov, 1961, USSR Computational Mathematics and Mathematical Physics",
+    "spatial_discretization": {
+      "scheme": "finite_volume_rusanov",
+      "Nx": 150,
+      "Ny": 150,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {}
+    },
+    "time_stepping": {
+      "method": "SSP_RK3",
+      "dt": 0.0008,
+      "Nt": null,
+      "t_final": 0.5,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_10_discontinuous_galerkin_p1_implicit_euler",
+    "description": "Use a first-order Discontinuous Galerkin method (polynomial degree 1) in space with periodic BCs, combined with an implicit backward Euler time stepping for enhanced stability.",
+    "literature_reference": "Cockburn & Shu, 1998, J. Sci. Comput.",
+    "spatial_discretization": {
+      "scheme": "discontinuous_galerkin",
+      "Nx": 50,
+      "Ny": 50,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "polynomial_degree": 1
+      }
+    },
+    "time_stepping": {
+      "method": "Backward_Euler",
+      "dt": 0.01,
+      "Nt": null,
+      "t_final": 0.5,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {}
+    }
+  }
+]

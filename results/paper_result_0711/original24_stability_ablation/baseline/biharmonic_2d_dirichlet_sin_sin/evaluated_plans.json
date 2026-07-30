@@ -1,0 +1,378 @@
+[
+  {
+    "plan_id": "fd_13pt_biharmonic_dirichlet",
+    "plan": {
+      "plan_id": "fd_13pt_biharmonic_dirichlet",
+      "description": "Finite difference 13-point stencil for biharmonic operator with clamped Dirichlet BCs",
+      "literature_reference": null,
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 64,
+        "Ny": 64,
+        "Nz": null,
+        "order": 4,
+        "extra_parameters": {
+          "stencil": "13-point biharmonic",
+          "boundary_condition_implementation": "ghost points enforcing u=0 and du/dn=0"
+        }
+      },
+      "time_stepping": {
+        "method": null,
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": null,
+        "order": null,
+        "extra_parameters": {}
+      },
+      "_plan_evaluation": {
+        "plan_id": "fd_13pt_biharmonic_dirichlet",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Accepted with perfect pre-execution scores; the 13-point stencil is standard and robust for biharmonic problems with clamped BCs, offering high accuracy and efficiency at the chosen resolution."
+    },
+    "metrics": {
+      "runtime_s": 78.81082010269165,
+      "l2_error": 0.9999979320505753,
+      "max_error": 0.9993763938675252,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study/stability/ablation_2026-07-09_02-44-26/baseline/run_biharmonic_2d_dirichlet_sin_sin_2026-07-09_02-59-27/code/plan_fd_13pt_biharmonic_dirichlet/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1
+  },
+  {
+    "plan_id": "fd_9pt_laplacian_squared",
+    "plan": {
+      "plan_id": "fd_9pt_laplacian_squared",
+      "description": "Finite difference 9-point stencil for Laplacian squared operator with strong Dirichlet BCs",
+      "literature_reference": null,
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 128,
+        "Ny": 128,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "stencil": "9-point Laplacian squared",
+          "boundary_condition_implementation": "ghost points for u=0 and du/dn=0"
+        }
+      },
+      "time_stepping": {
+        "method": null,
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": null,
+        "order": null,
+        "extra_parameters": {}
+      },
+      "_plan_evaluation": {
+        "plan_id": "fd_9pt_laplacian_squared",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Accepted with perfect pre-execution scores; the 9-point Laplacian squared stencil is a standard, robust approach for biharmonic problems and is well-resolved at this grid size."
+    },
+    "metrics": {
+      "runtime_s": 141.6904149055481,
+      "l2_error": 0.9944013705629022,
+      "max_error": 0.9942472582895534,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study/stability/ablation_2026-07-09_02-44-26/baseline/run_biharmonic_2d_dirichlet_sin_sin_2026-07-09_02-59-27/code/plan_fd_9pt_laplacian_squared/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 4,
+    "total_dense_attempts": 1
+  },
+  {
+    "plan_id": "fd_compact_scheme_biharmonic",
+    "plan": {
+      "plan_id": "fd_compact_scheme_biharmonic",
+      "description": "Compact finite difference scheme for biharmonic operator with clamped BCs",
+      "literature_reference": null,
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 80,
+        "Ny": 80,
+        "Nz": null,
+        "order": 6,
+        "extra_parameters": {
+          "stencil": "compact 6th order",
+          "boundary_condition_implementation": "ghost points enforcing u=0 and du/dn=0"
+        }
+      },
+      "time_stepping": {
+        "method": null,
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": null,
+        "order": null,
+        "extra_parameters": {}
+      },
+      "_plan_evaluation": {
+        "plan_id": "fd_compact_scheme_biharmonic",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Accepted with perfect pre-execution scores; compact 6th order FD schemes are highly accurate and efficient for smooth biharmonic problems at this resolution."
+    },
+    "metrics": {
+      "runtime_s": 55.69915795326233,
+      "l2_error": 1.512055550196691,
+      "max_error": 1.7022967017743582,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study/stability/ablation_2026-07-09_02-44-26/baseline/run_biharmonic_2d_dirichlet_sin_sin_2026-07-09_02-59-27/code/plan_fd_compact_scheme_biharmonic/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1
+  },
+  {
+    "plan_id": "semi_implicit_fd_biharmonic",
+    "plan": {
+      "plan_id": "semi_implicit_fd_biharmonic",
+      "description": "Semi-implicit finite difference scheme with implicit biharmonic operator and explicit source",
+      "literature_reference": "Hundsdorfer and Verwer (2003), semi-implicit splitting methods",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 50,
+        "Ny": 50,
+        "Nz": null,
+        "order": 4,
+        "extra_parameters": {
+          "stencil": "13-point biharmonic",
+          "boundary_condition_implementation": "ghost points"
+        }
+      },
+      "time_stepping": {
+        "method": "semi-implicit Euler",
+        "dt": 0.02,
+        "Nt": 50,
+        "t_final": 1.0,
+        "explicit_or_implicit": "semi-implicit",
+        "order": 1,
+        "extra_parameters": {
+          "notes": "Pseudo-time stepping to steady state"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "semi_implicit_fd_biharmonic",
+        "verdict": "accept_with_modification",
+        "total_score": 96.5,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [
+          "Steady problem includes unnecessary time stepping."
+        ],
+        "recommended_changes": [
+          "Use a steady linear/nonlinear solve instead of pseudo-time stepping unless justified."
+        ],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 65,
+        "stability_proxies": {}
+      },
+      "_llm_score": 97,
+      "_llm_score_rationale": "Accepted with modification; semi-implicit time stepping is not needed for a steady problem, but the underlying FD scheme is robust and well-resolved."
+    },
+    "metrics": {
+      "runtime_s": 41.03850603103638,
+      "l2_error": 0.9998996622813476,
+      "max_error": 0.9988722453212485,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study/stability/ablation_2026-07-09_02-44-26/baseline/run_biharmonic_2d_dirichlet_sin_sin_2026-07-09_02-59-27/code/plan_semi_implicit_fd_biharmonic/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1
+  },
+  {
+    "plan_id": "fem_lagrange_quad_order2",
+    "plan": {
+      "plan_id": "fem_lagrange_quad_order2",
+      "description": "Finite element method with quadratic Lagrange elements for biharmonic equation with clamped BCs",
+      "literature_reference": "Brenner & Scott (2008), The Mathematical Theory of Finite Element Methods",
+      "spatial_discretization": {
+        "scheme": "fem",
+        "Nx": 32,
+        "Ny": 32,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "element_type": "Lagrange quadratic",
+          "mesh_type": "structured quadrilateral",
+          "boundary_condition_implementation": "strong enforcement of u=0 and du/dn=0"
+        }
+      },
+      "time_stepping": {
+        "method": null,
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": null,
+        "order": null,
+        "extra_parameters": {}
+      },
+      "_plan_evaluation": {
+        "plan_id": "fem_lagrange_quad_order2",
+        "verdict": "accept_with_modification",
+        "total_score": 95.2,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 82,
+        "cost_score": 92,
+        "red_flags": [
+          "Resolution may be marginal for sharp gradients, waves, or high-order dynamics."
+        ],
+        "recommended_changes": [
+          "Increase resolution or use adaptive/shock-capturing discretization."
+        ],
+        "reasoning_summary": "Grid is cheap but may be too coarse for multidimensional accuracy.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 95,
+      "_llm_score_rationale": "Accepted with modification; quadratic FEM is appropriate for biharmonic problems, but the resolution may be marginal for high accuracy, as flagged by the evaluation."
+    },
+    "metrics": {
+      "runtime_s": 34.259511947631836,
+      "l2_error": 0.9999643678827923,
+      "max_error": 0.9973991091766407,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study/stability/ablation_2026-07-09_02-44-26/baseline/run_biharmonic_2d_dirichlet_sin_sin_2026-07-09_02-59-27/code/plan_fem_lagrange_quad_order2/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1
+  }
+]

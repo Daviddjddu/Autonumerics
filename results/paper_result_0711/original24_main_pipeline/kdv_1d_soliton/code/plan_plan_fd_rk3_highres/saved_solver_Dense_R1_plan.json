@@ -1,0 +1,55 @@
+{
+  "plan_id": "plan_fd_rk3_highres",
+  "description": "High-resolution finite difference with third-order strong stability preserving Runge-Kutta (SSP-RK3)",
+  "literature_reference": "Strikwerda (2004), SSP-RK3 for nonlinear dispersive PDEs.",
+  "spatial_discretization": {
+    "scheme": "finite_difference",
+    "Nx": 512,
+    "Ny": null,
+    "Nz": null,
+    "order": 6,
+    "extra_parameters": {
+      "derivative_approximations": {
+        "u_x": "sixth_order_central",
+        "u_xxx": "sixth_order_central"
+      },
+      "domain": [
+        -20.0,
+        20.0
+      ],
+      "boundary_conditions": "periodic"
+    }
+  },
+  "time_stepping": {
+    "method": "SSP-RK3",
+    "dt": 0.0005,
+    "Nt": 2000,
+    "t_final": 1.0,
+    "explicit_or_implicit": "explicit",
+    "order": 3,
+    "extra_parameters": {
+      "cfl_condition": "dt chosen for nonlinear stability with high-order spatial discretization",
+      "output_dt": 0.001
+    }
+  },
+  "_plan_evaluation": {
+    "plan_id": "plan_fd_rk3_highres",
+    "verdict": "accept_with_modification",
+    "total_score": 90.2,
+    "stability_score": 72,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [
+      "Explicit stepping for a high-order operator is vulnerable to severe timestep restrictions."
+    ],
+    "recommended_changes": [
+      "Use semi-implicit, IMEX, ETD, or spectral implicit treatment."
+    ],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  "_llm_score": 90,
+  "_llm_score_rationale": "High spatial resolution and SSP-RK3 provide good accuracy and stability for nonlinear dispersive PDEs, but explicit stepping for the third derivative is still vulnerable to timestep restrictions. Acceptable, but could be improved with an IMEX or spectral approach."
+}

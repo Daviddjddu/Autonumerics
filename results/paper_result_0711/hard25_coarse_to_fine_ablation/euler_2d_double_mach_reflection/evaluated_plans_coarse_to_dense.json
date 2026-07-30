@@ -1,0 +1,305 @@
+[
+  {
+    "plan_id": "plan_04_fv_godunov_hllc_tvd_muscl_implicit_euler",
+    "plan": {
+      "plan_id": "plan_04_fv_godunov_hllc_tvd_muscl_implicit_euler",
+      "description": "Finite volume Godunov method with HLLC flux, MUSCL reconstruction, implicit backward Euler time stepping for larger stable time steps",
+      "literature_reference": "LeVeque (2002), Godunov/TVD finite-volume schemes.",
+      "spatial_discretization": {
+        "scheme": "finite_volume",
+        "Nx": 400,
+        "Ny": 100,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "flux": "HLLC",
+          "reconstruction": "MUSCL with minmod limiter"
+        }
+      },
+      "time_stepping": {
+        "method": "backward_euler",
+        "dt": 0.001,
+        "Nt": 200,
+        "t_final": 0.2,
+        "explicit_or_implicit": "implicit",
+        "order": 1,
+        "extra_parameters": {
+          "output_dt": 0.001
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_04_fv_godunov_hllc_tvd_muscl_implicit_euler",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "The spatial discretization is compatible with transport/shock-capturing needs.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Accepted; implicit time stepping maximizes stability, and MUSCL/HLLC is well-suited for shocks. Efficient for larger time steps and robust for this hyperbolic problem."
+    },
+    "branch_name": "coarse_to_dense",
+    "error": "Solver failed after 1 attempts in Coarse_R2.\nFailure: Traceback (most recent call last):\n  File \"./runner_single_prob.py\", line 1072, in run_generated_solver\n    exec(clean_code, env, env)\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^\n  File \"<string>\", line 319\n    residual =\n              ^\nSyntaxError: invalid syntax\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"./runner_single_prob.py\", line 1184, in run_with_critic\n    result = run_generated_solver(code, pde_spec, plan)\n  File \"./runner_single_prob.py\", line 1074, in run_generated_solver\n    raise SyntaxError(f\"Generated code has syntax error: {e}\") from e\nSyntaxError: Generated code has syntax error: invalid syntax (<string>, line 319)\n",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": false,
+    "dense_evaluation_passed": false,
+    "last_failed_phase": "coarse",
+    "coarse_failure_rounds": 2,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 0,
+    "execution_stage_runtime_s": 0.008667945861816406
+  },
+  {
+    "plan_id": "plan_05_fv_upwind_rusanov_imex_ssprk",
+    "plan": {
+      "plan_id": "plan_05_fv_upwind_rusanov_imex_ssprk",
+      "description": "IMEX scheme with explicit SSPRK3 for convective terms and implicit treatment of stiff source terms (if any), finite volume with Rusanov flux and first-order upwind",
+      "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+      "spatial_discretization": {
+        "scheme": "finite_volume",
+        "Nx": 300,
+        "Ny": 75,
+        "Nz": null,
+        "order": 1,
+        "extra_parameters": {
+          "flux": "Rusanov",
+          "reconstruction": "piecewise constant"
+        }
+      },
+      "time_stepping": {
+        "method": "IMEX SSPRK3",
+        "dt": 0.0003,
+        "Nt": 667,
+        "t_final": 0.2,
+        "explicit_or_implicit": "semi-implicit",
+        "order": 3,
+        "extra_parameters": {
+          "CFL": 0.5,
+          "output_dt": 0.0003
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_05_fv_upwind_rusanov_imex_ssprk",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "The spatial discretization is compatible with transport/shock-capturing needs.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Accepted; IMEX is robust and efficient, and the scheme is compatible with the problem's needs. Stability and efficiency are maximized."
+    },
+    "branch_name": "coarse_to_dense",
+    "error": "Solver failed after 1 attempts in Coarse_R2.\nFailure: Traceback (most recent call last):\n  File \"./runner_single_prob.py\", line 1072, in run_generated_solver\n    exec(clean_code, env, env)\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^\n  File \"<string>\", line 311\n    G[..., 1\n     ^\nSyntaxError: '[' was never closed\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"./runner_single_prob.py\", line 1184, in run_with_critic\n    result = run_generated_solver(code, pde_spec, plan)\n  File \"./runner_single_prob.py\", line 1074, in run_generated_solver\n    raise SyntaxError(f\"Generated code has syntax error: {e}\") from e\nSyntaxError: Generated code has syntax error: '[' was never closed (<string>, line 311)\n",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": false,
+    "dense_evaluation_passed": false,
+    "last_failed_phase": "coarse",
+    "coarse_failure_rounds": 2,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 0,
+    "execution_stage_runtime_s": 0.011543750762939453
+  },
+  {
+    "plan_id": "plan_09_fv_godunov_hllc_tvd_muscl_ssprk_adaptive",
+    "plan": {
+      "plan_id": "plan_09_fv_godunov_hllc_tvd_muscl_ssprk_adaptive",
+      "description": "Finite volume Godunov method with HLLC flux, MUSCL reconstruction, explicit SSPRK3 time stepping with adaptive time stepping based on CFL condition",
+      "literature_reference": "LeVeque (2002), Godunov/TVD finite-volume schemes.",
+      "spatial_discretization": {
+        "scheme": "finite_volume",
+        "Nx": 600,
+        "Ny": 150,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "flux": "HLLC",
+          "reconstruction": "MUSCL with minmod limiter"
+        }
+      },
+      "time_stepping": {
+        "method": "SSP-RK3 adaptive",
+        "dt": 0.00015,
+        "Nt": null,
+        "t_final": 0.2,
+        "explicit_or_implicit": "explicit",
+        "order": 3,
+        "extra_parameters": {
+          "CFL_max": 0.5,
+          "output_dt": 0.00015,
+          "adaptive": true
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_09_fv_godunov_hllc_tvd_muscl_ssprk_adaptive",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "The spatial discretization is compatible with transport/shock-capturing needs.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {
+          "transport_cfl_dt_a_over_dx": 0.022499999999999996
+        }
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Accepted; adaptive time stepping with HLLC/MUSCL is highly robust and efficient for shock-dominated flows. Excellent stability and suitability."
+    },
+    "branch_name": "coarse_to_dense",
+    "error": "Solver failed after 1 attempts in Coarse_R2.\nFailure: Traceback (most recent call last):\n  File \"./runner_single_prob.py\", line 1072, in run_generated_solver\n    exec(clean_code, env, env)\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^\n  File \"<string>\", line 276\n    output_dt = plan.get(\"time_stepping\", {}).get(\"extra_parameters\", {}).\n                                                                          ^\nSyntaxError: invalid syntax\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"./runner_single_prob.py\", line 1184, in run_with_critic\n    result = run_generated_solver(code, pde_spec, plan)\n  File \"./runner_single_prob.py\", line 1074, in run_generated_solver\n    raise SyntaxError(f\"Generated code has syntax error: {e}\") from e\nSyntaxError: Generated code has syntax error: invalid syntax (<string>, line 276)\n",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": false,
+    "dense_evaluation_passed": false,
+    "last_failed_phase": "coarse",
+    "coarse_failure_rounds": 2,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 0,
+    "execution_stage_runtime_s": 0.013609886169433594
+  },
+  {
+    "plan_id": "plan_10_fv_godunov_hllc_tvd_muscl_ssprk_loworder",
+    "plan": {
+      "plan_id": "plan_10_fv_godunov_hllc_tvd_muscl_ssprk_loworder",
+      "description": "Finite volume Godunov method with HLLC flux, MUSCL reconstruction, explicit SSPRK2 time stepping for reduced computational cost",
+      "literature_reference": "LeVeque (2002), Godunov/TVD finite-volume schemes.",
+      "spatial_discretization": {
+        "scheme": "finite_volume",
+        "Nx": 300,
+        "Ny": 75,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "flux": "HLLC",
+          "reconstruction": "MUSCL with minmod limiter"
+        }
+      },
+      "time_stepping": {
+        "method": "SSP-RK2",
+        "dt": 0.0003,
+        "Nt": 667,
+        "t_final": 0.2,
+        "explicit_or_implicit": "explicit",
+        "order": 2,
+        "extra_parameters": {
+          "CFL": 0.5,
+          "output_dt": 0.0003
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_10_fv_godunov_hllc_tvd_muscl_ssprk_loworder",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "The spatial discretization is compatible with transport/shock-capturing needs.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {
+          "transport_cfl_dt_a_over_dx": 0.022499999999999996
+        }
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Accepted; lower-order time stepping reduces cost while maintaining robust shock-capturing. Good balance of efficiency and stability for this problem."
+    },
+    "branch_name": "coarse_to_dense",
+    "error": "Solver failed after 1 attempts in Coarse_R2.\nFailure: Shape/Index Error: Solver execution failed with runtime error: operands could not be broadcast together with shapes (72,20,4) (77,15,4) \nHint: Rebuild coarse-grid array sizes and boundary indexing carefully.",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": false,
+    "dense_evaluation_passed": false,
+    "last_failed_phase": "coarse",
+    "coarse_failure_rounds": 2,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 0,
+    "execution_stage_runtime_s": 5.2932798862457275
+  },
+  {
+    "plan_id": "plan_01_fv_upwind_rusanov",
+    "plan": {
+      "plan_id": "plan_01_fv_upwind_rusanov",
+      "description": "Finite volume method with Rusanov (local Lax-Friedrichs) flux and first-order upwind spatial discretization, explicit SSPRK3 time stepping",
+      "literature_reference": "LeVeque (2002), finite-volume and upwind ideas for transport.",
+      "spatial_discretization": {
+        "scheme": "finite_volume",
+        "Nx": 400,
+        "Ny": 100,
+        "Nz": null,
+        "order": 1,
+        "extra_parameters": {
+          "flux": "Rusanov",
+          "reconstruction": "piecewise constant (first-order upwind)"
+        }
+      },
+      "time_stepping": {
+        "method": "SSP-RK3",
+        "dt": 0.00025,
+        "Nt": 800,
+        "t_final": 0.2,
+        "explicit_or_implicit": "explicit",
+        "order": 3,
+        "extra_parameters": {
+          "CFL": 0.5,
+          "output_dt": 0.00025
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_01_fv_upwind_rusanov",
+        "verdict": "accept_with_modification",
+        "total_score": 97.3,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 82,
+        "red_flags": [],
+        "recommended_changes": [
+          "Time-history storage may be expensive; consider saving only diagnostics/final state."
+        ],
+        "reasoning_summary": "Time-history storage may be expensive; consider saving only diagnostics/final state. The spatial discretization is compatible with transport/shock-capturing needs.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {
+          "transport_cfl_dt_a_over_dx": 0.025
+        }
+      },
+      "_llm_score": 97,
+      "_llm_score_rationale": "Accepted with minor modification; robust, stable, but first-order upwind is more diffusive and less accurate for shocks than higher-order schemes. Efficiency is good, but accuracy is limited."
+    },
+    "branch_name": "coarse_to_dense",
+    "error": "Solver failed after 1 attempts in Coarse_R2.\nFailure: Stability Error: Numerical instability detected during solver execution: underflow encountered in square; underflow encountered in multiply; underflow encountered in square\nHint: Reduce time step (dt) or check CFL.",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": false,
+    "dense_evaluation_passed": false,
+    "last_failed_phase": "coarse",
+    "coarse_failure_rounds": 2,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 0,
+    "execution_stage_runtime_s": 8.11024522781372
+  }
+]

@@ -1,0 +1,315 @@
+[
+  {
+    "plan_id": "plan_01_fourier_spectral_crank_nicolson",
+    "metrics": {
+      "runtime_s": 32.79728317260742,
+      "l2_error": 0.6557956099250092,
+      "max_error": 1.4409261842410237,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 3,
+      "restarts_used": 0,
+      "restart_round": 1
+    },
+    "plan": {
+      "plan_id": "plan_01_fourier_spectral_crank_nicolson",
+      "description": "Fourier spectral spatial discretization with Crank-Nicolson implicit time-stepping for unconditionally stable, accurate solution of the linear Schrödinger equation with periodic BCs.",
+      "literature_reference": "Trefethen (2000), spectral methods for smooth periodic problems.",
+      "spatial_discretization": {
+        "scheme": "spectral",
+        "Nx": 128,
+        "Ny": null,
+        "Nz": null,
+        "order": null,
+        "extra_parameters": {
+          "basis": "Fourier",
+          "domain": [
+            0.0,
+            6.283185307179586
+          ]
+        }
+      },
+      "time_stepping": {
+        "method": "Crank-Nicolson",
+        "dt": 0.01,
+        "Nt": 100,
+        "t_final": 1.0,
+        "explicit_or_implicit": "implicit",
+        "order": 2,
+        "extra_parameters": {}
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_01_fourier_spectral_crank_nicolson",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "Periodic boundary conditions are compatible with spectral discretization.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Fourier spectral with Crank-Nicolson is a gold-standard for linear periodic Schrödinger equations, offering unconditional stability, spectral accuracy, and high efficiency for smooth solutions."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_schrodinger_1d_free_periodic_mode_2026-07-10_23-56-20/code/plan_plan_01_fourier_spectral_crank_nicolson/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_schrodinger_1d_free_periodic_mode_2026-07-10_23-56-20/code/plan_plan_01_fourier_spectral_crank_nicolson/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_schrodinger_1d_free_periodic_mode_2026-07-10_23-56-20/code/plan_plan_01_fourier_spectral_crank_nicolson/saved_solver_Dense_R1_run.py"
+    }
+  },
+  {
+    "plan_id": "plan_02_fourier_pseudospectral_runge_kutta4",
+    "metrics": {
+      "runtime_s": 114.11760401725769,
+      "l2_error": 0.8895110815111736,
+      "max_error": 1.5148387182574674,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 5,
+      "restarts_used": 0,
+      "restart_round": 1
+    },
+    "plan": {
+      "plan_id": "plan_02_fourier_pseudospectral_runge_kutta4",
+      "description": "Fourier pseudospectral spatial discretization combined with explicit classical 4th-order Runge-Kutta time-stepping for high accuracy on smooth periodic Schrödinger dynamics.",
+      "literature_reference": "Trefethen (2000), pseudospectral treatment of nonlinear terms.",
+      "spatial_discretization": {
+        "scheme": "spectral",
+        "Nx": 256,
+        "Ny": null,
+        "Nz": null,
+        "order": null,
+        "extra_parameters": {
+          "basis": "Fourier",
+          "domain": [
+            0.0,
+            6.283185307179586
+          ]
+        }
+      },
+      "time_stepping": {
+        "method": "Runge-Kutta 4",
+        "dt": 0.001,
+        "Nt": 1000,
+        "t_final": 1.0,
+        "explicit_or_implicit": "explicit",
+        "order": 4,
+        "extra_parameters": {
+          "stability_cfl": "dt chosen to satisfy stability for explicit scheme"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_02_fourier_pseudospectral_runge_kutta4",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "Periodic boundary conditions are compatible with spectral discretization.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 99,
+      "_llm_score_rationale": "Fourier pseudospectral with RK4 is highly accurate and efficient for smooth periodic problems, though explicit time-stepping requires a small dt for stability, making it slightly less efficient than implicit methods."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_schrodinger_1d_free_periodic_mode_2026-07-10_23-56-20/code/plan_plan_02_fourier_pseudospectral_runge_kutta4/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_schrodinger_1d_free_periodic_mode_2026-07-10_23-56-20/code/plan_plan_02_fourier_pseudospectral_runge_kutta4/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_schrodinger_1d_free_periodic_mode_2026-07-10_23-56-20/code/plan_plan_02_fourier_pseudospectral_runge_kutta4/saved_solver_Dense_R1_run.py"
+    }
+  },
+  {
+    "plan_id": "plan_07_fourier_pseudospectral_split_step_fourier",
+    "metrics": {
+      "runtime_s": 20.773380994796753,
+      "l2_error": 2.012175286529683e-14,
+      "max_error": 2.814147105486903e-14,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 2,
+      "restarts_used": 0,
+      "restart_round": 1
+    },
+    "plan": {
+      "plan_id": "plan_07_fourier_pseudospectral_split_step_fourier",
+      "description": "Fourier pseudospectral spatial discretization with split-step Fourier method exploiting linearity and periodicity for efficient time-stepping.",
+      "literature_reference": "Trefethen (2000), pseudospectral treatment of nonlinear terms.",
+      "spatial_discretization": {
+        "scheme": "spectral",
+        "Nx": 256,
+        "Ny": null,
+        "Nz": null,
+        "order": null,
+        "extra_parameters": {
+          "basis": "Fourier",
+          "domain": [
+            0.0,
+            6.283185307179586
+          ]
+        }
+      },
+      "time_stepping": {
+        "method": "Split-step Fourier",
+        "dt": 0.002,
+        "Nt": 500,
+        "t_final": 1.0,
+        "explicit_or_implicit": "semi-implicit",
+        "order": 2,
+        "extra_parameters": {}
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_07_fourier_pseudospectral_split_step_fourier",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "Periodic boundary conditions are compatible with spectral discretization.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 99,
+      "_llm_score_rationale": "Split-step Fourier is highly efficient and accurate for linear periodic Schrödinger equations, exploiting the problem structure for optimal performance."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_schrodinger_1d_free_periodic_mode_2026-07-10_23-56-20/code/plan_plan_07_fourier_pseudospectral_split_step_fourier/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_schrodinger_1d_free_periodic_mode_2026-07-10_23-56-20/code/plan_plan_07_fourier_pseudospectral_split_step_fourier/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_schrodinger_1d_free_periodic_mode_2026-07-10_23-56-20/code/plan_plan_07_fourier_pseudospectral_split_step_fourier/saved_solver_Dense_R1_run.py"
+    }
+  },
+  {
+    "plan_id": "plan_03_finite_difference_crank_nicolson",
+    "metrics": {
+      "runtime_s": 20.052706241607666,
+      "l2_error": 0.692031313395184,
+      "max_error": 1.4670293141364512,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 2,
+      "restarts_used": 0,
+      "restart_round": 1
+    },
+    "plan": {
+      "plan_id": "plan_03_finite_difference_crank_nicolson",
+      "description": "Second-order central finite difference spatial discretization with Crank-Nicolson implicit time-stepping for stable and accurate solution with periodic BCs.",
+      "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 200,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "boundary_conditions": "periodic",
+          "domain": [
+            0.0,
+            6.283185307179586
+          ]
+        }
+      },
+      "time_stepping": {
+        "method": "Crank-Nicolson",
+        "dt": 0.005,
+        "Nt": 200,
+        "t_final": 1.0,
+        "explicit_or_implicit": "implicit",
+        "order": 2,
+        "extra_parameters": {}
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_03_finite_difference_crank_nicolson",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 95,
+      "_llm_score_rationale": "Second-order finite difference with Crank-Nicolson is stable and accurate, but less efficient and lower-order in space than spectral methods for smooth periodic problems."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_schrodinger_1d_free_periodic_mode_2026-07-10_23-56-20/code/plan_plan_03_finite_difference_crank_nicolson/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_schrodinger_1d_free_periodic_mode_2026-07-10_23-56-20/code/plan_plan_03_finite_difference_crank_nicolson/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_schrodinger_1d_free_periodic_mode_2026-07-10_23-56-20/code/plan_plan_03_finite_difference_crank_nicolson/saved_solver_Dense_R1_run.py"
+    }
+  },
+  {
+    "plan_id": "plan_05_finite_element_crank_nicolson",
+    "metrics": {
+      "runtime_s": 40.68141174316406,
+      "l2_error": 0.8680396599434369,
+      "max_error": 1.4650476362789981,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 3,
+      "restarts_used": 0,
+      "restart_round": 1
+    },
+    "plan": {
+      "plan_id": "plan_05_finite_element_crank_nicolson",
+      "description": "Continuous Galerkin finite element method with piecewise linear elements in space and Crank-Nicolson implicit time-stepping for periodic Schrödinger equation.",
+      "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+      "spatial_discretization": {
+        "scheme": "fem",
+        "Nx": 100,
+        "Ny": null,
+        "Nz": null,
+        "order": 1,
+        "extra_parameters": {
+          "element_type": "Lagrange P1",
+          "boundary_conditions": "periodic",
+          "domain": [
+            0.0,
+            6.283185307179586
+          ]
+        }
+      },
+      "time_stepping": {
+        "method": "Crank-Nicolson",
+        "dt": 0.01,
+        "Nt": 100,
+        "t_final": 1.0,
+        "explicit_or_implicit": "implicit",
+        "order": 2,
+        "extra_parameters": {}
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_05_finite_element_crank_nicolson",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 93,
+      "_llm_score_rationale": "FEM with Crank-Nicolson is robust and stable, but piecewise linear elements are less accurate for smooth periodic solutions than spectral methods, and efficiency is lower for this class of problems."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_schrodinger_1d_free_periodic_mode_2026-07-10_23-56-20/code/plan_plan_05_finite_element_crank_nicolson/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_schrodinger_1d_free_periodic_mode_2026-07-10_23-56-20/code/plan_plan_05_finite_element_crank_nicolson/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_schrodinger_1d_free_periodic_mode_2026-07-10_23-56-20/code/plan_plan_05_finite_element_crank_nicolson/saved_solver_Dense_R1_run.py"
+    }
+  }
+]

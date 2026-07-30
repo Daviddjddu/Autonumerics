@@ -1,0 +1,213 @@
+[
+  {
+    "plan_id": "plan_3_fvm_weno5_rk4",
+    "plan": {
+      "plan_id": "plan_3_fvm_weno5_rk4",
+      "description": "High-order finite volume method with fifth-order WENO reconstruction for spatial discretization and classical fourth-order explicit Runge-Kutta time stepping to resolve complex wave structures with reduced numerical dissipation.",
+      "literature_reference": "Jiang and Shu, JCP 1996",
+      "spatial_discretization": {
+        "scheme": "finite volume",
+        "Nx": 800,
+        "Ny": null,
+        "Nz": null,
+        "order": 5,
+        "extra_parameters": {
+          "reconstruction": "WENO5",
+          "numerical_flux": "HLLD"
+        }
+      },
+      "time_stepping": {
+        "method": "RK4",
+        "dt": 0.0001,
+        "Nt": null,
+        "t_final": 0.1,
+        "explicit_or_implicit": "explicit",
+        "order": 4,
+        "extra_parameters": {}
+      },
+      "_llm_score": 95,
+      "_llm_score_rationale": "High-order WENO5 with HLLD flux and RK4 is state-of-the-art for 1D MHD shock tubes, balancing accuracy and robustness. Computational cost is higher, but justified for benchmark-quality results."
+    },
+    "error": "plan run exceeded 120 seconds",
+    "plan_timed_out": true,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 120.0,
+    "coarse_precheck_attempted": false,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": false,
+    "dense_evaluation_passed": false,
+    "last_failed_phase": "plan_timeout",
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 0
+  },
+  {
+    "plan_id": "plan_8_dg_p3_rk4",
+    "plan": {
+      "plan_id": "plan_8_dg_p3_rk4",
+      "description": "High-order discontinuous Galerkin method with polynomial degree 3 (fourth-order accuracy) and classical RK4 explicit time stepping. Employs limiters to control oscillations near shocks.",
+      "literature_reference": "Hesthaven and Warburton, Nodal DG Methods, 2008",
+      "spatial_discretization": {
+        "scheme": "discontinuous Galerkin",
+        "Nx": 150,
+        "Ny": null,
+        "Nz": null,
+        "order": 4,
+        "extra_parameters": {
+          "limiter": "WENO"
+        }
+      },
+      "time_stepping": {
+        "method": "RK4",
+        "dt": 0.0002,
+        "Nt": null,
+        "t_final": 0.1,
+        "explicit_or_implicit": "explicit",
+        "order": 4,
+        "extra_parameters": {}
+      },
+      "_llm_score": 90,
+      "_llm_score_rationale": "DG with p=3, WENO limiter, and RK4 offers even higher accuracy and excellent shock resolution. Nx=150 is reasonable given the high order. Computational cost and implementation complexity are higher, but overall suitability is excellent."
+    },
+    "error": "plan run exceeded 120 seconds",
+    "plan_timed_out": true,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 120.0,
+    "coarse_precheck_attempted": false,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": false,
+    "dense_evaluation_passed": false,
+    "last_failed_phase": "plan_timeout",
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 0
+  },
+  {
+    "plan_id": "plan_7_dg_p2_rk3",
+    "plan": {
+      "plan_id": "plan_7_dg_p2_rk3",
+      "description": "Discontinuous Galerkin method with polynomial degree 2 (third-order accuracy) for spatial discretization and SSP-RK3 explicit time stepping. DG methods provide high-order accuracy and good shock capturing with limiters.",
+      "literature_reference": "Cockburn and Shu, JCP 1998",
+      "spatial_discretization": {
+        "scheme": "discontinuous Galerkin",
+        "Nx": 200,
+        "Ny": null,
+        "Nz": null,
+        "order": 3,
+        "extra_parameters": {
+          "limiter": "TVB"
+        }
+      },
+      "time_stepping": {
+        "method": "SSP-RK3",
+        "dt": 0.0003,
+        "Nt": null,
+        "t_final": 0.1,
+        "explicit_or_implicit": "explicit",
+        "order": 3,
+        "extra_parameters": {}
+      },
+      "_llm_score": 85,
+      "_llm_score_rationale": "DG with TVB limiter and RK3 is high-order, robust, and well-suited for MHD shocks. Nx=200 is moderate, and implementation is more complex, but accuracy and shock capturing are excellent."
+    },
+    "error": "plan run exceeded 120 seconds",
+    "plan_timed_out": true,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 120.0,
+    "coarse_precheck_attempted": false,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": false,
+    "dense_evaluation_passed": false,
+    "last_failed_phase": "plan_timeout",
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 0
+  },
+  {
+    "plan_id": "plan_2_fvm_hllc_rk3",
+    "plan": {
+      "plan_id": "plan_2_fvm_hllc_rk3",
+      "description": "Finite volume method with HLLC approximate Riemann solver for flux computation and third-order strong stability preserving Runge-Kutta (SSP-RK3) explicit time stepping for improved accuracy and shock capturing.",
+      "literature_reference": "Toro, Riemann Solvers and Numerical Methods for Fluid Dynamics, 1999",
+      "spatial_discretization": {
+        "scheme": "finite volume",
+        "Nx": 600,
+        "Ny": null,
+        "Nz": null,
+        "order": 1,
+        "extra_parameters": {
+          "numerical_flux": "HLLC"
+        }
+      },
+      "time_stepping": {
+        "method": "SSP-RK3",
+        "dt": 0.00015,
+        "Nt": null,
+        "t_final": 0.1,
+        "explicit_or_implicit": "explicit",
+        "order": 3,
+        "extra_parameters": {}
+      },
+      "_llm_score": 80,
+      "_llm_score_rationale": "HLLC flux is more accurate for contact and shear waves than Rusanov, and RK3 improves temporal accuracy. Nx=600 is sufficient for this problem. Lack of explicit time-stepping method in the description is a minor omission."
+    },
+    "error": "plan run exceeded 120 seconds",
+    "plan_timed_out": true,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 120.0,
+    "coarse_precheck_attempted": false,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": false,
+    "dense_evaluation_passed": false,
+    "last_failed_phase": "plan_timeout",
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 0
+  },
+  {
+    "plan_id": "plan_6_fd_upwind_rk3",
+    "plan": {
+      "plan_id": "plan_6_fd_upwind_rk3",
+      "description": "Third-order finite difference method with upwind-biased stencils for spatial discretization and third-order SSP-RK3 explicit time stepping to better capture discontinuities in MHD variables.",
+      "literature_reference": "Shu and Osher, JCP 1988",
+      "spatial_discretization": {
+        "scheme": "finite difference",
+        "Nx": 600,
+        "Ny": null,
+        "Nz": null,
+        "order": 3,
+        "extra_parameters": {
+          "flux_splitting": "Roe"
+        }
+      },
+      "time_stepping": {
+        "method": "SSP-RK3",
+        "dt": 0.00012,
+        "Nt": null,
+        "t_final": 0.1,
+        "explicit_or_implicit": "explicit",
+        "order": 3,
+        "extra_parameters": {}
+      },
+      "_llm_score": 75,
+      "_llm_score_rationale": "Third-order upwind finite difference with Roe flux is much better for shocks than central schemes, and RK3 is a solid time integrator. Still, finite difference approaches are less robust than FVM or DG for MHD discontinuities."
+    },
+    "error": "plan run exceeded 120 seconds",
+    "plan_timed_out": true,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 120.0,
+    "coarse_precheck_attempted": false,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": false,
+    "dense_evaluation_passed": false,
+    "last_failed_phase": "plan_timeout",
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 0
+  }
+]

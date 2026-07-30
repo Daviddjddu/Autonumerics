@@ -1,0 +1,254 @@
+{
+  "abstain": false,
+  "abstention_reason": null,
+  "blind_evaluator_version": "0.2.0-sidecar",
+  "candidate_pool_scope": "main",
+  "equivalent_preferred_set": [
+    "candidate_C"
+  ],
+  "evaluator_mode_version": "agent_blind_evaluator_v3",
+  "experiment_label": "codepde5_main_agent_local_gpt41_v3_20260713",
+  "global_warnings": [
+    "No candidate provides solution arrays or direct numerical diagnostics; all numerical verification scores are conservative.",
+    "No refinement or stability evidence is available; grid/time-step choices are not used as accuracy evidence."
+  ],
+  "input_manifest_hash": "be3864fc19791415273dc725e8584582cbcfe30855cb5b98e368a9760a18f6f1",
+  "locked": true,
+  "mode": "agent_blind_evaluator",
+  "model": "gpt-4.1",
+  "problem_id": "codepde_advection_1d_periodic_beta01_data",
+  "prompt_sha256": "10b76247e84251d1cfc865b81f5aa1305240902a2f80b1e309167e7726267936",
+  "ranking": [
+    {
+      "candidate_id": "candidate_C",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 1,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Solver runtime is higher than others (0.17s), but appropriate for high-order method and grid size; no retries or failures."
+        ],
+        "implementation_fidelity": [
+          "Plan and code summary both specify WENO5, SSPRK3, and correct domain/time; no evidence of BC/IC error or PDE mismatch."
+        ],
+        "method_pde_compatibility": [
+          "WENO5 with SSPRK3 is highly suitable for linear advection, especially for smooth and non-smooth solutions; periodic BCs are compatible."
+        ],
+        "numerical_verification": [
+          "No direct diagnostics, but high-order WENO5 finite volume with SSPRK3 is robust for smooth advection and plan/code match; conservative score due to missing output and diagnostics."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 2,
+        "implementation_fidelity": 17,
+        "method_pde_compatibility": 23,
+        "numerical_verification": 18,
+        "total": 60
+      },
+      "strengths": [
+        "High-order spatial discretization (WENO5) with strong method-PDE match",
+        "Explicit SSPRK3 time stepping is robust for advection",
+        "No execution failures or restarts"
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "No direct evidence of solution correctness or refinement"
+      ],
+      "weaknesses": [
+        "No solution or diagnostic output to confirm accuracy or stability",
+        "Higher computational time than lower-order methods"
+      ]
+    },
+    {
+      "candidate_id": "candidate_B",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 2,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Solver runtime is low (0.048s) for moderate grid size and method; no retries or failures."
+        ],
+        "implementation_fidelity": [
+          "Plan and code summary agree on method, limiter, and time stepping; no evidence of BC/IC or PDE mismatch."
+        ],
+        "method_pde_compatibility": [
+          "Godunov/MUSCL with minmod limiter and SSPRK3 is well-suited for linear advection and periodic BCs."
+        ],
+        "numerical_verification": [
+          "No diagnostics, but second-order Godunov/MUSCL with SSPRK3 is reliable for advection; plan/code match; conservative score due to missing output."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 3,
+        "implementation_fidelity": 17,
+        "method_pde_compatibility": 21,
+        "numerical_verification": 16,
+        "total": 57
+      },
+      "strengths": [
+        "Robust second-order TVD method with strong method-PDE match",
+        "Efficient execution with no failures"
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "No direct evidence of solution correctness or refinement"
+      ],
+      "weaknesses": [
+        "No solution or diagnostic output to confirm accuracy or stability",
+        "Lower spatial order than candidate_C"
+      ]
+    },
+    {
+      "candidate_id": "candidate_A",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 3,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Solver runtime is low (0.009s) for grid size and method; no retries or failures."
+        ],
+        "implementation_fidelity": [
+          "Plan and code summary agree on method and time stepping; no evidence of BC/IC or PDE mismatch."
+        ],
+        "method_pde_compatibility": [
+          "Central flux FV with RK2 is compatible with linear advection and periodic BCs, but less robust than upwind/WENO for sharp features."
+        ],
+        "numerical_verification": [
+          "No diagnostics, but second-order central FV with RK2 is standard for advection; plan/code match; conservative score due to missing output."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 3,
+        "implementation_fidelity": 16,
+        "method_pde_compatibility": 18,
+        "numerical_verification": 14,
+        "total": 51
+      },
+      "strengths": [
+        "Standard second-order FV method with explicit time stepping",
+        "Efficient execution"
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "No direct evidence of solution correctness or refinement"
+      ],
+      "weaknesses": [
+        "No solution or diagnostic output to confirm accuracy or stability",
+        "Central flux less robust for advection than upwind/WENO"
+      ]
+    },
+    {
+      "candidate_id": "candidate_D",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 4,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Solver runtime is low (0.006s); no retries or failures."
+        ],
+        "implementation_fidelity": [
+          "Plan and code summary agree on FEM, time stepping, and periodic BCs; no evidence of BC/IC or PDE mismatch."
+        ],
+        "method_pde_compatibility": [
+          "FEM with Crank-Nicolson is compatible but less common for pure advection; may introduce numerical diffusion/dispersion."
+        ],
+        "numerical_verification": [
+          "No diagnostics, but linear Lagrange FEM with Crank-Nicolson is standard for advection; plan/code match; conservative score due to missing output."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 3,
+        "implementation_fidelity": 15,
+        "method_pde_compatibility": 16,
+        "numerical_verification": 13,
+        "total": 47
+      },
+      "strengths": [
+        "Standard FEM method with implicit time stepping",
+        "Efficient execution"
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "No direct evidence of solution correctness or refinement"
+      ],
+      "weaknesses": [
+        "No solution or diagnostic output to confirm accuracy or stability",
+        "FEM/Crank-Nicolson less optimal for pure advection"
+      ]
+    },
+    {
+      "candidate_id": "candidate_E",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 5,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Solver runtime is very low (0.003s); no retries or failures."
+        ],
+        "implementation_fidelity": [
+          "Plan and code summary agree on method and time stepping; no evidence of BC/IC or PDE mismatch."
+        ],
+        "method_pde_compatibility": [
+          "Upwind FV with implicit Euler is stable but dissipative for advection; suitable for stability but not accuracy."
+        ],
+        "numerical_verification": [
+          "No diagnostics, but first-order upwind FV with implicit Euler is robust but low accuracy for advection; plan/code match; conservative score due to missing output."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 5,
+        "implementation_fidelity": 15,
+        "method_pde_compatibility": 14,
+        "numerical_verification": 11,
+        "total": 45
+      },
+      "strengths": [
+        "Very efficient execution",
+        "Robust for stability"
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "No direct evidence of solution correctness or refinement"
+      ],
+      "weaknesses": [
+        "No solution or diagnostic output to confirm accuracy or stability",
+        "Low-order method is highly dissipative for advection"
+      ]
+    }
+  ],
+  "seed": 20260713,
+  "selected_candidate_id": "candidate_C",
+  "selection_basis": [
+    "All candidates lack direct solution or diagnostic output; ranking is based on method suitability, plan/code agreement, and execution success.",
+    "Candidate_C uses the highest-order, most robust method for advection and periodic BCs, with no evidence of failure or mismatch.",
+    "Candidate_B is next due to strong TVD method and efficiency.",
+    "Lower-order or less optimal methods (A, D, E) are ranked lower due to expected lower accuracy or suitability."
+  ],
+  "temperature": 0.0,
+  "timestamp_utc": "2026-07-13T20:02:12.834692+00:00"
+}

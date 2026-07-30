@@ -1,0 +1,278 @@
+[
+  {
+    "plan_id": "plan_10_fvm_hllc_rk4",
+    "plan": {
+      "plan_id": "plan_10_fvm_hllc_rk4",
+      "description": "Apply a finite volume method with HLLC flux and classical fourth-order explicit Runge-Kutta time stepping. Use MUSCL reconstruction with van Leer limiter for improved accuracy and shock resolution.",
+      "literature_reference": "Shu, C.-W. (1988). Total-variation-diminishing time discretizations. SIAM Journal on Scientific and Statistical Computing.",
+      "spatial_discretization": {
+        "scheme": "finite volume",
+        "Nx": 600,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "flux": "HLLC",
+          "reconstruction": "MUSCL",
+          "limiter": "van Leer"
+        }
+      },
+      "time_stepping": {
+        "method": "classical RK4",
+        "dt": 4e-05,
+        "Nt": null,
+        "t_final": 0.06,
+        "explicit_or_implicit": "explicit",
+        "order": 4,
+        "extra_parameters": {}
+      },
+      "_llm_score": 92,
+      "_llm_score_rationale": "High-resolution FVM with HLLC flux, MUSCL-van Leer, and fourth-order RK time stepping is highly accurate, robust for shocks, and widely used for challenging benchmarks like LeBlanc. Computational cost is higher, but overall suitability is excellent."
+    },
+    "metrics": {
+      "runtime_s": 54.92712116241455,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 1.3602251764806197,
+      "relative_residual": 0.7784363094068263,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "final_code_path": "corrected_results/ablation_study_hard25/stability_paired_rerun_next5/ablation_2026-07-10_13-20-27/no_pipeline_stability/run_euler_1d_leblanc_extreme_shock_tube_2026-07-10_14-06-58/code/plan_plan_10_fvm_hllc_rk4/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 2,
+    "total_dense_attempts": 1,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 55.0705451965332
+  },
+  {
+    "plan_id": "plan_5_dg_local_lax_friedrichs_rk3",
+    "plan": {
+      "plan_id": "plan_5_dg_local_lax_friedrichs_rk3",
+      "description": "Use a discontinuous Galerkin method with polynomial degree 2 for spatial discretization and local Lax-Friedrichs numerical flux. Time integration with explicit third-order SSP Runge-Kutta to handle shocks and maintain high-order accuracy.",
+      "literature_reference": "Cockburn, B., & Shu, C.-W. (2001). Runge–Kutta Discontinuous Galerkin Methods for Convection-Dominated Problems. Journal of Scientific Computing.",
+      "spatial_discretization": {
+        "scheme": "discontinuous Galerkin",
+        "Nx": 200,
+        "Ny": null,
+        "Nz": null,
+        "order": 3,
+        "extra_parameters": {
+          "flux": "local Lax-Friedrichs",
+          "polynomial_degree": 2,
+          "limiter": "TVB"
+        }
+      },
+      "time_stepping": {
+        "method": "SSP-RK3",
+        "dt": 8e-05,
+        "Nt": null,
+        "t_final": 0.06,
+        "explicit_or_implicit": "explicit",
+        "order": 3,
+        "extra_parameters": {}
+      },
+      "_llm_score": 90,
+      "_llm_score_rationale": "DG with polynomial degree 2 and TVB limiter is high-order, accurate, and well-suited for problems with strong shocks if the limiter is properly implemented. Computational cost is higher, but the method is very suitable for this benchmark."
+    },
+    "error": "plan run exceeded 120 seconds",
+    "plan_timed_out": true,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 120.0,
+    "coarse_precheck_attempted": false,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": false,
+    "dense_evaluation_passed": false,
+    "last_failed_phase": "plan_timeout",
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 0
+  },
+  {
+    "plan_id": "plan_2_fvm_hllc_rk3",
+    "plan": {
+      "plan_id": "plan_2_fvm_hllc_rk3",
+      "description": "Apply a second-order finite volume method with HLLC approximate Riemann solver for flux evaluation and third-order strong stability preserving Runge-Kutta (SSP-RK3) explicit time stepping to improve accuracy and shock resolution.",
+      "literature_reference": "Toro, E. F. (2009). Riemann Solvers and Numerical Methods for Fluid Dynamics. Springer.",
+      "spatial_discretization": {
+        "scheme": "finite volume",
+        "Nx": 600,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "flux": "HLLC",
+          "reconstruction": "MUSCL",
+          "limiter": "minmod"
+        }
+      },
+      "time_stepping": {
+        "method": "SSP-RK3",
+        "dt": 5e-05,
+        "Nt": null,
+        "t_final": 0.06,
+        "explicit_or_implicit": "explicit",
+        "order": 3,
+        "extra_parameters": {}
+      },
+      "_llm_score": 88,
+      "_llm_score_rationale": "Second-order FVM with HLLC flux, MUSCL reconstruction, and third-order RK time stepping offers a strong balance of accuracy, shock capturing, and computational efficiency. Well-suited for the LeBlanc problem and widely used in practice."
+    },
+    "metrics": {
+      "runtime_s": 26.823768138885498,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 4.553106775270258e+35,
+      "relative_residual": 2.624419313454508e+35,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "final_code_path": "corrected_results/ablation_study_hard25/stability_paired_rerun_next5/ablation_2026-07-10_13-20-27/no_pipeline_stability/run_euler_1d_leblanc_extreme_shock_tube_2026-07-10_14-06-58/code/plan_plan_2_fvm_hllc_rk3/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 26.956141233444214
+  },
+  {
+    "plan_id": "plan_3_fvm_roe_rk2",
+    "plan": {
+      "plan_id": "plan_3_fvm_roe_rk2",
+      "description": "Use a finite volume method with Roe approximate Riemann solver and second-order TVD Runge-Kutta time stepping. Employ MUSCL reconstruction with van Leer limiter for shock capturing and reduced numerical dissipation.",
+      "literature_reference": "Roe, P. L. (1981). Approximate Riemann solvers, parameter vectors, and difference schemes. Journal of Computational Physics.",
+      "spatial_discretization": {
+        "scheme": "finite volume",
+        "Nx": 500,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "flux": "Roe",
+          "reconstruction": "MUSCL",
+          "limiter": "van Leer"
+        }
+      },
+      "time_stepping": {
+        "method": "TVD RK2",
+        "dt": 7e-05,
+        "Nt": null,
+        "t_final": 0.06,
+        "explicit_or_implicit": "explicit",
+        "order": 2,
+        "extra_parameters": {}
+      },
+      "_llm_score": 85,
+      "_llm_score_rationale": "Roe flux with MUSCL-van Leer reconstruction and second-order RK is accurate and less diffusive than Rusanov, but Roe can struggle with positivity and entropy issues in extreme cases like LeBlanc. Still, it is a solid, efficient choice."
+    },
+    "error": "plan run exceeded 120 seconds",
+    "plan_timed_out": true,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 120.0,
+    "coarse_precheck_attempted": false,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": false,
+    "dense_evaluation_passed": false,
+    "last_failed_phase": "plan_timeout",
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 0
+  },
+  {
+    "plan_id": "plan_8_spectral_volume_rusanov_rk3",
+    "plan": {
+      "plan_id": "plan_8_spectral_volume_rusanov_rk3",
+      "description": "Employ a spectral volume method with Rusanov flux and third-order SSP Runge-Kutta explicit time stepping. This high-order method is designed for shock capturing with spectral accuracy in smooth regions.",
+      "literature_reference": "Liu, Y., Vinokur, M., & Wang, Z. J. (2006). Spectral (finite) volume method for conservation laws on unstructured grids: Basic formulation. Journal of Computational Physics.",
+      "spatial_discretization": {
+        "scheme": "spectral volume",
+        "Nx": 150,
+        "Ny": null,
+        "Nz": null,
+        "order": 3,
+        "extra_parameters": {
+          "flux": "Rusanov",
+          "polynomial_degree": 2
+        }
+      },
+      "time_stepping": {
+        "method": "SSP-RK3",
+        "dt": 0.0001,
+        "Nt": null,
+        "t_final": 0.06,
+        "explicit_or_implicit": "explicit",
+        "order": 3,
+        "extra_parameters": {}
+      },
+      "_llm_score": 80,
+      "_llm_score_rationale": "Spectral volume methods can achieve high accuracy in smooth regions, but Rusanov flux is quite diffusive for shocks. Implementation is more complex, and the method may struggle with the extreme discontinuities of the LeBlanc problem unless special care is taken."
+    },
+    "metrics": {
+      "runtime_s": 20.666939973831177,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 1.6225756201005292,
+      "relative_residual": 0.9286158041220692,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "final_code_path": "corrected_results/ablation_study_hard25/stability_paired_rerun_next5/ablation_2026-07-10_13-20-27/no_pipeline_stability/run_euler_1d_leblanc_extreme_shock_tube_2026-07-10_14-06-58/code/plan_plan_8_spectral_volume_rusanov_rk3/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 20.83069682121277
+  }
+]

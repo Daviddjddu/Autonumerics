@@ -1,0 +1,42 @@
+[
+  {
+    "plan_id": "plan_01_fv_upwind_rusanov",
+    "score": 97,
+    "rationale": "Accepted with minor modification; robust, stable, but first-order upwind is more diffusive and less accurate for shocks than higher-order schemes. Efficiency is good, but accuracy is limited."
+  },
+  {
+    "plan_id": "plan_02_fv_godunov_hllc_tvd_muscl",
+    "score": 95,
+    "rationale": "Accepted with modification; second-order MUSCL with HLLC is accurate and robust for shocks, but higher computational cost and memory usage noted. Excellent stability and suitability."
+  },
+  {
+    "plan_id": "plan_03_fv_godunov_hll_tvd_weno5",
+    "score": 95,
+    "rationale": "Accepted with modification; fifth-order WENO is highly accurate for shock capturing, but computational cost and memory usage are high. Stability and suitability are excellent."
+  },
+  {
+    "plan_id": "plan_04_fv_godunov_hllc_tvd_muscl_implicit_euler",
+    "score": 100,
+    "rationale": "Accepted; implicit time stepping maximizes stability, and MUSCL/HLLC is well-suited for shocks. Efficient for larger time steps and robust for this hyperbolic problem."
+  },
+  {
+    "plan_id": "plan_05_fv_upwind_rusanov_imex_ssprk",
+    "score": 100,
+    "rationale": "Accepted; IMEX is robust and efficient, and the scheme is compatible with the problem's needs. Stability and efficiency are maximized."
+  },
+  {
+    "plan_id": "plan_08_fv_godunov_hll_tvd_weno3_ssprk",
+    "score": 95,
+    "rationale": "Accepted with modification; third-order WENO balances accuracy and cost, but memory usage for time snapshots is a concern. Stability and suitability are strong."
+  },
+  {
+    "plan_id": "plan_09_fv_godunov_hllc_tvd_muscl_ssprk_adaptive",
+    "score": 100,
+    "rationale": "Accepted; adaptive time stepping with HLLC/MUSCL is highly robust and efficient for shock-dominated flows. Excellent stability and suitability."
+  },
+  {
+    "plan_id": "plan_10_fv_godunov_hllc_tvd_muscl_ssprk_loworder",
+    "score": 100,
+    "rationale": "Accepted; lower-order time stepping reduces cost while maintaining robust shock-capturing. Good balance of efficiency and stability for this problem."
+  }
+]

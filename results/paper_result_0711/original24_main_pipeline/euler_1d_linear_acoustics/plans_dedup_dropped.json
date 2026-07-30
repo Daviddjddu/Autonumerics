@@ -1,0 +1,35 @@
+[
+  {
+    "plan_id": "plan_fd_rk4_64",
+    "duplicate_of": "plan_fd_rk4_256",
+    "signature": [
+      "finite_difference",
+      4,
+      "RK4",
+      "explicit",
+      4
+    ]
+  },
+  {
+    "plan_id": "plan_fd_rk3_128",
+    "duplicate_of": "plan_fd_rk3_512",
+    "signature": [
+      "finite_difference",
+      4,
+      "SSP-RK3",
+      "explicit",
+      3
+    ]
+  },
+  {
+    "plan_id": "plan_fd_rk2_upwind_256",
+    "duplicate_of": "plan_fd_rk2_128",
+    "signature": [
+      "finite_difference",
+      2,
+      "RK2",
+      "explicit",
+      2
+    ]
+  }
+]

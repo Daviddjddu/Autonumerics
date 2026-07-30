@@ -1,0 +1,46 @@
+[
+  {
+    "plan_id": "fd_rk3_hll_roe_flux",
+    "duplicate_of": "fd_rk3_eno3_hllc",
+    "signature": [
+      "finite_difference",
+      3,
+      "explicit Runge-Kutta 3rd order",
+      "explicit",
+      3
+    ]
+  },
+  {
+    "plan_id": "fd_rk3_weno3_hll",
+    "duplicate_of": "fd_rk3_eno3_hllc",
+    "signature": [
+      "finite_difference",
+      3,
+      "explicit Runge-Kutta 3rd order",
+      "explicit",
+      3
+    ]
+  },
+  {
+    "plan_id": "fd_rk3_muscl_lf",
+    "duplicate_of": "fd_rk3_muscl_hll",
+    "signature": [
+      "finite_difference",
+      2,
+      "explicit Runge-Kutta 3rd order",
+      "explicit",
+      3
+    ]
+  },
+  {
+    "plan_id": "fd_rk2_muscl_hll",
+    "duplicate_of": "fd_rk2_lf_lowres",
+    "signature": [
+      "finite_difference",
+      2,
+      "explicit Runge-Kutta 2nd order",
+      "explicit",
+      2
+    ]
+  }
+]

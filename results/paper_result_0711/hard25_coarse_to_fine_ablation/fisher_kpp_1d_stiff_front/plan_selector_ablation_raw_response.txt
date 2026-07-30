@@ -1,0 +1,11 @@
+{
+  "best_plan_id": "plan_fd_imex_rk_800",
+  "reasoning": "All plans exceeded the runtime limit (480 seconds), so none completed successfully. However, for a stiff reaction-diffusion problem like Fisher-KPP with large reaction rate (r=100) and small diffusion (D=1e-4), stability and efficiency are critical. Explicit methods would be unstable or require impractically small time steps, but all plans here use implicit or semi-implicit schemes, which are appropriate. Among the plans, 'plan_fd_imex_rk_800' uses an IMEX Runge-Kutta method, which treats the stiff diffusion term implicitly and the nonlinear reaction term explicitly, balancing stability and efficiency for stiff problems. Its time step (dt=0.0005) is smaller than the others, which is beneficial for accuracy with a strong reaction term, and its spatial resolution (Nx=800) is high. While all plans failed to complete, this plan is the most methodologically appropriate for the problem's stiffness and structure, and would likely offer the best balance of accuracy and efficiency if allowed to run to completion.",
+  "ranking": [
+    {"plan_id": "plan_fd_imex_rk_800", "rank": 1},
+    {"plan_id": "plan_fd_semiimplicit_euler_600", "rank": 2},
+    {"plan_id": "plan_fd_cn_1000", "rank": 3},
+    {"plan_id": "plan_fd_cn_high_order_400", "rank": 4},
+    {"plan_id": "plan_fd_backward_euler_500", "rank": 5}
+  ]
+}

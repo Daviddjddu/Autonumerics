@@ -1,0 +1,47 @@
+{
+  "plan_id": "plan_fd_imex_euler",
+  "description": "IMEX Euler scheme: implicit for diffusion term, explicit for nonlinear reaction, medium grid",
+  "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+  "spatial_discretization": {
+    "scheme": "finite_difference",
+    "Nx": 100,
+    "Ny": null,
+    "Nz": null,
+    "order": 2,
+    "extra_parameters": {
+      "grid_spacing": 0.02
+    }
+  },
+  "time_stepping": {
+    "method": "IMEX Euler",
+    "dt": 0.005,
+    "Nt": 100,
+    "t_final": 0.5,
+    "explicit_or_implicit": "semi-implicit",
+    "order": 1,
+    "extra_parameters": {
+      "implicit_terms": [
+        "diffusion"
+      ],
+      "explicit_terms": [
+        "reaction"
+      ]
+    }
+  },
+  "_plan_evaluation": {
+    "plan_id": "plan_fd_imex_euler",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  "_llm_score": 97,
+  "_llm_score_rationale": "IMEX Euler is well-suited for reaction-diffusion equations, balancing stability (implicit diffusion) and efficiency. First-order time accuracy is a minor drawback. Evaluation is fully positive."
+}

@@ -1,0 +1,296 @@
+[
+  {
+    "plan_id": "plan_06_spectral_fourier",
+    "plan": {
+      "plan_id": "plan_06_spectral_fourier",
+      "description": "Fourier spectral method with 64 modes exploiting periodic extension and Neumann BCs approximated by even extension; use implicit second-order backward differentiation formula (BDF2) for time stepping.",
+      "literature_reference": "Canuto, C., Hussaini, M. Y., Quarteroni, A., & Zang, T. A. (2006). Spectral Methods: Fundamentals in Single Domains.",
+      "spatial_discretization": {
+        "scheme": "spectral Fourier",
+        "Nx": 64,
+        "Ny": null,
+        "Nz": null,
+        "order": null,
+        "extra_parameters": {
+          "boundary_condition_implementation": "even extension to mimic Neumann"
+        }
+      },
+      "time_stepping": {
+        "method": "BDF2",
+        "dt": 0.002,
+        "Nt": 100,
+        "t_final": 0.2,
+        "explicit_or_implicit": "implicit",
+        "order": 2,
+        "extra_parameters": {}
+      },
+      "_llm_score": 93,
+      "_llm_score_rationale": "Fourier spectral methods are optimal for smooth problems and even extension handles Neumann BCs well. BDF2 is a high-order, stable implicit method, making this plan both highly accurate and efficient."
+    },
+    "metrics": {
+      "runtime_s": 20.70825695991516,
+      "l2_error": 0.007073551004528866,
+      "max_error": 0.010322003022534831,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study/stability/ablation_2026-07-09_02-44-26/no_pipeline_stability/run_heat_1d_neumann_cosine_2026-07-09_03-31-38/code/plan_plan_06_spectral_fourier/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1
+  },
+  {
+    "plan_id": "plan_05_spectral_chebyshev",
+    "plan": {
+      "plan_id": "plan_05_spectral_chebyshev",
+      "description": "Use Chebyshev spectral collocation method with 32 points and implicit backward Euler time stepping to handle smooth initial data and Neumann BCs.",
+      "literature_reference": "Trefethen, L. N. (2000). Spectral Methods in MATLAB.",
+      "spatial_discretization": {
+        "scheme": "spectral collocation (Chebyshev)",
+        "Nx": 32,
+        "Ny": null,
+        "Nz": null,
+        "order": null,
+        "extra_parameters": {
+          "boundary_condition_implementation": "Neumann enforced via tau method"
+        }
+      },
+      "time_stepping": {
+        "method": "backward Euler",
+        "dt": 0.002,
+        "Nt": 100,
+        "t_final": 0.2,
+        "explicit_or_implicit": "implicit",
+        "order": 1,
+        "extra_parameters": {}
+      },
+      "_llm_score": 92,
+      "_llm_score_rationale": "Chebyshev spectral collocation is extremely accurate for smooth problems and efficiently enforces Neumann BCs. Backward Euler is robust, though only first-order in time; overall, this is a highly accurate and efficient plan."
+    },
+    "metrics": {
+      "runtime_s": 20.16353726387024,
+      "l2_error": 0.0001945811188479347,
+      "max_error": 0.0001597255534844244,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study/stability/ablation_2026-07-09_02-44-26/no_pipeline_stability/run_heat_1d_neumann_cosine_2026-07-09_03-31-38/code/plan_plan_05_spectral_chebyshev/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1
+  },
+  {
+    "plan_id": "plan_04_fem_quadratic",
+    "plan": {
+      "plan_id": "plan_04_fem_quadratic",
+      "description": "Quadratic finite elements with 25 elements and second-order implicit trapezoidal rule time stepping for improved spatial and temporal accuracy.",
+      "literature_reference": "Quarteroni, A., Sacco, R., & Saleri, F. (2007). Numerical Mathematics.",
+      "spatial_discretization": {
+        "scheme": "finite element",
+        "Nx": 51,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "mesh_type": "uniform",
+          "boundary_condition_implementation": "natural Neumann"
+        }
+      },
+      "time_stepping": {
+        "method": "trapezoidal rule",
+        "dt": 0.005,
+        "Nt": 40,
+        "t_final": 0.2,
+        "explicit_or_implicit": "implicit",
+        "order": 2,
+        "extra_parameters": {}
+      },
+      "_llm_score": 90,
+      "_llm_score_rationale": "Quadratic FEM with trapezoidal time stepping offers high spatial and temporal accuracy, efficiently handles Neumann BCs, and is well-suited for smooth solutions like this problem. Slightly more complex to implement but highly suitable."
+    },
+    "metrics": {
+      "runtime_s": 15.895072221755981,
+      "l2_error": 6.492271165544643e-05,
+      "max_error": 5.329302304790673e-05,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study/stability/ablation_2026-07-09_02-44-26/no_pipeline_stability/run_heat_1d_neumann_cosine_2026-07-09_03-31-38/code/plan_plan_04_fem_quadratic/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1
+  },
+  {
+    "plan_id": "plan_09_fdm_adaptive_bdf",
+    "plan": {
+      "plan_id": "plan_09_fdm_adaptive_bdf",
+      "description": "Finite difference with 51 points and adaptive time stepping using variable-order BDF method for efficient stiff integration.",
+      "literature_reference": "Hairer, E., Nørsett, S. P., & Wanner, G. (1993). Solving Ordinary Differential Equations II: Stiff and Differential-Algebraic Problems.",
+      "spatial_discretization": {
+        "scheme": "finite difference",
+        "Nx": 51,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "boundary_condition_implementation": "ghost points for Neumann"
+        }
+      },
+      "time_stepping": {
+        "method": "variable-order BDF",
+        "dt": null,
+        "Nt": null,
+        "t_final": 0.2,
+        "explicit_or_implicit": "implicit",
+        "order": null,
+        "extra_parameters": {
+          "adaptive_time_stepping": true,
+          "tolerance": 1e-06
+        }
+      },
+      "_llm_score": 88,
+      "_llm_score_rationale": "Adaptive variable-order BDF is robust, efficient, and accurate, especially for stiff problems. The adaptive time stepping optimizes computational cost while maintaining accuracy, though implementation is more complex."
+    },
+    "metrics": {
+      "runtime_s": 11.543449878692627,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 1.1662848800872527,
+      "relative_residual": 1.9693930776734485,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "final_code_path": "corrected_results/ablation_study/stability/ablation_2026-07-09_02-44-26/no_pipeline_stability/run_heat_1d_neumann_cosine_2026-07-09_03-31-38/code/plan_plan_09_fdm_adaptive_bdf/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1
+  },
+  {
+    "plan_id": "plan_02_fdm_crank_nicolson",
+    "plan": {
+      "plan_id": "plan_02_fdm_crank_nicolson",
+      "description": "Second-order central finite difference in space with 101 points combined with Crank-Nicolson implicit time stepping for unconditional stability and second-order accuracy in time.",
+      "literature_reference": "Crank, J., & Nicolson, P. (1996). A practical method for numerical evaluation of solutions of partial differential equations of the heat-conduction type.",
+      "spatial_discretization": {
+        "scheme": "finite difference",
+        "Nx": 101,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "boundary_condition_implementation": "ghost points for Neumann"
+        }
+      },
+      "time_stepping": {
+        "method": "Crank-Nicolson",
+        "dt": 0.005,
+        "Nt": 40,
+        "t_final": 0.2,
+        "explicit_or_implicit": "implicit",
+        "order": 2,
+        "extra_parameters": {}
+      },
+      "_llm_score": 85,
+      "_llm_score_rationale": "Crank-Nicolson is unconditionally stable, second-order accurate in both space and time, and uses a fine grid. It is efficient and robust for this linear parabolic PDE with Neumann BCs."
+    },
+    "metrics": {
+      "runtime_s": 16.596421003341675,
+      "l2_error": 1.5833958303755305e-05,
+      "max_error": 1.2997601044006935e-05,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study/stability/ablation_2026-07-09_02-44-26/no_pipeline_stability/run_heat_1d_neumann_cosine_2026-07-09_03-31-38/code/plan_plan_02_fdm_crank_nicolson/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1
+  }
+]

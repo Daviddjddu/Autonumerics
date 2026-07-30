@@ -1,0 +1,226 @@
+[
+  {
+    "plan_id": "plan_fd_cn_64x64",
+    "description": "Finite difference spatial discretization with 64x64 grid, implicit Crank-Nicolson time stepping for stability on stiff 4th order PDE with periodic BCs.",
+    "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 64,
+      "Ny": 64,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "stencil": "centered 5-point Laplacian for Delta, 13-point for biharmonic",
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "Crank-Nicolson",
+      "dt": 0.001,
+      "Nt": 50,
+      "t_final": 0.05,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "linear_solver": "FFT-based Poisson solver for periodic BC",
+        "nonlinear_solver": "Newton iteration with tolerance 1e-6"
+      }
+    },
+    "_plan_evaluation": {
+      "plan_id": "plan_fd_cn_64x64",
+      "verdict": "accept",
+      "total_score": 100.0,
+      "stability_score": 100,
+      "geometry_score": 100,
+      "resolution_score": 100,
+      "cost_score": 100,
+      "red_flags": [],
+      "recommended_changes": [],
+      "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+      "operator_compatibility_score": 100,
+      "stability_proxies": {}
+    },
+    "_llm_score": 100,
+    "_llm_score_rationale": "Accepted with perfect pre-execution scores; implicit Crank-Nicolson is robust for stiff, high-order PDEs, and the grid is adequate for the problem."
+  },
+  {
+    "plan_id": "plan_fd_semi_implicit_128x128",
+    "description": "Semi-implicit finite difference scheme on 128x128 grid using implicit treatment of linear stiff terms and explicit RK4 for nonlinear terms.",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 128,
+      "Ny": 128,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "stencil": "centered finite difference with periodic BC"
+      }
+    },
+    "time_stepping": {
+      "method": "IMEX RK4",
+      "dt": 0.0005,
+      "Nt": 100,
+      "t_final": 0.05,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 4,
+      "extra_parameters": {
+        "implicit_part": "linear biharmonic operator",
+        "explicit_part": "nonlinear cubic term"
+      }
+    },
+    "_plan_evaluation": {
+      "plan_id": "plan_fd_semi_implicit_128x128",
+      "verdict": "accept",
+      "total_score": 100.0,
+      "stability_score": 100,
+      "geometry_score": 100,
+      "resolution_score": 100,
+      "cost_score": 100,
+      "red_flags": [],
+      "recommended_changes": [],
+      "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+      "operator_compatibility_score": 100,
+      "stability_proxies": {}
+    },
+    "_llm_score": 100,
+    "_llm_score_rationale": "Accepted with perfect scores; semi-implicit IMEX RK4 is highly suitable for the Cahn-Hilliard equation, and the high resolution ensures accuracy."
+  },
+  {
+    "plan_id": "plan_spectral_imex_128x128",
+    "description": "Fourier spectral spatial discretization with IMEX time stepping: implicit linear biharmonic term and explicit nonlinear term on 128x128 grid.",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "spectral",
+      "Nx": 128,
+      "Ny": 128,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "basis": "Fourier",
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "IMEX Euler",
+      "dt": 0.001,
+      "Nt": 50,
+      "t_final": 0.05,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 1,
+      "extra_parameters": {
+        "implicit_part": "linear biharmonic operator",
+        "explicit_part": "nonlinear cubic term"
+      }
+    },
+    "_plan_evaluation": {
+      "plan_id": "plan_spectral_imex_128x128",
+      "verdict": "accept",
+      "total_score": 100.0,
+      "stability_score": 100,
+      "geometry_score": 100,
+      "resolution_score": 100,
+      "cost_score": 100,
+      "red_flags": [],
+      "recommended_changes": [],
+      "reasoning_summary": "Periodic boundary conditions are compatible with spectral discretization.",
+      "operator_compatibility_score": 100,
+      "stability_proxies": {}
+    },
+    "_llm_score": 100,
+    "_llm_score_rationale": "Accepted with perfect scores; IMEX with spectral discretization is highly stable and accurate for stiff, periodic, high-order PDEs."
+  },
+  {
+    "plan_id": "plan_fem_semi_implicit_64x64",
+    "description": "Finite element method with piecewise quadratic elements on 64x64 mesh, semi-implicit time stepping treating linear terms implicitly and nonlinear explicitly.",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 64,
+      "Ny": 64,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "element_type": "P2 triangles",
+        "mesh_type": "structured uniform",
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "IMEX RK2",
+      "dt": 0.0005,
+      "Nt": 100,
+      "t_final": 0.05,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 2,
+      "extra_parameters": {
+        "implicit_part": "linear biharmonic operator",
+        "explicit_part": "nonlinear cubic term"
+      }
+    },
+    "_plan_evaluation": {
+      "plan_id": "plan_fem_semi_implicit_64x64",
+      "verdict": "accept",
+      "total_score": 100.0,
+      "stability_score": 100,
+      "geometry_score": 100,
+      "resolution_score": 100,
+      "cost_score": 100,
+      "red_flags": [],
+      "recommended_changes": [],
+      "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+      "operator_compatibility_score": 100,
+      "stability_proxies": {}
+    },
+    "_llm_score": 100,
+    "_llm_score_rationale": "Accepted with perfect scores; semi-implicit FEM with quadratic elements and sufficient resolution is well-suited for this problem."
+  },
+  {
+    "plan_id": "plan_fem_crank_nicolson_32x32",
+    "description": "Low-order finite element method with piecewise linear elements on 32x32 mesh and Crank-Nicolson implicit time stepping.",
+    "literature_reference": "Brenner & Scott (2008), The Mathematical Theory of Finite Element Methods.",
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 32,
+      "Ny": 32,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "element_type": "P1 triangles",
+        "mesh_type": "structured uniform",
+        "boundary_conditions": "periodic implemented via mesh identification"
+      }
+    },
+    "time_stepping": {
+      "method": "Crank-Nicolson",
+      "dt": 0.001,
+      "Nt": 50,
+      "t_final": 0.05,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "linear_solver": "direct sparse solver"
+      }
+    },
+    "_plan_evaluation": {
+      "plan_id": "plan_fem_crank_nicolson_32x32",
+      "verdict": "accept_with_modification",
+      "total_score": 95.2,
+      "stability_score": 100,
+      "geometry_score": 100,
+      "resolution_score": 82,
+      "cost_score": 92,
+      "red_flags": [
+        "Resolution may be marginal for sharp gradients, waves, or high-order dynamics."
+      ],
+      "recommended_changes": [
+        "Increase resolution or use adaptive/shock-capturing discretization."
+      ],
+      "reasoning_summary": "Grid is cheap but may be too coarse for multidimensional accuracy.",
+      "operator_compatibility_score": 100,
+      "stability_proxies": {}
+    },
+    "_llm_score": 95,
+    "_llm_score_rationale": "Accepted with modification; method is stable and robust, but low spatial resolution may limit accuracy for sharp features."
+  }
+]

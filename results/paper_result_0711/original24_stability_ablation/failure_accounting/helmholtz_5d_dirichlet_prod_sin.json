@@ -1,0 +1,23 @@
+{
+  "problem_id": "helmholtz_5d_dirichlet_prod_sin",
+  "classification": "unpaired_problem_failure",
+  "paired_delta_included": false,
+  "reason": "Neither condition returned a usable result, so this problem is not a valid paired comparison. It remains part of experiment-level failure accounting.",
+  "source_file": "corrected_results/ablation_study/stability_rerun/ablation_2026-07-09_13-51-01/ablation_results.json",
+  "conditions": [
+    {
+      "condition_name": "baseline",
+      "status": "failed",
+      "error": "problem/condition worker exited with code -9 without returning a result",
+      "condition_timeout_s": 480,
+      "problem_timeout_s": 1200
+    },
+    {
+      "condition_name": "no_pipeline_stability",
+      "status": "failed",
+      "error": "problem/condition run exceeded 480 seconds",
+      "condition_timeout_s": 480,
+      "problem_timeout_s": 1200
+    }
+  ]
+}

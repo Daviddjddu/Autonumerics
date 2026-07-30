@@ -1,0 +1,45 @@
+{
+  "plan_id": "plan_10_fv_high_order_weno_ssprk3",
+  "description": "High-order finite volume WENO spatial discretization with third-order SSP Runge-Kutta explicit time stepping for very accurate and stable advection solution.",
+  "literature_reference": "LeVeque (2002), Godunov/TVD finite-volume schemes.",
+  "spatial_discretization": {
+    "scheme": "finite_volume",
+    "Nx": 250,
+    "Ny": null,
+    "Nz": null,
+    "order": 5,
+    "extra_parameters": {
+      "reconstruction": "WENO5"
+    }
+  },
+  "time_stepping": {
+    "method": "ssp_runge_kutta_3",
+    "dt": 0.001,
+    "Nt": 2000,
+    "t_final": 2.0,
+    "explicit_or_implicit": "explicit",
+    "order": 3,
+    "extra_parameters": {
+      "CFL": 0.5,
+      "output_dt": 0.001
+    }
+  },
+  "_plan_evaluation": {
+    "plan_id": "plan_10_fv_high_order_weno_ssprk3",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "The spatial discretization is compatible with transport/shock-capturing needs.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {
+      "transport_cfl_dt_a_over_dx": 0.25
+    }
+  },
+  "_llm_score": 100,
+  "_llm_score_rationale": "High-order FV WENO with SSPRK3 is state-of-the-art for advection, providing high accuracy, stability, and non-oscillatory solutions. Fully accepted by pre-execution evaluation."
+}

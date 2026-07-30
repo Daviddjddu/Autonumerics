@@ -1,0 +1,212 @@
+[
+  {
+    "problem_id": "poisson_2d_slit_domain_crack_tip",
+    "plan_id": "plan_01_fem_p1_uniform_mesh",
+    "coarse_success": true,
+    "direct_success": true,
+    "coarse_rejected_before_dense": false,
+    "coarse_execution_stage_runtime_s": 0.26551127433776855,
+    "direct_execution_stage_runtime_s": 0.2623419761657715,
+    "runtime_delta_s_direct_minus_coarse": -0.0031692981719970703,
+    "runtime_reduction_percent_vs_direct": -1.2080789427287153,
+    "coarse_dense_attempted": true,
+    "direct_dense_attempted": true,
+    "coarse_total_coarse_attempts": 1,
+    "coarse_total_dense_attempts": 1,
+    "direct_total_dense_attempts": 1,
+    "coarse_metrics": {
+      "l2_error": 4.616180335876727,
+      "max_error": 6.252576426004853,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 0.26551127433776855,
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "direct_metrics": {
+      "l2_error": 4.616180335876727,
+      "max_error": 6.252576426004853,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 0.2623419761657715,
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "coarse_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 4.616180335876727
+    },
+    "direct_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 4.616180335876727
+    }
+  },
+  {
+    "problem_id": "poisson_2d_slit_domain_crack_tip",
+    "plan_id": "plan_04_fd_5pt_laplacian_uniform_grid",
+    "coarse_success": true,
+    "direct_success": true,
+    "coarse_rejected_before_dense": false,
+    "coarse_execution_stage_runtime_s": 65.85734415054321,
+    "direct_execution_stage_runtime_s": 61.660096168518066,
+    "runtime_delta_s_direct_minus_coarse": -4.1972479820251465,
+    "runtime_reduction_percent_vs_direct": -6.807073363223434,
+    "coarse_dense_attempted": true,
+    "direct_dense_attempted": true,
+    "coarse_total_coarse_attempts": 1,
+    "coarse_total_dense_attempts": 1,
+    "direct_total_dense_attempts": 1,
+    "coarse_metrics": {
+      "l2_error": 0.005426631892903501,
+      "max_error": 0.04573825192060778,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 65.85734415054321,
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "direct_metrics": {
+      "l2_error": 0.005426631892903501,
+      "max_error": 0.04573825192060778,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 61.660096168518066,
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "coarse_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 0.005426631892903501
+    },
+    "direct_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 0.005426631892903501
+    }
+  },
+  {
+    "problem_id": "poisson_2d_slit_domain_crack_tip",
+    "plan_id": "plan_05_fd_9pt_laplacian_higher_order",
+    "coarse_success": true,
+    "direct_success": true,
+    "coarse_rejected_before_dense": false,
+    "coarse_execution_stage_runtime_s": 53.390239000320435,
+    "direct_execution_stage_runtime_s": 10.277142763137817,
+    "runtime_delta_s_direct_minus_coarse": -43.11309623718262,
+    "runtime_reduction_percent_vs_direct": -419.50469338444145,
+    "coarse_dense_attempted": true,
+    "direct_dense_attempted": true,
+    "coarse_total_coarse_attempts": 1,
+    "coarse_total_dense_attempts": 1,
+    "direct_total_dense_attempts": 1,
+    "coarse_metrics": {
+      "l2_error": 0.26590899639534105,
+      "max_error": 0.602249947415048,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 53.390239000320435,
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "direct_metrics": {
+      "l2_error": 0.26590899639534105,
+      "max_error": 0.602249947415048,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 10.277142763137817,
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "coarse_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 0.26590899639534105
+    },
+    "direct_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 0.26590899639534105
+    }
+  },
+  {
+    "problem_id": "poisson_2d_slit_domain_crack_tip",
+    "plan_id": "plan_02_fem_p2_adaptive_mesh",
+    "coarse_success": true,
+    "direct_success": true,
+    "coarse_rejected_before_dense": false,
+    "coarse_execution_stage_runtime_s": 0.057720184326171875,
+    "direct_execution_stage_runtime_s": 0.05040788650512695,
+    "runtime_delta_s_direct_minus_coarse": -0.007312297821044922,
+    "runtime_reduction_percent_vs_direct": -14.506257508537265,
+    "coarse_dense_attempted": true,
+    "direct_dense_attempted": true,
+    "coarse_total_coarse_attempts": 1,
+    "coarse_total_dense_attempts": 1,
+    "direct_total_dense_attempts": 1,
+    "coarse_metrics": {
+      "l2_error": 0.26195222463447426,
+      "max_error": 0.5800417572787747,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 0.057720184326171875,
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "direct_metrics": {
+      "l2_error": 0.26195222463447426,
+      "max_error": 0.5800417572787747,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 0.05040788650512695,
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "coarse_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 0.26195222463447426
+    },
+    "direct_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 0.26195222463447426
+    }
+  },
+  {
+    "problem_id": "poisson_2d_slit_domain_crack_tip",
+    "plan_id": "plan_07_fem_p3_high_order_uniform_mesh",
+    "coarse_success": true,
+    "direct_success": true,
+    "coarse_rejected_before_dense": false,
+    "coarse_execution_stage_runtime_s": 0.018412113189697266,
+    "direct_execution_stage_runtime_s": 0.013603925704956055,
+    "runtime_delta_s_direct_minus_coarse": -0.004808187484741211,
+    "runtime_reduction_percent_vs_direct": -35.344117492420125,
+    "coarse_dense_attempted": true,
+    "direct_dense_attempted": true,
+    "coarse_total_coarse_attempts": 1,
+    "coarse_total_dense_attempts": 1,
+    "direct_total_dense_attempts": 1,
+    "coarse_metrics": {
+      "l2_error": 0.9335168754744204,
+      "max_error": 1.5518898986481877,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 0.018412113189697266,
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "direct_metrics": {
+      "l2_error": 0.9335168754744204,
+      "max_error": 1.5518898986481877,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 0.013603925704956055,
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "coarse_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 0.9335168754744204
+    },
+    "direct_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 0.9335168754744204
+    }
+  }
+]

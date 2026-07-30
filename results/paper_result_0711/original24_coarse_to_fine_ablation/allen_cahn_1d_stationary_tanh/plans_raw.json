@@ -1,0 +1,276 @@
+[
+  {
+    "plan_id": "plan_fd_cn_100",
+    "description": "Finite difference spatial discretization with 100 points and Crank-Nicolson implicit time stepping for Allen-Cahn equation",
+    "literature_reference": "Strikwerda, J. C. (2004). Finite Difference Schemes and Partial Differential Equations.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 100,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_spacing": 0.02,
+        "boundary_conditions": "Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": "Crank-Nicolson",
+      "dt": 0.005,
+      "Nt": 100,
+      "t_final": 0.5,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "stability": "unconditionally stable for linear diffusion; stable for Allen-Cahn with moderate dt"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_be_200",
+    "description": "Finite difference with 200 points and backward Euler implicit time stepping for stiff Allen-Cahn dynamics",
+    "literature_reference": "Strikwerda, J. C. (2004). Finite Difference Schemes and Partial Differential Equations.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 200,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_spacing": 0.01,
+        "boundary_conditions": "Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": "Backward Euler",
+      "dt": 0.01,
+      "Nt": 50,
+      "t_final": 0.5,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {
+        "stability": "unconditionally stable, suitable for stiff reaction terms"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_rk4_100",
+    "description": "Finite difference spatial discretization with 100 points and explicit classical Runge-Kutta 4th order time stepping",
+    "literature_reference": "Strikwerda, J. C. (2004); standard Runge-Kutta time integration for nonstiff semi-discrete systems.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 100,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_spacing": 0.02,
+        "boundary_conditions": "Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": "RK4",
+      "dt": 0.0001,
+      "Nt": 5000,
+      "t_final": 0.5,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {
+        "stability": "dt chosen to satisfy CFL condition for diffusion and reaction"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_rk3_150",
+    "description": "Finite difference with 150 points and explicit 3rd order Runge-Kutta time stepping for moderate accuracy",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 150,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_spacing": 0.0133333333,
+        "boundary_conditions": "Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": "RK3 SSP",
+      "dt": 5e-05,
+      "Nt": 10000,
+      "t_final": 0.5,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "stability": "Strong stability preserving RK3 with small dt for diffusion-reaction stability"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_imex_100",
+    "description": "Finite difference with 100 points and IMEX time stepping: implicit diffusion, explicit reaction",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 100,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_spacing": 0.02,
+        "boundary_conditions": "Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": "IMEX RK2",
+      "dt": 0.001,
+      "Nt": 500,
+      "t_final": 0.5,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 2,
+      "extra_parameters": {
+        "implicit_part": "diffusion",
+        "explicit_part": "reaction",
+        "stability": "stable for stiff diffusion, explicit reaction with moderate dt"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_cn_50",
+    "description": "Coarse finite difference grid with 50 points and Crank-Nicolson implicit time stepping for fast approximate solution",
+    "literature_reference": "Strikwerda, J. C. (2004). Finite Difference Schemes and Partial Differential Equations.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 50,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_spacing": 0.04,
+        "boundary_conditions": "Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": "Crank-Nicolson",
+      "dt": 0.01,
+      "Nt": 50,
+      "t_final": 0.5,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "stability": "unconditionally stable, suitable for coarse grid exploratory runs"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_rk4_200",
+    "description": "High resolution finite difference with 200 points and explicit RK4 time stepping for high accuracy",
+    "literature_reference": "Strikwerda, J. C. (2004); standard Runge-Kutta time integration for nonstiff semi-discrete systems.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 200,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_spacing": 0.01,
+        "boundary_conditions": "Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": "RK4",
+      "dt": 2.5e-05,
+      "Nt": 20000,
+      "t_final": 0.5,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {
+        "stability": "small dt to satisfy CFL for diffusion and reaction"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_be_100",
+    "description": "Finite difference with 100 points and backward Euler implicit time stepping for robust stiff solver",
+    "literature_reference": "Strikwerda, J. C. (2004). Finite Difference Schemes and Partial Differential Equations.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 100,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_spacing": 0.02,
+        "boundary_conditions": "Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": "Backward Euler",
+      "dt": 0.005,
+      "Nt": 100,
+      "t_final": 0.5,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {
+        "stability": "unconditionally stable, suitable for stiff reaction terms"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_imex_150",
+    "description": "Finite difference with 150 points and IMEX RK3 time stepping: implicit diffusion, explicit reaction",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 150,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_spacing": 0.0133333333,
+        "boundary_conditions": "Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": "IMEX RK3",
+      "dt": 0.001,
+      "Nt": 500,
+      "t_final": 0.5,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 3,
+      "extra_parameters": {
+        "implicit_part": "diffusion",
+        "explicit_part": "reaction",
+        "stability": "stable for stiff diffusion, explicit reaction with moderate dt"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_cn_150",
+    "description": "Medium resolution finite difference with 150 points and Crank-Nicolson implicit time stepping",
+    "literature_reference": "Strikwerda, J. C. (2004). Finite Difference Schemes and Partial Differential Equations.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 150,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_spacing": 0.0133333333,
+        "boundary_conditions": "Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": "Crank-Nicolson",
+      "dt": 0.005,
+      "Nt": 100,
+      "t_final": 0.5,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "stability": "unconditionally stable, good balance of accuracy and cost"
+      }
+    }
+  }
+]

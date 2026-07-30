@@ -1,0 +1,41 @@
+{
+  "plan_id": "fd_2nd_order_uniform_50x50",
+  "description": "Second-order central finite difference discretization on a uniform 50x50 grid with direct sparse solver.",
+  "literature_reference": "Strikwerda (2004), finite-difference elliptic discretizations.",
+  "spatial_discretization": {
+    "scheme": "finite_difference",
+    "Nx": 50,
+    "Ny": 50,
+    "Nz": null,
+    "order": 2,
+    "extra_parameters": {
+      "grid_type": "uniform",
+      "stencil": "5-point Laplacian"
+    }
+  },
+  "time_stepping": {
+    "method": null,
+    "dt": null,
+    "Nt": null,
+    "t_final": null,
+    "explicit_or_implicit": null,
+    "order": null,
+    "extra_parameters": {}
+  },
+  "_plan_evaluation": {
+    "plan_id": "fd_2nd_order_uniform_50x50",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  "_llm_score": 100,
+  "_llm_score_rationale": "Standard second-order finite difference on a uniform grid is robust, efficient, and well-matched to the 2D Poisson problem with Dirichlet BCs. Pre-execution evaluation found no issues."
+}

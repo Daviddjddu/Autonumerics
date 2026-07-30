@@ -1,0 +1,44 @@
+{
+  "plan_id": "plan_fd_rk3_512",
+  "description": "High-resolution fourth-order finite difference with third-order strong stability preserving RK3 explicit time stepping",
+  "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+  "spatial_discretization": {
+    "scheme": "finite_difference",
+    "Nx": 512,
+    "Ny": null,
+    "Nz": null,
+    "order": 4,
+    "extra_parameters": {
+      "boundary_condition": "periodic",
+      "derivative_approximation": "central_difference"
+    }
+  },
+  "time_stepping": {
+    "method": "SSP-RK3",
+    "dt": 0.0025,
+    "Nt": 800,
+    "t_final": 2.0,
+    "explicit_or_implicit": "explicit",
+    "order": 3,
+    "extra_parameters": {
+      "cfl_condition": "dt <= dx / c",
+      "output_dt": 0.0025
+    }
+  },
+  "_plan_evaluation": {
+    "plan_id": "plan_fd_rk3_512",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  "_llm_score": 99,
+  "_llm_score_rationale": "Very high spatial and temporal resolution with a strong stability-preserving third-order RK method. This is nearly optimal for accuracy and stability for this problem, though computational cost is high, it is justified for wave propagation."
+}

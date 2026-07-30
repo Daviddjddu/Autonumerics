@@ -1,0 +1,322 @@
+[
+  {
+    "plan_id": "plan_01_etdrk4_spectral",
+    "description": "Fourier spectral spatial discretization with ETDRK4 exponential time differencing for stiff nonlinear Kuramoto-Sivashinsky equation.",
+    "literature_reference": "Trefethen (2000), spectral methods in MATLAB; ETDRK4 method for stiff PDEs.",
+    "spatial_discretization": {
+      "scheme": "spectral",
+      "Nx": 512,
+      "Ny": null,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "basis": "Fourier",
+        "domain": [
+          0.0,
+          100.53096491487338
+        ],
+        "aliasing_treatment": "2/3-rule dealiasing"
+      }
+    },
+    "time_stepping": {
+      "method": "ETDRK4",
+      "dt": 0.25,
+      "Nt": 400,
+      "t_final": 100.0,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 4,
+      "extra_parameters": {
+        "stability_notes": "ETDRK4 handles stiffness from 4th order derivative implicitly, allowing large dt",
+        "output_dt": 0.25
+      }
+    }
+  },
+  {
+    "plan_id": "plan_02_pseudospectral_rk4",
+    "description": "Fourier pseudospectral spatial discretization with classical explicit RK4 time stepping and 2/3 dealiasing.",
+    "literature_reference": "Trefethen (2000), pseudospectral treatment of nonlinear terms.",
+    "spatial_discretization": {
+      "scheme": "pseudospectral",
+      "Nx": 1024,
+      "Ny": null,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "basis": "Fourier",
+        "domain": [
+          0.0,
+          100.53096491487338
+        ],
+        "aliasing_treatment": "2/3-rule dealiasing"
+      }
+    },
+    "time_stepping": {
+      "method": "RK4",
+      "dt": 0.01,
+      "Nt": 10000,
+      "t_final": 100.0,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {
+        "stability_notes": "Explicit RK4 requires small dt due to stiffness from u_xxxx term",
+        "output_dt": 0.01
+      }
+    }
+  },
+  {
+    "plan_id": "plan_03_finite_difference_crank_nicolson",
+    "description": "Second-order finite difference spatial discretization with Crank-Nicolson implicit time stepping for linear terms and explicit treatment of nonlinear term.",
+    "literature_reference": "Strikwerda (2004), finite difference schemes for parabolic PDEs.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 512,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "domain": [
+          0.0,
+          100.53096491487338
+        ],
+        "periodic_bc": true
+      }
+    },
+    "time_stepping": {
+      "method": "Crank-Nicolson + explicit nonlinear",
+      "dt": 0.1,
+      "Nt": 1000,
+      "t_final": 100.0,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 2,
+      "extra_parameters": {
+        "linear_terms": "implicit CN",
+        "nonlinear_terms": "explicit RK2",
+        "stability_notes": "Semi-implicit scheme stabilizes stiff linear terms, explicit nonlinear with moderate dt"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_04_finite_volume_upwind_explicit",
+    "description": "Finite volume discretization with upwind flux for nonlinear convection and central differences for diffusion terms; explicit RK3 time stepping.",
+    "literature_reference": "LeVeque (2002), finite volume methods for nonlinear PDEs.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 256,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "domain": [
+          0.0,
+          100.53096491487338
+        ],
+        "periodic_bc": true,
+        "flux_type": "upwind for u*u_x"
+      }
+    },
+    "time_stepping": {
+      "method": "RK3 SSP",
+      "dt": 0.005,
+      "Nt": 20000,
+      "t_final": 100.0,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "stability_notes": "Small dt required for explicit stability due to 4th order derivative",
+        "output_dt": 0.005
+      }
+    }
+  },
+  {
+    "plan_id": "plan_05_spectral_imex_bdf2",
+    "description": "Fourier spectral spatial discretization with IMEX BDF2 time stepping: implicit for linear stiff terms, explicit for nonlinear term.",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise on IMEX schemes for stiff PDEs.",
+    "spatial_discretization": {
+      "scheme": "spectral",
+      "Nx": 512,
+      "Ny": null,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "basis": "Fourier",
+        "domain": [
+          0.0,
+          100.53096491487338
+        ],
+        "aliasing_treatment": "2/3-rule dealiasing"
+      }
+    },
+    "time_stepping": {
+      "method": "IMEX BDF2",
+      "dt": 0.1,
+      "Nt": 1000,
+      "t_final": 100.0,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 2,
+      "extra_parameters": {
+        "stability_notes": "Implicit treatment of stiff linear terms allows larger dt than explicit",
+        "output_dt": 0.1
+      }
+    }
+  },
+  {
+    "plan_id": "plan_06_fem_semi_implicit",
+    "description": "Periodic 1D finite element method with cubic Hermite elements and semi-implicit time stepping treating linear terms implicitly.",
+    "literature_reference": "Brenner & Scott (2008), finite element methods for higher-order PDEs.",
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 256,
+      "Ny": null,
+      "Nz": null,
+      "order": 3,
+      "extra_parameters": {
+        "element_type": "cubic Hermite",
+        "domain": [
+          0.0,
+          100.53096491487338
+        ],
+        "periodic_bc": true
+      }
+    },
+    "time_stepping": {
+      "method": "semi-implicit backward Euler",
+      "dt": 0.05,
+      "Nt": 2000,
+      "t_final": 100.0,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 1,
+      "extra_parameters": {
+        "linear_terms": "implicit",
+        "nonlinear_terms": "explicit",
+        "stability_notes": "Implicit linear terms stabilize stiff 4th order operator"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_07_fourier_spectral_rk3",
+    "description": "Fourier spectral method with third-order explicit Runge-Kutta time stepping and 3/2 zero-padding dealiasing.",
+    "literature_reference": "Trefethen (2000), spectral methods in MATLAB.",
+    "spatial_discretization": {
+      "scheme": "spectral",
+      "Nx": 256,
+      "Ny": null,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "basis": "Fourier",
+        "domain": [
+          0.0,
+          100.53096491487338
+        ],
+        "aliasing_treatment": "3/2 zero-padding"
+      }
+    },
+    "time_stepping": {
+      "method": "RK3",
+      "dt": 0.02,
+      "Nt": 5000,
+      "t_final": 100.0,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "stability_notes": "Explicit RK3 with small dt for stability",
+        "output_dt": 0.02
+      }
+    }
+  },
+  {
+    "plan_id": "plan_08_finite_difference_implicit_euler",
+    "description": "Fourth-order finite difference spatial discretization with fully implicit backward Euler time stepping for stability.",
+    "literature_reference": "Strikwerda (2004), finite difference schemes for parabolic PDEs.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 256,
+      "Ny": null,
+      "Nz": null,
+      "order": 4,
+      "extra_parameters": {
+        "domain": [
+          0.0,
+          100.53096491487338
+        ],
+        "periodic_bc": true
+      }
+    },
+    "time_stepping": {
+      "method": "backward Euler",
+      "dt": 0.1,
+      "Nt": 1000,
+      "t_final": 100.0,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {
+        "stability_notes": "Fully implicit method handles stiffness, allows larger dt",
+        "nonlinear_solver": "Newton iteration per step"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_09_pseudospectral_imex_rk4",
+    "description": "Fourier pseudospectral spatial discretization with IMEX RK4 time stepping: implicit linear terms, explicit nonlinear terms.",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise on IMEX RK methods.",
+    "spatial_discretization": {
+      "scheme": "pseudospectral",
+      "Nx": 768,
+      "Ny": null,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "basis": "Fourier",
+        "domain": [
+          0.0,
+          100.53096491487338
+        ],
+        "aliasing_treatment": "2/3-rule dealiasing"
+      }
+    },
+    "time_stepping": {
+      "method": "IMEX RK4",
+      "dt": 0.05,
+      "Nt": 2000,
+      "t_final": 100.0,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 4,
+      "extra_parameters": {
+        "stability_notes": "Implicit linear terms stabilize stiff modes, explicit nonlinear terms",
+        "output_dt": 0.05
+      }
+    }
+  },
+  {
+    "plan_id": "plan_10_finite_volume_weno_explicit",
+    "description": "Finite volume discretization with 5th-order WENO scheme for nonlinear convection and central differences for diffusion; explicit SSP RK3 time stepping.",
+    "literature_reference": "LeVeque (2002), high-order finite volume methods for nonlinear PDEs.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 256,
+      "Ny": null,
+      "Nz": null,
+      "order": 5,
+      "extra_parameters": {
+        "domain": [
+          0.0,
+          100.53096491487338
+        ],
+        "periodic_bc": true,
+        "flux_type": "WENO5 for nonlinear term"
+      }
+    },
+    "time_stepping": {
+      "method": "RK3 SSP",
+      "dt": 0.002,
+      "Nt": 50000,
+      "t_final": 100.0,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "stability_notes": "Very small dt required due to stiffness and high-order scheme",
+        "output_dt": 0.002
+      }
+    }
+  }
+]

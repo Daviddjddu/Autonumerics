@@ -1,0 +1,52 @@
+[
+  {
+    "plan_id": "plan_fd_cn_100",
+    "score": 100,
+    "rationale": "Crank-Nicolson with 4th-order finite differences is stable and accurate for stiff 4th-order PDEs with periodic BCs; pre-execution evaluation is fully positive."
+  },
+  {
+    "plan_id": "plan_fd_semi_implicit_200",
+    "score": 100,
+    "rationale": "Semi-implicit BDF2 is well-suited for stiff nonlinear PDEs; high spatial resolution and positive pre-execution evaluation support a top score."
+  },
+  {
+    "plan_id": "plan_fd_explicit_rk4_400",
+    "score": 90,
+    "rationale": "Explicit RK4 with small dt is accurate but inefficient and vulnerable to stability issues for stiff 4th-order PDEs; pre-execution evaluation flags this and suggests implicit/semi-implicit alternatives."
+  },
+  {
+    "plan_id": "plan_fd_implicit_euler_50",
+    "score": 95,
+    "rationale": "Fully implicit Euler is robust for stiff problems, but low spatial and temporal order limit accuracy; pre-execution evaluation is positive."
+  },
+  {
+    "plan_id": "plan_fd_imex_rk_256",
+    "score": 100,
+    "rationale": "IMEX RK with 4th-order finite differences is efficient and stable for stiff nonlinear PDEs; pre-execution evaluation is fully positive."
+  },
+  {
+    "plan_id": "plan_fd_spectral_collocation_128",
+    "score": 100,
+    "rationale": "Fourier spectral collocation is ideal for periodic problems, offering spectral accuracy; semi-implicit time stepping handles stiffness well and pre-execution evaluation is positive."
+  },
+  {
+    "plan_id": "plan_fd_fvm_100_upwind",
+    "score": 95,
+    "rationale": "Finite volume with upwind fluxes is robust but less accurate for smooth solutions compared to spectral/FD; implicit time stepping is stable and pre-execution evaluation is positive."
+  },
+  {
+    "plan_id": "plan_fd_fem_64",
+    "score": 98,
+    "rationale": "FEM with cubic Hermite elements is well-suited for 4th-order PDEs; Crank-Nicolson is stable and accurate, though spatial resolution is moderate; pre-execution evaluation is positive."
+  },
+  {
+    "plan_id": "plan_fd_explicit_rk3_lowres",
+    "score": 90,
+    "rationale": "Explicit RK3 is vulnerable to severe timestep restrictions for stiff 4th-order PDEs; flagged in pre-execution evaluation, though otherwise compatible."
+  },
+  {
+    "plan_id": "plan_fd_adaptive_imex_512",
+    "score": 100,
+    "rationale": "High-resolution 4th-order FD with adaptive IMEX RK is highly accurate, stable, and efficient for stiff nonlinear PDEs; pre-execution evaluation is fully positive."
+  }
+]

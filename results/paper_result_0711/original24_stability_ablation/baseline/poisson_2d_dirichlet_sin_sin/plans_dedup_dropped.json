@@ -1,0 +1,46 @@
+[
+  {
+    "plan_id": "plan_fem_linear_quadrilaterals",
+    "duplicate_of": "plan_fem_linear_triangles",
+    "signature": [
+      "fem",
+      1,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "plan_id": "plan_fem_quadratic_quadrilaterals",
+    "duplicate_of": "plan_fem_quadratic_triangles",
+    "signature": [
+      "fem",
+      2,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "plan_id": "plan_fd_multigrid_128x128",
+    "duplicate_of": "plan_fd_32x32_2nd_order",
+    "signature": [
+      "finite_difference",
+      2,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "plan_id": "plan_fem_mixed_formulation",
+    "duplicate_of": "plan_fem_linear_triangles",
+    "signature": [
+      "fem",
+      1,
+      null,
+      null,
+      null
+    ]
+  }
+]

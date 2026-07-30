@@ -1,0 +1,53 @@
+[
+  {
+    "plan_id": "plan_fd_rk2_80x80",
+    "description": "Finite difference with second-order central differences and explicit second-order Runge-Kutta (Heun's method) on an 80x80 grid",
+    "literature_reference": "Strikwerda (2004), standard Runge-Kutta time integration for nonstiff semi-discrete systems.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 80,
+      "Ny": 80,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "stencil": "central_5_point_laplacian",
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "RK2 Heun",
+      "dt": 0.001,
+      "Nt": 500,
+      "t_final": 0.5,
+      "explicit_or_implicit": "explicit",
+      "order": 2,
+      "extra_parameters": {
+        "notes": "Moderate accuracy explicit method with CFL-limited dt"
+      }
+    },
+    "_plan_evaluation": {
+      "plan_id": "plan_fd_rk2_80x80",
+      "verdict": "reject",
+      "total_score": 74.8,
+      "stability_score": 28,
+      "geometry_score": 100,
+      "resolution_score": 100,
+      "cost_score": 100,
+      "red_flags": [
+        "Explicit time stepping for diffusion-like dynamics is stability-restrictive.",
+        "Explicit diffusion proxy exceeds a conservative parabolic stability scale."
+      ],
+      "recommended_changes": [
+        "Use implicit, Crank-Nicolson, ADI, IMEX, or reduce dt substantially.",
+        "Reduce dt, use implicit/ADI/Crank-Nicolson, or use IMEX splitting."
+      ],
+      "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+      "operator_compatibility_score": 100,
+      "stability_proxies": {
+        "diffusion_ratio_dt_k_d_over_dx2": 0.6399999999999999
+      }
+    },
+    "_llm_score": 75,
+    "_llm_score_rationale": "Explicit RK2 is not well-suited for diffusion due to severe time step restrictions, as flagged by the pre-execution evaluation, which recommends implicit or semi-implicit alternatives."
+  }
+]

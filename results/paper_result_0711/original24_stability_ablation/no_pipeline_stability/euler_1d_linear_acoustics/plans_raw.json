@@ -1,0 +1,246 @@
+[
+  {
+    "plan_id": "plan_01_fd_explicit_rk4",
+    "description": "Use a 4th-order finite difference scheme in space with periodic boundary conditions and explicit 4th-order Runge-Kutta time stepping for the linear acoustics system.",
+    "literature_reference": "LeVeque, R. J. (2007). Finite Difference Methods for Ordinary and Partial Differential Equations. SIAM.",
+    "spatial_discretization": {
+      "scheme": "finite difference",
+      "Nx": 128,
+      "Ny": null,
+      "Nz": null,
+      "order": 4,
+      "extra_parameters": {
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "RK4",
+      "dt": 0.01,
+      "Nt": null,
+      "t_final": 2.0,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_02_spectral_explicit_euler",
+    "description": "Use a Fourier spectral method in space exploiting periodicity, combined with explicit forward Euler time stepping for simplicity.",
+    "literature_reference": "Canuto, C., Hussaini, M. Y., Quarteroni, A., & Zang, T. A. (2006). Spectral Methods: Fundamentals in Single Domains. Springer.",
+    "spatial_discretization": {
+      "scheme": "Fourier spectral",
+      "Nx": 64,
+      "Ny": null,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "Forward Euler",
+      "dt": 0.001,
+      "Nt": null,
+      "t_final": 2.0,
+      "explicit_or_implicit": "explicit",
+      "order": 1,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_03_fd_implicit_crank_nicolson",
+    "description": "Use 2nd-order finite difference spatial discretization with periodic BCs and implicit Crank-Nicolson time stepping for unconditional stability.",
+    "literature_reference": "Strikwerda, J. C. (2004). Finite Difference Schemes and Partial Differential Equations. SIAM.",
+    "spatial_discretization": {
+      "scheme": "finite difference",
+      "Nx": 100,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "Crank-Nicolson",
+      "dt": 0.02,
+      "Nt": null,
+      "t_final": 2.0,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_04_discontinuous_galerkin_runge_kutta",
+    "description": "Apply a 1D Discontinuous Galerkin method with polynomial degree 3 and explicit strong stability preserving Runge-Kutta (SSP-RK3) time stepping.",
+    "literature_reference": "Cockburn, B., & Shu, C.-W. (2001). Runge-Kutta Discontinuous Galerkin Methods for Convection-Dominated Problems. Journal of Scientific Computing.",
+    "spatial_discretization": {
+      "scheme": "discontinuous galerkin",
+      "Nx": 40,
+      "Ny": null,
+      "Nz": null,
+      "order": 4,
+      "extra_parameters": {
+        "polynomial_degree": 3,
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "SSP-RK3",
+      "dt": 0.005,
+      "Nt": null,
+      "t_final": 2.0,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_05_finite_volume_lax_friedrichs",
+    "description": "Use a 1D finite volume method with first-order Lax-Friedrichs flux and explicit forward Euler time stepping for robustness and simplicity.",
+    "literature_reference": "LeVeque, R. J. (2002). Finite Volume Methods for Hyperbolic Problems. Cambridge University Press.",
+    "spatial_discretization": {
+      "scheme": "finite volume",
+      "Nx": 200,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "flux": "Lax-Friedrichs",
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "Forward Euler",
+      "dt": 0.001,
+      "Nt": null,
+      "t_final": 2.0,
+      "explicit_or_implicit": "explicit",
+      "order": 1,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_06_spectral_dealiased_runge_kutta",
+    "description": "Use a Fourier spectral method with 2/3-rule dealiasing and explicit 3rd-order Runge-Kutta time stepping for accuracy and stability.",
+    "literature_reference": "Boyd, J. P. (2001). Chebyshev and Fourier Spectral Methods. Dover Publications.",
+    "spatial_discretization": {
+      "scheme": "Fourier spectral",
+      "Nx": 96,
+      "Ny": null,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "dealiasing": "2/3-rule",
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "RK3",
+      "dt": 0.002,
+      "Nt": null,
+      "t_final": 2.0,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_07_finite_difference_lax_wendroff",
+    "description": "Use 2nd-order finite difference spatial discretization with periodic BCs and explicit Lax-Wendroff time stepping for second-order accuracy in time and space.",
+    "literature_reference": "Lax, P. D., & Wendroff, B. (1960). Systems of Conservation Laws. Communications on Pure and Applied Mathematics.",
+    "spatial_discretization": {
+      "scheme": "finite difference",
+      "Nx": 150,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "Lax-Wendroff",
+      "dt": 0.005,
+      "Nt": null,
+      "t_final": 2.0,
+      "explicit_or_implicit": "explicit",
+      "order": 2,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_08_finite_volume_muscl_hancock",
+    "description": "Use a finite volume method with MUSCL reconstruction and Hancock predictor-corrector time stepping for second-order accuracy and reduced numerical diffusion.",
+    "literature_reference": "Toro, E. F. (2009). Riemann Solvers and Numerical Methods for Fluid Dynamics. Springer.",
+    "spatial_discretization": {
+      "scheme": "finite volume",
+      "Nx": 100,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "reconstruction": "MUSCL",
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "Hancock predictor-corrector",
+      "dt": 0.003,
+      "Nt": null,
+      "t_final": 2.0,
+      "explicit_or_implicit": "explicit",
+      "order": 2,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_09_spectral_element_implicit_euler",
+    "description": "Use a spectral element method with polynomial degree 5 and implicit backward Euler time stepping for stability with larger time steps.",
+    "literature_reference": "Patera, A. T. (1984). A Spectral Element Method for Fluid Dynamics: Laminar Flow in a Channel Expansion. Journal of Computational Physics.",
+    "spatial_discretization": {
+      "scheme": "spectral element",
+      "Nx": 20,
+      "Ny": null,
+      "Nz": null,
+      "order": 6,
+      "extra_parameters": {
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "Backward Euler",
+      "dt": 0.05,
+      "Nt": null,
+      "t_final": 2.0,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_10_finite_difference_runge_kutta_chebyshev",
+    "description": "Use 2nd-order finite difference spatial discretization with periodic BCs and explicit Runge-Kutta-Chebyshev time stepping for enhanced stability with larger time steps.",
+    "literature_reference": "Verwer, J. G., Sommeijer, B. P., & Blom, J. G. (1999). An Explicit Runge-Kutta-Chebyshev Scheme for the Time Integration of Large Systems of Reaction-Diffusion Equations. SIAM Journal on Scientific Computing.",
+    "spatial_discretization": {
+      "scheme": "finite difference",
+      "Nx": 120,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "Runge-Kutta-Chebyshev",
+      "dt": 0.02,
+      "Nt": null,
+      "t_final": 2.0,
+      "explicit_or_implicit": "explicit",
+      "order": 2,
+      "extra_parameters": {}
+    }
+  }
+]

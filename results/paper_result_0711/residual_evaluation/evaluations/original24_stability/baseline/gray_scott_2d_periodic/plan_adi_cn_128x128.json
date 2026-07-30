@@ -1,0 +1,51 @@
+{
+  "candidate_returned_residual_used": false,
+  "complete_system_field_coverage": true,
+  "condition": "baseline",
+  "current_solver_execution_seconds": 0.3736908750142902,
+  "delta_t": 0.01,
+  "equation_metrics": {
+    "u_equation": {
+      "absolute_residual_l2": 0.0009456587044432149,
+      "normalization_denominator": 0.015201311834982712,
+      "normalization_epsilon": 1e-12,
+      "term_balanced_relative_residual": 0.06220901950494658,
+      "term_l2_norms": {
+        "minus_Du_laplacian_u": 0.005031803951247653,
+        "minus_feed_one_minus_u": 0.0019464577487346175,
+        "u_t": 0.005038863755890858,
+        "u_v2": 0.0031841863781095834
+      }
+    },
+    "v_equation": {
+      "absolute_residual_l2": 0.0005301621142444413,
+      "normalization_denominator": 0.009656496606563751,
+      "normalization_epsilon": 1e-12,
+      "term_balanced_relative_residual": 0.054902117801613214,
+      "term_l2_norms": {
+        "feed_plus_kill_times_v": 0.002499727117676726,
+        "minus_Dv_laplacian_v": 0.0019262757335464814,
+        "minus_u_v2": 0.0031841863781095834,
+        "v_t": 0.002046307376230959
+      }
+    }
+  },
+  "expected_final_time": 1.0,
+  "experiment": "original24_stability",
+  "formula": "||sum_j T_j(u_h) - f||_L2 / (sum_j ||T_j(u_h)||_L2 + ||f||_L2 + eps)",
+  "new_metric_name": "independent_term_balanced_relative_residual",
+  "normalization_epsilon": 1e-12,
+  "observed_final_time": 1.0,
+  "observed_previous_time": 0.99,
+  "old_solver_reported_relative_residual": 0.0046303014443579114,
+  "plan_id": "plan_adi_cn_128x128",
+  "previous_solver_execution_seconds": 0.3702223750005942,
+  "previous_time": 0.99,
+  "problem_id": "gray_scott_2d_periodic",
+  "source_code_path": "./results/paper_result_0711/original24_stability_ablation/baseline/gray_scott_2d_periodic/code/plan_plan_adi_cn_128x128/code_Dense_R1_final.py",
+  "source_code_sha256": "6a5694661f224b2bfdab38bf7aa22683d0f354c3291fe1452ee026ba93324209",
+  "spatial_derivative_method": "evaluator-owned centered second-order periodic differences",
+  "status": "success",
+  "temporal_derivative_method": "independent two-replay backward difference",
+  "term_balanced_relative_residual": 0.05866943261558372
+}

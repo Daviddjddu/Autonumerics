@@ -1,0 +1,43 @@
+{
+  "plan_id": "plan_spectral_rk4_64",
+  "description": "Fourier spectral spatial discretization with 4th-order Runge-Kutta explicit time stepping on medium grid",
+  "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+  "spatial_discretization": {
+    "scheme": "spectral",
+    "Nx": 64,
+    "Ny": null,
+    "Nz": null,
+    "order": null,
+    "extra_parameters": {
+      "basis": "Fourier",
+      "boundary_conditions": "periodic"
+    }
+  },
+  "time_stepping": {
+    "method": "RK4",
+    "dt": 0.005,
+    "Nt": 400,
+    "t_final": 2.0,
+    "explicit_or_implicit": "explicit",
+    "order": 4,
+    "extra_parameters": {
+      "output_dt": 0.005
+    }
+  },
+  "_plan_evaluation": {
+    "plan_id": "plan_spectral_rk4_64",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "Periodic boundary conditions are compatible with spectral discretization.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  "_llm_score": 100,
+  "_llm_score_rationale": "Accepted without red flags; Fourier spectral methods are ideal for periodic, smooth solutions, and RK4 is highly accurate for nonstiff problems."
+}

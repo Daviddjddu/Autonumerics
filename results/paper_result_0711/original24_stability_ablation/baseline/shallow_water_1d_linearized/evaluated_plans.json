@@ -1,0 +1,403 @@
+[
+  {
+    "plan_id": "plan_fd_rk4_medium",
+    "plan": {
+      "plan_id": "plan_fd_rk4_medium",
+      "description": "Medium-resolution finite difference with classical explicit RK4 time stepping for 1D linearized shallow water with periodic BCs.",
+      "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 128,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "derivative_approximation": "central_difference"
+        }
+      },
+      "time_stepping": {
+        "method": "RK4",
+        "dt": 0.01,
+        "Nt": 200,
+        "t_final": 2.0,
+        "explicit_or_implicit": "explicit",
+        "order": 4,
+        "extra_parameters": {
+          "CFL_condition": "dt chosen to satisfy CFL ~ 0.5"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_rk4_medium",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Accepted by pre-execution evaluation with perfect scores; explicit RK4 with central differences is standard and robust for linear wave problems with periodic BCs at this resolution."
+    },
+    "metrics": {
+      "runtime_s": 11.039971828460693,
+      "l2_error": 0.0017551144058805478,
+      "max_error": 0.0007303853077862965,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "analytic_error_note": null,
+      "explicit_l2_required": true,
+      "quality_metric_valid": true,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/original24_kdv_shallow_ablation_rerun_2026-07-11/ablation_2026-07-11_18-14-07/baseline/run_shallow_water_1d_linearized_2026-07-11_18-21-17/code/plan_plan_fd_rk4_medium/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 11.25647497177124
+  },
+  {
+    "plan_id": "plan_fd_central_cranknicolson_high",
+    "plan": {
+      "plan_id": "plan_fd_central_cranknicolson_high",
+      "description": "High-resolution second-order central finite difference with implicit Crank-Nicolson time stepping for stability and accuracy.",
+      "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 256,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "derivative_approximation": "central_difference"
+        }
+      },
+      "time_stepping": {
+        "method": "Crank-Nicolson",
+        "dt": 0.05,
+        "Nt": 40,
+        "t_final": 2.0,
+        "explicit_or_implicit": "implicit",
+        "order": 2,
+        "extra_parameters": {
+          "solver": "linear system solver for implicit step"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_central_cranknicolson_high",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Accepted by pre-execution evaluation; high-resolution central differences with implicit Crank-Nicolson provide excellent stability and accuracy for linear waves."
+    },
+    "metrics": {
+      "runtime_s": 13.858465909957886,
+      "l2_error": 0.0006171766405453719,
+      "max_error": 0.0005612763610475802,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "analytic_error_note": null,
+      "explicit_l2_required": true,
+      "quality_metric_valid": true,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/original24_kdv_shallow_ablation_rerun_2026-07-11/ablation_2026-07-11_18-14-07/baseline/run_shallow_water_1d_linearized_2026-07-11_18-21-17/code/plan_plan_fd_central_cranknicolson_high/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 14.061108112335205
+  },
+  {
+    "plan_id": "plan_fd_spectral_rk4_high",
+    "plan": {
+      "plan_id": "plan_fd_spectral_rk4_high",
+      "description": "High-resolution Fourier spectral spatial discretization with explicit RK4 time stepping exploiting periodic BCs.",
+      "literature_reference": null,
+      "spatial_discretization": {
+        "scheme": "spectral",
+        "Nx": 256,
+        "Ny": null,
+        "Nz": null,
+        "order": null,
+        "extra_parameters": {
+          "basis": "Fourier",
+          "periodic": true
+        }
+      },
+      "time_stepping": {
+        "method": "RK4",
+        "dt": 0.01,
+        "Nt": 200,
+        "t_final": 2.0,
+        "explicit_or_implicit": "explicit",
+        "order": 4,
+        "extra_parameters": {
+          "aliasing_treatment": "2/3 rule"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_spectral_rk4_high",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "Periodic boundary conditions are compatible with spectral discretization.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Accepted by pre-execution evaluation; spectral methods are optimal for smooth, periodic problems, providing spectral accuracy and efficiency at high resolution."
+    },
+    "metrics": {
+      "runtime_s": 10.79624891281128,
+      "l2_error": 3.6554861814168137e-10,
+      "max_error": 1.5212192616687048e-10,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "analytic_error_note": null,
+      "explicit_l2_required": true,
+      "quality_metric_valid": true,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/original24_kdv_shallow_ablation_rerun_2026-07-11/ablation_2026-07-11_18-14-07/baseline/run_shallow_water_1d_linearized_2026-07-11_18-21-17/code/plan_plan_fd_spectral_rk4_high/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 11.024741172790527
+  },
+  {
+    "plan_id": "plan_fd_fd2_rk3_high",
+    "plan": {
+      "plan_id": "plan_fd_fd2_rk3_high",
+      "description": "High-resolution second-order central finite difference with explicit SSP RK3 time stepping for accuracy and stability.",
+      "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 256,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "derivative_approximation": "central_difference"
+        }
+      },
+      "time_stepping": {
+        "method": "SSP RK3",
+        "dt": 0.008,
+        "Nt": 250,
+        "t_final": 2.0,
+        "explicit_or_implicit": "explicit",
+        "order": 3,
+        "extra_parameters": {
+          "CFL_condition": "dt chosen for stability"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_fd2_rk3_high",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 99,
+      "_llm_score_rationale": "Accepted by pre-execution evaluation; high-resolution second-order central differences with SSP RK3 provide strong accuracy and stability for this problem."
+    },
+    "metrics": {
+      "runtime_s": 9.977996110916138,
+      "l2_error": 2.403180417379896,
+      "max_error": 1.0000048072309469,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "analytic_error_note": null,
+      "explicit_l2_required": true,
+      "quality_metric_valid": true,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/original24_kdv_shallow_ablation_rerun_2026-07-11/ablation_2026-07-11_18-14-07/baseline/run_shallow_water_1d_linearized_2026-07-11_18-21-17/code/plan_plan_fd_fd2_rk3_high/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 10.196205139160156
+  },
+  {
+    "plan_id": "plan_fd_fd4_rk4_medium",
+    "plan": {
+      "plan_id": "plan_fd_fd4_rk4_medium",
+      "description": "Medium-resolution fourth-order central finite difference with explicit RK4 time stepping for higher spatial accuracy.",
+      "literature_reference": null,
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 128,
+        "Ny": null,
+        "Nz": null,
+        "order": 4,
+        "extra_parameters": {
+          "derivative_approximation": "central_difference_4th_order"
+        }
+      },
+      "time_stepping": {
+        "method": "RK4",
+        "dt": 0.006,
+        "Nt": 333,
+        "t_final": 2.0,
+        "explicit_or_implicit": "explicit",
+        "order": 4,
+        "extra_parameters": {
+          "CFL_condition": "dt chosen for stability with 4th order FD"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_fd4_rk4_medium",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 99,
+      "_llm_score_rationale": "Accepted by pre-execution evaluation; fourth-order central differences with RK4 at medium resolution offer high accuracy and efficiency for smooth, periodic linear waves."
+    },
+    "metrics": {
+      "runtime_s": 10.93818187713623,
+      "l2_error": 1.8185950146904435,
+      "max_error": 1.8185950146914363,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "analytic_error_note": null,
+      "explicit_l2_required": true,
+      "quality_metric_valid": true,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/original24_kdv_shallow_ablation_rerun_2026-07-11/ablation_2026-07-11_18-14-07/baseline/run_shallow_water_1d_linearized_2026-07-11_18-21-17/code/plan_plan_fd_fd4_rk4_medium/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 11.164523124694824
+  }
+]

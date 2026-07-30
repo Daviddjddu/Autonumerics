@@ -1,0 +1,257 @@
+{
+  "abstain": false,
+  "abstention_reason": null,
+  "batch_job_label": "original24_main_agent_batch_gpt41_v2_20260713",
+  "blind_evaluator_version": "0.2.0-sidecar",
+  "candidate_pool_scope": "main",
+  "equivalent_preferred_set": [
+    "candidate_D"
+  ],
+  "evaluator_mode_version": "agent_blind_evaluator_v2",
+  "experiment_label": "original24_main_agent_batch_gpt41_v2_20260713",
+  "global_warnings": [
+    "No candidate provides direct numerical diagnostics, solution arrays, or refinement evidence; accuracy cannot be directly verified."
+  ],
+  "input_manifest_hash": "ef60f740ab683a0d344c529e7785cce57063ccfae2c25e4ca2c2a3fff1bc81a8",
+  "locked": true,
+  "mode": "agent_blind_evaluator",
+  "model": "gpt-4.1",
+  "problem_id": "vorticity_2d_diffusion_mode",
+  "prompt_sha256": "918d0d891a98865f8381822ce95d89cfb869bac9a41aaa5059882e22308cbc09",
+  "ranking": [
+    {
+      "candidate_id": "candidate_D",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 1,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Fast solver-only runtime (0.002s) and no restarts; efficient for the grid size and method."
+        ],
+        "implementation_fidelity": [
+          "Plan, code summary, and execution metadata are consistent with the problem specification; no evidence of missing terms or parameter mismatch."
+        ],
+        "method_pde_compatibility": [
+          "Crank-Nicolson is well-suited for linear diffusion, unconditionally stable, and matches the PDE and periodic BCs."
+        ],
+        "numerical_verification": [
+          "No diagnostics or refinement evidence; plan and code summary indicate a stable, appropriate method for linear diffusion, but no direct evidence of solution quality."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 5,
+        "implementation_fidelity": 16,
+        "method_pde_compatibility": 22,
+        "numerical_verification": 18,
+        "total": 61
+      },
+      "strengths": [
+        "Stable, second-order accurate method for diffusion.",
+        "Efficient execution.",
+        "No evidence of implementation or execution failure."
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "Accuracy cannot be directly verified due to missing diagnostics."
+      ],
+      "weaknesses": [
+        "No direct numerical diagnostics or refinement evidence.",
+        "No solution or BC/IC error output."
+      ]
+    },
+    {
+      "candidate_id": "candidate_E",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 2,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Fast solver-only runtime (0.0023s) for a 100x100 grid."
+        ],
+        "implementation_fidelity": [
+          "Plan and code summary match the PDE and parameters; no evidence of missing or incorrect terms."
+        ],
+        "method_pde_compatibility": [
+          "Semi-implicit CN/Euler is suitable for linear diffusion; periodic BCs and discretization match the problem."
+        ],
+        "numerical_verification": [
+          "No diagnostics or refinement evidence; method is appropriate and stable for the PDE, but no direct evidence of correctness."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 4,
+        "implementation_fidelity": 16,
+        "method_pde_compatibility": 21,
+        "numerical_verification": 17,
+        "total": 58
+      },
+      "strengths": [
+        "Stable, appropriate method for the PDE.",
+        "Efficient execution."
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "Accuracy cannot be directly verified due to missing diagnostics."
+      ],
+      "weaknesses": [
+        "No direct numerical diagnostics or refinement evidence.",
+        "No solution or BC/IC error output."
+      ]
+    },
+    {
+      "candidate_id": "candidate_A",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 3,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Solver-only runtime (0.0087s) is reasonable for an 80x80 grid."
+        ],
+        "implementation_fidelity": [
+          "Plan and code summary match the PDE and parameters; no evidence of missing or incorrect terms."
+        ],
+        "method_pde_compatibility": [
+          "IMEX Euler is suitable for linear diffusion (implicit part); periodic BCs and discretization match the problem."
+        ],
+        "numerical_verification": [
+          "No diagnostics or refinement evidence; method is stable and appropriate, but no direct evidence of correctness."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 3,
+        "implementation_fidelity": 16,
+        "method_pde_compatibility": 20,
+        "numerical_verification": 16,
+        "total": 55
+      },
+      "strengths": [
+        "Stable, appropriate method for the PDE.",
+        "No evidence of implementation or execution failure."
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "Accuracy cannot be directly verified due to missing diagnostics."
+      ],
+      "weaknesses": [
+        "No direct numerical diagnostics or refinement evidence.",
+        "No solution or BC/IC error output."
+      ]
+    },
+    {
+      "candidate_id": "candidate_B",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 4,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "No solver-only runtime available; cannot assess efficiency."
+        ],
+        "implementation_fidelity": [
+          "Plan and code summary match the PDE and parameters; no evidence of missing or incorrect terms."
+        ],
+        "method_pde_compatibility": [
+          "Backward Euler is stable and appropriate for linear diffusion; periodic BCs and discretization match the problem."
+        ],
+        "numerical_verification": [
+          "No diagnostics or refinement evidence; method is stable and appropriate, but no direct evidence of correctness."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 0,
+        "implementation_fidelity": 16,
+        "method_pde_compatibility": 19,
+        "numerical_verification": 15,
+        "total": 50
+      },
+      "strengths": [
+        "Stable, appropriate method for the PDE.",
+        "No evidence of implementation or execution failure."
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "Accuracy cannot be directly verified due to missing diagnostics."
+      ],
+      "weaknesses": [
+        "No direct numerical diagnostics or refinement evidence.",
+        "No solution or BC/IC error output.",
+        "No efficiency data."
+      ]
+    },
+    {
+      "candidate_id": "candidate_C",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 5,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Solver-only runtime (0.123s) is much slower than other candidates for a smaller grid."
+        ],
+        "implementation_fidelity": [
+          "Plan and code summary match the PDE and parameters; no evidence of missing or incorrect terms."
+        ],
+        "method_pde_compatibility": [
+          "Explicit RK4 is less efficient and less robust for parabolic PDEs; method is correct but not optimal for diffusion."
+        ],
+        "numerical_verification": [
+          "No diagnostics or refinement evidence; explicit RK4 is stable only for small dt, which is used, but less robust for diffusion."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 1,
+        "implementation_fidelity": 16,
+        "method_pde_compatibility": 15,
+        "numerical_verification": 13,
+        "total": 45
+      },
+      "strengths": [
+        "No evidence of implementation or execution failure."
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "Accuracy cannot be directly verified due to missing diagnostics."
+      ],
+      "weaknesses": [
+        "Explicit RK4 is not optimal for diffusion.",
+        "Much slower than other candidates.",
+        "No direct numerical diagnostics or refinement evidence.",
+        "No solution or BC/IC error output."
+      ]
+    }
+  ],
+  "seed": 20260713,
+  "selected_candidate_id": "candidate_D",
+  "selection_basis": [
+    "All candidates lack direct numerical diagnostics or refinement evidence; selection is based on method suitability, implementation fidelity, and available efficiency data.",
+    "Candidate_D uses Crank-Nicolson, which is second-order accurate, unconditionally stable, and efficient for linear diffusion, with no evidence of implementation or execution failure.",
+    "Candidate_E is similar in method and efficiency but slightly less preferred due to less explicit method description.",
+    "Candidate_A and candidate_B use first-order time-stepping, which is less accurate for this problem.",
+    "Candidate_C uses explicit RK4, which is less efficient and less robust for diffusion problems."
+  ],
+  "temperature": 0.0,
+  "timestamp_utc": "2026-07-13T17:44:09.859804+00:00"
+}

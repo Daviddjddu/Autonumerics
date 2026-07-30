@@ -1,0 +1,253 @@
+{
+  "abstain": false,
+  "abstention_reason": null,
+  "batch_job_label": "original24_main_agent_batch_gpt41_v2_20260713",
+  "blind_evaluator_version": "0.2.0-sidecar",
+  "candidate_pool_scope": "main",
+  "equivalent_preferred_set": [
+    "candidate_C"
+  ],
+  "evaluator_mode_version": "agent_blind_evaluator_v2",
+  "experiment_label": "original24_main_agent_batch_gpt41_v2_20260713",
+  "global_warnings": [
+    "No candidate provides numerical diagnostics, solution arrays, or refinement evidence; all numerical verification scores are conservative."
+  ],
+  "input_manifest_hash": "2122035c23ba888cd03457c8017d00e2bc62d90a1c4785bcb4cc727c016bbe55",
+  "locked": true,
+  "mode": "agent_blind_evaluator",
+  "model": "gpt-4.1",
+  "problem_id": "wave_1d_dirichlet_sine",
+  "prompt_sha256": "918d0d891a98865f8381822ce95d89cfb869bac9a41aaa5059882e22308cbc09",
+  "ranking": [
+    {
+      "candidate_id": "candidate_C",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 1,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Solver replay time is moderate (0.068s); not the fastest, but acceptable for spectral method."
+        ],
+        "implementation_fidelity": [
+          "Plan, code summary, and execution metadata all indicate correct problem, BCs, and method; no evidence of mismatch."
+        ],
+        "method_pde_compatibility": [
+          "Chebyshev spectral method with explicit RK4 is well-suited for smooth 1D wave equation with Dirichlet BCs; plan and code summary match problem."
+        ],
+        "numerical_verification": [
+          "No diagnostics or refinement, but spectral method with RK4 is highly compatible with smooth wave problems and likely to be stable and accurate for this case; execution succeeded."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 2,
+        "implementation_fidelity": 16,
+        "method_pde_compatibility": 22,
+        "numerical_verification": 18,
+        "total": 58
+      },
+      "strengths": [
+        "Spectral method is highly accurate for smooth solutions.",
+        "Plan and code summary match the PDE and BCs."
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "No direct evidence of solution quality or stability from diagnostics."
+      ],
+      "weaknesses": [
+        "No numerical diagnostics or refinement evidence.",
+        "Moderate computational cost compared to others."
+      ]
+    },
+    {
+      "candidate_id": "candidate_B",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 2,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Solver replay time is moderate (0.068s), similar to candidate_C."
+        ],
+        "implementation_fidelity": [
+          "Plan, code summary, and execution metadata indicate correct problem and method."
+        ],
+        "method_pde_compatibility": [
+          "Fourth-order FD and RK4 are suitable for 1D wave equation with Dirichlet BCs; plan and code summary match."
+        ],
+        "numerical_verification": [
+          "No diagnostics or refinement, but fourth-order finite difference with RK4 is appropriate for smooth wave problems; execution succeeded."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 2,
+        "implementation_fidelity": 16,
+        "method_pde_compatibility": 20,
+        "numerical_verification": 16,
+        "total": 54
+      },
+      "strengths": [
+        "High-order FD and RK4 are accurate for smooth problems.",
+        "Plan and code summary match the PDE and BCs."
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "No direct evidence of solution quality or stability from diagnostics."
+      ],
+      "weaknesses": [
+        "No numerical diagnostics or refinement evidence.",
+        "Moderate computational cost."
+      ]
+    },
+    {
+      "candidate_id": "candidate_D",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 3,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Solver replay time is very fast (0.0009s), best among candidates."
+        ],
+        "implementation_fidelity": [
+          "Plan, code summary, and execution metadata indicate correct problem and method."
+        ],
+        "method_pde_compatibility": [
+          "Quadratic FEM and implicit midpoint (symplectic) are suitable for wave equation and energy preservation; plan and code summary match."
+        ],
+        "numerical_verification": [
+          "No diagnostics or refinement, but quadratic FEM with implicit midpoint is appropriate for wave equation; execution succeeded."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 4,
+        "implementation_fidelity": 16,
+        "method_pde_compatibility": 18,
+        "numerical_verification": 14,
+        "total": 52
+      },
+      "strengths": [
+        "Symplectic method preserves energy structure.",
+        "Very fast execution."
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "No direct evidence of solution quality or stability from diagnostics."
+      ],
+      "weaknesses": [
+        "No numerical diagnostics or refinement evidence.",
+        "Lower spatial resolution (Nx=80) than some explicit methods."
+      ]
+    },
+    {
+      "candidate_id": "candidate_A",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 4,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Solver replay time is fast (0.0035s), better than spectral/FD4 but slower than candidate_D."
+        ],
+        "implementation_fidelity": [
+          "Plan, code summary, and execution metadata indicate correct problem and method."
+        ],
+        "method_pde_compatibility": [
+          "Second-order FD and leapfrog are compatible with wave equation and Dirichlet BCs; plan and code summary match."
+        ],
+        "numerical_verification": [
+          "No diagnostics or refinement, but second-order FD with leapfrog is standard for wave equation; execution succeeded."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 3,
+        "implementation_fidelity": 16,
+        "method_pde_compatibility": 16,
+        "numerical_verification": 13,
+        "total": 48
+      },
+      "strengths": [
+        "Standard, robust method for wave equation.",
+        "Fast execution."
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "No direct evidence of solution quality or stability from diagnostics."
+      ],
+      "weaknesses": [
+        "No numerical diagnostics or refinement evidence.",
+        "Lower order of accuracy than higher-order or spectral methods."
+      ]
+    },
+    {
+      "candidate_id": "candidate_E",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 5,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Solver replay time is fast (0.0055s), comparable to candidate_A."
+        ],
+        "implementation_fidelity": [
+          "Plan, code summary, and execution metadata indicate correct problem and method."
+        ],
+        "method_pde_compatibility": [
+          "Linear FEM and Crank-Nicolson are compatible but lower order in space; plan and code summary match."
+        ],
+        "numerical_verification": [
+          "No diagnostics or refinement, but linear FEM with Crank-Nicolson is stable and standard for wave equation; execution succeeded."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 3,
+        "implementation_fidelity": 16,
+        "method_pde_compatibility": 14,
+        "numerical_verification": 12,
+        "total": 45
+      },
+      "strengths": [
+        "Stable implicit method.",
+        "Plan and code summary match the PDE and BCs."
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "No direct evidence of solution quality or stability from diagnostics."
+      ],
+      "weaknesses": [
+        "No numerical diagnostics or refinement evidence.",
+        "Lowest spatial resolution (Nx=50) and lowest spatial order."
+      ]
+    }
+  ],
+  "seed": 20260713,
+  "selected_candidate_id": "candidate_C",
+  "selection_basis": [
+    "Candidate_C uses a spectral method with explicit RK4, which is highly compatible with the smooth 1D wave equation and Dirichlet BCs.",
+    "No candidate provides numerical diagnostics or refinement, so selection is based on method suitability and implementation evidence.",
+    "All candidates executed successfully and match the problem specification.",
+    "Candidate_C is preferred for its high-accuracy method for smooth problems, despite moderate computational cost."
+  ],
+  "temperature": 0.0,
+  "timestamp_utc": "2026-07-13T17:44:09.860119+00:00"
+}

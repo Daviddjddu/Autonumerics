@@ -1,0 +1,86 @@
+[
+  {
+    "plan_id": "plan_fd_rk4_medium",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "Time-history storage may be expensive; consider saving only diagnostics/final state."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "plan_fd_rk3_lowres",
+    "stability_score": 75.0,
+    "stability_label": "moderate_risk",
+    "strengths": [
+      "No major structural incompatibility was detected by the pre-execution evaluator."
+    ],
+    "issues": [
+      "Transport-like PDE lacks a clearly upwind/conservative/shock-capturing discretization.",
+      "Resolution may be marginal for sharp gradients, waves, or high-order dynamics."
+    ]
+  },
+  {
+    "plan_id": "plan_fd_crank_nicolson_highres",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "Very large spatial grid may create substantial memory/runtime burden. Time-history storage may be expensive; consider saving only diagnostics/final state. Large multidimensional implicit solve may require sparse/iterative linear algebra."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "plan_fd_imex_rk_medium",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "Time-history storage may be expensive; consider saving only diagnostics/final state."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "plan_fd_rk4_highres",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "Very large spatial grid may create substantial memory/runtime burden. Storing all time snapshots may be memory-heavy; prefer sparse snapshot storage."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "plan_fd_rk2_lowres",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "No major structural incompatibility was detected by the pre-execution evaluator."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "plan_fd_backward_euler_coarse",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "No major structural incompatibility was detected by the pre-execution evaluator."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "plan_fd_rk3_medium",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "Time-history storage may be expensive; consider saving only diagnostics/final state."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "plan_fd_rk4_medium_eno",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "Time-history storage may be expensive; consider saving only diagnostics/final state."
+    ],
+    "issues": []
+  }
+]

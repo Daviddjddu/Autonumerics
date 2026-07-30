@@ -1,0 +1,42 @@
+[
+  {
+    "plan_id": "plan_1_fv_rusanov_rk3",
+    "score": 75,
+    "rationale": "The finite volume method with Rusanov flux is robust and easy to implement, but the Rusanov flux is overly diffusive for MHD and may smear important features. The grid resolution and RK3 time stepping are reasonable, but accuracy may be limited compared to more advanced fluxes."
+  },
+  {
+    "plan_id": "plan_2_fv_hllc_rk4",
+    "score": 92,
+    "rationale": "The HLLC flux is well-suited for MHD, capturing contact and Alfvén waves more accurately than Rusanov or HLL. The 256x256 grid and RK4 time integration provide high accuracy, and the plan is computationally feasible and clear for this benchmark."
+  },
+  {
+    "plan_id": "plan_3_fd_weno5_rk3",
+    "score": 90,
+    "rationale": "WENO5 is highly accurate for capturing shocks and complex wave structures in MHD, and the 300x300 grid ensures good resolution. Implementation is more complex, but the method is well-established and suitable for this problem."
+  },
+  {
+    "plan_id": "plan_4_spectral_dealiasing_rk4",
+    "score": 80,
+    "rationale": "Spectral methods are extremely accurate for smooth solutions and periodic domains, but the Orszag-Tang vortex develops shocks and discontinuities, where spectral methods may suffer from Gibbs phenomena. Dealiasing helps, but this method is less robust for strong shocks."
+  },
+  {
+    "plan_id": "plan_5_dg_p3_rk3",
+    "score": 88,
+    "rationale": "DG methods with high-order polynomials are excellent for conservation laws and complex wave interactions. The 100x100 mesh with p=3 polynomials offers high accuracy, though computational cost and implementation complexity are higher than FV. Well-suited for this benchmark."
+  },
+  {
+    "plan_id": "plan_6_fv_hll_rk2",
+    "score": 68,
+    "rationale": "HLL flux is more accurate than Rusanov but less so than HLLC for MHD. The 128x128 grid and RK2 time stepping are relatively low resolution and order, making this plan less accurate for the Orszag-Tang vortex."
+  },
+  {
+    "plan_id": "plan_7_fd_central_diff_crank_nicolson",
+    "score": 40,
+    "rationale": "Central differencing is not suitable for hyperbolic conservation laws with shocks, as it is non-dissipative and can produce spurious oscillations. Crank-Nicolson is unconditionally stable but not appropriate for nonlinear hyperbolic PDEs like MHD."
+  },
+  {
+    "plan_id": "plan_9_dg_p2_implicit_euler",
+    "score": 65,
+    "rationale": "DG with p=2 is accurate, but implicit Euler is only first-order in time and overly diffusive, which is not ideal for capturing the rich dynamics of the Orszag-Tang vortex. The mesh is moderate, but the time integration limits overall accuracy."
+  }
+]

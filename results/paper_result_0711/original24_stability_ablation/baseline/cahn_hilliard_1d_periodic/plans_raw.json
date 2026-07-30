@@ -1,0 +1,276 @@
+[
+  {
+    "plan_id": "plan_fd_cn_100",
+    "description": "Finite difference spatial discretization with 4th-order central differences and implicit Crank-Nicolson time stepping for stability on stiff 4th order PDE with periodic BCs.",
+    "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 100,
+      "Ny": null,
+      "Nz": null,
+      "order": 4,
+      "extra_parameters": {
+        "stencil": "central",
+        "periodic": true
+      }
+    },
+    "time_stepping": {
+      "method": "Crank-Nicolson",
+      "dt": 0.001,
+      "Nt": 100,
+      "t_final": 0.1,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "linear_solver": "direct or iterative",
+        "notes": "Unconditionally stable for linear terms; suitable for stiff 4th order PDE."
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_semi_implicit_200",
+    "description": "Semi-implicit finite difference scheme: treat linear 4th order terms implicitly and nonlinear terms explicitly with 2nd order backward differentiation formula (BDF2) time stepping.",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 200,
+      "Ny": null,
+      "Nz": null,
+      "order": 4,
+      "extra_parameters": {
+        "stencil": "central",
+        "periodic": true
+      }
+    },
+    "time_stepping": {
+      "method": "BDF2 semi-implicit",
+      "dt": 0.0005,
+      "Nt": 200,
+      "t_final": 0.1,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 2,
+      "extra_parameters": {
+        "linear_terms": "implicit",
+        "nonlinear_terms": "explicit",
+        "notes": "Balances stability and efficiency for stiff nonlinear PDE."
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_explicit_rk4_400",
+    "description": "High-resolution finite difference with 4th order central differences and explicit classical Runge-Kutta 4th order time stepping with small dt for stability.",
+    "literature_reference": "Strikwerda (2004), standard Runge-Kutta time integration for nonstiff semi-discrete systems.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 400,
+      "Ny": null,
+      "Nz": null,
+      "order": 4,
+      "extra_parameters": {
+        "stencil": "central",
+        "periodic": true
+      }
+    },
+    "time_stepping": {
+      "method": "RK4",
+      "dt": 1e-05,
+      "Nt": 10000,
+      "t_final": 0.1,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {
+        "notes": "Very small dt required due to stiffness and 4th order derivatives."
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_implicit_euler_50",
+    "description": "Low resolution finite difference with 2nd order central differences and fully implicit backward Euler time stepping for robust stability.",
+    "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 50,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "stencil": "central",
+        "periodic": true
+      }
+    },
+    "time_stepping": {
+      "method": "Backward Euler",
+      "dt": 0.005,
+      "Nt": 20,
+      "t_final": 0.1,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {
+        "notes": "Robust but low order; suitable for stiff problems with coarse grid."
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_imex_rk_256",
+    "description": "Finite difference 4th order spatial discretization with IMEX Runge-Kutta time stepping: implicit for linear stiff terms, explicit for nonlinear terms.",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 256,
+      "Ny": null,
+      "Nz": null,
+      "order": 4,
+      "extra_parameters": {
+        "stencil": "central",
+        "periodic": true
+      }
+    },
+    "time_stepping": {
+      "method": "IMEX RK",
+      "dt": 0.001,
+      "Nt": 100,
+      "t_final": 0.1,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 3,
+      "extra_parameters": {
+        "notes": "Efficient for stiff nonlinear PDEs; balances stability and accuracy."
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_spectral_collocation_128",
+    "description": "Fourier spectral collocation in space with 128 modes and semi-implicit time stepping treating linear terms implicitly and nonlinear terms explicitly.",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "spectral",
+      "Nx": 128,
+      "Ny": null,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "basis": "Fourier",
+        "periodic": true
+      }
+    },
+    "time_stepping": {
+      "method": "Semi-implicit Euler",
+      "dt": 0.001,
+      "Nt": 100,
+      "t_final": 0.1,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 1,
+      "extra_parameters": {
+        "notes": "Spectral accuracy in space; semi-implicit to handle stiffness."
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_fvm_100_upwind",
+    "description": "Finite volume method with 100 cells using 2nd order upwind fluxes for nonlinear term and central differences for linear terms, combined with implicit Euler time stepping.",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 100,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "flux_type": "upwind for nonlinear",
+        "periodic": true
+      }
+    },
+    "time_stepping": {
+      "method": "Backward Euler",
+      "dt": 0.001,
+      "Nt": 100,
+      "t_final": 0.1,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {
+        "notes": "Conservative discretization with robust implicit time stepping."
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_fem_64",
+    "description": "1D periodic finite element method with cubic Hermite elements for 4th order derivatives and implicit Crank-Nicolson time stepping.",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 64,
+      "Ny": null,
+      "Nz": null,
+      "order": 3,
+      "extra_parameters": {
+        "element_type": "cubic Hermite",
+        "periodic": true
+      }
+    },
+    "time_stepping": {
+      "method": "Crank-Nicolson",
+      "dt": 0.001,
+      "Nt": 100,
+      "t_final": 0.1,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "notes": "FEM handles 4th order spatial derivatives naturally; implicit time stepping for stability."
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_explicit_rk3_lowres",
+    "description": "Low resolution finite difference 2nd order central differences with explicit 3rd order Runge-Kutta time stepping and small dt for stability.",
+    "literature_reference": "Strikwerda (2004), standard Runge-Kutta time integration for nonstiff semi-discrete systems.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 80,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "stencil": "central",
+        "periodic": true
+      }
+    },
+    "time_stepping": {
+      "method": "RK3",
+      "dt": 5e-05,
+      "Nt": 2000,
+      "t_final": 0.1,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "notes": "Explicit method with small dt to maintain stability for stiff 4th order PDE."
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_adaptive_imex_512",
+    "description": "High resolution finite difference 4th order central differences with adaptive IMEX Runge-Kutta time stepping for efficient stiff nonlinear PDE integration.",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 512,
+      "Ny": null,
+      "Nz": null,
+      "order": 4,
+      "extra_parameters": {
+        "stencil": "central",
+        "periodic": true
+      }
+    },
+    "time_stepping": {
+      "method": "Adaptive IMEX RK",
+      "dt": 0.001,
+      "Nt": 100,
+      "t_final": 0.1,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 3,
+      "extra_parameters": {
+        "adaptive_time_stepping": true,
+        "notes": "Adaptive time stepping to optimize stability and efficiency for stiff nonlinear PDE."
+      }
+    }
+  }
+]

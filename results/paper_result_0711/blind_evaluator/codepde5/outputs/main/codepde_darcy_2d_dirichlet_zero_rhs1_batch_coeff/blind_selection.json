@@ -1,0 +1,228 @@
+{
+  "abstain": false,
+  "abstention_reason": null,
+  "blind_evaluator_version": "0.2.0-sidecar",
+  "candidate_pool_scope": "main",
+  "equivalent_preferred_set": [
+    "candidate_C"
+  ],
+  "evaluator_mode_version": "agent_blind_evaluator_v3",
+  "experiment_label": "codepde5_main_agent_local_gpt41_v3_20260713",
+  "global_warnings": [
+    "No candidate provided solution arrays or numerical diagnostics; cannot verify correctness or accuracy for any candidate."
+  ],
+  "input_manifest_hash": "690acd2a685c955c70797de2547fdc4878c84dce8bc7e78345b0929edb9193a3",
+  "locked": true,
+  "mode": "agent_blind_evaluator",
+  "model": "gpt-4.1",
+  "problem_id": "codepde_darcy_2d_dirichlet_zero_rhs1_batch_coeff",
+  "prompt_sha256": "10b76247e84251d1cfc865b81f5aa1305240902a2f80b1e309167e7726267936",
+  "ranking": [
+    {
+      "candidate_id": "candidate_C",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 1,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Solver-only replay time is available (1.41s), which is reasonable for an 80x80 grid and finite volume method."
+        ],
+        "implementation_fidelity": [
+          "Code summary and plan match the PDE, domain, and BCs; execution metadata confirms successful run after one restart. No evidence of wrong problem or missing terms."
+        ],
+        "method_pde_compatibility": [
+          "Plan and code summary indicate a finite volume method with central differences on a uniform grid, which is appropriate for the 2D Darcy equation with variable coefficients and Dirichlet BCs."
+        ],
+        "numerical_verification": [
+          "No solution or diagnostic output available; execution succeeded, but no evidence of correctness, stability, or BC/IC satisfaction. Score is conservative."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 3,
+        "implementation_fidelity": 15,
+        "method_pde_compatibility": 20,
+        "numerical_verification": 10,
+        "total": 48
+      },
+      "strengths": [
+        "Appropriate method for PDE and BCs",
+        "Successful execution after restart",
+        "Solver-only timing available"
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "No numerical diagnostics or output available; cannot confirm correctness or accuracy"
+      ],
+      "weaknesses": [
+        "No solution or diagnostic output to verify correctness or accuracy",
+        "No evidence of refinement, stability, or BC/IC satisfaction"
+      ]
+    },
+    {
+      "candidate_id": "candidate_A",
+      "evidence_strength": "strong",
+      "evidence_used": [
+        "execution_log_summary"
+      ],
+      "relative_rank": 2,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "No execution; not applicable."
+        ],
+        "implementation_fidelity": [
+          "No code or plan; implementation error."
+        ],
+        "method_pde_compatibility": [
+          "No code or plan details; execution failed."
+        ],
+        "numerical_verification": [
+          "Execution failed due to implementation error; no output or diagnostics."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 0,
+        "implementation_fidelity": 0,
+        "method_pde_compatibility": 0,
+        "numerical_verification": 0,
+        "total": 0
+      },
+      "strengths": [],
+      "validity": "rejected",
+      "warnings": [
+        "Hard failure: implementation error"
+      ],
+      "weaknesses": [
+        "Implementation error; no output"
+      ]
+    },
+    {
+      "candidate_id": "candidate_B",
+      "evidence_strength": "strong",
+      "evidence_used": [
+        "execution_log_summary"
+      ],
+      "relative_rank": 2,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "No execution; not applicable."
+        ],
+        "implementation_fidelity": [
+          "No code or plan; execution failure."
+        ],
+        "method_pde_compatibility": [
+          "No code or plan details; execution failed."
+        ],
+        "numerical_verification": [
+          "Execution failed due to execution failure; no output or diagnostics."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 0,
+        "implementation_fidelity": 0,
+        "method_pde_compatibility": 0,
+        "numerical_verification": 0,
+        "total": 0
+      },
+      "strengths": [],
+      "validity": "rejected",
+      "warnings": [
+        "Hard failure: execution failure"
+      ],
+      "weaknesses": [
+        "Execution failure; no output"
+      ]
+    },
+    {
+      "candidate_id": "candidate_D",
+      "evidence_strength": "strong",
+      "evidence_used": [
+        "execution_log_summary"
+      ],
+      "relative_rank": 2,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "No execution; not applicable."
+        ],
+        "implementation_fidelity": [
+          "No code or plan; implementation error."
+        ],
+        "method_pde_compatibility": [
+          "No code or plan details; execution failed."
+        ],
+        "numerical_verification": [
+          "Execution failed due to implementation error; no output or diagnostics."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 0,
+        "implementation_fidelity": 0,
+        "method_pde_compatibility": 0,
+        "numerical_verification": 0,
+        "total": 0
+      },
+      "strengths": [],
+      "validity": "rejected",
+      "warnings": [
+        "Hard failure: implementation error"
+      ],
+      "weaknesses": [
+        "Implementation error; no output"
+      ]
+    },
+    {
+      "candidate_id": "candidate_E",
+      "evidence_strength": "strong",
+      "evidence_used": [
+        "execution_log_summary"
+      ],
+      "relative_rank": 2,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "No execution; not applicable."
+        ],
+        "implementation_fidelity": [
+          "No code or plan; implementation error."
+        ],
+        "method_pde_compatibility": [
+          "No code or plan details; execution failed."
+        ],
+        "numerical_verification": [
+          "Execution failed due to implementation error; no output or diagnostics."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 0,
+        "implementation_fidelity": 0,
+        "method_pde_compatibility": 0,
+        "numerical_verification": 0,
+        "total": 0
+      },
+      "strengths": [],
+      "validity": "rejected",
+      "warnings": [
+        "Hard failure: implementation error"
+      ],
+      "weaknesses": [
+        "Implementation error; no output"
+      ]
+    }
+  ],
+  "seed": 20260713,
+  "selected_candidate_id": "candidate_C",
+  "selection_basis": [
+    "Only candidate_C executed successfully and matches the PDE and BCs in plan and code summary.",
+    "All other candidates failed execution with implementation or execution errors.",
+    "No candidate provided solution or diagnostic output; candidate_C is selected solely on successful execution and method appropriateness."
+  ],
+  "temperature": 0.0,
+  "timestamp_utc": "2026-07-13T20:03:35.334390+00:00"
+}

@@ -1,0 +1,52 @@
+[
+  {
+    "plan_id": "plan_fd_cn_100x100",
+    "score": 100,
+    "rationale": "Crank-Nicolson with second-order finite differences on a 100x100 grid is unconditionally stable, accurate, and efficient for this 2D convection-diffusion problem with periodic BCs. Pre-execution evaluation found no issues."
+  },
+  {
+    "plan_id": "plan_fd_backward_euler_50x50",
+    "score": 90,
+    "rationale": "Backward Euler is robust and unconditionally stable, but only first-order accurate in time and uses a lower 50x50 resolution, which may limit accuracy for smooth solutions. Pre-execution evaluation found no issues."
+  },
+  {
+    "plan_id": "plan_adi_cn_128x128",
+    "score": 100,
+    "rationale": "ADI Crank-Nicolson is highly efficient and stable for 2D convection-diffusion, and the 128x128 grid provides high resolution. Pre-execution evaluation found no issues."
+  },
+  {
+    "plan_id": "plan_spectral_explicit_rk4_64x64",
+    "score": 85,
+    "rationale": "Spectral accuracy is excellent for smooth periodic problems, but explicit RK4 is stability-limited for diffusion, requiring small time steps. Pre-execution evaluation recommends implicit or semi-implicit time stepping."
+  },
+  {
+    "plan_id": "plan_fem_cn_50x50",
+    "score": 92,
+    "rationale": "FEM with Crank-Nicolson is robust and accurate, but the 50x50 mesh is moderate in resolution compared to other plans. Pre-execution evaluation found no issues."
+  },
+  {
+    "plan_id": "plan_fv_upwind_100x100_rk2",
+    "score": 80,
+    "rationale": "Upwind FV is robust for advection, but explicit RK2 is stability-restrictive for diffusion, requiring small dt. Pre-execution evaluation flags stability and recommends implicit or semi-implicit time stepping."
+  },
+  {
+    "plan_id": "plan_fem_implicit_euler_100x100",
+    "score": 90,
+    "rationale": "Implicit Euler FEM is robust and stable, but only first-order accurate in time. The 100x100 mesh provides good resolution. Pre-execution evaluation found no issues."
+  },
+  {
+    "plan_id": "plan_fd_semi_implicit_64x64",
+    "score": 93,
+    "rationale": "IMEX scheme is well-suited for convection-diffusion, balancing stability and efficiency. The 64x64 grid is moderate in resolution. Pre-execution evaluation found no issues."
+  },
+  {
+    "plan_id": "plan_spectral_cn_128x128",
+    "score": 100,
+    "rationale": "Spectral spatial discretization with Crank-Nicolson is ideal for smooth periodic convection-diffusion, offering high accuracy and unconditional stability. Pre-execution evaluation found no issues."
+  },
+  {
+    "plan_id": "plan_fv_tvd_rk3_80x80",
+    "score": 80,
+    "rationale": "TVD FV is good for advection, but explicit RK3 is stability-limited for diffusion, requiring small dt. Pre-execution evaluation flags stability and recommends implicit or semi-implicit time stepping."
+  }
+]

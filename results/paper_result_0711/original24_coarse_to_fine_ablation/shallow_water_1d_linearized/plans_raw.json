@@ -1,0 +1,274 @@
+[
+  {
+    "plan_id": "plan_fd_rk4_medium",
+    "description": "Medium-resolution 4th-order finite difference spatial discretization with classical explicit RK4 time stepping, suitable for periodic wave propagation.",
+    "literature_reference": "Strikwerda (2004), standard Runge-Kutta time integration for nonstiff semi-discrete systems.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 128,
+      "Ny": null,
+      "Nz": null,
+      "order": 4,
+      "extra_parameters": {
+        "stencil": "centered",
+        "boundary_condition": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "RK4",
+      "dt": 0.01,
+      "Nt": 200,
+      "t_final": 2.0,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {
+        "cfl_estimate": "dt chosen to satisfy CFL ~ 0.5 for wave speed sqrt(g*H)=1"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_upwind_rk3_low",
+    "description": "Low-resolution 1st-order upwind finite difference spatial discretization with 3rd-order SSP Runge-Kutta explicit time stepping for robust wave capturing.",
+    "literature_reference": "Strikwerda (2004), SSP RK methods for hyperbolic PDEs.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 64,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "stencil": "upwind",
+        "boundary_condition": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "SSP RK3",
+      "dt": 0.005,
+      "Nt": 400,
+      "t_final": 2.0,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "cfl_estimate": "dt chosen conservatively for stability with upwind scheme"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_central_crank_nicolson_high",
+    "description": "High-resolution 2nd-order centered finite difference spatial discretization with implicit Crank-Nicolson time stepping for unconditional stability and accuracy.",
+    "literature_reference": "Strikwerda (2004), Crank-Nicolson implicit schemes for wave equations.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 256,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "stencil": "centered",
+        "boundary_condition": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "Crank-Nicolson",
+      "dt": 0.05,
+      "Nt": 40,
+      "t_final": 2.0,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "linear_solver": "direct or iterative solver for linear system"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_spectral_rk4_high",
+    "description": "Fourier spectral spatial discretization with 4th-order explicit RK4 time stepping exploiting periodicity and smooth initial data.",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "spectral",
+      "Nx": 256,
+      "Ny": null,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "basis": "Fourier",
+        "boundary_condition": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "RK4",
+      "dt": 0.005,
+      "Nt": 400,
+      "t_final": 2.0,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {
+        "cfl_estimate": "dt chosen for stability with spectral differentiation"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_central_rk2_medium",
+    "description": "Medium-resolution 2nd-order centered finite difference spatial discretization with 2nd-order explicit RK2 time stepping for moderate accuracy and efficiency.",
+    "literature_reference": "Strikwerda (2004), standard Runge-Kutta time integration.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 128,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "stencil": "centered",
+        "boundary_condition": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "RK2",
+      "dt": 0.01,
+      "Nt": 200,
+      "t_final": 2.0,
+      "explicit_or_implicit": "explicit",
+      "order": 2,
+      "extra_parameters": {
+        "cfl_estimate": "dt chosen to satisfy CFL ~ 0.5"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_weno_rk3_medium",
+    "description": "Medium-resolution 5th-order WENO finite difference spatial discretization with 3rd-order explicit SSP RK time stepping for high-order non-oscillatory wave resolution.",
+    "literature_reference": "Not directly from retrieved_context; WENO methods are standard for hyperbolic wave problems.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 128,
+      "Ny": null,
+      "Nz": null,
+      "order": 5,
+      "extra_parameters": {
+        "stencil": "WENO5",
+        "boundary_condition": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "SSP RK3",
+      "dt": 0.005,
+      "Nt": 400,
+      "t_final": 2.0,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "cfl_estimate": "dt chosen conservatively for WENO stability"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_central_implicit_euler_low",
+    "description": "Low-resolution 2nd-order centered finite difference spatial discretization with implicit backward Euler time stepping for robust stability at large time steps.",
+    "literature_reference": "Strikwerda (2004), implicit Euler for parabolic and wave-like PDEs.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 64,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "stencil": "centered",
+        "boundary_condition": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "Backward Euler",
+      "dt": 0.1,
+      "Nt": 20,
+      "t_final": 2.0,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {
+        "linear_solver": "direct or iterative"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_central_imex_rk4_medium",
+    "description": "Medium-resolution 2nd-order centered finite difference spatial discretization with IMEX RK4 time stepping treating linear terms implicitly and nonlinear terms explicitly.",
+    "literature_reference": "Not directly from retrieved_context; IMEX schemes recommended for linear wave systems with stiff components.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 128,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "stencil": "centered",
+        "boundary_condition": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "IMEX RK4",
+      "dt": 0.02,
+      "Nt": 100,
+      "t_final": 2.0,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 4,
+      "extra_parameters": {
+        "implicit_terms": "linear wave operator",
+        "explicit_terms": "none (linear system)",
+        "linear_solver": "direct"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_central_rk3_high",
+    "description": "High-resolution 2nd-order centered finite difference spatial discretization with 3rd-order explicit RK3 time stepping for balanced accuracy and cost.",
+    "literature_reference": "Strikwerda (2004), standard Runge-Kutta time integration.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 256,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "stencil": "centered",
+        "boundary_condition": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "RK3",
+      "dt": 0.0075,
+      "Nt": 267,
+      "t_final": 2.0,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "cfl_estimate": "dt chosen to satisfy CFL ~ 0.5"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_central_rk1_low",
+    "description": "Low-resolution 2nd-order centered finite difference spatial discretization with explicit forward Euler time stepping as a baseline low-cost method.",
+    "literature_reference": "Strikwerda (2004), explicit Euler method for time integration.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 64,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "stencil": "centered",
+        "boundary_condition": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "Forward Euler",
+      "dt": 0.0025,
+      "Nt": 800,
+      "t_final": 2.0,
+      "explicit_or_implicit": "explicit",
+      "order": 1,
+      "extra_parameters": {
+        "cfl_estimate": "dt chosen conservatively for stability"
+      }
+    }
+  }
+]

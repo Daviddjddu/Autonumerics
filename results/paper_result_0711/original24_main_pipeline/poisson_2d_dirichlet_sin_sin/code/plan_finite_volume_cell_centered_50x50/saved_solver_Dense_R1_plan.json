@@ -1,0 +1,41 @@
+{
+  "plan_id": "finite_volume_cell_centered_50x50",
+  "description": "Cell-centered finite volume method on 50x50 uniform grid with second-order accurate flux approximation for Poisson.",
+  "literature_reference": null,
+  "spatial_discretization": {
+    "scheme": "finite_volume",
+    "Nx": 50,
+    "Ny": 50,
+    "Nz": null,
+    "order": 2,
+    "extra_parameters": {
+      "grid_type": "uniform",
+      "flux_approximation": "second-order central differences"
+    }
+  },
+  "time_stepping": {
+    "method": null,
+    "dt": null,
+    "Nt": null,
+    "t_final": null,
+    "explicit_or_implicit": null,
+    "order": null,
+    "extra_parameters": {}
+  },
+  "_plan_evaluation": {
+    "plan_id": "finite_volume_cell_centered_50x50",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "The spatial discretization is compatible with transport/shock-capturing needs.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  "_llm_score": 100,
+  "_llm_score_rationale": "Second-order cell-centered finite volume is robust, efficient, and well-suited for the 2D Poisson equation on a uniform grid. Pre-execution evaluation found no issues."
+}

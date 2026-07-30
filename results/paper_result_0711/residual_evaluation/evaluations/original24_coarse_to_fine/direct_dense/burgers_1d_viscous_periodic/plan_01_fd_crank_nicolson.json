@@ -1,0 +1,31 @@
+{
+  "absolute_residual_l2": 0.007454927115305504,
+  "candidate_returned_residual_used": false,
+  "condition": "direct_dense",
+  "current_solver_execution_seconds": 0.05958487499447074,
+  "delta_t": 0.0010000000000000009,
+  "expected_final_time": 0.2,
+  "experiment": "original24_coarse_to_fine",
+  "formula": "||sum_j T_j(u_h) - f||_L2 / (sum_j ||T_j(u_h)||_L2 + ||f||_L2 + eps)",
+  "new_metric_name": "independent_term_balanced_relative_residual",
+  "normalization_denominator": 6.1510507506090235,
+  "normalization_epsilon": 1e-12,
+  "observed_final_time": 0.2,
+  "observed_previous_time": 0.199,
+  "old_solver_reported_relative_residual": 1.9792862984456594,
+  "plan_id": "plan_01_fd_crank_nicolson",
+  "previous_solver_execution_seconds": 0.059735040995292366,
+  "previous_time": 0.199,
+  "problem_id": "burgers_1d_viscous_periodic",
+  "source_code_path": "./results/paper_result_0711/original24_coarse_to_fine_ablation/burgers_1d_viscous_periodic/code/plan_plan_01_fd_crank_nicolson/direct_dense/code_direct_dense_R1_final.py",
+  "source_code_sha256": "ea3092d67015b909842676877bf9d833ae3af265ea985a97493ef5308f5f2bb9",
+  "spatial_derivative_method": "evaluator-owned centered second-order periodic differences",
+  "status": "success",
+  "temporal_derivative_method": "independent two-replay backward difference",
+  "term_balanced_relative_residual": 0.0012119762000935177,
+  "term_l2_norms": {
+    "minus_nu_u_xx": 2.052245432762732,
+    "u_t": 1.2491595079352626,
+    "u_times_u_x": 2.849645809910029
+  }
+}

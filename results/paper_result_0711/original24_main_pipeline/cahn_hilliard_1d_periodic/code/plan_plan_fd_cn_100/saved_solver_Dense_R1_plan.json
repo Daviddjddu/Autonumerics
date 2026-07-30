@@ -1,0 +1,44 @@
+{
+  "plan_id": "plan_fd_cn_100",
+  "description": "Finite difference spatial discretization with 100 points and implicit Crank-Nicolson time stepping for stability on stiff 4th order PDE with periodic BCs.",
+  "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+  "spatial_discretization": {
+    "scheme": "finite_difference",
+    "Nx": 100,
+    "Ny": null,
+    "Nz": null,
+    "order": 2,
+    "extra_parameters": {
+      "derivative_approximation": "central",
+      "boundary_conditions": "periodic"
+    }
+  },
+  "time_stepping": {
+    "method": "Crank-Nicolson",
+    "dt": 0.001,
+    "Nt": 100,
+    "t_final": 0.1,
+    "explicit_or_implicit": "implicit",
+    "order": 2,
+    "extra_parameters": {
+      "solver": "linear_system_solver",
+      "nonlinear_treatment": "Newton_iteration"
+    }
+  },
+  "_plan_evaluation": {
+    "plan_id": "plan_fd_cn_100",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  "_llm_score": 100,
+  "_llm_score_rationale": "Crank-Nicolson is a robust, unconditionally stable implicit method suitable for stiff, high-order PDEs like Cahn–Hilliard. The plan is well-matched to the problem and received a perfect pre-execution evaluation."
+}

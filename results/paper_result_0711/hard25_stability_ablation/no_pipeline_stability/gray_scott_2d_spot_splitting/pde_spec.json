@@ -1,0 +1,120 @@
+{
+  "equation_type": "Gray-Scott reaction-diffusion system",
+  "governing_equation": "u_t = D_u* (u_xx + u_yy) - u*v**2 + F*(1-u); v_t = D_v* (v_xx + v_yy) + u*v**2 - (F+k)*v",
+  "spatial_dimension": 2,
+  "time_dependent": true,
+  "spatial_variables": [
+    "x",
+    "y"
+  ],
+  "time_variable": "t",
+  "t_span": [
+    0.0,
+    4000.0
+  ],
+  "final_time": 4000.0,
+  "domain": {
+    "bounds": {
+      "x": [
+        0.0,
+        1.0
+      ],
+      "y": [
+        0.0,
+        1.0
+      ]
+    },
+    "x_min": 0.0,
+    "x_max": 1.0,
+    "y_min": 0.0,
+    "y_max": 1.0
+  },
+  "initial_condition": "{'u': 'np.where((np.abs(x-0.5)<=0.05) & (np.abs(y-0.5)<=0.05), 0.5, 1.0)', 'v': 'np.where((np.abs(x-0.5)<=0.05) & (np.abs(y-0.5)<=0.05), 0.25, 0.0)'}",
+  "boundary_conditions": {
+    "type": "periodic",
+    "values": {}
+  },
+  "parameters": {
+    "D_u": 2e-05,
+    "D_v": 1e-05,
+    "F": 0.04,
+    "k": 0.06
+  },
+  "source_terms": {},
+  "analytic_solution_status": "not_provided",
+  "analytic_solution_source_text": null,
+  "analytic_solution": null,
+  "missing_required_information": [],
+  "notes": null,
+  "problem_features": [
+    {
+      "name": "spatial_dimension",
+      "value": 2.0,
+      "description": "Number of spatial dimensions"
+    },
+    {
+      "name": "operator_order",
+      "value": 2.0,
+      "description": "Highest stated spatial derivative order"
+    },
+    {
+      "name": "time_dependent",
+      "value": 1.0,
+      "description": "Whether the PDE evolves in time"
+    },
+    {
+      "name": "linear",
+      "value": 0.0,
+      "description": "Whether the PDE is linear"
+    },
+    {
+      "name": "stiff",
+      "value": 0.0,
+      "description": "Whether stiffness is indicated"
+    },
+    {
+      "name": "periodic_bc",
+      "value": 1.0,
+      "description": "Whether periodic boundary conditions are present"
+    },
+    {
+      "name": "analytic_solution_available",
+      "value": 0.0,
+      "description": "Whether an exact or manufactured solution is available"
+    },
+    {
+      "name": "parameter_count",
+      "value": 4.0,
+      "description": "Number of explicit PDE parameters"
+    },
+    {
+      "name": "transport_dominated_hint",
+      "value": 0.0,
+      "description": "Whether transport or conservation structure appears"
+    },
+    {
+      "name": "diffusion_dominated_hint",
+      "value": 1.0,
+      "description": "Whether diffusion or elliptic structure appears"
+    },
+    {
+      "name": "wave_like_hint",
+      "value": 0.0,
+      "description": "Whether oscillatory or wave structure appears"
+    },
+    {
+      "name": "reaction_term_hint",
+      "value": 1.0,
+      "description": "Whether a reaction/source mechanism appears"
+    },
+    {
+      "name": "high_order_operator_hint",
+      "value": 0.0,
+      "description": "Whether higher-order spatial operators are likely"
+    }
+  ],
+  "id": "gray_scott_2d_spot_splitting",
+  "family": "gray_scott",
+  "dimension": 2,
+  "description": "Solve the 2D Gray-Scott system on [0,1]x[0,1], t in [0,4000].\nUse periodic boundary conditions.\nTake u_t = D_u*Delta u - u*v**2 + F*(1-u) and\nv_t = D_v*Delta v + u*v**2 - (F+k)*v with\nD_u = 2e-5, D_v = 1e-5, F = 0.04, and k = 0.06.\nInitial condition: u = 1 and v = 0 everywhere except in the square\n|x-0.5| <= 0.05, |y-0.5| <= 0.05, where u = 0.5 and v = 0.25.\nNo analytic solution is assumed."
+}

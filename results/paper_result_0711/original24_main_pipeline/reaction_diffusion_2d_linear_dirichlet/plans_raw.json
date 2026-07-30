@@ -1,0 +1,258 @@
+[
+  {
+    "plan_id": "plan_fd_backward_euler_lowres",
+    "description": "Low-resolution finite difference with implicit backward Euler time stepping for stability",
+    "literature_reference": "Strikwerda (2004), implicit finite-difference schemes",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 40,
+      "Ny": 40,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_type": "uniform",
+        "boundary_condition": "Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": "backward_euler",
+      "dt": 0.005,
+      "Nt": 40,
+      "t_final": 0.2,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_fd_crank_nicolson_mediumres",
+    "description": "Medium-resolution finite difference with Crank-Nicolson time stepping for second-order accuracy in time",
+    "literature_reference": "Strikwerda (2004), Crank-Nicolson time discretization",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 80,
+      "Ny": 80,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_type": "uniform",
+        "boundary_condition": "Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": "crank_nicolson",
+      "dt": 0.0025,
+      "Nt": 80,
+      "t_final": 0.2,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_fd_adi_highres",
+    "description": "High-resolution finite difference with Alternating Direction Implicit (ADI) scheme for efficient implicit solution",
+    "literature_reference": "Strikwerda (2004), implicit finite-difference schemes",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 120,
+      "Ny": 120,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_type": "uniform",
+        "boundary_condition": "Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": "adi",
+      "dt": 0.005,
+      "Nt": 40,
+      "t_final": 0.2,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_fem_crank_nicolson_mediumres",
+    "description": "Medium-resolution finite element method with Crank-Nicolson time stepping for spatial flexibility and second-order time accuracy",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 50,
+      "Ny": 50,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "element_type": "Lagrange P1",
+        "mesh_type": "triangular",
+        "boundary_condition": "Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": "crank_nicolson",
+      "dt": 0.004,
+      "Nt": 50,
+      "t_final": 0.2,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_fem_backward_euler_coarser",
+    "description": "Coarser finite element mesh with backward Euler time stepping for robust stability",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 30,
+      "Ny": 30,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "element_type": "Lagrange P1",
+        "mesh_type": "triangular",
+        "boundary_condition": "Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": "backward_euler",
+      "dt": 0.01,
+      "Nt": 20,
+      "t_final": 0.2,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_spectral_chebyshev_crank_nicolson",
+    "description": "Spectral method with Chebyshev collocation in space and Crank-Nicolson in time for high accuracy on smooth solution",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "spectral",
+      "Nx": 64,
+      "Ny": 64,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "basis": "Chebyshev",
+        "boundary_condition": "Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": "crank_nicolson",
+      "dt": 0.001,
+      "Nt": 200,
+      "t_final": 0.2,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_finite_volume_roe_implicit",
+    "description": "Finite volume discretization with implicit time stepping for robustness on reaction-diffusion",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 50,
+      "Ny": 50,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "reconstruction": "central",
+        "boundary_condition": "Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": "backward_euler",
+      "dt": 0.005,
+      "Nt": 40,
+      "t_final": 0.2,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_finite_volume_roe_explicit_runge_kutta",
+    "description": "Finite volume with explicit 4th order Runge-Kutta time stepping for non-stiff reaction-diffusion",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 80,
+      "Ny": 80,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "reconstruction": "central",
+        "boundary_condition": "Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": "rk4",
+      "dt": 0.0005,
+      "Nt": 400,
+      "t_final": 0.2,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_imex_fd_crank_nicolson_explicit_reaction",
+    "description": "Finite difference with IMEX time stepping: Crank-Nicolson implicit for diffusion, explicit RK4 for reaction",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 80,
+      "Ny": 80,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_type": "uniform",
+        "boundary_condition": "Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": "imex_cn_rk4",
+      "dt": 0.0025,
+      "Nt": 80,
+      "t_final": 0.2,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 2,
+      "extra_parameters": {
+        "implicit_part": "diffusion",
+        "explicit_part": "reaction"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fem_backward_euler_high_order_mesh",
+    "description": "High-order finite element method (P2) with backward Euler for stable time stepping",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 40,
+      "Ny": 40,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "element_type": "Lagrange P2",
+        "mesh_type": "triangular",
+        "boundary_condition": "Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": "backward_euler",
+      "dt": 0.005,
+      "Nt": 40,
+      "t_final": 0.2,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {}
+    }
+  }
+]

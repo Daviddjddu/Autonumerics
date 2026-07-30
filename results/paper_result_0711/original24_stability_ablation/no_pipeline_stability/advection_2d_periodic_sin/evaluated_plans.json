@@ -1,0 +1,289 @@
+[
+  {
+    "plan_id": "plan_02_spectral_fourier_rk4",
+    "plan": {
+      "plan_id": "plan_02_spectral_fourier_rk4",
+      "description": "Use a Fourier spectral method in space exploiting periodicity, combined with a classical explicit fourth-order Runge-Kutta time stepping.",
+      "literature_reference": "Canuto et al., Spectral Methods in Fluid Dynamics, 1988",
+      "spatial_discretization": {
+        "scheme": "spectral_fourier",
+        "Nx": 64,
+        "Ny": 64,
+        "Nz": null,
+        "order": null,
+        "extra_parameters": {}
+      },
+      "time_stepping": {
+        "method": "RK4",
+        "dt": 0.005,
+        "Nt": null,
+        "t_final": 0.5,
+        "explicit_or_implicit": "explicit",
+        "order": 4,
+        "extra_parameters": {}
+      },
+      "_llm_score": 98,
+      "_llm_score_rationale": "Fourier spectral methods are optimal for smooth, periodic problems like this; RK4 is highly accurate. Computational cost is low for moderate grid sizes, and implementation is clear with FFT libraries."
+    },
+    "metrics": {
+      "runtime_s": 21.3891499042511,
+      "l2_error": 5.63510288736167e-10,
+      "max_error": 3.985552998742037e-10,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study/stability/ablation_2026-07-09_02-44-26/no_pipeline_stability/run_advection_2d_periodic_sin_2026-07-09_02-50-07/code/plan_plan_02_spectral_fourier_rk4/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1
+  },
+  {
+    "plan_id": "plan_07_spectral_element_p4_rk4",
+    "plan": {
+      "plan_id": "plan_07_spectral_element_p4_rk4",
+      "description": "Use a spectral element method with polynomial degree 4 in space and periodic BCs, combined with a classical explicit fourth-order Runge-Kutta time stepping.",
+      "literature_reference": "Patera, 1984, J. Comput. Phys.",
+      "spatial_discretization": {
+        "scheme": "spectral_element",
+        "Nx": 16,
+        "Ny": 16,
+        "Nz": null,
+        "order": 5,
+        "extra_parameters": {
+          "polynomial_degree": 4
+        }
+      },
+      "time_stepping": {
+        "method": "RK4",
+        "dt": 0.004,
+        "Nt": null,
+        "t_final": 0.5,
+        "explicit_or_implicit": "explicit",
+        "order": 4,
+        "extra_parameters": {}
+      },
+      "_llm_score": 90,
+      "_llm_score_rationale": "Spectral element methods with high polynomial degree are very accurate for smooth, periodic problems. Slightly more complex to implement than global Fourier, but excellent accuracy and efficiency."
+    },
+    "metrics": {
+      "runtime_s": 20.708132028579712,
+      "l2_error": 2.3081417252931298e-10,
+      "max_error": 1.6325110707704482e-10,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study/stability/ablation_2026-07-09_02-44-26/no_pipeline_stability/run_advection_2d_periodic_sin_2026-07-09_02-50-07/code/plan_plan_07_spectral_element_p4_rk4/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1
+  },
+  {
+    "plan_id": "plan_03_finite_volume_weno5_rk3",
+    "plan": {
+      "plan_id": "plan_03_finite_volume_weno5_rk3",
+      "description": "Apply a fifth-order WENO finite volume scheme for spatial discretization with periodic BCs, combined with a third-order SSP Runge-Kutta explicit time integrator.",
+      "literature_reference": "Jiang & Shu, 1996, J. Comput. Phys.",
+      "spatial_discretization": {
+        "scheme": "finite_volume_weno5",
+        "Nx": 80,
+        "Ny": 80,
+        "Nz": null,
+        "order": 5,
+        "extra_parameters": {}
+      },
+      "time_stepping": {
+        "method": "SSP_RK3",
+        "dt": 0.0015,
+        "Nt": null,
+        "t_final": 0.5,
+        "explicit_or_implicit": "explicit",
+        "order": 3,
+        "extra_parameters": {}
+      },
+      "_llm_score": 85,
+      "_llm_score_rationale": "Fifth-order WENO is very accurate and robust, especially for problems with discontinuities, though here the solution is smooth. Slightly higher cost and complexity than spectral, but excellent accuracy."
+    },
+    "metrics": {
+      "runtime_s": 53.462167739868164,
+      "l2_error": 5.642695046686894e-07,
+      "max_error": 7.731292626100839e-07,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study/stability/ablation_2026-07-09_02-44-26/no_pipeline_stability/run_advection_2d_periodic_sin_2026-07-09_02-50-07/code/plan_plan_03_finite_volume_weno5_rk3/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1
+  },
+  {
+    "plan_id": "plan_04_discontinuous_galerkin_p2_rk3",
+    "plan": {
+      "plan_id": "plan_04_discontinuous_galerkin_p2_rk3",
+      "description": "Use a second-order (polynomial degree 2) Discontinuous Galerkin method in space with periodic BCs, combined with an explicit third-order SSP Runge-Kutta time stepping.",
+      "literature_reference": "Cockburn & Shu, 1998, J. Sci. Comput.",
+      "spatial_discretization": {
+        "scheme": "discontinuous_galerkin",
+        "Nx": 40,
+        "Ny": 40,
+        "Nz": null,
+        "order": 3,
+        "extra_parameters": {
+          "polynomial_degree": 2
+        }
+      },
+      "time_stepping": {
+        "method": "SSP_RK3",
+        "dt": 0.003,
+        "Nt": null,
+        "t_final": 0.5,
+        "explicit_or_implicit": "explicit",
+        "order": 3,
+        "extra_parameters": {}
+      },
+      "_llm_score": 83,
+      "_llm_score_rationale": "DG with quadratic polynomials and RK3 is high-order and well-suited for advection. Implementation is more complex, but accuracy and efficiency are strong for smooth solutions."
+    },
+    "metrics": {
+      "runtime_s": 24.354485034942627,
+      "l2_error": 0.2133912040954836,
+      "max_error": 0.19910022204512645,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study/stability/ablation_2026-07-09_02-44-26/no_pipeline_stability/run_advection_2d_periodic_sin_2026-07-09_02-50-07/code/plan_plan_04_discontinuous_galerkin_p2_rk3/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1
+  },
+  {
+    "plan_id": "plan_01_fd_upwind_rk3",
+    "plan": {
+      "plan_id": "plan_01_fd_upwind_rk3",
+      "description": "Use a second-order upwind finite difference scheme in space with periodic boundary conditions, combined with a third-order strong stability preserving Runge-Kutta (SSP RK3) explicit time integrator.",
+      "literature_reference": "Shu & Osher, 1988, SIAM J. Numer. Anal.",
+      "spatial_discretization": {
+        "scheme": "finite_difference_upwind",
+        "Nx": 100,
+        "Ny": 100,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "c_x": 0.3,
+          "c_y": 0.2
+        }
+      },
+      "time_stepping": {
+        "method": "SSP_RK3",
+        "dt": 0.002,
+        "Nt": null,
+        "t_final": 0.5,
+        "explicit_or_implicit": "explicit",
+        "order": 3,
+        "extra_parameters": {}
+      },
+      "_llm_score": 75,
+      "_llm_score_rationale": "Second-order upwind finite differences with third-order RK time stepping is robust and accurate for advection, but slightly more diffusive than higher-order or spectral methods. Implementation is straightforward and cost is moderate."
+    },
+    "metrics": {
+      "runtime_s": 17.25690221786499,
+      "l2_error": 0.0014916448358112907,
+      "max_error": 0.0012449756655930622,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study/stability/ablation_2026-07-09_02-44-26/no_pipeline_stability/run_advection_2d_periodic_sin_2026-07-09_02-50-07/code/plan_plan_01_fd_upwind_rk3/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1
+  }
+]

@@ -1,0 +1,59 @@
+{
+  "plan_id": "plan_01_fd_rk4_spectral_spatial",
+  "description": "Fourier spectral method in space with classical explicit 4th-order Runge-Kutta time stepping for Maxwell equations with periodic BCs.",
+  "literature_reference": "Trefethen, L. N. (2000). Spectral Methods in MATLAB.",
+  "spatial_discretization": {
+    "scheme": "spectral",
+    "Nx": 64,
+    "Ny": 64,
+    "Nz": 64,
+    "order": null,
+    "extra_parameters": {
+      "basis": "Fourier",
+      "domain": [
+        [
+          0,
+          6.283185307179586
+        ],
+        [
+          0,
+          6.283185307179586
+        ],
+        [
+          0,
+          6.283185307179586
+        ]
+      ],
+      "periodic": true
+    }
+  },
+  "time_stepping": {
+    "method": "RK4",
+    "dt": 0.01,
+    "Nt": 100,
+    "t_final": 1.0,
+    "explicit_or_implicit": "explicit",
+    "order": 4,
+    "extra_parameters": {
+      "CFL_condition": "dt chosen to satisfy CFL for wave speed c=1 with spectral spatial resolution"
+    }
+  },
+  "_plan_evaluation": {
+    "plan_id": "plan_01_fd_rk4_spectral_spatial",
+    "verdict": "accept_with_modification",
+    "total_score": 97.3,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 82,
+    "red_flags": [],
+    "recommended_changes": [
+      "Time-history storage may be expensive; consider saving only diagnostics/final state."
+    ],
+    "reasoning_summary": "Periodic boundary conditions are compatible with spectral discretization. Time-history storage may be expensive; consider saving only diagnostics/final state.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  "_llm_score": 97,
+  "_llm_score_rationale": "Fourier spectral methods are highly accurate and efficient for periodic, smooth problems like this. Explicit RK4 is stable for the chosen dt, but memory/cost is moderately high. Pre-execution evaluation is strong; only minor storage caution."
+}

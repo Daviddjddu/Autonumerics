@@ -1,0 +1,22 @@
+[
+  {
+    "plan_id": "plan_fd_50x50_dirichlet",
+    "score": 95,
+    "rationale": "Standard 5-point finite difference discretization is robust, efficient, and well-suited for regular domains with Dirichlet BCs. Accuracy is second order; efficiency is high. Pre-execution evaluation is fully positive."
+  },
+  {
+    "plan_id": "plan_fem_linear_triangles",
+    "score": 95,
+    "rationale": "Linear FEM on unstructured triangles is robust and flexible for complex geometries, though for this regular domain, it is slightly less efficient than FD. Accuracy is first order, but method is stable and pre-execution evaluation is fully positive."
+  },
+  {
+    "plan_id": "plan_fem_quadratic_triangles",
+    "score": 98,
+    "rationale": "Quadratic FEM offers higher accuracy per degree of freedom than linear FEM or standard FD, with robust stability and flexibility. Slightly higher computational cost is justified by accuracy gain. Pre-execution evaluation is fully positive."
+  },
+  {
+    "plan_id": "plan_fd_9_point_laplacian_50x50",
+    "score": 97,
+    "rationale": "The 9-point FD stencil provides higher (fourth) order accuracy than the standard 5-point, with similar stability and efficiency for this problem. Pre-execution evaluation is fully positive."
+  }
+]

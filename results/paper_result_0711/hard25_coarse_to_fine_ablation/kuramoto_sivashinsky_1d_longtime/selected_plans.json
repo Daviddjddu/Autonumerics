@@ -1,0 +1,242 @@
+[
+  {
+    "plan_id": "plan_01_etdrk4_spectral",
+    "description": "Fourier spectral spatial discretization with ETDRK4 exponential time differencing for stiff nonlinear Kuramoto-Sivashinsky equation.",
+    "literature_reference": "Trefethen (2000), spectral methods in MATLAB; ETDRK4 method for stiff PDEs.",
+    "spatial_discretization": {
+      "scheme": "spectral",
+      "Nx": 512,
+      "Ny": null,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "basis": "Fourier",
+        "domain": [
+          0.0,
+          100.53096491487338
+        ],
+        "aliasing_treatment": "2/3-rule dealiasing"
+      }
+    },
+    "time_stepping": {
+      "method": "ETDRK4",
+      "dt": 0.25,
+      "Nt": 400,
+      "t_final": 100.0,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 4,
+      "extra_parameters": {
+        "stability_notes": "ETDRK4 handles stiffness from 4th order derivative implicitly, allowing large dt",
+        "output_dt": 0.25
+      }
+    },
+    "_plan_evaluation": {
+      "plan_id": "plan_01_etdrk4_spectral",
+      "verdict": "accept",
+      "total_score": 100.0,
+      "stability_score": 100,
+      "geometry_score": 100,
+      "resolution_score": 100,
+      "cost_score": 100,
+      "red_flags": [],
+      "recommended_changes": [],
+      "reasoning_summary": "Periodic boundary conditions are compatible with spectral discretization.",
+      "operator_compatibility_score": 100,
+      "stability_proxies": {}
+    },
+    "_llm_score": 100,
+    "_llm_score_rationale": "Accepted with perfect scores in all categories; ETDRK4 spectral is highly stable, accurate, and efficient for stiff, periodic, high-order PDEs like Kuramoto-Sivashinsky."
+  },
+  {
+    "plan_id": "plan_03_finite_difference_crank_nicolson",
+    "description": "Second-order finite difference spatial discretization with Crank-Nicolson implicit time stepping for linear terms and explicit treatment of nonlinear term.",
+    "literature_reference": "Strikwerda (2004), finite difference schemes for parabolic PDEs.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 512,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "domain": [
+          0.0,
+          100.53096491487338
+        ],
+        "periodic_bc": true
+      }
+    },
+    "time_stepping": {
+      "method": "Crank-Nicolson + explicit nonlinear",
+      "dt": 0.1,
+      "Nt": 1000,
+      "t_final": 100.0,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 2,
+      "extra_parameters": {
+        "linear_terms": "implicit CN",
+        "nonlinear_terms": "explicit RK2",
+        "stability_notes": "Semi-implicit scheme stabilizes stiff linear terms, explicit nonlinear with moderate dt"
+      }
+    },
+    "_plan_evaluation": {
+      "plan_id": "plan_03_finite_difference_crank_nicolson",
+      "verdict": "accept",
+      "total_score": 100.0,
+      "stability_score": 100,
+      "geometry_score": 100,
+      "resolution_score": 100,
+      "cost_score": 100,
+      "red_flags": [],
+      "recommended_changes": [],
+      "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+      "operator_compatibility_score": 100,
+      "stability_proxies": {}
+    },
+    "_llm_score": 100,
+    "_llm_score_rationale": "Accepted with perfect scores; semi-implicit Crank-Nicolson stabilizes stiff linear terms, and finite difference is compatible with periodic BCs."
+  },
+  {
+    "plan_id": "plan_05_spectral_imex_bdf2",
+    "description": "Fourier spectral spatial discretization with IMEX BDF2 time stepping: implicit for linear stiff terms, explicit for nonlinear term.",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise on IMEX schemes for stiff PDEs.",
+    "spatial_discretization": {
+      "scheme": "spectral",
+      "Nx": 512,
+      "Ny": null,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "basis": "Fourier",
+        "domain": [
+          0.0,
+          100.53096491487338
+        ],
+        "aliasing_treatment": "2/3-rule dealiasing"
+      }
+    },
+    "time_stepping": {
+      "method": "IMEX BDF2",
+      "dt": 0.1,
+      "Nt": 1000,
+      "t_final": 100.0,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 2,
+      "extra_parameters": {
+        "stability_notes": "Implicit treatment of stiff linear terms allows larger dt than explicit",
+        "output_dt": 0.1
+      }
+    },
+    "_plan_evaluation": {
+      "plan_id": "plan_05_spectral_imex_bdf2",
+      "verdict": "accept",
+      "total_score": 100.0,
+      "stability_score": 100,
+      "geometry_score": 100,
+      "resolution_score": 100,
+      "cost_score": 100,
+      "red_flags": [],
+      "recommended_changes": [],
+      "reasoning_summary": "Periodic boundary conditions are compatible with spectral discretization.",
+      "operator_compatibility_score": 100,
+      "stability_proxies": {}
+    },
+    "_llm_score": 100,
+    "_llm_score_rationale": "Accepted with perfect scores; IMEX BDF2 with spectral discretization is robust, stable, and efficient for stiff, periodic, high-order PDEs."
+  },
+  {
+    "plan_id": "plan_06_fem_semi_implicit",
+    "description": "Periodic 1D finite element method with cubic Hermite elements and semi-implicit time stepping treating linear terms implicitly.",
+    "literature_reference": "Brenner & Scott (2008), finite element methods for higher-order PDEs.",
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 256,
+      "Ny": null,
+      "Nz": null,
+      "order": 3,
+      "extra_parameters": {
+        "element_type": "cubic Hermite",
+        "domain": [
+          0.0,
+          100.53096491487338
+        ],
+        "periodic_bc": true
+      }
+    },
+    "time_stepping": {
+      "method": "semi-implicit backward Euler",
+      "dt": 0.05,
+      "Nt": 2000,
+      "t_final": 100.0,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 1,
+      "extra_parameters": {
+        "linear_terms": "implicit",
+        "nonlinear_terms": "explicit",
+        "stability_notes": "Implicit linear terms stabilize stiff 4th order operator"
+      }
+    },
+    "_plan_evaluation": {
+      "plan_id": "plan_06_fem_semi_implicit",
+      "verdict": "accept",
+      "total_score": 100.0,
+      "stability_score": 100,
+      "geometry_score": 100,
+      "resolution_score": 100,
+      "cost_score": 100,
+      "red_flags": [],
+      "recommended_changes": [],
+      "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+      "operator_compatibility_score": 100,
+      "stability_proxies": {}
+    },
+    "_llm_score": 100,
+    "_llm_score_rationale": "Accepted with perfect scores; semi-implicit FEM with cubic Hermite elements is stable and suitable for high-order, periodic problems."
+  },
+  {
+    "plan_id": "plan_08_finite_difference_implicit_euler",
+    "description": "Fourth-order finite difference spatial discretization with fully implicit backward Euler time stepping for stability.",
+    "literature_reference": "Strikwerda (2004), finite difference schemes for parabolic PDEs.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 256,
+      "Ny": null,
+      "Nz": null,
+      "order": 4,
+      "extra_parameters": {
+        "domain": [
+          0.0,
+          100.53096491487338
+        ],
+        "periodic_bc": true
+      }
+    },
+    "time_stepping": {
+      "method": "backward Euler",
+      "dt": 0.1,
+      "Nt": 1000,
+      "t_final": 100.0,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {
+        "stability_notes": "Fully implicit method handles stiffness, allows larger dt",
+        "nonlinear_solver": "Newton iteration per step"
+      }
+    },
+    "_plan_evaluation": {
+      "plan_id": "plan_08_finite_difference_implicit_euler",
+      "verdict": "accept",
+      "total_score": 100.0,
+      "stability_score": 100,
+      "geometry_score": 100,
+      "resolution_score": 100,
+      "cost_score": 100,
+      "red_flags": [],
+      "recommended_changes": [],
+      "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+      "operator_compatibility_score": 100,
+      "stability_proxies": {}
+    },
+    "_llm_score": 100,
+    "_llm_score_rationale": "Accepted with perfect scores; fully implicit backward Euler is robust and stable for stiff, high-order PDEs, though only first-order accurate in time."
+  }
+]

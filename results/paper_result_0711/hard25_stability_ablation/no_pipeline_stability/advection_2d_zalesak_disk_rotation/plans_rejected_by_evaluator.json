@@ -1,0 +1,56 @@
+[
+  {
+    "plan_id": "plan_08_finite_volume_kurganov_tadmor_central_scheme",
+    "description": "Second-order central-upwind finite volume scheme by Kurganov and Tadmor on a 120x120 grid with explicit second-order Runge-Kutta time stepping. Non-oscillatory and robust for linear advection with complex initial data.",
+    "literature_reference": "Kurganov and Tadmor, 2000, 'New High-Resolution Central Schemes for Nonlinear Conservation Laws and Convection-Diffusion Equations'",
+    "spatial_discretization": {
+      "scheme": "finite volume central-upwind",
+      "Nx": 120,
+      "Ny": 120,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_type": "uniform Cartesian"
+      }
+    },
+    "time_stepping": {
+      "method": "RK2",
+      "dt": 0.003,
+      "Nt": null,
+      "t_final": 6.283185307179586,
+      "explicit_or_implicit": "explicit",
+      "order": 2,
+      "extra_parameters": {
+        "CFL": 0.45
+      }
+    },
+    "_llm_score": 82,
+    "_llm_score_rationale": "The Kurganov-Tadmor central-upwind scheme is second-order, less diffusive than upwind, and handles discontinuities reasonably well. Computational cost is moderate and implementation is standard."
+  },
+  {
+    "plan_id": "plan_06_semi_lagrangian_bicubic_interpolation",
+    "description": "Semi-Lagrangian method with bicubic interpolation on a 100x100 grid. Time stepping with fixed dt chosen to complete one rotation in 500 steps. Suitable for linear advection with smooth velocity field and complex initial shape.",
+    "literature_reference": "Staniforth and Côté, 1991, 'Semi-Lagrangian Integration Schemes for Atmospheric Models - A Review'",
+    "spatial_discretization": {
+      "scheme": "semi-Lagrangian bicubic interpolation",
+      "Nx": 100,
+      "Ny": 100,
+      "Nz": null,
+      "order": 4,
+      "extra_parameters": {
+        "interpolation": "bicubic"
+      }
+    },
+    "time_stepping": {
+      "method": "semi-Lagrangian",
+      "dt": 0.0125663706,
+      "Nt": 500,
+      "t_final": 6.283185307179586,
+      "explicit_or_implicit": "explicit",
+      "order": null,
+      "extra_parameters": {}
+    },
+    "_llm_score": 78,
+    "_llm_score_rationale": "Semi-Lagrangian with bicubic interpolation is efficient and handles large time steps, but bicubic interpolation can smear discontinuities, reducing accuracy for the slotted disk's sharp edges."
+  }
+]

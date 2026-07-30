@@ -1,0 +1,86 @@
+{
+  "records": [
+    {
+      "problem_id": "laplace_2d_lshape_reentrant_singularity",
+      "classification": "paired_metric_invalid",
+      "paired_runtime_included": false,
+      "source_dir": "corrected_results/ablation_study_hard25/coarse_to_fine_8_25/coarse_paired_2026-07-09_17-51-23/run_laplace_2d_lshape_reentrant_singularity"
+    },
+    {
+      "problem_id": "helmholtz_2d_annulus_high_frequency",
+      "classification": "paired_metric_invalid",
+      "paired_runtime_included": false,
+      "source_dir": "corrected_results/ablation_study_hard25/coarse_to_fine_8_25/coarse_paired_2026-07-09_17-51-23/run_helmholtz_2d_annulus_high_frequency"
+    },
+    {
+      "problem_id": "stefan_1d_one_phase_similarity",
+      "classification": "paired_metric_invalid",
+      "paired_runtime_included": false,
+      "source_dir": "corrected_results/ablation_study_hard25/coarse_to_fine_8_25/coarse_paired_2026-07-09_17-51-23/run_stefan_1d_one_phase_similarity"
+    },
+    {
+      "problem_id": "advection_2d_vortex_reversal",
+      "classification": "unpaired_branch_failure",
+      "paired_runtime_included": false,
+      "coarse_to_dense_successful_candidates": 2,
+      "direct_dense_successful_candidates": 0,
+      "direct_dense_branch_timeouts": 5
+    },
+    {
+      "problem_id": "biharmonic_2d_lshape_clamped_manufactured",
+      "classification": "unpaired_branch_failure",
+      "paired_runtime_included": false,
+      "coarse_to_dense_successful_candidates": 4,
+      "direct_dense_successful_candidates": 0,
+      "direct_dense_branch_timeouts": 5
+    },
+    {
+      "problem_id": "euler_1d_sod_shock_tube",
+      "classification": "unpaired_branch_failure",
+      "paired_runtime_included": false,
+      "coarse_to_dense_successful_candidates": 1,
+      "direct_dense_successful_candidates": 0,
+      "direct_dense_branch_timeouts": 5
+    },
+    {
+      "problem_id": "poisson_2d_unit_disk_smooth_manufactured",
+      "classification": "unpaired_branch_failure",
+      "paired_runtime_included": false,
+      "coarse_to_dense_successful_candidates": 0,
+      "direct_dense_successful_candidates": 5,
+      "coarse_to_dense_branch_timeouts": 5
+    },
+    {
+      "problem_id": "euler_2d_double_mach_reflection",
+      "classification": "unpaired_problem_failure",
+      "paired_runtime_included": false,
+      "coarse_to_dense_successful_candidates": 0,
+      "direct_dense_successful_candidates": 0,
+      "direct_dense_branch_timeouts": 5
+    },
+    {
+      "problem_id": "fisher_kpp_1d_stiff_front",
+      "classification": "unpaired_problem_failure",
+      "paired_runtime_included": false,
+      "coarse_to_dense_successful_candidates": 0,
+      "direct_dense_successful_candidates": 0,
+      "direct_dense_branch_timeouts": 5
+    },
+    {
+      "problem_id": "mhd_1d_brio_wu_shock_tube",
+      "classification": "unpaired_problem_failure",
+      "paired_runtime_included": false,
+      "coarse_to_dense_successful_candidates": 0,
+      "direct_dense_successful_candidates": 0,
+      "direct_dense_branch_timeouts": 5
+    },
+    {
+      "problem_id": "mhd_2d_orszag_tang_vortex",
+      "classification": "unpaired_problem_failure",
+      "paired_runtime_included": false,
+      "coarse_to_dense_successful_candidates": 0,
+      "direct_dense_successful_candidates": 0,
+      "direct_dense_branch_timeouts": 5
+    }
+  ]
+}

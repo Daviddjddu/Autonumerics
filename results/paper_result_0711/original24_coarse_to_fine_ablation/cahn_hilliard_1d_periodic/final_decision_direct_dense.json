@@ -1,0 +1,26 @@
+{
+  "best_plan_id": "FD_IMEX_RK4_128",
+  "reasoning": "All plans use appropriate spatial and temporal discretizations for the 1D Cahn-Hilliard equation with periodic BCs and do not violate stability or boundary condition requirements. Among them, FD_IMEX_RK4_128 achieves the lowest residual_l2 (1.58e-5) and relative_residual (0.0117), indicating much higher accuracy than the other plans, whose residuals are orders of magnitude larger. Its runtime (18.18s) is only moderately higher than the next best plan (FD_CN_100_implicit, 15.18s), but the accuracy gain is overwhelming. The spectral plans, despite higher spatial resolution, have extremely large residuals, suggesting implementation or stability issues. Therefore, FD_IMEX_RK4_128 is the best balance of accuracy and efficiency.",
+  "ranking": [
+    {
+      "plan_id": "FD_IMEX_RK4_128",
+      "rank": 1
+    },
+    {
+      "plan_id": "FD_CN_100_implicit",
+      "rank": 2
+    },
+    {
+      "plan_id": "FD_Spectral_64_CN",
+      "rank": 3
+    },
+    {
+      "plan_id": "FD_Spectral_128_IMEX_RK4",
+      "rank": 4
+    },
+    {
+      "plan_id": "FD_Spectral_256_IMEX_RK3",
+      "rank": 5
+    }
+  ]
+}

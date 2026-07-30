@@ -1,0 +1,53 @@
+plan_id,status,evaluator_verdict,evaluator_total_score,evaluator_stability_score,evaluator_geometry_score,evaluator_resolution_score,evaluator_cost_score,stability_score,stability_label,runtime_s,l2_error,residual_l2,relative_residual,num_attempts,restarts_used,error
+plan_fem_linear_lagrange_50x50,failed,accept,100.0,100,100,100,100,100.0,low_risk,,,,,,,"Solver failed after 5 attempts in Coarse_R2.
+Failure: Traceback (most recent call last):
+  File ""./paper_basis_0710/scripts/runner_single_prob.py"", line 1192, in run_generated_solver
+    result = env[""solve_pde""](solver_pde_spec, plan)
+  File ""<string>"", line 156, in solve_pde
+TypeError: 'int' object is not subscriptable
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File ""./paper_basis_0710/scripts/runner_single_prob.py"", line 1296, in run_with_critic
+    result = run_generated_solver(code, pde_spec, plan)
+  File ""./paper_basis_0710/scripts/runner_single_prob.py"", line 1194, in run_generated_solver
+    raise RuntimeError(f""Solver execution failed with runtime error: {e}"") from e
+RuntimeError: Solver execution failed with runtime error: 'int' object is not subscriptable
+"
+plan_fd_5pt_stencil_100x100,failed,accept,100.0,100,100,100,100,100.0,low_risk,,,,,,,"Solver failed after 5 attempts in Coarse_R2.
+Failure: Shape/Index Error: Solver execution failed with runtime error: too many indices for array: array is 0-dimensional, but 2 were indexed
+Hint: Rebuild coarse-grid array sizes and boundary indexing carefully."
+plan_fd_9pt_stencil_50x50,failed,accept,100.0,100,100,100,100,100.0,low_risk,,,,,,,"Solver failed after 5 attempts in Coarse_R2.
+Failure: Traceback (most recent call last):
+  File ""./paper_basis_0710/scripts/runner_single_prob.py"", line 1192, in run_generated_solver
+    result = env[""solve_pde""](solver_pde_spec, plan)
+  File ""<string>"", line 100, in solve_pde
+TypeError: 'int' object is not subscriptable
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File ""./paper_basis_0710/scripts/runner_single_prob.py"", line 1296, in run_with_critic
+    result = run_generated_solver(code, pde_spec, plan)
+  File ""./paper_basis_0710/scripts/runner_single_prob.py"", line 1194, in run_generated_solver
+    raise RuntimeError(f""Solver execution failed with runtime error: {e}"") from e
+RuntimeError: Solver execution failed with runtime error: 'int' object is not subscriptable
+"
+plan_fd_cell_centered_fvm_80x80,success,accept,100.0,100,100,100,100,100.0,low_risk,22.647644758224487,,5.134281766609374e-09,2.0039171087496674e-10,2,1,
+plan_spectral_chebyshev_64x64,failed,accept,100.0,100,100,100,100,100.0,low_risk,,,,,,,"Solver failed after 5 attempts in Coarse_R2.
+Failure: Traceback (most recent call last):
+  File ""./paper_basis_0710/scripts/runner_single_prob.py"", line 1192, in run_generated_solver
+    result = env[""solve_pde""](solver_pde_spec, plan)
+  File ""<string>"", line 142, in solve_pde
+TypeError: 'int' object is not subscriptable
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File ""./paper_basis_0710/scripts/runner_single_prob.py"", line 1296, in run_with_critic
+    result = run_generated_solver(code, pde_spec, plan)
+  File ""./paper_basis_0710/scripts/runner_single_prob.py"", line 1194, in run_generated_solver
+    raise RuntimeError(f""Solver execution failed with runtime error: {e}"") from e
+RuntimeError: Solver execution failed with runtime error: 'int' object is not subscriptable
+"

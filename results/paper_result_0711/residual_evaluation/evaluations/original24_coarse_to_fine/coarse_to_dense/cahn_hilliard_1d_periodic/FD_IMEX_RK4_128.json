@@ -1,0 +1,31 @@
+{
+  "absolute_residual_l2": 1.0930404791806986e-05,
+  "candidate_returned_residual_used": false,
+  "condition": "coarse_to_dense",
+  "current_solver_execution_seconds": 79.85483912500786,
+  "delta_t": 7.648750996458453e-08,
+  "expected_final_time": 0.1,
+  "experiment": "original24_coarse_to_fine",
+  "formula": "||sum_j T_j(u_h) - f||_L2 / (sum_j ||T_j(u_h)||_L2 + ||f||_L2 + eps)",
+  "new_metric_name": "independent_term_balanced_relative_residual",
+  "normalization_denominator": 0.10687448565957305,
+  "normalization_epsilon": 1e-12,
+  "observed_final_time": 0.1,
+  "observed_previous_time": 0.09999992351249004,
+  "old_solver_reported_relative_residual": 0.00018225591195510454,
+  "plan_id": "FD_IMEX_RK4_128",
+  "previous_solver_execution_seconds": 79.36082299999543,
+  "previous_time": 0.09999992351249004,
+  "problem_id": "cahn_hilliard_1d_periodic",
+  "source_code_path": "./results/paper_result_0711/original24_coarse_to_fine_ablation/cahn_hilliard_1d_periodic/code/plan_FD_IMEX_RK4_128/coarse_to_dense/code_coarse_to_dense_R1_final.py",
+  "source_code_sha256": "9dad1a28991f45bffa3a0d3ada027bf67f63374aaec6b4f20c6a48784362124c",
+  "spatial_derivative_method": "evaluator-owned centered second-order periodic differences",
+  "status": "success",
+  "temporal_derivative_method": "independent two-replay backward difference",
+  "term_balanced_relative_residual": 0.00010227328556811556,
+  "term_l2_norms": {
+    "eps2_u_xxxx": 0.00021006927050192,
+    "u3_minus_u_xx": 0.053221708356928056,
+    "u_t": 0.05344270803114307
+  }
+}

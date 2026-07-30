@@ -1,0 +1,74 @@
+[
+  {
+    "plan_id": "plan_01_fv_upwind_rusanov",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "Time-history storage may be expensive; consider saving only diagnostics/final state. The spatial discretization is compatible with transport/shock-capturing needs."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "plan_02_fv_godunov_hllc_tvd_muscl",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "Storing all time snapshots may be memory-heavy; prefer sparse snapshot storage."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "plan_03_fv_godunov_hll_tvd_weno5",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "Storing all time snapshots may be memory-heavy; prefer sparse snapshot storage. The spatial discretization is compatible with transport/shock-capturing needs."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "plan_04_fv_godunov_hllc_tvd_muscl_implicit_euler",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "The spatial discretization is compatible with transport/shock-capturing needs."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "plan_05_fv_upwind_rusanov_imex_ssprk",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "The spatial discretization is compatible with transport/shock-capturing needs."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "plan_08_fv_godunov_hll_tvd_weno3_ssprk",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "Storing all time snapshots may be memory-heavy; prefer sparse snapshot storage. The spatial discretization is compatible with transport/shock-capturing needs."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "plan_09_fv_godunov_hllc_tvd_muscl_ssprk_adaptive",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "The spatial discretization is compatible with transport/shock-capturing needs."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "plan_10_fv_godunov_hllc_tvd_muscl_ssprk_loworder",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "The spatial discretization is compatible with transport/shock-capturing needs."
+    ],
+    "issues": []
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "best_plan_id": "plan_fd_cn_50x50",
+  "reasoning": "All plans use appropriate discretizations and respect stability/accuracy principles for the 2D diffusion equation with periodic BCs. However, plan_fd_fe_100x100 yields catastrophic error (l2_error ~2.4e30), indicating a likely implementation or configuration error, so it is discarded. Plan_fd_imex_80x80 also has a very large l2_error (~3.04), much worse than other stable plans, so it is not competitive. Among the remaining plans, plan_fd_cn_50x50 achieves the lowest l2_error (0.000256) and max_error (3.5e-5), outperforming plan_fd_rk4_64x64 (l2_error 0.00159) and plan_fd_rk2_50x50 (l2_error 0.00260) by a significant margin. Its runtime (14.78s) is moderate and acceptable given the much higher accuracy. Crank-Nicolson is unconditionally stable and second-order accurate, making it well-suited for this problem. Therefore, plan_fd_cn_50x50 is the best choice.",
+  "ranking": [
+    {"plan_id": "plan_fd_cn_50x50", "rank": 1},
+    {"plan_id": "plan_fd_rk4_64x64", "rank": 2},
+    {"plan_id": "plan_fd_rk2_50x50", "rank": 3},
+    {"plan_id": "plan_fd_imex_80x80", "rank": 4},
+    {"plan_id": "plan_fd_fe_100x100", "rank": 5}
+  ]
+}

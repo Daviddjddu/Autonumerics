@@ -1,0 +1,24 @@
+[
+  {
+    "plan_id": "plan_02_fv_godunov_first_order",
+    "duplicate_of": "plan_01_fv_first_order_upwind",
+    "signature": [
+      "finite_volume",
+      1,
+      "explicit_euler",
+      "explicit",
+      1
+    ]
+  },
+  {
+    "plan_id": "plan_07_fv_hllc_rk3",
+    "duplicate_of": "plan_03_fv_tvd_muscl_rk3",
+    "signature": [
+      "finite_volume",
+      2,
+      "ssp_runge_kutta_3",
+      "explicit",
+      3
+    ]
+  }
+]

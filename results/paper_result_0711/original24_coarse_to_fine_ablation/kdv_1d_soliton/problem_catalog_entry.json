@@ -1,0 +1,33 @@
+{
+  "id": "kdv_1d_soliton",
+  "family": "kdv",
+  "dimension": 1,
+  "order": 3,
+  "time_dependent": true,
+  "linear": false,
+  "stiff": false,
+  "parameters": {
+    "c": 1.0,
+    "x0": 0.0
+  },
+  "domain": {
+    "x": [
+      -20.0,
+      20.0
+    ]
+  },
+  "t_span": [
+    0.0,
+    1.0
+  ],
+  "boundary_conditions": {
+    "type": "periodic"
+  },
+  "analytic_solution": {
+    "expression": "(c/2) * sech((sqrt(c)/2) * (x - c*t - x0))**2",
+    "space_variables": [
+      "x"
+    ]
+  },
+  "description": "Solve the 1D Korteweg–de Vries (KdV) equation\n    u_t + 6 u u_x + u_xxx = 0 on x∈[-20,20], t∈[0,1], with periodic BCs.\n    Use the one-soliton exact solution u(x,t)=(c/2)·sech^2((sqrt(c)/2)(x−c t−x0)).\n    Take c=1 and x0=0, so u(x,0)=(1/2)·sech^2((1/2)(x−x0))."
+}

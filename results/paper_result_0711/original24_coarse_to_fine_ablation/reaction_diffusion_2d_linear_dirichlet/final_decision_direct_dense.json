@@ -1,0 +1,26 @@
+{
+  "best_plan_id": "plan_fem_crank_nicolson_mediumres",
+  "reasoning": "All plans use stable implicit methods appropriate for the 2D reaction-diffusion equation with homogeneous Dirichlet BCs. The analytic solution is available, so L2 error is the primary accuracy metric. The FEM Crank-Nicolson plan (plan_fem_crank_nicolson_mediumres) achieves the lowest L2 error (0.06538), essentially matching the best finite difference backward Euler plan (plan_fd_backward_euler_lowres, L2 error 0.06538) and the spectral Chebyshev plan (0.06608). However, the FEM Crank-Nicolson plan is more accurate than the Crank-Nicolson FD (0.13992) and ADI (0.29427) plans, and is much faster (6.24s) than the spectral Chebyshev plan (81.03s) while being only moderately slower than the backward Euler FD (3.41s) but with higher temporal accuracy (second order vs first order). Thus, plan_fem_crank_nicolson_mediumres provides the best balance of accuracy and efficiency.",
+  "ranking": [
+    {
+      "plan_id": "plan_fem_crank_nicolson_mediumres",
+      "rank": 1
+    },
+    {
+      "plan_id": "plan_fd_backward_euler_lowres",
+      "rank": 2
+    },
+    {
+      "plan_id": "plan_spectral_chebyshev_crank_nicolson",
+      "rank": 3
+    },
+    {
+      "plan_id": "plan_fd_crank_nicolson_mediumres",
+      "rank": 4
+    },
+    {
+      "plan_id": "plan_fd_adi_highres",
+      "rank": 5
+    }
+  ]
+}

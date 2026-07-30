@@ -1,0 +1,115 @@
+{
+  "problem_id": "conservation_law_1d_nonconvex_flux",
+  "condition_name": "no_pipeline_stability",
+  "include_planner_stability": false,
+  "include_selector_stability": false,
+  "shared_pde_spec": true,
+  "shared_planner_output": true,
+  "shared_formulation_runtime_s": 2.4268958568573,
+  "use_coarse_grid": true,
+  "evaluation_mode": "full",
+  "method_candidates": [
+    "finite_volume_upwind",
+    "finite_volume_godunov_tvd",
+    "explicit_ssprk"
+  ],
+  "num_raw_generated_plans": 10,
+  "num_generated_plans": 9,
+  "num_low_risk_generated_plans": 6,
+  "num_evaluator_accept": 6,
+  "num_evaluator_accept_with_modification": 2,
+  "num_evaluator_reject": 1,
+  "mean_plan_evaluator_score": 94.17777777777778,
+  "num_selected_plans": 5,
+  "num_selected_plans_for_stability": 5,
+  "num_successful_candidate_plans": 5,
+  "num_first_try_stable_candidates": 5,
+  "num_restart_recovered_candidates": 0,
+  "stability_rate": 1.0,
+  "execution_stability_rate": 1.0,
+  "first_try_stability_rate": 1.0,
+  "restart_penalized_stability_rate": 1.0,
+  "selected_5_stability_rate": 1.0,
+  "execution_stability_breakdown": [
+    {
+      "execution_stability_label": "stable",
+      "execution_stability_score": 1.0,
+      "first_try_stable": true,
+      "needed_restart": false,
+      "attempt_budget": 6,
+      "estimated_attempts_used": 1
+    },
+    {
+      "execution_stability_label": "stable",
+      "execution_stability_score": 1.0,
+      "first_try_stable": true,
+      "needed_restart": false,
+      "attempt_budget": 6,
+      "estimated_attempts_used": 1
+    },
+    {
+      "execution_stability_label": "stable",
+      "execution_stability_score": 1.0,
+      "first_try_stable": true,
+      "needed_restart": false,
+      "attempt_budget": 6,
+      "estimated_attempts_used": 1
+    },
+    {
+      "execution_stability_label": "stable",
+      "execution_stability_score": 1.0,
+      "first_try_stable": true,
+      "needed_restart": false,
+      "attempt_budget": 6,
+      "estimated_attempts_used": 1
+    },
+    {
+      "execution_stability_label": "stable",
+      "execution_stability_score": 1.0,
+      "first_try_stable": true,
+      "needed_restart": false,
+      "attempt_budget": 6,
+      "estimated_attempts_used": 1
+    }
+  ],
+  "num_dense_evaluations": 5,
+  "num_coarse_rejected": 0,
+  "dense_eval_avoidance_rate": 0.0,
+  "coarse_to_dense_success_rate": 1.0,
+  "mean_total_coarse_attempts": 2.2,
+  "mean_total_dense_attempts": 1.0,
+  "mean_generated_plan_stability": 84.0,
+  "mean_selected_plan_stability": 90.0,
+  "low_risk_generated_plan_rate": 0.6666666666666666,
+  "top_ranked_plan_stability": {
+    "plan_id": "plan_4_fvm_weno5_runge_kutta3",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "The spatial discretization is compatible with transport/shock-capturing needs."
+    ],
+    "issues": []
+  },
+  "best_plan_id": "plan_3_fvm_muscl_runge_kutta2",
+  "best_metrics": {
+    "runtime_s": 29.951929092407227,
+    "l2_error": null,
+    "max_error": null,
+    "residual_l2": 0.17904833027451286,
+    "relative_residual": 0.219090929380805,
+    "num_attempts": 1,
+    "dense_attempt_budget": 6,
+    "dense_attempts_per_round": 3,
+    "max_restart_rounds": 2,
+    "dense_retries": 2,
+    "restarts_used": 0,
+    "restart_round": 1,
+    "used_coarse_grid": true,
+    "evaluation_mode": "full",
+    "evaluation_level": "dense",
+    "analytic_skipped": true,
+    "residual_note": "computed from residual array"
+  },
+  "total_problem_runtime_s": 240.58102011680603,
+  "out_dir": "corrected_results/ablation_study_hard25/stability/ablation_2026-07-09_23-20-50/no_pipeline_stability/run_conservation_law_1d_nonconvex_flux_2026-07-10_02-37-48"
+}

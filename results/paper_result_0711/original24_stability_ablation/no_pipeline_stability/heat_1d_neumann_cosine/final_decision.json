@@ -1,0 +1,26 @@
+{
+  "best_plan_id": "plan_02_fdm_crank_nicolson",
+  "reasoning": "All plans except plan_09_fdm_adaptive_bdf provide analytic error metrics (l2_error). Among these, plan_02_fdm_crank_nicolson achieves the lowest l2_error (1.58e-5), outperforming plan_04_fem_quadratic (6.49e-5), plan_05_spectral_chebyshev (1.95e-4), and plan_06_spectral_fourier (7.07e-3). Its runtime (16.60s) is only modestly higher than the fastest plan with analytic error (plan_04_fem_quadratic at 15.90s), but the accuracy gain is significant. Plan_09_fdm_adaptive_bdf only reports residuals, which are much larger than the l2_errors of the other plans, so it is not competitive. Therefore, plan_02_fdm_crank_nicolson offers the best balance of accuracy and efficiency.",
+  "ranking": [
+    {
+      "plan_id": "plan_02_fdm_crank_nicolson",
+      "rank": 1
+    },
+    {
+      "plan_id": "plan_04_fem_quadratic",
+      "rank": 2
+    },
+    {
+      "plan_id": "plan_05_spectral_chebyshev",
+      "rank": 3
+    },
+    {
+      "plan_id": "plan_06_spectral_fourier",
+      "rank": 4
+    },
+    {
+      "plan_id": "plan_09_fdm_adaptive_bdf",
+      "rank": 5
+    }
+  ]
+}

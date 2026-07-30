@@ -1,0 +1,43 @@
+{
+  "plan_id": "plan_fd_adi_highres",
+  "description": "High-resolution finite difference with Alternating Direction Implicit (ADI) method for efficient implicit time stepping.",
+  "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+  "spatial_discretization": {
+    "scheme": "finite_difference",
+    "Nx": 100,
+    "Ny": 100,
+    "Nz": null,
+    "order": 2,
+    "extra_parameters": {
+      "grid_type": "uniform",
+      "boundary_conditions": "homogeneous_dirichlet"
+    }
+  },
+  "time_stepping": {
+    "method": "adi",
+    "dt": 0.005,
+    "Nt": 20,
+    "t_final": 0.1,
+    "explicit_or_implicit": "implicit",
+    "order": 2,
+    "extra_parameters": {
+      "adi_variant": "Peaceman-Rachford"
+    }
+  },
+  "_plan_evaluation": {
+    "plan_id": "plan_fd_adi_highres",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "ADI is a reasonable multidimensional diffusion strategy.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  "_llm_score": 100,
+  "_llm_score_rationale": "ADI is highly efficient and stable for multidimensional diffusion, and the high spatial resolution ensures excellent accuracy. Well-suited for this PDE."
+}

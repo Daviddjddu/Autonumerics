@@ -1,0 +1,415 @@
+[
+  {
+    "plan_id": "plan_fd_cn_implicit",
+    "plan": {
+      "plan_id": "plan_fd_cn_implicit",
+      "description": "Medium-resolution 4th-order finite difference spatial discretization with implicit Crank-Nicolson time stepping to handle dispersive term implicitly for stability.",
+      "literature_reference": "Strikwerda (2004), Crank-Nicolson for parabolic and dispersive PDEs.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 256,
+        "Ny": null,
+        "Nz": null,
+        "order": 4,
+        "extra_parameters": {
+          "derivative_approximations": "4th-order central differences",
+          "boundary_conditions": "periodic"
+        }
+      },
+      "time_stepping": {
+        "method": "Crank-Nicolson",
+        "dt": 0.01,
+        "Nt": 100,
+        "t_final": 1.0,
+        "explicit_or_implicit": "implicit",
+        "order": 2,
+        "extra_parameters": {
+          "nonlinear_solver": "Newton iteration for nonlinear term",
+          "output_dt": 0.01
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_cn_implicit",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Crank-Nicolson implicit time stepping with 4th-order FD provides robust stability for the dispersive KdV equation, with good accuracy and efficiency. Fully accepted."
+    },
+    "metrics": {
+      "runtime_s": 25.428948163986206,
+      "l2_error": 6.196216696024173,
+      "max_error": 1.7981727885520413,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 2,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "analytic_error_note": null,
+      "explicit_l2_required": true,
+      "quality_metric_valid": true,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/original24_kdv_shallow_ablation_rerun_2026-07-11/ablation_2026-07-11_18-14-07/baseline/run_kdv_1d_soliton_2026-07-11_18-15-11/code/plan_plan_fd_cn_implicit/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 2,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 25.637637853622437
+  },
+  {
+    "plan_id": "plan_fd_imex_rk_medium",
+    "plan": {
+      "plan_id": "plan_fd_imex_rk_medium",
+      "description": "Medium-resolution 4th-order finite difference spatial discretization with IMEX RK scheme: implicit treatment of linear dispersive term u_xxx and explicit RK4 for nonlinear advection.",
+      "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 256,
+        "Ny": null,
+        "Nz": null,
+        "order": 4,
+        "extra_parameters": {
+          "derivative_approximations": "4th-order central differences",
+          "boundary_conditions": "periodic"
+        }
+      },
+      "time_stepping": {
+        "method": "IMEX RK4",
+        "dt": 0.005,
+        "Nt": 200,
+        "t_final": 1.0,
+        "explicit_or_implicit": "semi-implicit",
+        "order": 4,
+        "extra_parameters": {
+          "implicit_part": "linear dispersive term u_xxx",
+          "explicit_part": "nonlinear advection 6*u*u_x",
+          "output_dt": 0.005
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_imex_rk_medium",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "IMEX RK4 with implicit treatment of the linear dispersive term and explicit nonlinear advection is highly suitable for KdV, balancing stability, accuracy, and efficiency. Fully accepted."
+    },
+    "metrics": {
+      "runtime_s": 25.03661584854126,
+      "l2_error": 5.063961056153116,
+      "max_error": 1.0071024162430788,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "analytic_error_note": null,
+      "explicit_l2_required": true,
+      "quality_metric_valid": true,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/original24_kdv_shallow_ablation_rerun_2026-07-11/ablation_2026-07-11_18-14-07/baseline/run_kdv_1d_soliton_2026-07-11_18-15-11/code/plan_plan_fd_imex_rk_medium/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 25.243217945098877
+  },
+  {
+    "plan_id": "plan_fd_spectral_imex",
+    "plan": {
+      "plan_id": "plan_fd_spectral_imex",
+      "description": "Fourier spectral spatial discretization with IMEX time stepping: implicit linear dispersive term and explicit nonlinear term.",
+      "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+      "spatial_discretization": {
+        "scheme": "spectral",
+        "Nx": 256,
+        "Ny": null,
+        "Nz": null,
+        "order": null,
+        "extra_parameters": {
+          "basis": "Fourier",
+          "boundary_conditions": "periodic"
+        }
+      },
+      "time_stepping": {
+        "method": "IMEX RK3",
+        "dt": 0.005,
+        "Nt": 200,
+        "t_final": 1.0,
+        "explicit_or_implicit": "semi-implicit",
+        "order": 3,
+        "extra_parameters": {
+          "implicit_part": "linear dispersive term",
+          "explicit_part": "nonlinear advection",
+          "output_dt": 0.005
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_spectral_imex",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "Periodic boundary conditions are compatible with spectral discretization.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Spectral IMEX with implicit dispersive term and explicit nonlinear term is ideal for KdV with periodic BCs, offering excellent stability, accuracy, and efficiency. Fully accepted."
+    },
+    "metrics": {
+      "runtime_s": 19.732102155685425,
+      "l2_error": 5.455900651051947,
+      "max_error": 2.4517938485995656,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "analytic_error_note": null,
+      "explicit_l2_required": true,
+      "quality_metric_valid": true,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/original24_kdv_shallow_ablation_rerun_2026-07-11/ablation_2026-07-11_18-14-07/baseline/run_kdv_1d_soliton_2026-07-11_18-15-11/code/plan_plan_fd_spectral_imex/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 19.92377996444702
+  },
+  {
+    "plan_id": "plan_fd_fem_crank_nicolson",
+    "plan": {
+      "plan_id": "plan_fd_fem_crank_nicolson",
+      "description": "Medium-resolution finite element spatial discretization (continuous Galerkin, piecewise linear) with Crank-Nicolson implicit time stepping for stability and accuracy.",
+      "literature_reference": "Brenner & Scott (2008), FEM for dispersive PDEs.",
+      "spatial_discretization": {
+        "scheme": "fem",
+        "Nx": 256,
+        "Ny": null,
+        "Nz": null,
+        "order": 1,
+        "extra_parameters": {
+          "element_type": "continuous Galerkin, linear elements",
+          "boundary_conditions": "periodic"
+        }
+      },
+      "time_stepping": {
+        "method": "Crank-Nicolson",
+        "dt": 0.01,
+        "Nt": 100,
+        "t_final": 1.0,
+        "explicit_or_implicit": "implicit",
+        "order": 2,
+        "extra_parameters": {
+          "nonlinear_solver": "Newton iteration",
+          "output_dt": 0.01
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_fem_crank_nicolson",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 95,
+      "_llm_score_rationale": "FEM with Crank-Nicolson is robust and accurate for dispersive PDEs, though linear elements may limit spatial accuracy compared to spectral or high-order FD. Fully accepted."
+    },
+    "metrics": {
+      "runtime_s": 19.860610723495483,
+      "l2_error": 4.847719092745298,
+      "max_error": 1.0020285075817699,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "analytic_error_note": null,
+      "explicit_l2_required": true,
+      "quality_metric_valid": true,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/original24_kdv_shallow_ablation_rerun_2026-07-11/ablation_2026-07-11_18-14-07/baseline/run_kdv_1d_soliton_2026-07-11_18-15-11/code/plan_plan_fd_fem_crank_nicolson/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 20.062825918197632
+  },
+  {
+    "plan_id": "plan_fd_fem_imex_rk",
+    "plan": {
+      "plan_id": "plan_fd_fem_imex_rk",
+      "description": "Finite element spatial discretization with IMEX Runge-Kutta time stepping: implicit linear dispersive term and explicit nonlinear term for efficiency and stability.",
+      "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+      "spatial_discretization": {
+        "scheme": "fem",
+        "Nx": 128,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "element_type": "continuous Galerkin, quadratic elements",
+          "boundary_conditions": "periodic"
+        }
+      },
+      "time_stepping": {
+        "method": "IMEX RK4",
+        "dt": 0.005,
+        "Nt": 200,
+        "t_final": 1.0,
+        "explicit_or_implicit": "semi-implicit",
+        "order": 4,
+        "extra_parameters": {
+          "implicit_part": "linear dispersive term",
+          "explicit_part": "nonlinear advection",
+          "output_dt": 0.005
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_fem_imex_rk",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 95,
+      "_llm_score_rationale": "FEM with IMEX RK4 is well-suited for KdV, combining stability and efficiency, with quadratic elements improving spatial accuracy. Fully accepted."
+    },
+    "metrics": {
+      "runtime_s": 15.867116928100586,
+      "l2_error": 5.017419070744006,
+      "max_error": 0.9964336855142774,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "analytic_error_note": null,
+      "explicit_l2_required": true,
+      "quality_metric_valid": true,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/original24_kdv_shallow_ablation_rerun_2026-07-11/ablation_2026-07-11_18-14-07/baseline/run_kdv_1d_soliton_2026-07-11_18-15-11/code/plan_plan_fd_fem_imex_rk/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 16.066589832305908
+  }
+]

@@ -1,0 +1,324 @@
+{
+  "evaluator_mode_version": "agent_blind_evaluator_v2",
+  "experiment_label": "original24_main_agent_batch_gpt41_v2_20260713",
+  "mode": "agent_blind_evaluator",
+  "model": "gpt-4.1",
+  "prompt_sha256": "918d0d891a98865f8381822ce95d89cfb869bac9a41aaa5059882e22308cbc09",
+  "seed": 20260713,
+  "task_count": 24,
+  "tasks": [
+    {
+      "alias_to_original_candidate_id": {
+        "candidate_A": "plan_02_fv_godunov_tvd_runge_kutta",
+        "candidate_B": "plan_10_fv_high_order_tvd_runge_kutta",
+        "candidate_C": "plan_05_fv_weno5_explicit_ssprk",
+        "candidate_D": "plan_06_fd_central_implicit_crank_nicolson",
+        "candidate_E": "plan_09_spectral_fourier_imex_euler"
+      },
+      "candidate_pool_scope": "main",
+      "custom_id": "main__advection_2d_periodic_sin",
+      "input_manifest_hash": "b92c8729d91bc52ac15a63897c01e5bbc4b77698cd9df70ae9d86ffd005c8829",
+      "problem_id": "advection_2d_periodic_sin"
+    },
+    {
+      "alias_to_original_candidate_id": {
+        "candidate_A": "plan_fd_backward_diffusion_explicit_reaction",
+        "candidate_B": "plan_fd_imex_euler",
+        "candidate_C": "plan_fd_imex_rk3",
+        "candidate_D": "plan_fd_cn_implicit",
+        "candidate_E": "plan_fd_semi_implicit_rk2"
+      },
+      "candidate_pool_scope": "main",
+      "custom_id": "main__allen_cahn_1d_stationary_tanh",
+      "input_manifest_hash": "3af65ac0c7acc16bde9e4e8bcf163f1aa63378854b755a3729d6df14ca601fc3",
+      "problem_id": "allen_cahn_1d_stationary_tanh"
+    },
+    {
+      "alias_to_original_candidate_id": {
+        "candidate_A": "plan_05_spectral_chebyshev_collocation",
+        "candidate_B": "plan_03_fd_finite_difference_13pt_stencil",
+        "candidate_C": "plan_02_fem_nonconforming_morley",
+        "candidate_D": "plan_04_fd_finite_difference_9pt_stencil_coarse",
+        "candidate_E": "plan_01_fem_conforming_biharmonic"
+      },
+      "candidate_pool_scope": "main",
+      "custom_id": "main__biharmonic_2d_dirichlet_sin_sin",
+      "input_manifest_hash": "58703b7482d2467347432b17013b344c77975157767669877b524ef8c1a3a35c",
+      "problem_id": "biharmonic_2d_dirichlet_sin_sin"
+    },
+    {
+      "alias_to_original_candidate_id": {
+        "candidate_A": "plan_07_fd_implicit_euler_200",
+        "candidate_B": "plan_05_fem_crank_nicolson_50",
+        "candidate_C": "plan_09_fem_imex_rk2_80",
+        "candidate_D": "plan_01_fd_cn_100",
+        "candidate_E": "plan_03_fv_godunov_tvd_rk2_150"
+      },
+      "candidate_pool_scope": "main",
+      "custom_id": "main__burgers_1d_viscous_periodic",
+      "input_manifest_hash": "f20924f5918c8e33222c7f3f26bf0f8546d765c4fd9ec1efb368bf4b33c08600",
+      "problem_id": "burgers_1d_viscous_periodic"
+    },
+    {
+      "alias_to_original_candidate_id": {
+        "candidate_A": "plan_06_spectral_fourier_imex",
+        "candidate_B": "plan_01_fv_upwind_explicit",
+        "candidate_C": "plan_03_fv_lax_friedrichs_explicit",
+        "candidate_D": "plan_02_fv_godunov_tvd_explicit",
+        "candidate_E": "plan_04_fem_cg_implicit_midpoint"
+      },
+      "candidate_pool_scope": "main",
+      "custom_id": "main__burgers_inviscid_1d_periodic_implicit",
+      "input_manifest_hash": "9f6b9335422e813241a581d6ab35d2e5e94bca435c286cc3d23f0dc5b6e42cf2",
+      "problem_id": "burgers_inviscid_1d_periodic_implicit"
+    },
+    {
+      "alias_to_original_candidate_id": {
+        "candidate_A": "plan_fd_semi_implicit_128",
+        "candidate_B": "plan_fd_cn_100",
+        "candidate_C": "plan_fd_implicit_euler_200",
+        "candidate_D": "plan_fd_spectral_64",
+        "candidate_E": "plan_fd_adaptive_imex_128"
+      },
+      "candidate_pool_scope": "main",
+      "custom_id": "main__cahn_hilliard_1d_periodic",
+      "input_manifest_hash": "1de042539f996a09e9b7ae9c4b960589944c6a624f3a800e24ba9fad450edb1f",
+      "problem_id": "cahn_hilliard_1d_periodic"
+    },
+    {
+      "alias_to_original_candidate_id": {
+        "candidate_A": "plan_fd_implicit_backward_euler",
+        "candidate_B": "plan_fd_crank_nicolson",
+        "candidate_C": "plan_adi_method",
+        "candidate_D": "plan_spectral_fourier_imex",
+        "candidate_E": "plan_fem_crank_nicolson"
+      },
+      "candidate_pool_scope": "main",
+      "custom_id": "main__convection_diffusion_2d_periodic_mode",
+      "input_manifest_hash": "e8fc882d73fb68fec7d962b03160a524ec8f2cb166af45a8db67795f1a0cef68",
+      "problem_id": "convection_diffusion_2d_periodic_mode"
+    },
+    {
+      "alias_to_original_candidate_id": {
+        "candidate_A": "plan_fd_rk4_256",
+        "candidate_B": "plan_fd_crank_nicolson_64",
+        "candidate_C": "plan_fd_rk2_128",
+        "candidate_D": "plan_fd_lax_wendroff_256",
+        "candidate_E": "plan_fd_rk3_512"
+      },
+      "candidate_pool_scope": "main",
+      "custom_id": "main__euler_1d_linear_acoustics",
+      "input_manifest_hash": "9ab776435ff9dc75b86a61202b079461073f18523914db159eb0a51613cb2266",
+      "problem_id": "euler_1d_linear_acoustics"
+    },
+    {
+      "alias_to_original_candidate_id": {
+        "candidate_A": "plan_fd_cn_50x50",
+        "candidate_B": "plan_fem_crank_nicolson_80x80",
+        "candidate_C": "plan_fd_backward_euler_100x100",
+        "candidate_D": "plan_fd_semi_implicit_60x60",
+        "candidate_E": "plan_fd_explicit_rk4_80x80"
+      },
+      "candidate_pool_scope": "main",
+      "custom_id": "main__fokker_planck_2d_ou_gaussian",
+      "input_manifest_hash": "46dff584a1f54d3ca08e66288648a2434cb649e72b7c75b288bae7edf5ad6919",
+      "problem_id": "fokker_planck_2d_ou_gaussian"
+    },
+    {
+      "alias_to_original_candidate_id": {
+        "candidate_A": "plan_adi_100x100",
+        "candidate_B": "plan_spectral_fourier_64x64",
+        "candidate_C": "plan_fd_implicit_euler_80x80",
+        "candidate_D": "plan_fd_cn_100x100",
+        "candidate_E": "plan_fem_crank_nicolson_50x50"
+      },
+      "candidate_pool_scope": "main",
+      "custom_id": "main__gray_scott_2d_periodic",
+      "input_manifest_hash": "90a8f5930a41d54d8f6277840156be2a927fd0bd64ec59c58dc19396b92c72ee",
+      "problem_id": "gray_scott_2d_periodic"
+    },
+    {
+      "alias_to_original_candidate_id": {
+        "candidate_A": "plan_spectral_fourier_highres",
+        "candidate_B": "plan_fd_crank_nicolson_mediumres",
+        "candidate_C": "plan_fem_quadratic_highres",
+        "candidate_D": "plan_imex_spectral_mediumres",
+        "candidate_E": "plan_spectral_chebyshev_mediumres"
+      },
+      "candidate_pool_scope": "main",
+      "custom_id": "main__heat_1d_neumann_cosine",
+      "input_manifest_hash": "2653eff6c69ff21a4fe4d5475230a45ecfac5a0883015f98747998dea36e0a93",
+      "problem_id": "heat_1d_neumann_cosine"
+    },
+    {
+      "alias_to_original_candidate_id": {
+        "candidate_A": "plan_fd_adi_highres",
+        "candidate_B": "plan_finite_volume_crank_nicolson_highres",
+        "candidate_C": "plan_fd_crank_nicolson_mediumres",
+        "candidate_D": "plan_fd_imex_semi_implicit_mediumres",
+        "candidate_E": "plan_fem_crank_nicolson_highres"
+      },
+      "candidate_pool_scope": "main",
+      "custom_id": "main__heat_2d_dirichlet_sin_sin",
+      "input_manifest_hash": "1c410fa02bca69131086c7790ba382819205588344b3e3c66119b823e45bbfb8",
+      "problem_id": "heat_2d_dirichlet_sin_sin"
+    },
+    {
+      "alias_to_original_candidate_id": {
+        "candidate_A": "plan_fem_higher_order_quadrilateral_32x32",
+        "candidate_B": "plan_fem_quadratic_triangles_50x50",
+        "candidate_C": "plan_fem_linear_triangles_100x100",
+        "candidate_D": "plan_fd_4th_order_uniform_50x50",
+        "candidate_E": "plan_fd_2nd_order_uniform_50x50"
+      },
+      "candidate_pool_scope": "main",
+      "custom_id": "main__helmholtz_2d_dirichlet_sin_sin",
+      "input_manifest_hash": "db49ea0b833c304747dbb160a2da453d9eaaf627cdece931203f7c64839acebf",
+      "problem_id": "helmholtz_2d_dirichlet_sin_sin"
+    },
+    {
+      "alias_to_original_candidate_id": {
+        "candidate_A": "plan_fd_loworder_5d",
+        "candidate_B": "plan_fem_quadratic_5d",
+        "candidate_C": "plan_fd_spectral_5d",
+        "candidate_D": "plan_fd_highorder_5d",
+        "candidate_E": "plan_fem_linear_5d"
+      },
+      "candidate_pool_scope": "main",
+      "custom_id": "main__helmholtz_5d_dirichlet_prod_sin",
+      "input_manifest_hash": "15749a5739903fc271f7629c0c8f1fdf58d326687e554ddd2c3ea7697272bfa4",
+      "problem_id": "helmholtz_5d_dirichlet_prod_sin"
+    },
+    {
+      "alias_to_original_candidate_id": {
+        "candidate_A": "plan_fd_rk4_medium",
+        "candidate_B": "plan_spectral_imex_cn",
+        "candidate_C": "plan_fd_imex_sdirk_medium",
+        "candidate_D": "plan_fd_imex_cn_lowres",
+        "candidate_E": "plan_fd_rk3_highres"
+      },
+      "candidate_pool_scope": "main",
+      "custom_id": "main__kdv_1d_soliton",
+      "input_manifest_hash": "173ca45cb80909f6230823f32ac592f94180f96079b34123cd40cad9e1a1694f",
+      "problem_id": "kdv_1d_soliton"
+    },
+    {
+      "alias_to_original_candidate_id": {
+        "candidate_A": "plan_fem_linear_tri_50x50",
+        "candidate_B": "plan_fd_loworder_50x50",
+        "candidate_C": "plan_fd_highorder_100x100",
+        "candidate_D": "plan_fem_quadratic_quad_40x40",
+        "candidate_E": "plan_fem_mixed_order_tri_60x60"
+      },
+      "candidate_pool_scope": "main",
+      "custom_id": "main__laplace_2d_dirichlet_harmonic",
+      "input_manifest_hash": "6a6bf155c06866189de98bb70dd6a84f17f9724c21b03b919222f84245be93b5",
+      "problem_id": "laplace_2d_dirichlet_harmonic"
+    },
+    {
+      "alias_to_original_candidate_id": {
+        "candidate_A": "plan_07_fd_spectral_element_rk4",
+        "candidate_B": "plan_01_fd_rk4_spectral_spatial",
+        "candidate_C": "plan_09_fd_upwind_rk3_low_res",
+        "candidate_D": "plan_04_fd_central_diff_imex_euler",
+        "candidate_E": "plan_10_fd_central_diff_rk2_medium_res"
+      },
+      "candidate_pool_scope": "main",
+      "custom_id": "main__maxwell_3d_plane_wave_periodic",
+      "input_manifest_hash": "39f4c917558034738282c9c8a380a5c165a894f585739427e4f5f12ae50f2748",
+      "problem_id": "maxwell_3d_plane_wave_periodic"
+    },
+    {
+      "alias_to_original_candidate_id": {
+        "candidate_A": "plan_fem_stabilized_128",
+        "candidate_B": "plan_fem_taylor_ho_64",
+        "candidate_C": "plan_fd_adi_128",
+        "candidate_D": "plan_fd_cn_128",
+        "candidate_E": "plan_spectral_fourier_256"
+      },
+      "candidate_pool_scope": "main",
+      "custom_id": "main__navier_stokes_2d_taylor_green",
+      "input_manifest_hash": "91aeded1bb32faf04b56caefdd57f90add31f1eb6fa4f167efd702e2c6d7070d",
+      "problem_id": "navier_stokes_2d_taylor_green"
+    },
+    {
+      "alias_to_original_candidate_id": {
+        "candidate_A": "finite_volume_cell_centered_50x50",
+        "candidate_B": "fd_2nd_order_uniform_50x50",
+        "candidate_C": "spectral_chebyshev_32x32",
+        "candidate_D": "fem_linear_triangular_mesh_10000_elements",
+        "candidate_E": "fd_4th_order_uniform_50x50"
+      },
+      "candidate_pool_scope": "main",
+      "custom_id": "main__poisson_2d_dirichlet_sin_sin",
+      "input_manifest_hash": "b7bcbe1e9dda175af4fa0af98cda14cbeac9a72b7d48e939da1f4d9ee709a16e",
+      "problem_id": "poisson_2d_dirichlet_sin_sin"
+    },
+    {
+      "alias_to_original_candidate_id": {
+        "candidate_A": "plan_finite_volume_roe_implicit",
+        "candidate_B": "plan_spectral_chebyshev_crank_nicolson",
+        "candidate_C": "plan_fem_crank_nicolson_mediumres",
+        "candidate_D": "plan_fd_crank_nicolson_mediumres",
+        "candidate_E": "plan_fd_adi_highres"
+      },
+      "candidate_pool_scope": "main",
+      "custom_id": "main__reaction_diffusion_2d_linear_dirichlet",
+      "input_manifest_hash": "b347a85b36b284ada51c08d66048ac54ef09967194f32e9a0a6bb5f51e7372bf",
+      "problem_id": "reaction_diffusion_2d_linear_dirichlet"
+    },
+    {
+      "alias_to_original_candidate_id": {
+        "candidate_A": "plan_01_fourier_spectral_crank_nicolson",
+        "candidate_B": "plan_05_finite_element_crank_nicolson",
+        "candidate_C": "plan_03_finite_difference_crank_nicolson",
+        "candidate_D": "plan_02_fourier_pseudospectral_runge_kutta4",
+        "candidate_E": "plan_07_fourier_pseudospectral_split_step_fourier"
+      },
+      "candidate_pool_scope": "main",
+      "custom_id": "main__schrodinger_1d_free_periodic_mode",
+      "input_manifest_hash": "c89386596e7e03180f8b6b800b8decefba6d43c90f311cea1d7838db73fad894",
+      "problem_id": "schrodinger_1d_free_periodic_mode"
+    },
+    {
+      "alias_to_original_candidate_id": {
+        "candidate_A": "plan_fd_imex_64",
+        "candidate_B": "plan_fd_cn_256",
+        "candidate_C": "plan_spectral_rk4_64",
+        "candidate_D": "plan_fd_rk4_128",
+        "candidate_E": "plan_spectral_cn_128"
+      },
+      "candidate_pool_scope": "main",
+      "custom_id": "main__shallow_water_1d_linearized",
+      "input_manifest_hash": "ee16c34577acafa95b6145f9219bcc7209ca75a9e294cbac0539cd61a19b201c",
+      "problem_id": "shallow_water_1d_linearized"
+    },
+    {
+      "alias_to_original_candidate_id": {
+        "candidate_A": "plan_fd_imex_80x80",
+        "candidate_B": "plan_fd_be_100x100",
+        "candidate_C": "plan_fd_rk4_64x64",
+        "candidate_D": "plan_fd_cn_50x50",
+        "candidate_E": "plan_fd_semiimplicit_100x100"
+      },
+      "candidate_pool_scope": "main",
+      "custom_id": "main__vorticity_2d_diffusion_mode",
+      "input_manifest_hash": "ef60f740ab683a0d344c529e7785cce57063ccfae2c25e4ca2c2a3fff1bc81a8",
+      "problem_id": "vorticity_2d_diffusion_mode"
+    },
+    {
+      "alias_to_original_candidate_id": {
+        "candidate_A": "plan_fd_2ndorder_leapfrog",
+        "candidate_B": "plan_fd_4thorder_runge_kutta",
+        "candidate_C": "plan_spectral_chebyshev_runge_kutta",
+        "candidate_D": "plan_fem_quadratic_implicit_midpoint",
+        "candidate_E": "plan_fem_linear_crank_nicolson"
+      },
+      "candidate_pool_scope": "main",
+      "custom_id": "main__wave_1d_dirichlet_sine",
+      "input_manifest_hash": "2122035c23ba888cd03457c8017d00e2bc62d90a1c4785bcb4cc727c016bbe55",
+      "problem_id": "wave_1d_dirichlet_sine"
+    }
+  ],
+  "temperature": 0.0
+}

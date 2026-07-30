@@ -1,0 +1,52 @@
+[
+  {
+    "plan_id": "plan_01_fourier_spectral_crank_nicolson",
+    "score": 100,
+    "rationale": "Fourier spectral with Crank-Nicolson is a gold-standard for linear Schrödinger with periodic BCs: unconditionally stable, spectrally accurate in space, and efficient for this problem."
+  },
+  {
+    "plan_id": "plan_02_fourier_pseudospectral_runge_kutta4",
+    "score": 100,
+    "rationale": "Fourier pseudospectral with RK4 is highly accurate for smooth periodic solutions; the small dt ensures stability and accuracy, though at higher computational cost."
+  },
+  {
+    "plan_id": "plan_03_finite_difference_implicit_midpoint",
+    "score": 95,
+    "rationale": "Implicit midpoint is symplectic and stable, and central finite difference is adequate, but spatial accuracy is limited compared to spectral methods for this smooth periodic problem."
+  },
+  {
+    "plan_id": "plan_04_finite_difference_explicit_leapfrog",
+    "score": 92,
+    "rationale": "Leapfrog is second-order and time-reversible, but finite difference is less accurate than spectral for smooth periodic data; explicit method requires small dt for stability."
+  },
+  {
+    "plan_id": "plan_05_finite_element_crank_nicolson",
+    "score": 90,
+    "rationale": "FEM with linear elements and Crank-Nicolson is robust and stable, but spatial accuracy is lower than spectral or high-order FEM for this smooth periodic problem."
+  },
+  {
+    "plan_id": "plan_06_fourier_spectral_split_step",
+    "score": 98,
+    "rationale": "Split-step Fourier is highly efficient and accurate for linear Schrödinger with periodic BCs; Strang splitting is second-order and well-suited here."
+  },
+  {
+    "plan_id": "plan_07_finite_volume_upwind_runge_kutta",
+    "score": 85,
+    "rationale": "Finite volume with central flux is less common for Schrödinger and less accurate than spectral for smooth periodic solutions, though stable and compatible."
+  },
+  {
+    "plan_id": "plan_08_fourier_spectral_imex_euler",
+    "score": 88,
+    "rationale": "IMEX Euler is stable for the linear part but only first-order accurate in time, making it less accurate than higher-order spectral or implicit schemes for this problem."
+  },
+  {
+    "plan_id": "plan_09_finite_difference_spectral_filter_runge_kutta",
+    "score": 90,
+    "rationale": "Finite difference with spectral filtering and RK4 improves accuracy over plain finite difference, but still does not match full spectral methods for smooth periodic data."
+  },
+  {
+    "plan_id": "plan_10_finite_element_crank_nicolson_high_order",
+    "score": 93,
+    "rationale": "High-order FEM with Crank-Nicolson improves spatial accuracy and is robust, but is still generally less efficient and accurate than Fourier spectral for this periodic, smooth problem."
+  }
+]

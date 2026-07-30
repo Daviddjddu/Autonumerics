@@ -1,0 +1,10 @@
+{
+  "id": "porous_medium_1d_barenblatt_m2",
+  "family": "porous_medium",
+  "dimension": 1,
+  "order": 2,
+  "time_dependent": true,
+  "linear": false,
+  "stiff": false,
+  "description": "Solve the 1D porous-medium equation u_t = (u^2)_xx on x in [-4,4], t in [1,3].\nUse homogeneous Dirichlet boundary conditions u(-4,t) = u(4,t) = 0.\nUse the exact Barenblatt-type solution\nu(x,t) = t^(-1/3)*max(0, 0.5 - x^2/(12*t^(2/3))).\nThe initial condition at t = 1 is\nu(x,1) = max(0, 0.5 - x^2/12).\nAnalytic solution: t^(-1/3)*max(0, 0.5 - x^2/(12*t^(2/3)))."
+}

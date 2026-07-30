@@ -1,0 +1,26 @@
+{
+  "best_plan_id": "plan_fem_linear_triangles_100x100",
+  "reasoning": "All plans use appropriate discretizations and boundary conditions for the 2D Helmholtz equation with homogeneous Dirichlet BCs. The analytic solution is available, so L2 error is the primary metric. 'plan_fem_linear_triangles_100x100' achieves the smallest L2 error (3.70e-5), which is an order of magnitude better than the next best (1.51e-4 for both 'plan_fd_2nd_order_uniform_50x50' and 'plan_fem_quadratic_triangles_50x50'). Its runtime (25.9s) is moderately higher than the fastest plans (~16s), but the significant gain in accuracy justifies this. The fourth-order FD plan has much worse error (1.00), likely due to boundary treatment or stencil issues. The cubic FEM plan is faster but less accurate (L2 error 3.78e-4). Thus, the linear FEM on a finer mesh is the best balance of accuracy and efficiency.",
+  "ranking": [
+    {
+      "plan_id": "plan_fem_linear_triangles_100x100",
+      "rank": 1
+    },
+    {
+      "plan_id": "plan_fem_quadratic_triangles_50x50",
+      "rank": 2
+    },
+    {
+      "plan_id": "plan_fd_2nd_order_uniform_50x50",
+      "rank": 3
+    },
+    {
+      "plan_id": "plan_fem_higher_order_quadrilateral_32x32",
+      "rank": 4
+    },
+    {
+      "plan_id": "plan_fd_4th_order_uniform_50x50",
+      "rank": 5
+    }
+  ]
+}

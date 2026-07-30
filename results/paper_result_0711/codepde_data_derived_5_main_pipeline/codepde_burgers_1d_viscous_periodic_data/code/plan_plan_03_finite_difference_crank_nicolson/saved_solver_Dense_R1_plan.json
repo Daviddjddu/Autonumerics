@@ -1,0 +1,45 @@
+{
+  "plan_id": "plan_03_finite_difference_crank_nicolson",
+  "description": "Second-order central finite difference in space with Crank-Nicolson implicit time stepping for diffusion and explicit treatment of nonlinear convection",
+  "literature_reference": null,
+  "spatial_discretization": {
+    "scheme": "finite_difference",
+    "Nx": 256,
+    "Ny": null,
+    "Nz": null,
+    "order": 2,
+    "extra_parameters": {
+      "periodic_bc": true,
+      "stencil": "central"
+    }
+  },
+  "time_stepping": {
+    "method": "IMEX Crank-Nicolson / explicit RK2",
+    "dt": 0.001,
+    "Nt": 2000,
+    "t_final": 2.0,
+    "explicit_or_implicit": "semi-implicit",
+    "order": 2,
+    "extra_parameters": {
+      "treat_diffusion_implicit": true,
+      "treat_convection_explicit": true,
+      "output_dt": 0.01
+    }
+  },
+  "_plan_evaluation": {
+    "plan_id": "plan_03_finite_difference_crank_nicolson",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  "_llm_score": 100,
+  "_llm_score_rationale": "IMEX Crank-Nicolson is well-suited for viscous Burgers, providing stability and accuracy with reasonable efficiency. Pre-execution evaluation fully accepts this plan."
+}

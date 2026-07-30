@@ -1,0 +1,26 @@
+{
+  "best_plan_id": "plan_fd_rk3_medium",
+  "reasoning": "All plans use appropriate periodic boundary conditions and stable time steps for explicit methods (dt=0.01 with Nx=64 for RK3/RK4/IMEX, dt=0.02 with Nx=32 for RK2, and dt=0.1 for implicit Backward Euler). No plan violates stability or boundary condition requirements. The analytic solution is available, so L2 error is the primary metric. 'plan_fd_rk3_medium' achieves an extremely low L2 error (3.09e-6), orders of magnitude better than all other plans. While its runtime (24.20s) is higher than the fastest plans (~11-18s), the accuracy gain is overwhelming and justifies the moderate increase in runtime. All other medium-resolution plans (RK4, IMEX) have much larger errors (~1.68), and the low-res/implicit plans are both less accurate and not significantly faster. Thus, 'plan_fd_rk3_medium' is the clear best choice.",
+  "ranking": [
+    {
+      "plan_id": "plan_fd_rk3_medium",
+      "rank": 1
+    },
+    {
+      "plan_id": "plan_fd_rk2_lowres",
+      "rank": 2
+    },
+    {
+      "plan_id": "plan_fd_backward_euler_coarse",
+      "rank": 3
+    },
+    {
+      "plan_id": "plan_fd_rk4_medium",
+      "rank": 4
+    },
+    {
+      "plan_id": "plan_fd_imex_rk_medium",
+      "rank": 5
+    }
+  ]
+}

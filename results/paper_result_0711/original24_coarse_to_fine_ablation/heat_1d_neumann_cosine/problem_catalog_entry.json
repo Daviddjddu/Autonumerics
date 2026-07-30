@@ -1,0 +1,14 @@
+{
+  "id": "heat_1d_neumann_cosine",
+  "family": "heat",
+  "dimension": 1,
+  "order": 2,
+  "time_dependent": true,
+  "linear": true,
+  "stiff": false,
+  "t_span": [
+    0.0,
+    0.2
+  ],
+  "description": "Solve the 1D heat equation u_t = alpha*u_xx on x in [0,1], t in [0,0.2].\n    Take alpha = 0.1.\n    Boundary conditions: homogeneous Neumann, u_x(0,t)=0 and u_x(1,t)=0.\n    Initial condition:\n    u(x,0) = cos(pi*x).\n    Analytic solution:\n    u(x,t) = exp(-alpha*pi^2*t) * cos(pi*x) = exp(-0.1*pi^2*t) * cos(pi*x)."
+}

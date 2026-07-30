@@ -1,0 +1,115 @@
+{
+  "problem_id": "burgers_1d_viscous_periodic",
+  "condition_name": "baseline",
+  "include_planner_stability": true,
+  "include_selector_stability": true,
+  "shared_pde_spec": true,
+  "shared_planner_output": true,
+  "shared_formulation_runtime_s": 1.8161559104919434,
+  "use_coarse_grid": true,
+  "evaluation_mode": "full",
+  "method_candidates": [
+    "finite_volume_upwind",
+    "finite_volume_godunov_tvd",
+    "explicit_ssprk"
+  ],
+  "num_raw_generated_plans": 10,
+  "num_generated_plans": 10,
+  "num_low_risk_generated_plans": 5,
+  "num_evaluator_accept": 5,
+  "num_evaluator_accept_with_modification": 5,
+  "num_evaluator_reject": 0,
+  "mean_plan_evaluator_score": 92.17,
+  "num_selected_plans": 5,
+  "num_selected_plans_for_stability": 5,
+  "num_successful_candidate_plans": 5,
+  "num_first_try_stable_candidates": 4,
+  "num_restart_recovered_candidates": 0,
+  "stability_rate": 0.9199999999999999,
+  "execution_stability_rate": 1.0,
+  "first_try_stability_rate": 0.8,
+  "restart_penalized_stability_rate": 0.9199999999999999,
+  "selected_5_stability_rate": 0.9199999999999999,
+  "execution_stability_breakdown": [
+    {
+      "execution_stability_label": "stable",
+      "execution_stability_score": 1.0,
+      "first_try_stable": true,
+      "needed_restart": false,
+      "attempt_budget": 6,
+      "estimated_attempts_used": 1
+    },
+    {
+      "execution_stability_label": "stable",
+      "execution_stability_score": 1.0,
+      "first_try_stable": true,
+      "needed_restart": false,
+      "attempt_budget": 6,
+      "estimated_attempts_used": 1
+    },
+    {
+      "execution_stability_label": "fragile",
+      "execution_stability_score": 0.6,
+      "first_try_stable": false,
+      "needed_restart": false,
+      "attempt_budget": 6,
+      "estimated_attempts_used": 3
+    },
+    {
+      "execution_stability_label": "stable",
+      "execution_stability_score": 1.0,
+      "first_try_stable": true,
+      "needed_restart": false,
+      "attempt_budget": 6,
+      "estimated_attempts_used": 1
+    },
+    {
+      "execution_stability_label": "stable",
+      "execution_stability_score": 1.0,
+      "first_try_stable": true,
+      "needed_restart": false,
+      "attempt_budget": 6,
+      "estimated_attempts_used": 1
+    }
+  ],
+  "num_dense_evaluations": 5,
+  "num_coarse_rejected": 0,
+  "dense_eval_avoidance_rate": 0.0,
+  "coarse_to_dense_success_rate": 1.0,
+  "mean_total_coarse_attempts": 1.4,
+  "mean_total_dense_attempts": 1.4,
+  "mean_generated_plan_stability": 78.2,
+  "mean_selected_plan_stability": 100.0,
+  "low_risk_generated_plan_rate": 0.5,
+  "top_ranked_plan_stability": {
+    "plan_id": "plan_01_fd_cn_100",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "No major structural incompatibility was detected by the pre-execution evaluator."
+    ],
+    "issues": []
+  },
+  "best_plan_id": "plan_04_spectral_fourier_imex_128",
+  "best_metrics": {
+    "runtime_s": 19.596000909805298,
+    "l2_error": null,
+    "max_error": null,
+    "residual_l2": 0.009112044303835934,
+    "relative_residual": 0.014561362887852994,
+    "num_attempts": 1,
+    "dense_attempt_budget": 6,
+    "dense_attempts_per_round": 3,
+    "max_restart_rounds": 2,
+    "dense_retries": 2,
+    "restarts_used": 0,
+    "restart_round": 1,
+    "used_coarse_grid": true,
+    "evaluation_mode": "full",
+    "evaluation_level": "dense",
+    "analytic_skipped": true,
+    "residual_note": "computed from residual array"
+  },
+  "total_problem_runtime_s": 174.8672149181366,
+  "out_dir": "corrected_results/ablation_study/stability/ablation_2026-07-09_02-44-26/baseline/run_burgers_1d_viscous_periodic_2026-07-09_05-30-21"
+}

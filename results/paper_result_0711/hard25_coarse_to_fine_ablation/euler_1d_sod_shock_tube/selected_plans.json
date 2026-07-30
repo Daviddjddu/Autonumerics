@@ -1,0 +1,227 @@
+[
+  {
+    "plan_id": "plan_fd_rk3_weno5",
+    "description": "Fifth-order WENO finite difference spatial discretization with third-order explicit Runge-Kutta time stepping for shock capturing",
+    "literature_reference": "Strikwerda (2004), standard Runge-Kutta time integration for nonstiff semi-discrete systems",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 400,
+      "Ny": null,
+      "Nz": null,
+      "order": 5,
+      "extra_parameters": {
+        "reconstruction": "WENO5",
+        "flux_splitting": "Lax-Friedrichs",
+        "boundary_conditions": "outflow"
+      }
+    },
+    "time_stepping": {
+      "method": "explicit Runge-Kutta 3rd order (RK3 SSP)",
+      "dt": 0.00025,
+      "Nt": 800,
+      "t_final": 0.2,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL": 0.6,
+        "output_dt": 0.001
+      }
+    },
+    "_plan_evaluation": {
+      "plan_id": "plan_fd_rk3_weno5",
+      "verdict": "accept",
+      "total_score": 100.0,
+      "stability_score": 100,
+      "geometry_score": 100,
+      "resolution_score": 100,
+      "cost_score": 100,
+      "red_flags": [],
+      "recommended_changes": [],
+      "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+      "operator_compatibility_score": 100,
+      "stability_proxies": {}
+    },
+    "_llm_score": 100,
+    "_llm_score_rationale": "High-order WENO5 with RK3 is highly robust for shocks, provides excellent accuracy and stability for the Euler shock tube, and is efficient given the explicit time stepping and moderate grid size. Pre-execution evaluation is fully positive."
+  },
+  {
+    "plan_id": "plan_fv_hllc_rk2",
+    "description": "Second-order finite volume method with HLLC Riemann solver and second-order TVD Runge-Kutta time stepping",
+    "literature_reference": "Strikwerda (2004), standard Runge-Kutta time integration for nonstiff semi-discrete systems",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 200,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "reconstruction": "MUSCL with minmod limiter",
+        "riemann_solver": "HLLC",
+        "boundary_conditions": "outflow"
+      }
+    },
+    "time_stepping": {
+      "method": "explicit TVD Runge-Kutta 2nd order",
+      "dt": 0.0005,
+      "Nt": 400,
+      "t_final": 0.2,
+      "explicit_or_implicit": "explicit",
+      "order": 2,
+      "extra_parameters": {
+        "CFL": 0.5,
+        "output_dt": 0.002
+      }
+    },
+    "_plan_evaluation": {
+      "plan_id": "plan_fv_hllc_rk2",
+      "verdict": "accept",
+      "total_score": 100.0,
+      "stability_score": 100,
+      "geometry_score": 100,
+      "resolution_score": 100,
+      "cost_score": 100,
+      "red_flags": [],
+      "recommended_changes": [],
+      "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+      "operator_compatibility_score": 100,
+      "stability_proxies": {}
+    },
+    "_llm_score": 100,
+    "_llm_score_rationale": "Second-order MUSCL-HLLC with TVD RK2 is a standard, robust, and efficient shock-capturing scheme for Euler equations. Pre-execution evaluation is fully positive."
+  },
+  {
+    "plan_id": "plan_fv_muscl_rk4",
+    "description": "Third-order MUSCL finite volume with van Albada limiter and classical fourth-order explicit Runge-Kutta time stepping",
+    "literature_reference": "Strikwerda (2004), standard Runge-Kutta time integration for nonstiff semi-discrete systems",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 400,
+      "Ny": null,
+      "Nz": null,
+      "order": 3,
+      "extra_parameters": {
+        "reconstruction": "MUSCL with van Albada limiter",
+        "riemann_solver": "HLLC",
+        "boundary_conditions": "outflow"
+      }
+    },
+    "time_stepping": {
+      "method": "explicit Runge-Kutta 4th order (RK4)",
+      "dt": 0.0002,
+      "Nt": 1000,
+      "t_final": 0.2,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {
+        "CFL": 0.55,
+        "output_dt": 0.001
+      }
+    },
+    "_plan_evaluation": {
+      "plan_id": "plan_fv_muscl_rk4",
+      "verdict": "accept",
+      "total_score": 100.0,
+      "stability_score": 100,
+      "geometry_score": 100,
+      "resolution_score": 100,
+      "cost_score": 100,
+      "red_flags": [],
+      "recommended_changes": [],
+      "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+      "operator_compatibility_score": 100,
+      "stability_proxies": {}
+    },
+    "_llm_score": 99,
+    "_llm_score_rationale": "Third-order MUSCL with van Albada limiter, HLLC, and RK4 is highly accurate, robust, and efficient for shock tube problems. Pre-execution evaluation is fully positive."
+  },
+  {
+    "plan_id": "plan_fv_roe_rk3",
+    "description": "Second-order finite volume method with Roe approximate Riemann solver and third-order SSP Runge-Kutta time stepping",
+    "literature_reference": "Strikwerda (2004), standard Runge-Kutta time integration for nonstiff semi-discrete systems",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 250,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "reconstruction": "MUSCL with van Leer limiter",
+        "riemann_solver": "Roe",
+        "boundary_conditions": "outflow"
+      }
+    },
+    "time_stepping": {
+      "method": "explicit Runge-Kutta 3rd order (RK3 SSP)",
+      "dt": 0.0003,
+      "Nt": 667,
+      "t_final": 0.2,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL": 0.55,
+        "output_dt": 0.001
+      }
+    },
+    "_plan_evaluation": {
+      "plan_id": "plan_fv_roe_rk3",
+      "verdict": "accept",
+      "total_score": 100.0,
+      "stability_score": 100,
+      "geometry_score": 100,
+      "resolution_score": 100,
+      "cost_score": 100,
+      "red_flags": [],
+      "recommended_changes": [],
+      "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+      "operator_compatibility_score": 100,
+      "stability_proxies": {}
+    },
+    "_llm_score": 98,
+    "_llm_score_rationale": "Second-order MUSCL with Roe and RK3 is a highly robust and accurate method for shock-dominated flows. Pre-execution evaluation is fully positive."
+  },
+  {
+    "plan_id": "plan_fd_weno3_rk3",
+    "description": "Third-order WENO finite difference with third-order SSP Runge-Kutta time stepping",
+    "literature_reference": "Strikwerda (2004), standard Runge-Kutta time integration for nonstiff semi-discrete systems",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 300,
+      "Ny": null,
+      "Nz": null,
+      "order": 3,
+      "extra_parameters": {
+        "reconstruction": "WENO3",
+        "flux_splitting": "Rusanov",
+        "boundary_conditions": "outflow"
+      }
+    },
+    "time_stepping": {
+      "method": "explicit Runge-Kutta 3rd order (RK3 SSP)",
+      "dt": 0.0003,
+      "Nt": 667,
+      "t_final": 0.2,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL": 0.5,
+        "output_dt": 0.001
+      }
+    },
+    "_plan_evaluation": {
+      "plan_id": "plan_fd_weno3_rk3",
+      "verdict": "accept",
+      "total_score": 100.0,
+      "stability_score": 100,
+      "geometry_score": 100,
+      "resolution_score": 100,
+      "cost_score": 100,
+      "red_flags": [],
+      "recommended_changes": [],
+      "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+      "operator_compatibility_score": 100,
+      "stability_proxies": {}
+    },
+    "_llm_score": 97,
+    "_llm_score_rationale": "WENO3 with RK3 is robust and accurate for shocks, though less accurate than WENO5. Pre-execution evaluation is fully positive."
+  }
+]

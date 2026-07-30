@@ -1,0 +1,339 @@
+[
+  {
+    "plan_id": "plan_04_fv_second_order_godunov_tvd_implicit_euler",
+    "plan": {
+      "plan_id": "plan_04_fv_second_order_godunov_tvd_implicit_euler",
+      "description": "Finite volume second-order Godunov method with MUSCL reconstruction and TVD limiter, implicit backward Euler time stepping for larger stable time steps",
+      "literature_reference": "LeVeque (2002), Godunov/TVD finite-volume schemes.",
+      "spatial_discretization": {
+        "scheme": "finite_volume",
+        "Nx": 200,
+        "Ny": 50,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "reconstruction": "MUSCL",
+          "limiter": "minmod",
+          "flux_type": "HLL approximate Riemann solver",
+          "grid_type": "uniform Cartesian"
+        }
+      },
+      "time_stepping": {
+        "method": "Backward Euler",
+        "dt": 0.001,
+        "Nt": 200,
+        "t_final": 0.2,
+        "explicit_or_implicit": "implicit",
+        "order": 1,
+        "extra_parameters": {
+          "nonlinear_solver": "Newton-Krylov",
+          "output_dt": 0.001
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_04_fv_second_order_godunov_tvd_implicit_euler",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Fully accepted; implicit time stepping ensures unconditional stability, and second-order Godunov with TVD limiter is robust for shocks. Lower spatial resolution is offset by stability and efficiency."
+    },
+    "error": "plan run exceeded 120 seconds",
+    "plan_timed_out": true,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 120.0,
+    "coarse_precheck_attempted": false,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": false,
+    "dense_evaluation_passed": false,
+    "last_failed_phase": "plan_timeout",
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 0
+  },
+  {
+    "plan_id": "plan_06_fv_low_order_upwind_rk2",
+    "plan": {
+      "plan_id": "plan_06_fv_low_order_upwind_rk2",
+      "description": "Finite volume first-order upwind scheme with second-order SSP Runge-Kutta explicit time stepping for computational efficiency",
+      "literature_reference": "LeVeque (2002), finite-volume and upwind ideas for transport.",
+      "spatial_discretization": {
+        "scheme": "finite_volume",
+        "Nx": 200,
+        "Ny": 50,
+        "Nz": null,
+        "order": 1,
+        "extra_parameters": {
+          "reconstruction": "piecewise_constant",
+          "flux_type": "Rusanov",
+          "grid_type": "uniform Cartesian"
+        }
+      },
+      "time_stepping": {
+        "method": "SSP RK2",
+        "dt": 0.00015,
+        "Nt": 1333,
+        "t_final": 0.2,
+        "explicit_or_implicit": "explicit",
+        "order": 2,
+        "extra_parameters": {
+          "CFL": 0.5,
+          "output_dt": 0.00015
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_06_fv_low_order_upwind_rk2",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "The spatial discretization is compatible with transport/shock-capturing needs.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {
+          "transport_cfl_dt_a_over_dx": 0.007499999999999999
+        }
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Fully accepted; very stable and efficient, though low order may limit accuracy for fine shock features. Appropriate for baseline or fast exploratory runs."
+    },
+    "error": "plan run exceeded 120 seconds",
+    "plan_timed_out": true,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 120.0,
+    "coarse_precheck_attempted": false,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": false,
+    "dense_evaluation_passed": false,
+    "last_failed_phase": "plan_timeout",
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 0
+  },
+  {
+    "plan_id": "plan_01_fv_first_order_upwind_rk3",
+    "plan": {
+      "plan_id": "plan_01_fv_first_order_upwind_rk3",
+      "description": "Finite volume first-order upwind scheme with third-order SSP Runge-Kutta explicit time stepping",
+      "literature_reference": "LeVeque (2002), finite-volume and upwind ideas for transport.",
+      "spatial_discretization": {
+        "scheme": "finite_volume",
+        "Nx": 400,
+        "Ny": 100,
+        "Nz": null,
+        "order": 1,
+        "extra_parameters": {
+          "reconstruction": "piecewise_constant",
+          "flux_type": "Rusanov (local Lax-Friedrichs)",
+          "grid_type": "uniform Cartesian"
+        }
+      },
+      "time_stepping": {
+        "method": "SSP RK3",
+        "dt": 0.0001,
+        "Nt": 2000,
+        "t_final": 0.2,
+        "explicit_or_implicit": "explicit",
+        "order": 3,
+        "extra_parameters": {
+          "CFL": 0.5,
+          "output_dt": 0.0001
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_01_fv_first_order_upwind_rk3",
+        "verdict": "accept_with_modification",
+        "total_score": 97.3,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 82,
+        "red_flags": [],
+        "recommended_changes": [
+          "Time-history storage may be expensive; consider saving only diagnostics/final state."
+        ],
+        "reasoning_summary": "Time-history storage may be expensive; consider saving only diagnostics/final state. The spatial discretization is compatible with transport/shock-capturing needs.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {
+          "transport_cfl_dt_a_over_dx": 0.01
+        }
+      },
+      "_llm_score": 97,
+      "_llm_score_rationale": "Accepted with minor modification; robust and stable, but first-order accuracy limits resolution of shocks and contact discontinuities. Computational cost is moderate; suitable for baseline or reference runs."
+    },
+    "error": "plan run exceeded 120 seconds",
+    "plan_timed_out": true,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 120.0,
+    "coarse_precheck_attempted": false,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": false,
+    "dense_evaluation_passed": false,
+    "last_failed_phase": "plan_timeout",
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 0
+  },
+  {
+    "plan_id": "plan_05_fv_second_order_godunov_tvd_imex_rk",
+    "plan": {
+      "plan_id": "plan_05_fv_second_order_godunov_tvd_imex_rk",
+      "description": "Finite volume second-order Godunov with MUSCL and TVD limiter, IMEX Runge-Kutta time stepping treating convective terms explicitly and stiff source terms implicitly (if any)",
+      "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+      "spatial_discretization": {
+        "scheme": "finite_volume",
+        "Nx": 300,
+        "Ny": 75,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "reconstruction": "MUSCL",
+          "limiter": "van Albada",
+          "flux_type": "HLLC approximate Riemann solver",
+          "grid_type": "uniform Cartesian"
+        }
+      },
+      "time_stepping": {
+        "method": "IMEX RK(3,3,3)",
+        "dt": 5e-05,
+        "Nt": 4000,
+        "t_final": 0.2,
+        "explicit_or_implicit": "semi-implicit",
+        "order": 3,
+        "extra_parameters": {
+          "CFL": 0.4,
+          "output_dt": 5e-05
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_05_fv_second_order_godunov_tvd_imex_rk",
+        "verdict": "accept_with_modification",
+        "total_score": 97.3,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 82,
+        "red_flags": [],
+        "recommended_changes": [
+          "Time-history storage may be expensive; consider saving only diagnostics/final state."
+        ],
+        "reasoning_summary": "Time-history storage may be expensive; consider saving only diagnostics/final state.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 97,
+      "_llm_score_rationale": "Accepted with minor modification; IMEX RK is robust and efficient for problems with potential stiffness, though not strictly necessary here. Second-order Godunov with TVD limiter is well-suited for shocks."
+    },
+    "metrics": {
+      "runtime_s": 89.15615105628967,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 27523.677398344535,
+      "relative_residual": 21.035359839645174,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "final_code_path": "corrected_results/ablation_study_hard25/stability_paired_rerun_last10/ablation_2026-07-10_15-19-16/baseline/run_euler_2d_double_mach_reflection_2026-07-10_15-20-44/code/plan_plan_05_fv_second_order_godunov_tvd_imex_rk/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 89.30213689804077
+  },
+  {
+    "plan_id": "plan_02_fv_second_order_godunov_tvd_rk3",
+    "plan": {
+      "plan_id": "plan_02_fv_second_order_godunov_tvd_rk3",
+      "description": "Finite volume second-order Godunov method with MUSCL reconstruction and TVD limiter, explicit SSP RK3 time stepping",
+      "literature_reference": "LeVeque (2002), Godunov/TVD finite-volume schemes.",
+      "spatial_discretization": {
+        "scheme": "finite_volume",
+        "Nx": 400,
+        "Ny": 100,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "reconstruction": "MUSCL",
+          "limiter": "van Leer",
+          "flux_type": "HLLC approximate Riemann solver",
+          "grid_type": "uniform Cartesian"
+        }
+      },
+      "time_stepping": {
+        "method": "SSP RK3",
+        "dt": 5e-05,
+        "Nt": 4000,
+        "t_final": 0.2,
+        "explicit_or_implicit": "explicit",
+        "order": 3,
+        "extra_parameters": {
+          "CFL": 0.4,
+          "output_dt": 5e-05
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_02_fv_second_order_godunov_tvd_rk3",
+        "verdict": "accept_with_modification",
+        "total_score": 94.75,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 65,
+        "red_flags": [],
+        "recommended_changes": [
+          "Storing all time snapshots may be memory-heavy; prefer sparse snapshot storage."
+        ],
+        "reasoning_summary": "Storing all time snapshots may be memory-heavy; prefer sparse snapshot storage.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 95,
+      "_llm_score_rationale": "Accepted with modification; second-order Godunov with TVD limiter and explicit RK3 is highly robust and accurate for shocks, but storage of all time snapshots is discouraged. Computational cost is higher but justified for improved accuracy."
+    },
+    "error": "plan run exceeded 120 seconds",
+    "plan_timed_out": true,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 120.0,
+    "coarse_precheck_attempted": false,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": false,
+    "dense_evaluation_passed": false,
+    "last_failed_phase": "plan_timeout",
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 0
+  }
+]

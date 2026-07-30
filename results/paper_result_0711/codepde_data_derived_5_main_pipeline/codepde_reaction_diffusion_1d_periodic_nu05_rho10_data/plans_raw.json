@@ -1,0 +1,291 @@
+[
+  {
+    "plan_id": "plan_fd_cn_1024",
+    "description": "Finite difference spatial discretization with Crank-Nicolson implicit time stepping, high resolution (Nx=1024) matching dataset grid, periodic BCs.",
+    "literature_reference": "Strikwerda (2004), Crank-Nicolson time discretization.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 1024,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_condition": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "Crank-Nicolson",
+      "dt": 0.01,
+      "Nt": 100,
+      "t_final": 1.0,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "output_dt": 0.01,
+        "nonlinear_solver": "Newton-Raphson",
+        "tolerance": 1e-08,
+        "max_iterations": 50
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_backward_euler_512",
+    "description": "Finite difference spatial discretization with backward Euler implicit time stepping, medium resolution (Nx=512), periodic BCs.",
+    "literature_reference": "Strikwerda (2004), implicit finite-difference schemes.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 512,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_condition": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "Backward Euler",
+      "dt": 0.01,
+      "Nt": 100,
+      "t_final": 1.0,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {
+        "output_dt": 0.01,
+        "nonlinear_solver": "Newton-Raphson",
+        "tolerance": 1e-08,
+        "max_iterations": 50
+      }
+    }
+  },
+  {
+    "plan_id": "plan_spectral_imex_1024",
+    "description": "Fourier spectral spatial discretization with IMEX time stepping: implicit for diffusion, explicit for nonlinear reaction, high resolution Nx=1024, periodic BCs.",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "spectral",
+      "Nx": 1024,
+      "Ny": null,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "basis": "Fourier",
+        "boundary_condition": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "IMEX Runge-Kutta",
+      "dt": 0.01,
+      "Nt": 100,
+      "t_final": 1.0,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 2,
+      "extra_parameters": {
+        "implicit_part": "diffusion",
+        "explicit_part": "reaction",
+        "output_dt": 0.01
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fem_cn_256",
+    "description": "Finite element method spatial discretization with linear elements, Crank-Nicolson time stepping, moderate resolution Nx=256, periodic BCs enforced via mesh.",
+    "literature_reference": "Brenner & Scott (2008), FEM theory; Strikwerda (2004), Crank-Nicolson.",
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 256,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "element_type": "linear",
+        "boundary_condition": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "Crank-Nicolson",
+      "dt": 0.01,
+      "Nt": 100,
+      "t_final": 1.0,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "output_dt": 0.01,
+        "nonlinear_solver": "Newton-Raphson",
+        "tolerance": 1e-08,
+        "max_iterations": 50
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fv_rk3_1024",
+    "description": "Finite volume spatial discretization with third-order strong stability preserving Runge-Kutta explicit time stepping, high resolution Nx=1024, periodic BCs.",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 1024,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "reconstruction": "MUSCL",
+        "boundary_condition": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "SSP RK3",
+      "dt": 0.0005,
+      "Nt": 2000,
+      "t_final": 1.0,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "output_dt": 0.01,
+        "CFL": 0.4
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_semiimplicit_1024",
+    "description": "Finite difference spatial discretization with semi-implicit time stepping: implicit for diffusion term, explicit for nonlinear reaction, high resolution Nx=1024, periodic BCs.",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 1024,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_condition": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "Semi-implicit Euler",
+      "dt": 0.01,
+      "Nt": 100,
+      "t_final": 1.0,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 1,
+      "extra_parameters": {
+        "output_dt": 0.01,
+        "nonlinear_solver": "fixed-point iteration",
+        "tolerance": 1e-06,
+        "max_iterations": 20
+      }
+    }
+  },
+  {
+    "plan_id": "plan_spectral_explicit_rk4_512",
+    "description": "Fourier spectral spatial discretization with classical explicit fourth-order Runge-Kutta time stepping, medium resolution Nx=512, periodic BCs.",
+    "literature_reference": "Trefethen (2000), Spectral Methods in MATLAB.",
+    "spatial_discretization": {
+      "scheme": "spectral",
+      "Nx": 512,
+      "Ny": null,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "basis": "Fourier",
+        "boundary_condition": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "RK4",
+      "dt": 0.001,
+      "Nt": 1000,
+      "t_final": 1.0,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {
+        "output_dt": 0.01,
+        "CFL": "adjusted for diffusion stability"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fem_backward_euler_128",
+    "description": "Finite element method with linear elements, backward Euler implicit time stepping, low resolution Nx=128, periodic BCs.",
+    "literature_reference": "Brenner & Scott (2008), FEM theory; Strikwerda (2004), implicit finite-difference schemes.",
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 128,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "element_type": "linear",
+        "boundary_condition": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "Backward Euler",
+      "dt": 0.01,
+      "Nt": 100,
+      "t_final": 1.0,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {
+        "output_dt": 0.01,
+        "nonlinear_solver": "Newton-Raphson",
+        "tolerance": 1e-08,
+        "max_iterations": 50
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_explicit_euler_1024",
+    "description": "Finite difference spatial discretization with explicit Euler time stepping, high resolution Nx=1024, periodic BCs, very small dt for stability.",
+    "literature_reference": "Strikwerda (2004), explicit finite-difference schemes.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 1024,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_condition": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "Explicit Euler",
+      "dt": 0.0001,
+      "Nt": 10000,
+      "t_final": 1.0,
+      "explicit_or_implicit": "explicit",
+      "order": 1,
+      "extra_parameters": {
+        "output_dt": 0.01,
+        "CFL": 0.1
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fv_cn_512",
+    "description": "Finite volume spatial discretization with Crank-Nicolson implicit time stepping, medium resolution Nx=512, periodic BCs.",
+    "literature_reference": "Strikwerda (2004), Crank-Nicolson time discretization.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 512,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "reconstruction": "piecewise constant",
+        "boundary_condition": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "Crank-Nicolson",
+      "dt": 0.01,
+      "Nt": 100,
+      "t_final": 1.0,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "output_dt": 0.01,
+        "nonlinear_solver": "Newton-Raphson",
+        "tolerance": 1e-08,
+        "max_iterations": 50
+      }
+    }
+  }
+]

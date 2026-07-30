@@ -1,0 +1,170 @@
+[
+  {
+    "problem_id": "eikonal_2d_point_source_obstacle",
+    "plan_id": "fem_linear_lagrange",
+    "coarse_success": true,
+    "direct_success": true,
+    "coarse_rejected_before_dense": false,
+    "coarse_execution_stage_runtime_s": 0.09288191795349121,
+    "direct_execution_stage_runtime_s": 0.08927416801452637,
+    "runtime_delta_s_direct_minus_coarse": -0.0036077499389648438,
+    "runtime_reduction_percent_vs_direct": -4.041202532828762,
+    "coarse_dense_attempted": true,
+    "direct_dense_attempted": true,
+    "coarse_total_coarse_attempts": 1,
+    "coarse_total_dense_attempts": 1,
+    "direct_total_dense_attempts": 1,
+    "coarse_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 0.11334678655818409,
+      "relative_residual": 3.401965923306866e-07,
+      "runtime_s": 0.09288191795349121,
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "direct_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 0.11334678655818409,
+      "relative_residual": 3.401965923306866e-07,
+      "runtime_s": 0.08927416801452637,
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "coarse_primary_quality": {
+      "metric_name": "relative_residual",
+      "metric_value": 3.401965923306866e-07
+    },
+    "direct_primary_quality": {
+      "metric_name": "relative_residual",
+      "metric_value": 3.401965923306866e-07
+    }
+  },
+  {
+    "problem_id": "eikonal_2d_point_source_obstacle",
+    "plan_id": "fem_quadratic_lagrange",
+    "coarse_success": true,
+    "direct_success": true,
+    "coarse_rejected_before_dense": false,
+    "coarse_execution_stage_runtime_s": 37.792654037475586,
+    "direct_execution_stage_runtime_s": 13.03521990776062,
+    "runtime_delta_s_direct_minus_coarse": -24.757434129714966,
+    "runtime_reduction_percent_vs_direct": -189.92724560768963,
+    "coarse_dense_attempted": true,
+    "direct_dense_attempted": true,
+    "coarse_total_coarse_attempts": 2,
+    "coarse_total_dense_attempts": 1,
+    "direct_total_dense_attempts": 2,
+    "coarse_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 25316.455699434,
+      "relative_residual": 1.9999999953926508,
+      "runtime_s": 37.792654037475586,
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "direct_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 5.610066180688853e-13,
+      "relative_residual": 8.595255435378635e-13,
+      "runtime_s": 13.03521990776062,
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "coarse_primary_quality": {
+      "metric_name": "relative_residual",
+      "metric_value": 1.9999999953926508
+    },
+    "direct_primary_quality": {
+      "metric_name": "relative_residual",
+      "metric_value": 8.595255435378635e-13
+    }
+  },
+  {
+    "problem_id": "eikonal_2d_point_source_obstacle",
+    "plan_id": "fd_upwind_fast_marching",
+    "coarse_success": false,
+    "direct_success": false,
+    "coarse_rejected_before_dense": true,
+    "coarse_execution_stage_runtime_s": 0.039093017578125,
+    "direct_execution_stage_runtime_s": 71.10225510597229,
+    "runtime_delta_s_direct_minus_coarse": 71.06316208839417,
+    "runtime_reduction_percent_vs_direct": 99.94501859678029,
+    "coarse_dense_attempted": false,
+    "direct_dense_attempted": true,
+    "coarse_total_coarse_attempts": 0,
+    "coarse_total_dense_attempts": 0,
+    "direct_total_dense_attempts": 0,
+    "coarse_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": null,
+      "analytic_skipped": null,
+      "residual_note": null
+    },
+    "direct_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": null,
+      "analytic_skipped": null,
+      "residual_note": null
+    },
+    "coarse_primary_quality": {
+      "metric_name": null,
+      "metric_value": null
+    },
+    "direct_primary_quality": {
+      "metric_name": null,
+      "metric_value": null
+    }
+  },
+  {
+    "problem_id": "eikonal_2d_point_source_obstacle",
+    "plan_id": "fd_second_order_eno",
+    "coarse_success": true,
+    "direct_success": true,
+    "coarse_rejected_before_dense": false,
+    "coarse_execution_stage_runtime_s": 0.8213582038879395,
+    "direct_execution_stage_runtime_s": 34.19684028625488,
+    "runtime_delta_s_direct_minus_coarse": 33.37548208236694,
+    "runtime_reduction_percent_vs_direct": 97.59814591929396,
+    "coarse_dense_attempted": true,
+    "direct_dense_attempted": true,
+    "coarse_total_coarse_attempts": 1,
+    "coarse_total_dense_attempts": 1,
+    "direct_total_dense_attempts": 1,
+    "coarse_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 1414213.5512002353,
+      "relative_residual": 1.4065521772863576,
+      "runtime_s": 0.8213582038879395,
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "direct_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 1414213.5512002353,
+      "relative_residual": 1.4065521772863576,
+      "runtime_s": 34.19684028625488,
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "coarse_primary_quality": {
+      "metric_name": "relative_residual",
+      "metric_value": 1.4065521772863576
+    },
+    "direct_primary_quality": {
+      "metric_name": "relative_residual",
+      "metric_value": 1.4065521772863576
+    }
+  }
+]

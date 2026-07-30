@@ -1,0 +1,298 @@
+[
+  {
+    "plan_id": "plan_02_spectral_ETD_RK4",
+    "plan": {
+      "plan_id": "plan_02_spectral_ETD_RK4",
+      "description": "Fourier spectral spatial discretization combined with an exponential time differencing Runge-Kutta 4 (ETD-RK4) scheme for stable and accurate time integration of stiff terms.",
+      "literature_reference": "Cox, S. M., & Matthews, P. C. (2002). Exponential time differencing for stiff systems. Journal of Computational Physics, 176(2), 430-455.",
+      "spatial_discretization": {
+        "scheme": "Fourier spectral",
+        "Nx": 256,
+        "Ny": null,
+        "Nz": null,
+        "order": null,
+        "extra_parameters": {
+          "periodic": true
+        }
+      },
+      "time_stepping": {
+        "method": "ETD-RK4",
+        "dt": 0.001,
+        "Nt": 100,
+        "t_final": 0.1,
+        "explicit_or_implicit": "explicit",
+        "order": 4,
+        "extra_parameters": {}
+      },
+      "_llm_score": 95,
+      "_llm_score_rationale": "Fourier spectral with ETD-RK4 is highly accurate and efficient for stiff, periodic PDEs, balancing stability, accuracy, and computational cost; Nx=256 is ample for resolving interfaces."
+    },
+    "metrics": {
+      "runtime_s": 123.47168588638306,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 49985.142389829794,
+      "relative_residual": 57886.700582336736,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "final_code_path": "corrected_results/ablation_study/stability_rerun/ablation_2026-07-09_13-51-01/no_pipeline_stability/run_cahn_hilliard_1d_periodic_2026-07-09_13-55-48/code/plan_plan_02_spectral_ETD_RK4/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 3,
+    "total_dense_attempts": 1
+  },
+  {
+    "plan_id": "plan_10_spectral_deferred_correction",
+    "plan": {
+      "plan_id": "plan_10_spectral_deferred_correction",
+      "description": "Fourier spectral spatial discretization combined with spectral deferred correction (SDC) time stepping for high-order accuracy in time and space.",
+      "literature_reference": "Dutt, A., Greengard, L., & Rokhlin, V. (2000). Spectral deferred correction methods for ordinary differential equations. BIT Numerical Mathematics, 40(2), 241-266.",
+      "spatial_discretization": {
+        "scheme": "Fourier spectral",
+        "Nx": 256,
+        "Ny": null,
+        "Nz": null,
+        "order": null,
+        "extra_parameters": {
+          "periodic": true
+        }
+      },
+      "time_stepping": {
+        "method": "Spectral deferred correction",
+        "dt": 0.001,
+        "Nt": 100,
+        "t_final": 0.1,
+        "explicit_or_implicit": "semi-implicit",
+        "order": 4,
+        "extra_parameters": {
+          "correction_iterations": 3
+        }
+      },
+      "_llm_score": 92,
+      "_llm_score_rationale": "Spectral deferred correction with Fourier spectral is highly accurate and stable for stiff, periodic PDEs; implementation is more complex but offers excellent accuracy and efficiency."
+    },
+    "metrics": {
+      "runtime_s": 63.09849691390991,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 12933.632007134187,
+      "relative_residual": 18606.564016603967,
+      "num_attempts": 2,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "final_code_path": "corrected_results/ablation_study/stability_rerun/ablation_2026-07-09_13-51-01/no_pipeline_stability/run_cahn_hilliard_1d_periodic_2026-07-09_13-55-48/code/plan_plan_10_spectral_deferred_correction/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 2
+  },
+  {
+    "plan_id": "plan_07_pseudospectral_ETD_RK2",
+    "plan": {
+      "plan_id": "plan_07_pseudospectral_ETD_RK2",
+      "description": "Fourier pseudospectral spatial discretization with exponential time differencing 2nd order Runge-Kutta (ETD-RK2) for a balance of efficiency and stability.",
+      "literature_reference": "Kassam, A.-K., & Trefethen, L. N. (2005). Fourth-order time-stepping for stiff PDEs. SIAM Journal on Scientific Computing, 26(4), 1214-1233.",
+      "spatial_discretization": {
+        "scheme": "Fourier pseudospectral",
+        "Nx": 192,
+        "Ny": null,
+        "Nz": null,
+        "order": null,
+        "extra_parameters": {
+          "periodic": true
+        }
+      },
+      "time_stepping": {
+        "method": "ETD-RK2",
+        "dt": 0.0005,
+        "Nt": 200,
+        "t_final": 0.1,
+        "explicit_or_implicit": "explicit",
+        "order": 2,
+        "extra_parameters": {}
+      },
+      "_llm_score": 88,
+      "_llm_score_rationale": "Pseudospectral with ETD-RK2 is accurate and efficient for periodic, stiff PDEs; slightly lower order than ETD-RK4 but still highly suitable and computationally reasonable."
+    },
+    "metrics": {
+      "runtime_s": 109.05932092666626,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 2.846849678465597,
+      "relative_residual": 42.00555050302034,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "final_code_path": "corrected_results/ablation_study/stability_rerun/ablation_2026-07-09_13-51-01/no_pipeline_stability/run_cahn_hilliard_1d_periodic_2026-07-09_13-55-48/code/plan_plan_07_pseudospectral_ETD_RK2/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 3,
+    "total_dense_attempts": 1
+  },
+  {
+    "plan_id": "plan_04_finite_difference_Crank_Nicolson",
+    "plan": {
+      "plan_id": "plan_04_finite_difference_Crank_Nicolson",
+      "description": "Apply 2nd-order central finite difference in space with periodic BCs and Crank-Nicolson implicit time stepping for second-order accuracy in time.",
+      "literature_reference": "Smith, G. D. (1985). Numerical Solution of Partial Differential Equations: Finite Difference Methods. Oxford University Press.",
+      "spatial_discretization": {
+        "scheme": "2nd-order central finite difference",
+        "Nx": 150,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "periodic": true
+        }
+      },
+      "time_stepping": {
+        "method": "Crank-Nicolson",
+        "dt": 0.0005,
+        "Nt": 200,
+        "t_final": 0.1,
+        "explicit_or_implicit": "implicit",
+        "order": 2,
+        "extra_parameters": {
+          "linear_solver": "iterative"
+        }
+      },
+      "_llm_score": 78,
+      "_llm_score_rationale": "Crank-Nicolson improves temporal accuracy over implicit Euler, but 2nd-order FD is less accurate for smooth, periodic problems than spectral; iterative solvers add some complexity."
+    },
+    "metrics": {
+      "runtime_s": 52.82603693008423,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 0.0005349771468108138,
+      "relative_residual": 0.3965243448124636,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "final_code_path": "corrected_results/ablation_study/stability_rerun/ablation_2026-07-09_13-51-01/no_pipeline_stability/run_cahn_hilliard_1d_periodic_2026-07-09_13-55-48/code/plan_plan_04_finite_difference_Crank_Nicolson/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1
+  },
+  {
+    "plan_id": "plan_03_finite_difference_implicit_euler",
+    "plan": {
+      "plan_id": "plan_03_finite_difference_implicit_euler",
+      "description": "Use a 4th-order central finite difference scheme for spatial derivatives with periodic boundary conditions and implicit backward Euler time stepping to handle stiffness.",
+      "literature_reference": "Hundsdorfer, W., & Verwer, J. G. (2003). Numerical Solution of Time-Dependent Advection-Diffusion-Reaction Equations. Springer.",
+      "spatial_discretization": {
+        "scheme": "4th-order central finite difference",
+        "Nx": 200,
+        "Ny": null,
+        "Nz": null,
+        "order": 4,
+        "extra_parameters": {
+          "periodic": true
+        }
+      },
+      "time_stepping": {
+        "method": "Backward Euler",
+        "dt": 0.001,
+        "Nt": 100,
+        "t_final": 0.1,
+        "explicit_or_implicit": "implicit",
+        "order": 1,
+        "extra_parameters": {
+          "linear_solver": "direct"
+        }
+      },
+      "_llm_score": 75,
+      "_llm_score_rationale": "4th-order FD with implicit Euler is stable and accurate, but implicit Euler is only first-order in time and can be overly diffusive; implementation is straightforward but less efficient than spectral."
+    },
+    "metrics": {
+      "runtime_s": 46.88014316558838,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 1.9535968295210928e-13,
+      "relative_residual": 1.3423657797637285e-10,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "final_code_path": "corrected_results/ablation_study/stability_rerun/ablation_2026-07-09_13-51-01/no_pipeline_stability/run_cahn_hilliard_1d_periodic_2026-07-09_13-55-48/code/plan_plan_03_finite_difference_implicit_euler/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1
+  }
+]

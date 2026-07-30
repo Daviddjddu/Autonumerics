@@ -1,0 +1,41 @@
+{
+  "plan_id": "plan_finite_volume_roe_implicit",
+  "description": "Finite volume discretization with implicit time stepping for robustness on reaction-diffusion",
+  "literature_reference": null,
+  "spatial_discretization": {
+    "scheme": "finite_volume",
+    "Nx": 50,
+    "Ny": 50,
+    "Nz": null,
+    "order": 2,
+    "extra_parameters": {
+      "reconstruction": "central",
+      "boundary_condition": "Dirichlet"
+    }
+  },
+  "time_stepping": {
+    "method": "backward_euler",
+    "dt": 0.005,
+    "Nt": 40,
+    "t_final": 0.2,
+    "explicit_or_implicit": "implicit",
+    "order": 1,
+    "extra_parameters": {}
+  },
+  "_plan_evaluation": {
+    "plan_id": "plan_finite_volume_roe_implicit",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  "_llm_score": 100,
+  "_llm_score_rationale": "Implicit finite volume is robust and accurate for reaction-diffusion; central reconstruction is appropriate for diffusion-dominated problems. No stability or efficiency issues."
+}

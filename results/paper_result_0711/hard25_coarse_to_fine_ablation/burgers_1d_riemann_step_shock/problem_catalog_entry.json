@@ -1,0 +1,15 @@
+{
+  "id": "burgers_1d_riemann_step_shock",
+  "family": "burgers",
+  "dimension": 1,
+  "order": 1,
+  "time_dependent": true,
+  "linear": false,
+  "stiff": false,
+  "description": "Solve the 1D inviscid Burgers equation u_t + (u^2/2)_x = 0 on x in [-1,1], t in [0,0.6].\nUse outflow boundary conditions.\nInitial condition: u(x,0) = 1 for x < 0 and u(x,0) = 0 for x >= 0.\nThe entropy solution is a shock moving with speed 1/2.\nAnalytic solution: u(x,t) = 1 for x < t/2 and u(x,t) = 0 for x > t/2.",
+  "targets": [
+    "shock formation",
+    "stability awareness",
+    "entropy solution"
+  ]
+}

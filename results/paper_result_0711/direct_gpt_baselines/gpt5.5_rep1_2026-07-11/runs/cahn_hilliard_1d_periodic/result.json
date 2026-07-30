@@ -1,0 +1,6 @@
+{
+  "problem_id": "cahn_hilliard_1d_periodic",
+  "status": "failed",
+  "error": "Numerical instability detected during solver execution: underflow encountered in exp; underflow encountered in exp; underflow encountered in exp",
+  "traceback": "Traceback (most recent call last):\n  File \"./direct_gpt_5.5/direct_gpt55_batch.py\", line 311, in _evaluate_one\n    result = run_generated_solver(code, visible, plan)\n  File \"./paper_basis_0710/scripts/runner_single_prob.py\", line 1199, in run_generated_solver\n    raise NumericalInstabilityError(\n        f\"Numerical instability detected during solver execution: {warning_summary}\"\n    )\nrunner_single_prob.NumericalInstabilityError: Numerical instability detected during solver execution: underflow encountered in exp; underflow encountered in exp; underflow encountered in exp\n"
+}

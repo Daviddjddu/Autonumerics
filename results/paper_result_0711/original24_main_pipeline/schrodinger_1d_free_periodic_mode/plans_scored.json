@@ -1,0 +1,52 @@
+[
+  {
+    "plan_id": "plan_01_fourier_spectral_crank_nicolson",
+    "score": 100,
+    "rationale": "Fourier spectral with Crank-Nicolson is a gold-standard for linear periodic Schrödinger equations, offering unconditional stability, spectral accuracy, and high efficiency for smooth solutions."
+  },
+  {
+    "plan_id": "plan_02_fourier_pseudospectral_runge_kutta4",
+    "score": 99,
+    "rationale": "Fourier pseudospectral with RK4 is highly accurate and efficient for smooth periodic problems, though explicit time-stepping requires a small dt for stability, making it slightly less efficient than implicit methods."
+  },
+  {
+    "plan_id": "plan_03_finite_difference_crank_nicolson",
+    "score": 95,
+    "rationale": "Second-order finite difference with Crank-Nicolson is stable and accurate, but less efficient and lower-order in space than spectral methods for smooth periodic problems."
+  },
+  {
+    "plan_id": "plan_04_finite_difference_leapfrog",
+    "score": 92,
+    "rationale": "Leapfrog is explicit and second-order, but requires small time steps for stability and can suffer from numerical dispersion; less accurate and efficient than spectral approaches for this problem."
+  },
+  {
+    "plan_id": "plan_05_finite_element_crank_nicolson",
+    "score": 93,
+    "rationale": "FEM with Crank-Nicolson is robust and stable, but piecewise linear elements are less accurate for smooth periodic solutions than spectral methods, and efficiency is lower for this class of problems."
+  },
+  {
+    "plan_id": "plan_06_fourier_spectral_imex_euler",
+    "score": 90,
+    "rationale": "IMEX Euler is stable but only first-order accurate in time, making it less suitable than higher-order time-stepping for this smooth, linear, periodic PDE."
+  },
+  {
+    "plan_id": "plan_07_fourier_pseudospectral_split_step_fourier",
+    "score": 99,
+    "rationale": "Split-step Fourier is highly efficient and accurate for linear periodic Schrödinger equations, exploiting the problem structure for optimal performance."
+  },
+  {
+    "plan_id": "plan_08_finite_volume_upwind_runge_kutta",
+    "score": 85,
+    "rationale": "Upwind finite volume is not natural for the Schrödinger equation, which is not advection-dominated; accuracy and efficiency are lower than spectral or central schemes for this problem."
+  },
+  {
+    "plan_id": "plan_09_fourier_spectral_backward_euler",
+    "score": 88,
+    "rationale": "Backward Euler is unconditionally stable but only first-order accurate in time, leading to excessive numerical damping for oscillatory solutions like Schrödinger's equation."
+  },
+  {
+    "plan_id": "plan_10_finite_difference_runge_kutta3",
+    "score": 91,
+    "rationale": "Finite difference with RK3 is stable with small dt, but spatial accuracy and efficiency are lower than spectral methods for smooth periodic solutions."
+  }
+]

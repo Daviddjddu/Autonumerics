@@ -1,0 +1,52 @@
+[
+  {
+    "plan_id": "plan_01_spectral_ETDRK4",
+    "score": 98,
+    "rationale": "Fourier spectral with ETDRK4 is a gold standard for periodic, smooth problems like KdV. High accuracy, efficiency, and well-established in the literature. Implementation is straightforward with available references."
+  },
+  {
+    "plan_id": "plan_02_finite_difference_RK4",
+    "score": 80,
+    "rationale": "High-order finite difference with RK4 is accurate but less efficient and less spectrally accurate than spectral methods for smooth, periodic problems. Computational cost is higher due to finer grid and smaller dt."
+  },
+  {
+    "plan_id": "plan_03_pseudospectral_IMEX",
+    "score": 92,
+    "rationale": "IMEX with Fourier pseudospectral is well-suited for stiff dispersive PDEs like KdV, balancing stability and efficiency. Nx=128 is moderate but may be slightly less accurate than higher-resolution spectral plans."
+  },
+  {
+    "plan_id": "plan_04_finite_volume_RK3",
+    "score": 70,
+    "rationale": "Finite volume is robust but suboptimal for smooth, periodic, dispersive problems. Lower order and coarser grid reduce accuracy, though implementation is clear and stable."
+  },
+  {
+    "plan_id": "plan_05_compact_finite_difference_CrankNicolson",
+    "score": 83,
+    "rationale": "Compact finite difference offers high spatial accuracy and Crank-Nicolson is stable, but time accuracy is only second order and implementation is more complex than spectral methods."
+  },
+  {
+    "plan_id": "plan_06_spectral_deferred_correction",
+    "score": 93,
+    "rationale": "Spectral deferred correction with Fourier spatial discretization provides high accuracy in both space and time, though implementation is more involved than ETDRK4. Well-suited for this problem."
+  },
+  {
+    "plan_id": "plan_07_discontinuous_galerkin_RKDG",
+    "score": 75,
+    "rationale": "DG is powerful for hyperbolic and discontinuous problems, but is overkill for smooth, periodic KdV. More complex to implement and less efficient than spectral methods here."
+  },
+  {
+    "plan_id": "plan_08_pseudospectral_Rosenbrock",
+    "score": 90,
+    "rationale": "Linearly implicit Rosenbrock methods with pseudospectral spatial discretization are accurate and stable for stiff PDEs. Slightly more complex than ETDRK4 but well-suited for KdV."
+  },
+  {
+    "plan_id": "plan_09_finite_difference_IMEX_BDF2",
+    "score": 78,
+    "rationale": "IMEX BDF2 is stable for stiff problems, but second-order accuracy and finite difference spatial discretization are less optimal for smooth, periodic KdV than spectral approaches."
+  },
+  {
+    "plan_id": "plan_10_pseudo_spectral_Splitting",
+    "score": 88,
+    "rationale": "Operator splitting with Fourier pseudospectral is classical and efficient for KdV, though only second-order in time. Implementation is clear and accuracy is good with Nx=256."
+  }
+]

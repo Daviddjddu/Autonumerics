@@ -1,0 +1,39 @@
+{
+  "id": "reaction_diffusion_2d_linear_dirichlet",
+  "family": "reaction_diffusion",
+  "dimension": 2,
+  "order": 2,
+  "time_dependent": true,
+  "linear": true,
+  "stiff": false,
+  "parameters": {
+    "D": 0.05,
+    "r": 1.0
+  },
+  "domain": {
+    "x": [
+      0.0,
+      1.0
+    ],
+    "y": [
+      0.0,
+      1.0
+    ]
+  },
+  "t_span": [
+    0.0,
+    0.2
+  ],
+  "boundary_conditions": {
+    "type": "dirichlet",
+    "value": 0.0
+  },
+  "analytic_solution": {
+    "expression": "exp((r - D*pi^2*2)*t) * sin(pi*x) * sin(pi*y)",
+    "space_variables": [
+      "x",
+      "y"
+    ]
+  },
+  "description": "Solve the 2D linear reaction–diffusion equation\n    u_t = D (u_xx + u_yy) + r u on [0,1]×[0,1], t∈[0,0.2], with homogeneous Dirichlet BCs (u=0 on ∂Ω).\n    Take D=0.05, r=1.0, and initial condition u(x,y,0)=sin(πx)sin(πy).\n    Exact solution: exp((r−2Dπ^2)t) · sin(πx)sin(πy)."
+}

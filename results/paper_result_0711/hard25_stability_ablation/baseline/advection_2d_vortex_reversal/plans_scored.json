@@ -1,0 +1,42 @@
+[
+  {
+    "plan_id": "plan_01_fv_upwind_lowres",
+    "score": 100,
+    "rationale": "Accepted by pre-execution evaluation with perfect scores in all categories; upwind finite volume is robust and stable for advection, though low resolution may limit accuracy for fine features."
+  },
+  {
+    "plan_id": "plan_02_fv_godunov_tvd_mediumres",
+    "score": 97,
+    "rationale": "Accepted with minor modification; Godunov/TVD with minmod limiter is highly suitable for advection, offering improved accuracy and stability, but cost is slightly higher and time-history storage flagged."
+  },
+  {
+    "plan_id": "plan_03_fv_weno_highres",
+    "score": 95,
+    "rationale": "Accepted with modification; WENO5 is highly accurate and robust for advection, but high computational cost and memory usage are flagged, making it less efficient unless high accuracy is essential."
+  },
+  {
+    "plan_id": "plan_04_fd_central_explicit_ssprk",
+    "score": 88,
+    "rationale": "Accepted with modification; central differences are less robust for advection-dominated problems due to lack of upwinding, risking spurious oscillations, though stability and geometry are adequate."
+  },
+  {
+    "plan_id": "plan_05_spectral_fourier_explicit_rk4",
+    "score": 85,
+    "rationale": "Accepted with modification; spectral methods are accurate for smooth solutions and periodic domains, but lack of upwinding/conservation is a drawback for transport problems, and cost is high."
+  },
+  {
+    "plan_id": "plan_06_fem_linear_explicit_ssprk",
+    "score": 90,
+    "rationale": "Accepted with modification; FEM with mass lumping is compatible but lacks upwinding/conservative features, which may reduce robustness for advection, though efficiency and geometry are good."
+  },
+  {
+    "plan_id": "plan_07_fv_upwind_implicit_euler",
+    "score": 100,
+    "rationale": "Accepted with perfect scores; implicit upwind finite volume is robust and stable for advection, allows larger time steps, and is efficient for this problem class."
+  },
+  {
+    "plan_id": "plan_08_fv_godunov_tvd_imex",
+    "score": 100,
+    "rationale": "Accepted with perfect scores; Godunov/TVD with IMEX time stepping is highly suitable, balancing stability, accuracy, and efficiency for advection-dominated problems."
+  }
+]

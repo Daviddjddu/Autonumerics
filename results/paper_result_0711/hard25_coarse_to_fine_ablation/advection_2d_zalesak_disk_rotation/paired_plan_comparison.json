@@ -1,0 +1,242 @@
+[
+  {
+    "problem_id": "advection_2d_zalesak_disk_rotation",
+    "plan_id": "plan_01_fv_upwind_lowres",
+    "coarse_success": true,
+    "direct_success": true,
+    "coarse_rejected_before_dense": false,
+    "coarse_execution_stage_runtime_s": 2.007737874984741,
+    "direct_execution_stage_runtime_s": 1.8729960918426514,
+    "runtime_delta_s_direct_minus_coarse": -0.13474178314208984,
+    "runtime_reduction_percent_vs_direct": -7.19391694029276,
+    "coarse_dense_attempted": true,
+    "direct_dense_attempted": true,
+    "coarse_total_coarse_attempts": 1,
+    "coarse_total_dense_attempts": 1,
+    "direct_total_dense_attempts": 1,
+    "coarse_metrics": {
+      "l2_error": 0.7641065440692878,
+      "max_error": 0.8191627797877118,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 2.007737874984741,
+      "analytic_skipped": false,
+      "analytic_error_note": null,
+      "explicit_l2_required": true,
+      "quality_metric_valid": true,
+      "residual_note": ""
+    },
+    "direct_metrics": {
+      "l2_error": 0.7641065440692878,
+      "max_error": 0.8191627797877118,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 1.8729960918426514,
+      "analytic_skipped": false,
+      "analytic_error_note": null,
+      "explicit_l2_required": true,
+      "quality_metric_valid": true,
+      "residual_note": ""
+    },
+    "coarse_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 0.7641065440692878
+    },
+    "direct_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 0.7641065440692878
+    }
+  },
+  {
+    "problem_id": "advection_2d_zalesak_disk_rotation",
+    "plan_id": "plan_07_fem_linear_upwind",
+    "coarse_success": true,
+    "direct_success": true,
+    "coarse_rejected_before_dense": false,
+    "coarse_execution_stage_runtime_s": 0.04278993606567383,
+    "direct_execution_stage_runtime_s": 0.02966618537902832,
+    "runtime_delta_s_direct_minus_coarse": -0.013123750686645508,
+    "runtime_reduction_percent_vs_direct": -44.238079547372394,
+    "coarse_dense_attempted": true,
+    "direct_dense_attempted": true,
+    "coarse_total_coarse_attempts": 1,
+    "coarse_total_dense_attempts": 1,
+    "direct_total_dense_attempts": 1,
+    "coarse_metrics": {
+      "l2_error": 0.7659886816967688,
+      "max_error": 0.8205948018424815,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 0.04278993606567383,
+      "analytic_skipped": false,
+      "analytic_error_note": null,
+      "explicit_l2_required": true,
+      "quality_metric_valid": true,
+      "residual_note": ""
+    },
+    "direct_metrics": {
+      "l2_error": 0.7659886816967688,
+      "max_error": 0.8205948018424815,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 0.02966618537902832,
+      "analytic_skipped": false,
+      "analytic_error_note": null,
+      "explicit_l2_required": true,
+      "quality_metric_valid": true,
+      "residual_note": ""
+    },
+    "coarse_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 0.7659886816967688
+    },
+    "direct_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 0.7659886816967688
+    }
+  },
+  {
+    "problem_id": "advection_2d_zalesak_disk_rotation",
+    "plan_id": "plan_02_fv_godunov_tvd_moderate",
+    "coarse_success": true,
+    "direct_success": true,
+    "coarse_rejected_before_dense": false,
+    "coarse_execution_stage_runtime_s": 73.42444491386414,
+    "direct_execution_stage_runtime_s": 70.43487000465393,
+    "runtime_delta_s_direct_minus_coarse": -2.989574909210205,
+    "runtime_reduction_percent_vs_direct": -4.24445293788811,
+    "coarse_dense_attempted": true,
+    "direct_dense_attempted": true,
+    "coarse_total_coarse_attempts": 2,
+    "coarse_total_dense_attempts": 2,
+    "direct_total_dense_attempts": 2,
+    "coarse_metrics": {
+      "l2_error": 0.6667602181635476,
+      "max_error": 0.7566278358259748,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 73.42444491386414,
+      "analytic_skipped": false,
+      "analytic_error_note": null,
+      "explicit_l2_required": true,
+      "quality_metric_valid": true,
+      "residual_note": ""
+    },
+    "direct_metrics": {
+      "l2_error": 0.6667602181635476,
+      "max_error": 0.7566278358259748,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 70.43487000465393,
+      "analytic_skipped": false,
+      "analytic_error_note": null,
+      "explicit_l2_required": true,
+      "quality_metric_valid": true,
+      "residual_note": ""
+    },
+    "coarse_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 0.6667602181635476
+    },
+    "direct_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 0.6667602181635476
+    }
+  },
+  {
+    "problem_id": "advection_2d_zalesak_disk_rotation",
+    "plan_id": "plan_09_fv_central_scheme_lax_friedrichs",
+    "coarse_success": true,
+    "direct_success": true,
+    "coarse_rejected_before_dense": false,
+    "coarse_execution_stage_runtime_s": 45.25494194030762,
+    "direct_execution_stage_runtime_s": 41.28408694267273,
+    "runtime_delta_s_direct_minus_coarse": -3.9708549976348877,
+    "runtime_reduction_percent_vs_direct": -9.618367006999174,
+    "coarse_dense_attempted": true,
+    "direct_dense_attempted": true,
+    "coarse_total_coarse_attempts": 2,
+    "coarse_total_dense_attempts": 1,
+    "direct_total_dense_attempts": 1,
+    "coarse_metrics": {
+      "l2_error": Infinity,
+      "max_error": 3.599402599667802e+220,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 45.25494194030762,
+      "analytic_skipped": false,
+      "analytic_error_note": null,
+      "explicit_l2_required": true,
+      "quality_metric_valid": true,
+      "residual_note": ""
+    },
+    "direct_metrics": {
+      "l2_error": Infinity,
+      "max_error": 3.599402599667802e+220,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 41.28408694267273,
+      "analytic_skipped": false,
+      "analytic_error_note": null,
+      "explicit_l2_required": true,
+      "quality_metric_valid": true,
+      "residual_note": ""
+    },
+    "coarse_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": Infinity
+    },
+    "direct_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": Infinity
+    }
+  },
+  {
+    "problem_id": "advection_2d_zalesak_disk_rotation",
+    "plan_id": "plan_03_fv_weno_highres",
+    "coarse_success": false,
+    "direct_success": false,
+    "coarse_rejected_before_dense": true,
+    "coarse_execution_stage_runtime_s": 120.01022624969482,
+    "direct_execution_stage_runtime_s": 485.14982199668884,
+    "runtime_delta_s_direct_minus_coarse": 365.139595746994,
+    "runtime_reduction_percent_vs_direct": 75.26326491149081,
+    "coarse_dense_attempted": false,
+    "direct_dense_attempted": true,
+    "coarse_total_coarse_attempts": 0,
+    "coarse_total_dense_attempts": 0,
+    "direct_total_dense_attempts": 0,
+    "coarse_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": null,
+      "analytic_skipped": null,
+      "analytic_error_note": null,
+      "explicit_l2_required": null,
+      "quality_metric_valid": null,
+      "residual_note": null
+    },
+    "direct_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": null,
+      "analytic_skipped": null,
+      "analytic_error_note": null,
+      "explicit_l2_required": null,
+      "quality_metric_valid": null,
+      "residual_note": null
+    },
+    "coarse_primary_quality": {
+      "metric_name": null,
+      "metric_value": null
+    },
+    "direct_primary_quality": {
+      "metric_name": null,
+      "metric_value": null
+    }
+  }
+]

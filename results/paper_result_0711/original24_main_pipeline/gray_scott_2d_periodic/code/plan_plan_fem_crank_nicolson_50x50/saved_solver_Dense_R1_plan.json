@@ -1,0 +1,44 @@
+{
+  "plan_id": "plan_fem_crank_nicolson_50x50",
+  "description": "Finite element method with bilinear elements on 50x50 mesh and Crank-Nicolson time stepping for second-order accuracy and flexibility in handling periodic BCs.",
+  "literature_reference": "Brenner & Scott (2008) for FEM; Strikwerda (2004) for Crank-Nicolson.",
+  "spatial_discretization": {
+    "scheme": "fem",
+    "Nx": 50,
+    "Ny": 50,
+    "Nz": null,
+    "order": 1,
+    "extra_parameters": {
+      "element_type": "bilinear",
+      "boundary_conditions": "periodic"
+    }
+  },
+  "time_stepping": {
+    "method": "crank_nicolson",
+    "dt": 0.02,
+    "Nt": 50,
+    "t_final": 1.0,
+    "explicit_or_implicit": "implicit",
+    "order": 2,
+    "extra_parameters": {
+      "output_dt": 0.02,
+      "nonlinear_solver": "Newton-Raphson"
+    }
+  },
+  "_plan_evaluation": {
+    "plan_id": "plan_fem_crank_nicolson_50x50",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  "_llm_score": 100,
+  "_llm_score_rationale": "FEM with Crank-Nicolson is robust and accurate, and the plan is fully accepted. The mesh is somewhat coarser than FD plans but still reasonable."
+}

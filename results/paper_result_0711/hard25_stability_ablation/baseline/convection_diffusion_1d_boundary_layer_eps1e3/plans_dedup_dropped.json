@@ -1,0 +1,68 @@
+[
+  {
+    "plan_id": "plan_02_fem_linear_lagrange_suprress_oscillations",
+    "duplicate_of": "plan_01_fem_linear_lagrange",
+    "signature": [
+      "fem",
+      1,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "plan_id": "plan_06_fd_central_difference_refined_mesh",
+    "duplicate_of": "plan_04_fd_central_difference",
+    "signature": [
+      "finite_difference",
+      2,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "plan_id": "plan_07_fem_linear_lagrange_layer_refined",
+    "duplicate_of": "plan_01_fem_linear_lagrange",
+    "signature": [
+      "fem",
+      1,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "plan_id": "plan_08_fem_linear_lagrange_supg_layer_refined",
+    "duplicate_of": "plan_01_fem_linear_lagrange",
+    "signature": [
+      "fem",
+      1,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "plan_id": "plan_09_fd_scharfetter_gummel",
+    "duplicate_of": "plan_05_fd_upwind_difference",
+    "signature": [
+      "finite_difference",
+      1,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "plan_id": "plan_10_fem_discontinuous_galerkin",
+    "duplicate_of": "plan_01_fem_linear_lagrange",
+    "signature": [
+      "fem",
+      1,
+      null,
+      null,
+      null
+    ]
+  }
+]

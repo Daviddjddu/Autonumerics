@@ -1,0 +1,46 @@
+{
+  "plan_id": "plan_03_fv_lax_friedrichs_explicit",
+  "description": "Explicit first-order finite volume Lax-Friedrichs scheme as a robust baseline",
+  "literature_reference": null,
+  "spatial_discretization": {
+    "scheme": "finite_volume",
+    "Nx": 150,
+    "Ny": null,
+    "Nz": null,
+    "order": 1,
+    "extra_parameters": {
+      "flux_type": "lax_friedrichs",
+      "reconstruction": "piecewise_constant"
+    }
+  },
+  "time_stepping": {
+    "method": "forward_euler",
+    "dt": 0.0015,
+    "Nt": 200,
+    "t_final": 0.3,
+    "explicit_or_implicit": "explicit",
+    "order": 1,
+    "extra_parameters": {
+      "CFL": 0.5,
+      "output_dt": 0.01
+    }
+  },
+  "_plan_evaluation": {
+    "plan_id": "plan_03_fv_lax_friedrichs_explicit",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "The spatial discretization is compatible with transport/shock-capturing needs.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {
+      "transport_cfl_dt_a_over_dx": 0.03580986219567645
+    }
+  },
+  "_llm_score": 100,
+  "_llm_score_rationale": "Accepted with perfect scores; Lax-Friedrichs is robust and stable, though more diffusive, making it a safe baseline for inviscid Burgers."
+}

@@ -1,0 +1,26 @@
+{
+  "best_plan_id": "plan_fd_cn_50x50",
+  "reasoning": "Among the admissible plans (excluding the failed spectral plan), plan_fd_cn_50x50 and plan_fd_imex_64x64 achieve nearly identical, lowest L2 errors (~6.41e-5), which are much smaller than those of the other plans. However, plan_fd_cn_50x50 is over 1000x faster (0.016s vs 17.24s) than plan_fd_imex_64x64, making it vastly more efficient for the same accuracy. Plan_fd_be_100x100 is fast but much less accurate (L2 error ~0.039), and plan_fem_cn_50x50 is both much slower and less accurate than the best FD plans. The spectral plan failed due to numerical instability and is disqualified. Therefore, plan_fd_cn_50x50 is the best choice, balancing accuracy and efficiency.",
+  "ranking": [
+    {
+      "plan_id": "plan_fd_cn_50x50",
+      "rank": 1
+    },
+    {
+      "plan_id": "plan_fd_imex_64x64",
+      "rank": 2
+    },
+    {
+      "plan_id": "plan_fem_cn_50x50",
+      "rank": 3
+    },
+    {
+      "plan_id": "plan_fd_be_100x100",
+      "rank": 4
+    },
+    {
+      "plan_id": "plan_spectral_cn_128x128",
+      "rank": 5
+    }
+  ]
+}

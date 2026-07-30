@@ -1,0 +1,24 @@
+[
+  {
+    "plan_id": "plan_09_fv_godunov_tvd_rk3_highres",
+    "duplicate_of": "plan_02_fv_godunov_tvd_muscl",
+    "signature": [
+      "finite_volume",
+      2,
+      "SSP RK3",
+      "explicit",
+      3
+    ]
+  },
+  {
+    "plan_id": "plan_10_fv_upwind_ssprk3_variable_dt",
+    "duplicate_of": "plan_01_fv_upwind_rk3",
+    "signature": [
+      "finite_volume",
+      1,
+      "SSP RK3",
+      "explicit",
+      3
+    ]
+  }
+]

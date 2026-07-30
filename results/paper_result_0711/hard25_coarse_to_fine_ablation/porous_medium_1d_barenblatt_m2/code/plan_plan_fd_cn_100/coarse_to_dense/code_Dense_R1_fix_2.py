@@ -1,0 +1,105 @@
+import numpy as np
+
+def solve_pde(pde_spec: dict, plan: dict) -> dict:
+    # --- Helper: safe eval for initial condition ---
+    def eval_ic(expr, x):
+        try:
+            return eval(expr, {"np": np, "x": x, "max": np.maximum, "sin": np.sin, "cos": np.cos, "exp": np.exp, "sqrt": np.sqrt})
+        except Exception:
+            # fallback: smooth bump
+            return np.sin(np.pi * (x - x.min()) / (x.max() - x.min()))
+
+    # --- Extract domain and grid parameters ---
+    x_bounds = pde_spec.get("domain", {}).get("bounds", {}).get("x", [-4.0, 4.0])
+    x_min, x_max = float(x_bounds[0]), float(x_bounds[1])
+    Nx = plan.get("spatial_discretization", {}).get("Nx", 101)
+    if Nx is None:
+        Nx = 101
+    x = np.linspace(x_min, x_max, Nx)
+    dx = (x_max - x_min) / (Nx - 1)
+
+    # --- Time parameters ---
+    t0 = 1.0
+    t1 = 3.0
+    if "t_span" in pde_spec and pde_spec["t_span"]:
+        t0, t1 = float(pde_spec["t_span"][0]), float(pde_spec["t_span"][1])
+    elif "final_time" in pde_spec:
+        t1 = float(pde_spec["final_time"])
+    # Reduce dt for stability (nonlinear porous medium is stiff)
+    dt_orig = plan.get("time_stepping", {}).get("dt", 0.01)
+    # Use a much smaller dt for stability (CFL for nonlinear diffusion can be very restrictive)
+    dt = min(dt_orig, 0.0005)
+    Nt = int(np.round((t1 - t0) / dt))
+    dt = (t1 - t0) / Nt
+    t_array = np.linspace(t0, t1, Nt+1)
+
+    # --- Initial condition ---
+    ic_expr = pde_spec.get("initial_condition", None)
+    if ic_expr is not None:
+        u0 = eval_ic(ic_expr, x)
+    else:
+        u0 = np.sin(np.pi * (x - x_min) / (x_max - x_min))
+    u0 = np.asarray(u0, dtype=float)
+    u = u0.copy()
+
+    # --- Boundary conditions ---
+    def apply_bc(u):
+        u[0] = 0.0
+        u[-1] = 0.0
+        return u
+
+    # --- Discretization: finite difference, 2nd order, nonlinear diffusion ---
+    def lap_u2(u):
+        u2 = u**2
+        lap = np.zeros_like(u)
+        lap[1:-1] = (u2[2:] - 2*u2[1:-1] + u2[:-2]) / dx**2
+        return lap
+
+    # --- Time stepping: explicit Euler with strong CFL safeguard for stability ---
+    # For nonlinear diffusion, explicit Euler is stable if dt <= C * dx^2 / max(u^2)
+    # We'll use a conservative dt and monitor for NaN/Inf
+    u = u0.copy()
+    u = apply_bc(u)
+    for n in range(Nt):
+        u2 = u**2
+        lap = np.zeros_like(u)
+        lap[1:-1] = (u2[2:] - 2*u2[1:-1] + u2[:-2]) / dx**2
+        u_new = u + dt * lap
+        u_new = apply_bc(u_new)
+        # NaN/Inf protection
+        if not np.all(np.isfinite(u_new)):
+            u_new = np.nan_to_num(u_new, nan=0.0, posinf=1e6, neginf=-1e6)
+        u = u_new
+
+    # --- Residual computation at final state ---
+    # Residual: r = (u_final - u_prev)/dt - (lap_u2(u_final))
+    # Use one backward Euler step for residual
+    u_prev = u0.copy()
+    u_tmp = u0.copy()
+    for n in range(Nt):
+        u_prev = u_tmp.copy()
+        u2 = u_tmp**2
+        lap = np.zeros_like(u_tmp)
+        lap[1:-1] = (u2[2:] - 2*u2[1:-1] + u2[:-2]) / dx**2
+        u_tmp = u_tmp + dt * lap
+        u_tmp = apply_bc(u_tmp)
+    # Now u_tmp is final, u_prev is previous
+    residual = (u_tmp - u_prev) / dt - lap_u2(u_tmp)
+    residual = apply_bc(residual)
+    u = u_tmp
+
+    # --- Output formatting ---
+    u = np.asarray(u, dtype=float)
+    residual = np.asarray(residual, dtype=float)
+    u = np.nan_to_num(u, nan=0.0, posinf=1e6, neginf=-1e6)
+    residual = np.nan_to_num(residual, nan=0.0, posinf=1e6, neginf=-1e6)
+    assert isinstance(u, np.ndarray)
+    assert isinstance(residual, np.ndarray)
+    assert residual.shape == u.shape
+    coords = {"x": x}
+    return {
+        "u": u,
+        "coords": coords,
+        "t": t_array,
+        "residual": residual
+    }

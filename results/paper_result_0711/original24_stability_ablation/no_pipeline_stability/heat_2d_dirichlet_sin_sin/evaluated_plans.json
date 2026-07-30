@@ -1,0 +1,286 @@
+[
+  {
+    "plan_id": "plan_spectral_chebyshev_backward_euler",
+    "plan": {
+      "plan_id": "plan_spectral_chebyshev_backward_euler",
+      "description": "Use spectral collocation method with Chebyshev points in both x and y directions with Nx=40, Ny=40. Time integration with backward Euler implicit method for stability with stiff problems.",
+      "literature_reference": "Trefethen, L. N. (2000). Spectral Methods in MATLAB.",
+      "spatial_discretization": {
+        "scheme": "spectral_chebyshev_collocation",
+        "Nx": 40,
+        "Ny": 40,
+        "Nz": null,
+        "order": null,
+        "extra_parameters": {}
+      },
+      "time_stepping": {
+        "method": "backward_euler",
+        "dt": 0.005,
+        "Nt": 20,
+        "t_final": 0.1,
+        "explicit_or_implicit": "implicit",
+        "order": 1,
+        "extra_parameters": {}
+      },
+      "_llm_score": 90,
+      "_llm_score_rationale": "Spectral Chebyshev methods are highly accurate for smooth problems on simple domains with Dirichlet BCs. Backward Euler is robust, and the grid is sufficient. Implementation is more advanced but well-suited here."
+    },
+    "metrics": {
+      "runtime_s": 20.06518006324768,
+      "l2_error": 0.0009681971206923713,
+      "max_error": 0.0007915875093934543,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study/stability/ablation_2026-07-09_02-44-26/no_pipeline_stability/run_heat_2d_dirichlet_sin_sin_2026-07-09_03-37-27/code/plan_plan_spectral_chebyshev_backward_euler/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1
+  },
+  {
+    "plan_id": "plan_fem_quadratic_lagrange_bdf2",
+    "plan": {
+      "plan_id": "plan_fem_quadratic_lagrange_bdf2",
+      "description": "Quadratic Lagrange finite elements on a triangular mesh with Nx=20, Ny=20 (fewer nodes due to higher order). Time integration with second-order backward differentiation formula (BDF2) implicit method for improved accuracy.",
+      "literature_reference": "Hairer, E., Nørsett, S. P., & Wanner, G. (1993). Solving Ordinary Differential Equations II.",
+      "spatial_discretization": {
+        "scheme": "finite_element_quadratic_lagrange",
+        "Nx": 20,
+        "Ny": 20,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "mesh_type": "triangular_uniform"
+        }
+      },
+      "time_stepping": {
+        "method": "bdf2",
+        "dt": 0.01,
+        "Nt": 10,
+        "t_final": 0.1,
+        "explicit_or_implicit": "implicit",
+        "order": 2,
+        "extra_parameters": {}
+      },
+      "_llm_score": 88,
+      "_llm_score_rationale": "Quadratic FEM with BDF2 offers high spatial and temporal accuracy, suitable for smooth solutions. Computational cost is higher, but justified by accuracy. Implementation is more complex but standard in FEM codes."
+    },
+    "metrics": {
+      "runtime_s": 22.873775720596313,
+      "l2_error": 0.0007186437023239215,
+      "max_error": 0.0005858893178983804,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study/stability/ablation_2026-07-09_02-44-26/no_pipeline_stability/run_heat_2d_dirichlet_sin_sin_2026-07-09_03-37-27/code/plan_plan_fem_quadratic_lagrange_bdf2/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1
+  },
+  {
+    "plan_id": "plan_fdm_adi_crank_nicolson",
+    "plan": {
+      "plan_id": "plan_fdm_adi_crank_nicolson",
+      "description": "Use finite difference method with Nx=50, Ny=50 and Alternating Direction Implicit (ADI) scheme based on Crank-Nicolson for efficient implicit time stepping in 2D heat equation.",
+      "literature_reference": "Douglas, J., & Rachford, H. H. (1956). On the numerical solution of heat conduction problems in two and three space variables.",
+      "spatial_discretization": {
+        "scheme": "finite_difference_central",
+        "Nx": 50,
+        "Ny": 50,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {}
+      },
+      "time_stepping": {
+        "method": "adi_crank_nicolson",
+        "dt": 0.005,
+        "Nt": 20,
+        "t_final": 0.1,
+        "explicit_or_implicit": "implicit",
+        "order": 2,
+        "extra_parameters": {}
+      },
+      "_llm_score": 87,
+      "_llm_score_rationale": "ADI Crank-Nicolson is efficient and unconditionally stable for 2D heat equations. It combines accuracy, efficiency, and reasonable implementation complexity."
+    },
+    "metrics": {
+      "runtime_s": 22.37139916419983,
+      "l2_error": 6.720985373675132e-05,
+      "max_error": 5.5113789614424924e-05,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study/stability/ablation_2026-07-09_02-44-26/no_pipeline_stability/run_heat_2d_dirichlet_sin_sin_2026-07-09_03-37-27/code/plan_plan_fdm_adi_crank_nicolson/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1
+  },
+  {
+    "plan_id": "plan_fd_crank_nicolson",
+    "plan": {
+      "plan_id": "plan_fd_crank_nicolson",
+      "description": "Second-order central finite difference in space with Nx=50, Ny=50. Time integration using Crank-Nicolson implicit method, unconditionally stable and second-order accurate in time, allowing larger time steps.",
+      "literature_reference": "Crank, J., & Nicolson, P. (1996). A practical method for numerical evaluation of solutions of partial differential equations of the heat-conduction type.",
+      "spatial_discretization": {
+        "scheme": "finite_difference_central",
+        "Nx": 50,
+        "Ny": 50,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {}
+      },
+      "time_stepping": {
+        "method": "crank_nicolson",
+        "dt": 0.005,
+        "Nt": 20,
+        "t_final": 0.1,
+        "explicit_or_implicit": "implicit",
+        "order": 2,
+        "extra_parameters": {}
+      },
+      "_llm_score": 85,
+      "_llm_score_rationale": "Crank-Nicolson is unconditionally stable and second-order accurate in both space and time. The grid is sufficiently fine for this smooth problem, and implementation is standard."
+    },
+    "metrics": {
+      "runtime_s": 74.9445869922638,
+      "l2_error": 6.600924974535651e-05,
+      "max_error": 5.412926380299332e-05,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study/stability/ablation_2026-07-09_02-44-26/no_pipeline_stability/run_heat_2d_dirichlet_sin_sin_2026-07-09_03-37-27/code/plan_plan_fd_crank_nicolson/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 2,
+    "total_dense_attempts": 1
+  },
+  {
+    "plan_id": "plan_fem_linear_lagrange_backward_euler",
+    "plan": {
+      "plan_id": "plan_fem_linear_lagrange_backward_euler",
+      "description": "Use linear Lagrange finite elements on a uniform triangular mesh with approximately 1000 elements (about Nx=32, Ny=32). Time integration with backward Euler implicit method for stability and robustness.",
+      "literature_reference": "Thomee, V. (2006). Galerkin Finite Element Methods for Parabolic Problems.",
+      "spatial_discretization": {
+        "scheme": "finite_element_linear_lagrange",
+        "Nx": 32,
+        "Ny": 32,
+        "Nz": null,
+        "order": 1,
+        "extra_parameters": {
+          "mesh_type": "triangular_uniform"
+        }
+      },
+      "time_stepping": {
+        "method": "backward_euler",
+        "dt": 0.01,
+        "Nt": 10,
+        "t_final": 0.1,
+        "explicit_or_implicit": "implicit",
+        "order": 1,
+        "extra_parameters": {}
+      },
+      "_llm_score": 78,
+      "_llm_score_rationale": "Linear FEM with backward Euler is robust and handles complex domains, but is only first-order accurate in time. Computational cost is moderate, and implementation is more involved than FD."
+    },
+    "metrics": {
+      "runtime_s": 22.671889781951904,
+      "l2_error": 0.002090712481539273,
+      "max_error": 0.0017117978383983656,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study/stability/ablation_2026-07-09_02-44-26/no_pipeline_stability/run_heat_2d_dirichlet_sin_sin_2026-07-09_03-37-27/code/plan_plan_fem_linear_lagrange_backward_euler/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1
+  }
+]

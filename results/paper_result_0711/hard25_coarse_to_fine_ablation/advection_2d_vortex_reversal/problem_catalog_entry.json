@@ -1,0 +1,15 @@
+{
+  "id": "advection_2d_vortex_reversal",
+  "family": "advection",
+  "dimension": 2,
+  "order": 1,
+  "time_dependent": true,
+  "linear": true,
+  "stiff": false,
+  "description": "Solve the 2D linear advection equation phi_t + a(x,y,t)*phi_x + b(x,y,t)*phi_y = 0\non [0,1]x[0,1], t in [0,8].\nTake a(x,y,t) = sin(pi*x)^2*sin(2*pi*y)*cos(pi*t/8) and\nb(x,y,t) = -sin(pi*y)^2*sin(2*pi*x)*cos(pi*t/8).\nUse periodic boundary conditions.\nInitial condition: a compact cosine-bell circular hump centered at (0.5,0.75)\nwith radius R = 0.15. Let r(x,y) = sqrt((x-0.5)^2 + (y-0.75)^2). Define\nphi(x,y,0) = 0.5*(1 + cos(pi*r(x,y)/R)) for r(x,y) <= R, and\nphi(x,y,0) = 0 for r(x,y) > R.\nBecause the velocity reverses in time, the exact solution at t = 8 equals the\ninitial condition.\nAnalytic solution at t = 8:\nphi(x,y,8) = np.where(\n    r(x,y) <= R,\n    0.5*(1 + np.cos(np.pi*r(x,y)/R)),\n    0.0\n).",
+  "targets": [
+    "long-time transport",
+    "history decimation",
+    "reversibility"
+  ]
+}

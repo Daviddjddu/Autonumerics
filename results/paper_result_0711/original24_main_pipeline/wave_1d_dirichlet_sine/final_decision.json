@@ -1,0 +1,26 @@
+{
+  "best_plan_id": "plan_spectral_chebyshev_runge_kutta",
+  "reasoning": "All plans except 'plan_fem_quadratic_implicit_midpoint' and 'plan_fem_linear_crank_nicolson' are numerically sane and use appropriate discretizations and boundary conditions for the 1D wave equation with Dirichlet BCs. 'plan_fem_quadratic_implicit_midpoint' yields infinite error, indicating instability or a critical implementation failure, and 'plan_fem_linear_crank_nicolson' yields extremely large errors, indicating a severe accuracy issue (likely due to inappropriate time stepping or spatial resolution for the wave equation). Among the remaining plans, 'plan_spectral_chebyshev_runge_kutta' achieves the lowest l2_error (3.77e-14), which is orders of magnitude better than the next best ('plan_fd_4thorder_runge_kutta' at 1.1e-11), while maintaining a reasonable runtime (22.46s). The analytic solution is available, so l2_error is the primary metric. The spectral method is especially well-suited for smooth solutions like sine initial data, and the explicit RK4 time stepping is stable at the chosen dt (CFL=0.5). Therefore, 'plan_spectral_chebyshev_runge_kutta' is the best plan, followed by 'plan_fd_4thorder_runge_kutta' and 'plan_fd_2ndorder_leapfrog'.",
+  "ranking": [
+    {
+      "plan_id": "plan_spectral_chebyshev_runge_kutta",
+      "rank": 1
+    },
+    {
+      "plan_id": "plan_fd_4thorder_runge_kutta",
+      "rank": 2
+    },
+    {
+      "plan_id": "plan_fd_2ndorder_leapfrog",
+      "rank": 3
+    },
+    {
+      "plan_id": "plan_fem_linear_crank_nicolson",
+      "rank": 4
+    },
+    {
+      "plan_id": "plan_fem_quadratic_implicit_midpoint",
+      "rank": 5
+    }
+  ]
+}

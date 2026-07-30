@@ -1,0 +1,259 @@
+[
+  {
+    "plan_id": "plan_1_fvm_rusanov_explicit",
+    "description": "Use a first-order finite volume method with Rusanov (local Lax-Friedrichs) flux for spatial discretization and explicit forward Euler time stepping. Suitable for shock capturing in 1D Euler equations with outflow boundaries.",
+    "literature_reference": "Toro, E. F. (2009). Riemann Solvers and Numerical Methods for Fluid Dynamics. Springer.",
+    "spatial_discretization": {
+      "scheme": "finite volume",
+      "Nx": 400,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "flux": "Rusanov"
+      }
+    },
+    "time_stepping": {
+      "method": "forward Euler",
+      "dt": 0.0001,
+      "Nt": null,
+      "t_final": 0.06,
+      "explicit_or_implicit": "explicit",
+      "order": 1,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_2_fvm_hllc_rk3",
+    "description": "Apply a second-order finite volume method with HLLC approximate Riemann solver for flux evaluation and third-order strong stability preserving Runge-Kutta (SSP-RK3) explicit time stepping to improve accuracy and shock resolution.",
+    "literature_reference": "Toro, E. F. (2009). Riemann Solvers and Numerical Methods for Fluid Dynamics. Springer.",
+    "spatial_discretization": {
+      "scheme": "finite volume",
+      "Nx": 600,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "flux": "HLLC",
+        "reconstruction": "MUSCL",
+        "limiter": "minmod"
+      }
+    },
+    "time_stepping": {
+      "method": "SSP-RK3",
+      "dt": 5e-05,
+      "Nt": null,
+      "t_final": 0.06,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_3_fvm_roe_rk2",
+    "description": "Use a finite volume method with Roe approximate Riemann solver and second-order TVD Runge-Kutta time stepping. Employ MUSCL reconstruction with van Leer limiter for shock capturing and reduced numerical dissipation.",
+    "literature_reference": "Roe, P. L. (1981). Approximate Riemann solvers, parameter vectors, and difference schemes. Journal of Computational Physics.",
+    "spatial_discretization": {
+      "scheme": "finite volume",
+      "Nx": 500,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "flux": "Roe",
+        "reconstruction": "MUSCL",
+        "limiter": "van Leer"
+      }
+    },
+    "time_stepping": {
+      "method": "TVD RK2",
+      "dt": 7e-05,
+      "Nt": null,
+      "t_final": 0.06,
+      "explicit_or_implicit": "explicit",
+      "order": 2,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_4_fvm_lax_friedrichs_explicit",
+    "description": "Employ a first-order finite volume method with Lax-Friedrichs flux splitting and explicit forward Euler time stepping. This method is robust but more diffusive, suitable for initial testing and stability.",
+    "literature_reference": "LeVeque, R. J. (2002). Finite Volume Methods for Hyperbolic Problems. Cambridge University Press.",
+    "spatial_discretization": {
+      "scheme": "finite volume",
+      "Nx": 300,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "flux": "Lax-Friedrichs"
+      }
+    },
+    "time_stepping": {
+      "method": "forward Euler",
+      "dt": 0.00015,
+      "Nt": null,
+      "t_final": 0.06,
+      "explicit_or_implicit": "explicit",
+      "order": 1,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_5_dg_local_lax_friedrichs_rk3",
+    "description": "Use a discontinuous Galerkin method with polynomial degree 2 for spatial discretization and local Lax-Friedrichs numerical flux. Time integration with explicit third-order SSP Runge-Kutta to handle shocks and maintain high-order accuracy.",
+    "literature_reference": "Cockburn, B., & Shu, C.-W. (2001). Runge–Kutta Discontinuous Galerkin Methods for Convection-Dominated Problems. Journal of Scientific Computing.",
+    "spatial_discretization": {
+      "scheme": "discontinuous Galerkin",
+      "Nx": 200,
+      "Ny": null,
+      "Nz": null,
+      "order": 3,
+      "extra_parameters": {
+        "flux": "local Lax-Friedrichs",
+        "polynomial_degree": 2,
+        "limiter": "TVB"
+      }
+    },
+    "time_stepping": {
+      "method": "SSP-RK3",
+      "dt": 8e-05,
+      "Nt": null,
+      "t_final": 0.06,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_6_fvm_hll_implicit_euler",
+    "description": "Apply a first-order finite volume method with HLL flux and implicit backward Euler time stepping to allow larger time steps and improved stability for stiff shock problems.",
+    "literature_reference": "Harten, A., Lax, P. D., & van Leer, B. (1983). On upstream differencing and Godunov-type schemes for hyperbolic conservation laws. SIAM Review.",
+    "spatial_discretization": {
+      "scheme": "finite volume",
+      "Nx": 350,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "flux": "HLL"
+      }
+    },
+    "time_stepping": {
+      "method": "backward Euler",
+      "dt": 0.0005,
+      "Nt": null,
+      "t_final": 0.06,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {
+        "nonlinear_solver": "Newton"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_7_fvm_hllc_implicit_crank_nicolson",
+    "description": "Use a second-order finite volume method with HLLC flux and implicit Crank-Nicolson time stepping for better temporal accuracy and stability, suitable for stiff shock capturing with moderate time steps.",
+    "literature_reference": "LeVeque, R. J. (2002). Finite Volume Methods for Hyperbolic Problems. Cambridge University Press.",
+    "spatial_discretization": {
+      "scheme": "finite volume",
+      "Nx": 400,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "flux": "HLLC",
+        "reconstruction": "MUSCL",
+        "limiter": "minmod"
+      }
+    },
+    "time_stepping": {
+      "method": "Crank-Nicolson",
+      "dt": 0.0002,
+      "Nt": null,
+      "t_final": 0.06,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "nonlinear_solver": "Newton"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_8_spectral_volume_rusanov_rk3",
+    "description": "Employ a spectral volume method with Rusanov flux and third-order SSP Runge-Kutta explicit time stepping. This high-order method is designed for shock capturing with spectral accuracy in smooth regions.",
+    "literature_reference": "Liu, Y., Vinokur, M., & Wang, Z. J. (2006). Spectral (finite) volume method for conservation laws on unstructured grids: Basic formulation. Journal of Computational Physics.",
+    "spatial_discretization": {
+      "scheme": "spectral volume",
+      "Nx": 150,
+      "Ny": null,
+      "Nz": null,
+      "order": 3,
+      "extra_parameters": {
+        "flux": "Rusanov",
+        "polynomial_degree": 2
+      }
+    },
+    "time_stepping": {
+      "method": "SSP-RK3",
+      "dt": 0.0001,
+      "Nt": null,
+      "t_final": 0.06,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_9_fvm_ausm_plus_rk3",
+    "description": "Use a finite volume method with AUSM+ flux splitting and third-order SSP Runge-Kutta explicit time stepping. AUSM+ is known for low dissipation and good shock capturing properties.",
+    "literature_reference": "Liou, M.-S. (1996). A sequel to AUSM: AUSM+. Journal of Computational Physics.",
+    "spatial_discretization": {
+      "scheme": "finite volume",
+      "Nx": 500,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "flux": "AUSM+",
+        "reconstruction": "MUSCL",
+        "limiter": "van Albada"
+      }
+    },
+    "time_stepping": {
+      "method": "SSP-RK3",
+      "dt": 6e-05,
+      "Nt": null,
+      "t_final": 0.06,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_10_fvm_hllc_rk4",
+    "description": "Apply a finite volume method with HLLC flux and classical fourth-order explicit Runge-Kutta time stepping. Use MUSCL reconstruction with van Leer limiter for improved accuracy and shock resolution.",
+    "literature_reference": "Shu, C.-W. (1988). Total-variation-diminishing time discretizations. SIAM Journal on Scientific and Statistical Computing.",
+    "spatial_discretization": {
+      "scheme": "finite volume",
+      "Nx": 600,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "flux": "HLLC",
+        "reconstruction": "MUSCL",
+        "limiter": "van Leer"
+      }
+    },
+    "time_stepping": {
+      "method": "classical RK4",
+      "dt": 4e-05,
+      "Nt": null,
+      "t_final": 0.06,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {}
+    }
+  }
+]

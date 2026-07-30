@@ -1,0 +1,266 @@
+[
+  {
+    "plan_id": "FD_2ndOrder_50x50",
+    "description": "Second-order central finite difference discretization with 50x50 grid points and direct sparse solver for the resulting linear system.",
+    "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 50,
+      "Ny": 50,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_type": "uniform",
+        "boundary_condition": "homogeneous Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "FD_4thOrder_100x100",
+    "description": "Fourth-order accurate finite difference scheme on a 100x100 uniform grid with homogeneous Dirichlet boundary conditions, solved via sparse direct solver.",
+    "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 100,
+      "Ny": 100,
+      "Nz": null,
+      "order": 4,
+      "extra_parameters": {
+        "grid_type": "uniform",
+        "boundary_condition": "homogeneous Dirichlet",
+        "stencil": "compact 5-point stencil for Laplacian"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "FEM_P1_20x20_triangles",
+    "description": "Linear (P1) conforming finite element method on a 20x20 triangular mesh with homogeneous Dirichlet boundary conditions, solved by sparse direct solver.",
+    "literature_reference": "Brenner & Scott (2008), conforming Galerkin finite elements.",
+    "spatial_discretization": {
+      "scheme": "finite_element_galerkin",
+      "Nx": 20,
+      "Ny": 20,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "element_type": "triangular",
+        "mesh_type": "structured",
+        "boundary_condition": "homogeneous Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "FEM_P2_40x40_triangles",
+    "description": "Quadratic (P2) conforming finite element method on a 40x40 triangular mesh for higher accuracy, solved with a sparse direct solver.",
+    "literature_reference": "Brenner & Scott (2008), conforming Galerkin finite elements.",
+    "spatial_discretization": {
+      "scheme": "finite_element_galerkin",
+      "Nx": 40,
+      "Ny": 40,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "element_type": "triangular",
+        "mesh_type": "structured",
+        "boundary_condition": "homogeneous Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "FD_2ndOrder_100x100_multigrid",
+    "description": "Second-order finite difference discretization on 100x100 grid solved using geometric multigrid to efficiently solve the Helmholtz linear system with Dirichlet BCs.",
+    "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 100,
+      "Ny": 100,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_type": "uniform",
+        "boundary_condition": "homogeneous Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {
+        "linear_solver": "geometric multigrid"
+      }
+    }
+  },
+  {
+    "plan_id": "FEM_P1_60x60_triangles_multigrid",
+    "description": "Linear finite element method on a 60x60 triangular mesh solved with algebraic multigrid preconditioned iterative solver for efficient Helmholtz solution.",
+    "literature_reference": "Brenner & Scott (2008), conforming Galerkin finite elements.",
+    "spatial_discretization": {
+      "scheme": "finite_element_galerkin",
+      "Nx": 60,
+      "Ny": 60,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "element_type": "triangular",
+        "mesh_type": "structured",
+        "boundary_condition": "homogeneous Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {
+        "linear_solver": "algebraic multigrid preconditioned iterative solver"
+      }
+    }
+  },
+  {
+    "plan_id": "FD_2ndOrder_30x30_direct",
+    "description": "Coarse second-order finite difference discretization on 30x30 grid with direct sparse solver for quick approximate solution.",
+    "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 30,
+      "Ny": 30,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_type": "uniform",
+        "boundary_condition": "homogeneous Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "FEM_P3_30x30_triangles",
+    "description": "Cubic (P3) conforming finite element method on a 30x30 triangular mesh for high-order spatial accuracy, solved with sparse direct solver.",
+    "literature_reference": "Brenner & Scott (2008), conforming Galerkin finite elements.",
+    "spatial_discretization": {
+      "scheme": "finite_element_galerkin",
+      "Nx": 30,
+      "Ny": 30,
+      "Nz": null,
+      "order": 3,
+      "extra_parameters": {
+        "element_type": "triangular",
+        "mesh_type": "structured",
+        "boundary_condition": "homogeneous Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "FD_2ndOrder_80x80_iterative",
+    "description": "Second-order finite difference on 80x80 grid solved with preconditioned conjugate gradient iterative solver tailored for Helmholtz operator with Dirichlet BCs.",
+    "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 80,
+      "Ny": 80,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_type": "uniform",
+        "boundary_condition": "homogeneous Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {
+        "linear_solver": "preconditioned conjugate gradient"
+      }
+    }
+  },
+  {
+    "plan_id": "FEM_P1_100x100_triangles_iterative",
+    "description": "Fine linear finite element mesh 100x100 with iterative Krylov solver and incomplete LU preconditioning for efficient Helmholtz solution.",
+    "literature_reference": "Brenner & Scott (2008), conforming Galerkin finite elements.",
+    "spatial_discretization": {
+      "scheme": "finite_element_galerkin",
+      "Nx": 100,
+      "Ny": 100,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "element_type": "triangular",
+        "mesh_type": "structured",
+        "boundary_condition": "homogeneous Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {
+        "linear_solver": "Krylov iterative solver with ILU preconditioning"
+      }
+    }
+  }
+]

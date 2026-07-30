@@ -1,0 +1,35 @@
+[
+  {
+    "plan_id": "plan_08_fv_upwind_low_res_explicit_euler",
+    "duplicate_of": "plan_01_fv_upwind_first_order",
+    "signature": [
+      "finite_volume",
+      1,
+      "explicit_euler",
+      "explicit",
+      1
+    ]
+  },
+  {
+    "plan_id": "plan_09_fv_godunov_tvd_muscl_rk2",
+    "duplicate_of": "plan_06_fv_upwind_second_order_rk2",
+    "signature": [
+      "finite_volume",
+      2,
+      "ssp_runge_kutta_2",
+      "explicit",
+      2
+    ]
+  },
+  {
+    "plan_id": "plan_10_fv_godunov_tvd_weno3_rk3",
+    "duplicate_of": "plan_07_fv_godunov_tvd_eno3_rk3",
+    "signature": [
+      "finite_volume",
+      3,
+      "ssp_runge_kutta_3",
+      "explicit",
+      3
+    ]
+  }
+]

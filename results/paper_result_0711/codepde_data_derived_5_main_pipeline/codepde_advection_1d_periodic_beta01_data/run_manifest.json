@@ -1,0 +1,81 @@
+{
+  "problem_id": "codepde_advection_1d_periodic_beta01_data",
+  "problem_catalog": "data_derived_5",
+  "seed": 1,
+  "model_config": {
+    "formulator": "gpt-4.1",
+    "planner": "gpt-4.1-mini",
+    "selector": "gpt-4.1",
+    "coder": "gpt-4.1",
+    "critic": "gpt-4.1",
+    "reasoner": "gpt-4.1"
+  },
+  "output_dir": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_advection_1d_periodic_beta01_data_2026-07-11_00-41-53",
+  "family": "advection",
+  "dimension": 1,
+  "time_dependent": true,
+  "method_candidates": [
+    "finite_volume_upwind",
+    "finite_volume_godunov_tvd",
+    "explicit_ssprk"
+  ],
+  "num_raw_plans": 10,
+  "num_deduped_plans": 9,
+  "num_dedup_dropped": 1,
+  "num_evaluator_accept": 6,
+  "num_evaluator_accept_with_modification": 3,
+  "num_evaluator_reject": 0,
+  "num_selected_plans": 5,
+  "best_plan_id": "plan_05_fem_linear_lagrange_crank_nicolson",
+  "runnable_solver_scripts": [
+    {
+      "plan_id": "plan_02_fv_godunov_tvd_rk3",
+      "pde_spec_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_advection_1d_periodic_beta01_data_2026-07-11_00-41-53/code/plan_plan_02_fv_godunov_tvd_rk3/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_advection_1d_periodic_beta01_data_2026-07-11_00-41-53/code/plan_plan_02_fv_godunov_tvd_rk3/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_advection_1d_periodic_beta01_data_2026-07-11_00-41-53/code/plan_plan_02_fv_godunov_tvd_rk3/saved_solver_Dense_R1_run.py"
+    },
+    {
+      "plan_id": "plan_10_fv_high_order_weno_ssprk3",
+      "pde_spec_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_advection_1d_periodic_beta01_data_2026-07-11_00-41-53/code/plan_plan_10_fv_high_order_weno_ssprk3/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_advection_1d_periodic_beta01_data_2026-07-11_00-41-53/code/plan_plan_10_fv_high_order_weno_ssprk3/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_advection_1d_periodic_beta01_data_2026-07-11_00-41-53/code/plan_plan_10_fv_high_order_weno_ssprk3/saved_solver_Dense_R1_run.py"
+    },
+    {
+      "plan_id": "plan_04_fv_upwind_implicit_euler",
+      "pde_spec_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_advection_1d_periodic_beta01_data_2026-07-11_00-41-53/code/plan_plan_04_fv_upwind_implicit_euler/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_advection_1d_periodic_beta01_data_2026-07-11_00-41-53/code/plan_plan_04_fv_upwind_implicit_euler/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_advection_1d_periodic_beta01_data_2026-07-11_00-41-53/code/plan_plan_04_fv_upwind_implicit_euler/saved_solver_Dense_R1_run.py"
+    },
+    {
+      "plan_id": "plan_05_fem_linear_lagrange_crank_nicolson",
+      "pde_spec_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_advection_1d_periodic_beta01_data_2026-07-11_00-41-53/code/plan_plan_05_fem_linear_lagrange_crank_nicolson/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_advection_1d_periodic_beta01_data_2026-07-11_00-41-53/code/plan_plan_05_fem_linear_lagrange_crank_nicolson/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_advection_1d_periodic_beta01_data_2026-07-11_00-41-53/code/plan_plan_05_fem_linear_lagrange_crank_nicolson/saved_solver_Dense_R1_run.py"
+    },
+    {
+      "plan_id": "plan_07_fv_central_flux_rk2",
+      "pde_spec_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_advection_1d_periodic_beta01_data_2026-07-11_00-41-53/code/plan_plan_07_fv_central_flux_rk2/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_advection_1d_periodic_beta01_data_2026-07-11_00-41-53/code/plan_plan_07_fv_central_flux_rk2/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_advection_1d_periodic_beta01_data_2026-07-11_00-41-53/code/plan_plan_07_fv_central_flux_rk2/saved_solver_Dense_R1_run.py"
+    }
+  ],
+  "stage_times_s": {
+    "formulator_s": 3.202536106109619,
+    "planner_s": 23.958931922912598,
+    "selector_scoring_s": 15.459942817687988,
+    "codegen_execution_s": 108.61603307723999,
+    "final_selection_s": 3.2910189628601074,
+    "final_report_s": 4.710373163223267
+  },
+  "api_cost_totals": {
+    "requests": 11,
+    "input_tokens": 43907,
+    "cached_input_tokens": 14720,
+    "cache_write_tokens": 0,
+    "output_tokens": 15480,
+    "total_tokens": 59387,
+    "estimated_cost_usd": 0.1695292,
+    "unestimated_requests": 0
+  },
+  "api_cost_report_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_advection_1d_periodic_beta01_data_2026-07-11_00-41-53/api_cost_report.json"
+}

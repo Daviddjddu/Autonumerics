@@ -1,0 +1,52 @@
+[
+  {
+    "plan_id": "plan_fd_explicit_central_100",
+    "score": 82,
+    "rationale": "Standard, robust, and efficient for 1D wave equations. Leapfrog is accurate and stable for this problem with appropriate CFL. Implementation is straightforward and computational cost is moderate."
+  },
+  {
+    "plan_id": "plan_fd_implicit_crank_nicolson_50",
+    "score": 70,
+    "rationale": "Crank-Nicolson is unconditionally stable but less commonly used for second-order wave equations due to possible numerical dispersion. Lower spatial resolution (Nx=50) may reduce accuracy."
+  },
+  {
+    "plan_id": "plan_fem_linear_50_elements_newmark",
+    "score": 78,
+    "rationale": "Linear FEM with Newmark-beta is a standard, accurate, and stable approach for wave problems. Nx=50 is reasonable, and implementation is clear with good literature support."
+  },
+  {
+    "plan_id": "plan_fem_quadratic_100_elements_generalized_alpha",
+    "score": 90,
+    "rationale": "Quadratic FEM with 100 elements and generalized-alpha time integration offers high accuracy and good numerical dissipation control. Computational cost is higher but justified by accuracy and robustness."
+  },
+  {
+    "plan_id": "plan_spectral_chebyshev_64_runge_kutta4",
+    "score": 93,
+    "rationale": "Spectral Chebyshev methods are highly accurate for smooth solutions like this one. RK4 is efficient and easy to implement. Computational cost is higher due to small dt, but accuracy is excellent."
+  },
+  {
+    "plan_id": "plan_spectral_fourier_128_leapfrog",
+    "score": 85,
+    "rationale": "Fourier spectral methods are very accurate for periodic problems, but here Dirichlet BCs require special treatment, which can complicate implementation. High spatial resolution and leapfrog are otherwise suitable."
+  },
+  {
+    "plan_id": "plan_fdm_high_order_8th_explicit_runge_kutta",
+    "score": 88,
+    "rationale": "8th-order finite differences with RK4 provide high accuracy and efficiency for smooth problems. Nx=80 is sufficient, and implementation is manageable, though boundary treatment is more complex."
+  },
+  {
+    "plan_id": "plan_fdm_compact_6th_order_implicit_midpoint",
+    "score": 80,
+    "rationale": "Compact schemes offer spectral-like accuracy with fewer points. Implicit midpoint is stable and accurate, but implementation is more involved than standard FDM. Nx=60 is reasonable."
+  },
+  {
+    "plan_id": "plan_discontinuous_galerkin_p2_runge_kutta3",
+    "score": 75,
+    "rationale": "DG methods are flexible and high-order accurate, but more complex to implement and may be overkill for this simple 1D problem. Nx=40 is moderate, and explicit RK3 is suitable."
+  },
+  {
+    "plan_id": "plan_fdm_spectral_element_p3_newmark",
+    "score": 83,
+    "rationale": "Spectral element methods combine high accuracy with geometric flexibility. P3 with 20 elements is efficient, and Newmark-beta is robust. Implementation is more complex but justified for accuracy."
+  }
+]

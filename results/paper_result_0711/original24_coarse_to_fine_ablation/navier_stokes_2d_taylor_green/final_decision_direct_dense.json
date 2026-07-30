@@ -1,0 +1,26 @@
+{
+  "best_plan_id": "plan_adi_128",
+  "reasoning": "All plans except 'plan_spectral_fourier_64' completed successfully and are numerically reasonable for the 2D incompressible Navier-Stokes problem with periodic BCs. 'plan_spectral_fourier_64' must be discarded due to a stability error. Among the remaining plans, 'plan_adi_128' achieves the lowest L2 error (5.78e-5), outperforming both higher-resolution and lower-resolution Crank-Nicolson and Backward Euler schemes. Its runtime (0.52s) is moderate and acceptable given its superior accuracy. 'plan_fd_implicit_backward_euler_64' is fastest but less accurate (L2 error 1.20e-4). 'plan_fem_implicit_cn_128' is much less accurate (L2 error 1.00e-2) despite being faster. 'plan_fd_implicit_cn_128' is both slower and less accurate than 'plan_adi_128'. Therefore, 'plan_adi_128' offers the best balance of accuracy and efficiency.",
+  "ranking": [
+    {
+      "plan_id": "plan_adi_128",
+      "rank": 1
+    },
+    {
+      "plan_id": "plan_fd_implicit_backward_euler_64",
+      "rank": 2
+    },
+    {
+      "plan_id": "plan_fd_implicit_cn_128",
+      "rank": 3
+    },
+    {
+      "plan_id": "plan_fem_implicit_cn_128",
+      "rank": 4
+    },
+    {
+      "plan_id": "plan_spectral_fourier_64",
+      "rank": 5
+    }
+  ]
+}

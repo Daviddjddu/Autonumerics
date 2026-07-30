@@ -1,0 +1,212 @@
+[
+  {
+    "problem_id": "mhd_1d_brio_wu_shock_tube",
+    "plan_id": "plan_fd_rk3_lowres",
+    "coarse_success": false,
+    "direct_success": false,
+    "coarse_rejected_before_dense": false,
+    "coarse_execution_stage_runtime_s": 127.72834205627441,
+    "direct_execution_stage_runtime_s": 96.0,
+    "runtime_delta_s_direct_minus_coarse": -31.728342056274414,
+    "runtime_reduction_percent_vs_direct": -33.05035630861918,
+    "coarse_dense_attempted": true,
+    "direct_dense_attempted": null,
+    "coarse_total_coarse_attempts": 2,
+    "coarse_total_dense_attempts": 0,
+    "direct_total_dense_attempts": 0,
+    "coarse_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": null,
+      "analytic_skipped": null,
+      "residual_note": null
+    },
+    "direct_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": null,
+      "analytic_skipped": null,
+      "residual_note": null
+    },
+    "coarse_primary_quality": {
+      "metric_name": null,
+      "metric_value": null
+    },
+    "direct_primary_quality": {
+      "metric_name": null,
+      "metric_value": null
+    }
+  },
+  {
+    "problem_id": "mhd_1d_brio_wu_shock_tube",
+    "plan_id": "plan_fd_rk4_medres",
+    "coarse_success": false,
+    "direct_success": false,
+    "coarse_rejected_before_dense": true,
+    "coarse_execution_stage_runtime_s": 0.003782033920288086,
+    "direct_execution_stage_runtime_s": 96.0,
+    "runtime_delta_s_direct_minus_coarse": 95.99621796607971,
+    "runtime_reduction_percent_vs_direct": 99.99606038133304,
+    "coarse_dense_attempted": false,
+    "direct_dense_attempted": null,
+    "coarse_total_coarse_attempts": 0,
+    "coarse_total_dense_attempts": 0,
+    "direct_total_dense_attempts": 0,
+    "coarse_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": null,
+      "analytic_skipped": null,
+      "residual_note": null
+    },
+    "direct_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": null,
+      "analytic_skipped": null,
+      "residual_note": null
+    },
+    "coarse_primary_quality": {
+      "metric_name": null,
+      "metric_value": null
+    },
+    "direct_primary_quality": {
+      "metric_name": null,
+      "metric_value": null
+    }
+  },
+  {
+    "problem_id": "mhd_1d_brio_wu_shock_tube",
+    "plan_id": "plan_fd_rk2_lowres_roe",
+    "coarse_success": false,
+    "direct_success": false,
+    "coarse_rejected_before_dense": false,
+    "coarse_execution_stage_runtime_s": 86.02514910697937,
+    "direct_execution_stage_runtime_s": 96.0,
+    "runtime_delta_s_direct_minus_coarse": 9.97485089302063,
+    "runtime_reduction_percent_vs_direct": 10.390469680229822,
+    "coarse_dense_attempted": true,
+    "direct_dense_attempted": null,
+    "coarse_total_coarse_attempts": 2,
+    "coarse_total_dense_attempts": 0,
+    "direct_total_dense_attempts": 0,
+    "coarse_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": null,
+      "analytic_skipped": null,
+      "residual_note": null
+    },
+    "direct_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": null,
+      "analytic_skipped": null,
+      "residual_note": null
+    },
+    "coarse_primary_quality": {
+      "metric_name": null,
+      "metric_value": null
+    },
+    "direct_primary_quality": {
+      "metric_name": null,
+      "metric_value": null
+    }
+  },
+  {
+    "problem_id": "mhd_1d_brio_wu_shock_tube",
+    "plan_id": "plan_fd_implicit_euler_lowres",
+    "coarse_success": false,
+    "direct_success": false,
+    "coarse_rejected_before_dense": false,
+    "coarse_execution_stage_runtime_s": 60.15556025505066,
+    "direct_execution_stage_runtime_s": 96.0,
+    "runtime_delta_s_direct_minus_coarse": 35.84443974494934,
+    "runtime_reduction_percent_vs_direct": 37.33795806765556,
+    "coarse_dense_attempted": true,
+    "direct_dense_attempted": null,
+    "coarse_total_coarse_attempts": 1,
+    "coarse_total_dense_attempts": 0,
+    "direct_total_dense_attempts": 0,
+    "coarse_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": null,
+      "analytic_skipped": null,
+      "residual_note": null
+    },
+    "direct_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": null,
+      "analytic_skipped": null,
+      "residual_note": null
+    },
+    "coarse_primary_quality": {
+      "metric_name": null,
+      "metric_value": null
+    },
+    "direct_primary_quality": {
+      "metric_name": null,
+      "metric_value": null
+    }
+  },
+  {
+    "problem_id": "mhd_1d_brio_wu_shock_tube",
+    "plan_id": "plan_fd_crank_nicolson_medres",
+    "coarse_success": false,
+    "direct_success": false,
+    "coarse_rejected_before_dense": true,
+    "coarse_execution_stage_runtime_s": 0.49361491203308105,
+    "direct_execution_stage_runtime_s": 96.0,
+    "runtime_delta_s_direct_minus_coarse": 95.50638508796692,
+    "runtime_reduction_percent_vs_direct": 99.48581779996555,
+    "coarse_dense_attempted": false,
+    "direct_dense_attempted": null,
+    "coarse_total_coarse_attempts": 0,
+    "coarse_total_dense_attempts": 0,
+    "direct_total_dense_attempts": 0,
+    "coarse_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": null,
+      "analytic_skipped": null,
+      "residual_note": null
+    },
+    "direct_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": null,
+      "analytic_skipped": null,
+      "residual_note": null
+    },
+    "coarse_primary_quality": {
+      "metric_name": null,
+      "metric_value": null
+    },
+    "direct_primary_quality": {
+      "metric_name": null,
+      "metric_value": null
+    }
+  }
+]

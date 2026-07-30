@@ -1,0 +1,46 @@
+[
+  {
+    "plan_id": "plan_fd_polar_coordinates_fdm",
+    "duplicate_of": "plan_fd_5pt_stencil_cartesian_masked",
+    "signature": [
+      "finite_difference",
+      2,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "plan_id": "plan_fem_mixed_order_p1p0",
+    "duplicate_of": "plan_fem_p1_uniform_mesh",
+    "signature": [
+      "finite_element_galerkin",
+      1,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "plan_id": "plan_fem_discontinuous_galerkin_p1",
+    "duplicate_of": "plan_fem_p1_uniform_mesh",
+    "signature": [
+      "finite_element_galerkin",
+      1,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "plan_id": "plan_fd_embedded_boundary_method",
+    "duplicate_of": "plan_fd_5pt_stencil_cartesian_masked",
+    "signature": [
+      "finite_difference",
+      2,
+      null,
+      null,
+      null
+    ]
+  }
+]

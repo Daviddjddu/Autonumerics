@@ -1,0 +1,238 @@
+[
+  {
+    "plan_id": "plan_03_fem_singularity_enriched",
+    "plan": {
+      "plan_id": "plan_03_fem_singularity_enriched",
+      "description": "Use an extended finite element method (XFEM) to enrich the approximation space with singular functions capturing the crack tip behavior, avoiding mesh conformity to the slit.",
+      "literature_reference": "Belytschko et al., \"Elastic crack growth in finite elements with minimal remeshing\", Int. J. Numer. Meth. Eng., 1999",
+      "spatial_discretization": {
+        "scheme": "Extended Finite Element Method (XFEM)",
+        "Nx": 2000,
+        "Ny": null,
+        "Nz": null,
+        "order": 1,
+        "extra_parameters": {
+          "enrichment_functions": "singular crack tip functions",
+          "mesh_type": "structured or unstructured"
+        }
+      },
+      "time_stepping": {
+        "method": null,
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": null,
+        "order": null,
+        "extra_parameters": {}
+      },
+      "_llm_score": 93,
+      "_llm_score_rationale": "XFEM with singular enrichment is specifically designed for crack-tip problems, providing high accuracy without excessive mesh refinement. Implementation is more complex, but for this problem it is likely the most accurate and efficient."
+    },
+    "error": "plan worker exited with code -9 without returning a result",
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 109.08267617225647,
+    "coarse_precheck_attempted": false,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": false,
+    "dense_evaluation_passed": false,
+    "last_failed_phase": "plan_worker_failure",
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 0
+  },
+  {
+    "plan_id": "plan_10_singular_function_boundary_integral",
+    "plan": {
+      "plan_id": "plan_10_singular_function_boundary_integral",
+      "description": "Implement a boundary integral method enhanced with singular function expansions at the crack tip to accurately represent the solution behavior, discretizing only boundaries with adaptive panel refinement.",
+      "literature_reference": "Kress, \"Linear Integral Equations\", Springer, 1999",
+      "spatial_discretization": {
+        "scheme": "Singular Function Boundary Integral Method",
+        "Nx": 800,
+        "Ny": null,
+        "Nz": null,
+        "order": null,
+        "extra_parameters": {
+          "panel_refinement": "adaptive near crack tip",
+          "singular_expansions": true
+        }
+      },
+      "time_stepping": {
+        "method": null,
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": null,
+        "order": null,
+        "extra_parameters": {}
+      },
+      "_llm_score": 91,
+      "_llm_score_rationale": "Boundary integral methods with singular function expansions are highly accurate for crack-tip problems, efficiently capturing the singularity with fewer unknowns. Implementation is advanced but very well-suited for this PDE."
+    },
+    "error": "plan run exceeded 120 seconds",
+    "plan_timed_out": true,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 120.0,
+    "coarse_precheck_attempted": false,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": false,
+    "dense_evaluation_passed": false,
+    "last_failed_phase": "plan_timeout",
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 0
+  },
+  {
+    "plan_id": "plan_02_fem_higher_order",
+    "plan": {
+      "plan_id": "plan_02_fem_higher_order",
+      "description": "Apply a higher-order finite element method (quadratic Lagrange elements, P2) on an unstructured mesh with local refinement near the slit to better resolve the singularity and improve accuracy.",
+      "literature_reference": "Szabo & Babuska, \"Finite Element Analysis\", Wiley, 1991",
+      "spatial_discretization": {
+        "scheme": "Finite Element Method (FEM)",
+        "Nx": 3000,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "mesh_type": "unstructured triangular",
+          "mesh_refinement": "local refinement near slit",
+          "element_type": "Lagrange P2"
+        }
+      },
+      "time_stepping": {
+        "method": null,
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": null,
+        "order": null,
+        "extra_parameters": {}
+      },
+      "_llm_score": 90,
+      "_llm_score_rationale": "Higher-order FEM (P2) on a refined mesh offers improved accuracy for the same degrees of freedom, especially near singularities, and is well-supported in modern FEM codes. Slightly higher computational cost, but overall highly suitable."
+    },
+    "error": "plan run exceeded 120 seconds",
+    "plan_timed_out": true,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 120.0,
+    "coarse_precheck_attempted": false,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": false,
+    "dense_evaluation_passed": false,
+    "last_failed_phase": "plan_timeout",
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 0
+  },
+  {
+    "plan_id": "plan_01_fem_unstructured",
+    "plan": {
+      "plan_id": "plan_01_fem_unstructured",
+      "description": "Use a finite element method with unstructured triangular mesh refined near the crack tip to capture the singularity accurately. Employ linear Lagrange elements (P1) with mesh grading towards the slit tip.",
+      "literature_reference": "Babuska & Guo, \"The h-p version of the finite element method for domains with curved boundaries and singularities\", SIAM J. Numer. Anal., 1992",
+      "spatial_discretization": {
+        "scheme": "Finite Element Method (FEM)",
+        "Nx": 5000,
+        "Ny": null,
+        "Nz": null,
+        "order": 1,
+        "extra_parameters": {
+          "mesh_type": "unstructured triangular",
+          "mesh_refinement": "graded mesh near crack tip",
+          "element_type": "Lagrange P1"
+        }
+      },
+      "time_stepping": {
+        "method": null,
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": null,
+        "order": null,
+        "extra_parameters": {}
+      },
+      "_llm_score": 88,
+      "_llm_score_rationale": "Unstructured FEM with mesh grading near the crack tip is a robust and standard approach for singularities in complex domains. It is accurate and flexible, though implementation and mesh generation require care."
+    },
+    "error": "plan run exceeded 120 seconds",
+    "plan_timed_out": true,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 120.0,
+    "coarse_precheck_attempted": false,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": false,
+    "dense_evaluation_passed": false,
+    "last_failed_phase": "plan_timeout",
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 0
+  },
+  {
+    "plan_id": "plan_06_spectral_element",
+    "plan": {
+      "plan_id": "plan_06_spectral_element",
+      "description": "Employ a spectral element method with high-order polynomial basis functions on quadrilateral elements, using mesh refinement near the crack tip to resolve the singularity.",
+      "literature_reference": "Patera, \"A spectral element method for fluid dynamics: laminar flow in a channel expansion\", J. Comput. Phys., 1984",
+      "spatial_discretization": {
+        "scheme": "Spectral Element Method",
+        "Nx": 100,
+        "Ny": null,
+        "Nz": null,
+        "order": 8,
+        "extra_parameters": {
+          "element_type": "quadrilateral",
+          "mesh_refinement": "graded near crack tip"
+        }
+      },
+      "time_stepping": {
+        "method": null,
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": null,
+        "order": null,
+        "extra_parameters": {}
+      },
+      "_llm_score": 85,
+      "_llm_score_rationale": "Spectral element methods offer high accuracy and efficiency, especially with mesh refinement near singularities. Implementation is more involved, particularly for nontrivial domains, but overall very suitable."
+    },
+    "metrics": {
+      "runtime_s": 34.10929083824158,
+      "l2_error": 0.9999999999988108,
+      "max_error": 0.9238795325112867,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study_hard25/stability_paired_rerun_last10/ablation_2026-07-10_15-19-16/no_pipeline_stability/run_poisson_2d_slit_domain_crack_tip_2026-07-10_17-15-47/code/plan_plan_06_spectral_element/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 34.22636127471924
+  }
+]

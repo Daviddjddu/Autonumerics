@@ -1,0 +1,260 @@
+{
+  "abstain": false,
+  "abstention_reason": null,
+  "batch_job_label": "original24_main_agent_batch_gpt41_v2_20260713",
+  "blind_evaluator_version": "0.2.0-sidecar",
+  "candidate_pool_scope": "main",
+  "equivalent_preferred_set": [
+    "candidate_E"
+  ],
+  "evaluator_mode_version": "agent_blind_evaluator_v2",
+  "experiment_label": "original24_main_agent_batch_gpt41_v2_20260713",
+  "global_warnings": [
+    "No candidate provided direct numerical diagnostics, solution arrays, or refinement evidence; accuracy cannot be directly verified."
+  ],
+  "input_manifest_hash": "ee16c34577acafa95b6145f9219bcc7209ca75a9e294cbac0539cd61a19b201c",
+  "locked": true,
+  "mode": "agent_blind_evaluator",
+  "model": "gpt-4.1",
+  "problem_id": "shallow_water_1d_linearized",
+  "prompt_sha256": "918d0d891a98865f8381822ce95d89cfb869bac9a41aaa5059882e22308cbc09",
+  "ranking": [
+    {
+      "candidate_id": "candidate_E",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 1,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Solver runtime is moderate (0.033s); no retries or restarts; efficiency is reasonable for spectral implicit method."
+        ],
+        "implementation_fidelity": [
+          "Plan and code summary match the PDE, domain, BCs, and method; no evidence of missing terms or parameter mismatch."
+        ],
+        "method_pde_compatibility": [
+          "Fourier spectral method with Crank-Nicolson is highly compatible with linearized shallow water equations with periodic BCs."
+        ],
+        "numerical_verification": [
+          "No direct diagnostics, but spectral Crank-Nicolson is stable and accurate for linear periodic problems; successful execution with no failure or instability reported."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 3,
+        "implementation_fidelity": 16,
+        "method_pde_compatibility": 22,
+        "numerical_verification": 25,
+        "total": 66
+      },
+      "strengths": [
+        "Spectral method with implicit time stepping is well-suited for this linear periodic PDE.",
+        "No execution failures or instability.",
+        "Plan and code summary are consistent with the problem specification."
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "Accuracy cannot be directly verified due to missing diagnostics."
+      ],
+      "weaknesses": [
+        "No direct numerical diagnostics or refinement evidence.",
+        "No solution or BC/IC error output."
+      ]
+    },
+    {
+      "candidate_id": "candidate_B",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 2,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Fastest solver runtime (0.003s); no retries or restarts."
+        ],
+        "implementation_fidelity": [
+          "Plan and code summary match the PDE, domain, BCs, and method; no evidence of missing terms or parameter mismatch."
+        ],
+        "method_pde_compatibility": [
+          "Finite difference with Crank-Nicolson is compatible with linearized shallow water equations and periodic BCs."
+        ],
+        "numerical_verification": [
+          "No direct diagnostics, but Crank-Nicolson with finite differences is stable for linear periodic problems; successful execution with no instability."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 5,
+        "implementation_fidelity": 16,
+        "method_pde_compatibility": 20,
+        "numerical_verification": 23,
+        "total": 64
+      },
+      "strengths": [
+        "Implicit method is stable for this problem.",
+        "No execution failures.",
+        "Efficient runtime."
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "Accuracy cannot be directly verified due to missing diagnostics."
+      ],
+      "weaknesses": [
+        "No direct numerical diagnostics or refinement evidence.",
+        "No solution or BC/IC error output.",
+        "Finite difference is less accurate than spectral for smooth periodic problems."
+      ]
+    },
+    {
+      "candidate_id": "candidate_C",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 3,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Moderate solver runtime (0.024s); no retries or restarts."
+        ],
+        "implementation_fidelity": [
+          "Plan and code summary match the PDE, domain, BCs, and method; no evidence of missing terms or parameter mismatch."
+        ],
+        "method_pde_compatibility": [
+          "Spectral method with explicit RK4 is compatible for smooth linear periodic PDEs, but explicit time stepping may be less robust for stiff cases."
+        ],
+        "numerical_verification": [
+          "No direct diagnostics, but spectral RK4 is stable for this linear periodic problem at moderate time step; successful execution."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 3,
+        "implementation_fidelity": 15,
+        "method_pde_compatibility": 21,
+        "numerical_verification": 22,
+        "total": 61
+      },
+      "strengths": [
+        "Spectral method is highly accurate for smooth periodic problems.",
+        "No execution failures."
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "Accuracy cannot be directly verified due to missing diagnostics."
+      ],
+      "weaknesses": [
+        "No direct numerical diagnostics or refinement evidence.",
+        "Explicit time stepping may be less robust for stiff problems."
+      ]
+    },
+    {
+      "candidate_id": "candidate_D",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 4,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Solver runtime is reasonable (0.026s); no retries or restarts."
+        ],
+        "implementation_fidelity": [
+          "Plan and code summary match the PDE, domain, BCs, and method; no evidence of missing terms or parameter mismatch."
+        ],
+        "method_pde_compatibility": [
+          "Finite difference with explicit RK4 is compatible for linear periodic PDEs, but less accurate than spectral and less robust than implicit for stiff problems."
+        ],
+        "numerical_verification": [
+          "No direct diagnostics, but explicit RK4 with finite differences is stable for this problem at small enough time step; successful execution."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 3,
+        "implementation_fidelity": 15,
+        "method_pde_compatibility": 18,
+        "numerical_verification": 21,
+        "total": 57
+      },
+      "strengths": [
+        "Standard method for this class of problem.",
+        "No execution failures."
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "Accuracy cannot be directly verified due to missing diagnostics."
+      ],
+      "weaknesses": [
+        "No direct numerical diagnostics or refinement evidence.",
+        "Explicit time stepping may be less robust for stiff problems.",
+        "Finite difference is less accurate than spectral for smooth periodic problems."
+      ]
+    },
+    {
+      "candidate_id": "candidate_A",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 5,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Very fast solver runtime (0.0017s); no retries or restarts."
+        ],
+        "implementation_fidelity": [
+          "Plan and code summary match the PDE, domain, BCs, and method; no evidence of missing terms or parameter mismatch."
+        ],
+        "method_pde_compatibility": [
+          "IMEX RK is compatible for problems with mixed stiffness, but for this linear, non-stiff, periodic problem, fully implicit or spectral methods are more natural."
+        ],
+        "numerical_verification": [
+          "No direct diagnostics, but IMEX RK is a reasonable choice for linearized shallow water; successful execution."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 5,
+        "implementation_fidelity": 15,
+        "method_pde_compatibility": 18,
+        "numerical_verification": 20,
+        "total": 58
+      },
+      "strengths": [
+        "IMEX RK is robust for mixed problems.",
+        "No execution failures.",
+        "Very efficient runtime."
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "Accuracy cannot be directly verified due to missing diagnostics."
+      ],
+      "weaknesses": [
+        "No direct numerical diagnostics or refinement evidence.",
+        "IMEX is not necessary for this linear, non-stiff problem.",
+        "Finite difference is less accurate than spectral for smooth periodic problems."
+      ]
+    }
+  ],
+  "seed": 20260713,
+  "selected_candidate_id": "candidate_E",
+  "selection_basis": [
+    "All candidates executed successfully with no evidence of instability or failure.",
+    "No direct numerical diagnostics or refinement evidence for any candidate; scores are based on method suitability, plan/code consistency, and execution metadata.",
+    "Spectral methods with implicit time stepping (candidate_E) are most compatible and reliable for this linear periodic PDE.",
+    "Finite difference and explicit methods are less accurate for smooth periodic problems.",
+    "Efficiency is only used as a tie-breaker; candidate_E is preferred for method compatibility and reliability."
+  ],
+  "temperature": 0.0,
+  "timestamp_utc": "2026-07-13T17:44:09.859439+00:00"
+}

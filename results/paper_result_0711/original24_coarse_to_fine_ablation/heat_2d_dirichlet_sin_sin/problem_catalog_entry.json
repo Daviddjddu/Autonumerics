@@ -1,0 +1,14 @@
+{
+  "id": "heat_2d_dirichlet_sin_sin",
+  "family": "heat",
+  "dimension": 2,
+  "order": 2,
+  "time_dependent": true,
+  "linear": true,
+  "stiff": false,
+  "t_span": [
+    0.0,
+    0.1
+  ],
+  "description": "Solve the 2D heat equation u_t = alpha*(u_xx + u_yy) on (x,y) in [0,1]x[0,1], t in [0,0.1].\nTake alpha = 0.1. Homogeneous Dirichlet boundary conditions u=0 on the boundary.\nInitial condition u(x,y,0)=sin(pi*x)*sin(pi*y).\nAnalytic solution: exp(-0.1*pi^2*2*t)*sin(pi*x)*sin(pi*y)."
+}

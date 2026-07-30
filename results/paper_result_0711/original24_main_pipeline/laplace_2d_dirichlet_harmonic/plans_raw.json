@@ -1,0 +1,257 @@
+[
+  {
+    "plan_id": "plan_fd_loworder_50x50",
+    "description": "Low-order finite difference discretization with 50x50 grid for Laplace equation with Dirichlet BCs",
+    "literature_reference": "Strikwerda (2004), finite-difference elliptic discretizations",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 50,
+      "Ny": 50,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "stencil": "5-point Laplacian"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_fd_highorder_100x100",
+    "description": "Higher-order finite difference discretization with 100x100 grid using 9-point Laplacian stencil",
+    "literature_reference": "Strikwerda (2004), finite-difference elliptic discretizations",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 100,
+      "Ny": 100,
+      "Nz": null,
+      "order": 4,
+      "extra_parameters": {
+        "stencil": "9-point Laplacian"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_fem_linear_tri_50x50",
+    "description": "Linear Lagrange finite element method on triangular mesh with ~50x50 nodes",
+    "literature_reference": "Brenner & Scott (2008), conforming Galerkin finite elements",
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 50,
+      "Ny": 50,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "element_type": "triangular",
+        "mesh_type": "unstructured"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_fem_quadratic_quad_40x40",
+    "description": "Quadratic Lagrange finite element method on quadrilateral mesh with 40x40 elements",
+    "literature_reference": "Brenner & Scott (2008), conforming Galerkin finite elements",
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 40,
+      "Ny": 40,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "element_type": "quadrilateral",
+        "mesh_type": "structured"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_fem_mixed_order_tri_60x60",
+    "description": "Mixed-order finite element method with quadratic velocity and linear pressure analog for Laplace problem on triangular mesh",
+    "literature_reference": "Brenner & Scott (2008), conforming Galerkin finite elements",
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 60,
+      "Ny": 60,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "element_type": "triangular",
+        "mesh_type": "unstructured",
+        "mixed_order": {
+          "primary_variable": 2,
+          "secondary_variable": 1
+        }
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_fd_multigrid_80x80",
+    "description": "Finite difference discretization with 80x80 grid combined with multigrid solver for efficient elliptic solve",
+    "literature_reference": "Strikwerda (2004), finite-difference elliptic discretizations",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 80,
+      "Ny": 80,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "stencil": "5-point Laplacian",
+        "solver": "multigrid"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_fem_hp_adaptive_50x50",
+    "description": "hp-adaptive finite element method with local mesh refinement and polynomial order up to 3 on triangular mesh",
+    "literature_reference": "Brenner & Scott (2008), conforming Galerkin finite elements",
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 50,
+      "Ny": 50,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "element_type": "triangular",
+        "mesh_type": "unstructured",
+        "hp_adaptivity": true,
+        "max_order": 3
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_fd_compact_60x60",
+    "description": "Compact finite difference scheme with 60x60 grid for higher accuracy Laplace discretization",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 60,
+      "Ny": 60,
+      "Nz": null,
+      "order": 4,
+      "extra_parameters": {
+        "stencil": "compact 9-point"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_fem_nonconforming_50x50",
+    "description": "Nonconforming finite element method (e.g., Crouzeix-Raviart) on triangular mesh with 50x50 nodes",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 50,
+      "Ny": 50,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "element_type": "triangular",
+        "mesh_type": "unstructured",
+        "nonconforming": true
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_fem_spectral_element_32x32",
+    "description": "Spectral element method with high-order polynomials (order 6) on structured quadrilateral mesh 32x32",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 32,
+      "Ny": 32,
+      "Nz": null,
+      "order": 6,
+      "extra_parameters": {
+        "element_type": "quadrilateral",
+        "mesh_type": "structured",
+        "spectral_element": true
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  }
+]

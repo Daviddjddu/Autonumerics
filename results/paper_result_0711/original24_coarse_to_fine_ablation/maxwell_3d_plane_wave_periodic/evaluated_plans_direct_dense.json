@@ -1,0 +1,402 @@
+[
+  {
+    "plan_id": "plan_fd_3d_rk3_low",
+    "plan": {
+      "plan_id": "plan_fd_3d_rk3_low",
+      "description": "3D finite difference with 2nd-order central differences in space and explicit 3rd-order Runge-Kutta time stepping, low resolution",
+      "literature_reference": "Strikwerda (2004), standard Runge-Kutta time integration for nonstiff semi-discrete systems.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 32,
+        "Ny": 32,
+        "Nz": 32,
+        "order": 2,
+        "extra_parameters": {
+          "stencil": "central",
+          "periodic_bc": true
+        }
+      },
+      "time_stepping": {
+        "method": "RK3",
+        "dt": 0.02,
+        "Nt": 50,
+        "t_final": 1.0,
+        "explicit_or_implicit": "explicit",
+        "order": 3,
+        "extra_parameters": {
+          "cfl_condition": "dt chosen conservatively for stability"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_3d_rk3_low",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Accepted without modification; while lower in resolution and order, it is efficient and stable for the problem, with no structural incompatibilities detected."
+    },
+    "branch_name": "direct_dense",
+    "metrics": {
+      "branch_name": "direct_dense",
+      "runtime_s": 0.09487414360046387,
+      "l2_error": 0.006413131668110146,
+      "max_error": 0.009068518148370659,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "analytic_error_note": null,
+      "explicit_l2_required": true,
+      "quality_metric_valid": true,
+      "residual_note": ""
+    },
+    "coarse_precheck_attempted": false,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 1,
+    "execution_stage_runtime_s": 0.09487414360046387
+  },
+  {
+    "plan_id": "plan_fd_3d_imex_rk_medium",
+    "plan": {
+      "plan_id": "plan_fd_3d_imex_rk_medium",
+      "description": "3D finite difference with 4th-order central differences in space and IMEX RK scheme treating curl terms explicitly, medium resolution",
+      "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 64,
+        "Ny": 64,
+        "Nz": 64,
+        "order": 4,
+        "extra_parameters": {
+          "stencil": "central",
+          "periodic_bc": true
+        }
+      },
+      "time_stepping": {
+        "method": "IMEX RK",
+        "dt": 0.02,
+        "Nt": 50,
+        "t_final": 1.0,
+        "explicit_or_implicit": "semi-implicit",
+        "order": 3,
+        "extra_parameters": {
+          "explicit_terms": "curl operators",
+          "implicit_terms": "none (or stabilizing terms if added)"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_3d_imex_rk_medium",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Accepted without modification; the IMEX RK scheme is well-suited for this non-stiff, oscillatory problem, providing a good balance of stability, accuracy, and efficiency."
+    },
+    "branch_name": "direct_dense",
+    "metrics": {
+      "branch_name": "direct_dense",
+      "runtime_s": 1.2780179977416992,
+      "l2_error": 1.6829400208906369,
+      "max_error": 2.380036602201693,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "analytic_error_note": null,
+      "explicit_l2_required": true,
+      "quality_metric_valid": true,
+      "residual_note": ""
+    },
+    "coarse_precheck_attempted": false,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 1,
+    "execution_stage_runtime_s": 1.2780179977416992
+  },
+  {
+    "plan_id": "plan_fd_3d_backward_euler_low",
+    "plan": {
+      "plan_id": "plan_fd_3d_backward_euler_low",
+      "description": "3D finite difference with 2nd-order central differences in space and implicit backward Euler time stepping, low resolution",
+      "literature_reference": "Strikwerda (2004), implicit time stepping for wave equations.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 32,
+        "Ny": 32,
+        "Nz": 32,
+        "order": 2,
+        "extra_parameters": {
+          "stencil": "central",
+          "periodic_bc": true
+        }
+      },
+      "time_stepping": {
+        "method": "Backward Euler",
+        "dt": 0.05,
+        "Nt": 20,
+        "t_final": 1.0,
+        "explicit_or_implicit": "implicit",
+        "order": 1,
+        "extra_parameters": {
+          "solver": "iterative linear solver"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_3d_backward_euler_low",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Accepted without modification; although backward Euler is only first-order accurate and dissipative for waves, it is stable and efficient at low resolution, with no incompatibilities detected."
+    },
+    "branch_name": "direct_dense",
+    "metrics": {
+      "branch_name": "direct_dense",
+      "runtime_s": 0.020207881927490234,
+      "l2_error": 0.03088445621543698,
+      "max_error": 0.04367017776045568,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "analytic_error_note": null,
+      "explicit_l2_required": true,
+      "quality_metric_valid": true,
+      "residual_note": ""
+    },
+    "coarse_precheck_attempted": false,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 1,
+    "execution_stage_runtime_s": 0.020207881927490234
+  },
+  {
+    "plan_id": "plan_fd_3d_rk4_medium",
+    "plan": {
+      "plan_id": "plan_fd_3d_rk4_medium",
+      "description": "3D finite difference with 4th-order central differences in space and classical explicit RK4 time stepping, medium resolution",
+      "literature_reference": "Strikwerda (2004), standard Runge-Kutta time integration for nonstiff semi-discrete systems.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 64,
+        "Ny": 64,
+        "Nz": 64,
+        "order": 4,
+        "extra_parameters": {
+          "stencil": "central",
+          "periodic_bc": true
+        }
+      },
+      "time_stepping": {
+        "method": "RK4",
+        "dt": 0.01,
+        "Nt": 100,
+        "t_final": 1.0,
+        "explicit_or_implicit": "explicit",
+        "order": 4,
+        "extra_parameters": {
+          "cfl_condition": "dt chosen to satisfy CFL for wave speed c=1 on uniform grid"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_3d_rk4_medium",
+        "verdict": "accept_with_modification",
+        "total_score": 97.3,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 82,
+        "red_flags": [],
+        "recommended_changes": [
+          "Time-history storage may be expensive; consider saving only diagnostics/final state."
+        ],
+        "reasoning_summary": "Time-history storage may be expensive; consider saving only diagnostics/final state.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 97,
+      "_llm_score_rationale": "This plan is robust and accurate for the 3D Maxwell system with periodic BCs, using 4th-order spatial and RK4 time integration. The only drawback is moderate computational cost due to time-history storage, as noted in the evaluation."
+    },
+    "branch_name": "direct_dense",
+    "metrics": {
+      "branch_name": "direct_dense",
+      "runtime_s": 3.336282968521118,
+      "l2_error": 1.6829402984127222,
+      "max_error": 2.380036994676801,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "analytic_error_note": null,
+      "explicit_l2_required": true,
+      "quality_metric_valid": true,
+      "residual_note": ""
+    },
+    "coarse_precheck_attempted": false,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 1,
+    "execution_stage_runtime_s": 3.336282968521118
+  },
+  {
+    "plan_id": "plan_fd_3d_rk2_medium",
+    "plan": {
+      "plan_id": "plan_fd_3d_rk2_medium",
+      "description": "3D finite difference with 2nd-order central differences in space and explicit 2nd-order Runge-Kutta time stepping, medium resolution",
+      "literature_reference": "Strikwerda (2004), standard Runge-Kutta time integration for nonstiff semi-discrete systems.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 64,
+        "Ny": 64,
+        "Nz": 64,
+        "order": 2,
+        "extra_parameters": {
+          "stencil": "central",
+          "periodic_bc": true
+        }
+      },
+      "time_stepping": {
+        "method": "RK2",
+        "dt": 0.01,
+        "Nt": 100,
+        "t_final": 1.0,
+        "explicit_or_implicit": "explicit",
+        "order": 2,
+        "extra_parameters": {
+          "cfl_condition": "dt chosen conservatively for stability"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_3d_rk2_medium",
+        "verdict": "accept_with_modification",
+        "total_score": 97.3,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 82,
+        "red_flags": [],
+        "recommended_changes": [
+          "Time-history storage may be expensive; consider saving only diagnostics/final state."
+        ],
+        "reasoning_summary": "Time-history storage may be expensive; consider saving only diagnostics/final state.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 97,
+      "_llm_score_rationale": "Accepted with minor modification; this plan is stable and efficient with moderate accuracy, and only minor concerns about storage cost."
+    },
+    "branch_name": "direct_dense",
+    "metrics": {
+      "branch_name": "direct_dense",
+      "runtime_s": 0.8989078998565674,
+      "l2_error": 0.001589020881603538,
+      "max_error": 0.002246869370658454,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "analytic_error_note": null,
+      "explicit_l2_required": true,
+      "quality_metric_valid": true,
+      "residual_note": ""
+    },
+    "coarse_precheck_attempted": false,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 1,
+    "execution_stage_runtime_s": 0.8989078998565674
+  }
+]

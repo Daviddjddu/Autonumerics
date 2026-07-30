@@ -1,0 +1,352 @@
+[
+  {
+    "plan_id": "plan_01_spectral_ETDRK4",
+    "plan": {
+      "plan_id": "plan_01_spectral_ETDRK4",
+      "description": "Use a Fourier spectral method for spatial discretization with periodic boundary conditions and integrate in time using the Exponential Time Differencing Runge-Kutta 4th order (ETDRK4) method, which is well-suited for stiff dispersive PDEs like KdV.",
+      "literature_reference": "Cox and Matthews, J. Comput. Phys., 2002",
+      "spatial_discretization": {
+        "scheme": "Fourier spectral",
+        "Nx": 256,
+        "Ny": null,
+        "Nz": null,
+        "order": null,
+        "extra_parameters": {
+          "domain": [
+            -20.0,
+            20.0
+          ],
+          "periodic": true
+        }
+      },
+      "time_stepping": {
+        "method": "ETDRK4",
+        "dt": 0.001,
+        "Nt": 1000,
+        "t_final": 1.0,
+        "explicit_or_implicit": "explicit",
+        "order": 4,
+        "extra_parameters": {}
+      },
+      "_llm_score": 98,
+      "_llm_score_rationale": "Fourier spectral with ETDRK4 is a gold standard for periodic, smooth problems like KdV. High accuracy, efficiency, and well-established in the literature. Implementation is straightforward with available references."
+    },
+    "metrics": {
+      "runtime_s": 13.551037073135376,
+      "l2_error": 5.0073777174339975,
+      "max_error": 0.9375596974251049,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "analytic_error_note": null,
+      "explicit_l2_required": true,
+      "quality_metric_valid": true,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/original24_kdv_shallow_ablation_rerun_2026-07-11/ablation_2026-07-11_18-14-07/no_pipeline_stability/run_kdv_1d_soliton_2026-07-11_18-17-07/code/plan_plan_01_spectral_ETDRK4/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 13.745887041091919
+  },
+  {
+    "plan_id": "plan_06_spectral_deferred_correction",
+    "plan": {
+      "plan_id": "plan_06_spectral_deferred_correction",
+      "description": "Employ Fourier spectral spatial discretization combined with spectral deferred correction (SDC) time stepping to achieve high order accuracy in time for the KdV equation.",
+      "literature_reference": "Dutt, Greengard, and Rokhlin, BIT Numer. Math., 2000",
+      "spatial_discretization": {
+        "scheme": "Fourier spectral",
+        "Nx": 128,
+        "Ny": null,
+        "Nz": null,
+        "order": null,
+        "extra_parameters": {
+          "domain": [
+            -20.0,
+            20.0
+          ],
+          "periodic": true
+        }
+      },
+      "time_stepping": {
+        "method": "Spectral Deferred Correction",
+        "dt": 0.002,
+        "Nt": 500,
+        "t_final": 1.0,
+        "explicit_or_implicit": "explicit",
+        "order": 4,
+        "extra_parameters": {
+          "correction_iterations": 3
+        }
+      },
+      "_llm_score": 93,
+      "_llm_score_rationale": "Spectral deferred correction with Fourier spatial discretization provides high accuracy in both space and time, though implementation is more involved than ETDRK4. Well-suited for this problem."
+    },
+    "metrics": {
+      "runtime_s": 9.792541980743408,
+      "l2_error": 5.017272302494509,
+      "max_error": 0.9994374349259878,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "analytic_error_note": null,
+      "explicit_l2_required": true,
+      "quality_metric_valid": true,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/original24_kdv_shallow_ablation_rerun_2026-07-11/ablation_2026-07-11_18-14-07/no_pipeline_stability/run_kdv_1d_soliton_2026-07-11_18-17-07/code/plan_plan_06_spectral_deferred_correction/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 9.99418020248413
+  },
+  {
+    "plan_id": "plan_03_pseudospectral_IMEX",
+    "plan": {
+      "plan_id": "plan_03_pseudospectral_IMEX",
+      "description": "Use a Fourier pseudospectral method for spatial discretization and an IMEX (implicit-explicit) time stepping scheme where the linear dispersive term is treated implicitly and the nonlinear term explicitly to improve stability.",
+      "literature_reference": "Ascher, Ruuth, and Spiteri, SIAM J. Numer. Anal., 1997",
+      "spatial_discretization": {
+        "scheme": "Fourier pseudospectral",
+        "Nx": 128,
+        "Ny": null,
+        "Nz": null,
+        "order": null,
+        "extra_parameters": {
+          "domain": [
+            -20.0,
+            20.0
+          ],
+          "periodic": true
+        }
+      },
+      "time_stepping": {
+        "method": "IMEX RK",
+        "dt": 0.005,
+        "Nt": 200,
+        "t_final": 1.0,
+        "explicit_or_implicit": "implicit-explicit",
+        "order": 3,
+        "extra_parameters": {
+          "implicit_term": "linear dispersive",
+          "explicit_term": "nonlinear convection"
+        }
+      },
+      "_llm_score": 92,
+      "_llm_score_rationale": "IMEX with Fourier pseudospectral is well-suited for stiff dispersive PDEs like KdV, balancing stability and efficiency. Nx=128 is moderate but may be slightly less accurate than higher-resolution spectral plans."
+    },
+    "metrics": {
+      "runtime_s": 23.7097270488739,
+      "l2_error": 4.861563865461691,
+      "max_error": 1.001354855008327,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 2,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "analytic_error_note": null,
+      "explicit_l2_required": true,
+      "quality_metric_valid": true,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/original24_kdv_shallow_ablation_rerun_2026-07-11/ablation_2026-07-11_18-14-07/no_pipeline_stability/run_kdv_1d_soliton_2026-07-11_18-17-07/code/plan_plan_03_pseudospectral_IMEX/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 2,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 23.871978044509888
+  },
+  {
+    "plan_id": "plan_08_pseudospectral_Rosenbrock",
+    "plan": {
+      "plan_id": "plan_08_pseudospectral_Rosenbrock",
+      "description": "Apply Fourier pseudospectral spatial discretization and integrate in time using a Rosenbrock-type linearly implicit method to handle stiffness efficiently.",
+      "literature_reference": "Hairer and Wanner, Solving Ordinary Differential Equations II, 1996",
+      "spatial_discretization": {
+        "scheme": "Fourier pseudospectral",
+        "Nx": 256,
+        "Ny": null,
+        "Nz": null,
+        "order": null,
+        "extra_parameters": {
+          "domain": [
+            -20.0,
+            20.0
+          ],
+          "periodic": true
+        }
+      },
+      "time_stepping": {
+        "method": "Rosenbrock",
+        "dt": 0.005,
+        "Nt": 200,
+        "t_final": 1.0,
+        "explicit_or_implicit": "linearly implicit",
+        "order": 3,
+        "extra_parameters": {}
+      },
+      "_llm_score": 90,
+      "_llm_score_rationale": "Linearly implicit Rosenbrock methods with pseudospectral spatial discretization are accurate and stable for stiff PDEs. Slightly more complex than ETDRK4 but well-suited for KdV."
+    },
+    "metrics": {
+      "runtime_s": 13.138630867004395,
+      "l2_error": 5.442456028683163,
+      "max_error": 2.3879092413815695,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "analytic_error_note": null,
+      "explicit_l2_required": true,
+      "quality_metric_valid": true,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/original24_kdv_shallow_ablation_rerun_2026-07-11/ablation_2026-07-11_18-14-07/no_pipeline_stability/run_kdv_1d_soliton_2026-07-11_18-17-07/code/plan_plan_08_pseudospectral_Rosenbrock/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 13.341798305511475
+  },
+  {
+    "plan_id": "plan_10_pseudo_spectral_Splitting",
+    "plan": {
+      "plan_id": "plan_10_pseudo_spectral_Splitting",
+      "description": "Use Fourier pseudospectral spatial discretization and apply operator splitting in time: solve nonlinear convection explicitly and linear dispersive term exactly in Fourier space, with Strang splitting for second order accuracy.",
+      "literature_reference": "Taha and Ablowitz, J. Comput. Phys., 1984",
+      "spatial_discretization": {
+        "scheme": "Fourier pseudospectral",
+        "Nx": 256,
+        "Ny": null,
+        "Nz": null,
+        "order": null,
+        "extra_parameters": {
+          "domain": [
+            -20.0,
+            20.0
+          ],
+          "periodic": true
+        }
+      },
+      "time_stepping": {
+        "method": "Strang Splitting",
+        "dt": 0.001,
+        "Nt": 1000,
+        "t_final": 1.0,
+        "explicit_or_implicit": "explicit",
+        "order": 2,
+        "extra_parameters": {
+          "splitting": [
+            "nonlinear convection explicit",
+            "linear dispersion exact"
+          ]
+        }
+      },
+      "_llm_score": 88,
+      "_llm_score_rationale": "Operator splitting with Fourier pseudospectral is classical and efficient for KdV, though only second-order in time. Implementation is clear and accuracy is good with Nx=256."
+    },
+    "metrics": {
+      "runtime_s": 9.255805253982544,
+      "l2_error": 5.042762087552235,
+      "max_error": 1.0000476871657555,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "analytic_error_note": null,
+      "explicit_l2_required": true,
+      "quality_metric_valid": true,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/original24_kdv_shallow_ablation_rerun_2026-07-11/ablation_2026-07-11_18-14-07/no_pipeline_stability/run_kdv_1d_soliton_2026-07-11_18-17-07/code/plan_plan_10_pseudo_spectral_Splitting/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 9.42882513999939
+  }
+]

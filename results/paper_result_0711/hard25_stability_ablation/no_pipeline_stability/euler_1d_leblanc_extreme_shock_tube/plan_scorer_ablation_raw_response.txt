@@ -1,0 +1,42 @@
+[
+  {
+    "plan_id": "plan_1_fvm_rusanov_explicit",
+    "score": 65,
+    "rationale": "First-order FVM with Rusanov flux is robust and simple to implement, but highly diffusive and not ideal for resolving the extreme shocks and contact discontinuities in the LeBlanc problem. Computational cost is moderate, but accuracy is limited."
+  },
+  {
+    "plan_id": "plan_2_fvm_hllc_rk3",
+    "score": 88,
+    "rationale": "Second-order FVM with HLLC flux, MUSCL reconstruction, and third-order RK time stepping offers a strong balance of accuracy, shock capturing, and computational efficiency. Well-suited for the LeBlanc problem and widely used in practice."
+  },
+  {
+    "plan_id": "plan_3_fvm_roe_rk2",
+    "score": 85,
+    "rationale": "Roe flux with MUSCL-van Leer reconstruction and second-order RK is accurate and less diffusive than Rusanov, but Roe can struggle with positivity and entropy issues in extreme cases like LeBlanc. Still, it is a solid, efficient choice."
+  },
+  {
+    "plan_id": "plan_5_dg_local_lax_friedrichs_rk3",
+    "score": 90,
+    "rationale": "DG with polynomial degree 2 and TVB limiter is high-order, accurate, and well-suited for problems with strong shocks if the limiter is properly implemented. Computational cost is higher, but the method is very suitable for this benchmark."
+  },
+  {
+    "plan_id": "plan_6_fvm_hll_implicit_euler",
+    "score": 60,
+    "rationale": "Implicit Euler is unconditionally stable but only first-order accurate and highly diffusive, especially with HLL flux. Implementation is more complex due to nonlinear solves, and accuracy is insufficient for the sharp features in LeBlanc."
+  },
+  {
+    "plan_id": "plan_7_fvm_hllc_implicit_crank_nicolson",
+    "score": 75,
+    "rationale": "Crank-Nicolson is second-order and less diffusive than backward Euler, and HLLC with MUSCL helps with shock resolution. However, implicit schemes for hyperbolic problems are less common and require complex nonlinear solvers, reducing clarity and increasing cost."
+  },
+  {
+    "plan_id": "plan_8_spectral_volume_rusanov_rk3",
+    "score": 80,
+    "rationale": "Spectral volume methods can achieve high accuracy in smooth regions, but Rusanov flux is quite diffusive for shocks. Implementation is more complex, and the method may struggle with the extreme discontinuities of the LeBlanc problem unless special care is taken."
+  },
+  {
+    "plan_id": "plan_10_fvm_hllc_rk4",
+    "score": 92,
+    "rationale": "High-resolution FVM with HLLC flux, MUSCL-van Leer, and fourth-order RK time stepping is highly accurate, robust for shocks, and widely used for challenging benchmarks like LeBlanc. Computational cost is higher, but overall suitability is excellent."
+  }
+]

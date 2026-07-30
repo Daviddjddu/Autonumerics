@@ -1,0 +1,8 @@
+{
+  "best_plan_id": "plan_03_fd_crank_nicolson",
+  "reasoning": "Plan_03_fd_crank_nicolson achieves by far the smallest residual_l2 (9.92e-14) and relative_residual (9.96e-14), which are orders of magnitude lower than all other plans. Its runtime (23.38s) is comparable to the other efficient plans and is only marginally slower than the fastest (plan_06_fem_crank_nicolson at 21.10s), but the accuracy gain is overwhelming. Since no analytic solution is available, residual errors are the primary metric, and plan_03_fd_crank_nicolson is clearly superior.",
+  "ranking": [
+    {"plan_id": "plan_03_fd_crank_nicolson", "rank": 1},
+    {"plan_id": "plan_06_fem_crank_nicolson", "rank": 2}
+  ]
+}

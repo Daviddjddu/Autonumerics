@@ -1,0 +1,52 @@
+[
+  {
+    "plan_id": "plan_01_etdrk4_spectral",
+    "score": 100,
+    "rationale": "Accepted with perfect scores in all categories; ETDRK4 spectral is highly stable, accurate, and efficient for stiff, periodic, high-order PDEs like Kuramoto-Sivashinsky."
+  },
+  {
+    "plan_id": "plan_02_pseudospectral_rk4",
+    "score": 90,
+    "rationale": "Accepted with modification; explicit RK4 is accurate but suffers from severe timestep restrictions for stiff high-order operators, reducing stability and efficiency."
+  },
+  {
+    "plan_id": "plan_03_finite_difference_crank_nicolson",
+    "score": 100,
+    "rationale": "Accepted with perfect scores; semi-implicit Crank-Nicolson stabilizes stiff linear terms, and finite difference is compatible with periodic BCs."
+  },
+  {
+    "plan_id": "plan_04_finite_volume_upwind_explicit",
+    "score": 80,
+    "rationale": "Rejected due to explicit time stepping for stiff high-order terms, which is unstable or requires impractically small dt; upwind flux is not needed for this smooth, periodic problem."
+  },
+  {
+    "plan_id": "plan_05_spectral_imex_bdf2",
+    "score": 100,
+    "rationale": "Accepted with perfect scores; IMEX BDF2 with spectral discretization is robust, stable, and efficient for stiff, periodic, high-order PDEs."
+  },
+  {
+    "plan_id": "plan_06_fem_semi_implicit",
+    "score": 100,
+    "rationale": "Accepted with perfect scores; semi-implicit FEM with cubic Hermite elements is stable and suitable for high-order, periodic problems."
+  },
+  {
+    "plan_id": "plan_07_fourier_spectral_rk3",
+    "score": 90,
+    "rationale": "Accepted with modification; explicit RK3 is accurate but suffers from stability/timestep restrictions for stiff high-order terms, reducing robustness."
+  },
+  {
+    "plan_id": "plan_08_finite_difference_implicit_euler",
+    "score": 100,
+    "rationale": "Accepted with perfect scores; fully implicit backward Euler is robust and stable for stiff, high-order PDEs, though only first-order accurate in time."
+  },
+  {
+    "plan_id": "plan_09_pseudospectral_imex_rk4",
+    "score": 100,
+    "rationale": "Accepted with perfect scores; IMEX RK4 with pseudospectral discretization is highly stable, accurate, and efficient for this problem class."
+  },
+  {
+    "plan_id": "plan_10_finite_volume_weno_explicit",
+    "score": 80,
+    "rationale": "Rejected due to explicit time stepping for stiff high-order terms, which is unstable or requires very small dt; WENO is unnecessary for smooth, periodic solutions."
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "best_plan_id": "plan_fd_explicit_rk4_80x80",
+  "reasoning": "All plans use appropriate boundary conditions and discretizations for the 2D Fokker–Planck equation with Dirichlet BCs. No plan violates stability or accuracy principles: the explicit RK4 plan uses a sufficiently small dt (0.0005) for the diffusion term, as required by the CFL condition. Among all plans, 'plan_fd_explicit_rk4_80x80' achieves the lowest L2 error (0.00932) and max error (0.00308) with a fast runtime (0.58s), outperforming all others in both accuracy and efficiency. The next best in accuracy, 'plan_fd_semi_implicit_60x60', has slightly higher L2 error (0.0128) and max error (0.00539), but is faster (0.25s); however, the difference in runtime is minor compared to the accuracy gain. The Crank-Nicolson plan is less accurate (L2 error 0.0245), and the backward Euler plan is both slow and inaccurate (L2 error ~1). The semi-implicit IMEX RK2 plan is less accurate (L2 error 0.122). Therefore, 'plan_fd_explicit_rk4_80x80' is the best choice, with 'plan_fd_semi_implicit_60x60' as the runner-up.",
+  "ranking": [
+    {"plan_id": "plan_fd_explicit_rk4_80x80", "rank": 1},
+    {"plan_id": "plan_fd_semi_implicit_60x60", "rank": 2},
+    {"plan_id": "plan_fd_cn_50x50", "rank": 3},
+    {"plan_id": "plan_fd_semi_implicit_rk2_90x90", "rank": 4},
+    {"plan_id": "plan_fd_backward_euler_100x100", "rank": 5}
+  ]
+}

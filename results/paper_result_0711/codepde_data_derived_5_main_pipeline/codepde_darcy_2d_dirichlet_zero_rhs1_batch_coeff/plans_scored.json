@@ -1,0 +1,37 @@
+[
+  {
+    "plan_id": "plan_fem_linear_lagrange_50x50",
+    "score": 100,
+    "rationale": "Linear Lagrange FEM on a 50x50 mesh is robust, accurate for elliptic problems, and well-suited for variable coefficients and Dirichlet BCs. Pre-execution evaluation is fully positive with no red flags."
+  },
+  {
+    "plan_id": "plan_fem_quadratic_lagrange_30x30",
+    "score": 98,
+    "rationale": "Quadratic FEM provides higher order accuracy, but the 30x30 mesh may be slightly coarse for full benefit in 2D. Pre-execution evaluation is positive but notes possible resolution limitations."
+  },
+  {
+    "plan_id": "plan_fd_5pt_stencil_100x100",
+    "score": 100,
+    "rationale": "The classic 5-point FD stencil on a fine 100x100 grid is stable, efficient, and accurate for elliptic problems with Dirichlet BCs. Pre-execution evaluation is fully positive."
+  },
+  {
+    "plan_id": "plan_fd_9pt_stencil_50x50",
+    "score": 100,
+    "rationale": "The 9-point stencil offers higher order accuracy than 5-point, and the 50x50 grid is sufficient for a smooth solution. Pre-execution evaluation is fully positive."
+  },
+  {
+    "plan_id": "plan_fd_cell_centered_fvm_80x80",
+    "score": 100,
+    "rationale": "Cell-centered FVM is robust for divergence-form elliptic PDEs, especially with variable coefficients. The 80x80 grid balances accuracy and efficiency. Pre-execution evaluation is fully positive."
+  },
+  {
+    "plan_id": "plan_spectral_chebyshev_64x64",
+    "score": 100,
+    "rationale": "Chebyshev spectral collocation is highly accurate for smooth problems with Dirichlet BCs, and the 64x64 grid is sufficient. Pre-execution evaluation is fully positive."
+  },
+  {
+    "plan_id": "plan_fem_hp_adaptive_60x60",
+    "score": 100,
+    "rationale": "hp-adaptive FEM is highly robust and efficient for resolving variable coefficients, offering local adaptivity and high accuracy. Pre-execution evaluation is fully positive."
+  }
+]

@@ -1,0 +1,274 @@
+[
+  {
+    "plan_id": "plan_fd_cn_50x50",
+    "description": "Finite difference with second-order central differences in space and Crank-Nicolson implicit time stepping on a 50x50 grid",
+    "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 50,
+      "Ny": 50,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "stencil": "central_5_point_laplacian",
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "Crank-Nicolson",
+      "dt": 0.01,
+      "Nt": 50,
+      "t_final": 0.5,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "linear_solver": "direct or iterative",
+        "notes": "Unconditionally stable for diffusion; dt chosen for accuracy"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_be_100x100",
+    "description": "Finite difference with second-order central differences in space and backward Euler implicit time stepping on a 100x100 grid",
+    "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 100,
+      "Ny": 100,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "stencil": "central_5_point_laplacian",
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "Backward Euler",
+      "dt": 0.02,
+      "Nt": 25,
+      "t_final": 0.5,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {
+        "linear_solver": "iterative",
+        "notes": "Unconditionally stable, first-order in time"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_rk4_64x64",
+    "description": "Finite difference with second-order central differences in space and explicit classical Runge-Kutta 4th order time stepping on a 64x64 grid",
+    "literature_reference": "Strikwerda (2004), standard Runge-Kutta time integration for nonstiff semi-discrete systems.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 64,
+      "Ny": 64,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "stencil": "central_5_point_laplacian",
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "RK4",
+      "dt": 0.0005,
+      "Nt": 1000,
+      "t_final": 0.5,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {
+        "notes": "dt chosen to satisfy CFL condition for diffusion"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_imex_80x80",
+    "description": "Finite difference with second-order central differences in space and IMEX time stepping (implicit diffusion, explicit zero advection) on an 80x80 grid",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 80,
+      "Ny": 80,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "stencil": "central_5_point_laplacian",
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "IMEX Euler",
+      "dt": 0.005,
+      "Nt": 100,
+      "t_final": 0.5,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 1,
+      "extra_parameters": {
+        "notes": "Implicit treatment of diffusion for stability, explicit for other terms (none here)"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_cn_128x128",
+    "description": "High-resolution finite difference with second-order central differences and Crank-Nicolson implicit time stepping on a 128x128 grid",
+    "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 128,
+      "Ny": 128,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "stencil": "central_5_point_laplacian",
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "Crank-Nicolson",
+      "dt": 0.005,
+      "Nt": 100,
+      "t_final": 0.5,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "notes": "Smaller dt for higher accuracy with fine grid"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_rk3_50x50",
+    "description": "Finite difference with second-order central differences in space and explicit third-order Runge-Kutta time stepping on a 50x50 grid",
+    "literature_reference": "Strikwerda (2004), standard Runge-Kutta time integration for nonstiff semi-discrete systems.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 50,
+      "Ny": 50,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "stencil": "central_5_point_laplacian",
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "RK3 SSP",
+      "dt": 0.001,
+      "Nt": 500,
+      "t_final": 0.5,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "notes": "Strong stability preserving RK3 for diffusion stability"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_semiimplicit_100x100",
+    "description": "Finite difference with second-order central differences and semi-implicit Crank-Nicolson/explicit Euler splitting on a 100x100 grid",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 100,
+      "Ny": 100,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "stencil": "central_5_point_laplacian",
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "Semi-implicit CN/Euler",
+      "dt": 0.01,
+      "Nt": 50,
+      "t_final": 0.5,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 2,
+      "extra_parameters": {
+        "notes": "Implicit diffusion, explicit other terms (none here)"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_backward_euler_32x32",
+    "description": "Low resolution finite difference with second-order central differences and backward Euler implicit time stepping on a 32x32 grid",
+    "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 32,
+      "Ny": 32,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "stencil": "central_5_point_laplacian",
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "Backward Euler",
+      "dt": 0.02,
+      "Nt": 25,
+      "t_final": 0.5,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {
+        "notes": "Stable but low accuracy baseline"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_rk2_80x80",
+    "description": "Finite difference with second-order central differences and explicit second-order Runge-Kutta (Heun's method) on an 80x80 grid",
+    "literature_reference": "Strikwerda (2004), standard Runge-Kutta time integration for nonstiff semi-discrete systems.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 80,
+      "Ny": 80,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "stencil": "central_5_point_laplacian",
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "RK2 Heun",
+      "dt": 0.001,
+      "Nt": 500,
+      "t_final": 0.5,
+      "explicit_or_implicit": "explicit",
+      "order": 2,
+      "extra_parameters": {
+        "notes": "Moderate accuracy explicit method with CFL-limited dt"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_cn_256x256",
+    "description": "Very high resolution finite difference with second-order central differences and Crank-Nicolson implicit time stepping on a 256x256 grid",
+    "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 256,
+      "Ny": 256,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "stencil": "central_5_point_laplacian",
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "Crank-Nicolson",
+      "dt": 0.002,
+      "Nt": 250,
+      "t_final": 0.5,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "notes": "High accuracy and resolution for smooth periodic diffusion"
+      }
+    }
+  }
+]

@@ -1,0 +1,47 @@
+[
+  {
+    "plan_id": "plan_01_fv_upwind_explicit",
+    "score": 74,
+    "rationale": "Rejected in plan evaluation due to explicit time stepping being unstable for diffusion-dominated problems; spatial discretization is compatible, but stability is a major concern."
+  },
+  {
+    "plan_id": "plan_02_fv_godunov_tvd_explicit",
+    "score": 74,
+    "rationale": "Rejected in plan evaluation for the same reasons as plan 01: explicit time stepping is not robust for the viscous terms present in this PDE."
+  },
+  {
+    "plan_id": "plan_03_fd_implicit_crank_nicolson",
+    "score": 100,
+    "rationale": "Accepted in plan evaluation; implicit Crank-Nicolson is highly stable and accurate for diffusion-dominated problems, with no structural incompatibilities."
+  },
+  {
+    "plan_id": "plan_04_fd_implicit_backward_euler",
+    "score": 100,
+    "rationale": "Accepted in plan evaluation; fully implicit backward Euler is robust and stable for viscous terms, though only first-order accurate in time."
+  },
+  {
+    "plan_id": "plan_05_spectral_fourier_explicit_ssprk",
+    "score": 74,
+    "rationale": "Rejected in plan evaluation due to explicit time stepping being unstable for the viscous terms, despite spectral accuracy in space and compatibility with periodic BCs."
+  },
+  {
+    "plan_id": "plan_06_fem_implicit_crank_nicolson",
+    "score": 100,
+    "rationale": "Accepted in plan evaluation; FEM with implicit Crank-Nicolson is stable and suitable for viscous compressible flow, with good accuracy and efficiency."
+  },
+  {
+    "plan_id": "plan_08_fv_imex_scheme",
+    "score": 100,
+    "rationale": "Accepted in plan evaluation; IMEX splitting is well-suited for mixed hyperbolic-parabolic PDEs, providing both stability and efficiency."
+  },
+  {
+    "plan_id": "plan_09_fd_semi_implicit_crank_nicolson",
+    "score": 100,
+    "rationale": "Accepted in plan evaluation; semi-implicit Crank-Nicolson is robust for this problem class, balancing stability and efficiency."
+  },
+  {
+    "plan_id": "plan_10_fv_low_order_explicit",
+    "score": 83,
+    "rationale": "Accepted with modification; explicit time stepping is marginally stable for the viscous terms, but the low-order scheme and small dt make it less suitable than implicit alternatives."
+  }
+]

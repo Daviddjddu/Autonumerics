@@ -1,0 +1,261 @@
+[
+  {
+    "plan_id": "plan_fd_central_100",
+    "description": "Finite difference central second-order scheme with 100 grid points for steady 1D convection-diffusion with Dirichlet BCs",
+    "literature_reference": "Strikwerda (2004), finite-difference elliptic discretizations",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 100,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "stencil": "central",
+        "grid_spacing": 0.01
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_fd_upwind_100",
+    "description": "Finite difference first-order upwind scheme with 100 grid points to stabilize convection dominance in steady 1D convection-diffusion",
+    "literature_reference": "Strikwerda (2004), finite-difference elliptic discretizations",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 100,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "stencil": "upwind",
+        "grid_spacing": 0.01
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_fem_linear_50",
+    "description": "Galerkin finite element method with linear elements and 50 elements for steady 1D convection-diffusion with Dirichlet BCs",
+    "literature_reference": "Brenner & Scott (2008), conforming Galerkin finite elements",
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 50,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "element_type": "Lagrange",
+        "basis_order": 1,
+        "mesh_type": "uniform"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_fem_quadratic_50",
+    "description": "Galerkin finite element method with quadratic elements and 50 elements for higher accuracy in steady 1D convection-diffusion",
+    "literature_reference": "Brenner & Scott (2008), conforming Galerkin finite elements",
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 50,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "element_type": "Lagrange",
+        "basis_order": 2,
+        "mesh_type": "uniform"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_fem_suprress_50",
+    "description": "Galerkin finite element method with linear elements and Streamline Upwind Petrov-Galerkin (SUPG) stabilization for convection-dominated steady 1D convection-diffusion",
+    "literature_reference": "Brenner & Scott (2008), conforming Galerkin finite elements",
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 50,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "element_type": "Lagrange",
+        "basis_order": 1,
+        "mesh_type": "uniform",
+        "stabilization": "SUPG"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_fd_central_200",
+    "description": "Higher resolution finite difference central second-order scheme with 200 grid points for steady 1D convection-diffusion",
+    "literature_reference": "Strikwerda (2004), finite-difference elliptic discretizations",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 200,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "stencil": "central",
+        "grid_spacing": 0.005
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_fem_cubic_30",
+    "description": "Galerkin finite element method with cubic elements and 30 elements for high-order accuracy in steady 1D convection-diffusion",
+    "literature_reference": "Brenner & Scott (2008), conforming Galerkin finite elements",
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 30,
+      "Ny": null,
+      "Nz": null,
+      "order": 3,
+      "extra_parameters": {
+        "element_type": "Lagrange",
+        "basis_order": 3,
+        "mesh_type": "uniform"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_fd_scharfetter_gummel_100",
+    "description": "Finite difference scheme using Scharfetter-Gummel discretization with 100 points to handle boundary layer in steady 1D convection-diffusion",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 100,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "stencil": "Scharfetter-Gummel",
+        "grid_spacing": 0.01
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_fem_linear_adaptive_50",
+    "description": "Galerkin finite element method with linear elements and adaptive mesh refinement near boundary layer for steady 1D convection-diffusion",
+    "literature_reference": "Brenner & Scott (2008), conforming Galerkin finite elements",
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 50,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "element_type": "Lagrange",
+        "basis_order": 1,
+        "mesh_type": "adaptive",
+        "refinement_strategy": "boundary_layer_refinement"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_fem_linear_upwind_50",
+    "description": "Galerkin finite element method with linear elements and upwind Petrov-Galerkin stabilization for steady 1D convection-diffusion",
+    "literature_reference": "Brenner & Scott (2008), conforming Galerkin finite elements",
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 50,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "element_type": "Lagrange",
+        "basis_order": 1,
+        "mesh_type": "uniform",
+        "stabilization": "upwind Petrov-Galerkin"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  }
+]

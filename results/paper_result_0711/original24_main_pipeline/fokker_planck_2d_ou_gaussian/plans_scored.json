@@ -1,0 +1,52 @@
+[
+  {
+    "plan_id": "plan_fd_cn_50x50",
+    "score": 100,
+    "rationale": "Crank-Nicolson is unconditionally stable for diffusion, second-order accurate in time, and the grid is sufficiently resolved for this problem. Pre-execution evaluation found no issues."
+  },
+  {
+    "plan_id": "plan_fd_backward_euler_100x100",
+    "score": 100,
+    "rationale": "Backward Euler is robust and unconditionally stable; the 100x100 grid gives high spatial resolution. Although only first-order in time, the plan is fully accepted by pre-execution evaluation."
+  },
+  {
+    "plan_id": "plan_fd_explicit_rk4_80x80",
+    "score": 100,
+    "rationale": "Explicit RK4 is high-order and accurate, but requires a very small timestep for stability. Pre-execution evaluation found no structural issues, so it receives a top score."
+  },
+  {
+    "plan_id": "plan_fd_semi_implicit_60x60",
+    "score": 100,
+    "rationale": "IMEX (semi-implicit) is well-suited for drift-diffusion problems, balancing stability and efficiency. Pre-execution evaluation found no issues."
+  },
+  {
+    "plan_id": "plan_fem_backward_euler_40x40",
+    "score": 98,
+    "rationale": "Backward Euler FEM is robust, but the 40x40 grid may be too coarse for high accuracy in 2D. Pre-execution evaluation noted this minor limitation."
+  },
+  {
+    "plan_id": "plan_fem_crank_nicolson_80x80",
+    "score": 100,
+    "rationale": "Quadratic FEM with Crank-Nicolson is highly accurate and stable, and the mesh is well-resolved. Pre-execution evaluation found no issues."
+  },
+  {
+    "plan_id": "plan_fv_upwind_50x50_rk3",
+    "score": 89,
+    "rationale": "Explicit RK3 is stability-limited for diffusion, as noted in the evaluation. Upwind FV is good for advection, but implicit or IMEX time stepping would be preferable here."
+  },
+  {
+    "plan_id": "plan_spectral_chebyshev_cn_64x64",
+    "score": 100,
+    "rationale": "Spectral Chebyshev with Crank-Nicolson offers very high accuracy and stability for smooth problems on bounded domains. Pre-execution evaluation found no issues."
+  },
+  {
+    "plan_id": "plan_spectral_fourier_imex_64x64",
+    "score": 100,
+    "rationale": "Spectral Fourier IMEX is highly accurate and stable, and periodic extension is compatible with the method. Pre-execution evaluation found no issues."
+  },
+  {
+    "plan_id": "plan_fd_low_order_explicit_euler_40x40",
+    "score": 98,
+    "rationale": "Explicit Euler is simple and stable with a very small timestep, but low order and coarse grid limit accuracy. Pre-execution evaluation noted the grid may be too coarse."
+  }
+]

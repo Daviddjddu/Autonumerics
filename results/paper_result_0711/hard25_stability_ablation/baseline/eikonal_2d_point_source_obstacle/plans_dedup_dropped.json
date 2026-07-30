@@ -1,0 +1,68 @@
+[
+  {
+    "plan_id": "plan_fd_upwind_fast_sweeping",
+    "duplicate_of": "plan_fd_upwind_fast_marching",
+    "signature": [
+      "finite_difference",
+      1,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "plan_id": "plan_fem_discontinuous_galerkin",
+    "duplicate_of": "plan_fem_linear_lagrange",
+    "signature": [
+      "fem",
+      1,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "plan_id": "plan_fd_first_order_fast_marching_coarse",
+    "duplicate_of": "plan_fd_upwind_fast_marching",
+    "signature": [
+      "finite_difference",
+      1,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "plan_id": "plan_fem_linear_lagrange_adaptive_mesh",
+    "duplicate_of": "plan_fem_linear_lagrange",
+    "signature": [
+      "fem",
+      1,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "plan_id": "plan_fd_second_order_weno",
+    "duplicate_of": "plan_fd_second_order_eno",
+    "signature": [
+      "finite_difference",
+      2,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "plan_id": "plan_fem_linear_lagrange_level_set_obstacle",
+    "duplicate_of": "plan_fem_linear_lagrange",
+    "signature": [
+      "fem",
+      1,
+      null,
+      null,
+      null
+    ]
+  }
+]

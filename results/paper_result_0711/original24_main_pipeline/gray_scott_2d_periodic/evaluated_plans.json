@@ -1,0 +1,252 @@
+[
+  {
+    "plan_id": "plan_fd_cn_100x100",
+    "metrics": {
+      "runtime_s": 43.374714851379395,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 0.0037200893769067595,
+      "relative_residual": 0.0037339560534895254,
+      "num_attempts": 3,
+      "restarts_used": 0,
+      "restart_round": 1
+    },
+    "plan": {
+      "plan_id": "plan_fd_cn_100x100",
+      "description": "Finite difference spatial discretization with 100x100 grid and Crank-Nicolson implicit time stepping for stability and second-order accuracy.",
+      "literature_reference": "Strikwerda (2004), Crank-Nicolson time discretization.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 100,
+        "Ny": 100,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "grid_spacing": 0.01,
+          "boundary_conditions": "periodic"
+        }
+      },
+      "time_stepping": {
+        "method": "crank_nicolson",
+        "dt": 0.01,
+        "Nt": 100,
+        "t_final": 1.0,
+        "explicit_or_implicit": "implicit",
+        "order": 2,
+        "extra_parameters": {
+          "output_dt": 0.01,
+          "nonlinear_solver": "Newton-Raphson"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_cn_100x100",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Crank-Nicolson with finite differences is highly stable and accurate for diffusion-dominated systems with periodic BCs. The grid and time step are well-matched, and the plan is fully accepted by the pre-execution evaluation."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/original24/batch_2026-07-08_22-19-34/run_gray_scott_2d_periodic_2026-07-08_22-28-20/code/plan_plan_fd_cn_100x100/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24/batch_2026-07-08_22-19-34/run_gray_scott_2d_periodic_2026-07-08_22-28-20/code/plan_plan_fd_cn_100x100/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24/batch_2026-07-08_22-19-34/run_gray_scott_2d_periodic_2026-07-08_22-28-20/code/plan_plan_fd_cn_100x100/saved_solver_Dense_R1_run.py"
+    }
+  },
+  {
+    "plan_id": "plan_fd_implicit_euler_80x80",
+    "error": "Solver failed after 3 attempts in Dense_R2.\nFailure: Stability Error: Numerical instability detected during solver execution: underflow encountered in square; underflow encountered in multiply; underflow encountered in square\nHint: Reduce time step (dt) or check CFL."
+  },
+  {
+    "plan_id": "plan_adi_100x100",
+    "metrics": {
+      "runtime_s": 60.208078145980835,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 0.0058111103746226,
+      "relative_residual": 0.005834557083052714,
+      "num_attempts": 3,
+      "restarts_used": 0,
+      "restart_round": 1
+    },
+    "plan": {
+      "plan_id": "plan_adi_100x100",
+      "description": "Alternating Direction Implicit (ADI) method with 100x100 finite difference grid for efficient implicit treatment of diffusion terms and periodic BCs.",
+      "literature_reference": "Strikwerda (2004), implicit finite-difference schemes.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 100,
+        "Ny": 100,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "grid_spacing": 0.01,
+          "boundary_conditions": "periodic"
+        }
+      },
+      "time_stepping": {
+        "method": "adi",
+        "dt": 0.01,
+        "Nt": 100,
+        "t_final": 1.0,
+        "explicit_or_implicit": "implicit",
+        "order": 2,
+        "extra_parameters": {
+          "output_dt": 0.01
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_adi_100x100",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "ADI is a reasonable multidimensional diffusion strategy.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "ADI is efficient and stable for multidimensional diffusion, and the plan is fully accepted. The grid and time step are appropriate for the problem."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/original24/batch_2026-07-08_22-19-34/run_gray_scott_2d_periodic_2026-07-08_22-28-20/code/plan_plan_adi_100x100/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24/batch_2026-07-08_22-19-34/run_gray_scott_2d_periodic_2026-07-08_22-28-20/code/plan_plan_adi_100x100/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24/batch_2026-07-08_22-19-34/run_gray_scott_2d_periodic_2026-07-08_22-28-20/code/plan_plan_adi_100x100/saved_solver_Dense_R1_run.py"
+    }
+  },
+  {
+    "plan_id": "plan_spectral_fourier_64x64",
+    "metrics": {
+      "runtime_s": 77.41949510574341,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 1.1905542240021478e-05,
+      "relative_residual": 1.1961888873364707e-05,
+      "num_attempts": 4,
+      "restarts_used": 0,
+      "restart_round": 1
+    },
+    "plan": {
+      "plan_id": "plan_spectral_fourier_64x64",
+      "description": "Fourier spectral method in space with 64x64 modes and semi-implicit IMEX time stepping to treat diffusion implicitly and reaction explicitly, leveraging periodic BCs.",
+      "literature_reference": null,
+      "spatial_discretization": {
+        "scheme": "spectral",
+        "Nx": 64,
+        "Ny": 64,
+        "Nz": null,
+        "order": null,
+        "extra_parameters": {
+          "basis": "Fourier",
+          "boundary_conditions": "periodic"
+        }
+      },
+      "time_stepping": {
+        "method": "imex_bdf2",
+        "dt": 0.005,
+        "Nt": 200,
+        "t_final": 1.0,
+        "explicit_or_implicit": "semi-implicit",
+        "order": 2,
+        "extra_parameters": {
+          "output_dt": 0.01
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_spectral_fourier_64x64",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "Periodic boundary conditions are compatible with spectral discretization.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Fourier spectral methods are optimal for periodic domains and smooth solutions, and IMEX time stepping is well-suited for reaction-diffusion. Fully accepted by the pre-execution evaluation."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/original24/batch_2026-07-08_22-19-34/run_gray_scott_2d_periodic_2026-07-08_22-28-20/code/plan_plan_spectral_fourier_64x64/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24/batch_2026-07-08_22-19-34/run_gray_scott_2d_periodic_2026-07-08_22-28-20/code/plan_plan_spectral_fourier_64x64/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24/batch_2026-07-08_22-19-34/run_gray_scott_2d_periodic_2026-07-08_22-28-20/code/plan_plan_spectral_fourier_64x64/saved_solver_Dense_R1_run.py"
+    }
+  },
+  {
+    "plan_id": "plan_fem_crank_nicolson_50x50",
+    "metrics": {
+      "runtime_s": 64.72647309303284,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 0.13410957778726473,
+      "relative_residual": 0.13459235048171345,
+      "num_attempts": 2,
+      "restarts_used": 0,
+      "restart_round": 1
+    },
+    "plan": {
+      "plan_id": "plan_fem_crank_nicolson_50x50",
+      "description": "Finite element method with bilinear elements on 50x50 mesh and Crank-Nicolson time stepping for second-order accuracy and flexibility in handling periodic BCs.",
+      "literature_reference": "Brenner & Scott (2008) for FEM; Strikwerda (2004) for Crank-Nicolson.",
+      "spatial_discretization": {
+        "scheme": "fem",
+        "Nx": 50,
+        "Ny": 50,
+        "Nz": null,
+        "order": 1,
+        "extra_parameters": {
+          "element_type": "bilinear",
+          "boundary_conditions": "periodic"
+        }
+      },
+      "time_stepping": {
+        "method": "crank_nicolson",
+        "dt": 0.02,
+        "Nt": 50,
+        "t_final": 1.0,
+        "explicit_or_implicit": "implicit",
+        "order": 2,
+        "extra_parameters": {
+          "output_dt": 0.02,
+          "nonlinear_solver": "Newton-Raphson"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fem_crank_nicolson_50x50",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "FEM with Crank-Nicolson is robust and accurate, and the plan is fully accepted. The mesh is somewhat coarser than FD plans but still reasonable."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/original24/batch_2026-07-08_22-19-34/run_gray_scott_2d_periodic_2026-07-08_22-28-20/code/plan_plan_fem_crank_nicolson_50x50/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24/batch_2026-07-08_22-19-34/run_gray_scott_2d_periodic_2026-07-08_22-28-20/code/plan_plan_fem_crank_nicolson_50x50/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24/batch_2026-07-08_22-19-34/run_gray_scott_2d_periodic_2026-07-08_22-28-20/code/plan_plan_fem_crank_nicolson_50x50/saved_solver_Dense_R1_run.py"
+    }
+  }
+]

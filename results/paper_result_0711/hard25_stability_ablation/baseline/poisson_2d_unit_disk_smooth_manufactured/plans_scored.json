@@ -1,0 +1,32 @@
+[
+  {
+    "plan_id": "plan_fem_p2_mesh_adapt",
+    "score": 100,
+    "rationale": "This plan uses a quadratic FEM with mesh adaptivity conforming to the disk geometry, ensuring high accuracy, stability, and efficiency for the elliptic Poisson problem. Pre-execution evaluation is fully positive."
+  },
+  {
+    "plan_id": "plan_fem_p1_uniform_mesh",
+    "score": 95,
+    "rationale": "Linear FEM on a uniform mesh is robust and stable, but lower-order elements may require finer meshes for comparable accuracy. Pre-execution evaluation is positive, but accuracy is slightly less than higher-order FEM."
+  },
+  {
+    "plan_id": "plan_fd_5pt_stencil_cartesian_masked",
+    "score": 85,
+    "rationale": "Standard finite difference is stable and efficient, but masking on a Cartesian grid poorly resolves the curved disk boundary, reducing geometric fidelity. Pre-execution evaluation flags this but otherwise finds no major issues."
+  },
+  {
+    "plan_id": "plan_fd_9pt_stencil_cartesian_masked",
+    "score": 87,
+    "rationale": "Fourth-order finite difference improves accuracy over the 5-point stencil, but the same geometric limitations apply. Pre-execution evaluation is similar, so the score is slightly higher for increased order."
+  },
+  {
+    "plan_id": "plan_fem_p3_curvilinear_mesh",
+    "score": 100,
+    "rationale": "Cubic FEM on a curvilinear mesh fitted to the disk boundary offers excellent accuracy, stability, and geometric conformity. Pre-execution evaluation is fully positive."
+  },
+  {
+    "plan_id": "plan_fem_hp_adaptive",
+    "score": 100,
+    "rationale": "hp-adaptive FEM provides optimal accuracy and efficiency by refining mesh and polynomial order as needed, making it highly suitable for this problem. Pre-execution evaluation is fully positive."
+  }
+]

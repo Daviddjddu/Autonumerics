@@ -1,0 +1,26 @@
+{
+  "best_plan_id": "fem_quadratic_triangles_2000_elements",
+  "reasoning": "All plans use appropriate discretizations for the 2D Helmholtz equation with homogeneous Dirichlet boundary conditions and do not violate stability or consistency principles. The analytic solution is available, so L2 error is the primary metric. The 'fem_quadratic_triangles_2000_elements' plan achieves the lowest L2 error (9.14e-5), outperforming all others in accuracy. Its runtime (16.08s) is only moderately higher than the next most accurate plan ('fd_2nd_order_uniform_50x50', L2 error 1.51e-4, runtime 13.76s), making the accuracy gain well worth the slight increase in computational cost. Other plans are either less accurate or significantly slower without compensating accuracy. Thus, 'fem_quadratic_triangles_2000_elements' is the best balance of accuracy and efficiency.",
+  "ranking": [
+    {
+      "plan_id": "fem_quadratic_triangles_2000_elements",
+      "rank": 1
+    },
+    {
+      "plan_id": "fd_2nd_order_uniform_50x50",
+      "rank": 2
+    },
+    {
+      "plan_id": "fem_mixed_order_quadrilateral_40x40",
+      "rank": 3
+    },
+    {
+      "plan_id": "fem_linear_triangles_2000_elements",
+      "rank": 4
+    },
+    {
+      "plan_id": "fd_4th_order_uniform_50x50",
+      "rank": 5
+    }
+  ]
+}

@@ -1,0 +1,293 @@
+[
+  {
+    "plan_id": "plan_06_spectral_fourier_dirichlet_64x64",
+    "plan": {
+      "plan_id": "plan_06_spectral_fourier_dirichlet_64x64",
+      "description": "Use a Fourier spectral method with sine basis functions to naturally satisfy homogeneous Dirichlet boundary conditions on a 64x64 uniform grid. Solve the resulting diagonal linear system efficiently.",
+      "literature_reference": "Boyd, J. P. (2001). Chebyshev and Fourier Spectral Methods. Dover Publications.",
+      "spatial_discretization": {
+        "scheme": "spectral_fourier_sine",
+        "Nx": 64,
+        "Ny": 64,
+        "Nz": null,
+        "order": null,
+        "extra_parameters": {
+          "basis": "sine"
+        }
+      },
+      "time_stepping": {
+        "method": null,
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": null,
+        "order": null,
+        "extra_parameters": {}
+      },
+      "_llm_score": 95,
+      "_llm_score_rationale": "The Fourier sine spectral method is optimal for this problem: it naturally enforces Dirichlet BCs, achieves spectral accuracy, and the linear system is diagonal and extremely efficient to solve."
+    },
+    "metrics": {
+      "runtime_s": 16.52286386489868,
+      "l2_error": 1.999999999996,
+      "max_error": 1.9988322268323264,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study/stability/ablation_2026-07-09_02-44-26/no_pipeline_stability/run_poisson_2d_dirichlet_sin_sin_2026-07-09_04-44-05/code/plan_plan_06_spectral_fourier_dirichlet_64x64/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1
+  },
+  {
+    "plan_id": "plan_05_spectral_chebyshev_64x64",
+    "plan": {
+      "plan_id": "plan_05_spectral_chebyshev_64x64",
+      "description": "Use a spectral method with Chebyshev collocation points on a 64x64 grid. Enforce Dirichlet boundary conditions strongly. Solve the resulting dense linear system using a direct solver.",
+      "literature_reference": "Trefethen, L. N. (2000). Spectral Methods in MATLAB. SIAM.",
+      "spatial_discretization": {
+        "scheme": "spectral_chebyshev",
+        "Nx": 64,
+        "Ny": 64,
+        "Nz": null,
+        "order": null,
+        "extra_parameters": {
+          "collocation_points": "Chebyshev"
+        }
+      },
+      "time_stepping": {
+        "method": null,
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": null,
+        "order": null,
+        "extra_parameters": {}
+      },
+      "_llm_score": 88,
+      "_llm_score_rationale": "Spectral Chebyshev methods are highly accurate for smooth solutions on simple domains, though the dense system can be costly; still, for 64x64, this is manageable and yields excellent accuracy."
+    },
+    "metrics": {
+      "runtime_s": 12.534722089767456,
+      "l2_error": 4.567998857735833e-12,
+      "max_error": 2.033848523592812e-11,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study/stability/ablation_2026-07-09_02-44-26/no_pipeline_stability/run_poisson_2d_dirichlet_sin_sin_2026-07-09_04-44-05/code/plan_plan_05_spectral_chebyshev_64x64/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1
+  },
+  {
+    "plan_id": "plan_02_fd_9pt_100x100",
+    "plan": {
+      "plan_id": "plan_02_fd_9pt_100x100",
+      "description": "Employ a higher-order 9-point finite difference stencil on a 100x100 uniform grid to improve accuracy. Use an iterative solver such as Conjugate Gradient with an appropriate preconditioner.",
+      "literature_reference": "LeVeque, R. J. (2007). Finite Difference Methods for Ordinary and Partial Differential Equations. SIAM.",
+      "spatial_discretization": {
+        "scheme": "finite_difference_9_point",
+        "Nx": 100,
+        "Ny": 100,
+        "Nz": null,
+        "order": 4,
+        "extra_parameters": {
+          "grid_type": "uniform"
+        }
+      },
+      "time_stepping": {
+        "method": null,
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": null,
+        "order": null,
+        "extra_parameters": {}
+      },
+      "_llm_score": 85,
+      "_llm_score_rationale": "The 9-point stencil on a 100x100 grid offers higher accuracy and reasonable computational cost, with iterative solvers scaling well for this problem size."
+    },
+    "metrics": {
+      "runtime_s": 26.763915061950684,
+      "l2_error": 2.0001678445524655,
+      "max_error": 1.999664344688342,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study/stability/ablation_2026-07-09_02-44-26/no_pipeline_stability/run_poisson_2d_dirichlet_sin_sin_2026-07-09_04-44-05/code/plan_plan_02_fd_9pt_100x100/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1
+  },
+  {
+    "plan_id": "plan_04_fem_quadratic_triangles_5000_elements",
+    "plan": {
+      "plan_id": "plan_04_fem_quadratic_triangles_5000_elements",
+      "description": "Apply quadratic Lagrange finite elements on an unstructured triangular mesh with about 5000 elements to achieve higher spatial accuracy. Use an iterative solver with multigrid preconditioning.",
+      "literature_reference": "Ern, A., & Guermond, J.-L. (2004). Theory and Practice of Finite Elements. Springer.",
+      "spatial_discretization": {
+        "scheme": "finite_element_quadratic",
+        "Nx": null,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "mesh_type": "unstructured_triangular",
+          "num_elements": 5000
+        }
+      },
+      "time_stepping": {
+        "method": null,
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": null,
+        "order": null,
+        "extra_parameters": {}
+      },
+      "_llm_score": 83,
+      "_llm_score_rationale": "Quadratic FEM provides higher accuracy and the unstructured mesh is general, but implementation and computational cost are higher than structured approaches for this simple domain."
+    },
+    "metrics": {
+      "runtime_s": 15.498766899108887,
+      "l2_error": 0.00016786732059661426,
+      "max_error": 0.00016786732059670406,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study/stability/ablation_2026-07-09_02-44-26/no_pipeline_stability/run_poisson_2d_dirichlet_sin_sin_2026-07-09_04-44-05/code/plan_plan_04_fem_quadratic_triangles_5000_elements/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1
+  },
+  {
+    "plan_id": "plan_08_fvm_cell_centered_100x100",
+    "plan": {
+      "plan_id": "plan_08_fvm_cell_centered_100x100",
+      "description": "Use a finite volume method with cell-centered unknowns on a 100x100 uniform grid. Enforce Dirichlet boundary conditions and solve the resulting linear system with an algebraic multigrid solver.",
+      "literature_reference": "Eymard, R., Gallouët, T., & Herbin, R. (2000). The finite volume method. Handbook of Numerical Analysis, 7, 713-1020.",
+      "spatial_discretization": {
+        "scheme": "finite_volume_cell_centered",
+        "Nx": 100,
+        "Ny": 100,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "grid_type": "uniform"
+        }
+      },
+      "time_stepping": {
+        "method": null,
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": null,
+        "order": null,
+        "extra_parameters": {}
+      },
+      "_llm_score": 80,
+      "_llm_score_rationale": "Finite volume methods are robust and conservative, with good accuracy on uniform grids and efficient multigrid solvers, though not as accurate as spectral or higher-order FEM for smooth solutions."
+    },
+    "metrics": {
+      "runtime_s": 14.41496229171753,
+      "l2_error": 0.023831421996969537,
+      "max_error": 0.01570537954587702,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study/stability/ablation_2026-07-09_02-44-26/no_pipeline_stability/run_poisson_2d_dirichlet_sin_sin_2026-07-09_04-44-05/code/plan_plan_08_fvm_cell_centered_100x100/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1
+  }
+]

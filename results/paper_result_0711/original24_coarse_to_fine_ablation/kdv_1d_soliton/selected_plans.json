@@ -1,0 +1,244 @@
+[
+  {
+    "plan_id": "plan_fd_cn_implicit_highres",
+    "description": "High-resolution 6th-order finite difference spatial discretization with implicit Crank-Nicolson time stepping to handle dispersive term implicitly and nonlinear term explicitly (IMEX).",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 512,
+      "Ny": null,
+      "Nz": null,
+      "order": 6,
+      "extra_parameters": {
+        "derivative_approximations": "central difference for u_x and u_xxx",
+        "periodic_bc": true,
+        "domain": [
+          -20.0,
+          20.0
+        ]
+      }
+    },
+    "time_stepping": {
+      "method": "Crank-Nicolson IMEX",
+      "dt": 0.01,
+      "Nt": 100,
+      "t_final": 1.0,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 2,
+      "extra_parameters": {
+        "nonlinear_term": "explicit RK2",
+        "linear_dispersive_term": "implicit CN",
+        "output_dt": 0.01
+      }
+    },
+    "_plan_evaluation": {
+      "plan_id": "plan_fd_cn_implicit_highres",
+      "verdict": "accept",
+      "total_score": 100.0,
+      "stability_score": 100,
+      "geometry_score": 100,
+      "resolution_score": 100,
+      "cost_score": 100,
+      "red_flags": [],
+      "recommended_changes": [],
+      "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+      "operator_compatibility_score": 100,
+      "stability_proxies": {}
+    },
+    "_llm_score": 100,
+    "_llm_score_rationale": "Accepted; high-resolution, high-order FD with IMEX Crank-Nicolson provides excellent stability and accuracy for the KdV equation, with efficient handling of the stiff dispersive term."
+  },
+  {
+    "plan_id": "plan_fd_adi_implicit_medium",
+    "description": "Medium resolution 4th-order finite difference spatial discretization with implicit ADI scheme for time stepping to handle dispersive term efficiently.",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 256,
+      "Ny": null,
+      "Nz": null,
+      "order": 4,
+      "extra_parameters": {
+        "derivative_approximations": "central difference for u_x and u_xxx",
+        "periodic_bc": true,
+        "domain": [
+          -20.0,
+          20.0
+        ]
+      }
+    },
+    "time_stepping": {
+      "method": "ADI implicit",
+      "dt": 0.005,
+      "Nt": 200,
+      "t_final": 1.0,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "output_dt": 0.005
+      }
+    },
+    "_plan_evaluation": {
+      "plan_id": "plan_fd_adi_implicit_medium",
+      "verdict": "accept",
+      "total_score": 100.0,
+      "stability_score": 100,
+      "geometry_score": 100,
+      "resolution_score": 100,
+      "cost_score": 100,
+      "red_flags": [],
+      "recommended_changes": [],
+      "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+      "operator_compatibility_score": 100,
+      "stability_proxies": {}
+    },
+    "_llm_score": 100,
+    "_llm_score_rationale": "Accepted; implicit ADI scheme efficiently handles the dispersive term, providing robust stability and good accuracy at moderate cost."
+  },
+  {
+    "plan_id": "plan_fd_imex_rk4_medium",
+    "description": "Medium resolution 4th-order finite difference spatial discretization with IMEX RK4 time stepping: implicit for linear dispersive term, explicit for nonlinear term.",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 256,
+      "Ny": null,
+      "Nz": null,
+      "order": 4,
+      "extra_parameters": {
+        "derivative_approximations": "central difference for u_x and u_xxx",
+        "periodic_bc": true,
+        "domain": [
+          -20.0,
+          20.0
+        ]
+      }
+    },
+    "time_stepping": {
+      "method": "IMEX RK4",
+      "dt": 0.005,
+      "Nt": 200,
+      "t_final": 1.0,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 4,
+      "extra_parameters": {
+        "output_dt": 0.005
+      }
+    },
+    "_plan_evaluation": {
+      "plan_id": "plan_fd_imex_rk4_medium",
+      "verdict": "accept",
+      "total_score": 100.0,
+      "stability_score": 100,
+      "geometry_score": 100,
+      "resolution_score": 100,
+      "cost_score": 100,
+      "red_flags": [],
+      "recommended_changes": [],
+      "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+      "operator_compatibility_score": 100,
+      "stability_proxies": {}
+    },
+    "_llm_score": 100,
+    "_llm_score_rationale": "Accepted; IMEX RK4 is highly suitable for KdV, combining stability for the stiff dispersive term with high accuracy and reasonable cost."
+  },
+  {
+    "plan_id": "plan_fd_cn_implicit_loworder",
+    "description": "Low resolution 2nd-order finite difference spatial discretization with fully implicit Crank-Nicolson time stepping for unconditional stability.",
+    "literature_reference": "Strikwerda (2004), finite difference schemes on structured grids.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 128,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "derivative_approximations": "central difference for u_x and u_xxx",
+        "periodic_bc": true,
+        "domain": [
+          -20.0,
+          20.0
+        ]
+      }
+    },
+    "time_stepping": {
+      "method": "Crank-Nicolson",
+      "dt": 0.01,
+      "Nt": 100,
+      "t_final": 1.0,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "output_dt": 0.01
+      }
+    },
+    "_plan_evaluation": {
+      "plan_id": "plan_fd_cn_implicit_loworder",
+      "verdict": "accept",
+      "total_score": 100.0,
+      "stability_score": 100,
+      "geometry_score": 100,
+      "resolution_score": 100,
+      "cost_score": 100,
+      "red_flags": [],
+      "recommended_changes": [],
+      "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+      "operator_compatibility_score": 100,
+      "stability_proxies": {}
+    },
+    "_llm_score": 95,
+    "_llm_score_rationale": "Accepted; fully implicit Crank-Nicolson ensures stability, but low spatial resolution and order limit accuracy. Efficient and robust for qualitative results."
+  },
+  {
+    "plan_id": "plan_fd_rk4_medium",
+    "description": "Medium-resolution 4th-order finite difference spatial discretization with classical explicit RK4 time stepping for the KdV equation with periodic BCs.",
+    "literature_reference": "Strikwerda (2004), standard Runge-Kutta time integration for nonstiff semi-discrete systems.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 256,
+      "Ny": null,
+      "Nz": null,
+      "order": 4,
+      "extra_parameters": {
+        "derivative_approximations": "central difference for u_x and u_xxx",
+        "periodic_bc": true,
+        "domain": [
+          -20.0,
+          20.0
+        ]
+      }
+    },
+    "time_stepping": {
+      "method": "RK4",
+      "dt": 0.001,
+      "Nt": 1000,
+      "t_final": 1.0,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {
+        "cfl_condition": "dt chosen to satisfy stability for explicit RK4 with 4th order FD",
+        "output_dt": 0.001
+      }
+    },
+    "_plan_evaluation": {
+      "plan_id": "plan_fd_rk4_medium",
+      "verdict": "accept_with_modification",
+      "total_score": 90.2,
+      "stability_score": 72,
+      "geometry_score": 100,
+      "resolution_score": 100,
+      "cost_score": 100,
+      "red_flags": [
+        "Explicit stepping for a high-order operator is vulnerable to severe timestep restrictions."
+      ],
+      "recommended_changes": [
+        "Use semi-implicit, IMEX, ETD, or spectral implicit treatment."
+      ],
+      "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+      "operator_compatibility_score": 100,
+      "stability_proxies": {}
+    },
+    "_llm_score": 90,
+    "_llm_score_rationale": "Accepted with modification; explicit RK4 is accurate but vulnerable to timestep restrictions for the dispersive KdV equation. Medium resolution and 4th-order FD are good, but stability is not optimal."
+  }
+]

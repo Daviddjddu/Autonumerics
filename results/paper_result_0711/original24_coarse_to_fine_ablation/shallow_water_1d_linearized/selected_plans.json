@@ -1,0 +1,219 @@
+[
+  {
+    "plan_id": "plan_fd_rk4_medium",
+    "description": "Medium-resolution 4th-order finite difference spatial discretization with classical explicit RK4 time stepping, suitable for periodic wave propagation.",
+    "literature_reference": "Strikwerda (2004), standard Runge-Kutta time integration for nonstiff semi-discrete systems.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 128,
+      "Ny": null,
+      "Nz": null,
+      "order": 4,
+      "extra_parameters": {
+        "stencil": "centered",
+        "boundary_condition": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "RK4",
+      "dt": 0.01,
+      "Nt": 200,
+      "t_final": 2.0,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {
+        "cfl_estimate": "dt chosen to satisfy CFL ~ 0.5 for wave speed sqrt(g*H)=1"
+      }
+    },
+    "_plan_evaluation": {
+      "plan_id": "plan_fd_rk4_medium",
+      "verdict": "accept",
+      "total_score": 100.0,
+      "stability_score": 100,
+      "geometry_score": 100,
+      "resolution_score": 100,
+      "cost_score": 100,
+      "red_flags": [],
+      "recommended_changes": [],
+      "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+      "operator_compatibility_score": 100,
+      "stability_proxies": {}
+    },
+    "_llm_score": 100,
+    "_llm_score_rationale": "Accepted by pre-execution evaluation with perfect scores; 4th-order centered FD and RK4 are highly suitable for smooth, periodic, linear wave problems, balancing accuracy, stability, and efficiency."
+  },
+  {
+    "plan_id": "plan_fd_central_crank_nicolson_high",
+    "description": "High-resolution 2nd-order centered finite difference spatial discretization with implicit Crank-Nicolson time stepping for unconditional stability and accuracy.",
+    "literature_reference": "Strikwerda (2004), Crank-Nicolson implicit schemes for wave equations.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 256,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "stencil": "centered",
+        "boundary_condition": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "Crank-Nicolson",
+      "dt": 0.05,
+      "Nt": 40,
+      "t_final": 2.0,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "linear_solver": "direct or iterative solver for linear system"
+      }
+    },
+    "_plan_evaluation": {
+      "plan_id": "plan_fd_central_crank_nicolson_high",
+      "verdict": "accept",
+      "total_score": 100.0,
+      "stability_score": 100,
+      "geometry_score": 100,
+      "resolution_score": 100,
+      "cost_score": 100,
+      "red_flags": [],
+      "recommended_changes": [],
+      "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+      "operator_compatibility_score": 100,
+      "stability_proxies": {}
+    },
+    "_llm_score": 100,
+    "_llm_score_rationale": "Accepted with perfect scores; high-resolution centered FD with Crank-Nicolson is unconditionally stable and accurate for linear waves, though more costly than explicit methods."
+  },
+  {
+    "plan_id": "plan_fd_spectral_rk4_high",
+    "description": "Fourier spectral spatial discretization with 4th-order explicit RK4 time stepping exploiting periodicity and smooth initial data.",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "spectral",
+      "Nx": 256,
+      "Ny": null,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "basis": "Fourier",
+        "boundary_condition": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "RK4",
+      "dt": 0.005,
+      "Nt": 400,
+      "t_final": 2.0,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {
+        "cfl_estimate": "dt chosen for stability with spectral differentiation"
+      }
+    },
+    "_plan_evaluation": {
+      "plan_id": "plan_fd_spectral_rk4_high",
+      "verdict": "accept",
+      "total_score": 100.0,
+      "stability_score": 100,
+      "geometry_score": 100,
+      "resolution_score": 100,
+      "cost_score": 100,
+      "red_flags": [],
+      "recommended_changes": [],
+      "reasoning_summary": "Periodic boundary conditions are compatible with spectral discretization.",
+      "operator_compatibility_score": 100,
+      "stability_proxies": {}
+    },
+    "_llm_score": 100,
+    "_llm_score_rationale": "Accepted with perfect scores; spectral Fourier methods are optimal for smooth, periodic problems, and RK4 is stable and accurate at the chosen timestep."
+  },
+  {
+    "plan_id": "plan_fd_central_rk2_medium",
+    "description": "Medium-resolution 2nd-order centered finite difference spatial discretization with 2nd-order explicit RK2 time stepping for moderate accuracy and efficiency.",
+    "literature_reference": "Strikwerda (2004), standard Runge-Kutta time integration.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 128,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "stencil": "centered",
+        "boundary_condition": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "RK2",
+      "dt": 0.01,
+      "Nt": 200,
+      "t_final": 2.0,
+      "explicit_or_implicit": "explicit",
+      "order": 2,
+      "extra_parameters": {
+        "cfl_estimate": "dt chosen to satisfy CFL ~ 0.5"
+      }
+    },
+    "_plan_evaluation": {
+      "plan_id": "plan_fd_central_rk2_medium",
+      "verdict": "accept",
+      "total_score": 100.0,
+      "stability_score": 100,
+      "geometry_score": 100,
+      "resolution_score": 100,
+      "cost_score": 100,
+      "red_flags": [],
+      "recommended_changes": [],
+      "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+      "operator_compatibility_score": 100,
+      "stability_proxies": {}
+    },
+    "_llm_score": 100,
+    "_llm_score_rationale": "Accepted with perfect scores; 2nd-order centered FD and RK2 provide moderate accuracy and efficiency, suitable for this problem."
+  },
+  {
+    "plan_id": "plan_fd_central_imex_rk4_medium",
+    "description": "Medium-resolution 2nd-order centered finite difference spatial discretization with IMEX RK4 time stepping treating linear terms implicitly and nonlinear terms explicitly.",
+    "literature_reference": "Not directly from retrieved_context; IMEX schemes recommended for linear wave systems with stiff components.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 128,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "stencil": "centered",
+        "boundary_condition": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "IMEX RK4",
+      "dt": 0.02,
+      "Nt": 100,
+      "t_final": 2.0,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 4,
+      "extra_parameters": {
+        "implicit_terms": "linear wave operator",
+        "explicit_terms": "none (linear system)",
+        "linear_solver": "direct"
+      }
+    },
+    "_plan_evaluation": {
+      "plan_id": "plan_fd_central_imex_rk4_medium",
+      "verdict": "accept",
+      "total_score": 100.0,
+      "stability_score": 100,
+      "geometry_score": 100,
+      "resolution_score": 100,
+      "cost_score": 100,
+      "red_flags": [],
+      "recommended_changes": [],
+      "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+      "operator_compatibility_score": 100,
+      "stability_proxies": {}
+    },
+    "_llm_score": 100,
+    "_llm_score_rationale": "Accepted with perfect scores; IMEX RK4 is stable and accurate, though for this linear, non-stiff problem, the benefit over explicit RK4 is marginal."
+  }
+]

@@ -1,0 +1,52 @@
+[
+  {
+    "plan_id": "plan_fd_cn_128",
+    "score": 100,
+    "rationale": "Crank-Nicolson with a 128x128 finite difference grid is robust, second-order accurate in time, and well-suited for diffusion-dominated incompressible Navier-Stokes with periodic BCs. Pre-execution evaluation is fully positive."
+  },
+  {
+    "plan_id": "plan_fd_implicit_euler_64",
+    "score": 92,
+    "rationale": "Implicit Euler is unconditionally stable but only first-order accurate in time, and the 64x64 grid is relatively low resolution. Still, it is robust and efficient for diffusion-dominated problems. Pre-execution evaluation is positive."
+  },
+  {
+    "plan_id": "plan_spectral_fourier_256",
+    "score": 100,
+    "rationale": "Fourier spectral methods are optimal for periodic domains, and the IMEX scheme efficiently handles nonlinear and diffusive terms with high accuracy and stability. Pre-execution evaluation is fully positive."
+  },
+  {
+    "plan_id": "plan_fem_taylor_ho_64",
+    "score": 93,
+    "rationale": "Taylor-Hood FEM is stable and accurate for incompressible flow, but the 64x64 mesh is moderate in resolution and Backward Euler is only first-order in time. Pre-execution evaluation is positive."
+  },
+  {
+    "plan_id": "plan_fd_adi_128",
+    "score": 98,
+    "rationale": "ADI is efficient and stable for multidimensional diffusion, and the 128x128 grid is adequate. Second-order accuracy in time is a plus. Pre-execution evaluation is fully positive."
+  },
+  {
+    "plan_id": "plan_fv_weno_128",
+    "score": 90,
+    "rationale": "WENO is high-order and robust for advection-dominated flows, but for this diffusion-dominated problem, explicit time stepping is less efficient and requires small timesteps. Pre-execution evaluation is positive."
+  },
+  {
+    "plan_id": "plan_fem_stabilized_128",
+    "score": 96,
+    "rationale": "Stabilized FEM with Crank-Nicolson is robust and accurate for incompressible flow on periodic domains. The 128x128 mesh is sufficient. Pre-execution evaluation is positive."
+  },
+  {
+    "plan_id": "plan_spectral_chebyshev_64",
+    "score": 80,
+    "rationale": "Chebyshev basis is not optimal for periodic BCs, and 64x64 modes is moderate resolution. IMEX is stable, but the spatial discretization is less suitable. Pre-execution evaluation is positive, but periodic compatibility is questionable."
+  },
+  {
+    "plan_id": "plan_fd_explicit_rk4_256",
+    "score": 88,
+    "rationale": "High spatial and temporal accuracy, but explicit RK4 is inefficient for diffusion-dominated problems due to severe timestep restrictions. Pre-execution evaluation is positive but notes high memory cost."
+  },
+  {
+    "plan_id": "plan_fv_central_64",
+    "score": 85,
+    "rationale": "Central differencing is stable for diffusion, but the 64x64 grid is low resolution and Backward Euler is only first-order in time. Pre-execution evaluation is positive."
+  }
+]

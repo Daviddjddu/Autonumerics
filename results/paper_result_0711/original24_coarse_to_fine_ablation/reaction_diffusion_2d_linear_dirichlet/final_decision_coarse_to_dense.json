@@ -1,0 +1,26 @@
+{
+  "best_plan_id": "plan_fd_backward_euler_lowres",
+  "reasoning": "All plans use stable implicit time-stepping and appropriate boundary conditions for the 2D reaction-diffusion problem. The analytic solution is available, so L2 error is the primary metric. The lowest L2 errors are achieved by plan_fd_backward_euler_lowres (0.06538), plan_fem_crank_nicolson_mediumres (0.06538), and plan_spectral_chebyshev_crank_nicolson (0.06608), with plan_fd_backward_euler_lowres and plan_fem_crank_nicolson_mediumres essentially tied for accuracy. However, plan_fd_backward_euler_lowres is much faster (3.26s) than plan_fem_crank_nicolson_mediumres (6.23s) and vastly faster than plan_spectral_chebyshev_crank_nicolson (81.27s). The other plans have significantly higher errors. Therefore, plan_fd_backward_euler_lowres is the best choice, balancing top-tier accuracy and efficiency.",
+  "ranking": [
+    {
+      "plan_id": "plan_fd_backward_euler_lowres",
+      "rank": 1
+    },
+    {
+      "plan_id": "plan_fem_crank_nicolson_mediumres",
+      "rank": 2
+    },
+    {
+      "plan_id": "plan_spectral_chebyshev_crank_nicolson",
+      "rank": 3
+    },
+    {
+      "plan_id": "plan_fd_adi_highres",
+      "rank": 4
+    },
+    {
+      "plan_id": "plan_fd_crank_nicolson_mediumres",
+      "rank": 5
+    }
+  ]
+}

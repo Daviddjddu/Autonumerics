@@ -1,0 +1,6 @@
+plan_id,status,evaluator_verdict,evaluator_total_score,evaluator_stability_score,evaluator_geometry_score,evaluator_resolution_score,evaluator_cost_score,stability_score,stability_label,runtime_s,l2_error,residual_l2,relative_residual,num_attempts,restarts_used,error
+plan_03_fd_finite_difference_13pt_stencil,success,accept,100.0,100,100,100,100,100.0,low_risk,22.00267195701599,0.9999656421368269,,,2,1,
+plan_01_fem_conforming_biharmonic,success,accept_with_modification,95.2,100,100,82,92,100.0,low_risk,67.02719283103943,0.9587423993772612,,,3,0,
+plan_02_fem_nonconforming_morley,success,accept_with_modification,95.2,100,100,82,92,100.0,low_risk,47.38868284225464,0.813319883548367,,,4,0,
+plan_04_fd_finite_difference_9pt_stencil_coarse,success,accept_with_modification,95.2,100,100,82,92,100.0,low_risk,19.273149013519287,1.001824289025851,,,2,0,
+plan_05_spectral_chebyshev_collocation,success,accept_with_modification,95.2,100,100,82,92,100.0,low_risk,14.14465618133545,916.6764669904346,,,2,0,

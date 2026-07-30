@@ -1,0 +1,41 @@
+{
+  "plan_id": "plan_fd_adi_highres",
+  "description": "High-resolution finite difference with Alternating Direction Implicit (ADI) scheme for efficient implicit solution",
+  "literature_reference": "Strikwerda (2004), implicit finite-difference schemes",
+  "spatial_discretization": {
+    "scheme": "finite_difference",
+    "Nx": 120,
+    "Ny": 120,
+    "Nz": null,
+    "order": 2,
+    "extra_parameters": {
+      "grid_type": "uniform",
+      "boundary_condition": "Dirichlet"
+    }
+  },
+  "time_stepping": {
+    "method": "adi",
+    "dt": 0.005,
+    "Nt": 40,
+    "t_final": 0.2,
+    "explicit_or_implicit": "implicit",
+    "order": 2,
+    "extra_parameters": {}
+  },
+  "_plan_evaluation": {
+    "plan_id": "plan_fd_adi_highres",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "ADI is a reasonable multidimensional diffusion strategy.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  "_llm_score": 100,
+  "_llm_score_rationale": "ADI is highly efficient for multidimensional diffusion, and high spatial resolution ensures accuracy. Stability and suitability are excellent for this PDE."
+}

@@ -1,0 +1,55 @@
+{
+  "plan_id": "plan_fem_linear_5d",
+  "description": "Conforming linear finite element method (Galerkin) on a structured 5D mesh with homogeneous Dirichlet boundary conditions.",
+  "literature_reference": "Brenner & Scott (2008), conforming Galerkin finite elements.",
+  "spatial_discretization": {
+    "scheme": "fem",
+    "Nx": 10,
+    "Ny": 10,
+    "Nz": null,
+    "order": 1,
+    "extra_parameters": {
+      "dimensions": 5,
+      "grid_shape": [
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "element_type": "simplex or hypercube",
+      "boundary_conditions": "homogeneous Dirichlet"
+    }
+  },
+  "time_stepping": {
+    "method": null,
+    "dt": null,
+    "Nt": null,
+    "t_final": null,
+    "explicit_or_implicit": null,
+    "order": null,
+    "extra_parameters": {}
+  },
+  "_plan_evaluation": {
+    "plan_id": "plan_fem_linear_5d",
+    "verdict": "accept_with_modification",
+    "total_score": 89.8,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 55,
+    "cost_score": 92,
+    "red_flags": [
+      "Grid spacing cannot be inferred from the plan/domain.",
+      "Grid resolution appears low for a multidimensional PDE."
+    ],
+    "recommended_changes": [
+      "Specify Nx/Ny/Nz and domain bounds so stability proxies can be checked.",
+      "Increase spatial resolution or justify the coarse grid with convergence checks."
+    ],
+    "reasoning_summary": "Grid is cheap but may be too coarse for multidimensional accuracy.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  "_llm_score": 90,
+  "_llm_score_rationale": "Linear FEM is robust and stable, but the coarse grid limits accuracy in high dimensions. Acceptable with modifications to increase resolution or justify the grid."
+}

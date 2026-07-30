@@ -1,0 +1,2278 @@
+{
+  "codepde5": {
+    "excluded_count": 1,
+    "metric_name": "term_balanced_relative_residual",
+    "published_codepde_nrmse_comparable": false,
+    "reportable_count": 4,
+    "rows": [
+      {
+        "display_name": "Advection 1D",
+        "exclusion_reason": null,
+        "problem_id": "codepde_advection_1d_periodic_beta01_data",
+        "reevaluated_candidate_count": 5,
+        "reportable": true,
+        "retained_evaluation_record": null,
+        "selected_plan_id": "plan_10_fv_high_order_weno_ssprk3",
+        "term_balanced_relative_residual": 0.0010606924006054859
+      },
+      {
+        "display_name": "Viscous Burgers 1D",
+        "exclusion_reason": null,
+        "problem_id": "codepde_burgers_1d_viscous_periodic_data",
+        "reevaluated_candidate_count": 4,
+        "reportable": true,
+        "retained_evaluation_record": null,
+        "selected_plan_id": "plan_06_fem_linear_lagrange_backward_euler",
+        "term_balanced_relative_residual": 0.022803899869102456
+      },
+      {
+        "display_name": "Reaction--diffusion 1D",
+        "exclusion_reason": null,
+        "problem_id": "codepde_reaction_diffusion_1d_periodic_nu05_rho10_data",
+        "reevaluated_candidate_count": 4,
+        "reportable": true,
+        "retained_evaluation_record": null,
+        "selected_plan_id": "plan_spectral_imex_1024",
+        "term_balanced_relative_residual": 0.0011546414346737996
+      },
+      {
+        "display_name": "Compressible NS 1D",
+        "exclusion_reason": null,
+        "problem_id": "codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data",
+        "reevaluated_candidate_count": 4,
+        "reportable": true,
+        "retained_evaluation_record": null,
+        "selected_plan_id": "plan_04_fd_imex_2nd_order",
+        "term_balanced_relative_residual": 0.0315028487516269
+      },
+      {
+        "display_name": "Darcy 2D",
+        "exclusion_reason": "Excluded because the reconstructed Darcy coefficient is not positivity-preserving.",
+        "problem_id": "codepde_darcy_2d_dirichlet_zero_rhs1_batch_coeff",
+        "reevaluated_candidate_count": 1,
+        "reportable": false,
+        "retained_evaluation_record": "residual_evaluation/evaluations/codepde5/summary.json",
+        "selected_plan_id": "plan_fd_cell_centered_fvm_80x80",
+        "term_balanced_relative_residual": null
+      }
+    ]
+  },
+  "direct_gpt": {
+    "comparison_counts_on_valid_direct_results": {
+      "gpt-4.1": {
+        "autonumerics_lower": 15,
+        "direct_lower": 3,
+        "ties": 0,
+        "valid": 18
+      },
+      "gpt-5.5": {
+        "autonumerics_lower": 7,
+        "direct_lower": 8,
+        "ties": 2,
+        "valid": 17
+      }
+    },
+    "rows": [
+      {
+        "autonumerics": {
+          "diagnostic": 7.664714992981766e-08,
+          "runtime_s": 91.0955901145935
+        },
+        "direct": {
+          "gpt-4.1": {
+            "median_diagnostic": 0.05422034059677547,
+            "successful_runs": 3,
+            "total_runs": 3
+          },
+          "gpt-5.5": {
+            "median_diagnostic": 6.369107452895114e-16,
+            "successful_runs": 3,
+            "total_runs": 3
+          }
+        },
+        "display_name": "Advection 2D",
+        "metric_name": "relative_l2",
+        "problem_id": "advection_2d_periodic_sin"
+      },
+      {
+        "autonumerics": {
+          "diagnostic": 0.0008079324177195987,
+          "runtime_s": 20.637766122817993
+        },
+        "direct": {
+          "gpt-4.1": {
+            "median_diagnostic": 0.0001743775326838971,
+            "successful_runs": 3,
+            "total_runs": 3
+          },
+          "gpt-5.5": {
+            "median_diagnostic": 1.0484520593073517e-05,
+            "successful_runs": 3,
+            "total_runs": 3
+          }
+        },
+        "display_name": "Allen--Cahn 1D",
+        "metric_name": "relative_l2",
+        "problem_id": "allen_cahn_1d_stationary_tanh"
+      },
+      {
+        "autonumerics": {
+          "diagnostic": 0.813319883548367,
+          "runtime_s": 47.38868284225464
+        },
+        "direct": {
+          "gpt-4.1": {
+            "median_diagnostic": 0.3411069880031102,
+            "successful_runs": 2,
+            "total_runs": 3
+          },
+          "gpt-5.5": {
+            "median_diagnostic": null,
+            "successful_runs": 0,
+            "total_runs": 3
+          }
+        },
+        "display_name": "Biharmonic 2D",
+        "metric_name": "relative_l2",
+        "problem_id": "biharmonic_2d_dirichlet_sin_sin"
+      },
+      {
+        "autonumerics": {
+          "diagnostic": 5.027982683483108e-15,
+          "runtime_s": 17.843252897262573
+        },
+        "direct": {
+          "gpt-4.1": {
+            "median_diagnostic": 0.0004704758126895416,
+            "successful_runs": 3,
+            "total_runs": 3
+          },
+          "gpt-5.5": {
+            "median_diagnostic": 0.002273165318842935,
+            "successful_runs": 3,
+            "total_runs": 3
+          }
+        },
+        "display_name": "Viscous Burgers 1D",
+        "metric_name": "term_balanced_relative_residual",
+        "problem_id": "burgers_1d_viscous_periodic"
+      },
+      {
+        "autonumerics": {
+          "diagnostic": 5.947463145369168e-11,
+          "runtime_s": 21.277689933776855
+        },
+        "direct": {
+          "gpt-4.1": {
+            "median_diagnostic": null,
+            "successful_runs": 0,
+            "total_runs": 3
+          },
+          "gpt-5.5": {
+            "median_diagnostic": null,
+            "successful_runs": 0,
+            "total_runs": 3
+          }
+        },
+        "display_name": "Inviscid Burgers 1D",
+        "metric_name": "frozen_relative_residual",
+        "problem_id": "burgers_inviscid_1d_periodic_implicit"
+      },
+      {
+        "autonumerics": {
+          "diagnostic": 1.8538884715152515e-12,
+          "runtime_s": 12.168319940567017
+        },
+        "direct": {
+          "gpt-4.1": {
+            "median_diagnostic": 0.9984614824318581,
+            "successful_runs": 3,
+            "total_runs": 3
+          },
+          "gpt-5.5": {
+            "median_diagnostic": 0.00096719029189935,
+            "successful_runs": 1,
+            "total_runs": 3
+          }
+        },
+        "display_name": "Cahn--Hilliard 1D",
+        "metric_name": "term_balanced_relative_residual",
+        "problem_id": "cahn_hilliard_1d_periodic"
+      },
+      {
+        "autonumerics": {
+          "diagnostic": 0.00575144163043957,
+          "runtime_s": 101.3929352760315
+        },
+        "direct": {
+          "gpt-4.1": {
+            "median_diagnostic": 0.6871964336091929,
+            "successful_runs": 3,
+            "total_runs": 3
+          },
+          "gpt-5.5": {
+            "median_diagnostic": null,
+            "successful_runs": 0,
+            "total_runs": 3
+          }
+        },
+        "display_name": "Convection--diffusion 2D",
+        "metric_name": "relative_l2",
+        "problem_id": "convection_diffusion_2d_periodic_mode"
+      },
+      {
+        "autonumerics": {
+          "diagnostic": 0.0001954598680477297,
+          "runtime_s": 73.07312989234924
+        },
+        "direct": {
+          "gpt-4.1": {
+            "median_diagnostic": 0.0007644473019934941,
+            "successful_runs": 3,
+            "total_runs": 3
+          },
+          "gpt-5.5": {
+            "median_diagnostic": 3.074712473027161e-16,
+            "successful_runs": 1,
+            "total_runs": 3
+          }
+        },
+        "display_name": "Linear acoustics 1D",
+        "metric_name": "relative_l2",
+        "problem_id": "euler_1d_linear_acoustics"
+      },
+      {
+        "autonumerics": {
+          "diagnostic": 0.005755447041080279,
+          "runtime_s": 15.908401727676392
+        },
+        "direct": {
+          "gpt-4.1": {
+            "median_diagnostic": null,
+            "successful_runs": 0,
+            "total_runs": 3
+          },
+          "gpt-5.5": {
+            "median_diagnostic": null,
+            "successful_runs": 0,
+            "total_runs": 3
+          }
+        },
+        "display_name": "Fokker--Planck 2D",
+        "metric_name": "relative_l2",
+        "problem_id": "fokker_planck_2d_ou_gaussian"
+      },
+      {
+        "autonumerics": {
+          "diagnostic": 0.0004048021506569752,
+          "runtime_s": 64.72647309303284
+        },
+        "direct": {
+          "gpt-4.1": {
+            "median_diagnostic": 0.2682977539112319,
+            "successful_runs": 3,
+            "total_runs": 3
+          },
+          "gpt-5.5": {
+            "median_diagnostic": null,
+            "successful_runs": 0,
+            "total_runs": 3
+          }
+        },
+        "display_name": "Gray--Scott 2D",
+        "metric_name": "term_balanced_relative_residual",
+        "problem_id": "gray_scott_2d_periodic"
+      },
+      {
+        "autonumerics": {
+          "diagnostic": 1.1448257716675392e-05,
+          "runtime_s": 21.002901077270508
+        },
+        "direct": {
+          "gpt-4.1": {
+            "median_diagnostic": 3.24777178416549e-05,
+            "successful_runs": 3,
+            "total_runs": 3
+          },
+          "gpt-5.5": {
+            "median_diagnostic": 4.054681410349628e-06,
+            "successful_runs": 3,
+            "total_runs": 3
+          }
+        },
+        "display_name": "Heat 1D",
+        "metric_name": "relative_l2",
+        "problem_id": "heat_1d_neumann_cosine"
+      },
+      {
+        "autonumerics": {
+          "diagnostic": 1.616357684014404e-05,
+          "runtime_s": 34.847519874572754
+        },
+        "direct": {
+          "gpt-4.1": {
+            "median_diagnostic": 4.073916404140055e-06,
+            "successful_runs": 3,
+            "total_runs": 3
+          },
+          "gpt-5.5": {
+            "median_diagnostic": 4.300468529217329e-05,
+            "successful_runs": 3,
+            "total_runs": 3
+          }
+        },
+        "display_name": "Heat 2D",
+        "metric_name": "relative_l2",
+        "problem_id": "heat_2d_dirichlet_sin_sin"
+      },
+      {
+        "autonumerics": {
+          "diagnostic": 3.702465779745434e-05,
+          "runtime_s": 25.901670932769775
+        },
+        "direct": {
+          "gpt-4.1": {
+            "median_diagnostic": 8.859385202590972e-05,
+            "successful_runs": 3,
+            "total_runs": 3
+          },
+          "gpt-5.5": {
+            "median_diagnostic": 2.2148325624830216e-05,
+            "successful_runs": 1,
+            "total_runs": 3
+          }
+        },
+        "display_name": "Helmholtz 2D",
+        "metric_name": "relative_l2",
+        "problem_id": "helmholtz_2d_dirichlet_sin_sin"
+      },
+      {
+        "autonumerics": {
+          "diagnostic": 0.0030573302086060153,
+          "runtime_s": 27.90761113166809
+        },
+        "direct": {
+          "gpt-4.1": {
+            "median_diagnostic": null,
+            "successful_runs": 0,
+            "total_runs": 3
+          },
+          "gpt-5.5": {
+            "median_diagnostic": 8.769970051810249e-16,
+            "successful_runs": 3,
+            "total_runs": 3
+          }
+        },
+        "display_name": "Helmholtz 5D",
+        "metric_name": "relative_l2",
+        "problem_id": "helmholtz_5d_dirichlet_prod_sin"
+      },
+      {
+        "autonumerics": {
+          "diagnostic": 2.7722717298022797e-05,
+          "runtime_s": 14.149530172348022
+        },
+        "direct": {
+          "gpt-4.1": {
+            "median_diagnostic": null,
+            "successful_runs": 0,
+            "total_runs": 3
+          },
+          "gpt-5.5": {
+            "median_diagnostic": 8.724047334158782e-09,
+            "successful_runs": 1,
+            "total_runs": 3
+          }
+        },
+        "display_name": "KdV 1D",
+        "metric_name": "relative_l2",
+        "problem_id": "kdv_1d_soliton"
+      },
+      {
+        "autonumerics": {
+          "diagnostic": 2.427637047397979e-05,
+          "runtime_s": 27.837996006011963
+        },
+        "direct": {
+          "gpt-4.1": {
+            "median_diagnostic": 0.00015198855151713755,
+            "successful_runs": 3,
+            "total_runs": 3
+          },
+          "gpt-5.5": {
+            "median_diagnostic": 2.99152478964551e-05,
+            "successful_runs": 3,
+            "total_runs": 3
+          }
+        },
+        "display_name": "Laplace 2D",
+        "metric_name": "relative_l2",
+        "problem_id": "laplace_2d_dirichlet_harmonic"
+      },
+      {
+        "autonumerics": {
+          "diagnostic": 8.333323279968672e-11,
+          "runtime_s": 65.25245118141174
+        },
+        "direct": {
+          "gpt-4.1": {
+            "median_diagnostic": null,
+            "successful_runs": 0,
+            "total_runs": 3
+          },
+          "gpt-5.5": {
+            "median_diagnostic": null,
+            "successful_runs": 0,
+            "total_runs": 3
+          }
+        },
+        "display_name": "Maxwell 3D",
+        "metric_name": "relative_l2",
+        "problem_id": "maxwell_3d_plane_wave_periodic"
+      },
+      {
+        "autonumerics": {
+          "diagnostic": 9.999338620192282e-07,
+          "runtime_s": 79.29109978675842
+        },
+        "direct": {
+          "gpt-4.1": {
+            "median_diagnostic": null,
+            "successful_runs": 0,
+            "total_runs": 3
+          },
+          "gpt-5.5": {
+            "median_diagnostic": 4.0184276768514326e-14,
+            "successful_runs": 3,
+            "total_runs": 3
+          }
+        },
+        "display_name": "Navier--Stokes 2D",
+        "metric_name": "relative_l2",
+        "problem_id": "navier_stokes_2d_taylor_green"
+      },
+      {
+        "autonumerics": {
+          "diagnostic": 2.328528911017935e-15,
+          "runtime_s": 17.476200103759766
+        },
+        "direct": {
+          "gpt-4.1": {
+            "median_diagnostic": 0.000207248501840193,
+            "successful_runs": 3,
+            "total_runs": 3
+          },
+          "gpt-5.5": {
+            "median_diagnostic": 1.2549945473262296e-05,
+            "successful_runs": 1,
+            "total_runs": 3
+          }
+        },
+        "display_name": "Poisson 2D",
+        "metric_name": "relative_l2",
+        "problem_id": "poisson_2d_dirichlet_sin_sin"
+      },
+      {
+        "autonumerics": {
+          "diagnostic": 0.06534110176913469,
+          "runtime_s": 43.57420897483826
+        },
+        "direct": {
+          "gpt-4.1": {
+            "median_diagnostic": 0.42234948967072244,
+            "successful_runs": 3,
+            "total_runs": 3
+          },
+          "gpt-5.5": {
+            "median_diagnostic": 0.0653531596623359,
+            "successful_runs": 3,
+            "total_runs": 3
+          }
+        },
+        "display_name": "Reaction--diffusion 2D",
+        "metric_name": "relative_l2",
+        "problem_id": "reaction_diffusion_2d_linear_dirichlet"
+      },
+      {
+        "autonumerics": {
+          "diagnostic": 2.012175286529683e-14,
+          "runtime_s": 20.773380994796753
+        },
+        "direct": {
+          "gpt-4.1": {
+            "median_diagnostic": 0.8826544926315094,
+            "successful_runs": 3,
+            "total_runs": 3
+          },
+          "gpt-5.5": {
+            "median_diagnostic": 2.982817324599633e-16,
+            "successful_runs": 3,
+            "total_runs": 3
+          }
+        },
+        "display_name": "Schr\\\"odinger 1D",
+        "metric_name": "relative_l2",
+        "problem_id": "schrodinger_1d_free_periodic_mode"
+      },
+      {
+        "autonumerics": {
+          "diagnostic": 2.2803064951404706e-11,
+          "runtime_s": 17.747984170913696
+        },
+        "direct": {
+          "gpt-4.1": {
+            "median_diagnostic": 0.000758438657819191,
+            "successful_runs": 3,
+            "total_runs": 3
+          },
+          "gpt-5.5": {
+            "median_diagnostic": 2.3609827184629934e-11,
+            "successful_runs": 1,
+            "total_runs": 3
+          }
+        },
+        "display_name": "Shallow water 1D",
+        "metric_name": "relative_l2",
+        "problem_id": "shallow_water_1d_linearized"
+      },
+      {
+        "autonumerics": {
+          "diagnostic": 0.0002563975275814842,
+          "runtime_s": 15.862667083740234
+        },
+        "direct": {
+          "gpt-4.1": {
+            "median_diagnostic": 0.0031693468104902305,
+            "successful_runs": 3,
+            "total_runs": 3
+          },
+          "gpt-5.5": {
+            "median_diagnostic": null,
+            "successful_runs": 0,
+            "total_runs": 3
+          }
+        },
+        "display_name": "Vorticity 2D",
+        "metric_name": "relative_l2",
+        "problem_id": "vorticity_2d_diffusion_mode"
+      },
+      {
+        "autonumerics": {
+          "diagnostic": 3.7737207364187775e-14,
+          "runtime_s": 22.462464094161987
+        },
+        "direct": {
+          "gpt-4.1": {
+            "median_diagnostic": 7.635874221380454e-09,
+            "successful_runs": 3,
+            "total_runs": 3
+          },
+          "gpt-5.5": {
+            "median_diagnostic": 2.960353269281503e-11,
+            "successful_runs": 3,
+            "total_runs": 3
+          }
+        },
+        "display_name": "Wave 1D",
+        "metric_name": "relative_l2",
+        "problem_id": "wave_1d_dirichlet_sine"
+      }
+    ],
+    "source_paths": [
+      "./results/paper_result_0711/direct_gpt_baselines/gpt4.1_rep1_2026-07-11/summary.json",
+      "./results/paper_result_0711/direct_gpt_baselines/gpt4.1_rep2_2026-07-11/summary.json",
+      "./results/paper_result_0711/direct_gpt_baselines/gpt4.1_rep3_2026-07-11/summary.json",
+      "./results/paper_result_0711/direct_gpt_baselines/gpt5.5_rep1_2026-07-11/summary.json",
+      "./results/paper_result_0711/direct_gpt_baselines/gpt5.5_rep2_2026-07-11/summary.json",
+      "./results/paper_result_0711/direct_gpt_baselines/gpt5.5_rep3_2026-07-11/summary.json"
+    ]
+  },
+  "frozen_source_manifest_after": {
+    "./results/paper_result_0711/direct_gpt_baselines/gpt4.1_rep1_2026-07-11/summary.json": "868abf965cc104fe1b244ff88574c1af0d1adc568329f387fd9c974d8fa77014",
+    "./results/paper_result_0711/direct_gpt_baselines/gpt4.1_rep2_2026-07-11/summary.json": "270daf4241647345ac67812d15f8c1e09c3c0028d802546f232227b329a873e3",
+    "./results/paper_result_0711/direct_gpt_baselines/gpt4.1_rep3_2026-07-11/summary.json": "ce25e6d2332012f26729a9ead2da470abff5fd5786f63f4daad902d87bc7c06b",
+    "./results/paper_result_0711/direct_gpt_baselines/gpt5.5_rep1_2026-07-11/summary.json": "43cbc8809a9b3d30708606dc6a1261e38a8ff190dce6169d5700e2d18f1e5881",
+    "./results/paper_result_0711/direct_gpt_baselines/gpt5.5_rep2_2026-07-11/summary.json": "67ded8aa44820a2703ba7ad8885b71112697ff447df2cff7181b56463a75b68f",
+    "./results/paper_result_0711/direct_gpt_baselines/gpt5.5_rep3_2026-07-11/summary.json": "37217e4fb71ca8781eed33f316495b5f906ca7f045eb0a9a0a5e024b42a63746",
+    "./results/paper_result_0711/original24_coarse_to_fine_ablation/advection_2d_periodic_sin/run_summary.json": "55d4c0d5e86cbfd82d93981397bfb4770df5367f1105fad568b5d1d518934b31",
+    "./results/paper_result_0711/original24_coarse_to_fine_ablation/allen_cahn_1d_stationary_tanh/run_summary.json": "a4e4a5aa934c89dbe987b66b61dd70206025a74eca79b4c7fe2eec1269620bb6",
+    "./results/paper_result_0711/original24_coarse_to_fine_ablation/biharmonic_2d_dirichlet_sin_sin/run_summary.json": "9b06221af8882fe150999aeb9af64664163f9e8a0b612f7546df01d00b976125",
+    "./results/paper_result_0711/original24_coarse_to_fine_ablation/burgers_1d_viscous_periodic/run_summary.json": "7f29a473ff1e4531bba2c7a633a3bf0e0c31089aef342dd886e5d8a265814f46",
+    "./results/paper_result_0711/original24_coarse_to_fine_ablation/burgers_inviscid_1d_periodic_implicit/run_summary.json": "2418f2ab0cf5b9dd0ec36651c2ef5a01294b5879f596448b8e96fadf72e2eddc",
+    "./results/paper_result_0711/original24_coarse_to_fine_ablation/cahn_hilliard_1d_periodic/run_summary.json": "21f66ac802d63f9cc94735a637021b79cc5bff144318fe08ff2f24023c2d0b6a",
+    "./results/paper_result_0711/original24_coarse_to_fine_ablation/convection_diffusion_2d_periodic_mode/run_summary.json": "67c4f800bfb02682deb72e1b6e76d6d5bef877e795c7c6aece0e8aeb9b22653a",
+    "./results/paper_result_0711/original24_coarse_to_fine_ablation/euler_1d_linear_acoustics/run_summary.json": "124fdc32877788423bdc24168463b0037aa4fb60379be8d47b66b390dd49dbb7",
+    "./results/paper_result_0711/original24_coarse_to_fine_ablation/fokker_planck_2d_ou_gaussian/run_summary.json": "02b031c7de752859c5489c8d782541838b8b45bf14a0240859a14a8d21045c96",
+    "./results/paper_result_0711/original24_coarse_to_fine_ablation/gray_scott_2d_periodic/run_summary.json": "23849422d12ed7702e332707fa38bbed2af39da83836a91dcccd0a669fe5f46d",
+    "./results/paper_result_0711/original24_coarse_to_fine_ablation/heat_1d_neumann_cosine/run_summary.json": "c43d3a99b1d2c8f6a6b163cd379377c85f1490ae2e4cc793c011057a85d596d9",
+    "./results/paper_result_0711/original24_coarse_to_fine_ablation/heat_2d_dirichlet_sin_sin/run_summary.json": "136706edfa198de3aca74858ae0944f43be0715d71f6be4e869f792a4dd898db",
+    "./results/paper_result_0711/original24_coarse_to_fine_ablation/helmholtz_2d_dirichlet_sin_sin/run_summary.json": "30fc4ba8bbae734241c79a050f9d7e7fa67204a83951fd54ee2ba2fbfd258e58",
+    "./results/paper_result_0711/original24_coarse_to_fine_ablation/helmholtz_5d_dirichlet_prod_sin/run_summary.json": "0bbeb720a47fa3cd320133e13b89192246fcef82f7dcb6b999854c2a2989590a",
+    "./results/paper_result_0711/original24_coarse_to_fine_ablation/kdv_1d_soliton/run_summary.json": "435931ec44efee7e4b5746a3640ca9641e2e9c6ab54a556a616c68d22c1cf89b",
+    "./results/paper_result_0711/original24_coarse_to_fine_ablation/laplace_2d_dirichlet_harmonic/run_summary.json": "8e2faafeacb26f0c82e4669bb1b0f5331518211965e89a443fe9e1d21e748721",
+    "./results/paper_result_0711/original24_coarse_to_fine_ablation/maxwell_3d_plane_wave_periodic/run_summary.json": "fad875f4a23bd26bba3da1d55fef02690cf0003f0c57edc63e1d28b19264118f",
+    "./results/paper_result_0711/original24_coarse_to_fine_ablation/navier_stokes_2d_taylor_green/run_summary.json": "344334aa6d409954a5641e675273a0437b85b548402eef888e81fffe10330946",
+    "./results/paper_result_0711/original24_coarse_to_fine_ablation/poisson_2d_dirichlet_sin_sin/run_summary.json": "b88797fa2270107001f3944f0b9e9860971da04fb95825c9c82a0d8c3db532c7",
+    "./results/paper_result_0711/original24_coarse_to_fine_ablation/reaction_diffusion_2d_linear_dirichlet/run_summary.json": "93000eb56fc8c7649de25fcd1461971b4fdfb3f2a919aadc40f9cc083373764b",
+    "./results/paper_result_0711/original24_coarse_to_fine_ablation/schrodinger_1d_free_periodic_mode/run_summary.json": "de4a804cf17d0e58779807ac3743b3ad3825465bb3448d77366fe438d8aab3fb",
+    "./results/paper_result_0711/original24_coarse_to_fine_ablation/shallow_water_1d_linearized/run_summary.json": "c2969583cde3f1cfbfd561c175b4708e1f8bb40c45546ef17e1fa41b5da4165c",
+    "./results/paper_result_0711/original24_coarse_to_fine_ablation/vorticity_2d_diffusion_mode/run_summary.json": "e6b4f6372af8f4a6d308f83d40da33f5b4d39bdde16a63836b455c9fd9d11cdc",
+    "./results/paper_result_0711/original24_coarse_to_fine_ablation/wave_1d_dirichlet_sine/run_summary.json": "bf57f2bba721501c72fe53a1ce582c61f8ce94e1c4429ae58c1e7dfd60a95c63",
+    "./results/paper_result_0711/original24_main_pipeline/advection_2d_periodic_sin/evaluated_plans.json": "04dc676ecbd75ad5c8425b05fb6af98ac3fea2c752013258fb2c178a6d1d4a80",
+    "./results/paper_result_0711/original24_main_pipeline/allen_cahn_1d_stationary_tanh/evaluated_plans.json": "806d41b4a05916e66b458c1a651ee9e26432bd0855e4cc940ffcc9e5cbba1caf",
+    "./results/paper_result_0711/original24_main_pipeline/biharmonic_2d_dirichlet_sin_sin/evaluated_plans.json": "3e2cd1eb44cf3f79de1634c2e20c3ba1329846eb0f03788486a2b681e050ea10",
+    "./results/paper_result_0711/original24_main_pipeline/burgers_1d_viscous_periodic/evaluated_plans.json": "6a5eaa5f431f238aee4d5daae8ec311b0e0a13ebbcbdd506adef54972fbf56f8",
+    "./results/paper_result_0711/original24_main_pipeline/burgers_inviscid_1d_periodic_implicit/evaluated_plans.json": "dc0be6c2acd4e84bc41196f6879011a444ebd1b3b90a7385df924ba4b70372a1",
+    "./results/paper_result_0711/original24_main_pipeline/cahn_hilliard_1d_periodic/evaluated_plans.json": "d4b91761a1931a8e8aa9409cd30afde7ee8c1ba253a87eebf96f8fef4ba21d6b",
+    "./results/paper_result_0711/original24_main_pipeline/convection_diffusion_2d_periodic_mode/evaluated_plans.json": "45105dd71b17f2318fdbe11ad6af664d49ca3d967e7b707395d3fc71b2e95889",
+    "./results/paper_result_0711/original24_main_pipeline/euler_1d_linear_acoustics/evaluated_plans.json": "230681a4d224b64aa57a587d614e0355a057b38bc6207910369a7dba23d7e181",
+    "./results/paper_result_0711/original24_main_pipeline/fokker_planck_2d_ou_gaussian/evaluated_plans.json": "4aeb1b919cd122876724015c2f38aec68acad392a59592685aa570fcf9c9d21f",
+    "./results/paper_result_0711/original24_main_pipeline/gray_scott_2d_periodic/evaluated_plans.json": "62524c3020b207a0243683569155cac6b7e215d920118e775d814b937a29cba0",
+    "./results/paper_result_0711/original24_main_pipeline/heat_1d_neumann_cosine/evaluated_plans.json": "4ac602fa7351a0ce2655c042d850574bcc537c94aca5862930007eefed5ab01c",
+    "./results/paper_result_0711/original24_main_pipeline/heat_2d_dirichlet_sin_sin/evaluated_plans.json": "f16c51668faa561bb322cea14aacebe323152a2bf18957b835b470573a345add",
+    "./results/paper_result_0711/original24_main_pipeline/helmholtz_2d_dirichlet_sin_sin/evaluated_plans.json": "ccf642b0ff012050ef12d2fee1f7d6de2ba1b88893ff245b8f5959885dedd3f8",
+    "./results/paper_result_0711/original24_main_pipeline/helmholtz_5d_dirichlet_prod_sin/evaluated_plans.json": "c61423971539a868bfcf7bdaf6bfa64df260a607d510954608cd67f1c1334e48",
+    "./results/paper_result_0711/original24_main_pipeline/kdv_1d_soliton/evaluated_plans.json": "a175f541378c3ce55a7099ee72909d0e51206c55fa3be9d7a7f782ad1066da23",
+    "./results/paper_result_0711/original24_main_pipeline/laplace_2d_dirichlet_harmonic/evaluated_plans.json": "4889edef6d6f3da2457c3e3a263f898a25dab3c5fa399fad5c7e6d7fa9bfabc2",
+    "./results/paper_result_0711/original24_main_pipeline/maxwell_3d_plane_wave_periodic/evaluated_plans.json": "33cb8bd30a688be9bc5bc28f53d4969a1d23141ac5e9d796583bcc0ca6a38dd6",
+    "./results/paper_result_0711/original24_main_pipeline/navier_stokes_2d_taylor_green/evaluated_plans.json": "cd9558fc5080c48ac913df2117b78cba1c1a1602ae34205f734db64bf32ad802",
+    "./results/paper_result_0711/original24_main_pipeline/poisson_2d_dirichlet_sin_sin/evaluated_plans.json": "e65ddb9262f5dd3d383976b206e278f54eb2f2429a9ba6269dad2ab2d11b596a",
+    "./results/paper_result_0711/original24_main_pipeline/reaction_diffusion_2d_linear_dirichlet/evaluated_plans.json": "0e4da65ac24e12c05a78045e371d832bd1af2ba28be17af2b7c37b1023e5c8ac",
+    "./results/paper_result_0711/original24_main_pipeline/schrodinger_1d_free_periodic_mode/evaluated_plans.json": "8cdbe25562b09f668b8714f7a9bd33f5991f8f802392e5a75cdd52a6ee2e86ae",
+    "./results/paper_result_0711/original24_main_pipeline/shallow_water_1d_linearized/evaluated_plans.json": "d4b48bebc858f9002ebd8f1b776cac261489700dfa1bf56ba49289bcc78e2dbf",
+    "./results/paper_result_0711/original24_main_pipeline/vorticity_2d_diffusion_mode/evaluated_plans.json": "41d07691fbd66b6325009066719117005c3d69d7ce9f1c58c1927703ec01a700",
+    "./results/paper_result_0711/original24_main_pipeline/wave_1d_dirichlet_sine/evaluated_plans.json": "5ba941a239a7f576d73e5d9a661a40a5d66b7c4ed3b59609b6cc27c418410f15",
+    "./results/paper_result_0711/original24_stability_ablation/baseline/advection_2d_periodic_sin/run_summary.json": "e17d2bdcbf3fd4dd0d5f550caf65062ae63718aa34418b94a89dda01df9e6518",
+    "./results/paper_result_0711/original24_stability_ablation/baseline/allen_cahn_1d_stationary_tanh/run_summary.json": "89be0c1eef96999221f49b410655a6062dd9581f7b2cac34c9f5d6ca87deaa13",
+    "./results/paper_result_0711/original24_stability_ablation/baseline/biharmonic_2d_dirichlet_sin_sin/run_summary.json": "9c9958948a3e21b0c31920196318aac3e1fecdcc717ea01bb27dffbc4eb760b0",
+    "./results/paper_result_0711/original24_stability_ablation/baseline/burgers_1d_viscous_periodic/run_summary.json": "200f99f647ea1f871c23f8fc871077d047a181441cd82e061f330bab5dd66e9a",
+    "./results/paper_result_0711/original24_stability_ablation/baseline/burgers_inviscid_1d_periodic_implicit/run_summary.json": "3bcab219b5e20fceb9f1a22db52ea05a67c125fa6f50a04cd221e734d110c16f",
+    "./results/paper_result_0711/original24_stability_ablation/baseline/cahn_hilliard_1d_periodic/run_summary.json": "1d9318d5240c8bd6b16583285d95315d868f7c4f19a0d9254e67855c272410ef",
+    "./results/paper_result_0711/original24_stability_ablation/baseline/convection_diffusion_2d_periodic_mode/run_summary.json": "dac30468633de1a1b1eb00ae7c700502d83ffb22d31de73ea4b0ce57b4c58cf4",
+    "./results/paper_result_0711/original24_stability_ablation/baseline/euler_1d_linear_acoustics/run_summary.json": "d853c85fa9f768fda67e19ff91243a1a11257172212cec4391d137d1808a8dcd",
+    "./results/paper_result_0711/original24_stability_ablation/baseline/fokker_planck_2d_ou_gaussian/run_summary.json": "aede4b2a5325edc0adf6c0f9ddd2af6f8c0842e0cc97f49d668a503e05c5f6b2",
+    "./results/paper_result_0711/original24_stability_ablation/baseline/gray_scott_2d_periodic/run_summary.json": "87e68fc2fe7f80ca978c436256922a24f8e9789e8a795933a6ae2915b1da63dd",
+    "./results/paper_result_0711/original24_stability_ablation/baseline/heat_1d_neumann_cosine/run_summary.json": "0fcd4b0b5c016852186b1bb50aabbefba6f7204ae1bf9dae81f0660a8aa8333e",
+    "./results/paper_result_0711/original24_stability_ablation/baseline/heat_2d_dirichlet_sin_sin/run_summary.json": "a7cbc894ffe68fd38768a80ae3ebac796560c8e33029366c8ae87e2836ccaf4c",
+    "./results/paper_result_0711/original24_stability_ablation/baseline/helmholtz_2d_dirichlet_sin_sin/run_summary.json": "6acfc7bd4ebb0357f2de2bb283b939df05fe56cda922b63be060fd29fcaaa666",
+    "./results/paper_result_0711/original24_stability_ablation/baseline/kdv_1d_soliton/run_summary.json": "e1fd077a987ff05ae7fda086ed35f6c8161447017ca96a7fcf24b389f4d601c3",
+    "./results/paper_result_0711/original24_stability_ablation/baseline/laplace_2d_dirichlet_harmonic/run_summary.json": "0367c3db75cd2ba150dcbb9ed9ef681156c849121c4be1f83df9de528dd83138",
+    "./results/paper_result_0711/original24_stability_ablation/baseline/maxwell_3d_plane_wave_periodic/run_summary.json": "2c9fc459897ec4d0833a659d4f90cf31b2e4b7da836486a017208650d1881064",
+    "./results/paper_result_0711/original24_stability_ablation/baseline/navier_stokes_2d_taylor_green/run_summary.json": "8616723a19007677c80b1e3b30f69dfc1cf9dbdd8fc904d3770c608cabe37c5c",
+    "./results/paper_result_0711/original24_stability_ablation/baseline/poisson_2d_dirichlet_sin_sin/run_summary.json": "2f324c2b1b8eda6f8d55083d3ad2f94070b5515f1df6ccbe8c372bb3ad59a0ef",
+    "./results/paper_result_0711/original24_stability_ablation/baseline/reaction_diffusion_2d_linear_dirichlet/run_summary.json": "6bfe4231653531b20ddfbd3733ca5e061cf53ece95f43352cefcc13d534b0015",
+    "./results/paper_result_0711/original24_stability_ablation/baseline/schrodinger_1d_free_periodic_mode/run_summary.json": "8c3e86b9f6a2e91f4a5da5a343eea7e35eff5a508bdbe646b3beab5d6405d27a",
+    "./results/paper_result_0711/original24_stability_ablation/baseline/shallow_water_1d_linearized/run_summary.json": "e81e22de974ce85c01e67bb60c24ab38bef2aa56cea62a0a6f80d5c3a5c9e870",
+    "./results/paper_result_0711/original24_stability_ablation/baseline/vorticity_2d_diffusion_mode/run_summary.json": "16d9508e70806ef1a82c4c09ee6e7ba45624c6b0a31acaa97e746b1a0d754a1f",
+    "./results/paper_result_0711/original24_stability_ablation/baseline/wave_1d_dirichlet_sine/run_summary.json": "9bfa83e3077bad38660dd5d58e92eb1f7eff691b660cf1df69a1ae4f6f3e8259",
+    "./results/paper_result_0711/original24_stability_ablation/failure_accounting/helmholtz_5d_dirichlet_prod_sin.json": "e27762bb76d4db165cf95ca7ff45cb71daae91f5df3285dd5d5f1e3d88bf573f",
+    "./results/paper_result_0711/original24_stability_ablation/no_pipeline_stability/advection_2d_periodic_sin/run_summary.json": "063ff75efbe9b070dcc55ef63f7af2ec24ad5646d092763f2912fa1b889bf258",
+    "./results/paper_result_0711/original24_stability_ablation/no_pipeline_stability/allen_cahn_1d_stationary_tanh/run_summary.json": "ab2d1a158c636c7203fea302244188db2a41cfbdd7c996b17c76a23ebf1b70eb",
+    "./results/paper_result_0711/original24_stability_ablation/no_pipeline_stability/biharmonic_2d_dirichlet_sin_sin/run_summary.json": "b35d1c0a4bdf3f71190a6e3ab53b36be56f78874bc0288dc0e9a919617c88f2c",
+    "./results/paper_result_0711/original24_stability_ablation/no_pipeline_stability/burgers_1d_viscous_periodic/run_summary.json": "9e92ba775195de2e0888062b81add4f4263ef3e4dd3991659b8f8d16ac15b08c",
+    "./results/paper_result_0711/original24_stability_ablation/no_pipeline_stability/burgers_inviscid_1d_periodic_implicit/run_summary.json": "801bfad5ebbe8b02d44320091ae6b61a37e226e8a209c82dcf81efde1088c24b",
+    "./results/paper_result_0711/original24_stability_ablation/no_pipeline_stability/cahn_hilliard_1d_periodic/run_summary.json": "18d17b1466fd5eb41f590538c2e14408a8961c214ab0583feb0dfbc91a36332d",
+    "./results/paper_result_0711/original24_stability_ablation/no_pipeline_stability/convection_diffusion_2d_periodic_mode/run_summary.json": "146911ab58e2548eaca2fdc83556a4e44163ccadc3474be6301065de5a3fd7c8",
+    "./results/paper_result_0711/original24_stability_ablation/no_pipeline_stability/euler_1d_linear_acoustics/run_summary.json": "f6b1922685881e66f35a262788f83665801cbbfdfa8958cfe838fa61619845e9",
+    "./results/paper_result_0711/original24_stability_ablation/no_pipeline_stability/fokker_planck_2d_ou_gaussian/run_summary.json": "f512e6e66bec86192edb6fccd7f8f173744b48dc8af8eee7f58c3e1cdbc62184",
+    "./results/paper_result_0711/original24_stability_ablation/no_pipeline_stability/gray_scott_2d_periodic/run_summary.json": "a35dc87561e103e8e42a79bab31b47b1e8b41ce46a56b89690a6f8c8d2691080",
+    "./results/paper_result_0711/original24_stability_ablation/no_pipeline_stability/heat_1d_neumann_cosine/run_summary.json": "ae80aa6649ec427a5d96bef4ccbc9d6d944ed8a0f7434a6eda9e10b287f3ee31",
+    "./results/paper_result_0711/original24_stability_ablation/no_pipeline_stability/heat_2d_dirichlet_sin_sin/run_summary.json": "8b5ccc79c4632334311f1e84c925bf03ace0672ff9970b1cd03a9d458b003855",
+    "./results/paper_result_0711/original24_stability_ablation/no_pipeline_stability/helmholtz_2d_dirichlet_sin_sin/run_summary.json": "bdd76fe5e15e3e7844f0b0a19fb5e5ce217b99db6e30e0e610a1bb1f04fa1179",
+    "./results/paper_result_0711/original24_stability_ablation/no_pipeline_stability/kdv_1d_soliton/run_summary.json": "7e878a0f5610cd68aeadc9e09aea8a5507f7c18622f9c6edf509e78d63f325b2",
+    "./results/paper_result_0711/original24_stability_ablation/no_pipeline_stability/laplace_2d_dirichlet_harmonic/run_summary.json": "84126bd62de4ebd9a5d077874997f9d044624f15b7573543c41019e612e0444e",
+    "./results/paper_result_0711/original24_stability_ablation/no_pipeline_stability/maxwell_3d_plane_wave_periodic/run_summary.json": "ec0b00a987fa421aca2fc0e26be9e21d8f8e0dea5faa72221182d81eb6087126",
+    "./results/paper_result_0711/original24_stability_ablation/no_pipeline_stability/navier_stokes_2d_taylor_green/run_summary.json": "78a4e1e18936d75ae8b39690bc8eb3c3c6de5b7df03d3bc684bea3f131c24882",
+    "./results/paper_result_0711/original24_stability_ablation/no_pipeline_stability/poisson_2d_dirichlet_sin_sin/run_summary.json": "4fe240da718a44f55ad173f9950678ccb518c9d464720fd36dda49882d750441",
+    "./results/paper_result_0711/original24_stability_ablation/no_pipeline_stability/reaction_diffusion_2d_linear_dirichlet/run_summary.json": "b779988f4e38249c82428af782a7f473b589ba6df25b8e040b578cd55af145c9",
+    "./results/paper_result_0711/original24_stability_ablation/no_pipeline_stability/schrodinger_1d_free_periodic_mode/run_summary.json": "df19687f16ce67cc45390ece6035ec1952af497c830645c52aa3f3e79a3fa018",
+    "./results/paper_result_0711/original24_stability_ablation/no_pipeline_stability/shallow_water_1d_linearized/run_summary.json": "d80d757931cc7cfbfdcc61e3d991f9387a52028bf27bdab123af0f5a65c750dc",
+    "./results/paper_result_0711/original24_stability_ablation/no_pipeline_stability/vorticity_2d_diffusion_mode/run_summary.json": "83dd580603188deae4e520270a1f2f909da2bf03adce941e46189c884e5e1250",
+    "./results/paper_result_0711/original24_stability_ablation/no_pipeline_stability/wave_1d_dirichlet_sine/run_summary.json": "628cf53f5b97d1ef2a3b9c3ceed5ab7d32c757eb5902075e02fb9736bc7c3763",
+    "./results/paper_result_0711/residual_evaluation/aggregates/hard25_execution_only/hard25_execution_only_summary.json": "9556702e71f7109b5b56049c538c61db25fda99b7b1a8d14040e3c2b352d4e15",
+    "./results/paper_result_0711/residual_evaluation/aggregates/original24_quality/original24_quality_summary.json": "bcb085675838f1d5450c0f1727035786e336d3c3e77480220e57489a463cca3e",
+    "./results/paper_result_0711/residual_evaluation/evaluations/codepde5/summary.json": "b158822cda2608e5e269d692e139542a893482575069cb5f515d3c45f5fcc1be",
+    "./results/paper_result_0711/residual_evaluation/evaluations/direct_gpt_original24/summary.json": "b38d5ee73f1bc27591a09c0ce8e3823f4826026fdfadcacd448f15b8cdab75d5"
+  },
+  "frozen_source_manifest_before": {
+    "./results/paper_result_0711/direct_gpt_baselines/gpt4.1_rep1_2026-07-11/summary.json": "868abf965cc104fe1b244ff88574c1af0d1adc568329f387fd9c974d8fa77014",
+    "./results/paper_result_0711/direct_gpt_baselines/gpt4.1_rep2_2026-07-11/summary.json": "270daf4241647345ac67812d15f8c1e09c3c0028d802546f232227b329a873e3",
+    "./results/paper_result_0711/direct_gpt_baselines/gpt4.1_rep3_2026-07-11/summary.json": "ce25e6d2332012f26729a9ead2da470abff5fd5786f63f4daad902d87bc7c06b",
+    "./results/paper_result_0711/direct_gpt_baselines/gpt5.5_rep1_2026-07-11/summary.json": "43cbc8809a9b3d30708606dc6a1261e38a8ff190dce6169d5700e2d18f1e5881",
+    "./results/paper_result_0711/direct_gpt_baselines/gpt5.5_rep2_2026-07-11/summary.json": "67ded8aa44820a2703ba7ad8885b71112697ff447df2cff7181b56463a75b68f",
+    "./results/paper_result_0711/direct_gpt_baselines/gpt5.5_rep3_2026-07-11/summary.json": "37217e4fb71ca8781eed33f316495b5f906ca7f045eb0a9a0a5e024b42a63746",
+    "./results/paper_result_0711/original24_coarse_to_fine_ablation/advection_2d_periodic_sin/run_summary.json": "55d4c0d5e86cbfd82d93981397bfb4770df5367f1105fad568b5d1d518934b31",
+    "./results/paper_result_0711/original24_coarse_to_fine_ablation/allen_cahn_1d_stationary_tanh/run_summary.json": "a4e4a5aa934c89dbe987b66b61dd70206025a74eca79b4c7fe2eec1269620bb6",
+    "./results/paper_result_0711/original24_coarse_to_fine_ablation/biharmonic_2d_dirichlet_sin_sin/run_summary.json": "9b06221af8882fe150999aeb9af64664163f9e8a0b612f7546df01d00b976125",
+    "./results/paper_result_0711/original24_coarse_to_fine_ablation/burgers_1d_viscous_periodic/run_summary.json": "7f29a473ff1e4531bba2c7a633a3bf0e0c31089aef342dd886e5d8a265814f46",
+    "./results/paper_result_0711/original24_coarse_to_fine_ablation/burgers_inviscid_1d_periodic_implicit/run_summary.json": "2418f2ab0cf5b9dd0ec36651c2ef5a01294b5879f596448b8e96fadf72e2eddc",
+    "./results/paper_result_0711/original24_coarse_to_fine_ablation/cahn_hilliard_1d_periodic/run_summary.json": "21f66ac802d63f9cc94735a637021b79cc5bff144318fe08ff2f24023c2d0b6a",
+    "./results/paper_result_0711/original24_coarse_to_fine_ablation/convection_diffusion_2d_periodic_mode/run_summary.json": "67c4f800bfb02682deb72e1b6e76d6d5bef877e795c7c6aece0e8aeb9b22653a",
+    "./results/paper_result_0711/original24_coarse_to_fine_ablation/euler_1d_linear_acoustics/run_summary.json": "124fdc32877788423bdc24168463b0037aa4fb60379be8d47b66b390dd49dbb7",
+    "./results/paper_result_0711/original24_coarse_to_fine_ablation/fokker_planck_2d_ou_gaussian/run_summary.json": "02b031c7de752859c5489c8d782541838b8b45bf14a0240859a14a8d21045c96",
+    "./results/paper_result_0711/original24_coarse_to_fine_ablation/gray_scott_2d_periodic/run_summary.json": "23849422d12ed7702e332707fa38bbed2af39da83836a91dcccd0a669fe5f46d",
+    "./results/paper_result_0711/original24_coarse_to_fine_ablation/heat_1d_neumann_cosine/run_summary.json": "c43d3a99b1d2c8f6a6b163cd379377c85f1490ae2e4cc793c011057a85d596d9",
+    "./results/paper_result_0711/original24_coarse_to_fine_ablation/heat_2d_dirichlet_sin_sin/run_summary.json": "136706edfa198de3aca74858ae0944f43be0715d71f6be4e869f792a4dd898db",
+    "./results/paper_result_0711/original24_coarse_to_fine_ablation/helmholtz_2d_dirichlet_sin_sin/run_summary.json": "30fc4ba8bbae734241c79a050f9d7e7fa67204a83951fd54ee2ba2fbfd258e58",
+    "./results/paper_result_0711/original24_coarse_to_fine_ablation/helmholtz_5d_dirichlet_prod_sin/run_summary.json": "0bbeb720a47fa3cd320133e13b89192246fcef82f7dcb6b999854c2a2989590a",
+    "./results/paper_result_0711/original24_coarse_to_fine_ablation/kdv_1d_soliton/run_summary.json": "435931ec44efee7e4b5746a3640ca9641e2e9c6ab54a556a616c68d22c1cf89b",
+    "./results/paper_result_0711/original24_coarse_to_fine_ablation/laplace_2d_dirichlet_harmonic/run_summary.json": "8e2faafeacb26f0c82e4669bb1b0f5331518211965e89a443fe9e1d21e748721",
+    "./results/paper_result_0711/original24_coarse_to_fine_ablation/maxwell_3d_plane_wave_periodic/run_summary.json": "fad875f4a23bd26bba3da1d55fef02690cf0003f0c57edc63e1d28b19264118f",
+    "./results/paper_result_0711/original24_coarse_to_fine_ablation/navier_stokes_2d_taylor_green/run_summary.json": "344334aa6d409954a5641e675273a0437b85b548402eef888e81fffe10330946",
+    "./results/paper_result_0711/original24_coarse_to_fine_ablation/poisson_2d_dirichlet_sin_sin/run_summary.json": "b88797fa2270107001f3944f0b9e9860971da04fb95825c9c82a0d8c3db532c7",
+    "./results/paper_result_0711/original24_coarse_to_fine_ablation/reaction_diffusion_2d_linear_dirichlet/run_summary.json": "93000eb56fc8c7649de25fcd1461971b4fdfb3f2a919aadc40f9cc083373764b",
+    "./results/paper_result_0711/original24_coarse_to_fine_ablation/schrodinger_1d_free_periodic_mode/run_summary.json": "de4a804cf17d0e58779807ac3743b3ad3825465bb3448d77366fe438d8aab3fb",
+    "./results/paper_result_0711/original24_coarse_to_fine_ablation/shallow_water_1d_linearized/run_summary.json": "c2969583cde3f1cfbfd561c175b4708e1f8bb40c45546ef17e1fa41b5da4165c",
+    "./results/paper_result_0711/original24_coarse_to_fine_ablation/vorticity_2d_diffusion_mode/run_summary.json": "e6b4f6372af8f4a6d308f83d40da33f5b4d39bdde16a63836b455c9fd9d11cdc",
+    "./results/paper_result_0711/original24_coarse_to_fine_ablation/wave_1d_dirichlet_sine/run_summary.json": "bf57f2bba721501c72fe53a1ce582c61f8ce94e1c4429ae58c1e7dfd60a95c63",
+    "./results/paper_result_0711/original24_main_pipeline/advection_2d_periodic_sin/evaluated_plans.json": "04dc676ecbd75ad5c8425b05fb6af98ac3fea2c752013258fb2c178a6d1d4a80",
+    "./results/paper_result_0711/original24_main_pipeline/allen_cahn_1d_stationary_tanh/evaluated_plans.json": "806d41b4a05916e66b458c1a651ee9e26432bd0855e4cc940ffcc9e5cbba1caf",
+    "./results/paper_result_0711/original24_main_pipeline/biharmonic_2d_dirichlet_sin_sin/evaluated_plans.json": "3e2cd1eb44cf3f79de1634c2e20c3ba1329846eb0f03788486a2b681e050ea10",
+    "./results/paper_result_0711/original24_main_pipeline/burgers_1d_viscous_periodic/evaluated_plans.json": "6a5eaa5f431f238aee4d5daae8ec311b0e0a13ebbcbdd506adef54972fbf56f8",
+    "./results/paper_result_0711/original24_main_pipeline/burgers_inviscid_1d_periodic_implicit/evaluated_plans.json": "dc0be6c2acd4e84bc41196f6879011a444ebd1b3b90a7385df924ba4b70372a1",
+    "./results/paper_result_0711/original24_main_pipeline/cahn_hilliard_1d_periodic/evaluated_plans.json": "d4b91761a1931a8e8aa9409cd30afde7ee8c1ba253a87eebf96f8fef4ba21d6b",
+    "./results/paper_result_0711/original24_main_pipeline/convection_diffusion_2d_periodic_mode/evaluated_plans.json": "45105dd71b17f2318fdbe11ad6af664d49ca3d967e7b707395d3fc71b2e95889",
+    "./results/paper_result_0711/original24_main_pipeline/euler_1d_linear_acoustics/evaluated_plans.json": "230681a4d224b64aa57a587d614e0355a057b38bc6207910369a7dba23d7e181",
+    "./results/paper_result_0711/original24_main_pipeline/fokker_planck_2d_ou_gaussian/evaluated_plans.json": "4aeb1b919cd122876724015c2f38aec68acad392a59592685aa570fcf9c9d21f",
+    "./results/paper_result_0711/original24_main_pipeline/gray_scott_2d_periodic/evaluated_plans.json": "62524c3020b207a0243683569155cac6b7e215d920118e775d814b937a29cba0",
+    "./results/paper_result_0711/original24_main_pipeline/heat_1d_neumann_cosine/evaluated_plans.json": "4ac602fa7351a0ce2655c042d850574bcc537c94aca5862930007eefed5ab01c",
+    "./results/paper_result_0711/original24_main_pipeline/heat_2d_dirichlet_sin_sin/evaluated_plans.json": "f16c51668faa561bb322cea14aacebe323152a2bf18957b835b470573a345add",
+    "./results/paper_result_0711/original24_main_pipeline/helmholtz_2d_dirichlet_sin_sin/evaluated_plans.json": "ccf642b0ff012050ef12d2fee1f7d6de2ba1b88893ff245b8f5959885dedd3f8",
+    "./results/paper_result_0711/original24_main_pipeline/helmholtz_5d_dirichlet_prod_sin/evaluated_plans.json": "c61423971539a868bfcf7bdaf6bfa64df260a607d510954608cd67f1c1334e48",
+    "./results/paper_result_0711/original24_main_pipeline/kdv_1d_soliton/evaluated_plans.json": "a175f541378c3ce55a7099ee72909d0e51206c55fa3be9d7a7f782ad1066da23",
+    "./results/paper_result_0711/original24_main_pipeline/laplace_2d_dirichlet_harmonic/evaluated_plans.json": "4889edef6d6f3da2457c3e3a263f898a25dab3c5fa399fad5c7e6d7fa9bfabc2",
+    "./results/paper_result_0711/original24_main_pipeline/maxwell_3d_plane_wave_periodic/evaluated_plans.json": "33cb8bd30a688be9bc5bc28f53d4969a1d23141ac5e9d796583bcc0ca6a38dd6",
+    "./results/paper_result_0711/original24_main_pipeline/navier_stokes_2d_taylor_green/evaluated_plans.json": "cd9558fc5080c48ac913df2117b78cba1c1a1602ae34205f734db64bf32ad802",
+    "./results/paper_result_0711/original24_main_pipeline/poisson_2d_dirichlet_sin_sin/evaluated_plans.json": "e65ddb9262f5dd3d383976b206e278f54eb2f2429a9ba6269dad2ab2d11b596a",
+    "./results/paper_result_0711/original24_main_pipeline/reaction_diffusion_2d_linear_dirichlet/evaluated_plans.json": "0e4da65ac24e12c05a78045e371d832bd1af2ba28be17af2b7c37b1023e5c8ac",
+    "./results/paper_result_0711/original24_main_pipeline/schrodinger_1d_free_periodic_mode/evaluated_plans.json": "8cdbe25562b09f668b8714f7a9bd33f5991f8f802392e5a75cdd52a6ee2e86ae",
+    "./results/paper_result_0711/original24_main_pipeline/shallow_water_1d_linearized/evaluated_plans.json": "d4b48bebc858f9002ebd8f1b776cac261489700dfa1bf56ba49289bcc78e2dbf",
+    "./results/paper_result_0711/original24_main_pipeline/vorticity_2d_diffusion_mode/evaluated_plans.json": "41d07691fbd66b6325009066719117005c3d69d7ce9f1c58c1927703ec01a700",
+    "./results/paper_result_0711/original24_main_pipeline/wave_1d_dirichlet_sine/evaluated_plans.json": "5ba941a239a7f576d73e5d9a661a40a5d66b7c4ed3b59609b6cc27c418410f15",
+    "./results/paper_result_0711/original24_stability_ablation/baseline/advection_2d_periodic_sin/run_summary.json": "e17d2bdcbf3fd4dd0d5f550caf65062ae63718aa34418b94a89dda01df9e6518",
+    "./results/paper_result_0711/original24_stability_ablation/baseline/allen_cahn_1d_stationary_tanh/run_summary.json": "89be0c1eef96999221f49b410655a6062dd9581f7b2cac34c9f5d6ca87deaa13",
+    "./results/paper_result_0711/original24_stability_ablation/baseline/biharmonic_2d_dirichlet_sin_sin/run_summary.json": "9c9958948a3e21b0c31920196318aac3e1fecdcc717ea01bb27dffbc4eb760b0",
+    "./results/paper_result_0711/original24_stability_ablation/baseline/burgers_1d_viscous_periodic/run_summary.json": "200f99f647ea1f871c23f8fc871077d047a181441cd82e061f330bab5dd66e9a",
+    "./results/paper_result_0711/original24_stability_ablation/baseline/burgers_inviscid_1d_periodic_implicit/run_summary.json": "3bcab219b5e20fceb9f1a22db52ea05a67c125fa6f50a04cd221e734d110c16f",
+    "./results/paper_result_0711/original24_stability_ablation/baseline/cahn_hilliard_1d_periodic/run_summary.json": "1d9318d5240c8bd6b16583285d95315d868f7c4f19a0d9254e67855c272410ef",
+    "./results/paper_result_0711/original24_stability_ablation/baseline/convection_diffusion_2d_periodic_mode/run_summary.json": "dac30468633de1a1b1eb00ae7c700502d83ffb22d31de73ea4b0ce57b4c58cf4",
+    "./results/paper_result_0711/original24_stability_ablation/baseline/euler_1d_linear_acoustics/run_summary.json": "d853c85fa9f768fda67e19ff91243a1a11257172212cec4391d137d1808a8dcd",
+    "./results/paper_result_0711/original24_stability_ablation/baseline/fokker_planck_2d_ou_gaussian/run_summary.json": "aede4b2a5325edc0adf6c0f9ddd2af6f8c0842e0cc97f49d668a503e05c5f6b2",
+    "./results/paper_result_0711/original24_stability_ablation/baseline/gray_scott_2d_periodic/run_summary.json": "87e68fc2fe7f80ca978c436256922a24f8e9789e8a795933a6ae2915b1da63dd",
+    "./results/paper_result_0711/original24_stability_ablation/baseline/heat_1d_neumann_cosine/run_summary.json": "0fcd4b0b5c016852186b1bb50aabbefba6f7204ae1bf9dae81f0660a8aa8333e",
+    "./results/paper_result_0711/original24_stability_ablation/baseline/heat_2d_dirichlet_sin_sin/run_summary.json": "a7cbc894ffe68fd38768a80ae3ebac796560c8e33029366c8ae87e2836ccaf4c",
+    "./results/paper_result_0711/original24_stability_ablation/baseline/helmholtz_2d_dirichlet_sin_sin/run_summary.json": "6acfc7bd4ebb0357f2de2bb283b939df05fe56cda922b63be060fd29fcaaa666",
+    "./results/paper_result_0711/original24_stability_ablation/baseline/kdv_1d_soliton/run_summary.json": "e1fd077a987ff05ae7fda086ed35f6c8161447017ca96a7fcf24b389f4d601c3",
+    "./results/paper_result_0711/original24_stability_ablation/baseline/laplace_2d_dirichlet_harmonic/run_summary.json": "0367c3db75cd2ba150dcbb9ed9ef681156c849121c4be1f83df9de528dd83138",
+    "./results/paper_result_0711/original24_stability_ablation/baseline/maxwell_3d_plane_wave_periodic/run_summary.json": "2c9fc459897ec4d0833a659d4f90cf31b2e4b7da836486a017208650d1881064",
+    "./results/paper_result_0711/original24_stability_ablation/baseline/navier_stokes_2d_taylor_green/run_summary.json": "8616723a19007677c80b1e3b30f69dfc1cf9dbdd8fc904d3770c608cabe37c5c",
+    "./results/paper_result_0711/original24_stability_ablation/baseline/poisson_2d_dirichlet_sin_sin/run_summary.json": "2f324c2b1b8eda6f8d55083d3ad2f94070b5515f1df6ccbe8c372bb3ad59a0ef",
+    "./results/paper_result_0711/original24_stability_ablation/baseline/reaction_diffusion_2d_linear_dirichlet/run_summary.json": "6bfe4231653531b20ddfbd3733ca5e061cf53ece95f43352cefcc13d534b0015",
+    "./results/paper_result_0711/original24_stability_ablation/baseline/schrodinger_1d_free_periodic_mode/run_summary.json": "8c3e86b9f6a2e91f4a5da5a343eea7e35eff5a508bdbe646b3beab5d6405d27a",
+    "./results/paper_result_0711/original24_stability_ablation/baseline/shallow_water_1d_linearized/run_summary.json": "e81e22de974ce85c01e67bb60c24ab38bef2aa56cea62a0a6f80d5c3a5c9e870",
+    "./results/paper_result_0711/original24_stability_ablation/baseline/vorticity_2d_diffusion_mode/run_summary.json": "16d9508e70806ef1a82c4c09ee6e7ba45624c6b0a31acaa97e746b1a0d754a1f",
+    "./results/paper_result_0711/original24_stability_ablation/baseline/wave_1d_dirichlet_sine/run_summary.json": "9bfa83e3077bad38660dd5d58e92eb1f7eff691b660cf1df69a1ae4f6f3e8259",
+    "./results/paper_result_0711/original24_stability_ablation/failure_accounting/helmholtz_5d_dirichlet_prod_sin.json": "e27762bb76d4db165cf95ca7ff45cb71daae91f5df3285dd5d5f1e3d88bf573f",
+    "./results/paper_result_0711/original24_stability_ablation/no_pipeline_stability/advection_2d_periodic_sin/run_summary.json": "063ff75efbe9b070dcc55ef63f7af2ec24ad5646d092763f2912fa1b889bf258",
+    "./results/paper_result_0711/original24_stability_ablation/no_pipeline_stability/allen_cahn_1d_stationary_tanh/run_summary.json": "ab2d1a158c636c7203fea302244188db2a41cfbdd7c996b17c76a23ebf1b70eb",
+    "./results/paper_result_0711/original24_stability_ablation/no_pipeline_stability/biharmonic_2d_dirichlet_sin_sin/run_summary.json": "b35d1c0a4bdf3f71190a6e3ab53b36be56f78874bc0288dc0e9a919617c88f2c",
+    "./results/paper_result_0711/original24_stability_ablation/no_pipeline_stability/burgers_1d_viscous_periodic/run_summary.json": "9e92ba775195de2e0888062b81add4f4263ef3e4dd3991659b8f8d16ac15b08c",
+    "./results/paper_result_0711/original24_stability_ablation/no_pipeline_stability/burgers_inviscid_1d_periodic_implicit/run_summary.json": "801bfad5ebbe8b02d44320091ae6b61a37e226e8a209c82dcf81efde1088c24b",
+    "./results/paper_result_0711/original24_stability_ablation/no_pipeline_stability/cahn_hilliard_1d_periodic/run_summary.json": "18d17b1466fd5eb41f590538c2e14408a8961c214ab0583feb0dfbc91a36332d",
+    "./results/paper_result_0711/original24_stability_ablation/no_pipeline_stability/convection_diffusion_2d_periodic_mode/run_summary.json": "146911ab58e2548eaca2fdc83556a4e44163ccadc3474be6301065de5a3fd7c8",
+    "./results/paper_result_0711/original24_stability_ablation/no_pipeline_stability/euler_1d_linear_acoustics/run_summary.json": "f6b1922685881e66f35a262788f83665801cbbfdfa8958cfe838fa61619845e9",
+    "./results/paper_result_0711/original24_stability_ablation/no_pipeline_stability/fokker_planck_2d_ou_gaussian/run_summary.json": "f512e6e66bec86192edb6fccd7f8f173744b48dc8af8eee7f58c3e1cdbc62184",
+    "./results/paper_result_0711/original24_stability_ablation/no_pipeline_stability/gray_scott_2d_periodic/run_summary.json": "a35dc87561e103e8e42a79bab31b47b1e8b41ce46a56b89690a6f8c8d2691080",
+    "./results/paper_result_0711/original24_stability_ablation/no_pipeline_stability/heat_1d_neumann_cosine/run_summary.json": "ae80aa6649ec427a5d96bef4ccbc9d6d944ed8a0f7434a6eda9e10b287f3ee31",
+    "./results/paper_result_0711/original24_stability_ablation/no_pipeline_stability/heat_2d_dirichlet_sin_sin/run_summary.json": "8b5ccc79c4632334311f1e84c925bf03ace0672ff9970b1cd03a9d458b003855",
+    "./results/paper_result_0711/original24_stability_ablation/no_pipeline_stability/helmholtz_2d_dirichlet_sin_sin/run_summary.json": "bdd76fe5e15e3e7844f0b0a19fb5e5ce217b99db6e30e0e610a1bb1f04fa1179",
+    "./results/paper_result_0711/original24_stability_ablation/no_pipeline_stability/kdv_1d_soliton/run_summary.json": "7e878a0f5610cd68aeadc9e09aea8a5507f7c18622f9c6edf509e78d63f325b2",
+    "./results/paper_result_0711/original24_stability_ablation/no_pipeline_stability/laplace_2d_dirichlet_harmonic/run_summary.json": "84126bd62de4ebd9a5d077874997f9d044624f15b7573543c41019e612e0444e",
+    "./results/paper_result_0711/original24_stability_ablation/no_pipeline_stability/maxwell_3d_plane_wave_periodic/run_summary.json": "ec0b00a987fa421aca2fc0e26be9e21d8f8e0dea5faa72221182d81eb6087126",
+    "./results/paper_result_0711/original24_stability_ablation/no_pipeline_stability/navier_stokes_2d_taylor_green/run_summary.json": "78a4e1e18936d75ae8b39690bc8eb3c3c6de5b7df03d3bc684bea3f131c24882",
+    "./results/paper_result_0711/original24_stability_ablation/no_pipeline_stability/poisson_2d_dirichlet_sin_sin/run_summary.json": "4fe240da718a44f55ad173f9950678ccb518c9d464720fd36dda49882d750441",
+    "./results/paper_result_0711/original24_stability_ablation/no_pipeline_stability/reaction_diffusion_2d_linear_dirichlet/run_summary.json": "b779988f4e38249c82428af782a7f473b589ba6df25b8e040b578cd55af145c9",
+    "./results/paper_result_0711/original24_stability_ablation/no_pipeline_stability/schrodinger_1d_free_periodic_mode/run_summary.json": "df19687f16ce67cc45390ece6035ec1952af497c830645c52aa3f3e79a3fa018",
+    "./results/paper_result_0711/original24_stability_ablation/no_pipeline_stability/shallow_water_1d_linearized/run_summary.json": "d80d757931cc7cfbfdcc61e3d991f9387a52028bf27bdab123af0f5a65c750dc",
+    "./results/paper_result_0711/original24_stability_ablation/no_pipeline_stability/vorticity_2d_diffusion_mode/run_summary.json": "83dd580603188deae4e520270a1f2f909da2bf03adce941e46189c884e5e1250",
+    "./results/paper_result_0711/original24_stability_ablation/no_pipeline_stability/wave_1d_dirichlet_sine/run_summary.json": "628cf53f5b97d1ef2a3b9c3ceed5ab7d32c757eb5902075e02fb9736bc7c3763",
+    "./results/paper_result_0711/residual_evaluation/aggregates/hard25_execution_only/hard25_execution_only_summary.json": "9556702e71f7109b5b56049c538c61db25fda99b7b1a8d14040e3c2b352d4e15",
+    "./results/paper_result_0711/residual_evaluation/aggregates/original24_quality/original24_quality_summary.json": "bcb085675838f1d5450c0f1727035786e336d3c3e77480220e57489a463cca3e",
+    "./results/paper_result_0711/residual_evaluation/evaluations/codepde5/summary.json": "b158822cda2608e5e269d692e139542a893482575069cb5f515d3c45f5fcc1be",
+    "./results/paper_result_0711/residual_evaluation/evaluations/direct_gpt_original24/summary.json": "b38d5ee73f1bc27591a09c0ce8e3823f4826026fdfadcacd448f15b8cdab75d5"
+  },
+  "frozen_sources_unchanged": true,
+  "hard25": {
+    "coarse_to_fine": {
+      "coarse_rejections": {
+        "rate": 0.2318840579710145,
+        "rejected": 16,
+        "selected_candidates": 69
+      },
+      "coarse_to_dense_runtime_total_s": 624.5939989089966,
+      "completed_pairs": 14,
+      "direct_dense_runtime_total_s": 1952.8548521995544,
+      "direct_minus_coarse_runtime_total_s": 1328.2608532905579,
+      "eligibility": "A runtime pair requires at least one successful candidate in both branches. Residual availability and residual validity are ignored.",
+      "excluded_from_runtime_pairs": [
+        {
+          "classification": "single_branch_completion",
+          "completed_branches": [
+            "coarse_to_dense"
+          ],
+          "problem_id": "advection_2d_vortex_reversal",
+          "source_path": "./results/paper_result_0711/hard25_coarse_to_fine_ablation/advection_2d_vortex_reversal/run_summary.json"
+        },
+        {
+          "classification": "single_branch_completion",
+          "completed_branches": [
+            "coarse_to_dense"
+          ],
+          "problem_id": "biharmonic_2d_lshape_clamped_manufactured",
+          "source_path": "./results/paper_result_0711/hard25_coarse_to_fine_ablation/biharmonic_2d_lshape_clamped_manufactured/run_summary.json"
+        },
+        {
+          "classification": "single_branch_completion",
+          "completed_branches": [
+            "coarse_to_dense"
+          ],
+          "problem_id": "euler_1d_sod_shock_tube",
+          "source_path": "./results/paper_result_0711/hard25_coarse_to_fine_ablation/euler_1d_sod_shock_tube/run_summary.json"
+        },
+        {
+          "classification": "neither_branch_completed",
+          "completed_branches": [],
+          "problem_id": "euler_2d_double_mach_reflection",
+          "source_path": "./results/paper_result_0711/hard25_coarse_to_fine_ablation/euler_2d_double_mach_reflection/run_summary.json"
+        },
+        {
+          "classification": "neither_branch_completed",
+          "completed_branches": [],
+          "problem_id": "fisher_kpp_1d_stiff_front",
+          "source_path": "./results/paper_result_0711/hard25_coarse_to_fine_ablation/fisher_kpp_1d_stiff_front/run_summary.json"
+        },
+        {
+          "classification": "single_branch_completion",
+          "completed_branches": [
+            "coarse_to_dense"
+          ],
+          "problem_id": "helmholtz_2d_annulus_high_frequency",
+          "source_path": "./results/provenance/hard25/coarse_to_fine/helmholtz_run_summary.json"
+        },
+        {
+          "classification": "neither_branch_completed",
+          "completed_branches": [],
+          "problem_id": "laplace_2d_lshape_reentrant_singularity",
+          "source_path": "./results/provenance/hard25/coarse_to_fine/laplace_selected_plans.json"
+        },
+        {
+          "classification": "neither_branch_completed",
+          "completed_branches": [],
+          "problem_id": "mhd_1d_brio_wu_shock_tube",
+          "source_path": "./results/paper_result_0711/hard25_coarse_to_fine_ablation/mhd_1d_brio_wu_shock_tube/run_summary.json"
+        },
+        {
+          "classification": "neither_branch_completed",
+          "completed_branches": [],
+          "problem_id": "mhd_2d_orszag_tang_vortex",
+          "source_path": "./results/paper_result_0711/hard25_coarse_to_fine_ablation/mhd_2d_orszag_tang_vortex/run_summary.json"
+        },
+        {
+          "classification": "single_branch_completion",
+          "completed_branches": [
+            "direct_dense"
+          ],
+          "problem_id": "poisson_2d_unit_disk_smooth_manufactured",
+          "source_path": "./results/paper_result_0711/hard25_coarse_to_fine_ablation/poisson_2d_unit_disk_smooth_manufactured/run_summary.json"
+        },
+        {
+          "classification": "single_branch_completion",
+          "completed_branches": [
+            "coarse_to_dense"
+          ],
+          "problem_id": "stefan_1d_one_phase_similarity",
+          "source_path": "./results/provenance/hard25/coarse_to_fine/stefan_run_summary.json"
+        }
+      ],
+      "faster_tie_slower": {
+        "faster": 11,
+        "slower": 3,
+        "tie": 0
+      },
+      "intention_to_treat_completion": {
+        "coarse_to_dense": {
+          "completed": 19,
+          "total": 25
+        },
+        "direct_dense": {
+          "completed": 15,
+          "total": 25
+        }
+      },
+      "mean_per_problem_runtime_delta_s": 94.87577523503985,
+      "median_per_problem_runtime_delta_s": 74.24891102313995,
+      "paired_per_problem": [
+        {
+          "coarse_to_dense_runtime_s": 240.740140914917,
+          "direct_dense_runtime_s": 598.7714412212372,
+          "direct_minus_coarse_runtime_s": 358.0313003063202,
+          "outcome": "faster",
+          "problem_id": "advection_2d_zalesak_disk_rotation"
+        },
+        {
+          "coarse_to_dense_runtime_s": 0.32920408248901367,
+          "direct_dense_runtime_s": 0.27565765380859375,
+          "direct_minus_coarse_runtime_s": -0.05354642868041992,
+          "outcome": "slower",
+          "problem_id": "allen_cahn_2d_small_epsilon_metastable"
+        },
+        {
+          "coarse_to_dense_runtime_s": 3.937758684158325,
+          "direct_dense_runtime_s": 154.10907196998596,
+          "direct_minus_coarse_runtime_s": 150.17131328582764,
+          "outcome": "faster",
+          "problem_id": "buckley_leverett_1d_sharp_front"
+        },
+        {
+          "coarse_to_dense_runtime_s": 0.14205622673034668,
+          "direct_dense_runtime_s": 169.87384295463562,
+          "direct_minus_coarse_runtime_s": 169.73178672790527,
+          "outcome": "faster",
+          "problem_id": "burgers_1d_riemann_step_shock"
+        },
+        {
+          "coarse_to_dense_runtime_s": 10.821792125701904,
+          "direct_dense_runtime_s": 79.64201188087463,
+          "direct_minus_coarse_runtime_s": 68.82021975517273,
+          "outcome": "faster",
+          "problem_id": "cahn_hilliard_2d_spinodal_decomposition"
+        },
+        {
+          "coarse_to_dense_runtime_s": 7.403951406478882,
+          "direct_dense_runtime_s": 58.80543351173401,
+          "direct_minus_coarse_runtime_s": 51.40148210525513,
+          "outcome": "faster",
+          "problem_id": "conservation_law_1d_nonconvex_flux"
+        },
+        {
+          "coarse_to_dense_runtime_s": 0.022186994552612305,
+          "direct_dense_runtime_s": 0.00709843635559082,
+          "direct_minus_coarse_runtime_s": -0.015088558197021484,
+          "outcome": "slower",
+          "problem_id": "convection_diffusion_1d_boundary_layer_eps1e3"
+        },
+        {
+          "coarse_to_dense_runtime_s": 38.74598717689514,
+          "direct_dense_runtime_s": 118.42358946800232,
+          "direct_minus_coarse_runtime_s": 79.67760229110718,
+          "outcome": "faster",
+          "problem_id": "eikonal_2d_point_source_obstacle"
+        },
+        {
+          "coarse_to_dense_runtime_s": 2.9943759441375732,
+          "direct_dense_runtime_s": 18.364418983459473,
+          "direct_minus_coarse_runtime_s": 15.3700430393219,
+          "outcome": "faster",
+          "problem_id": "euler_1d_leblanc_extreme_shock_tube"
+        },
+        {
+          "coarse_to_dense_runtime_s": 58.304404973983765,
+          "direct_dense_runtime_s": 264.7393298149109,
+          "direct_minus_coarse_runtime_s": 206.43492484092712,
+          "outcome": "faster",
+          "problem_id": "euler_1d_shu_osher"
+        },
+        {
+          "coarse_to_dense_runtime_s": 26.466939687728882,
+          "direct_dense_runtime_s": 54.642573595047,
+          "direct_minus_coarse_runtime_s": 28.175633907318115,
+          "outcome": "faster",
+          "problem_id": "gray_scott_2d_spot_splitting"
+        },
+        {
+          "coarse_to_dense_runtime_s": 38.003777742385864,
+          "direct_dense_runtime_s": 142.85202360153198,
+          "direct_minus_coarse_runtime_s": 104.84824585914612,
+          "outcome": "faster",
+          "problem_id": "kuramoto_sivashinsky_1d_longtime"
+        },
+        {
+          "coarse_to_dense_runtime_s": 119.58922672271729,
+          "direct_dense_runtime_s": 72.26359272003174,
+          "direct_minus_coarse_runtime_s": -47.32563400268555,
+          "outcome": "slower",
+          "problem_id": "poisson_2d_slit_domain_crack_tip"
+        },
+        {
+          "coarse_to_dense_runtime_s": 77.09219622612,
+          "direct_dense_runtime_s": 220.08476638793945,
+          "direct_minus_coarse_runtime_s": 142.99257016181946,
+          "outcome": "faster",
+          "problem_id": "porous_medium_1d_barenblatt_m2"
+        }
+      ],
+      "quality_safeguard": {
+        "reason": "Hard25 is treated as an execution robustness/runtime stress test; ordinary residual quality was not recomputed.",
+        "reported": false
+      },
+      "runtime_reduction_percent_vs_direct": 68.016363417614,
+      "total_problems": 25
+    },
+    "external_model_calls": false,
+    "frozen_source_manifest_after": {
+      "./results/paper_result_0711/hard25_coarse_to_fine_ablation/advection_2d_vortex_reversal/run_summary.json": "15069b3e5281e98835fd2c2b8b5fe0f3876621b88deae51def845ee935e376f2",
+      "./results/paper_result_0711/hard25_coarse_to_fine_ablation/advection_2d_zalesak_disk_rotation/run_summary.json": "430789c56e74047ded160fd07241836cd1e872683587a8ee8fd44c7cc2da492d",
+      "./results/paper_result_0711/hard25_coarse_to_fine_ablation/allen_cahn_2d_small_epsilon_metastable/run_summary.json": "81bdcf0144e71e379ea4a42ab747fdf7463c4c74c251efdc4ebe38cd10ce05a9",
+      "./results/paper_result_0711/hard25_coarse_to_fine_ablation/biharmonic_2d_lshape_clamped_manufactured/run_summary.json": "ff98e16272b40438d9339122a4e78d93aba4b732dba2fb716dc3ea0e84e49669",
+      "./results/paper_result_0711/hard25_coarse_to_fine_ablation/buckley_leverett_1d_sharp_front/run_summary.json": "55e0776d2fb5a547d9decbbd206b829c903d47c76dc9a4a3c7b3e7f9bb13c4be",
+      "./results/paper_result_0711/hard25_coarse_to_fine_ablation/burgers_1d_riemann_step_shock/run_summary.json": "54a4e64345e109a81a1380ce7f8854a862542ed070a1280d0d99f4f5f1cf8984",
+      "./results/paper_result_0711/hard25_coarse_to_fine_ablation/cahn_hilliard_2d_spinodal_decomposition/run_summary.json": "30cb1546d7b3bd8b7272e29ba4d0d144be5aaf734ce1412541b92d25ec69ff13",
+      "./results/paper_result_0711/hard25_coarse_to_fine_ablation/conservation_law_1d_nonconvex_flux/run_summary.json": "7a4c285b9f617fef3d934cef1ca7a32287fb20ed2e886df3206204932bf43166",
+      "./results/paper_result_0711/hard25_coarse_to_fine_ablation/convection_diffusion_1d_boundary_layer_eps1e3/run_summary.json": "1b71f9ec9289c0ecbf75adc938f0d4ed78a83d2688aa3515dc472d408b5183b0",
+      "./results/paper_result_0711/hard25_coarse_to_fine_ablation/eikonal_2d_point_source_obstacle/run_summary.json": "56fd326f94391192c365685b45d2e8f0fb4130585ef74f296661e609af7175b5",
+      "./results/paper_result_0711/hard25_coarse_to_fine_ablation/euler_1d_leblanc_extreme_shock_tube/run_summary.json": "51f82b0d6e6f001a95fb60421cd6b9281c96a057a58bb25af5859d6139c05d79",
+      "./results/paper_result_0711/hard25_coarse_to_fine_ablation/euler_1d_shu_osher/run_summary.json": "5a4cfe86dc97aab5a541b4798376ffb8dada0521bed228a42b83d9e487fb98bf",
+      "./results/paper_result_0711/hard25_coarse_to_fine_ablation/euler_1d_sod_shock_tube/run_summary.json": "9a41fcb84ad4bc7a32d4bd07f61c6f6953cc8419fb4cae1fac0855a0831fd078",
+      "./results/paper_result_0711/hard25_coarse_to_fine_ablation/euler_2d_double_mach_reflection/run_summary.json": "2451245680be2526cce18367e0ea8fd6f85f69d0fe78481f82e73c9a2a8798e1",
+      "./results/paper_result_0711/hard25_coarse_to_fine_ablation/fisher_kpp_1d_stiff_front/run_summary.json": "5777c58d768a76455318c10baa405f37b6ffd890561343c1a03ee0a28612e304",
+      "./results/paper_result_0711/hard25_coarse_to_fine_ablation/gray_scott_2d_spot_splitting/run_summary.json": "e70d6d0d6eebd63397e3991234969451741a73b5dc8a3754c7f8a78d7cefa2af",
+      "./results/paper_result_0711/hard25_coarse_to_fine_ablation/kuramoto_sivashinsky_1d_longtime/run_summary.json": "9e812ad33f922bce7a599d24cebb3d8bdf2848a96ebff9138be0873c782beb45",
+      "./results/paper_result_0711/hard25_coarse_to_fine_ablation/mhd_1d_brio_wu_shock_tube/run_summary.json": "81112bd061d88038806407383db00585f4d23dd7a72810de0d60841e0cdcb0ae",
+      "./results/paper_result_0711/hard25_coarse_to_fine_ablation/mhd_2d_orszag_tang_vortex/run_summary.json": "e89b06ce69a957c3687d98484fd9b611d9f1316f08d2efcc908c8e42c34299c1",
+      "./results/paper_result_0711/hard25_coarse_to_fine_ablation/poisson_2d_slit_domain_crack_tip/run_summary.json": "c7b95816ae936dec5c3d4e89d436f15920678c133c69ef85f1491965b0bcca8b",
+      "./results/paper_result_0711/hard25_coarse_to_fine_ablation/poisson_2d_unit_disk_smooth_manufactured/run_summary.json": "20ddf0e2d068012d6316718511b475ce105f4cfd2e8e5f362f8c4ec7264e62f6",
+      "./results/paper_result_0711/hard25_coarse_to_fine_ablation/porous_medium_1d_barenblatt_m2/run_summary.json": "b05529b0db0a1cd0dd2f13f0360dc827409d7bb779b574a0939297f2ba9e6f09",
+      "./results/paper_result_0711/hard25_stability_ablation/baseline/advection_2d_vortex_reversal/run_summary.json": "af1b740fa4dcbe36b1acd78aa7479b21f0e98ca62a949fd7675b10cd9caa70d7",
+      "./results/paper_result_0711/hard25_stability_ablation/baseline/advection_2d_zalesak_disk_rotation/run_summary.json": "57ab8060538815d3d2b87978252c2a8ac71ca651fbf13d28ebfdb98c636c6ce9",
+      "./results/paper_result_0711/hard25_stability_ablation/baseline/allen_cahn_2d_small_epsilon_metastable/run_summary.json": "7dfd285e334dd6788e75a7715cbad643f3210a428dddacbdf0ac289ae04d2d14",
+      "./results/paper_result_0711/hard25_stability_ablation/baseline/biharmonic_2d_lshape_clamped_manufactured/run_summary.json": "354e58e1730acd729155fca49a1c8f2bbba7ba9b63a6eb4d1e557884692ec58f",
+      "./results/paper_result_0711/hard25_stability_ablation/baseline/burgers_1d_riemann_step_shock/run_summary.json": "857dba582147a768f6fd5868b166b8187e8c512e2836fb4e5afd461ab258ec7b",
+      "./results/paper_result_0711/hard25_stability_ablation/baseline/cahn_hilliard_2d_spinodal_decomposition/run_summary.json": "baa1cd2a9ef9715ae155eebd354f31533ed098b3b0dac6e5e2d29f06b58bf01b",
+      "./results/paper_result_0711/hard25_stability_ablation/baseline/conservation_law_1d_nonconvex_flux/run_summary.json": "3cc82b4fb5a975d5dbf8ba9b8115b7a5b0b4fc8bdd8c291236069ec0bfcf4a0b",
+      "./results/paper_result_0711/hard25_stability_ablation/baseline/convection_diffusion_1d_boundary_layer_eps1e3/run_summary.json": "0efe69d5f2590b136204b2363bd252a30d533fe57b5088b00c30a38933e3e032",
+      "./results/paper_result_0711/hard25_stability_ablation/baseline/eikonal_2d_point_source_obstacle/run_summary.json": "55291e1c6ad3e4d9bd7e40d0dcfdcdcb69ab42f3151e3aa6c4b17b7f5b0f7407",
+      "./results/paper_result_0711/hard25_stability_ablation/baseline/euler_1d_leblanc_extreme_shock_tube/run_summary.json": "09eec547226c445d7d1515d7e92a6bb92d97a56825ea4dbaf0245241984a2174",
+      "./results/paper_result_0711/hard25_stability_ablation/baseline/euler_1d_shu_osher/run_summary.json": "67eb16ebded64128e5787120305031b7a7e016d24ea729bcfccdde67ba7d36c9",
+      "./results/paper_result_0711/hard25_stability_ablation/baseline/euler_1d_sod_shock_tube/run_summary.json": "dba5beec34fca2e03ddb9ae9360f3d519a215afac0cefc32a75f8774878ea59f",
+      "./results/paper_result_0711/hard25_stability_ablation/baseline/euler_2d_double_mach_reflection/run_summary.json": "00c7c3cab40b9d257527d977d5a31e5e3c632305244da73b007c0911863dc4e0",
+      "./results/paper_result_0711/hard25_stability_ablation/baseline/gray_scott_2d_spot_splitting/run_summary.json": "64f38846cb1cb6e2d0abf264864ccc711213ea798244f8bf06828469ae8cd1fa",
+      "./results/paper_result_0711/hard25_stability_ablation/baseline/kuramoto_sivashinsky_1d_longtime/run_summary.json": "3bf17e0b508caf4d8dec2c3bf105f5968cb95293b50cb07b6a0a170df686319f",
+      "./results/paper_result_0711/hard25_stability_ablation/baseline/laplace_2d_lshape_reentrant_singularity/run_summary.json": "b577e2ff2c9f5e01f4b7c0e49e8ab33c73be1ba3b5f54c8a47d968d74870136c",
+      "./results/paper_result_0711/hard25_stability_ablation/baseline/mhd_1d_brio_wu_shock_tube/run_summary.json": "b3282cce6455300e3a0f405c996624e73f506a8b5604cc57bb41684d8a5e49b6",
+      "./results/paper_result_0711/hard25_stability_ablation/baseline/mhd_2d_orszag_tang_vortex/run_summary.json": "b5466ae98f245d3c5d2f7a77ef6d9121c67e4f012d21a981819461db73ce6fcd",
+      "./results/paper_result_0711/hard25_stability_ablation/baseline/poisson_2d_slit_domain_crack_tip/run_summary.json": "33aaac8530a2dc5faf7dc9c6c524d6cf5c66fa965a850b5c618ebaa97e7668ee",
+      "./results/paper_result_0711/hard25_stability_ablation/baseline/poisson_2d_unit_disk_smooth_manufactured/run_summary.json": "2267142a4de3d807fb53822b3dda8b9b4f2593c96e8adc628e99c2ab17a4f53a",
+      "./results/paper_result_0711/hard25_stability_ablation/no_pipeline_stability/advection_2d_vortex_reversal/run_summary.json": "fab4a36b10d10ab9207416652ddda85a44af531024d9c0cceaca95bdc4a1a174",
+      "./results/paper_result_0711/hard25_stability_ablation/no_pipeline_stability/advection_2d_zalesak_disk_rotation/run_summary.json": "e47f9589f6fa37e9409dc6bbe54ad045413300e0ba6abf469e6792b9ab560609",
+      "./results/paper_result_0711/hard25_stability_ablation/no_pipeline_stability/allen_cahn_2d_small_epsilon_metastable/run_summary.json": "3d08b6467c75dda8836a7a1a40d4e76e031aa93da9d6073bede06533398a9fed",
+      "./results/paper_result_0711/hard25_stability_ablation/no_pipeline_stability/biharmonic_2d_lshape_clamped_manufactured/run_summary.json": "cb562a2d47d2d5028eec0dc90df74392ee7ae0908c050fbe1d2438a1c479863e",
+      "./results/paper_result_0711/hard25_stability_ablation/no_pipeline_stability/burgers_1d_riemann_step_shock/run_summary.json": "4a5da867e2c9d3c6ff0212b6ca7fb95e8a67334655e49b1d6bd5b7a8870c869a",
+      "./results/paper_result_0711/hard25_stability_ablation/no_pipeline_stability/cahn_hilliard_2d_spinodal_decomposition/run_summary.json": "cb081ce1789f387e2db88c2f8327f91d72b17742aed99c49d092f34f2c76e884",
+      "./results/paper_result_0711/hard25_stability_ablation/no_pipeline_stability/conservation_law_1d_nonconvex_flux/run_summary.json": "12a1104d1d0d3fc71d7dacc2788f2f077576286e1a6844e9ebe512500e838b2d",
+      "./results/paper_result_0711/hard25_stability_ablation/no_pipeline_stability/convection_diffusion_1d_boundary_layer_eps1e3/run_summary.json": "d6fd9beae1881e6a848109cc48103e789c28bf6d00ec87d165af39c042d361ac",
+      "./results/paper_result_0711/hard25_stability_ablation/no_pipeline_stability/eikonal_2d_point_source_obstacle/run_summary.json": "99d1e759a815b0a71acd33672c6133c60e31a6c6f753265ba2e32c1037a6607d",
+      "./results/paper_result_0711/hard25_stability_ablation/no_pipeline_stability/euler_1d_leblanc_extreme_shock_tube/run_summary.json": "618aba271d7aa838643e5fd98dab694ad2eb214c4dac470e89fcb2670da268cd",
+      "./results/paper_result_0711/hard25_stability_ablation/no_pipeline_stability/euler_1d_shu_osher/run_summary.json": "ad38928507a0e4e36f763dde96bc8a0ba2e81dee5ba4c8c2c6d9680aba0b40dd",
+      "./results/paper_result_0711/hard25_stability_ablation/no_pipeline_stability/euler_2d_double_mach_reflection/run_summary.json": "9b8793270f08e94e9d631b9927c1078bd9034726060ed76e6c54e4d2d4d6ad16",
+      "./results/paper_result_0711/hard25_stability_ablation/no_pipeline_stability/gray_scott_2d_spot_splitting/run_summary.json": "1f1245c68ec9b24749c2bb5629aa058fd199af966c3f925e18de39fe93248002",
+      "./results/paper_result_0711/hard25_stability_ablation/no_pipeline_stability/kuramoto_sivashinsky_1d_longtime/run_summary.json": "6e4116f314720e2e9e0af8008c930bda861fafddb7ed2846d6c647e34b236555",
+      "./results/paper_result_0711/hard25_stability_ablation/no_pipeline_stability/laplace_2d_lshape_reentrant_singularity/run_summary.json": "d3c17f2deb6acbb84d52c638387955dcd7d5be143eabb4c8adebdaeb06204189",
+      "./results/paper_result_0711/hard25_stability_ablation/no_pipeline_stability/mhd_1d_brio_wu_shock_tube/run_summary.json": "f0cb248e86ecc21741fa573aabe3b20e64b77546f2caa7b3c1abfc0b94289154",
+      "./results/paper_result_0711/hard25_stability_ablation/no_pipeline_stability/mhd_2d_orszag_tang_vortex/run_summary.json": "2734dd0d87595b7aac848747cbc86aea6d2b6dce678defcd474d89e1136ca1aa",
+      "./results/paper_result_0711/hard25_stability_ablation/no_pipeline_stability/poisson_2d_slit_domain_crack_tip/run_summary.json": "b5dd505e2555c19d135ec6f91dee68114023e6d29cc98a4a23f8a5ab0c189369",
+      "./results/paper_result_0711/hard25_stability_ablation/no_pipeline_stability/poisson_2d_unit_disk_smooth_manufactured/run_summary.json": "d1957ee8b4b2b7b1ca183db266c9ac56ee6f601cd0342c0b0a069a1881ee1720",
+      "./results/provenance/hard25/coarse_to_fine/helmholtz_run_summary.json": "d093518c2d3b642ffb3ccbbf8e885666ee555ba2ee5514568f7310aa31a20cb7",
+      "./results/provenance/hard25/coarse_to_fine/laplace_selected_plans.json": "74d1870d6ad005534d1dade49b4959c555b23fdba676b7d4bb9b2580a1eb96df",
+      "./results/provenance/hard25/coarse_to_fine/stefan_run_summary.json": "05988a4d30355b7353e08e0138757a26158a47e7fb631f0f4a06bee964e74b46",
+      "./results/provenance/hard25/stability/buckley_euler_sod.json": "5b143f76effc879c031a1921331e9c761889af7d316bf687a0713ca04788a102",
+      "./results/provenance/hard25/stability/fisher_kpp.json": "29aee29f7b4b365e7446bbc3e79c1ea5ca7b67cc6d9e72ae82886695ebd9a9a6",
+      "./results/provenance/hard25/stability/helmholtz_stefan.json": "3f84f73757ec82a5f400156e1193674e82e7e96dd2d3d2cda75dba7be5b5da29",
+      "./results/provenance/hard25/stability/porous_medium.json": "856d92e9fce598e83fd96a596bbc73b78984f3e597a12522df36ad27245efcae"
+    },
+    "frozen_source_manifest_before": {
+      "./results/paper_result_0711/hard25_coarse_to_fine_ablation/advection_2d_vortex_reversal/run_summary.json": "15069b3e5281e98835fd2c2b8b5fe0f3876621b88deae51def845ee935e376f2",
+      "./results/paper_result_0711/hard25_coarse_to_fine_ablation/advection_2d_zalesak_disk_rotation/run_summary.json": "430789c56e74047ded160fd07241836cd1e872683587a8ee8fd44c7cc2da492d",
+      "./results/paper_result_0711/hard25_coarse_to_fine_ablation/allen_cahn_2d_small_epsilon_metastable/run_summary.json": "81bdcf0144e71e379ea4a42ab747fdf7463c4c74c251efdc4ebe38cd10ce05a9",
+      "./results/paper_result_0711/hard25_coarse_to_fine_ablation/biharmonic_2d_lshape_clamped_manufactured/run_summary.json": "ff98e16272b40438d9339122a4e78d93aba4b732dba2fb716dc3ea0e84e49669",
+      "./results/paper_result_0711/hard25_coarse_to_fine_ablation/buckley_leverett_1d_sharp_front/run_summary.json": "55e0776d2fb5a547d9decbbd206b829c903d47c76dc9a4a3c7b3e7f9bb13c4be",
+      "./results/paper_result_0711/hard25_coarse_to_fine_ablation/burgers_1d_riemann_step_shock/run_summary.json": "54a4e64345e109a81a1380ce7f8854a862542ed070a1280d0d99f4f5f1cf8984",
+      "./results/paper_result_0711/hard25_coarse_to_fine_ablation/cahn_hilliard_2d_spinodal_decomposition/run_summary.json": "30cb1546d7b3bd8b7272e29ba4d0d144be5aaf734ce1412541b92d25ec69ff13",
+      "./results/paper_result_0711/hard25_coarse_to_fine_ablation/conservation_law_1d_nonconvex_flux/run_summary.json": "7a4c285b9f617fef3d934cef1ca7a32287fb20ed2e886df3206204932bf43166",
+      "./results/paper_result_0711/hard25_coarse_to_fine_ablation/convection_diffusion_1d_boundary_layer_eps1e3/run_summary.json": "1b71f9ec9289c0ecbf75adc938f0d4ed78a83d2688aa3515dc472d408b5183b0",
+      "./results/paper_result_0711/hard25_coarse_to_fine_ablation/eikonal_2d_point_source_obstacle/run_summary.json": "56fd326f94391192c365685b45d2e8f0fb4130585ef74f296661e609af7175b5",
+      "./results/paper_result_0711/hard25_coarse_to_fine_ablation/euler_1d_leblanc_extreme_shock_tube/run_summary.json": "51f82b0d6e6f001a95fb60421cd6b9281c96a057a58bb25af5859d6139c05d79",
+      "./results/paper_result_0711/hard25_coarse_to_fine_ablation/euler_1d_shu_osher/run_summary.json": "5a4cfe86dc97aab5a541b4798376ffb8dada0521bed228a42b83d9e487fb98bf",
+      "./results/paper_result_0711/hard25_coarse_to_fine_ablation/euler_1d_sod_shock_tube/run_summary.json": "9a41fcb84ad4bc7a32d4bd07f61c6f6953cc8419fb4cae1fac0855a0831fd078",
+      "./results/paper_result_0711/hard25_coarse_to_fine_ablation/euler_2d_double_mach_reflection/run_summary.json": "2451245680be2526cce18367e0ea8fd6f85f69d0fe78481f82e73c9a2a8798e1",
+      "./results/paper_result_0711/hard25_coarse_to_fine_ablation/fisher_kpp_1d_stiff_front/run_summary.json": "5777c58d768a76455318c10baa405f37b6ffd890561343c1a03ee0a28612e304",
+      "./results/paper_result_0711/hard25_coarse_to_fine_ablation/gray_scott_2d_spot_splitting/run_summary.json": "e70d6d0d6eebd63397e3991234969451741a73b5dc8a3754c7f8a78d7cefa2af",
+      "./results/paper_result_0711/hard25_coarse_to_fine_ablation/kuramoto_sivashinsky_1d_longtime/run_summary.json": "9e812ad33f922bce7a599d24cebb3d8bdf2848a96ebff9138be0873c782beb45",
+      "./results/paper_result_0711/hard25_coarse_to_fine_ablation/mhd_1d_brio_wu_shock_tube/run_summary.json": "81112bd061d88038806407383db00585f4d23dd7a72810de0d60841e0cdcb0ae",
+      "./results/paper_result_0711/hard25_coarse_to_fine_ablation/mhd_2d_orszag_tang_vortex/run_summary.json": "e89b06ce69a957c3687d98484fd9b611d9f1316f08d2efcc908c8e42c34299c1",
+      "./results/paper_result_0711/hard25_coarse_to_fine_ablation/poisson_2d_slit_domain_crack_tip/run_summary.json": "c7b95816ae936dec5c3d4e89d436f15920678c133c69ef85f1491965b0bcca8b",
+      "./results/paper_result_0711/hard25_coarse_to_fine_ablation/poisson_2d_unit_disk_smooth_manufactured/run_summary.json": "20ddf0e2d068012d6316718511b475ce105f4cfd2e8e5f362f8c4ec7264e62f6",
+      "./results/paper_result_0711/hard25_coarse_to_fine_ablation/porous_medium_1d_barenblatt_m2/run_summary.json": "b05529b0db0a1cd0dd2f13f0360dc827409d7bb779b574a0939297f2ba9e6f09",
+      "./results/paper_result_0711/hard25_stability_ablation/baseline/advection_2d_vortex_reversal/run_summary.json": "af1b740fa4dcbe36b1acd78aa7479b21f0e98ca62a949fd7675b10cd9caa70d7",
+      "./results/paper_result_0711/hard25_stability_ablation/baseline/advection_2d_zalesak_disk_rotation/run_summary.json": "57ab8060538815d3d2b87978252c2a8ac71ca651fbf13d28ebfdb98c636c6ce9",
+      "./results/paper_result_0711/hard25_stability_ablation/baseline/allen_cahn_2d_small_epsilon_metastable/run_summary.json": "7dfd285e334dd6788e75a7715cbad643f3210a428dddacbdf0ac289ae04d2d14",
+      "./results/paper_result_0711/hard25_stability_ablation/baseline/biharmonic_2d_lshape_clamped_manufactured/run_summary.json": "354e58e1730acd729155fca49a1c8f2bbba7ba9b63a6eb4d1e557884692ec58f",
+      "./results/paper_result_0711/hard25_stability_ablation/baseline/burgers_1d_riemann_step_shock/run_summary.json": "857dba582147a768f6fd5868b166b8187e8c512e2836fb4e5afd461ab258ec7b",
+      "./results/paper_result_0711/hard25_stability_ablation/baseline/cahn_hilliard_2d_spinodal_decomposition/run_summary.json": "baa1cd2a9ef9715ae155eebd354f31533ed098b3b0dac6e5e2d29f06b58bf01b",
+      "./results/paper_result_0711/hard25_stability_ablation/baseline/conservation_law_1d_nonconvex_flux/run_summary.json": "3cc82b4fb5a975d5dbf8ba9b8115b7a5b0b4fc8bdd8c291236069ec0bfcf4a0b",
+      "./results/paper_result_0711/hard25_stability_ablation/baseline/convection_diffusion_1d_boundary_layer_eps1e3/run_summary.json": "0efe69d5f2590b136204b2363bd252a30d533fe57b5088b00c30a38933e3e032",
+      "./results/paper_result_0711/hard25_stability_ablation/baseline/eikonal_2d_point_source_obstacle/run_summary.json": "55291e1c6ad3e4d9bd7e40d0dcfdcdcb69ab42f3151e3aa6c4b17b7f5b0f7407",
+      "./results/paper_result_0711/hard25_stability_ablation/baseline/euler_1d_leblanc_extreme_shock_tube/run_summary.json": "09eec547226c445d7d1515d7e92a6bb92d97a56825ea4dbaf0245241984a2174",
+      "./results/paper_result_0711/hard25_stability_ablation/baseline/euler_1d_shu_osher/run_summary.json": "67eb16ebded64128e5787120305031b7a7e016d24ea729bcfccdde67ba7d36c9",
+      "./results/paper_result_0711/hard25_stability_ablation/baseline/euler_1d_sod_shock_tube/run_summary.json": "dba5beec34fca2e03ddb9ae9360f3d519a215afac0cefc32a75f8774878ea59f",
+      "./results/paper_result_0711/hard25_stability_ablation/baseline/euler_2d_double_mach_reflection/run_summary.json": "00c7c3cab40b9d257527d977d5a31e5e3c632305244da73b007c0911863dc4e0",
+      "./results/paper_result_0711/hard25_stability_ablation/baseline/gray_scott_2d_spot_splitting/run_summary.json": "64f38846cb1cb6e2d0abf264864ccc711213ea798244f8bf06828469ae8cd1fa",
+      "./results/paper_result_0711/hard25_stability_ablation/baseline/kuramoto_sivashinsky_1d_longtime/run_summary.json": "3bf17e0b508caf4d8dec2c3bf105f5968cb95293b50cb07b6a0a170df686319f",
+      "./results/paper_result_0711/hard25_stability_ablation/baseline/laplace_2d_lshape_reentrant_singularity/run_summary.json": "b577e2ff2c9f5e01f4b7c0e49e8ab33c73be1ba3b5f54c8a47d968d74870136c",
+      "./results/paper_result_0711/hard25_stability_ablation/baseline/mhd_1d_brio_wu_shock_tube/run_summary.json": "b3282cce6455300e3a0f405c996624e73f506a8b5604cc57bb41684d8a5e49b6",
+      "./results/paper_result_0711/hard25_stability_ablation/baseline/mhd_2d_orszag_tang_vortex/run_summary.json": "b5466ae98f245d3c5d2f7a77ef6d9121c67e4f012d21a981819461db73ce6fcd",
+      "./results/paper_result_0711/hard25_stability_ablation/baseline/poisson_2d_slit_domain_crack_tip/run_summary.json": "33aaac8530a2dc5faf7dc9c6c524d6cf5c66fa965a850b5c618ebaa97e7668ee",
+      "./results/paper_result_0711/hard25_stability_ablation/baseline/poisson_2d_unit_disk_smooth_manufactured/run_summary.json": "2267142a4de3d807fb53822b3dda8b9b4f2593c96e8adc628e99c2ab17a4f53a",
+      "./results/paper_result_0711/hard25_stability_ablation/no_pipeline_stability/advection_2d_vortex_reversal/run_summary.json": "fab4a36b10d10ab9207416652ddda85a44af531024d9c0cceaca95bdc4a1a174",
+      "./results/paper_result_0711/hard25_stability_ablation/no_pipeline_stability/advection_2d_zalesak_disk_rotation/run_summary.json": "e47f9589f6fa37e9409dc6bbe54ad045413300e0ba6abf469e6792b9ab560609",
+      "./results/paper_result_0711/hard25_stability_ablation/no_pipeline_stability/allen_cahn_2d_small_epsilon_metastable/run_summary.json": "3d08b6467c75dda8836a7a1a40d4e76e031aa93da9d6073bede06533398a9fed",
+      "./results/paper_result_0711/hard25_stability_ablation/no_pipeline_stability/biharmonic_2d_lshape_clamped_manufactured/run_summary.json": "cb562a2d47d2d5028eec0dc90df74392ee7ae0908c050fbe1d2438a1c479863e",
+      "./results/paper_result_0711/hard25_stability_ablation/no_pipeline_stability/burgers_1d_riemann_step_shock/run_summary.json": "4a5da867e2c9d3c6ff0212b6ca7fb95e8a67334655e49b1d6bd5b7a8870c869a",
+      "./results/paper_result_0711/hard25_stability_ablation/no_pipeline_stability/cahn_hilliard_2d_spinodal_decomposition/run_summary.json": "cb081ce1789f387e2db88c2f8327f91d72b17742aed99c49d092f34f2c76e884",
+      "./results/paper_result_0711/hard25_stability_ablation/no_pipeline_stability/conservation_law_1d_nonconvex_flux/run_summary.json": "12a1104d1d0d3fc71d7dacc2788f2f077576286e1a6844e9ebe512500e838b2d",
+      "./results/paper_result_0711/hard25_stability_ablation/no_pipeline_stability/convection_diffusion_1d_boundary_layer_eps1e3/run_summary.json": "d6fd9beae1881e6a848109cc48103e789c28bf6d00ec87d165af39c042d361ac",
+      "./results/paper_result_0711/hard25_stability_ablation/no_pipeline_stability/eikonal_2d_point_source_obstacle/run_summary.json": "99d1e759a815b0a71acd33672c6133c60e31a6c6f753265ba2e32c1037a6607d",
+      "./results/paper_result_0711/hard25_stability_ablation/no_pipeline_stability/euler_1d_leblanc_extreme_shock_tube/run_summary.json": "618aba271d7aa838643e5fd98dab694ad2eb214c4dac470e89fcb2670da268cd",
+      "./results/paper_result_0711/hard25_stability_ablation/no_pipeline_stability/euler_1d_shu_osher/run_summary.json": "ad38928507a0e4e36f763dde96bc8a0ba2e81dee5ba4c8c2c6d9680aba0b40dd",
+      "./results/paper_result_0711/hard25_stability_ablation/no_pipeline_stability/euler_2d_double_mach_reflection/run_summary.json": "9b8793270f08e94e9d631b9927c1078bd9034726060ed76e6c54e4d2d4d6ad16",
+      "./results/paper_result_0711/hard25_stability_ablation/no_pipeline_stability/gray_scott_2d_spot_splitting/run_summary.json": "1f1245c68ec9b24749c2bb5629aa058fd199af966c3f925e18de39fe93248002",
+      "./results/paper_result_0711/hard25_stability_ablation/no_pipeline_stability/kuramoto_sivashinsky_1d_longtime/run_summary.json": "6e4116f314720e2e9e0af8008c930bda861fafddb7ed2846d6c647e34b236555",
+      "./results/paper_result_0711/hard25_stability_ablation/no_pipeline_stability/laplace_2d_lshape_reentrant_singularity/run_summary.json": "d3c17f2deb6acbb84d52c638387955dcd7d5be143eabb4c8adebdaeb06204189",
+      "./results/paper_result_0711/hard25_stability_ablation/no_pipeline_stability/mhd_1d_brio_wu_shock_tube/run_summary.json": "f0cb248e86ecc21741fa573aabe3b20e64b77546f2caa7b3c1abfc0b94289154",
+      "./results/paper_result_0711/hard25_stability_ablation/no_pipeline_stability/mhd_2d_orszag_tang_vortex/run_summary.json": "2734dd0d87595b7aac848747cbc86aea6d2b6dce678defcd474d89e1136ca1aa",
+      "./results/paper_result_0711/hard25_stability_ablation/no_pipeline_stability/poisson_2d_slit_domain_crack_tip/run_summary.json": "b5dd505e2555c19d135ec6f91dee68114023e6d29cc98a4a23f8a5ab0c189369",
+      "./results/paper_result_0711/hard25_stability_ablation/no_pipeline_stability/poisson_2d_unit_disk_smooth_manufactured/run_summary.json": "d1957ee8b4b2b7b1ca183db266c9ac56ee6f601cd0342c0b0a069a1881ee1720",
+      "./results/provenance/hard25/coarse_to_fine/helmholtz_run_summary.json": "d093518c2d3b642ffb3ccbbf8e885666ee555ba2ee5514568f7310aa31a20cb7",
+      "./results/provenance/hard25/coarse_to_fine/laplace_selected_plans.json": "74d1870d6ad005534d1dade49b4959c555b23fdba676b7d4bb9b2580a1eb96df",
+      "./results/provenance/hard25/coarse_to_fine/stefan_run_summary.json": "05988a4d30355b7353e08e0138757a26158a47e7fb631f0f4a06bee964e74b46",
+      "./results/provenance/hard25/stability/buckley_euler_sod.json": "5b143f76effc879c031a1921331e9c761889af7d316bf687a0713ca04788a102",
+      "./results/provenance/hard25/stability/fisher_kpp.json": "29aee29f7b4b365e7446bbc3e79c1ea5ca7b67cc6d9e72ae82886695ebd9a9a6",
+      "./results/provenance/hard25/stability/helmholtz_stefan.json": "3f84f73757ec82a5f400156e1193674e82e7e96dd2d3d2cda75dba7be5b5da29",
+      "./results/provenance/hard25/stability/porous_medium.json": "856d92e9fce598e83fd96a596bbc73b78984f3e597a12522df36ad27245efcae"
+    },
+    "frozen_sources_unchanged": true,
+    "residual_recomputed": false,
+    "residual_used_for_eligibility": false,
+    "scope": "Hard25 execution-only ablation aggregation",
+    "solver_execution_repeated": false,
+    "stability": {
+      "both_condition_completed_sensitivity": {
+        "condition_runtime": {
+          "baseline": {
+            "known_count": 18,
+            "mean_s": 277.3686246871948,
+            "median_s": 254.20268607139587
+          },
+          "no_pipeline_stability": {
+            "known_count": 18,
+            "mean_s": 332.4673846562703,
+            "median_s": 354.719113945961
+          }
+        },
+        "eligibility": "Both baseline and no-stability conditions completed with at least one successful candidate. This is a sensitivity analysis, not the primary intention-to-treat estimate.",
+        "excluded_problem_ids": [
+          "buckley_leverett_1d_sharp_front",
+          "burgers_1d_riemann_step_shock",
+          "euler_1d_sod_shock_tube",
+          "fisher_kpp_1d_stiff_front",
+          "mhd_1d_brio_wu_shock_tube",
+          "mhd_2d_orszag_tang_vortex",
+          "porous_medium_1d_barenblatt_m2"
+        ],
+        "included_problem_ids": [
+          "advection_2d_vortex_reversal",
+          "advection_2d_zalesak_disk_rotation",
+          "allen_cahn_2d_small_epsilon_metastable",
+          "biharmonic_2d_lshape_clamped_manufactured",
+          "cahn_hilliard_2d_spinodal_decomposition",
+          "conservation_law_1d_nonconvex_flux",
+          "convection_diffusion_1d_boundary_layer_eps1e3",
+          "eikonal_2d_point_source_obstacle",
+          "euler_1d_leblanc_extreme_shock_tube",
+          "euler_1d_shu_osher",
+          "euler_2d_double_mach_reflection",
+          "gray_scott_2d_spot_splitting",
+          "helmholtz_2d_annulus_high_frequency",
+          "kuramoto_sivashinsky_1d_longtime",
+          "laplace_2d_lshape_reentrant_singularity",
+          "poisson_2d_slit_domain_crack_tip",
+          "poisson_2d_unit_disk_smooth_manufactured",
+          "stefan_1d_one_phase_similarity"
+        ],
+        "metrics": {
+          "execution_stability_rate": {
+            "baseline": 0.7888888888888889,
+            "delta_baseline_minus_no_stability": 0.12222222222222223,
+            "losses": 3,
+            "no_pipeline_stability": 0.6666666666666666,
+            "ties": 8,
+            "wins": 7
+          },
+          "num_successful_candidate_plans": {
+            "baseline": 3.7777777777777777,
+            "delta_baseline_minus_no_stability": 0.4444444444444442,
+            "losses": 4,
+            "no_pipeline_stability": 3.3333333333333335,
+            "ties": 8,
+            "wins": 6
+          },
+          "restart_penalized_stability_rate": {
+            "baseline": 0.768888888888889,
+            "delta_baseline_minus_no_stability": 0.1133333333333334,
+            "losses": 4,
+            "no_pipeline_stability": 0.6555555555555556,
+            "ties": 6,
+            "wins": 8
+          }
+        },
+        "paired_problems": 18,
+        "total_problems": 25
+      },
+      "condition_runtime": {
+        "baseline": {
+          "known_count": 25,
+          "mean_s": 341.15295562744143,
+          "median_s": 292.50494599342346
+        },
+        "no_pipeline_stability": {
+          "known_count": 25,
+          "mean_s": 357.1385515213013,
+          "median_s": 359.5770139694214
+        }
+      },
+      "eligibility": "All problems with known outcomes for both conditions; a failed, zero-success, or timed-out condition contributes zero execution stability and zero successful candidates.",
+      "intention_to_treat_completion": {
+        "baseline": {
+          "completed": 22,
+          "total": 25
+        },
+        "no_pipeline_stability": {
+          "completed": 21,
+          "total": 25
+        }
+      },
+      "metrics": {
+        "execution_stability_rate": {
+          "baseline": 0.608,
+          "delta_baseline_minus_no_stability": 0.05599999999999994,
+          "losses": 6,
+          "no_pipeline_stability": 0.552,
+          "ties": 8,
+          "wins": 11
+        },
+        "num_successful_candidate_plans": {
+          "baseline": 2.92,
+          "delta_baseline_minus_no_stability": 0.16000000000000014,
+          "losses": 7,
+          "no_pipeline_stability": 2.76,
+          "ties": 8,
+          "wins": 10
+        },
+        "restart_penalized_stability_rate": {
+          "baseline": 0.5888,
+          "delta_baseline_minus_no_stability": 0.04479999999999995,
+          "losses": 7,
+          "no_pipeline_stability": 0.544,
+          "ties": 6,
+          "wins": 12
+        }
+      },
+      "paired_problems": 25,
+      "per_problem": [
+        {
+          "baseline": {
+            "condition_completed": true,
+            "condition_runtime_s": 425.63020873069763,
+            "error": null,
+            "execution_stability_rate": 0.4,
+            "num_successful_candidate_plans": 2,
+            "restart_penalized_stability_rate": 0.4,
+            "source_path": "./results/paper_result_0711/hard25_stability_ablation/baseline/advection_2d_vortex_reversal/run_summary.json",
+            "source_sha256": "af1b740fa4dcbe36b1acd78aa7479b21f0e98ca62a949fd7675b10cd9caa70d7",
+            "status": "success"
+          },
+          "no_pipeline_stability": {
+            "condition_completed": true,
+            "condition_runtime_s": 340.8268458843231,
+            "error": null,
+            "execution_stability_rate": 0.6,
+            "num_successful_candidate_plans": 3,
+            "restart_penalized_stability_rate": 0.6,
+            "source_path": "./results/paper_result_0711/hard25_stability_ablation/no_pipeline_stability/advection_2d_vortex_reversal/run_summary.json",
+            "source_sha256": "fab4a36b10d10ab9207416652ddda85a44af531024d9c0cceaca95bdc4a1a174",
+            "status": "success"
+          },
+          "problem_id": "advection_2d_vortex_reversal"
+        },
+        {
+          "baseline": {
+            "condition_completed": true,
+            "condition_runtime_s": 431.83063983917236,
+            "error": null,
+            "execution_stability_rate": 0.4,
+            "num_successful_candidate_plans": 2,
+            "restart_penalized_stability_rate": 0.4,
+            "source_path": "./results/paper_result_0711/hard25_stability_ablation/baseline/advection_2d_zalesak_disk_rotation/run_summary.json",
+            "source_sha256": "57ab8060538815d3d2b87978252c2a8ac71ca651fbf13d28ebfdb98c636c6ce9",
+            "status": "success"
+          },
+          "no_pipeline_stability": {
+            "condition_completed": true,
+            "condition_runtime_s": 431.8967401981354,
+            "error": null,
+            "execution_stability_rate": 0.4,
+            "num_successful_candidate_plans": 2,
+            "restart_penalized_stability_rate": 0.4,
+            "source_path": "./results/paper_result_0711/hard25_stability_ablation/no_pipeline_stability/advection_2d_zalesak_disk_rotation/run_summary.json",
+            "source_sha256": "e47f9589f6fa37e9409dc6bbe54ad045413300e0ba6abf469e6792b9ab560609",
+            "status": "success"
+          },
+          "problem_id": "advection_2d_zalesak_disk_rotation"
+        },
+        {
+          "baseline": {
+            "condition_completed": true,
+            "condition_runtime_s": 142.80785202980042,
+            "error": null,
+            "execution_stability_rate": 1.0,
+            "num_successful_candidate_plans": 5,
+            "restart_penalized_stability_rate": 1.0,
+            "source_path": "./results/paper_result_0711/hard25_stability_ablation/baseline/allen_cahn_2d_small_epsilon_metastable/run_summary.json",
+            "source_sha256": "7dfd285e334dd6788e75a7715cbad643f3210a428dddacbdf0ac289ae04d2d14",
+            "status": "success"
+          },
+          "no_pipeline_stability": {
+            "condition_completed": true,
+            "condition_runtime_s": 115.77319598197937,
+            "error": null,
+            "execution_stability_rate": 1.0,
+            "num_successful_candidate_plans": 5,
+            "restart_penalized_stability_rate": 1.0,
+            "source_path": "./results/paper_result_0711/hard25_stability_ablation/no_pipeline_stability/allen_cahn_2d_small_epsilon_metastable/run_summary.json",
+            "source_sha256": "3d08b6467c75dda8836a7a1a40d4e76e031aa93da9d6073bede06533398a9fed",
+            "status": "success"
+          },
+          "problem_id": "allen_cahn_2d_small_epsilon_metastable"
+        },
+        {
+          "baseline": {
+            "condition_completed": true,
+            "condition_runtime_s": 401.58912205696106,
+            "error": null,
+            "execution_stability_rate": 0.6,
+            "num_successful_candidate_plans": 3,
+            "restart_penalized_stability_rate": 0.6,
+            "source_path": "./results/paper_result_0711/hard25_stability_ablation/baseline/biharmonic_2d_lshape_clamped_manufactured/run_summary.json",
+            "source_sha256": "354e58e1730acd729155fca49a1c8f2bbba7ba9b63a6eb4d1e557884692ec58f",
+            "status": "success"
+          },
+          "no_pipeline_stability": {
+            "condition_completed": true,
+            "condition_runtime_s": 221.95304918289185,
+            "error": null,
+            "execution_stability_rate": 0.8,
+            "num_successful_candidate_plans": 4,
+            "restart_penalized_stability_rate": 0.8,
+            "source_path": "./results/paper_result_0711/hard25_stability_ablation/no_pipeline_stability/biharmonic_2d_lshape_clamped_manufactured/run_summary.json",
+            "source_sha256": "cb562a2d47d2d5028eec0dc90df74392ee7ae0908c050fbe1d2438a1c479863e",
+            "status": "success"
+          },
+          "problem_id": "biharmonic_2d_lshape_clamped_manufactured"
+        },
+        {
+          "baseline": {
+            "condition_completed": false,
+            "condition_runtime_s": 600.0,
+            "error": "problem/condition run exceeded 600 seconds",
+            "execution_stability_rate": 0.0,
+            "num_successful_candidate_plans": 0,
+            "restart_penalized_stability_rate": 0.0,
+            "source_path": "./results/provenance/hard25/stability/buckley_euler_sod.json",
+            "source_sha256": "5b143f76effc879c031a1921331e9c761889af7d316bf687a0713ca04788a102",
+            "status": "failed"
+          },
+          "no_pipeline_stability": {
+            "condition_completed": true,
+            "condition_runtime_s": 510.2882571220398,
+            "error": null,
+            "execution_stability_rate": 0.2,
+            "num_successful_candidate_plans": 1,
+            "restart_penalized_stability_rate": 0.2,
+            "source_path": "./results/provenance/hard25/stability/buckley_euler_sod.json",
+            "source_sha256": "5b143f76effc879c031a1921331e9c761889af7d316bf687a0713ca04788a102",
+            "status": "success"
+          },
+          "problem_id": "buckley_leverett_1d_sharp_front"
+        },
+        {
+          "baseline": {
+            "condition_completed": true,
+            "condition_runtime_s": 130.7175350189209,
+            "error": null,
+            "execution_stability_rate": 0.2,
+            "num_successful_candidate_plans": 1,
+            "restart_penalized_stability_rate": 0.08,
+            "source_path": "./results/paper_result_0711/hard25_stability_ablation/baseline/burgers_1d_riemann_step_shock/run_summary.json",
+            "source_sha256": "857dba582147a768f6fd5868b166b8187e8c512e2836fb4e5afd461ab258ec7b",
+            "status": "success"
+          },
+          "no_pipeline_stability": {
+            "condition_completed": false,
+            "condition_runtime_s": 188.88091683387756,
+            "error": null,
+            "execution_stability_rate": 0.0,
+            "num_successful_candidate_plans": 0,
+            "restart_penalized_stability_rate": 0.0,
+            "source_path": "./results/paper_result_0711/hard25_stability_ablation/no_pipeline_stability/burgers_1d_riemann_step_shock/run_summary.json",
+            "source_sha256": "4a5da867e2c9d3c6ff0212b6ca7fb95e8a67334655e49b1d6bd5b7a8870c869a",
+            "status": "success"
+          },
+          "problem_id": "burgers_1d_riemann_step_shock"
+        },
+        {
+          "baseline": {
+            "condition_completed": true,
+            "condition_runtime_s": 180.7297728061676,
+            "error": null,
+            "execution_stability_rate": 1.0,
+            "num_successful_candidate_plans": 5,
+            "restart_penalized_stability_rate": 0.8800000000000001,
+            "source_path": "./results/paper_result_0711/hard25_stability_ablation/baseline/cahn_hilliard_2d_spinodal_decomposition/run_summary.json",
+            "source_sha256": "baa1cd2a9ef9715ae155eebd354f31533ed098b3b0dac6e5e2d29f06b58bf01b",
+            "status": "success"
+          },
+          "no_pipeline_stability": {
+            "condition_completed": true,
+            "condition_runtime_s": 163.48551607131958,
+            "error": null,
+            "execution_stability_rate": 1.0,
+            "num_successful_candidate_plans": 5,
+            "restart_penalized_stability_rate": 0.8800000000000001,
+            "source_path": "./results/paper_result_0711/hard25_stability_ablation/no_pipeline_stability/cahn_hilliard_2d_spinodal_decomposition/run_summary.json",
+            "source_sha256": "cb081ce1789f387e2db88c2f8327f91d72b17742aed99c49d092f34f2c76e884",
+            "status": "success"
+          },
+          "problem_id": "cahn_hilliard_2d_spinodal_decomposition"
+        },
+        {
+          "baseline": {
+            "condition_completed": true,
+            "condition_runtime_s": 292.50494599342346,
+            "error": null,
+            "execution_stability_rate": 1.0,
+            "num_successful_candidate_plans": 5,
+            "restart_penalized_stability_rate": 0.8800000000000001,
+            "source_path": "./results/paper_result_0711/hard25_stability_ablation/baseline/conservation_law_1d_nonconvex_flux/run_summary.json",
+            "source_sha256": "3cc82b4fb5a975d5dbf8ba9b8115b7a5b0b4fc8bdd8c291236069ec0bfcf4a0b",
+            "status": "success"
+          },
+          "no_pipeline_stability": {
+            "condition_completed": true,
+            "condition_runtime_s": 240.58102011680603,
+            "error": null,
+            "execution_stability_rate": 1.0,
+            "num_successful_candidate_plans": 5,
+            "restart_penalized_stability_rate": 1.0,
+            "source_path": "./results/paper_result_0711/hard25_stability_ablation/no_pipeline_stability/conservation_law_1d_nonconvex_flux/run_summary.json",
+            "source_sha256": "12a1104d1d0d3fc71d7dacc2788f2f077576286e1a6844e9ebe512500e838b2d",
+            "status": "success"
+          },
+          "problem_id": "conservation_law_1d_nonconvex_flux"
+        },
+        {
+          "baseline": {
+            "condition_completed": true,
+            "condition_runtime_s": 66.72800612449646,
+            "error": null,
+            "execution_stability_rate": 1.0,
+            "num_successful_candidate_plans": 4,
+            "restart_penalized_stability_rate": 1.0,
+            "source_path": "./results/paper_result_0711/hard25_stability_ablation/baseline/convection_diffusion_1d_boundary_layer_eps1e3/run_summary.json",
+            "source_sha256": "0efe69d5f2590b136204b2363bd252a30d533fe57b5088b00c30a38933e3e032",
+            "status": "success"
+          },
+          "no_pipeline_stability": {
+            "condition_completed": true,
+            "condition_runtime_s": 105.43007898330688,
+            "error": null,
+            "execution_stability_rate": 1.0,
+            "num_successful_candidate_plans": 5,
+            "restart_penalized_stability_rate": 1.0,
+            "source_path": "./results/paper_result_0711/hard25_stability_ablation/no_pipeline_stability/convection_diffusion_1d_boundary_layer_eps1e3/run_summary.json",
+            "source_sha256": "d6fd9beae1881e6a848109cc48103e789c28bf6d00ec87d165af39c042d361ac",
+            "status": "success"
+          },
+          "problem_id": "convection_diffusion_1d_boundary_layer_eps1e3"
+        },
+        {
+          "baseline": {
+            "condition_completed": true,
+            "condition_runtime_s": 223.98681807518005,
+            "error": null,
+            "execution_stability_rate": 1.0,
+            "num_successful_candidate_plans": 4,
+            "restart_penalized_stability_rate": 1.0,
+            "source_path": "./results/paper_result_0711/hard25_stability_ablation/baseline/eikonal_2d_point_source_obstacle/run_summary.json",
+            "source_sha256": "55291e1c6ad3e4d9bd7e40d0dcfdcdcb69ab42f3151e3aa6c4b17b7f5b0f7407",
+            "status": "success"
+          },
+          "no_pipeline_stability": {
+            "condition_completed": true,
+            "condition_runtime_s": 246.44059109687805,
+            "error": null,
+            "execution_stability_rate": 0.8,
+            "num_successful_candidate_plans": 4,
+            "restart_penalized_stability_rate": 0.8,
+            "source_path": "./results/paper_result_0711/hard25_stability_ablation/no_pipeline_stability/eikonal_2d_point_source_obstacle/run_summary.json",
+            "source_sha256": "99d1e759a815b0a71acd33672c6133c60e31a6c6f753265ba2e32c1037a6607d",
+            "status": "success"
+          },
+          "problem_id": "eikonal_2d_point_source_obstacle"
+        },
+        {
+          "baseline": {
+            "condition_completed": true,
+            "condition_runtime_s": 374.34632658958435,
+            "error": null,
+            "execution_stability_rate": 0.8,
+            "num_successful_candidate_plans": 4,
+            "restart_penalized_stability_rate": 0.8,
+            "source_path": "./results/paper_result_0711/hard25_stability_ablation/baseline/euler_1d_leblanc_extreme_shock_tube/run_summary.json",
+            "source_sha256": "09eec547226c445d7d1515d7e92a6bb92d97a56825ea4dbaf0245241984a2174",
+            "status": "success"
+          },
+          "no_pipeline_stability": {
+            "condition_completed": true,
+            "condition_runtime_s": 359.5770139694214,
+            "error": null,
+            "execution_stability_rate": 0.6,
+            "num_successful_candidate_plans": 3,
+            "restart_penalized_stability_rate": 0.6,
+            "source_path": "./results/paper_result_0711/hard25_stability_ablation/no_pipeline_stability/euler_1d_leblanc_extreme_shock_tube/run_summary.json",
+            "source_sha256": "618aba271d7aa838643e5fd98dab694ad2eb214c4dac470e89fcb2670da268cd",
+            "status": "success"
+          },
+          "problem_id": "euler_1d_leblanc_extreme_shock_tube"
+        },
+        {
+          "baseline": {
+            "condition_completed": true,
+            "condition_runtime_s": 289.7369108200073,
+            "error": null,
+            "execution_stability_rate": 0.8,
+            "num_successful_candidate_plans": 4,
+            "restart_penalized_stability_rate": 0.8,
+            "source_path": "./results/paper_result_0711/hard25_stability_ablation/baseline/euler_1d_shu_osher/run_summary.json",
+            "source_sha256": "67eb16ebded64128e5787120305031b7a7e016d24ea729bcfccdde67ba7d36c9",
+            "status": "success"
+          },
+          "no_pipeline_stability": {
+            "condition_completed": true,
+            "condition_runtime_s": 370.6123728752136,
+            "error": null,
+            "execution_stability_rate": 1.0,
+            "num_successful_candidate_plans": 5,
+            "restart_penalized_stability_rate": 1.0,
+            "source_path": "./results/paper_result_0711/hard25_stability_ablation/no_pipeline_stability/euler_1d_shu_osher/run_summary.json",
+            "source_sha256": "ad38928507a0e4e36f763dde96bc8a0ba2e81dee5ba4c8c2c6d9680aba0b40dd",
+            "status": "success"
+          },
+          "problem_id": "euler_1d_shu_osher"
+        },
+        {
+          "baseline": {
+            "condition_completed": true,
+            "condition_runtime_s": 468.33286809921265,
+            "error": null,
+            "execution_stability_rate": 0.4,
+            "num_successful_candidate_plans": 2,
+            "restart_penalized_stability_rate": 0.4,
+            "source_path": "./results/provenance/hard25/stability/buckley_euler_sod.json",
+            "source_sha256": "5b143f76effc879c031a1921331e9c761889af7d316bf687a0713ca04788a102",
+            "status": "success"
+          },
+          "no_pipeline_stability": {
+            "condition_completed": false,
+            "condition_runtime_s": 600.0,
+            "error": "problem/condition run exceeded 600 seconds",
+            "execution_stability_rate": 0.0,
+            "num_successful_candidate_plans": 0,
+            "restart_penalized_stability_rate": 0.0,
+            "source_path": "./results/provenance/hard25/stability/buckley_euler_sod.json",
+            "source_sha256": "5b143f76effc879c031a1921331e9c761889af7d316bf687a0713ca04788a102",
+            "status": "failed"
+          },
+          "problem_id": "euler_1d_sod_shock_tube"
+        },
+        {
+          "baseline": {
+            "condition_completed": true,
+            "condition_runtime_s": 581.8093681335449,
+            "error": null,
+            "execution_stability_rate": 0.2,
+            "num_successful_candidate_plans": 1,
+            "restart_penalized_stability_rate": 0.2,
+            "source_path": "./results/paper_result_0711/hard25_stability_ablation/baseline/euler_2d_double_mach_reflection/run_summary.json",
+            "source_sha256": "00c7c3cab40b9d257527d977d5a31e5e3c632305244da73b007c0911863dc4e0",
+            "status": "success"
+          },
+          "no_pipeline_stability": {
+            "condition_completed": true,
+            "condition_runtime_s": 559.8672749996185,
+            "error": null,
+            "execution_stability_rate": 0.2,
+            "num_successful_candidate_plans": 1,
+            "restart_penalized_stability_rate": 0.2,
+            "source_path": "./results/paper_result_0711/hard25_stability_ablation/no_pipeline_stability/euler_2d_double_mach_reflection/run_summary.json",
+            "source_sha256": "9b8793270f08e94e9d631b9927c1078bd9034726060ed76e6c54e4d2d4d6ad16",
+            "status": "success"
+          },
+          "problem_id": "euler_2d_double_mach_reflection"
+        },
+        {
+          "baseline": {
+            "condition_completed": false,
+            "condition_runtime_s": 600.0,
+            "error": "problem/condition run exceeded 600 seconds",
+            "execution_stability_rate": 0.0,
+            "num_successful_candidate_plans": 0,
+            "restart_penalized_stability_rate": 0.0,
+            "source_path": "./results/provenance/hard25/stability/fisher_kpp.json",
+            "source_sha256": "29aee29f7b4b365e7446bbc3e79c1ea5ca7b67cc6d9e72ae82886695ebd9a9a6",
+            "status": "failed"
+          },
+          "no_pipeline_stability": {
+            "condition_completed": true,
+            "condition_runtime_s": 128.03549790382385,
+            "error": null,
+            "execution_stability_rate": 1.0,
+            "num_successful_candidate_plans": 5,
+            "restart_penalized_stability_rate": 1.0,
+            "source_path": "./results/provenance/hard25/stability/fisher_kpp.json",
+            "source_sha256": "29aee29f7b4b365e7446bbc3e79c1ea5ca7b67cc6d9e72ae82886695ebd9a9a6",
+            "status": "success"
+          },
+          "problem_id": "fisher_kpp_1d_stiff_front"
+        },
+        {
+          "baseline": {
+            "condition_completed": true,
+            "condition_runtime_s": 89.50060725212097,
+            "error": null,
+            "execution_stability_rate": 1.0,
+            "num_successful_candidate_plans": 4,
+            "restart_penalized_stability_rate": 1.0,
+            "source_path": "./results/paper_result_0711/hard25_stability_ablation/baseline/gray_scott_2d_spot_splitting/run_summary.json",
+            "source_sha256": "64f38846cb1cb6e2d0abf264864ccc711213ea798244f8bf06828469ae8cd1fa",
+            "status": "success"
+          },
+          "no_pipeline_stability": {
+            "condition_completed": true,
+            "condition_runtime_s": 349.8612139225006,
+            "error": null,
+            "execution_stability_rate": 0.6,
+            "num_successful_candidate_plans": 3,
+            "restart_penalized_stability_rate": 0.6,
+            "source_path": "./results/paper_result_0711/hard25_stability_ablation/no_pipeline_stability/gray_scott_2d_spot_splitting/run_summary.json",
+            "source_sha256": "1f1245c68ec9b24749c2bb5629aa058fd199af966c3f925e18de39fe93248002",
+            "status": "success"
+          },
+          "problem_id": "gray_scott_2d_spot_splitting"
+        },
+        {
+          "baseline": {
+            "condition_completed": true,
+            "condition_runtime_s": 192.2740502357483,
+            "error": null,
+            "execution_stability_rate": 1.0,
+            "num_successful_candidate_plans": 5,
+            "restart_penalized_stability_rate": 0.8800000000000001,
+            "source_path": "./results/provenance/hard25/stability/helmholtz_stefan.json",
+            "source_sha256": "3f84f73757ec82a5f400156e1193674e82e7e96dd2d3d2cda75dba7be5b5da29",
+            "status": "success"
+          },
+          "no_pipeline_stability": {
+            "condition_completed": true,
+            "condition_runtime_s": 404.5358681678772,
+            "error": null,
+            "execution_stability_rate": 0.6,
+            "num_successful_candidate_plans": 3,
+            "restart_penalized_stability_rate": 0.5599999999999999,
+            "source_path": "./results/provenance/hard25/stability/helmholtz_stefan.json",
+            "source_sha256": "3f84f73757ec82a5f400156e1193674e82e7e96dd2d3d2cda75dba7be5b5da29",
+            "status": "success"
+          },
+          "problem_id": "helmholtz_2d_annulus_high_frequency"
+        },
+        {
+          "baseline": {
+            "condition_completed": true,
+            "condition_runtime_s": 432.6060907840729,
+            "error": null,
+            "execution_stability_rate": 0.4,
+            "num_successful_candidate_plans": 2,
+            "restart_penalized_stability_rate": 0.4,
+            "source_path": "./results/paper_result_0711/hard25_stability_ablation/baseline/kuramoto_sivashinsky_1d_longtime/run_summary.json",
+            "source_sha256": "3bf17e0b508caf4d8dec2c3bf105f5968cb95293b50cb07b6a0a170df686319f",
+            "status": "success"
+          },
+          "no_pipeline_stability": {
+            "condition_completed": true,
+            "condition_runtime_s": 450.9012463092804,
+            "error": null,
+            "execution_stability_rate": 0.4,
+            "num_successful_candidate_plans": 2,
+            "restart_penalized_stability_rate": 0.4,
+            "source_path": "./results/paper_result_0711/hard25_stability_ablation/no_pipeline_stability/kuramoto_sivashinsky_1d_longtime/run_summary.json",
+            "source_sha256": "6e4116f314720e2e9e0af8008c930bda861fafddb7ed2846d6c647e34b236555",
+            "status": "success"
+          },
+          "problem_id": "kuramoto_sivashinsky_1d_longtime"
+        },
+        {
+          "baseline": {
+            "condition_completed": true,
+            "condition_runtime_s": 181.20339798927307,
+            "error": null,
+            "execution_stability_rate": 1.0,
+            "num_successful_candidate_plans": 5,
+            "restart_penalized_stability_rate": 1.0,
+            "source_path": "./results/paper_result_0711/hard25_stability_ablation/baseline/laplace_2d_lshape_reentrant_singularity/run_summary.json",
+            "source_sha256": "b577e2ff2c9f5e01f4b7c0e49e8ab33c73be1ba3b5f54c8a47d968d74870136c",
+            "status": "success"
+          },
+          "no_pipeline_stability": {
+            "condition_completed": true,
+            "condition_runtime_s": 431.0135281085968,
+            "error": null,
+            "execution_stability_rate": 0.4,
+            "num_successful_candidate_plans": 2,
+            "restart_penalized_stability_rate": 0.4,
+            "source_path": "./results/paper_result_0711/hard25_stability_ablation/no_pipeline_stability/laplace_2d_lshape_reentrant_singularity/run_summary.json",
+            "source_sha256": "d3c17f2deb6acbb84d52c638387955dcd7d5be143eabb4c8adebdaeb06204189",
+            "status": "success"
+          },
+          "problem_id": "laplace_2d_lshape_reentrant_singularity"
+        },
+        {
+          "baseline": {
+            "condition_completed": true,
+            "condition_runtime_s": 559.99755692482,
+            "error": null,
+            "execution_stability_rate": 0.2,
+            "num_successful_candidate_plans": 1,
+            "restart_penalized_stability_rate": 0.2,
+            "source_path": "./results/paper_result_0711/hard25_stability_ablation/baseline/mhd_1d_brio_wu_shock_tube/run_summary.json",
+            "source_sha256": "b3282cce6455300e3a0f405c996624e73f506a8b5604cc57bb41684d8a5e49b6",
+            "status": "success"
+          },
+          "no_pipeline_stability": {
+            "condition_completed": false,
+            "condition_runtime_s": 608.5931310653687,
+            "error": null,
+            "execution_stability_rate": 0.0,
+            "num_successful_candidate_plans": 0,
+            "restart_penalized_stability_rate": 0.0,
+            "source_path": "./results/paper_result_0711/hard25_stability_ablation/no_pipeline_stability/mhd_1d_brio_wu_shock_tube/run_summary.json",
+            "source_sha256": "f0cb248e86ecc21741fa573aabe3b20e64b77546f2caa7b3c1abfc0b94289154",
+            "status": "success"
+          },
+          "problem_id": "mhd_1d_brio_wu_shock_tube"
+        },
+        {
+          "baseline": {
+            "condition_completed": true,
+            "condition_runtime_s": 577.1406862735748,
+            "error": null,
+            "execution_stability_rate": 0.2,
+            "num_successful_candidate_plans": 1,
+            "restart_penalized_stability_rate": 0.2,
+            "source_path": "./results/paper_result_0711/hard25_stability_ablation/baseline/mhd_2d_orszag_tang_vortex/run_summary.json",
+            "source_sha256": "b5466ae98f245d3c5d2f7a77ef6d9121c67e4f012d21a981819461db73ce6fcd",
+            "status": "success"
+          },
+          "no_pipeline_stability": {
+            "condition_completed": false,
+            "condition_runtime_s": 607.5410120487213,
+            "error": null,
+            "execution_stability_rate": 0.0,
+            "num_successful_candidate_plans": 0,
+            "restart_penalized_stability_rate": 0.0,
+            "source_path": "./results/paper_result_0711/hard25_stability_ablation/no_pipeline_stability/mhd_2d_orszag_tang_vortex/run_summary.json",
+            "source_sha256": "2734dd0d87595b7aac848747cbc86aea6d2b6dce678defcd474d89e1136ca1aa",
+            "status": "success"
+          },
+          "problem_id": "mhd_2d_orszag_tang_vortex"
+        },
+        {
+          "baseline": {
+            "condition_completed": true,
+            "condition_runtime_s": 284.4185540676117,
+            "error": null,
+            "execution_stability_rate": 0.8,
+            "num_successful_candidate_plans": 4,
+            "restart_penalized_stability_rate": 0.8,
+            "source_path": "./results/paper_result_0711/hard25_stability_ablation/baseline/poisson_2d_slit_domain_crack_tip/run_summary.json",
+            "source_sha256": "33aaac8530a2dc5faf7dc9c6c524d6cf5c66fa965a850b5c618ebaa97e7668ee",
+            "status": "success"
+          },
+          "no_pipeline_stability": {
+            "condition_completed": true,
+            "condition_runtime_s": 517.2465426921844,
+            "error": null,
+            "execution_stability_rate": 0.2,
+            "num_successful_candidate_plans": 1,
+            "restart_penalized_stability_rate": 0.2,
+            "source_path": "./results/paper_result_0711/hard25_stability_ablation/no_pipeline_stability/poisson_2d_slit_domain_crack_tip/run_summary.json",
+            "source_sha256": "b5dd505e2555c19d135ec6f91dee68114023e6d29cc98a4a23f8a5ab0c189369",
+            "status": "success"
+          },
+          "problem_id": "poisson_2d_slit_domain_crack_tip"
+        },
+        {
+          "baseline": {
+            "condition_completed": true,
+            "condition_runtime_s": 188.60640788078308,
+            "error": null,
+            "execution_stability_rate": 0.8,
+            "num_successful_candidate_plans": 4,
+            "restart_penalized_stability_rate": 0.8,
+            "source_path": "./results/paper_result_0711/hard25_stability_ablation/baseline/poisson_2d_unit_disk_smooth_manufactured/run_summary.json",
+            "source_sha256": "2267142a4de3d807fb53822b3dda8b9b4f2593c96e8adc628e99c2ab17a4f53a",
+            "status": "success"
+          },
+          "no_pipeline_stability": {
+            "condition_completed": true,
+            "condition_runtime_s": 457.15980195999146,
+            "error": null,
+            "execution_stability_rate": 0.4,
+            "num_successful_candidate_plans": 2,
+            "restart_penalized_stability_rate": 0.4,
+            "source_path": "./results/paper_result_0711/hard25_stability_ablation/no_pipeline_stability/poisson_2d_unit_disk_smooth_manufactured/run_summary.json",
+            "source_sha256": "d1957ee8b4b2b7b1ca183db266c9ac56ee6f601cd0342c0b0a069a1881ee1720",
+            "status": "success"
+          },
+          "problem_id": "poisson_2d_unit_disk_smooth_manufactured"
+        },
+        {
+          "baseline": {
+            "condition_completed": false,
+            "condition_runtime_s": 600.0,
+            "error": "problem/condition run exceeded 600 seconds",
+            "execution_stability_rate": 0.0,
+            "num_successful_candidate_plans": 0,
+            "restart_penalized_stability_rate": 0.0,
+            "source_path": "./results/provenance/hard25/stability/porous_medium.json",
+            "source_sha256": "856d92e9fce598e83fd96a596bbc73b78984f3e597a12522df36ad27245efcae",
+            "status": "failed"
+          },
+          "no_pipeline_stability": {
+            "condition_completed": true,
+            "condition_runtime_s": 300.71204924583435,
+            "error": null,
+            "execution_stability_rate": 0.6,
+            "num_successful_candidate_plans": 3,
+            "restart_penalized_stability_rate": 0.6,
+            "source_path": "./results/provenance/hard25/stability/porous_medium.json",
+            "source_sha256": "856d92e9fce598e83fd96a596bbc73b78984f3e597a12522df36ad27245efcae",
+            "status": "success"
+          },
+          "problem_id": "porous_medium_1d_barenblatt_m2"
+        },
+        {
+          "baseline": {
+            "condition_completed": true,
+            "condition_runtime_s": 212.3261649608612,
+            "error": null,
+            "execution_stability_rate": 1.0,
+            "num_successful_candidate_plans": 5,
+            "restart_penalized_stability_rate": 1.0,
+            "source_path": "./results/provenance/hard25/stability/helmholtz_stefan.json",
+            "source_sha256": "3f84f73757ec82a5f400156e1193674e82e7e96dd2d3d2cda75dba7be5b5da29",
+            "status": "success"
+          },
+          "no_pipeline_stability": {
+            "condition_completed": true,
+            "condition_runtime_s": 217.2510232925415,
+            "error": null,
+            "execution_stability_rate": 1.0,
+            "num_successful_candidate_plans": 5,
+            "restart_penalized_stability_rate": 0.96,
+            "source_path": "./results/provenance/hard25/stability/helmholtz_stefan.json",
+            "source_sha256": "3f84f73757ec82a5f400156e1193674e82e7e96dd2d3d2cda75dba7be5b5da29",
+            "status": "success"
+          },
+          "problem_id": "stefan_1d_one_phase_similarity"
+        }
+      ],
+      "total_problems": 25
+    }
+  },
+  "metric_policy": {
+    "lower_is_better": true,
+    "quality_threshold": 0.01,
+    "residual_formula": "||sum_j T_j(u_h) - f||_L2 / (sum_j ||T_j(u_h)||_L2 + ||f||_L2 + 1e-12)"
+  },
+  "original24_coarse_to_fine": {
+    "coarse_rejections": {
+      "evaluated": 114,
+      "rejected": 8
+    },
+    "coarse_runtime_total_s": 1078.126262664795,
+    "completed_pairs": 23,
+    "direct_runtime_total_s": 1766.780673980713,
+    "faster_tie_slower": {
+      "faster": 15,
+      "slower": 8,
+      "tie": 0
+    },
+    "intention_to_treat_completion": {
+      "coarse_to_dense": 24,
+      "direct_dense": 23
+    },
+    "mean_runtime_delta_s": 29.941496144170348,
+    "median_runtime_delta_s": 14.681463479995728,
+    "quality_pass": {
+      "coarse_to_dense": 19,
+      "direct_dense": 19
+    },
+    "runtime_reduction_percent": 38.97792303581852,
+    "total_problems": 24
+  },
+  "original24_main": {
+    "quality_pass": 22,
+    "rows": [
+      {
+        "display_name": "Advection 2D",
+        "metric": 7.664714992981766e-08,
+        "metric_eligible": true,
+        "metric_name": "relative_l2",
+        "problem_id": "advection_2d_periodic_sin",
+        "quality_pass": true,
+        "runtime_s": 91.0955901145935,
+        "selected_plan_id": "plan_05_fv_weno5_explicit_ssprk"
+      },
+      {
+        "display_name": "Allen--Cahn 1D",
+        "metric": 0.0008079324177195987,
+        "metric_eligible": true,
+        "metric_name": "relative_l2",
+        "problem_id": "allen_cahn_1d_stationary_tanh",
+        "quality_pass": true,
+        "runtime_s": 20.637766122817993,
+        "selected_plan_id": "plan_fd_backward_diffusion_explicit_reaction"
+      },
+      {
+        "display_name": "Biharmonic 2D",
+        "metric": 0.813319883548367,
+        "metric_eligible": true,
+        "metric_name": "relative_l2",
+        "problem_id": "biharmonic_2d_dirichlet_sin_sin",
+        "quality_pass": false,
+        "runtime_s": 47.38868284225464,
+        "selected_plan_id": "plan_02_fem_nonconforming_morley"
+      },
+      {
+        "display_name": "Viscous Burgers 1D",
+        "metric": 5.027982683483108e-15,
+        "metric_eligible": true,
+        "metric_name": "term_balanced_relative_residual",
+        "problem_id": "burgers_1d_viscous_periodic",
+        "quality_pass": true,
+        "runtime_s": 17.843252897262573,
+        "selected_plan_id": "plan_07_fd_implicit_euler_200",
+        "selection_changed": false
+      },
+      {
+        "display_name": "Inviscid Burgers 1D",
+        "metric": 5.947463145369168e-11,
+        "metric_eligible": true,
+        "metric_name": "frozen_relative_residual",
+        "problem_id": "burgers_inviscid_1d_periodic_implicit",
+        "quality_pass": true,
+        "runtime_s": 21.277689933776855,
+        "selected_plan_id": "plan_06_spectral_fourier_imex"
+      },
+      {
+        "display_name": "Cahn--Hilliard 1D",
+        "metric": 1.8538884715152515e-12,
+        "metric_eligible": true,
+        "metric_name": "term_balanced_relative_residual",
+        "problem_id": "cahn_hilliard_1d_periodic",
+        "quality_pass": true,
+        "runtime_s": 12.168319940567017,
+        "selected_plan_id": "plan_fd_implicit_euler_200",
+        "selection_changed": false
+      },
+      {
+        "display_name": "Convection--diffusion 2D",
+        "metric": 0.00575144163043957,
+        "metric_eligible": true,
+        "metric_name": "relative_l2",
+        "problem_id": "convection_diffusion_2d_periodic_mode",
+        "quality_pass": true,
+        "runtime_s": 101.3929352760315,
+        "selected_plan_id": "plan_fd_crank_nicolson"
+      },
+      {
+        "display_name": "Linear acoustics 1D",
+        "metric": 0.0001954598680477297,
+        "metric_eligible": true,
+        "metric_name": "relative_l2",
+        "problem_id": "euler_1d_linear_acoustics",
+        "quality_pass": true,
+        "runtime_s": 73.07312989234924,
+        "selected_plan_id": "plan_fd_lax_wendroff_256"
+      },
+      {
+        "display_name": "Fokker--Planck 2D",
+        "metric": 0.005755447041080279,
+        "metric_eligible": true,
+        "metric_name": "relative_l2",
+        "problem_id": "fokker_planck_2d_ou_gaussian",
+        "quality_pass": true,
+        "runtime_s": 15.908401727676392,
+        "selected_plan_id": "plan_fd_explicit_rk4_80x80"
+      },
+      {
+        "display_name": "Gray--Scott 2D",
+        "metric": 0.0004048021506569752,
+        "metric_eligible": true,
+        "metric_name": "term_balanced_relative_residual",
+        "problem_id": "gray_scott_2d_periodic",
+        "quality_pass": true,
+        "runtime_s": 64.72647309303284,
+        "selected_plan_id": "plan_fem_crank_nicolson_50x50",
+        "selection_changed": true
+      },
+      {
+        "display_name": "Heat 1D",
+        "metric": 1.1448257716675392e-05,
+        "metric_eligible": true,
+        "metric_name": "relative_l2",
+        "problem_id": "heat_1d_neumann_cosine",
+        "quality_pass": true,
+        "runtime_s": 21.002901077270508,
+        "selected_plan_id": "plan_fem_quadratic_highres"
+      },
+      {
+        "display_name": "Heat 2D",
+        "metric": 1.616357684014404e-05,
+        "metric_eligible": true,
+        "metric_name": "relative_l2",
+        "problem_id": "heat_2d_dirichlet_sin_sin",
+        "quality_pass": true,
+        "runtime_s": 34.847519874572754,
+        "selected_plan_id": "plan_fd_adi_highres"
+      },
+      {
+        "display_name": "Helmholtz 2D",
+        "metric": 3.702465779745434e-05,
+        "metric_eligible": true,
+        "metric_name": "relative_l2",
+        "problem_id": "helmholtz_2d_dirichlet_sin_sin",
+        "quality_pass": true,
+        "runtime_s": 25.901670932769775,
+        "selected_plan_id": "plan_fem_linear_triangles_100x100"
+      },
+      {
+        "display_name": "Helmholtz 5D",
+        "metric": 0.0030573302086060153,
+        "metric_eligible": true,
+        "metric_name": "relative_l2",
+        "problem_id": "helmholtz_5d_dirichlet_prod_sin",
+        "quality_pass": true,
+        "runtime_s": 27.90761113166809,
+        "selected_plan_id": "plan_fd_loworder_5d"
+      },
+      {
+        "display_name": "KdV 1D",
+        "metric": 2.7722717298022797e-05,
+        "metric_eligible": true,
+        "metric_name": "relative_l2",
+        "problem_id": "kdv_1d_soliton",
+        "quality_pass": true,
+        "runtime_s": 14.149530172348022,
+        "selected_plan_id": "plan_fd_rk4_medium"
+      },
+      {
+        "display_name": "Laplace 2D",
+        "metric": 2.427637047397979e-05,
+        "metric_eligible": true,
+        "metric_name": "relative_l2",
+        "problem_id": "laplace_2d_dirichlet_harmonic",
+        "quality_pass": true,
+        "runtime_s": 27.837996006011963,
+        "selected_plan_id": "plan_fd_highorder_100x100"
+      },
+      {
+        "display_name": "Maxwell 3D",
+        "metric": 8.333323279968672e-11,
+        "metric_eligible": true,
+        "metric_name": "relative_l2",
+        "problem_id": "maxwell_3d_plane_wave_periodic",
+        "quality_pass": true,
+        "runtime_s": 65.25245118141174,
+        "selected_plan_id": "plan_01_fd_rk4_spectral_spatial"
+      },
+      {
+        "display_name": "Navier--Stokes 2D",
+        "metric": 9.999338620192282e-07,
+        "metric_eligible": true,
+        "metric_name": "relative_l2",
+        "problem_id": "navier_stokes_2d_taylor_green",
+        "quality_pass": true,
+        "runtime_s": 79.29109978675842,
+        "selected_plan_id": "plan_spectral_fourier_256"
+      },
+      {
+        "display_name": "Poisson 2D",
+        "metric": 2.328528911017935e-15,
+        "metric_eligible": true,
+        "metric_name": "relative_l2",
+        "problem_id": "poisson_2d_dirichlet_sin_sin",
+        "quality_pass": true,
+        "runtime_s": 17.476200103759766,
+        "selected_plan_id": "spectral_chebyshev_32x32"
+      },
+      {
+        "display_name": "Reaction--diffusion 2D",
+        "metric": 0.06534110176913469,
+        "metric_eligible": true,
+        "metric_name": "relative_l2",
+        "problem_id": "reaction_diffusion_2d_linear_dirichlet",
+        "quality_pass": false,
+        "runtime_s": 43.57420897483826,
+        "selected_plan_id": "plan_fd_crank_nicolson_mediumres"
+      },
+      {
+        "display_name": "Schr\\\"odinger 1D",
+        "metric": 2.012175286529683e-14,
+        "metric_eligible": true,
+        "metric_name": "relative_l2",
+        "problem_id": "schrodinger_1d_free_periodic_mode",
+        "quality_pass": true,
+        "runtime_s": 20.773380994796753,
+        "selected_plan_id": "plan_07_fourier_pseudospectral_split_step_fourier"
+      },
+      {
+        "display_name": "Shallow water 1D",
+        "metric": 2.2803064951404706e-11,
+        "metric_eligible": true,
+        "metric_name": "relative_l2",
+        "problem_id": "shallow_water_1d_linearized",
+        "quality_pass": true,
+        "runtime_s": 17.747984170913696,
+        "selected_plan_id": "plan_spectral_rk4_64"
+      },
+      {
+        "display_name": "Vorticity 2D",
+        "metric": 0.0002563975275814842,
+        "metric_eligible": true,
+        "metric_name": "relative_l2",
+        "problem_id": "vorticity_2d_diffusion_mode",
+        "quality_pass": true,
+        "runtime_s": 15.862667083740234,
+        "selected_plan_id": "plan_fd_semiimplicit_100x100"
+      },
+      {
+        "display_name": "Wave 1D",
+        "metric": 3.7737207364187775e-14,
+        "metric_eligible": true,
+        "metric_name": "relative_l2",
+        "problem_id": "wave_1d_dirichlet_sine",
+        "quality_pass": true,
+        "runtime_s": 22.462464094161987,
+        "selected_plan_id": "plan_spectral_chebyshev_runge_kutta"
+      }
+    ],
+    "total": 24
+  },
+  "original24_stability": {
+    "both_condition_completed_sensitivity": {
+      "metrics": {
+        "execution_stability_rate": {
+          "baseline": 0.9826086956521739,
+          "delta": 0.02608695652173909,
+          "losses": 1,
+          "no_pipeline_stability": 0.9565217391304348,
+          "ties": 20,
+          "wins": 2
+        },
+        "num_successful_candidate_plans": {
+          "baseline": 4.913043478260869,
+          "delta": 0.13043478260869534,
+          "losses": 1,
+          "no_pipeline_stability": 4.782608695652174,
+          "ties": 20,
+          "wins": 2
+        },
+        "restart_penalized_stability_rate": {
+          "baseline": 0.9478260869565217,
+          "delta": 0.029565217391304355,
+          "losses": 6,
+          "no_pipeline_stability": 0.9182608695652174,
+          "ties": 10,
+          "wins": 7
+        }
+      },
+      "problems": 23,
+      "total": 24
+    },
+    "completed_condition_runtime": {
+      "baseline": {
+        "count": 23,
+        "mean_s": 167.9734050190967,
+        "median_s": 119.08197689056396
+      },
+      "no_pipeline_stability": {
+        "count": 23,
+        "mean_s": 165.5951179317806,
+        "median_s": 156.31635212898254
+      }
+    },
+    "primary_intention_to_treat": {
+      "metrics": {
+        "execution_stability_rate": {
+          "baseline": 0.9416666666666667,
+          "delta": 0.025000000000000022,
+          "losses": 1,
+          "no_pipeline_stability": 0.9166666666666666,
+          "ties": 21,
+          "wins": 2
+        },
+        "num_successful_candidate_plans": {
+          "baseline": 4.708333333333333,
+          "delta": 0.125,
+          "losses": 1,
+          "no_pipeline_stability": 4.583333333333333,
+          "ties": 21,
+          "wins": 2
+        },
+        "restart_penalized_stability_rate": {
+          "baseline": 0.9083333333333333,
+          "delta": 0.02833333333333332,
+          "losses": 6,
+          "no_pipeline_stability": 0.88,
+          "ties": 11,
+          "wins": 7
+        }
+      },
+      "problem_level_completion": {
+        "baseline": 23,
+        "no_pipeline_stability": 23
+      },
+      "problems": 24
+    }
+  },
+  "scope": "Final experiment summary tables"
+}

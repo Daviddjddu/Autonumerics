@@ -1,0 +1,47 @@
+[
+  {
+    "plan_id": "plan_01_fv_upwind_lowres",
+    "score": 100,
+    "rationale": "Accepted by pre-execution evaluation with perfect scores; upwind FV is robust and stable for advection, though low resolution may limit accuracy for fine features."
+  },
+  {
+    "plan_id": "plan_02_fv_godunov_tvd_mediumres",
+    "score": 100,
+    "rationale": "Accepted with perfect scores; Godunov/TVD with medium resolution and SSPRK(3,3) is highly suitable for advection, balancing accuracy, stability, and efficiency."
+  },
+  {
+    "plan_id": "plan_03_spectral_fourier_highres",
+    "score": 90,
+    "rationale": "Accepted with modification; spectral Fourier is highly accurate for smooth periodic problems but lacks upwinding/conservation for transport, risking nonphysical oscillations."
+  },
+  {
+    "plan_id": "plan_04_fem_linear_lowres",
+    "score": 85,
+    "rationale": "Accepted with modification; low-res linear FEM is stable but not optimal for advection (lacks upwinding/TVD), and resolution may be insufficient for sharp features."
+  },
+  {
+    "plan_id": "plan_05_fv_weno_highres",
+    "score": 100,
+    "rationale": "Accepted with perfect scores; high-res WENO is state-of-the-art for advection, providing high accuracy, non-oscillatory solutions, and robustness."
+  },
+  {
+    "plan_id": "plan_06_fv_upwind_highres",
+    "score": 100,
+    "rationale": "Accepted with perfect scores; high-res upwind FV is robust and stable for advection, though less accurate than WENO or TVD at the same resolution."
+  },
+  {
+    "plan_id": "plan_07_fv_godunov_tvd_lowres",
+    "score": 100,
+    "rationale": "Accepted with perfect scores; Godunov/TVD is robust for advection, though low resolution may limit fine-scale accuracy."
+  },
+  {
+    "plan_id": "plan_09_fem_linear_mediumres",
+    "score": 100,
+    "rationale": "Accepted with perfect scores; medium-res FEM with Crank-Nicolson is stable and accurate for smooth advection, though not as conservative as FV methods."
+  },
+  {
+    "plan_id": "plan_10_fv_imex_mediumres",
+    "score": 100,
+    "rationale": "Accepted with perfect scores; IMEX is robust and future-proof, though for pure advection explicit FV is sufficient; no penalty since cost and stability are good."
+  }
+]

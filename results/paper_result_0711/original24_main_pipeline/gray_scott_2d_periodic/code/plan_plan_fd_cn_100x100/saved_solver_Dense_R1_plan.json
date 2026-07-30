@@ -1,0 +1,44 @@
+{
+  "plan_id": "plan_fd_cn_100x100",
+  "description": "Finite difference spatial discretization with 100x100 grid and Crank-Nicolson implicit time stepping for stability and second-order accuracy.",
+  "literature_reference": "Strikwerda (2004), Crank-Nicolson time discretization.",
+  "spatial_discretization": {
+    "scheme": "finite_difference",
+    "Nx": 100,
+    "Ny": 100,
+    "Nz": null,
+    "order": 2,
+    "extra_parameters": {
+      "grid_spacing": 0.01,
+      "boundary_conditions": "periodic"
+    }
+  },
+  "time_stepping": {
+    "method": "crank_nicolson",
+    "dt": 0.01,
+    "Nt": 100,
+    "t_final": 1.0,
+    "explicit_or_implicit": "implicit",
+    "order": 2,
+    "extra_parameters": {
+      "output_dt": 0.01,
+      "nonlinear_solver": "Newton-Raphson"
+    }
+  },
+  "_plan_evaluation": {
+    "plan_id": "plan_fd_cn_100x100",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  "_llm_score": 100,
+  "_llm_score_rationale": "Crank-Nicolson with finite differences is highly stable and accurate for diffusion-dominated systems with periodic BCs. The grid and time step are well-matched, and the plan is fully accepted by the pre-execution evaluation."
+}

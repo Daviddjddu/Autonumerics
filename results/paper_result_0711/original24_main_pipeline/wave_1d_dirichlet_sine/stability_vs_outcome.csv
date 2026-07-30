@@ -1,0 +1,6 @@
+plan_id,status,evaluator_verdict,evaluator_total_score,evaluator_stability_score,evaluator_geometry_score,evaluator_resolution_score,evaluator_cost_score,stability_score,stability_label,runtime_s,l2_error,residual_l2,relative_residual,num_attempts,restarts_used,error
+plan_fd_2ndorder_leapfrog,success,accept,100.0,100,100,100,100,100.0,low_risk,15.543163299560547,1.3964888467852637e-07,,,2,1,
+plan_fd_4thorder_runge_kutta,success,accept,100.0,100,100,100,100,100.0,low_risk,24.378419160842896,1.1056443618537669e-11,,,2,0,
+plan_fem_linear_crank_nicolson,success,accept,100.0,100,100,100,100,100.0,low_risk,21.378752946853638,6168328.281658629,,,2,0,
+plan_fem_quadratic_implicit_midpoint,success,accept,100.0,100,100,100,100,100.0,low_risk,32.151936054229736,inf,,,2,0,
+plan_spectral_chebyshev_runge_kutta,success,accept,100.0,100,100,100,100,100.0,low_risk,22.462464094161987,3.7737207364187775e-14,,,2,0,

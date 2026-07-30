@@ -1,0 +1,80 @@
+{
+  "problem_id": "poisson_2d_dirichlet_sin_sin",
+  "problem_catalog": "original24",
+  "seed": 1,
+  "model_config": {
+    "formulator": "gpt-4.1",
+    "planner": "gpt-4.1-mini",
+    "selector": "gpt-4.1",
+    "coder": "gpt-4.1",
+    "critic": "gpt-4.1",
+    "reasoner": "gpt-4.1"
+  },
+  "output_dir": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_poisson_2d_dirichlet_sin_sin_2026-07-10_23-53-49",
+  "family": "poisson",
+  "dimension": 2,
+  "time_dependent": false,
+  "method_candidates": [
+    "finite_element_galerkin",
+    "finite_difference_poisson"
+  ],
+  "num_raw_plans": 10,
+  "num_deduped_plans": 6,
+  "num_dedup_dropped": 4,
+  "num_evaluator_accept": 4,
+  "num_evaluator_accept_with_modification": 2,
+  "num_evaluator_reject": 0,
+  "num_selected_plans": 5,
+  "best_plan_id": "spectral_chebyshev_32x32",
+  "runnable_solver_scripts": [
+    {
+      "plan_id": "fd_2nd_order_uniform_50x50",
+      "pde_spec_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_poisson_2d_dirichlet_sin_sin_2026-07-10_23-53-49/code/plan_fd_2nd_order_uniform_50x50/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_poisson_2d_dirichlet_sin_sin_2026-07-10_23-53-49/code/plan_fd_2nd_order_uniform_50x50/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_poisson_2d_dirichlet_sin_sin_2026-07-10_23-53-49/code/plan_fd_2nd_order_uniform_50x50/saved_solver_Dense_R1_run.py"
+    },
+    {
+      "plan_id": "fd_4th_order_uniform_50x50",
+      "pde_spec_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_poisson_2d_dirichlet_sin_sin_2026-07-10_23-53-49/code/plan_fd_4th_order_uniform_50x50/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_poisson_2d_dirichlet_sin_sin_2026-07-10_23-53-49/code/plan_fd_4th_order_uniform_50x50/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_poisson_2d_dirichlet_sin_sin_2026-07-10_23-53-49/code/plan_fd_4th_order_uniform_50x50/saved_solver_Dense_R1_run.py"
+    },
+    {
+      "plan_id": "finite_volume_cell_centered_50x50",
+      "pde_spec_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_poisson_2d_dirichlet_sin_sin_2026-07-10_23-53-49/code/plan_finite_volume_cell_centered_50x50/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_poisson_2d_dirichlet_sin_sin_2026-07-10_23-53-49/code/plan_finite_volume_cell_centered_50x50/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_poisson_2d_dirichlet_sin_sin_2026-07-10_23-53-49/code/plan_finite_volume_cell_centered_50x50/saved_solver_Dense_R1_run.py"
+    },
+    {
+      "plan_id": "spectral_chebyshev_32x32",
+      "pde_spec_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_poisson_2d_dirichlet_sin_sin_2026-07-10_23-53-49/code/plan_spectral_chebyshev_32x32/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_poisson_2d_dirichlet_sin_sin_2026-07-10_23-53-49/code/plan_spectral_chebyshev_32x32/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_poisson_2d_dirichlet_sin_sin_2026-07-10_23-53-49/code/plan_spectral_chebyshev_32x32/saved_solver_Dense_R1_run.py"
+    },
+    {
+      "plan_id": "fem_linear_triangular_mesh_10000_elements",
+      "pde_spec_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_poisson_2d_dirichlet_sin_sin_2026-07-10_23-53-49/code/plan_fem_linear_triangular_mesh_10000_elements/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_poisson_2d_dirichlet_sin_sin_2026-07-10_23-53-49/code/plan_fem_linear_triangular_mesh_10000_elements/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_poisson_2d_dirichlet_sin_sin_2026-07-10_23-53-49/code/plan_fem_linear_triangular_mesh_10000_elements/saved_solver_Dense_R1_run.py"
+    }
+  ],
+  "stage_times_s": {
+    "formulator_s": 2.44585919380188,
+    "planner_s": 23.122064113616943,
+    "selector_scoring_s": 8.260058879852295,
+    "codegen_execution_s": 108.18101406097412,
+    "final_selection_s": 3.0859971046447754,
+    "final_report_s": 5.888731956481934
+  },
+  "api_cost_totals": {
+    "requests": 11,
+    "input_tokens": 32468,
+    "cached_input_tokens": 9600,
+    "cache_write_tokens": 0,
+    "output_tokens": 12142,
+    "total_tokens": 44610,
+    "estimated_cost_usd": 0.1303072,
+    "unestimated_requests": 0
+  },
+  "api_cost_report_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_poisson_2d_dirichlet_sin_sin_2026-07-10_23-53-49/api_cost_report.json"
+}

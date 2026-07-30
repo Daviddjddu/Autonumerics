@@ -1,0 +1,270 @@
+[
+  {
+    "plan_id": "plan_fem_p1_uniform_mesh",
+    "description": "Conforming linear (P1) finite element method on a uniform triangular mesh refined near the reentrant corner to capture singularity",
+    "literature_reference": "Brenner & Scott (2008), conforming Galerkin finite elements.",
+    "spatial_discretization": {
+      "scheme": "finite_element_galerkin",
+      "Nx": 80,
+      "Ny": 80,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "mesh_type": "unstructured triangular",
+        "mesh_refinement": "graded refinement near reentrant corner",
+        "domain": "L-shaped domain with excluded region",
+        "basis_functions": "continuous piecewise linear (P1)"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_fem_p2_adaptive_mesh",
+    "description": "Conforming quadratic (P2) finite element method with adaptive mesh refinement driven by a posteriori error estimator to resolve singularity",
+    "literature_reference": "Brenner & Scott (2008), conforming Galerkin finite elements.",
+    "spatial_discretization": {
+      "scheme": "finite_element_galerkin",
+      "Nx": 40,
+      "Ny": 40,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "mesh_type": "unstructured triangular",
+        "mesh_refinement": "adaptive refinement near singular corner",
+        "domain": "L-shaped domain with excluded region",
+        "basis_functions": "continuous piecewise quadratic (P2)"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_fd_5pt_uniform_grid",
+    "description": "Second-order finite difference method using 5-point stencil on a uniform Cartesian grid with ghost points for Dirichlet BCs",
+    "literature_reference": "Strikwerda (2004), finite-difference elliptic discretizations.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 100,
+      "Ny": 100,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "stencil": "5-point Laplacian",
+        "boundary_handling": "ghost points with Dirichlet BC",
+        "domain": "L-shaped domain with excluded region handled by masking"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_fd_9pt_compact_scheme",
+    "description": "Fourth-order compact finite difference scheme (9-point stencil) on uniform grid to improve accuracy near singularity",
+    "literature_reference": "Strikwerda (2004), finite-difference elliptic discretizations.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 80,
+      "Ny": 80,
+      "Nz": null,
+      "order": 4,
+      "extra_parameters": {
+        "stencil": "9-point compact Laplacian",
+        "boundary_handling": "ghost points with Dirichlet BC",
+        "domain": "L-shaped domain with excluded region handled by masking"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_fem_p1_mesh_grading_singularity",
+    "description": "Linear finite elements on a mesh graded with geometric refinement towards the reentrant corner to resolve singularity efficiently",
+    "literature_reference": "Brenner & Scott (2008), conforming Galerkin finite elements.",
+    "spatial_discretization": {
+      "scheme": "finite_element_galerkin",
+      "Nx": 60,
+      "Ny": 60,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "mesh_type": "unstructured triangular",
+        "mesh_refinement": "geometric grading near reentrant corner",
+        "domain": "L-shaped domain with excluded region",
+        "basis_functions": "continuous piecewise linear (P1)"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_fd_2nd_order_nonuniform_grid",
+    "description": "Second-order finite difference on a nonuniform Cartesian grid clustered near the reentrant corner to capture singularity",
+    "literature_reference": "Strikwerda (2004), finite-difference elliptic discretizations.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 120,
+      "Ny": 120,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_type": "nonuniform Cartesian with clustering near singularity",
+        "stencil": "5-point Laplacian adapted for nonuniform grid",
+        "boundary_handling": "ghost points with Dirichlet BC",
+        "domain": "L-shaped domain with excluded region handled by masking"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_fem_p3_uniform_mesh",
+    "description": "High-order cubic (P3) finite element method on a uniform mesh to achieve higher accuracy away from singularity",
+    "literature_reference": "Brenner & Scott (2008), conforming Galerkin finite elements.",
+    "spatial_discretization": {
+      "scheme": "finite_element_galerkin",
+      "Nx": 30,
+      "Ny": 30,
+      "Nz": null,
+      "order": 3,
+      "extra_parameters": {
+        "mesh_type": "unstructured triangular",
+        "mesh_refinement": "uniform",
+        "domain": "L-shaped domain with excluded region",
+        "basis_functions": "continuous piecewise cubic (P3)"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_fd_multigrid_solver",
+    "description": "Second-order finite difference on uniform grid combined with geometric multigrid solver for efficient solution",
+    "literature_reference": "Strikwerda (2004), finite-difference elliptic discretizations.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 128,
+      "Ny": 128,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "stencil": "5-point Laplacian",
+        "boundary_handling": "ghost points with Dirichlet BC",
+        "domain": "L-shaped domain with excluded region handled by masking"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {
+        "linear_solver": "geometric multigrid"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fem_mixed_method",
+    "description": "Mixed finite element method (e.g., Raviart-Thomas elements) to directly approximate flux and potential on the L-shaped domain",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_element_galerkin",
+      "Nx": 50,
+      "Ny": 50,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "element_type": "mixed (Raviart-Thomas for flux, P1 for potential)",
+        "mesh_type": "unstructured triangular",
+        "domain": "L-shaped domain with excluded region"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_fem_hp_adaptive",
+    "description": "hp-adaptive finite element method combining mesh refinement and polynomial degree elevation near singular corner",
+    "literature_reference": "Brenner & Scott (2008), conforming Galerkin finite elements.",
+    "spatial_discretization": {
+      "scheme": "finite_element_galerkin",
+      "Nx": 40,
+      "Ny": 40,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "mesh_type": "unstructured triangular",
+        "adaptivity": "hp-adaptive refinement near reentrant corner",
+        "domain": "L-shaped domain with excluded region",
+        "basis_functions": "variable polynomial degree"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  }
+]

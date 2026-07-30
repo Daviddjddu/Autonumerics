@@ -1,0 +1,47 @@
+{
+  "plan_id": "plan_02_fv_godunov_tvd_runge_kutta",
+  "description": "Finite volume Godunov scheme with second-order TVD spatial reconstruction and explicit SSPRK3 time stepping",
+  "literature_reference": "LeVeque (2002), Godunov/TVD finite-volume schemes.",
+  "spatial_discretization": {
+    "scheme": "finite_volume",
+    "Nx": 80,
+    "Ny": 80,
+    "Nz": null,
+    "order": 2,
+    "extra_parameters": {
+      "reconstruction": "MUSCL with minmod limiter",
+      "flux": "exact Riemann solver for linear advection",
+      "cell_centers": true
+    }
+  },
+  "time_stepping": {
+    "method": "SSPRK3",
+    "dt": 0.003,
+    "Nt": 167,
+    "t_final": 0.5,
+    "explicit_or_implicit": "explicit",
+    "order": 3,
+    "extra_parameters": {
+      "CFL": 0.6,
+      "output_dt": 0.005
+    }
+  },
+  "_plan_evaluation": {
+    "plan_id": "plan_02_fv_godunov_tvd_runge_kutta",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "The spatial discretization is compatible with transport/shock-capturing needs.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {
+      "transport_cfl_dt_a_over_dx": 0.072
+    }
+  },
+  "_llm_score": 100,
+  "_llm_score_rationale": "Godunov finite volume with TVD reconstruction and SSPRK3 is highly suitable for advection, balancing accuracy, stability, and efficiency; fully accepted by pre-execution evaluation."
+}

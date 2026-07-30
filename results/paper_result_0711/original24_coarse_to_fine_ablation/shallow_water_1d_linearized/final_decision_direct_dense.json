@@ -1,0 +1,26 @@
+{
+  "best_plan_id": "plan_fd_spectral_rk4_high",
+  "reasoning": "All plans use appropriate discretizations and time steps for the linearized 1D shallow water system with periodic BCs and smooth initial data. No plan violates stability or accuracy principles. The analytic solution is available, so L2 error is the primary metric. 'plan_fd_spectral_rk4_high' achieves an L2 error of 2.28e-11, orders of magnitude smaller than all other plans, due to the spectral method's high accuracy for smooth, periodic problems. Although its runtime (14.86s) is much higher than the others, the accuracy gain is overwhelming and justifies the cost for this benchmark. The next best plan, 'plan_fd_rk4_medium', has a much higher L2 error (8.46e-7) but is much faster (0.05s); however, the accuracy difference is several orders of magnitude. All other plans are less accurate. Therefore, 'plan_fd_spectral_rk4_high' is the best choice for this problem.",
+  "ranking": [
+    {
+      "plan_id": "plan_fd_spectral_rk4_high",
+      "rank": 1
+    },
+    {
+      "plan_id": "plan_fd_rk4_medium",
+      "rank": 2
+    },
+    {
+      "plan_id": "plan_fd_central_rk2_medium",
+      "rank": 3
+    },
+    {
+      "plan_id": "plan_fd_central_crank_nicolson_high",
+      "rank": 4
+    },
+    {
+      "plan_id": "plan_fd_central_imex_rk4_medium",
+      "rank": 5
+    }
+  ]
+}

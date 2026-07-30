@@ -1,0 +1,273 @@
+[
+  {
+    "plan_id": "plan_fd_1_explicit_rk4",
+    "description": "Finite difference with 2nd order central differences in space and explicit classical RK4 time stepping for the linear acoustics system with periodic BCs.",
+    "literature_reference": "Strikwerda (2004), standard Runge-Kutta time integration for nonstiff semi-discrete systems.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 128,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "stencil": "central",
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "RK4",
+      "dt": 0.01,
+      "Nt": 200,
+      "t_final": 2.0,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {
+        "CFL_condition": "dt chosen to satisfy CFL ~ 0.5 with c=1 and dx=2pi/128"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_2_upwind_euler_forward",
+    "description": "Finite difference with 1st order upwind scheme in space and forward Euler explicit time stepping for robustness and simplicity.",
+    "literature_reference": "Strikwerda (2004), finite difference schemes on structured grids.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 256,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "stencil": "upwind",
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "forward_euler",
+      "dt": 0.005,
+      "Nt": 400,
+      "t_final": 2.0,
+      "explicit_or_implicit": "explicit",
+      "order": 1,
+      "extra_parameters": {
+        "CFL_condition": "dt chosen conservatively for stability with upwind scheme"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_3_crank_nicolson_coupled_system",
+    "description": "Finite difference 2nd order central differences in space with implicit Crank-Nicolson time stepping applied to the coupled linear acoustics system for unconditional stability.",
+    "literature_reference": "Strikwerda (2004), implicit finite difference schemes for linear PDEs.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 64,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "stencil": "central",
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "Crank-Nicolson",
+      "dt": 0.05,
+      "Nt": 40,
+      "t_final": 2.0,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "linear_solver": "direct or iterative solver for coupled system"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_4_ssp_rk3_with_4th_order_central_fd",
+    "description": "Finite difference with 4th order central differences in space and strong stability preserving (SSP) RK3 explicit time stepping for improved accuracy and stability.",
+    "literature_reference": "Strikwerda (2004), SSP Runge-Kutta methods for hyperbolic PDEs.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 128,
+      "Ny": null,
+      "Nz": null,
+      "order": 4,
+      "extra_parameters": {
+        "stencil": "central",
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "SSP RK3",
+      "dt": 0.008,
+      "Nt": 250,
+      "t_final": 2.0,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL_condition": "dt chosen to satisfy CFL ~ 0.4 for stability"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_5_implicit_euler_low_order",
+    "description": "Finite difference with 2nd order central differences in space and implicit backward Euler time stepping for unconditional stability and robustness at low order.",
+    "literature_reference": "Strikwerda (2004), implicit finite difference schemes for parabolic and hyperbolic PDEs.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 64,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "stencil": "central",
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "backward_euler",
+      "dt": 0.1,
+      "Nt": 20,
+      "t_final": 2.0,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {
+        "linear_solver": "direct or iterative solver"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_6_lax_wendroff_second_order",
+    "description": "Finite difference with 2nd order Lax-Wendroff explicit scheme combining spatial and temporal discretization for wave propagation with periodic BCs.",
+    "literature_reference": "Strikwerda (2004), Lax-Wendroff method for hyperbolic PDEs.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 128,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "stencil": "central",
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "Lax-Wendroff",
+      "dt": 0.01,
+      "Nt": 200,
+      "t_final": 2.0,
+      "explicit_or_implicit": "explicit",
+      "order": 2,
+      "extra_parameters": {
+        "CFL_condition": "dt chosen to satisfy CFL ~ 0.5"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_7_runge_kutta_3rd_order_with_2nd_order_fd",
+    "description": "Finite difference 2nd order central differences in space with classical 3rd order Runge-Kutta explicit time stepping for a balance of accuracy and efficiency.",
+    "literature_reference": "Strikwerda (2004), standard Runge-Kutta time integration for nonstiff semi-discrete systems.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 100,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "stencil": "central",
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "RK3",
+      "dt": 0.012,
+      "Nt": 167,
+      "t_final": 2.0,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL_condition": "dt chosen to satisfy CFL ~ 0.5"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_8_fourth_order_compact_fd_with_rk4",
+    "description": "Finite difference with 4th order compact finite difference spatial discretization and classical RK4 explicit time stepping for high accuracy on smooth periodic domain.",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 128,
+      "Ny": null,
+      "Nz": null,
+      "order": 4,
+      "extra_parameters": {
+        "stencil": "compact",
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "RK4",
+      "dt": 0.008,
+      "Nt": 250,
+      "t_final": 2.0,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {
+        "CFL_condition": "dt chosen to satisfy CFL ~ 0.4"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_9_imex_rk_for_linear_acoustics",
+    "description": "Finite difference 2nd order central differences in space with IMEX Runge-Kutta time stepping treating linear terms implicitly and nonlinear terms explicitly (though linear here) for stability and efficiency.",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 64,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "stencil": "central",
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "IMEX RK",
+      "dt": 0.02,
+      "Nt": 100,
+      "t_final": 2.0,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 3,
+      "extra_parameters": {
+        "IMEX_scheme": "ARS(2,2,2) or similar",
+        "linear_solver": "direct or iterative"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_10_spectral_fourier_with_rk4",
+    "description": "Fourier spectral method in space exploiting periodicity with classical RK4 explicit time stepping for high accuracy in smooth periodic linear acoustics problem.",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "spectral",
+      "Nx": 128,
+      "Ny": null,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "basis": "Fourier",
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "RK4",
+      "dt": 0.005,
+      "Nt": 400,
+      "t_final": 2.0,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {
+        "CFL_condition": "dt chosen conservatively for spectral stability"
+      }
+    }
+  }
+]

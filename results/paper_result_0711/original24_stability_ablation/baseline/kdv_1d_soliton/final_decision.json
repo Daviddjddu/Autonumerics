@@ -1,0 +1,26 @@
+{
+  "best_plan_id": "plan_fd_fem_crank_nicolson",
+  "reasoning": "All plans use appropriate periodic boundary conditions and stable time-stepping for the dispersive KdV equation. Analytic L2 error is available for all. The lowest L2 error is achieved by plan_fd_fem_crank_nicolson (4.8477), closely followed by plan_fd_fem_imex_rk (5.0174) and plan_fd_imex_rk_medium (5.0640). plan_fd_fem_crank_nicolson also has a low max error (1.0020) and a fast runtime (19.86s), only slightly slower than plan_fd_fem_imex_rk (15.87s), but with a noticeably better L2 error. plan_fd_imex_rk_medium and plan_fd_spectral_imex are both less accurate (higher L2 error), and plan_fd_cn_implicit is both slower and less accurate. Thus, plan_fd_fem_crank_nicolson offers the best balance of accuracy and efficiency, with a significant accuracy advantage for only a modest runtime increase.",
+  "ranking": [
+    {
+      "plan_id": "plan_fd_fem_crank_nicolson",
+      "rank": 1
+    },
+    {
+      "plan_id": "plan_fd_fem_imex_rk",
+      "rank": 2
+    },
+    {
+      "plan_id": "plan_fd_imex_rk_medium",
+      "rank": 3
+    },
+    {
+      "plan_id": "plan_fd_spectral_imex",
+      "rank": 4
+    },
+    {
+      "plan_id": "plan_fd_cn_implicit",
+      "rank": 5
+    }
+  ]
+}

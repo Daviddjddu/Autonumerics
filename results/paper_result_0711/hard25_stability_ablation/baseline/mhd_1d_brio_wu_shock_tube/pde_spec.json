@@ -1,0 +1,111 @@
+{
+  "equation_type": "ideal MHD (magnetohydrodynamics) equations",
+  "governing_equation": "Conservative form: U_t + F(U)_x = 0, where U = [rho, rho*u, rho*v, rho*w, E, B_y, B_z], F(U) = [rho*u, rho*u**2 + p_t - B_x**2, rho*u*v - B_x*B_y, rho*u*w - B_x*B_z, (E + p_t)*u - B_x*(u*B_x + v*B_y + w*B_z), v*B_x - u*B_y, w*B_x - u*B_z], p_t = p + 0.5*(B_x**2 + B_y**2 + B_z**2), E = p/(gamma-1) + 0.5*rho*(u**2 + v**2 + w**2) + 0.5*(B_x**2 + B_y**2 + B_z**2)",
+  "spatial_dimension": 1,
+  "time_dependent": true,
+  "spatial_variables": [
+    "x"
+  ],
+  "time_variable": "t",
+  "t_span": [
+    0.0,
+    0.1
+  ],
+  "final_time": 0.1,
+  "domain": {
+    "bounds": {
+      "x": [
+        0.0,
+        1.0
+      ]
+    },
+    "x_min": 0.0,
+    "x_max": 1.0
+  },
+  "initial_condition": "{'rho': '1.0 if x < 0.5 else 0.125', 'u': '0.0', 'v': '0.0', 'w': '0.0', 'p': '1.0 if x < 0.5 else 0.1', 'B_x': '0.75', 'B_y': '1.0 if x < 0.5 else -1.0', 'B_z': '0.0'}",
+  "boundary_conditions": {
+    "type": "outflow",
+    "values": {}
+  },
+  "parameters": {
+    "gamma": 2.0,
+    "B_x": 0.75
+  },
+  "source_terms": {},
+  "analytic_solution_status": "not_provided",
+  "analytic_solution_source_text": null,
+  "analytic_solution": null,
+  "missing_required_information": [],
+  "notes": "Reference solution is the Brio-Wu MHD shock-tube benchmark; no analytic or exact solution formula is provided.",
+  "problem_features": [
+    {
+      "name": "spatial_dimension",
+      "value": 1.0,
+      "description": "Number of spatial dimensions"
+    },
+    {
+      "name": "operator_order",
+      "value": 2.0,
+      "description": "Highest stated spatial derivative order"
+    },
+    {
+      "name": "time_dependent",
+      "value": 1.0,
+      "description": "Whether the PDE evolves in time"
+    },
+    {
+      "name": "linear",
+      "value": 0.0,
+      "description": "Whether the PDE is linear"
+    },
+    {
+      "name": "stiff",
+      "value": 0.0,
+      "description": "Whether stiffness is indicated"
+    },
+    {
+      "name": "periodic_bc",
+      "value": 0.0,
+      "description": "Whether periodic boundary conditions are present"
+    },
+    {
+      "name": "analytic_solution_available",
+      "value": 0.0,
+      "description": "Whether an exact or manufactured solution is available"
+    },
+    {
+      "name": "parameter_count",
+      "value": 2.0,
+      "description": "Number of explicit PDE parameters"
+    },
+    {
+      "name": "transport_dominated_hint",
+      "value": 0.0,
+      "description": "Whether transport or conservation structure appears"
+    },
+    {
+      "name": "diffusion_dominated_hint",
+      "value": 0.0,
+      "description": "Whether diffusion or elliptic structure appears"
+    },
+    {
+      "name": "wave_like_hint",
+      "value": 0.0,
+      "description": "Whether oscillatory or wave structure appears"
+    },
+    {
+      "name": "reaction_term_hint",
+      "value": 0.0,
+      "description": "Whether a reaction/source mechanism appears"
+    },
+    {
+      "name": "high_order_operator_hint",
+      "value": 0.0,
+      "description": "Whether higher-order spatial operators are likely"
+    }
+  ],
+  "id": "mhd_1d_brio_wu_shock_tube",
+  "family": "mhd",
+  "dimension": 1,
+  "description": "Solve the 1D ideal MHD equations on x in [0,1], t in [0,0.1].\nTake gamma = 2 and constant B_x = 0.75.\nUse left state rho = 1, u = 0, v = 0, w = 0, p = 1, B_y = 1, B_z = 0 for x < 0.5\nand right state rho = 0.125, u = 0, v = 0, w = 0, p = 0.1, B_y = -1, B_z = 0\nfor x >= 0.5.\nUse outflow boundary conditions.\nReference solution: Brio-Wu MHD shock-tube benchmark."
+}

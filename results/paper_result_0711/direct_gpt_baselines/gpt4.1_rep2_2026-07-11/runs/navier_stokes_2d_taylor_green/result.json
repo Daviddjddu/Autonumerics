@@ -1,0 +1,6 @@
+{
+  "problem_id": "navier_stokes_2d_taylor_green",
+  "status": "failed",
+  "error": "Numerical instability detected during solver execution: overflow encountered in multiply; overflow encountered in multiply; invalid value encountered in add",
+  "traceback": "Traceback (most recent call last):\n  File \"./direct_gpt_4.1_rep2_2026-07-11/direct_gpt41_batch.py\", line 311, in _evaluate_one\n    result = run_generated_solver(code, visible, plan)\n  File \"./paper_basis_0710/scripts/runner_single_prob.py\", line 1199, in run_generated_solver\n    raise NumericalInstabilityError(\n        f\"Numerical instability detected during solver execution: {warning_summary}\"\n    )\nrunner_single_prob.NumericalInstabilityError: Numerical instability detected during solver execution: overflow encountered in multiply; overflow encountered in multiply; invalid value encountered in add\n"
+}

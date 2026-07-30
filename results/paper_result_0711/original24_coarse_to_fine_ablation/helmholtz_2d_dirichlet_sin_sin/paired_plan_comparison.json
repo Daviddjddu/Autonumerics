@@ -1,0 +1,212 @@
+[
+  {
+    "problem_id": "helmholtz_2d_dirichlet_sin_sin",
+    "plan_id": "FD_4thOrder_100x100",
+    "coarse_success": true,
+    "direct_success": true,
+    "coarse_rejected_before_dense": false,
+    "coarse_execution_stage_runtime_s": 2.87744402885437,
+    "direct_execution_stage_runtime_s": 2.89054274559021,
+    "runtime_delta_s_direct_minus_coarse": 0.013098716735839844,
+    "runtime_reduction_percent_vs_direct": 0.45315769005053275,
+    "coarse_dense_attempted": true,
+    "direct_dense_attempted": true,
+    "coarse_total_coarse_attempts": 1,
+    "coarse_total_dense_attempts": 1,
+    "direct_total_dense_attempts": 1,
+    "coarse_metrics": {
+      "l2_error": 7.510272682128396,
+      "max_error": 7.509254273353433,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 2.87744402885437,
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "direct_metrics": {
+      "l2_error": 7.510272682128396,
+      "max_error": 7.509254273353433,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 2.89054274559021,
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "coarse_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 7.510272682128396
+    },
+    "direct_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 7.510272682128396
+    }
+  },
+  {
+    "problem_id": "helmholtz_2d_dirichlet_sin_sin",
+    "plan_id": "FEM_P2_40x40_triangles",
+    "coarse_success": true,
+    "direct_success": true,
+    "coarse_rejected_before_dense": false,
+    "coarse_execution_stage_runtime_s": 0.11673808097839355,
+    "direct_execution_stage_runtime_s": 0.11633896827697754,
+    "runtime_delta_s_direct_minus_coarse": -0.0003991127014160156,
+    "runtime_reduction_percent_vs_direct": -0.34306020358184364,
+    "coarse_dense_attempted": true,
+    "direct_dense_attempted": true,
+    "coarse_total_coarse_attempts": 1,
+    "coarse_total_dense_attempts": 1,
+    "direct_total_dense_attempts": 1,
+    "coarse_metrics": {
+      "l2_error": 0.00022680318497570454,
+      "max_error": 0.00022680318493661922,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 0.11673808097839355,
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "direct_metrics": {
+      "l2_error": 0.00022680318497570454,
+      "max_error": 0.00022680318493661922,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 0.11633896827697754,
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "coarse_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 0.00022680318497570454
+    },
+    "direct_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 0.00022680318497570454
+    }
+  },
+  {
+    "problem_id": "helmholtz_2d_dirichlet_sin_sin",
+    "plan_id": "FEM_P3_30x30_triangles",
+    "coarse_success": true,
+    "direct_success": true,
+    "coarse_rejected_before_dense": false,
+    "coarse_execution_stage_runtime_s": 0.017704010009765625,
+    "direct_execution_stage_runtime_s": 0.016203880310058594,
+    "runtime_delta_s_direct_minus_coarse": -0.0015001296997070312,
+    "runtime_reduction_percent_vs_direct": -9.257842387146136,
+    "coarse_dense_attempted": true,
+    "direct_dense_attempted": true,
+    "coarse_total_coarse_attempts": 1,
+    "coarse_total_dense_attempts": 1,
+    "direct_total_dense_attempts": 1,
+    "coarse_metrics": {
+      "l2_error": 0.00043150061178929704,
+      "max_error": 0.000430235874253615,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 0.017704010009765625,
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "direct_metrics": {
+      "l2_error": 0.00043150061178929704,
+      "max_error": 0.000430235874253615,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 0.016203880310058594,
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "coarse_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 0.00043150061178929704
+    },
+    "direct_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 0.00043150061178929704
+    }
+  },
+  {
+    "problem_id": "helmholtz_2d_dirichlet_sin_sin",
+    "plan_id": "FD_2ndOrder_50x50",
+    "coarse_success": true,
+    "direct_success": true,
+    "coarse_rejected_before_dense": false,
+    "coarse_execution_stage_runtime_s": 0.1957089900970459,
+    "direct_execution_stage_runtime_s": 0.20439577102661133,
+    "runtime_delta_s_direct_minus_coarse": 0.00868678092956543,
+    "runtime_reduction_percent_vs_direct": 4.249980753483619,
+    "coarse_dense_attempted": true,
+    "direct_dense_attempted": true,
+    "coarse_total_coarse_attempts": 1,
+    "coarse_total_dense_attempts": 1,
+    "direct_total_dense_attempts": 1,
+    "coarse_metrics": {
+      "l2_error": 0.0001511380822484727,
+      "max_error": 0.00015098281754977183,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 0.1957089900970459,
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "direct_metrics": {
+      "l2_error": 0.0001511380822484727,
+      "max_error": 0.00015098281754977183,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 0.20439577102661133,
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "coarse_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 0.0001511380822484727
+    },
+    "direct_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 0.0001511380822484727
+    }
+  },
+  {
+    "problem_id": "helmholtz_2d_dirichlet_sin_sin",
+    "plan_id": "FEM_P1_20x20_triangles",
+    "coarse_success": true,
+    "direct_success": true,
+    "coarse_rejected_before_dense": false,
+    "coarse_execution_stage_runtime_s": 0.004611968994140625,
+    "direct_execution_stage_runtime_s": 0.002791166305541992,
+    "runtime_delta_s_direct_minus_coarse": -0.0018208026885986328,
+    "runtime_reduction_percent_vs_direct": -65.2344751003673,
+    "coarse_dense_attempted": true,
+    "direct_dense_attempted": true,
+    "coarse_total_coarse_attempts": 1,
+    "coarse_total_dense_attempts": 1,
+    "direct_total_dense_attempts": 1,
+    "coarse_metrics": {
+      "l2_error": 0.0010052945888030882,
+      "max_error": 0.0009984391348617505,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 0.004611968994140625,
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "direct_metrics": {
+      "l2_error": 0.0010052945888030882,
+      "max_error": 0.0009984391348617505,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 0.002791166305541992,
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "coarse_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 0.0010052945888030882
+    },
+    "direct_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 0.0010052945888030882
+    }
+  }
+]

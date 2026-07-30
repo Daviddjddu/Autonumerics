@@ -1,0 +1,100 @@
+[
+  {
+    "plan_id": "plan_fd_rk4_200x200",
+    "description": "High-resolution finite difference with explicit classical 4th-order Runge-Kutta time stepping on 200x200 grid, small dt for stability.",
+    "literature_reference": "Strikwerda (2004), standard Runge-Kutta time integration for nonstiff semi-discrete systems.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 200,
+      "Ny": 200,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "RK4",
+      "dt": 0.1,
+      "Nt": 40000,
+      "t_final": 4000.0,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {}
+    },
+    "_plan_evaluation": {
+      "plan_id": "plan_fd_rk4_200x200",
+      "verdict": "reject",
+      "total_score": 69.55,
+      "stability_score": 28,
+      "geometry_score": 100,
+      "resolution_score": 100,
+      "cost_score": 65,
+      "red_flags": [
+        "Explicit time stepping for diffusion-like dynamics is stability-restrictive.",
+        "Explicit diffusion proxy exceeds a conservative parabolic stability scale."
+      ],
+      "recommended_changes": [
+        "Use implicit, Crank-Nicolson, ADI, IMEX, or reduce dt substantially.",
+        "Reduce dt, use implicit/ADI/Crank-Nicolson, or use IMEX splitting.",
+        "Storing all time snapshots may be memory-heavy; prefer sparse snapshot storage."
+      ],
+      "reasoning_summary": "Storing all time snapshots may be memory-heavy; prefer sparse snapshot storage.",
+      "operator_compatibility_score": 100,
+      "stability_proxies": {
+        "diffusion_ratio_dt_k_d_over_dx2": 8000.0
+      }
+    },
+    "_llm_score": 70,
+    "_llm_score_rationale": "Despite high spatial and temporal accuracy, explicit RK4 is not suitable for diffusion-dominated PDEs due to severe stability restrictions, as flagged in the evaluation. The plan is rejected for stability reasons."
+  },
+  {
+    "plan_id": "plan_fd_rk3_150x150",
+    "description": "Medium-resolution finite difference with explicit 3rd-order Runge-Kutta time stepping for balanced accuracy and cost.",
+    "literature_reference": "Strikwerda (2004), standard Runge-Kutta time integration for nonstiff semi-discrete systems.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 150,
+      "Ny": 150,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "RK3 SSP",
+      "dt": 0.5,
+      "Nt": 8000,
+      "t_final": 4000.0,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {}
+    },
+    "_plan_evaluation": {
+      "plan_id": "plan_fd_rk3_150x150",
+      "verdict": "reject",
+      "total_score": 69.55,
+      "stability_score": 28,
+      "geometry_score": 100,
+      "resolution_score": 100,
+      "cost_score": 65,
+      "red_flags": [
+        "Explicit time stepping for diffusion-like dynamics is stability-restrictive.",
+        "Explicit diffusion proxy exceeds a conservative parabolic stability scale."
+      ],
+      "recommended_changes": [
+        "Use implicit, Crank-Nicolson, ADI, IMEX, or reduce dt substantially.",
+        "Reduce dt, use implicit/ADI/Crank-Nicolson, or use IMEX splitting.",
+        "Storing all time snapshots may be memory-heavy; prefer sparse snapshot storage."
+      ],
+      "reasoning_summary": "Storing all time snapshots may be memory-heavy; prefer sparse snapshot storage.",
+      "operator_compatibility_score": 100,
+      "stability_proxies": {
+        "diffusion_ratio_dt_k_d_over_dx2": 22499.999999999996
+      }
+    },
+    "_llm_score": 70,
+    "_llm_score_rationale": "Explicit RK3 is not suitable for diffusion-dominated problems due to stability constraints, as flagged in the evaluation. Despite reasonable resolution, the plan is rejected for stability reasons."
+  }
+]

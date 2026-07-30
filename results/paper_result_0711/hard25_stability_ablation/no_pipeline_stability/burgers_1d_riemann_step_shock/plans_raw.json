@@ -1,0 +1,254 @@
+[
+  {
+    "plan_id": "plan_1_fvm_godunov_first_order",
+    "description": "Use a first-order Finite Volume Method with Godunov flux to capture the shock accurately. Spatial discretization with 200 uniform cells. Time integration with explicit forward Euler, CFL-based dt, final time 0.6.",
+    "literature_reference": "Godunov, S. K. (1959). A difference method for numerical calculation of discontinuous solutions of the equations of hydrodynamics.",
+    "spatial_discretization": {
+      "scheme": "Finite Volume Method (FVM) with Godunov flux",
+      "Nx": 200,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "mesh_type": "uniform",
+        "reconstruction": "piecewise constant"
+      }
+    },
+    "time_stepping": {
+      "method": "Forward Euler",
+      "dt": 0.002,
+      "Nt": null,
+      "t_final": 0.6,
+      "explicit_or_implicit": "explicit",
+      "order": 1,
+      "extra_parameters": {
+        "CFL": 0.9
+      }
+    }
+  },
+  {
+    "plan_id": "plan_2_fvm_rusanov_second_order",
+    "description": "Second-order Finite Volume Method using Rusanov (local Lax-Friedrichs) flux with MUSCL reconstruction and minmod limiter to reduce oscillations near the shock. 400 cells for better resolution. Time stepping with SSP RK3 explicit method.",
+    "literature_reference": "Toro, E. F. (2009). Riemann Solvers and Numerical Methods for Fluid Dynamics.",
+    "spatial_discretization": {
+      "scheme": "Finite Volume Method (FVM) with Rusanov flux and MUSCL reconstruction",
+      "Nx": 400,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "limiter": "minmod",
+        "mesh_type": "uniform"
+      }
+    },
+    "time_stepping": {
+      "method": "Strong Stability Preserving Runge-Kutta 3 (SSP RK3)",
+      "dt": 0.001,
+      "Nt": null,
+      "t_final": 0.6,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_3_fvm_hllc_second_order",
+    "description": "Finite Volume Method with HLLC approximate Riemann solver, second-order MUSCL reconstruction with van Leer limiter. 300 cells. Time integration with explicit RK4 method for accuracy.",
+    "literature_reference": "Toro, E. F. (2009). Riemann Solvers and Numerical Methods for Fluid Dynamics.",
+    "spatial_discretization": {
+      "scheme": "Finite Volume Method (FVM) with HLLC flux and MUSCL reconstruction",
+      "Nx": 300,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "limiter": "van Leer",
+        "mesh_type": "uniform"
+      }
+    },
+    "time_stepping": {
+      "method": "Classical Runge-Kutta 4 (RK4)",
+      "dt": 0.0015,
+      "Nt": null,
+      "t_final": 0.6,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_4_fdm_upwind_first_order",
+    "description": "First-order Finite Difference Method using upwind differencing for spatial discretization with 500 points. Explicit forward Euler time stepping with CFL condition to maintain stability.",
+    "literature_reference": "LeVeque, R. J. (2002). Finite Volume Methods for Hyperbolic Problems.",
+    "spatial_discretization": {
+      "scheme": "Finite Difference Method (FDM) first-order upwind",
+      "Nx": 500,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "mesh_type": "uniform"
+      }
+    },
+    "time_stepping": {
+      "method": "Forward Euler",
+      "dt": 0.001,
+      "Nt": null,
+      "t_final": 0.6,
+      "explicit_or_implicit": "explicit",
+      "order": 1,
+      "extra_parameters": {
+        "CFL": 0.8
+      }
+    }
+  },
+  {
+    "plan_id": "plan_5_fdm_weno5_explicit_rk3",
+    "description": "Fifth-order Weighted Essentially Non-Oscillatory (WENO5) finite difference scheme for spatial discretization to sharply capture shocks without spurious oscillations. Time integration with explicit SSP RK3 method. 400 grid points.",
+    "literature_reference": "Jiang, G.-S., & Shu, C.-W. (1996). Efficient implementation of weighted ENO schemes.",
+    "spatial_discretization": {
+      "scheme": "Finite Difference Method (FDM) WENO5",
+      "Nx": 400,
+      "Ny": null,
+      "Nz": null,
+      "order": 5,
+      "extra_parameters": {
+        "mesh_type": "uniform"
+      }
+    },
+    "time_stepping": {
+      "method": "SSP Runge-Kutta 3",
+      "dt": 0.0008,
+      "Nt": null,
+      "t_final": 0.6,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_6_fdm_weno5_implicit_euler",
+    "description": "Fifth-order WENO finite difference spatial discretization combined with implicit backward Euler time stepping to allow larger time steps. 300 grid points. Suitable for stiff problems but more computationally expensive per step.",
+    "literature_reference": "Shu, C.-W. (1998). Essentially non-oscillatory and weighted essentially non-oscillatory schemes for hyperbolic conservation laws.",
+    "spatial_discretization": {
+      "scheme": "Finite Difference Method (FDM) WENO5",
+      "Nx": 300,
+      "Ny": null,
+      "Nz": null,
+      "order": 5,
+      "extra_parameters": {
+        "mesh_type": "uniform"
+      }
+    },
+    "time_stepping": {
+      "method": "Backward Euler",
+      "dt": 0.01,
+      "Nt": null,
+      "t_final": 0.6,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {
+        "nonlinear_solver": "Newton-Raphson"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_7_spectral_vanishing_viscosity_rk4",
+    "description": "Fourier spectral method with spectral vanishing viscosity to stabilize the shock capturing. 256 modes. Time integration with explicit RK4. Periodic extension assumed for spectral method with outflow approximated by damping.",
+    "literature_reference": "Tadmor, E. (1989). Convergence of spectral methods for nonlinear conservation laws.",
+    "spatial_discretization": {
+      "scheme": "Fourier Spectral Method with spectral vanishing viscosity",
+      "Nx": 256,
+      "Ny": null,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "viscosity_coefficient": 0.001
+      }
+    },
+    "time_stepping": {
+      "method": "Classical Runge-Kutta 4 (RK4)",
+      "dt": 0.0005,
+      "Nt": null,
+      "t_final": 0.6,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_8_discontinuous_galerkin_p1_ssp_rk3",
+    "description": "Discontinuous Galerkin method with piecewise linear (P1) polynomial basis for spatial discretization. Uses local Lax-Friedrichs flux. Time stepping with SSP RK3 explicit method. 100 elements.",
+    "literature_reference": "Cockburn, B., & Shu, C.-W. (1998). The Runge–Kutta Discontinuous Galerkin method for conservation laws V: multidimensional systems.",
+    "spatial_discretization": {
+      "scheme": "Discontinuous Galerkin (DG) P1",
+      "Nx": 100,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "numerical_flux": "local Lax-Friedrichs",
+        "mesh_type": "uniform"
+      }
+    },
+    "time_stepping": {
+      "method": "SSP Runge-Kutta 3",
+      "dt": 0.001,
+      "Nt": null,
+      "t_final": 0.6,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_9_discontinuous_galerkin_p2_ssp_rk3",
+    "description": "Discontinuous Galerkin method with piecewise quadratic (P2) polynomial basis for higher spatial accuracy. Uses local Lax-Friedrichs flux. Time stepping with SSP RK3 explicit method. 80 elements.",
+    "literature_reference": "Cockburn, B., & Shu, C.-W. (1998). The Runge–Kutta Discontinuous Galerkin method for conservation laws V: multidimensional systems.",
+    "spatial_discretization": {
+      "scheme": "Discontinuous Galerkin (DG) P2",
+      "Nx": 80,
+      "Ny": null,
+      "Nz": null,
+      "order": 3,
+      "extra_parameters": {
+        "numerical_flux": "local Lax-Friedrichs",
+        "mesh_type": "uniform"
+      }
+    },
+    "time_stepping": {
+      "method": "SSP Runge-Kutta 3",
+      "dt": 0.0015,
+      "Nt": null,
+      "t_final": 0.6,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_10_fvm_kurganov_tadmor_central_scheme",
+    "description": "Central-upwind finite volume scheme by Kurganov and Tadmor, second-order with minmod limiter, designed for non-oscillatory shock capturing without Riemann solvers. 350 cells. Time integration with SSP RK3 explicit method.",
+    "literature_reference": "Kurganov, A., & Tadmor, E. (2000). New high-resolution central schemes for nonlinear conservation laws and convection–diffusion equations.",
+    "spatial_discretization": {
+      "scheme": "Finite Volume Method (FVM) Kurganov-Tadmor central scheme",
+      "Nx": 350,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "limiter": "minmod",
+        "mesh_type": "uniform"
+      }
+    },
+    "time_stepping": {
+      "method": "SSP Runge-Kutta 3",
+      "dt": 0.0012,
+      "Nt": null,
+      "t_final": 0.6,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {}
+    }
+  }
+]

@@ -1,0 +1,135 @@
+{
+  "equation_type": "linear advection",
+  "governing_equation": "phi_t + a(x,y)*phi_x + b(x,y)*phi_y = 0",
+  "spatial_dimension": 2,
+  "time_dependent": true,
+  "spatial_variables": [
+    "x",
+    "y"
+  ],
+  "time_variable": "t",
+  "t_span": [
+    0.0,
+    6.283185307179586
+  ],
+  "final_time": 6.283185307179586,
+  "domain": {
+    "bounds": {
+      "x": [
+        0.0,
+        1.0
+      ],
+      "y": [
+        0.0,
+        1.0
+      ]
+    },
+    "x_min": 0.0,
+    "x_max": 1.0,
+    "y_min": 0.0,
+    "y_max": 1.0
+  },
+  "initial_condition": "np.where((np.sqrt((x-0.5)**2 + (y-0.75)**2) <= 0.15) & ~((np.abs(x-0.5) <= 0.025) & (y >= 0.65) & (y <= 0.90)), 1.0, 0.0)",
+  "boundary_conditions": {
+    "type": "inflow-outflow",
+    "values": {
+      "inflow": "phi = 0",
+      "outflow": "outflow boundary treatment"
+    }
+  },
+  "parameters": {
+    "a(x,y)": "-(y-0.5)",
+    "b(x,y)": "x-0.5",
+    "R": 0.15,
+    "slot_width": 0.05,
+    "slot_depth": 0.25,
+    "slot_center": [
+      0.5,
+      0.75
+    ]
+  },
+  "source_terms": {},
+  "analytic_solution_status": "provided",
+  "analytic_solution_source_text": "Analytic solution at t = 2*pi:\nphi(x,y,2*pi) = np.where(\n    (r(x,y) <= R) & ~((np.abs(x-0.5) <= 0.025) & (y >= 0.65) & (y <= 0.90)),\n    1.0,\n    0.0\n).",
+  "analytic_solution": {
+    "type": "explicit",
+    "expression": "np.where((np.sqrt((x-0.5)**2 + (y-0.75)**2) <= 0.15) & ~((np.abs(x-0.5) <= 0.025) & (y >= 0.65) & (y <= 0.90)), 1.0, 0.0)",
+    "space_variables": [
+      "x",
+      "y"
+    ]
+  },
+  "missing_required_information": [],
+  "notes": null,
+  "problem_features": [
+    {
+      "name": "spatial_dimension",
+      "value": 2.0,
+      "description": "Number of spatial dimensions"
+    },
+    {
+      "name": "operator_order",
+      "value": 2.0,
+      "description": "Highest stated spatial derivative order"
+    },
+    {
+      "name": "time_dependent",
+      "value": 1.0,
+      "description": "Whether the PDE evolves in time"
+    },
+    {
+      "name": "linear",
+      "value": 0.0,
+      "description": "Whether the PDE is linear"
+    },
+    {
+      "name": "stiff",
+      "value": 0.0,
+      "description": "Whether stiffness is indicated"
+    },
+    {
+      "name": "periodic_bc",
+      "value": 0.0,
+      "description": "Whether periodic boundary conditions are present"
+    },
+    {
+      "name": "analytic_solution_available",
+      "value": 1.0,
+      "description": "Whether an exact or manufactured solution is available"
+    },
+    {
+      "name": "parameter_count",
+      "value": 6.0,
+      "description": "Number of explicit PDE parameters"
+    },
+    {
+      "name": "transport_dominated_hint",
+      "value": 1.0,
+      "description": "Whether transport or conservation structure appears"
+    },
+    {
+      "name": "diffusion_dominated_hint",
+      "value": 0.0,
+      "description": "Whether diffusion or elliptic structure appears"
+    },
+    {
+      "name": "wave_like_hint",
+      "value": 0.0,
+      "description": "Whether oscillatory or wave structure appears"
+    },
+    {
+      "name": "reaction_term_hint",
+      "value": 0.0,
+      "description": "Whether a reaction/source mechanism appears"
+    },
+    {
+      "name": "high_order_operator_hint",
+      "value": 0.0,
+      "description": "Whether higher-order spatial operators are likely"
+    }
+  ],
+  "id": "advection_2d_zalesak_disk_rotation",
+  "family": "advection",
+  "dimension": 2,
+  "description": "Solve the 2D linear advection equation phi_t + a(x,y)*phi_x + b(x,y)*phi_y = 0\non [0,1]x[0,1], t in [0,2*np.pi].\nTake the solid-body rotation field a(x,y) = -(y-0.5) and b(x,y) = x-0.5.\nUse the Zalesak slotted-disk initial condition centered at (0.5,0.75) with\nradius R = 0.15, slot width 0.05, and slot depth 0.25. Let\nr(x,y) = np.sqrt((x-0.5)**2 + (y-0.75)**2). Let the slot be the rectangle\nabs(x-0.5) <= 0.025 and 0.65 <= y <= 0.90. Define\nphi(x,y,0) = 1 where r(x,y) <= R and the point is not inside the slot, and\nphi(x,y,0) = 0 otherwise.\nUse homogeneous inflow boundary data phi = 0 on inflow portions of the square boundary\nand outflow boundary treatment elsewhere. The slotted disk remains strictly inside the\nunit square during the full rotation, so the exact boundary trace is zero.\nAfter one full rotation, the exact solution equals the initial condition.\nAnalytic solution at t = 2*np.pi:\nphi(x,y,2*np.pi) = np.where(\n    (r(x,y) <= R) & ~((np.abs(x-0.5) <= 0.025) & (y >= 0.65) & (y <= 0.90)),\n    1.0,\n    0.0\n)."
+}

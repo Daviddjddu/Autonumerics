@@ -1,0 +1,269 @@
+[
+  {
+    "plan_id": "plan_fd_cn_implicit",
+    "description": "Implicit Crank-Nicolson finite difference scheme with moderate spatial resolution",
+    "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 100,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_spacing": 0.02
+      }
+    },
+    "time_stepping": {
+      "method": "Crank-Nicolson",
+      "dt": 0.005,
+      "Nt": 100,
+      "t_final": 0.5,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_fd_backward_euler",
+    "description": "Fully implicit backward Euler finite difference scheme with coarse spatial grid for robustness",
+    "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 50,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_spacing": 0.04
+      }
+    },
+    "time_stepping": {
+      "method": "Backward Euler",
+      "dt": 0.01,
+      "Nt": 50,
+      "t_final": 0.5,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_fd_rk4_explicit",
+    "description": "Explicit classical Runge-Kutta 4th order with fine spatial grid and small time step for stability",
+    "literature_reference": "Strikwerda (2004), standard Runge-Kutta time integration for nonstiff semi-discrete systems.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 200,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_spacing": 0.01
+      }
+    },
+    "time_stepping": {
+      "method": "RK4",
+      "dt": 0.0005,
+      "Nt": 1000,
+      "t_final": 0.5,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_fd_imex_euler",
+    "description": "IMEX Euler scheme: implicit for diffusion term, explicit for nonlinear reaction, medium grid",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 100,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_spacing": 0.02
+      }
+    },
+    "time_stepping": {
+      "method": "IMEX Euler",
+      "dt": 0.005,
+      "Nt": 100,
+      "t_final": 0.5,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 1,
+      "extra_parameters": {
+        "implicit_terms": [
+          "diffusion"
+        ],
+        "explicit_terms": [
+          "reaction"
+        ]
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_imex_rk3",
+    "description": "Third-order IMEX Runge-Kutta with implicit diffusion and explicit reaction, fine grid",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 150,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_spacing": 0.0133
+      }
+    },
+    "time_stepping": {
+      "method": "IMEX RK3",
+      "dt": 0.0025,
+      "Nt": 200,
+      "t_final": 0.5,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 3,
+      "extra_parameters": {
+        "implicit_terms": [
+          "diffusion"
+        ],
+        "explicit_terms": [
+          "reaction"
+        ]
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_backward_diffusion_explicit_reaction",
+    "description": "Operator splitting: implicit backward Euler for diffusion, explicit RK2 for reaction, medium grid",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 100,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_spacing": 0.02
+      }
+    },
+    "time_stepping": {
+      "method": "Operator Splitting",
+      "dt": 0.005,
+      "Nt": 100,
+      "t_final": 0.5,
+      "explicit_or_implicit": "mixed",
+      "order": 2,
+      "extra_parameters": {
+        "splitting": {
+          "diffusion": "Backward Euler implicit",
+          "reaction": "RK2 explicit"
+        }
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_low_order_explicit_euler",
+    "description": "Low-order explicit forward Euler with coarse grid for quick exploratory simulation",
+    "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 50,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_spacing": 0.04
+      }
+    },
+    "time_stepping": {
+      "method": "Forward Euler",
+      "dt": 0.0001,
+      "Nt": 5000,
+      "t_final": 0.5,
+      "explicit_or_implicit": "explicit",
+      "order": 1,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_fd_high_order_compact_scheme_rk4",
+    "description": "High-order compact finite difference scheme with RK4 explicit time stepping, fine grid",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 200,
+      "Ny": null,
+      "Nz": null,
+      "order": 4,
+      "extra_parameters": {
+        "grid_spacing": 0.01,
+        "compact_scheme": true
+      }
+    },
+    "time_stepping": {
+      "method": "RK4",
+      "dt": 0.0003,
+      "Nt": 1667,
+      "t_final": 0.5,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_fd_crank_nicolson_fine_grid",
+    "description": "Crank-Nicolson implicit scheme with fine spatial resolution for improved accuracy",
+    "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 200,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_spacing": 0.01
+      }
+    },
+    "time_stepping": {
+      "method": "Crank-Nicolson",
+      "dt": 0.0025,
+      "Nt": 200,
+      "t_final": 0.5,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_fd_semi_implicit_rk2",
+    "description": "Semi-implicit RK2: implicit diffusion, explicit nonlinear reaction, medium grid",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 100,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_spacing": 0.02
+      }
+    },
+    "time_stepping": {
+      "method": "Semi-implicit RK2",
+      "dt": 0.005,
+      "Nt": 100,
+      "t_final": 0.5,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 2,
+      "extra_parameters": {
+        "implicit_terms": [
+          "diffusion"
+        ],
+        "explicit_terms": [
+          "reaction"
+        ]
+      }
+    }
+  }
+]

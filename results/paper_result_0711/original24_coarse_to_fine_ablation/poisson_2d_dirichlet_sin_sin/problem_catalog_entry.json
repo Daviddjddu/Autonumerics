@@ -1,0 +1,10 @@
+{
+  "id": "poisson_2d_dirichlet_sin_sin",
+  "family": "poisson",
+  "dimension": 2,
+  "order": 2,
+  "time_dependent": false,
+  "linear": true,
+  "stiff": false,
+  "description": "Solve the 2D Poisson equation -Δu = f on [0,1]x[0,1] with homogeneous Dirichlet BC.\nLet exact solution u(x,y)=sin(pi*x)*sin(pi*y).\nThen f(x,y)=2*pi^2*sin(pi*x)*sin(pi*y).\nAnalytic solution: sin(pi*x)*sin(pi*y)."
+}

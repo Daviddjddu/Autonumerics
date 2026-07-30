@@ -1,0 +1,46 @@
+{
+  "plan_id": "plan_04_fem_cg_implicit_midpoint",
+  "description": "Continuous Galerkin FEM with implicit midpoint time stepping for stable nonlinear convection with periodic BCs",
+  "literature_reference": null,
+  "spatial_discretization": {
+    "scheme": "fem",
+    "Nx": 100,
+    "Ny": null,
+    "Nz": null,
+    "order": 2,
+    "extra_parameters": {
+      "element_type": "Lagrange",
+      "quadrature_order": 3,
+      "periodic_mesh": true
+    }
+  },
+  "time_stepping": {
+    "method": "implicit_midpoint",
+    "dt": 0.01,
+    "Nt": 30,
+    "t_final": 0.3,
+    "explicit_or_implicit": "implicit",
+    "order": 2,
+    "extra_parameters": {
+      "nonlinear_solver": "Newton",
+      "tolerance": 1e-08,
+      "output_dt": 0.01
+    }
+  },
+  "_plan_evaluation": {
+    "plan_id": "plan_04_fem_cg_implicit_midpoint",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  "_llm_score": 100,
+  "_llm_score_rationale": "Accepted with perfect scores; implicit midpoint with CG FEM is stable and suitable for nonlinear convection, though less common for shocks."
+}

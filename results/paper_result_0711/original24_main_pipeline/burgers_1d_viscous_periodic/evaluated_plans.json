@@ -1,0 +1,305 @@
+[
+  {
+    "plan_id": "plan_01_fd_cn_100",
+    "metrics": {
+      "runtime_s": 15.940972089767456,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 0.026775199622747433,
+      "relative_residual": 0.04266166992420641,
+      "num_attempts": 2,
+      "restarts_used": 0,
+      "restart_round": 1
+    },
+    "plan": {
+      "plan_id": "plan_01_fd_cn_100",
+      "description": "Finite difference with second-order central differences in space and Crank-Nicolson implicit time stepping for stability and accuracy.",
+      "literature_reference": "Strikwerda, J. C. (2004). Finite Difference Schemes and Partial Differential Equations.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 100,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "stencil": "central",
+          "periodic": true
+        }
+      },
+      "time_stepping": {
+        "method": "Crank-Nicolson",
+        "dt": 0.001,
+        "Nt": 200,
+        "t_final": 0.2,
+        "explicit_or_implicit": "implicit",
+        "order": 2,
+        "extra_parameters": {}
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_01_fd_cn_100",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Crank-Nicolson with central differences is stable and accurate for viscous Burgers with periodic BCs; pre-execution evaluation found no issues."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/original24/batch_2026-07-08_22-19-34/run_burgers_1d_viscous_periodic_2026-07-08_22-19-34/code/plan_plan_01_fd_cn_100/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24/batch_2026-07-08_22-19-34/run_burgers_1d_viscous_periodic_2026-07-08_22-19-34/code/plan_plan_01_fd_cn_100/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24/batch_2026-07-08_22-19-34/run_burgers_1d_viscous_periodic_2026-07-08_22-19-34/code/plan_plan_01_fd_cn_100/saved_solver_Dense_R1_run.py"
+    }
+  },
+  {
+    "plan_id": "plan_03_fv_godunov_tvd_rk2_150",
+    "metrics": {
+      "runtime_s": 19.566078901290894,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 0.6095319849733664,
+      "relative_residual": 1.0185164092676762,
+      "num_attempts": 2,
+      "restarts_used": 0,
+      "restart_round": 1
+    },
+    "plan": {
+      "plan_id": "plan_03_fv_godunov_tvd_rk2_150",
+      "description": "Finite volume Godunov scheme with TVD limiter for nonlinear convection and implicit backward Euler for diffusion, combined with IMEX RK2 time stepping.",
+      "literature_reference": "LeVeque, R. J. (2002). Finite Volume Methods for Hyperbolic Problems.",
+      "spatial_discretization": {
+        "scheme": "finite_volume",
+        "Nx": 150,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "flux": "Godunov",
+          "limiter": "TVD",
+          "periodic": true,
+          "diffusion_discretization": "central_difference"
+        }
+      },
+      "time_stepping": {
+        "method": "IMEX RK2",
+        "dt": 0.001,
+        "Nt": 200,
+        "t_final": 0.2,
+        "explicit_or_implicit": "semi-implicit",
+        "order": 2,
+        "extra_parameters": {
+          "implicit_part": "diffusion",
+          "explicit_part": "convection"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_03_fv_godunov_tvd_rk2_150",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "The spatial discretization is compatible with transport/shock-capturing needs.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Godunov/TVD with IMEX RK2 is highly suitable for nonlinear transport with diffusion; pre-execution evaluation found no issues."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/original24/batch_2026-07-08_22-19-34/run_burgers_1d_viscous_periodic_2026-07-08_22-19-34/code/plan_plan_03_fv_godunov_tvd_rk2_150/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24/batch_2026-07-08_22-19-34/run_burgers_1d_viscous_periodic_2026-07-08_22-19-34/code/plan_plan_03_fv_godunov_tvd_rk2_150/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24/batch_2026-07-08_22-19-34/run_burgers_1d_viscous_periodic_2026-07-08_22-19-34/code/plan_plan_03_fv_godunov_tvd_rk2_150/saved_solver_Dense_R1_run.py"
+    }
+  },
+  {
+    "plan_id": "plan_05_fem_crank_nicolson_50",
+    "metrics": {
+      "runtime_s": 18.132203102111816,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 0.03781200855888925,
+      "relative_residual": 0.05979435608257803,
+      "num_attempts": 2,
+      "restarts_used": 0,
+      "restart_round": 1
+    },
+    "plan": {
+      "plan_id": "plan_05_fem_crank_nicolson_50",
+      "description": "Finite element method with linear elements in space and Crank-Nicolson implicit time stepping for robust diffusion handling and moderate resolution.",
+      "literature_reference": "Brenner, S. C. & Scott, L. R. (2008). The Mathematical Theory of Finite Element Methods.",
+      "spatial_discretization": {
+        "scheme": "fem",
+        "Nx": 50,
+        "Ny": null,
+        "Nz": null,
+        "order": 1,
+        "extra_parameters": {
+          "element_type": "linear",
+          "periodic": true
+        }
+      },
+      "time_stepping": {
+        "method": "Crank-Nicolson",
+        "dt": 0.002,
+        "Nt": 100,
+        "t_final": 0.2,
+        "explicit_or_implicit": "implicit",
+        "order": 2,
+        "extra_parameters": {}
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_05_fem_crank_nicolson_50",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "FEM with Crank-Nicolson is stable and robust for this PDE; moderate resolution but no structural issues per evaluation."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/original24/batch_2026-07-08_22-19-34/run_burgers_1d_viscous_periodic_2026-07-08_22-19-34/code/plan_plan_05_fem_crank_nicolson_50/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24/batch_2026-07-08_22-19-34/run_burgers_1d_viscous_periodic_2026-07-08_22-19-34/code/plan_plan_05_fem_crank_nicolson_50/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24/batch_2026-07-08_22-19-34/run_burgers_1d_viscous_periodic_2026-07-08_22-19-34/code/plan_plan_05_fem_crank_nicolson_50/saved_solver_Dense_R1_run.py"
+    }
+  },
+  {
+    "plan_id": "plan_07_fd_implicit_euler_200",
+    "metrics": {
+      "runtime_s": 17.843252897262573,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 2.831691422420919e-14,
+      "relative_residual": 4.5558829755284694e-14,
+      "num_attempts": 2,
+      "restarts_used": 0,
+      "restart_round": 1
+    },
+    "plan": {
+      "plan_id": "plan_07_fd_implicit_euler_200",
+      "description": "Finite difference with second-order central differences in space and fully implicit backward Euler time stepping for unconditional stability.",
+      "literature_reference": "Strikwerda, J. C. (2004). Finite Difference Schemes and Partial Differential Equations.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 200,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "stencil": "central",
+          "periodic": true
+        }
+      },
+      "time_stepping": {
+        "method": "Backward Euler",
+        "dt": 0.01,
+        "Nt": 20,
+        "t_final": 0.2,
+        "explicit_or_implicit": "implicit",
+        "order": 1,
+        "extra_parameters": {}
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_07_fd_implicit_euler_200",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Fully implicit Euler is unconditionally stable and robust, though only first-order accurate in time; pre-execution found no issues."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/original24/batch_2026-07-08_22-19-34/run_burgers_1d_viscous_periodic_2026-07-08_22-19-34/code/plan_plan_07_fd_implicit_euler_200/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24/batch_2026-07-08_22-19-34/run_burgers_1d_viscous_periodic_2026-07-08_22-19-34/code/plan_plan_07_fd_implicit_euler_200/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24/batch_2026-07-08_22-19-34/run_burgers_1d_viscous_periodic_2026-07-08_22-19-34/code/plan_plan_07_fd_implicit_euler_200/saved_solver_Dense_R1_run.py"
+    }
+  },
+  {
+    "plan_id": "plan_09_fem_imex_rk2_80",
+    "metrics": {
+      "runtime_s": 17.860865116119385,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 63.2124470130227,
+      "relative_residual": 81.03571792338386,
+      "num_attempts": 2,
+      "restarts_used": 0,
+      "restart_round": 1
+    },
+    "plan": {
+      "plan_id": "plan_09_fem_imex_rk2_80",
+      "description": "Finite element method with linear elements and IMEX RK2 time stepping treating convection explicitly and diffusion implicitly for efficiency.",
+      "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+      "spatial_discretization": {
+        "scheme": "fem",
+        "Nx": 80,
+        "Ny": null,
+        "Nz": null,
+        "order": 1,
+        "extra_parameters": {
+          "element_type": "linear",
+          "periodic": true
+        }
+      },
+      "time_stepping": {
+        "method": "IMEX RK2",
+        "dt": 0.001,
+        "Nt": 200,
+        "t_final": 0.2,
+        "explicit_or_implicit": "semi-implicit",
+        "order": 2,
+        "extra_parameters": {
+          "implicit_part": "diffusion",
+          "explicit_part": "convection"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_09_fem_imex_rk2_80",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "FEM with IMEX RK2 efficiently handles convection and diffusion; pre-execution found no issues."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/original24/batch_2026-07-08_22-19-34/run_burgers_1d_viscous_periodic_2026-07-08_22-19-34/code/plan_plan_09_fem_imex_rk2_80/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24/batch_2026-07-08_22-19-34/run_burgers_1d_viscous_periodic_2026-07-08_22-19-34/code/plan_plan_09_fem_imex_rk2_80/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24/batch_2026-07-08_22-19-34/run_burgers_1d_viscous_periodic_2026-07-08_22-19-34/code/plan_plan_09_fem_imex_rk2_80/saved_solver_Dense_R1_run.py"
+    }
+  }
+]

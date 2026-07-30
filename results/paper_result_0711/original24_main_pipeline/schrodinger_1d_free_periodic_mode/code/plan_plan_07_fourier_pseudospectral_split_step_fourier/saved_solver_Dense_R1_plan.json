@@ -1,0 +1,44 @@
+{
+  "plan_id": "plan_07_fourier_pseudospectral_split_step_fourier",
+  "description": "Fourier pseudospectral spatial discretization with split-step Fourier method exploiting linearity and periodicity for efficient time-stepping.",
+  "literature_reference": "Trefethen (2000), pseudospectral treatment of nonlinear terms.",
+  "spatial_discretization": {
+    "scheme": "spectral",
+    "Nx": 256,
+    "Ny": null,
+    "Nz": null,
+    "order": null,
+    "extra_parameters": {
+      "basis": "Fourier",
+      "domain": [
+        0.0,
+        6.283185307179586
+      ]
+    }
+  },
+  "time_stepping": {
+    "method": "Split-step Fourier",
+    "dt": 0.002,
+    "Nt": 500,
+    "t_final": 1.0,
+    "explicit_or_implicit": "semi-implicit",
+    "order": 2,
+    "extra_parameters": {}
+  },
+  "_plan_evaluation": {
+    "plan_id": "plan_07_fourier_pseudospectral_split_step_fourier",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "Periodic boundary conditions are compatible with spectral discretization.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  "_llm_score": 99,
+  "_llm_score_rationale": "Split-step Fourier is highly efficient and accurate for linear periodic Schrödinger equations, exploiting the problem structure for optimal performance."
+}

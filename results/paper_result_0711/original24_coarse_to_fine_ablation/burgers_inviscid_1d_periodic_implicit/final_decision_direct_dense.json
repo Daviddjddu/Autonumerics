@@ -1,0 +1,26 @@
+{
+  "best_plan_id": "plan_01_fv_upwind_explicit",
+  "reasoning": "Plan 01 (explicit upwind FV with SSPRK3) achieves the lowest residual errors (residual_l2 = 0.00799, relative_residual = 0.0045) among all plans, with a very fast runtime (0.022s). Plan 03 (implicit upwind FV) is slightly faster (0.0065s) but has higher residuals (residual_l2 = 0.0177, relative_residual = 0.0100). Plan 02 (explicit Godunov TVD) has catastrophic residuals (residual_l2 = 1.5e17, relative_residual = 1.0), indicating failure or instability, so it is discarded. Plan 04 (implicit Godunov TVD Crank-Nicolson) and Plan 08 (DG FEM implicit) have much higher residuals and are slower. All plans use appropriate methods for the inviscid Burgers equation with periodic BCs, but Plan 01 provides the best balance of accuracy and efficiency.",
+  "ranking": [
+    {
+      "plan_id": "plan_01_fv_upwind_explicit",
+      "rank": 1
+    },
+    {
+      "plan_id": "plan_03_fv_upwind_implicit_euler",
+      "rank": 2
+    },
+    {
+      "plan_id": "plan_08_fem_discontinuous_galerkin_implicit",
+      "rank": 3
+    },
+    {
+      "plan_id": "plan_04_fv_godunov_tvd_implicit_crank_nicolson",
+      "rank": 4
+    },
+    {
+      "plan_id": "plan_02_fv_godunov_tvd_explicit",
+      "rank": 5
+    }
+  ]
+}

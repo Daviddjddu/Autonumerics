@@ -1,0 +1,52 @@
+[
+  {
+    "plan_id": "plan_01_fd_cn_100",
+    "score": 100,
+    "rationale": "Crank-Nicolson with central differences is stable and accurate for viscous Burgers with periodic BCs; pre-execution evaluation found no issues."
+  },
+  {
+    "plan_id": "plan_02_fv_upwind_rk3_200",
+    "score": 89,
+    "rationale": "Upwind FV is robust for advection, but explicit RK3 is stability-restrictive for diffusion; pre-execution flagged this and recommended implicit/IMEX."
+  },
+  {
+    "plan_id": "plan_03_fv_godunov_tvd_rk2_150",
+    "score": 100,
+    "rationale": "Godunov/TVD with IMEX RK2 is highly suitable for nonlinear transport with diffusion; pre-execution evaluation found no issues."
+  },
+  {
+    "plan_id": "plan_04_spectral_fourier_rk4_128",
+    "score": 80,
+    "rationale": "Spectral accuracy is excellent for smooth/periodic problems, but explicit RK4 is stability-limited for diffusion and lacks shock-capturing; flagged in evaluation."
+  },
+  {
+    "plan_id": "plan_05_fem_crank_nicolson_50",
+    "score": 100,
+    "rationale": "FEM with Crank-Nicolson is stable and robust for this PDE; moderate resolution but no structural issues per evaluation."
+  },
+  {
+    "plan_id": "plan_06_fv_weno_rk3_256",
+    "score": 89,
+    "rationale": "WENO5 FV is excellent for nonlinear transport, but explicit RK3 is stability-restrictive for diffusion; flagged in evaluation."
+  },
+  {
+    "plan_id": "plan_07_fd_implicit_euler_200",
+    "score": 100,
+    "rationale": "Fully implicit Euler is unconditionally stable and robust, though only first-order accurate in time; pre-execution found no issues."
+  },
+  {
+    "plan_id": "plan_08_fv_upwind_euler_100",
+    "score": 89,
+    "rationale": "First-order upwind FV is robust but low accuracy; explicit Euler is stability-restrictive for diffusion; flagged in evaluation."
+  },
+  {
+    "plan_id": "plan_09_fem_imex_rk2_80",
+    "score": 100,
+    "rationale": "FEM with IMEX RK2 efficiently handles convection and diffusion; pre-execution found no issues."
+  },
+  {
+    "plan_id": "plan_10_spectral_imex_rk3_64",
+    "score": 100,
+    "rationale": "Spectral IMEX RK3 efficiently and accurately handles periodic Burgers with diffusion; pre-execution found no issues."
+  }
+]

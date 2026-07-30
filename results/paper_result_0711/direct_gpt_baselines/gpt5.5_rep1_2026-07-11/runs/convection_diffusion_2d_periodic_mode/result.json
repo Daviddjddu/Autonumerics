@@ -1,0 +1,6 @@
+{
+  "problem_id": "convection_diffusion_2d_periodic_mode",
+  "status": "failed",
+  "error": "Solver returned 'u' with shape (281, 64, 64), fewer dimensions than the 4 spatial coordinates provided.",
+  "traceback": "Traceback (most recent call last):\n  File \"./direct_gpt_5.5/direct_gpt55_batch.py\", line 311, in _evaluate_one\n    result = run_generated_solver(code, visible, plan)\n  File \"./paper_basis_0710/scripts/runner_single_prob.py\", line 1222, in run_generated_solver\n    raise ValueError(\n    ...<2 lines>...\n    )\nValueError: Solver returned 'u' with shape (281, 64, 64), fewer dimensions than the 4 spatial coordinates provided.\n"
+}

@@ -1,0 +1,26 @@
+{
+  "best_plan_id": "plan_02_fd_4th_order_runge_kutta",
+  "reasoning": "All plans use appropriate boundary conditions and stable time steps for the wave equation. Plan 02 (4th-order FD + RK4) achieves the smallest L2 error (1.1e-11), which is orders of magnitude better than all other plans, including the next-best (plan 01, L2 error 1.3e-7). Although plan 02 is slower (0.19s vs 0.009s for plan 01), the accuracy gain is overwhelming and justifies the moderate runtime increase. Plans 04 and 05 have extremely large errors (L2 error ~1), indicating implementation or method issues, and are ruled out. Plan 03 is fast but much less accurate (L2 error 2.1e-6). Therefore, plan 02 is the clear best choice for balancing accuracy and efficiency.",
+  "ranking": [
+    {
+      "plan_id": "plan_02_fd_4th_order_runge_kutta",
+      "rank": 1
+    },
+    {
+      "plan_id": "plan_01_fd_2nd_order_leapfrog",
+      "rank": 2
+    },
+    {
+      "plan_id": "plan_03_fem_linear_elements_central_difference_time",
+      "rank": 3
+    },
+    {
+      "plan_id": "plan_04_fem_quadratic_elements_implicit_midpoint",
+      "rank": 4
+    },
+    {
+      "plan_id": "plan_05_spectral_chebyshev_collocation_runge_kutta",
+      "rank": 5
+    }
+  ]
+}

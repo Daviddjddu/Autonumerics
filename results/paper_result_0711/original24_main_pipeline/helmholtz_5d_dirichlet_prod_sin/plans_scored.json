@@ -1,0 +1,32 @@
+[
+  {
+    "plan_id": "plan_fd_loworder_5d",
+    "score": 90,
+    "rationale": "This plan is stable and efficient, but the low-order scheme and moderate grid may not provide sufficient accuracy for a 5D Helmholtz problem. Acceptable with modifications to increase resolution."
+  },
+  {
+    "plan_id": "plan_fd_highorder_5d",
+    "score": 95,
+    "rationale": "Higher-order finite differences and a finer grid improve accuracy while retaining stability and efficiency. Well-suited for the problem, though further grid specification is recommended."
+  },
+  {
+    "plan_id": "plan_fem_linear_5d",
+    "score": 90,
+    "rationale": "Linear FEM is robust and stable, but the coarse grid limits accuracy in high dimensions. Acceptable with modifications to increase resolution or justify the grid."
+  },
+  {
+    "plan_id": "plan_fem_quadratic_5d",
+    "score": 90,
+    "rationale": "Quadratic FEM improves accuracy over linear, but the grid is still coarse for 5D. Stable and efficient, but needs higher resolution for best results."
+  },
+  {
+    "plan_id": "plan_fd_spectral_5d",
+    "score": 95,
+    "rationale": "Pseudospectral methods offer high accuracy and stability for smooth solutions, and the moderate grid is a good compromise for 5D. Grid details should be specified, but this is a strong plan."
+  },
+  {
+    "plan_id": "plan_fem_hp_5d",
+    "score": 90,
+    "rationale": "hp-FEM is robust and can achieve high accuracy, but the grid is relatively coarse for 5D. Acceptable with modifications to grid or justification via convergence."
+  }
+]

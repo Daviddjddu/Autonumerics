@@ -1,0 +1,262 @@
+[
+  {
+    "plan_id": "plan_fd_upwind_fast_marching",
+    "description": "Use a finite difference upwind scheme combined with the Fast Marching Method on a structured grid to solve the static Eikonal equation with obstacle.",
+    "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 200,
+      "Ny": 200,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "grid_type": "uniform Cartesian",
+        "obstacle_mask": "disk at (0.5,0.5) radius 0.15 excluded",
+        "boundary_conditions": "Dirichlet seed at nearest node to (0.1,0.1), state-constraint at outer and obstacle boundaries"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_fd_upwind_fast_sweeping",
+    "description": "Finite difference upwind discretization with Fast Sweeping Method for efficient solution of the static Eikonal equation on a structured grid with obstacle.",
+    "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 150,
+      "Ny": 150,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "grid_type": "uniform Cartesian",
+        "obstacle_mask": "disk at (0.5,0.5) radius 0.15 excluded",
+        "boundary_conditions": "Dirichlet seed at nearest node to (0.1,0.1), state-constraint at outer and obstacle boundaries"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_fem_linear_lagrange",
+    "description": "Conforming linear Lagrange finite element method on an unstructured mesh resolving the obstacle boundary, solving the static Eikonal equation via a nonlinear solver.",
+    "literature_reference": "Brenner & Scott (2008), conforming Galerkin finite elements.",
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": null,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "mesh_type": "unstructured triangular mesh refined near obstacle",
+        "boundary_conditions": "Dirichlet seed at node nearest (0.1,0.1), state-constraint on outer and obstacle boundaries",
+        "nonlinear_solver": "Newton or fixed-point iteration"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_fem_quadratic_lagrange",
+    "description": "Higher-order quadratic Lagrange finite element method on an unstructured mesh with obstacle boundary conformity, improving accuracy of the static Eikonal solution.",
+    "literature_reference": "Brenner & Scott (2008), conforming Galerkin finite elements.",
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": null,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "mesh_type": "unstructured triangular mesh refined near obstacle",
+        "boundary_conditions": "Dirichlet seed at node nearest (0.1,0.1), state-constraint on outer and obstacle boundaries",
+        "nonlinear_solver": "Newton or fixed-point iteration"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_fd_second_order_eno",
+    "description": "Second-order finite difference ENO (Essentially Non-Oscillatory) scheme on a structured grid to approximate the Eikonal equation with obstacle, capturing sharp gradients near boundaries.",
+    "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 180,
+      "Ny": 180,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_type": "uniform Cartesian",
+        "obstacle_mask": "disk at (0.5,0.5) radius 0.15 excluded",
+        "boundary_conditions": "Dirichlet seed at nearest node to (0.1,0.1), state-constraint at outer and obstacle boundaries"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_fem_discontinuous_galerkin",
+    "description": "Discontinuous Galerkin finite element method on an unstructured mesh with obstacle boundary conformity, enabling local hp-refinement and sharp resolution of the Eikonal solution.",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": null,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "mesh_type": "unstructured triangular mesh refined near obstacle",
+        "boundary_conditions": "Dirichlet seed at node nearest (0.1,0.1), state-constraint on outer and obstacle boundaries",
+        "method_variant": "discontinuous Galerkin"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_fd_first_order_fast_marching_coarse",
+    "description": "Coarse grid first-order finite difference upwind scheme with Fast Marching Method for rapid approximate solution of the Eikonal equation with obstacle.",
+    "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 100,
+      "Ny": 100,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "grid_type": "uniform Cartesian",
+        "obstacle_mask": "disk at (0.5,0.5) radius 0.15 excluded",
+        "boundary_conditions": "Dirichlet seed at nearest node to (0.1,0.1), state-constraint at outer and obstacle boundaries"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_fem_linear_lagrange_adaptive_mesh",
+    "description": "Linear Lagrange finite element method on an adaptively refined unstructured mesh focusing resolution near the obstacle and seed point for improved accuracy.",
+    "literature_reference": "Brenner & Scott (2008), conforming Galerkin finite elements.",
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": null,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "mesh_type": "adaptive unstructured triangular mesh",
+        "refinement_criteria": "error indicators near obstacle boundary and seed point",
+        "boundary_conditions": "Dirichlet seed at node nearest (0.1,0.1), state-constraint on outer and obstacle boundaries"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_fd_second_order_weno",
+    "description": "Second-order finite difference WENO (Weighted Essentially Non-Oscillatory) scheme on a structured grid to accurately capture gradients and corners in the Eikonal solution with obstacle.",
+    "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 180,
+      "Ny": 180,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_type": "uniform Cartesian",
+        "obstacle_mask": "disk at (0.5,0.5) radius 0.15 excluded",
+        "boundary_conditions": "Dirichlet seed at nearest node to (0.1,0.1), state-constraint at outer and obstacle boundaries"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_fem_linear_lagrange_level_set_obstacle",
+    "description": "Linear Lagrange FEM on unstructured mesh using level set function to represent obstacle boundary implicitly, enforcing state-constraint boundaries via penalization.",
+    "literature_reference": "Brenner & Scott (2008), conforming Galerkin finite elements.",
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": null,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "mesh_type": "unstructured triangular mesh",
+        "obstacle_representation": "level set implicit function with penalization",
+        "boundary_conditions": "Dirichlet seed at node nearest (0.1,0.1), state-constraint enforced via penalization on obstacle and outer boundary"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  }
+]

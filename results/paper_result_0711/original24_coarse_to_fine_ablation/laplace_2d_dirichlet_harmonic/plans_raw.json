@@ -1,0 +1,252 @@
+[
+  {
+    "plan_id": "plan_fd_50x50_dirichlet",
+    "description": "Second-order finite difference discretization on a 50x50 grid with Dirichlet BCs",
+    "literature_reference": "Strikwerda (2004), finite-difference elliptic discretizations",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 50,
+      "Ny": 50,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "stencil": "5-point Laplacian"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_fd_100x100_dirichlet",
+    "description": "Higher resolution second-order finite difference discretization on a 100x100 grid with Dirichlet BCs",
+    "literature_reference": "Strikwerda (2004), finite-difference elliptic discretizations",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 100,
+      "Ny": 100,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "stencil": "5-point Laplacian"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_fem_linear_triangles",
+    "description": "Linear Lagrange finite element method on an unstructured triangular mesh with Dirichlet BCs",
+    "literature_reference": "Brenner & Scott (2008), conforming Galerkin finite elements",
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 50,
+      "Ny": 50,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "element_type": "triangular",
+        "mesh_type": "unstructured",
+        "mesh_generation": "uniform refinement"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_fem_quadratic_triangles",
+    "description": "Quadratic Lagrange finite element method on an unstructured triangular mesh with Dirichlet BCs",
+    "literature_reference": "Brenner & Scott (2008), conforming Galerkin finite elements",
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 50,
+      "Ny": 50,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "element_type": "triangular",
+        "mesh_type": "unstructured",
+        "mesh_generation": "uniform refinement"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_fem_linear_quadrilaterals",
+    "description": "Linear Lagrange finite element method on structured quadrilateral mesh with Dirichlet BCs",
+    "literature_reference": "Brenner & Scott (2008), conforming Galerkin finite elements",
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 40,
+      "Ny": 40,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "element_type": "quadrilateral",
+        "mesh_type": "structured"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_fem_quadratic_quadrilaterals",
+    "description": "Quadratic Lagrange finite element method on structured quadrilateral mesh with Dirichlet BCs",
+    "literature_reference": "Brenner & Scott (2008), conforming Galerkin finite elements",
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 40,
+      "Ny": 40,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "element_type": "quadrilateral",
+        "mesh_type": "structured"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_fd_25x25_coarse_grid",
+    "description": "Coarse grid second-order finite difference discretization on 25x25 grid with Dirichlet BCs for fast approximate solution",
+    "literature_reference": "Strikwerda (2004), finite-difference elliptic discretizations",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 25,
+      "Ny": 25,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "stencil": "5-point Laplacian"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_fem_cg_p1_adaptive_mesh",
+    "description": "Linear conforming Galerkin FEM with adaptive mesh refinement near boundary layers",
+    "literature_reference": "Brenner & Scott (2008), conforming Galerkin finite elements",
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 60,
+      "Ny": 60,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "element_type": "triangular",
+        "mesh_type": "adaptive",
+        "refinement_strategy": "error_estimator_based"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_fd_9_point_laplacian_50x50",
+    "description": "Finite difference discretization using a 9-point Laplacian stencil on a 50x50 grid with Dirichlet BCs",
+    "literature_reference": "Strikwerda (2004), finite-difference elliptic discretizations",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 50,
+      "Ny": 50,
+      "Nz": null,
+      "order": 4,
+      "extra_parameters": {
+        "stencil": "9-point Laplacian"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_fem_mixed_formulation_p1",
+    "description": "Mixed finite element method (e.g., Raviart-Thomas elements) for Laplace equation on triangular mesh with Dirichlet BCs",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 40,
+      "Ny": 40,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "element_type": "triangular",
+        "mixed_formulation": true,
+        "element_family": "Raviart-Thomas"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  }
+]

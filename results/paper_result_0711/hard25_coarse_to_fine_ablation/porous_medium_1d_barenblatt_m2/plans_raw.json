@@ -1,0 +1,272 @@
+[
+  {
+    "plan_id": "plan_fd_cn_100",
+    "description": "Finite difference spatial discretization with Crank-Nicolson implicit time stepping, medium resolution",
+    "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 100,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_spacing": 0.08,
+        "boundary_conditions": "homogeneous Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": "Crank-Nicolson",
+      "dt": 0.01,
+      "Nt": 200,
+      "t_final": 3.0,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "stability_notes": "Unconditionally stable for linear diffusion; nonlinear iteration required for (u^2)_xx term"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_be_200",
+    "description": "Finite difference spatial discretization with backward Euler implicit time stepping, high resolution",
+    "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 200,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_spacing": 0.04,
+        "boundary_conditions": "homogeneous Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": "Backward Euler",
+      "dt": 0.005,
+      "Nt": 400,
+      "t_final": 3.0,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {
+        "stability_notes": "Unconditionally stable, suitable for nonlinear diffusion"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_rk4_50",
+    "description": "Finite difference spatial discretization with explicit classical Runge-Kutta 4th order time stepping, low resolution",
+    "literature_reference": "Strikwerda (2004), standard Runge-Kutta time integration for nonstiff semi-discrete systems.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 50,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_spacing": 0.16,
+        "boundary_conditions": "homogeneous Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": "RK4",
+      "dt": 0.0005,
+      "Nt": 4000,
+      "t_final": 3.0,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {
+        "stability_notes": "Small dt required due to nonlinear diffusion CFL-like constraint"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_imex_100",
+    "description": "Finite difference spatial discretization with IMEX time stepping: implicit for diffusion term, explicit for nonlinear terms",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 100,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_spacing": 0.08,
+        "boundary_conditions": "homogeneous Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": "IMEX Euler",
+      "dt": 0.01,
+      "Nt": 200,
+      "t_final": 3.0,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 1,
+      "extra_parameters": {
+        "stability_notes": "Implicit treatment of diffusion stabilizes stiff terms; explicit nonlinear terms handled with stability-limited dt"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_cn_50_high_order",
+    "description": "Finite difference spatial discretization with 4th order central differences and Crank-Nicolson time stepping, low resolution",
+    "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 50,
+      "Ny": null,
+      "Nz": null,
+      "order": 4,
+      "extra_parameters": {
+        "grid_spacing": 0.16,
+        "boundary_conditions": "homogeneous Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": "Crank-Nicolson",
+      "dt": 0.02,
+      "Nt": 100,
+      "t_final": 3.0,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "stability_notes": "Higher spatial order improves accuracy; implicit time stepping ensures stability"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_rk3_150",
+    "description": "Finite difference spatial discretization with 2nd order differences and explicit 3rd order Runge-Kutta time stepping, medium-high resolution",
+    "literature_reference": "Strikwerda (2004), standard Runge-Kutta time integration for nonstiff semi-discrete systems.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 150,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_spacing": 0.0533,
+        "boundary_conditions": "homogeneous Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": "RK3 SSP",
+      "dt": 0.001,
+      "Nt": 2000,
+      "t_final": 3.0,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "stability_notes": "Strong stability preserving RK3 to handle nonlinear diffusion with moderate dt"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_be_50_coarse",
+    "description": "Finite difference spatial discretization with backward Euler implicit time stepping, low resolution coarse grid",
+    "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 50,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_spacing": 0.16,
+        "boundary_conditions": "homogeneous Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": "Backward Euler",
+      "dt": 0.02,
+      "Nt": 100,
+      "t_final": 3.0,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {
+        "stability_notes": "Robust but low accuracy implicit scheme for nonlinear diffusion"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_cn_300",
+    "description": "Finite difference spatial discretization with Crank-Nicolson implicit time stepping, high resolution fine grid",
+    "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 300,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_spacing": 0.0267,
+        "boundary_conditions": "homogeneous Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": "Crank-Nicolson",
+      "dt": 0.005,
+      "Nt": 400,
+      "t_final": 3.0,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "stability_notes": "Fine grid with implicit time stepping for accurate nonlinear diffusion solution"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_imex_rk2_100",
+    "description": "Finite difference spatial discretization with IMEX 2nd order Runge-Kutta time stepping, medium resolution",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 100,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_spacing": 0.08,
+        "boundary_conditions": "homogeneous Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": "IMEX RK2",
+      "dt": 0.01,
+      "Nt": 200,
+      "t_final": 3.0,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 2,
+      "extra_parameters": {
+        "stability_notes": "Second order IMEX RK balances stability and accuracy for nonlinear diffusion"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_rk4_100",
+    "description": "Finite difference spatial discretization with 2nd order differences and explicit classical Runge-Kutta 4th order time stepping, medium resolution",
+    "literature_reference": "Strikwerda (2004), standard Runge-Kutta time integration for nonstiff semi-discrete systems.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 100,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_spacing": 0.08,
+        "boundary_conditions": "homogeneous Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": "RK4",
+      "dt": 0.001,
+      "Nt": 2000,
+      "t_final": 3.0,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {
+        "stability_notes": "Small explicit dt required for nonlinear diffusion stability"
+      }
+    }
+  }
+]

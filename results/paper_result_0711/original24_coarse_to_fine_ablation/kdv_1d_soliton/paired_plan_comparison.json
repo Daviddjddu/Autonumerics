@@ -1,0 +1,242 @@
+[
+  {
+    "problem_id": "kdv_1d_soliton",
+    "plan_id": "plan_fd_cn_implicit_highres",
+    "coarse_success": true,
+    "direct_success": true,
+    "coarse_rejected_before_dense": false,
+    "coarse_execution_stage_runtime_s": 117.73289799690247,
+    "direct_execution_stage_runtime_s": 13.642545938491821,
+    "runtime_delta_s_direct_minus_coarse": -104.09035205841064,
+    "runtime_reduction_percent_vs_direct": -762.9833355717312,
+    "coarse_dense_attempted": true,
+    "direct_dense_attempted": true,
+    "coarse_total_coarse_attempts": 1,
+    "coarse_total_dense_attempts": 3,
+    "direct_total_dense_attempts": 2,
+    "coarse_metrics": {
+      "l2_error": 5.136945899978083,
+      "max_error": 1.2191413434764844,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 117.73289799690247,
+      "analytic_skipped": false,
+      "analytic_error_note": null,
+      "explicit_l2_required": true,
+      "quality_metric_valid": true,
+      "residual_note": ""
+    },
+    "direct_metrics": {
+      "l2_error": 30.51431517671624,
+      "max_error": 7.507804499366101,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 13.642545938491821,
+      "analytic_skipped": false,
+      "analytic_error_note": null,
+      "explicit_l2_required": true,
+      "quality_metric_valid": true,
+      "residual_note": ""
+    },
+    "coarse_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 5.136945899978083
+    },
+    "direct_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 30.51431517671624
+    }
+  },
+  {
+    "problem_id": "kdv_1d_soliton",
+    "plan_id": "plan_fd_adi_implicit_medium",
+    "coarse_success": true,
+    "direct_success": true,
+    "coarse_rejected_before_dense": false,
+    "coarse_execution_stage_runtime_s": 0.11685800552368164,
+    "direct_execution_stage_runtime_s": 0.09204411506652832,
+    "runtime_delta_s_direct_minus_coarse": -0.02481389045715332,
+    "runtime_reduction_percent_vs_direct": -26.958693056278673,
+    "coarse_dense_attempted": true,
+    "direct_dense_attempted": true,
+    "coarse_total_coarse_attempts": 1,
+    "coarse_total_dense_attempts": 1,
+    "direct_total_dense_attempts": 1,
+    "coarse_metrics": {
+      "l2_error": 4.84269255422578,
+      "max_error": 1.0031259290136718,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 0.11685800552368164,
+      "analytic_skipped": false,
+      "analytic_error_note": null,
+      "explicit_l2_required": true,
+      "quality_metric_valid": true,
+      "residual_note": ""
+    },
+    "direct_metrics": {
+      "l2_error": 4.84269255422578,
+      "max_error": 1.0031259290136718,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 0.09204411506652832,
+      "analytic_skipped": false,
+      "analytic_error_note": null,
+      "explicit_l2_required": true,
+      "quality_metric_valid": true,
+      "residual_note": ""
+    },
+    "coarse_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 4.84269255422578
+    },
+    "direct_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 4.84269255422578
+    }
+  },
+  {
+    "problem_id": "kdv_1d_soliton",
+    "plan_id": "plan_fd_imex_rk4_medium",
+    "coarse_success": true,
+    "direct_success": true,
+    "coarse_rejected_before_dense": false,
+    "coarse_execution_stage_runtime_s": 0.13117194175720215,
+    "direct_execution_stage_runtime_s": 0.08519101142883301,
+    "runtime_delta_s_direct_minus_coarse": -0.04598093032836914,
+    "runtime_reduction_percent_vs_direct": -53.97392231547897,
+    "coarse_dense_attempted": true,
+    "direct_dense_attempted": true,
+    "coarse_total_coarse_attempts": 1,
+    "coarse_total_dense_attempts": 1,
+    "direct_total_dense_attempts": 1,
+    "coarse_metrics": {
+      "l2_error": 5.034470654658736,
+      "max_error": 0.9988713610069488,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 0.13117194175720215,
+      "analytic_skipped": false,
+      "analytic_error_note": null,
+      "explicit_l2_required": true,
+      "quality_metric_valid": true,
+      "residual_note": ""
+    },
+    "direct_metrics": {
+      "l2_error": 5.034470654658736,
+      "max_error": 0.9988713610069488,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 0.08519101142883301,
+      "analytic_skipped": false,
+      "analytic_error_note": null,
+      "explicit_l2_required": true,
+      "quality_metric_valid": true,
+      "residual_note": ""
+    },
+    "coarse_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 5.034470654658736
+    },
+    "direct_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 5.034470654658736
+    }
+  },
+  {
+    "problem_id": "kdv_1d_soliton",
+    "plan_id": "plan_fd_cn_implicit_loworder",
+    "coarse_success": true,
+    "direct_success": true,
+    "coarse_rejected_before_dense": false,
+    "coarse_execution_stage_runtime_s": 0.011058807373046875,
+    "direct_execution_stage_runtime_s": 0.008334875106811523,
+    "runtime_delta_s_direct_minus_coarse": -0.0027239322662353516,
+    "runtime_reduction_percent_vs_direct": -32.68114076489602,
+    "coarse_dense_attempted": true,
+    "direct_dense_attempted": true,
+    "coarse_total_coarse_attempts": 1,
+    "coarse_total_dense_attempts": 1,
+    "direct_total_dense_attempts": 1,
+    "coarse_metrics": {
+      "l2_error": 0.5380062137469672,
+      "max_error": 0.2289855995883043,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 0.011058807373046875,
+      "analytic_skipped": false,
+      "analytic_error_note": null,
+      "explicit_l2_required": true,
+      "quality_metric_valid": true,
+      "residual_note": ""
+    },
+    "direct_metrics": {
+      "l2_error": 0.5380062137469672,
+      "max_error": 0.2289855995883043,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 0.008334875106811523,
+      "analytic_skipped": false,
+      "analytic_error_note": null,
+      "explicit_l2_required": true,
+      "quality_metric_valid": true,
+      "residual_note": ""
+    },
+    "coarse_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 0.5380062137469672
+    },
+    "direct_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 0.5380062137469672
+    }
+  },
+  {
+    "problem_id": "kdv_1d_soliton",
+    "plan_id": "plan_fd_rk4_medium",
+    "coarse_success": true,
+    "direct_success": true,
+    "coarse_rejected_before_dense": false,
+    "coarse_execution_stage_runtime_s": 0.13759613037109375,
+    "direct_execution_stage_runtime_s": 0.07278800010681152,
+    "runtime_delta_s_direct_minus_coarse": -0.06480813026428223,
+    "runtime_reduction_percent_vs_direct": -89.03683322687893,
+    "coarse_dense_attempted": true,
+    "direct_dense_attempted": true,
+    "coarse_total_coarse_attempts": 1,
+    "coarse_total_dense_attempts": 1,
+    "direct_total_dense_attempts": 1,
+    "coarse_metrics": {
+      "l2_error": 0.0037160830866382923,
+      "max_error": 0.002009433465121002,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 0.13759613037109375,
+      "analytic_skipped": false,
+      "analytic_error_note": null,
+      "explicit_l2_required": true,
+      "quality_metric_valid": true,
+      "residual_note": ""
+    },
+    "direct_metrics": {
+      "l2_error": 0.0037160830866382923,
+      "max_error": 0.002009433465121002,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 0.07278800010681152,
+      "analytic_skipped": false,
+      "analytic_error_note": null,
+      "explicit_l2_required": true,
+      "quality_metric_valid": true,
+      "residual_note": ""
+    },
+    "coarse_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 0.0037160830866382923
+    },
+    "direct_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 0.0037160830866382923
+    }
+  }
+]

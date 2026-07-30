@@ -1,0 +1,45 @@
+{
+  "plan_id": "plan_05_finite_element_crank_nicolson",
+  "description": "Continuous Galerkin finite element method with piecewise linear elements in space and Crank-Nicolson implicit time-stepping for periodic Schrödinger equation.",
+  "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+  "spatial_discretization": {
+    "scheme": "fem",
+    "Nx": 100,
+    "Ny": null,
+    "Nz": null,
+    "order": 1,
+    "extra_parameters": {
+      "element_type": "Lagrange P1",
+      "boundary_conditions": "periodic",
+      "domain": [
+        0.0,
+        6.283185307179586
+      ]
+    }
+  },
+  "time_stepping": {
+    "method": "Crank-Nicolson",
+    "dt": 0.01,
+    "Nt": 100,
+    "t_final": 1.0,
+    "explicit_or_implicit": "implicit",
+    "order": 2,
+    "extra_parameters": {}
+  },
+  "_plan_evaluation": {
+    "plan_id": "plan_05_finite_element_crank_nicolson",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  "_llm_score": 93,
+  "_llm_score_rationale": "FEM with Crank-Nicolson is robust and stable, but piecewise linear elements are less accurate for smooth periodic solutions than spectral methods, and efficiency is lower for this class of problems."
+}

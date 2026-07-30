@@ -1,0 +1,282 @@
+[
+  {
+    "plan_id": "plan_01_fv_upwind_lowres",
+    "description": "Low-resolution finite volume upwind scheme with first-order spatial accuracy and explicit Euler time stepping",
+    "literature_reference": "LeVeque (2002), finite-volume and upwind ideas for transport.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 64,
+      "Ny": 64,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "flux_type": "upwind",
+        "reconstruction": "piecewise_constant"
+      }
+    },
+    "time_stepping": {
+      "method": "explicit_euler",
+      "dt": 0.005,
+      "Nt": 1257,
+      "t_final": 6.283185307179586,
+      "explicit_or_implicit": "explicit",
+      "order": 1,
+      "extra_parameters": {
+        "CFL": 0.5,
+        "output_dt": 0.01
+      }
+    }
+  },
+  {
+    "plan_id": "plan_02_fv_godunov_tvd_moderate",
+    "description": "Moderate-resolution finite volume Godunov scheme with TVD limiter and third-order SSPRK time stepping",
+    "literature_reference": "LeVeque (2002), Godunov/TVD finite-volume schemes.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 128,
+      "Ny": 128,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "flux_type": "godunov",
+        "limiter": "minmod",
+        "reconstruction": "piecewise_linear"
+      }
+    },
+    "time_stepping": {
+      "method": "ssp_runge_kutta_3",
+      "dt": 0.0025,
+      "Nt": 2513,
+      "t_final": 6.283185307179586,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL": 0.5,
+        "output_dt": 0.01
+      }
+    }
+  },
+  {
+    "plan_id": "plan_03_fv_weno_highres",
+    "description": "High-resolution finite volume WENO5 scheme with third-order SSPRK time stepping for sharp interface capturing",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 256,
+      "Ny": 256,
+      "Nz": null,
+      "order": 5,
+      "extra_parameters": {
+        "flux_type": "upwind",
+        "reconstruction": "WENO5"
+      }
+    },
+    "time_stepping": {
+      "method": "ssp_runge_kutta_3",
+      "dt": 0.00125,
+      "Nt": 5027,
+      "t_final": 6.283185307179586,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL": 0.5,
+        "output_dt": 0.01
+      }
+    }
+  },
+  {
+    "plan_id": "plan_04_fd_upwind_explicit_ssprk",
+    "description": "Finite difference first-order upwind scheme with third-order SSPRK explicit time stepping",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 128,
+      "Ny": 128,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "upwind_direction": "local_characteristic"
+      }
+    },
+    "time_stepping": {
+      "method": "ssp_runge_kutta_3",
+      "dt": 0.0025,
+      "Nt": 2513,
+      "t_final": 6.283185307179586,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL": 0.5,
+        "output_dt": 0.01
+      }
+    }
+  },
+  {
+    "plan_id": "plan_05_fd_lax_wendroff",
+    "description": "Finite difference second-order Lax-Wendroff scheme with explicit time stepping",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 128,
+      "Ny": 128,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {}
+    },
+    "time_stepping": {
+      "method": "explicit_euler",
+      "dt": 0.0015,
+      "Nt": 4189,
+      "t_final": 6.283185307179586,
+      "explicit_or_implicit": "explicit",
+      "order": 1,
+      "extra_parameters": {
+        "CFL": 0.4,
+        "output_dt": 0.01
+      }
+    }
+  },
+  {
+    "plan_id": "plan_06_spectral_fourier_pseudo",
+    "description": "Fourier spectral method with pseudo-spectral differentiation and explicit RK4 time stepping for smooth advection",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "spectral",
+      "Nx": 128,
+      "Ny": 128,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "basis": "Fourier",
+        "dealiasing": "2/3-rule"
+      }
+    },
+    "time_stepping": {
+      "method": "rk4",
+      "dt": 0.001,
+      "Nt": 6283,
+      "t_final": 6.283185307179586,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {
+        "CFL": 0.5,
+        "output_dt": 0.01
+      }
+    }
+  },
+  {
+    "plan_id": "plan_07_fem_linear_upwind",
+    "description": "Linear finite element method with streamline upwind Petrov-Galerkin (SUPG) stabilization and implicit-explicit (IMEX) time stepping",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 64,
+      "Ny": 64,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "stabilization": "SUPG",
+        "mesh_type": "structured_quad"
+      }
+    },
+    "time_stepping": {
+      "method": "imex_bdf2",
+      "dt": 0.01,
+      "Nt": 628,
+      "t_final": 6.283185307179586,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 2,
+      "extra_parameters": {
+        "output_dt": 0.01
+      }
+    }
+  },
+  {
+    "plan_id": "plan_08_fv_higher_order_tvd_muscl",
+    "description": "Finite volume MUSCL scheme with van Leer limiter and third-order SSPRK time stepping",
+    "literature_reference": "LeVeque (2002), Godunov/TVD finite-volume schemes.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 192,
+      "Ny": 192,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "flux_type": "godunov",
+        "limiter": "van Leer",
+        "reconstruction": "MUSCL"
+      }
+    },
+    "time_stepping": {
+      "method": "ssp_runge_kutta_3",
+      "dt": 0.0017,
+      "Nt": 3696,
+      "t_final": 6.283185307179586,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL": 0.5,
+        "output_dt": 0.01
+      }
+    }
+  },
+  {
+    "plan_id": "plan_09_fv_central_scheme_lax_friedrichs",
+    "description": "Finite volume central scheme with Lax-Friedrichs flux splitting and second-order Runge-Kutta time stepping",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 128,
+      "Ny": 128,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "flux_type": "central",
+        "flux_splitting": "lax_friedrichs",
+        "reconstruction": "piecewise_linear"
+      }
+    },
+    "time_stepping": {
+      "method": "rk2",
+      "dt": 0.002,
+      "Nt": 3142,
+      "t_final": 6.283185307179586,
+      "explicit_or_implicit": "explicit",
+      "order": 2,
+      "extra_parameters": {
+        "CFL": 0.5,
+        "output_dt": 0.01
+      }
+    }
+  },
+  {
+    "plan_id": "plan_10_fv_upwind_adaptive_mesh",
+    "description": "Adaptive mesh refinement finite volume upwind scheme with second-order spatial accuracy and third-order SSPRK time stepping",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 128,
+      "Ny": 128,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "flux_type": "upwind",
+        "reconstruction": "piecewise_linear",
+        "adaptive_mesh": true,
+        "refinement_criteria": "gradient_based"
+      }
+    },
+    "time_stepping": {
+      "method": "ssp_runge_kutta_3",
+      "dt": 0.0025,
+      "Nt": 2513,
+      "t_final": 6.283185307179586,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL": 0.5,
+        "output_dt": 0.01
+      }
+    }
+  }
+]

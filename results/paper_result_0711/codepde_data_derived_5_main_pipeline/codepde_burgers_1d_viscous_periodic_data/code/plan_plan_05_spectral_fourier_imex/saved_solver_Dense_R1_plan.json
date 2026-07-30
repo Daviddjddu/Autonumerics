@@ -1,0 +1,46 @@
+{
+  "plan_id": "plan_05_spectral_fourier_imex",
+  "description": "Fourier spectral spatial discretization with IMEX time stepping: implicit diffusion and explicit nonlinear convection",
+  "literature_reference": null,
+  "spatial_discretization": {
+    "scheme": "spectral",
+    "Nx": 512,
+    "Ny": null,
+    "Nz": null,
+    "order": null,
+    "extra_parameters": {
+      "basis": "Fourier",
+      "periodic_bc": true,
+      "dealising": "2/3_rule"
+    }
+  },
+  "time_stepping": {
+    "method": "IMEX RK3",
+    "dt": 0.001,
+    "Nt": 2000,
+    "t_final": 2.0,
+    "explicit_or_implicit": "semi-implicit",
+    "order": 3,
+    "extra_parameters": {
+      "implicit_diffusion": true,
+      "explicit_convection": true,
+      "output_dt": 0.01
+    }
+  },
+  "_plan_evaluation": {
+    "plan_id": "plan_05_spectral_fourier_imex",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "Periodic boundary conditions are compatible with spectral discretization.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  "_llm_score": 100,
+  "_llm_score_rationale": "IMEX spectral method is ideal for periodic, viscous Burgers, combining stability, high accuracy, and efficiency. Fully accepted by pre-execution evaluation."
+}

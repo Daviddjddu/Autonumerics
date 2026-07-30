@@ -1,0 +1,284 @@
+[
+  {
+    "plan_id": "plan_fd_upwind_rk3",
+    "description": "First-order upwind finite difference spatial discretization with third-order explicit Runge-Kutta time stepping for sharp front capturing.",
+    "literature_reference": "Strikwerda (2004), standard Runge-Kutta time integration for nonstiff semi-discrete systems.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 200,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "upwind": true,
+        "flux_function": "fractional flow f(S) = S^2 / (S^2 + M*(1-S)^2)"
+      }
+    },
+    "time_stepping": {
+      "method": "RK3",
+      "dt": 0.0025,
+      "Nt": 200,
+      "t_final": 0.5,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL": 0.9,
+        "output_dt": 0.005
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_weno5_rk4",
+    "description": "Fifth-order WENO finite difference spatial discretization with classical fourth-order explicit Runge-Kutta time stepping for high-resolution shock capturing.",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 400,
+      "Ny": null,
+      "Nz": null,
+      "order": 5,
+      "extra_parameters": {
+        "reconstruction": "WENO5",
+        "flux_function": "fractional flow f(S) = S^2 / (S^2 + M*(1-S)^2)"
+      }
+    },
+    "time_stepping": {
+      "method": "RK4",
+      "dt": 0.00125,
+      "Nt": 400,
+      "t_final": 0.5,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {
+        "CFL": 0.6,
+        "output_dt": 0.005
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_lax_friedrichs_euler",
+    "description": "First-order Lax-Friedrichs finite difference scheme with forward Euler time stepping for robust but diffusive solution of sharp fronts.",
+    "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 100,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "flux_function": "fractional flow f(S) = S^2 / (S^2 + M*(1-S)^2)",
+        "numerical_viscosity": "Lax-Friedrichs"
+      }
+    },
+    "time_stepping": {
+      "method": "Forward Euler",
+      "dt": 0.005,
+      "Nt": 100,
+      "t_final": 0.5,
+      "explicit_or_implicit": "explicit",
+      "order": 1,
+      "extra_parameters": {
+        "CFL": 0.8,
+        "output_dt": 0.01
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_muscl_rk3",
+    "description": "Second-order MUSCL finite difference scheme with slope limiting and third-order Runge-Kutta time stepping for non-oscillatory sharp front resolution.",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 300,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "reconstruction": "MUSCL",
+        "slope_limiter": "minmod",
+        "flux_function": "fractional flow f(S) = S^2 / (S^2 + M*(1-S)^2)"
+      }
+    },
+    "time_stepping": {
+      "method": "RK3",
+      "dt": 0.002,
+      "Nt": 250,
+      "t_final": 0.5,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL": 0.9,
+        "output_dt": 0.005
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fv_godunov_rk2",
+    "description": "First-order finite volume Godunov scheme with second-order strong stability preserving Runge-Kutta time stepping for entropy-satisfying shock capturing.",
+    "literature_reference": "LeVeque (2002), Finite Volume Methods for Hyperbolic Problems (cited indirectly).",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 150,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "flux_solver": "Godunov",
+        "flux_function": "fractional flow f(S) = S^2 / (S^2 + M*(1-S)^2)"
+      }
+    },
+    "time_stepping": {
+      "method": "SSP RK2",
+      "dt": 0.0033,
+      "Nt": 152,
+      "t_final": 0.5,
+      "explicit_or_implicit": "explicit",
+      "order": 2,
+      "extra_parameters": {
+        "CFL": 0.9,
+        "output_dt": 0.005
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fv_hllc_rk3",
+    "description": "Second-order finite volume scheme with HLLC approximate Riemann solver and third-order Runge-Kutta time stepping for sharp front resolution.",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 250,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "flux_solver": "HLLC",
+        "reconstruction": "linear with minmod limiter",
+        "flux_function": "fractional flow f(S) = S^2 / (S^2 + M*(1-S)^2)"
+      }
+    },
+    "time_stepping": {
+      "method": "RK3",
+      "dt": 0.002,
+      "Nt": 250,
+      "t_final": 0.5,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL": 0.85,
+        "output_dt": 0.005
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_central_rk4",
+    "description": "Second-order central finite difference spatial discretization with classical fourth-order explicit Runge-Kutta time stepping for smooth regions away from shocks.",
+    "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 300,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "flux_function": "fractional flow f(S) = S^2 / (S^2 + M*(1-S)^2)",
+        "central_difference": true
+      }
+    },
+    "time_stepping": {
+      "method": "RK4",
+      "dt": 0.0015,
+      "Nt": 333,
+      "t_final": 0.5,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {
+        "CFL": 0.5,
+        "output_dt": 0.005
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_upwind_euler",
+    "description": "Low-order first-order upwind finite difference with forward Euler time stepping for a simple baseline solution.",
+    "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 100,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "upwind": true,
+        "flux_function": "fractional flow f(S) = S^2 / (S^2 + M*(1-S)^2)"
+      }
+    },
+    "time_stepping": {
+      "method": "Forward Euler",
+      "dt": 0.005,
+      "Nt": 100,
+      "t_final": 0.5,
+      "explicit_or_implicit": "explicit",
+      "order": 1,
+      "extra_parameters": {
+        "CFL": 0.8,
+        "output_dt": 0.01
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_weno3_rk3",
+    "description": "Third-order WENO finite difference spatial discretization with third-order Runge-Kutta time stepping for moderate accuracy and shock capturing.",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 300,
+      "Ny": null,
+      "Nz": null,
+      "order": 3,
+      "extra_parameters": {
+        "reconstruction": "WENO3",
+        "flux_function": "fractional flow f(S) = S^2 / (S^2 + M*(1-S)^2)"
+      }
+    },
+    "time_stepping": {
+      "method": "RK3",
+      "dt": 0.002,
+      "Nt": 250,
+      "t_final": 0.5,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL": 0.85,
+        "output_dt": 0.005
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fv_rusanov_rk2",
+    "description": "First-order finite volume scheme with Rusanov flux and second-order SSP Runge-Kutta time stepping for robust shock capturing with moderate dissipation.",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 200,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "flux_solver": "Rusanov",
+        "flux_function": "fractional flow f(S) = S^2 / (S^2 + M*(1-S)^2)"
+      }
+    },
+    "time_stepping": {
+      "method": "SSP RK2",
+      "dt": 0.0025,
+      "Nt": 200,
+      "t_final": 0.5,
+      "explicit_or_implicit": "explicit",
+      "order": 2,
+      "extra_parameters": {
+        "CFL": 0.9,
+        "output_dt": 0.005
+      }
+    }
+  }
+]

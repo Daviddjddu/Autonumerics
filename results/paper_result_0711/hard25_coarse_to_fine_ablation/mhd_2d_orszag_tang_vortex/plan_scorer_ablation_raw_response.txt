@@ -1,0 +1,52 @@
+[
+  {
+    "plan_id": "plan_fd_rk3_128",
+    "score": 100,
+    "rationale": "Accepted by pre-execution evaluation with perfect scores in all categories; explicit TVD RK3 is robust for nonstiff MHD with periodic BCs and moderate grid resolution."
+  },
+  {
+    "plan_id": "plan_fd_rk4_256",
+    "score": 97,
+    "rationale": "Accepted with modification; high accuracy and resolution, but cost is penalized due to expensive time-history storage and computational load, as noted in evaluation."
+  },
+  {
+    "plan_id": "plan_fd_implicit_euler_64",
+    "score": 100,
+    "rationale": "Accepted with perfect scores; implicit Euler is unconditionally stable and robust, though only first-order accurate, but this is offset by stability and efficiency at coarse resolution."
+  },
+  {
+    "plan_id": "plan_fd_imex_rk_128",
+    "score": 100,
+    "rationale": "Accepted with perfect scores; IMEX RK is well-suited for mixed stiff/nonstiff terms in MHD, providing a good balance of stability and accuracy."
+  },
+  {
+    "plan_id": "plan_fv_rusanov_128_rk3",
+    "score": 100,
+    "rationale": "Accepted with perfect scores; finite volume with Rusanov flux and TVD RK3 is robust for shock-capturing and transport-dominated MHD, as confirmed by evaluation."
+  },
+  {
+    "plan_id": "plan_fv_weno5_rk3_128",
+    "score": 100,
+    "rationale": "Accepted with perfect scores; WENO5 with TVD RK3 is highly accurate and robust for MHD, especially for resolving discontinuities and complex wave structures."
+  },
+  {
+    "plan_id": "plan_spectral_fourier_rk4_64",
+    "score": 100,
+    "rationale": "Accepted with perfect scores; spectral Fourier methods are ideal for smooth periodic problems, and RK4 provides high accuracy for nonstiff evolution."
+  },
+  {
+    "plan_id": "plan_spectral_fourier_imex_128",
+    "score": 100,
+    "rationale": "Accepted with perfect scores; spectral IMEX is highly suitable for periodic MHD, balancing stability and accuracy for linear/nonlinear term splitting."
+  },
+  {
+    "plan_id": "plan_fem_crank_nicolson_64",
+    "score": 100,
+    "rationale": "Accepted with perfect scores; FEM with Crank-Nicolson is stable and accurate for MHD with periodic BCs, and the method is well-established."
+  },
+  {
+    "plan_id": "plan_fem_bdf2_128",
+    "score": 100,
+    "rationale": "Accepted with perfect scores; FEM with BDF2 is robust and accurate for time-dependent MHD, providing good stability and efficiency."
+  }
+]

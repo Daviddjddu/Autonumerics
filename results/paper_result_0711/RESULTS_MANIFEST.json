@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "status": "final_release",
+  "result_policy": {
+    "authoritative_tables": "residual_evaluation/tables",
+    "archived_solver_artifacts_are_read_only": true,
+    "historical_relative_provenance_is_non_executable": true,
+    "no_superseded_result_or_table_directory_is_included": true
+  },
+  "primary_experiments": {
+    "original24_main_pipeline": {
+      "path": "original24_main_pipeline",
+      "expected_problems": 24
+    },
+    "original24_stability_ablation": {
+      "path": "original24_stability_ablation",
+      "expected_problems": 24,
+      "conditions": [
+        "baseline",
+        "no_pipeline_stability"
+      ]
+    },
+    "original24_coarse_to_fine_ablation": {
+      "path": "original24_coarse_to_fine_ablation",
+      "expected_problems": 24,
+      "branches": [
+        "coarse_to_dense",
+        "direct_dense"
+      ],
+      "design": "B"
+    },
+    "hard25_stability_ablation": {
+      "path": "hard25_stability_ablation",
+      "expected_problems": 25,
+      "conditions": [
+        "baseline",
+        "no_pipeline_stability"
+      ]
+    },
+    "hard25_coarse_to_fine_ablation": {
+      "path": "hard25_coarse_to_fine_ablation",
+      "expected_problems": 25,
+      "branches": [
+        "coarse_to_dense",
+        "direct_dense"
+      ],
+      "design": "B"
+    },
+    "codepde_data_derived_5_main_pipeline": {
+      "path": "codepde_data_derived_5_main_pipeline",
+      "expected_problems": 5
+    }
+  },
+  "secondary_comparisons": {
+    "direct_gpt_baselines": {
+      "path": "direct_gpt_baselines",
+      "models": [
+        "gpt-4.1",
+        "gpt-5.5"
+      ],
+      "replicates_per_model": 3
+    },
+    "blind_evaluator": {
+      "path": "blind_evaluator",
+      "original24_expected_problems": 24,
+      "codepde5_expected_problems": 5
+    }
+  },
+  "metric_outputs": {
+    "formula": "||sum_j T_j(u_h) - f||_L2 / (sum_j ||T_j(u_h)||_L2 + ||f||_L2 + 1e-12)",
+    "evaluations": "residual_evaluation/evaluations",
+    "original24_quality_aggregate": "residual_evaluation/aggregates/original24_quality/original24_quality_summary.json",
+    "hard25_execution_aggregate": "residual_evaluation/aggregates/hard25_execution_only/hard25_execution_only_summary.json"
+  },
+  "table_outputs": {
+    "json": "residual_evaluation/tables/summary_tables.json",
+    "markdown": "residual_evaluation/tables/summary_tables.md",
+    "latex": "residual_evaluation/tables/summary_tables.tex",
+    "latex_with_hard25": "residual_evaluation/tables/all_summary_tables.tex"
+  }
+}

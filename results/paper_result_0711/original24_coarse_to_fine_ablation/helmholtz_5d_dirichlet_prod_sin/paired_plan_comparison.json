@@ -1,0 +1,212 @@
+[
+  {
+    "problem_id": "helmholtz_5d_dirichlet_prod_sin",
+    "plan_id": "FD_5D_spectral_finite_difference",
+    "coarse_success": false,
+    "direct_success": false,
+    "coarse_rejected_before_dense": true,
+    "coarse_execution_stage_runtime_s": 0.3747258186340332,
+    "direct_execution_stage_runtime_s": 96.0,
+    "runtime_delta_s_direct_minus_coarse": 95.62527418136597,
+    "runtime_reduction_percent_vs_direct": 99.60966060558955,
+    "coarse_dense_attempted": false,
+    "direct_dense_attempted": null,
+    "coarse_total_coarse_attempts": 0,
+    "coarse_total_dense_attempts": 0,
+    "direct_total_dense_attempts": 0,
+    "coarse_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": null,
+      "analytic_skipped": null,
+      "residual_note": null
+    },
+    "direct_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": null,
+      "analytic_skipped": null,
+      "residual_note": null
+    },
+    "coarse_primary_quality": {
+      "metric_name": null,
+      "metric_value": null
+    },
+    "direct_primary_quality": {
+      "metric_name": null,
+      "metric_value": null
+    }
+  },
+  {
+    "problem_id": "helmholtz_5d_dirichlet_prod_sin",
+    "plan_id": "FD_5D_lowres_direct",
+    "coarse_success": true,
+    "direct_success": false,
+    "coarse_rejected_before_dense": false,
+    "coarse_execution_stage_runtime_s": 220.31651401519775,
+    "direct_execution_stage_runtime_s": 96.0,
+    "runtime_delta_s_direct_minus_coarse": -124.31651401519775,
+    "runtime_reduction_percent_vs_direct": -129.496368765831,
+    "coarse_dense_attempted": true,
+    "direct_dense_attempted": null,
+    "coarse_total_coarse_attempts": 1,
+    "coarse_total_dense_attempts": 1,
+    "direct_total_dense_attempts": 0,
+    "coarse_metrics": {
+      "l2_error": 0.00862668393634734,
+      "max_error": 0.007991000936076742,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 220.31651401519775,
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "direct_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": null,
+      "analytic_skipped": null,
+      "residual_note": null
+    },
+    "coarse_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 0.00862668393634734
+    },
+    "direct_primary_quality": {
+      "metric_name": null,
+      "metric_value": null
+    }
+  },
+  {
+    "problem_id": "helmholtz_5d_dirichlet_prod_sin",
+    "plan_id": "FEM_5D_loworder_linear",
+    "coarse_success": true,
+    "direct_success": false,
+    "coarse_rejected_before_dense": false,
+    "coarse_execution_stage_runtime_s": 11.72035813331604,
+    "direct_execution_stage_runtime_s": 96.0,
+    "runtime_delta_s_direct_minus_coarse": 84.27964186668396,
+    "runtime_reduction_percent_vs_direct": 87.79129361112912,
+    "coarse_dense_attempted": true,
+    "direct_dense_attempted": null,
+    "coarse_total_coarse_attempts": 1,
+    "coarse_total_dense_attempts": 1,
+    "direct_total_dense_attempts": 0,
+    "coarse_metrics": {
+      "l2_error": 0.014302714199537292,
+      "max_error": 0.012597401829886112,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 11.72035813331604,
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "direct_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": null,
+      "analytic_skipped": null,
+      "residual_note": null
+    },
+    "coarse_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 0.014302714199537292
+    },
+    "direct_primary_quality": {
+      "metric_name": null,
+      "metric_value": null
+    }
+  },
+  {
+    "problem_id": "helmholtz_5d_dirichlet_prod_sin",
+    "plan_id": "FEM_5D_higherorder_quadratic",
+    "coarse_success": true,
+    "direct_success": false,
+    "coarse_rejected_before_dense": false,
+    "coarse_execution_stage_runtime_s": 0.005242109298706055,
+    "direct_execution_stage_runtime_s": 96.0,
+    "runtime_delta_s_direct_minus_coarse": 95.9947578907013,
+    "runtime_reduction_percent_vs_direct": 99.99453946948051,
+    "coarse_dense_attempted": true,
+    "direct_dense_attempted": null,
+    "coarse_total_coarse_attempts": 1,
+    "coarse_total_dense_attempts": 1,
+    "direct_total_dense_attempts": 0,
+    "coarse_metrics": {
+      "l2_error": 0.8097837733867168,
+      "max_error": 0.6300872589040307,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 0.005242109298706055,
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "direct_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": null,
+      "analytic_skipped": null,
+      "residual_note": null
+    },
+    "coarse_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 0.8097837733867168
+    },
+    "direct_primary_quality": {
+      "metric_name": null,
+      "metric_value": null
+    }
+  },
+  {
+    "problem_id": "helmholtz_5d_dirichlet_prod_sin",
+    "plan_id": "FD_5D_highorder_compact",
+    "coarse_success": true,
+    "direct_success": false,
+    "coarse_rejected_before_dense": false,
+    "coarse_execution_stage_runtime_s": 17.280184984207153,
+    "direct_execution_stage_runtime_s": 96.0,
+    "runtime_delta_s_direct_minus_coarse": 78.71981501579285,
+    "runtime_reduction_percent_vs_direct": 81.99980730811755,
+    "coarse_dense_attempted": true,
+    "direct_dense_attempted": null,
+    "coarse_total_coarse_attempts": 1,
+    "coarse_total_dense_attempts": 1,
+    "direct_total_dense_attempts": 0,
+    "coarse_metrics": {
+      "l2_error": 0.9437196092859834,
+      "max_error": 0.9403051968534651,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 17.280184984207153,
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "direct_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": null,
+      "analytic_skipped": null,
+      "residual_note": null
+    },
+    "coarse_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 0.9437196092859834
+    },
+    "direct_primary_quality": {
+      "metric_name": null,
+      "metric_value": null
+    }
+  }
+]

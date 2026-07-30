@@ -1,0 +1,394 @@
+[
+  {
+    "plan_id": "plan_fd_cn_50x50",
+    "plan": {
+      "plan_id": "plan_fd_cn_50x50",
+      "description": "Finite difference spatial discretization with Crank-Nicolson implicit time stepping on a 50x50 grid",
+      "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 50,
+        "Ny": 50,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "grid_spacing_x": 0.24,
+          "grid_spacing_y": 0.24,
+          "boundary_condition_type": "Dirichlet"
+        }
+      },
+      "time_stepping": {
+        "method": "Crank-Nicolson",
+        "dt": 0.01,
+        "Nt": 100,
+        "t_final": 1.0,
+        "explicit_or_implicit": "implicit",
+        "order": 2,
+        "extra_parameters": {
+          "stability": "unconditionally stable for diffusion",
+          "notes": "Implicit method allows moderate time step without CFL restriction"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_cn_50x50",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 98,
+      "_llm_score_rationale": "Crank-Nicolson is unconditionally stable for diffusion and second-order accurate in time, making it robust and efficient for this PDE. The 50x50 grid is moderate but may limit spatial accuracy compared to higher-resolution plans."
+    },
+    "branch_name": "direct_dense",
+    "metrics": {
+      "branch_name": "direct_dense",
+      "runtime_s": 6.065300941467285,
+      "l2_error": 0.02451732152925171,
+      "max_error": 0.007868294008466725,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "coarse_precheck_attempted": false,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 1,
+    "execution_stage_runtime_s": 6.065300941467285
+  },
+  {
+    "plan_id": "plan_fd_backward_euler_100x100",
+    "plan": {
+      "plan_id": "plan_fd_backward_euler_100x100",
+      "description": "Second-order finite difference spatial discretization with backward Euler implicit time stepping on a 100x100 grid",
+      "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 100,
+        "Ny": 100,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "grid_spacing_x": 0.12,
+          "grid_spacing_y": 0.12,
+          "boundary_condition_type": "Dirichlet"
+        }
+      },
+      "time_stepping": {
+        "method": "Backward Euler",
+        "dt": 0.02,
+        "Nt": 50,
+        "t_final": 1.0,
+        "explicit_or_implicit": "implicit",
+        "order": 1,
+        "extra_parameters": {
+          "stability": "unconditionally stable",
+          "notes": "Robust but first-order accurate in time"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_backward_euler_100x100",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 97,
+      "_llm_score_rationale": "Backward Euler is robust and unconditionally stable but only first-order accurate in time. The 100x100 grid provides high spatial resolution, but the lower temporal accuracy slightly reduces the overall score."
+    },
+    "branch_name": "direct_dense",
+    "metrics": {
+      "branch_name": "direct_dense",
+      "runtime_s": 145.19344687461853,
+      "l2_error": 0.9999999999973292,
+      "max_error": 0.2785581626576249,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 3,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "coarse_precheck_attempted": false,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 3,
+    "execution_stage_runtime_s": 145.19344687461853
+  },
+  {
+    "plan_id": "plan_fd_semi_implicit_rk2_90x90",
+    "plan": {
+      "plan_id": "plan_fd_semi_implicit_rk2_90x90",
+      "description": "Finite difference with semi-implicit IMEX time stepping using implicit diffusion and explicit second-order Runge-Kutta for drift on a 90x90 grid",
+      "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 90,
+        "Ny": 90,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "grid_spacing_x": 0.1333,
+          "grid_spacing_y": 0.1333,
+          "boundary_condition_type": "Dirichlet"
+        }
+      },
+      "time_stepping": {
+        "method": "IMEX RK2",
+        "dt": 0.008,
+        "Nt": 125,
+        "t_final": 1.0,
+        "explicit_or_implicit": "semi-implicit",
+        "order": 2,
+        "extra_parameters": {
+          "implicit_part": "diffusion",
+          "explicit_part": "drift",
+          "stability": "stable with moderate dt"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_semi_implicit_rk2_90x90",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 97,
+      "_llm_score_rationale": "IMEX RK2 is well-suited for this problem, offering good stability and efficiency. The 90x90 grid provides high spatial resolution, and the method is robust for mixed drift-diffusion."
+    },
+    "branch_name": "direct_dense",
+    "metrics": {
+      "branch_name": "direct_dense",
+      "runtime_s": 13.171774864196777,
+      "l2_error": 0.12249353897318031,
+      "max_error": 0.044846481910568614,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 2,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "coarse_precheck_attempted": false,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 2,
+    "execution_stage_runtime_s": 13.171774864196777
+  },
+  {
+    "plan_id": "plan_fd_semi_implicit_60x60",
+    "plan": {
+      "plan_id": "plan_fd_semi_implicit_60x60",
+      "description": "Finite difference spatial discretization with semi-implicit IMEX time stepping (implicit diffusion, explicit drift) on a 60x60 grid",
+      "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 60,
+        "Ny": 60,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "grid_spacing_x": 0.2,
+          "grid_spacing_y": 0.2,
+          "boundary_condition_type": "Dirichlet"
+        }
+      },
+      "time_stepping": {
+        "method": "IMEX (Implicit-Explicit)",
+        "dt": 0.01,
+        "Nt": 100,
+        "t_final": 1.0,
+        "explicit_or_implicit": "semi-implicit",
+        "order": 2,
+        "extra_parameters": {
+          "implicit_part": "diffusion",
+          "explicit_part": "drift",
+          "stability": "stable with moderate dt"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_semi_implicit_60x60",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 95,
+      "_llm_score_rationale": "IMEX schemes efficiently handle diffusion implicitly and drift explicitly, balancing stability and cost. The 60x60 grid is moderate, and the method is well-suited for this PDE."
+    },
+    "branch_name": "direct_dense",
+    "metrics": {
+      "branch_name": "direct_dense",
+      "runtime_s": 0.24630975723266602,
+      "l2_error": 0.012824569415677927,
+      "max_error": 0.005387050690390305,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "coarse_precheck_attempted": false,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 1,
+    "execution_stage_runtime_s": 0.24630975723266602
+  },
+  {
+    "plan_id": "plan_fd_explicit_rk4_80x80",
+    "plan": {
+      "plan_id": "plan_fd_explicit_rk4_80x80",
+      "description": "Finite difference spatial discretization with explicit classical Runge-Kutta 4th order time stepping on an 80x80 grid",
+      "literature_reference": "Strikwerda (2004); standard Runge-Kutta time integration for nonstiff semi-discrete systems.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 80,
+        "Ny": 80,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "grid_spacing_x": 0.15,
+          "grid_spacing_y": 0.15,
+          "boundary_condition_type": "Dirichlet"
+        }
+      },
+      "time_stepping": {
+        "method": "RK4",
+        "dt": 0.0005,
+        "Nt": 2000,
+        "t_final": 1.0,
+        "explicit_or_implicit": "explicit",
+        "order": 4,
+        "extra_parameters": {
+          "stability": "CFL limited by diffusion term",
+          "notes": "Small dt required for stability due to explicit diffusion"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_explicit_rk4_80x80",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 93,
+      "_llm_score_rationale": "RK4 is high-order accurate in time, but explicit methods for diffusion require very small time steps for stability, making this plan computationally expensive. The 80x80 grid is reasonable for accuracy."
+    },
+    "branch_name": "direct_dense",
+    "metrics": {
+      "branch_name": "direct_dense",
+      "runtime_s": 0.5817949771881104,
+      "l2_error": 0.009318949499147685,
+      "max_error": 0.0030765834940949532,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "coarse_precheck_attempted": false,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 1,
+    "execution_stage_runtime_s": 0.5817949771881104
+  }
+]

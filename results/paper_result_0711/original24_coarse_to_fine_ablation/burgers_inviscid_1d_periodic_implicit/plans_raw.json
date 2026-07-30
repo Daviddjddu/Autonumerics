@@ -1,0 +1,290 @@
+[
+  {
+    "plan_id": "plan_01_fv_upwind_explicit",
+    "description": "Explicit first-order upwind finite volume scheme with periodic BCs and SSPRK3 time stepping",
+    "literature_reference": "LeVeque (2002), finite-volume and upwind ideas for transport.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 200,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "flux_type": "upwind",
+        "reconstruction": "piecewise_constant"
+      }
+    },
+    "time_stepping": {
+      "method": "SSPRK3",
+      "dt": 0.001,
+      "Nt": 300,
+      "t_final": 0.3,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL": 0.5,
+        "output_dt": 0.001
+      }
+    }
+  },
+  {
+    "plan_id": "plan_02_fv_godunov_tvd_explicit",
+    "description": "Explicit second-order finite volume Godunov scheme with TVD limiter and SSPRK3 time stepping",
+    "literature_reference": "LeVeque (2002), Godunov/TVD finite-volume schemes.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 200,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "flux_type": "godunov",
+        "limiter": "minmod",
+        "reconstruction": "piecewise_linear"
+      }
+    },
+    "time_stepping": {
+      "method": "SSPRK3",
+      "dt": 0.0005,
+      "Nt": 600,
+      "t_final": 0.3,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL": 0.4,
+        "output_dt": 0.0005
+      }
+    }
+  },
+  {
+    "plan_id": "plan_03_fv_upwind_implicit_euler",
+    "description": "Implicit first-order upwind finite volume scheme with backward Euler time stepping for larger stable time steps",
+    "literature_reference": "LeVeque (2002), finite-volume and upwind ideas for transport.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 100,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "flux_type": "upwind",
+        "reconstruction": "piecewise_constant"
+      }
+    },
+    "time_stepping": {
+      "method": "backward_euler",
+      "dt": 0.01,
+      "Nt": 30,
+      "t_final": 0.3,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {
+        "nonlinear_solver": "Newton",
+        "tolerance": 1e-06,
+        "output_dt": 0.01
+      }
+    }
+  },
+  {
+    "plan_id": "plan_04_fv_godunov_tvd_implicit_crank_nicolson",
+    "description": "Second-order finite volume Godunov scheme with TVD limiter and Crank-Nicolson implicit time stepping",
+    "literature_reference": "LeVeque (2002), Godunov/TVD finite-volume schemes.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 150,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "flux_type": "godunov",
+        "limiter": "van_leer",
+        "reconstruction": "piecewise_linear"
+      }
+    },
+    "time_stepping": {
+      "method": "crank_nicolson",
+      "dt": 0.005,
+      "Nt": 60,
+      "t_final": 0.3,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "nonlinear_solver": "Newton",
+        "tolerance": 1e-06,
+        "output_dt": 0.005
+      }
+    }
+  },
+  {
+    "plan_id": "plan_05_fd_weno_explicit_ssprk",
+    "description": "Explicit fifth-order finite difference WENO scheme with SSPRK3 time stepping for high accuracy and shock capturing",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 256,
+      "Ny": null,
+      "Nz": null,
+      "order": 5,
+      "extra_parameters": {
+        "reconstruction": "WENO5",
+        "boundary_condition": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "SSPRK3",
+      "dt": 0.0003,
+      "Nt": 1000,
+      "t_final": 0.3,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL": 0.4,
+        "output_dt": 0.0003
+      }
+    }
+  },
+  {
+    "plan_id": "plan_06_spectral_fourier_explicit_rk4",
+    "description": "Fourier spectral method with explicit classical RK4 time stepping for smooth periodic initial data",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "spectral",
+      "Nx": 128,
+      "Ny": null,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "basis": "Fourier",
+        "periodic": true,
+        "dealiasing": "2/3_rule"
+      }
+    },
+    "time_stepping": {
+      "method": "RK4",
+      "dt": 0.0005,
+      "Nt": 600,
+      "t_final": 0.3,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {
+        "CFL": 0.4,
+        "output_dt": 0.0005
+      }
+    }
+  },
+  {
+    "plan_id": "plan_07_fem_galerkin_explicit_ssprk",
+    "description": "Low-order continuous Galerkin FEM with explicit SSPRK3 time stepping and periodic BCs",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 100,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "element_type": "linear",
+        "periodic_bc": true
+      }
+    },
+    "time_stepping": {
+      "method": "SSPRK3",
+      "dt": 0.001,
+      "Nt": 300,
+      "t_final": 0.3,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL": 0.5,
+        "output_dt": 0.001
+      }
+    }
+  },
+  {
+    "plan_id": "plan_08_fem_discontinuous_galerkin_implicit",
+    "description": "Discontinuous Galerkin FEM with implicit backward Euler time stepping for robustness and shock capturing",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 80,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "element_type": "discontinuous",
+        "numerical_flux": "upwind",
+        "periodic_bc": true
+      }
+    },
+    "time_stepping": {
+      "method": "backward_euler",
+      "dt": 0.01,
+      "Nt": 30,
+      "t_final": 0.3,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {
+        "nonlinear_solver": "Newton",
+        "tolerance": 1e-06,
+        "output_dt": 0.01
+      }
+    }
+  },
+  {
+    "plan_id": "plan_09_fv_upwind_explicit_lowres",
+    "description": "Low-resolution explicit first-order upwind finite volume scheme with SSPRK3 time stepping for quick exploratory runs",
+    "literature_reference": "LeVeque (2002), finite-volume and upwind ideas for transport.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 50,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "flux_type": "upwind",
+        "reconstruction": "piecewise_constant"
+      }
+    },
+    "time_stepping": {
+      "method": "SSPRK3",
+      "dt": 0.002,
+      "Nt": 150,
+      "t_final": 0.3,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL": 0.5,
+        "output_dt": 0.002
+      }
+    }
+  },
+  {
+    "plan_id": "plan_10_fv_godunov_tvd_explicit_highres",
+    "description": "High-resolution explicit second-order finite volume Godunov scheme with MC limiter and SSPRK3 time stepping",
+    "literature_reference": "LeVeque (2002), Godunov/TVD finite-volume schemes.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 400,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "flux_type": "godunov",
+        "limiter": "MC",
+        "reconstruction": "piecewise_linear"
+      }
+    },
+    "time_stepping": {
+      "method": "SSPRK3",
+      "dt": 0.00025,
+      "Nt": 1200,
+      "t_final": 0.3,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL": 0.4,
+        "output_dt": 0.00025
+      }
+    }
+  }
+]

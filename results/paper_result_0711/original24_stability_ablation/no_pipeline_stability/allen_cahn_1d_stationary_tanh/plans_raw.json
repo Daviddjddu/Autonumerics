@@ -1,0 +1,256 @@
+[
+  {
+    "plan_id": "plan_1_finite_difference_explicit",
+    "description": "Use a second-order central finite difference scheme in space with explicit forward Euler time stepping. Suitable for moderate resolution and simple implementation.",
+    "literature_reference": "Evans, Partial Differential Equations, 2010",
+    "spatial_discretization": {
+      "scheme": "finite_difference_central",
+      "Nx": 100,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_conditions": "Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": "forward_euler",
+      "dt": 1e-05,
+      "Nt": 50000,
+      "t_final": 0.5,
+      "explicit_or_implicit": "explicit",
+      "order": 1,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_2_finite_difference_implicit",
+    "description": "Second-order central finite difference in space combined with implicit backward Euler time stepping to allow larger time steps and unconditional stability.",
+    "literature_reference": "Hundsdorfer and Verwer, Numerical Solution of Time-Dependent Advection-Diffusion-Reaction Equations, 2003",
+    "spatial_discretization": {
+      "scheme": "finite_difference_central",
+      "Nx": 100,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_conditions": "Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": "backward_euler",
+      "dt": 0.001,
+      "Nt": 500,
+      "t_final": 0.5,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {
+        "linear_solver": "direct"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_3_finite_difference_crank_nicolson",
+    "description": "Second-order central finite difference in space with Crank-Nicolson time stepping for second-order accuracy in time and unconditional stability.",
+    "literature_reference": "Smith, Numerical Solution of Partial Differential Equations, 1985",
+    "spatial_discretization": {
+      "scheme": "finite_difference_central",
+      "Nx": 150,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_conditions": "Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": "crank_nicolson",
+      "dt": 0.0005,
+      "Nt": 1000,
+      "t_final": 0.5,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "linear_solver": "iterative"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_4_finite_element_backward_euler",
+    "description": "Use linear finite elements in space with backward Euler time stepping. Suitable for handling Dirichlet boundary conditions naturally and flexible mesh refinement.",
+    "literature_reference": "Quarteroni, Sacco, Saleri, Numerical Mathematics, 2007",
+    "spatial_discretization": {
+      "scheme": "finite_element_linear",
+      "Nx": 80,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "boundary_conditions": "Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": "backward_euler",
+      "dt": 0.001,
+      "Nt": 500,
+      "t_final": 0.5,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {
+        "linear_solver": "direct"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_5_finite_element_crank_nicolson",
+    "description": "Linear finite elements in space with Crank-Nicolson time stepping for improved temporal accuracy and stability.",
+    "literature_reference": "Thomee, Galerkin Finite Element Methods for Parabolic Problems, 2006",
+    "spatial_discretization": {
+      "scheme": "finite_element_linear",
+      "Nx": 120,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "boundary_conditions": "Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": "crank_nicolson",
+      "dt": 0.0005,
+      "Nt": 1000,
+      "t_final": 0.5,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "linear_solver": "iterative"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_6_spectral_chebyshev_backward_euler",
+    "description": "Spectral method using Chebyshev collocation points for spatial discretization combined with backward Euler time stepping. High spatial accuracy for smooth solutions.",
+    "literature_reference": "Trefethen, Spectral Methods in MATLAB, 2000",
+    "spatial_discretization": {
+      "scheme": "spectral_chebyshev",
+      "Nx": 64,
+      "Ny": null,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "boundary_conditions": "Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": "backward_euler",
+      "dt": 0.001,
+      "Nt": 500,
+      "t_final": 0.5,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {
+        "linear_solver": "direct"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_7_spectral_fourier_explicit_rk4",
+    "description": "Fourier spectral method in space with explicit classical Runge-Kutta 4th order time stepping. Requires periodic boundary conditions approximation or domain extension.",
+    "literature_reference": "Canuto et al., Spectral Methods: Fundamentals in Single Domains, 2006",
+    "spatial_discretization": {
+      "scheme": "spectral_fourier",
+      "Nx": 128,
+      "Ny": null,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "boundary_conditions": "approximate Dirichlet via domain extension"
+      }
+    },
+    "time_stepping": {
+      "method": "rk4",
+      "dt": 1e-05,
+      "Nt": 50000,
+      "t_final": 0.5,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_8_operator_splitting_implicit_explicit",
+    "description": "Use operator splitting: implicit treatment of diffusion term with backward Euler and explicit treatment of nonlinear reaction term with forward Euler. Finite difference spatial discretization.",
+    "literature_reference": "Hundsdorfer and Verwer, Numerical Solution of Time-Dependent Advection-Diffusion-Reaction Equations, 2003",
+    "spatial_discretization": {
+      "scheme": "finite_difference_central",
+      "Nx": 100,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_conditions": "Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": "operator_splitting_implicit_explicit",
+      "dt": 0.0001,
+      "Nt": 5000,
+      "t_final": 0.5,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 1,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_9_discontinuous_galerkin_implicit",
+    "description": "Use a discontinuous Galerkin method of order 2 in space with implicit backward Euler time stepping. Suitable for sharp interface capturing and handling Dirichlet boundaries.",
+    "literature_reference": "Cockburn and Shu, Runge-Kutta Discontinuous Galerkin Methods for Convection-Dominated Problems, 2001",
+    "spatial_discretization": {
+      "scheme": "discontinuous_galerkin",
+      "Nx": 80,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_conditions": "Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": "backward_euler",
+      "dt": 0.001,
+      "Nt": 500,
+      "t_final": 0.5,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {
+        "linear_solver": "iterative"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_10_finite_volume_implicit",
+    "description": "Finite volume method with second-order spatial discretization and implicit backward Euler time stepping. Suitable for conservation properties and handling nonlinearities robustly.",
+    "literature_reference": "LeVeque, Finite Volume Methods for Hyperbolic Problems, 2002",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 100,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_conditions": "Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": "backward_euler",
+      "dt": 0.001,
+      "Nt": 500,
+      "t_final": 0.5,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {
+        "linear_solver": "direct"
+      }
+    }
+  }
+]

@@ -1,0 +1,242 @@
+[
+  {
+    "problem_id": "navier_stokes_2d_taylor_green",
+    "plan_id": "plan_fd_implicit_cn_128",
+    "coarse_success": true,
+    "direct_success": true,
+    "coarse_rejected_before_dense": false,
+    "coarse_execution_stage_runtime_s": 1.1240549087524414,
+    "direct_execution_stage_runtime_s": 0.8423728942871094,
+    "runtime_delta_s_direct_minus_coarse": -0.28168201446533203,
+    "runtime_reduction_percent_vs_direct": -33.43911186787608,
+    "coarse_dense_attempted": true,
+    "direct_dense_attempted": true,
+    "coarse_total_coarse_attempts": 1,
+    "coarse_total_dense_attempts": 1,
+    "direct_total_dense_attempts": 1,
+    "coarse_metrics": {
+      "l2_error": 0.1371384921855503,
+      "max_error": 0.14183997519054084,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 1.1240549087524414,
+      "analytic_skipped": false,
+      "analytic_error_note": null,
+      "explicit_l2_required": true,
+      "quality_metric_valid": true,
+      "residual_note": ""
+    },
+    "direct_metrics": {
+      "l2_error": 0.1371384921855503,
+      "max_error": 0.14183997519054084,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 0.8423728942871094,
+      "analytic_skipped": false,
+      "analytic_error_note": null,
+      "explicit_l2_required": true,
+      "quality_metric_valid": true,
+      "residual_note": ""
+    },
+    "coarse_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 0.1371384921855503
+    },
+    "direct_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 0.1371384921855503
+    }
+  },
+  {
+    "problem_id": "navier_stokes_2d_taylor_green",
+    "plan_id": "plan_fem_implicit_cn_128",
+    "coarse_success": true,
+    "direct_success": true,
+    "coarse_rejected_before_dense": false,
+    "coarse_execution_stage_runtime_s": 0.2795531749725342,
+    "direct_execution_stage_runtime_s": 0.22129511833190918,
+    "runtime_delta_s_direct_minus_coarse": -0.058258056640625,
+    "runtime_reduction_percent_vs_direct": -26.325956523472303,
+    "coarse_dense_attempted": true,
+    "direct_dense_attempted": true,
+    "coarse_total_coarse_attempts": 1,
+    "coarse_total_dense_attempts": 1,
+    "direct_total_dense_attempts": 1,
+    "coarse_metrics": {
+      "l2_error": 0.010048457413442853,
+      "max_error": 0.009852129425363843,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 0.2795531749725342,
+      "analytic_skipped": false,
+      "analytic_error_note": null,
+      "explicit_l2_required": true,
+      "quality_metric_valid": true,
+      "residual_note": ""
+    },
+    "direct_metrics": {
+      "l2_error": 0.010048457413442853,
+      "max_error": 0.009852129425363843,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 0.22129511833190918,
+      "analytic_skipped": false,
+      "analytic_error_note": null,
+      "explicit_l2_required": true,
+      "quality_metric_valid": true,
+      "residual_note": ""
+    },
+    "coarse_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 0.010048457413442853
+    },
+    "direct_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 0.010048457413442853
+    }
+  },
+  {
+    "problem_id": "navier_stokes_2d_taylor_green",
+    "plan_id": "plan_adi_128",
+    "coarse_success": true,
+    "direct_success": true,
+    "coarse_rejected_before_dense": false,
+    "coarse_execution_stage_runtime_s": 0.6444861888885498,
+    "direct_execution_stage_runtime_s": 0.5208909511566162,
+    "runtime_delta_s_direct_minus_coarse": -0.1235952377319336,
+    "runtime_reduction_percent_vs_direct": -23.727660743097115,
+    "coarse_dense_attempted": true,
+    "direct_dense_attempted": true,
+    "coarse_total_coarse_attempts": 1,
+    "coarse_total_dense_attempts": 1,
+    "direct_total_dense_attempts": 1,
+    "coarse_metrics": {
+      "l2_error": 5.783044209593546e-05,
+      "max_error": 6.195690256201051e-05,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 0.6444861888885498,
+      "analytic_skipped": false,
+      "analytic_error_note": null,
+      "explicit_l2_required": true,
+      "quality_metric_valid": true,
+      "residual_note": ""
+    },
+    "direct_metrics": {
+      "l2_error": 5.783044209593546e-05,
+      "max_error": 6.195690256201051e-05,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 0.5208909511566162,
+      "analytic_skipped": false,
+      "analytic_error_note": null,
+      "explicit_l2_required": true,
+      "quality_metric_valid": true,
+      "residual_note": ""
+    },
+    "coarse_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 5.783044209593546e-05
+    },
+    "direct_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 5.783044209593546e-05
+    }
+  },
+  {
+    "problem_id": "navier_stokes_2d_taylor_green",
+    "plan_id": "plan_spectral_fourier_64",
+    "coarse_success": false,
+    "direct_success": false,
+    "coarse_rejected_before_dense": true,
+    "coarse_execution_stage_runtime_s": 0.0410308837890625,
+    "direct_execution_stage_runtime_s": 51.26170015335083,
+    "runtime_delta_s_direct_minus_coarse": 51.22066926956177,
+    "runtime_reduction_percent_vs_direct": 99.91995801218782,
+    "coarse_dense_attempted": false,
+    "direct_dense_attempted": true,
+    "coarse_total_coarse_attempts": 0,
+    "coarse_total_dense_attempts": 0,
+    "direct_total_dense_attempts": 0,
+    "coarse_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": null,
+      "analytic_skipped": null,
+      "analytic_error_note": null,
+      "explicit_l2_required": null,
+      "quality_metric_valid": null,
+      "residual_note": null
+    },
+    "direct_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": null,
+      "analytic_skipped": null,
+      "analytic_error_note": null,
+      "explicit_l2_required": null,
+      "quality_metric_valid": null,
+      "residual_note": null
+    },
+    "coarse_primary_quality": {
+      "metric_name": null,
+      "metric_value": null
+    },
+    "direct_primary_quality": {
+      "metric_name": null,
+      "metric_value": null
+    }
+  },
+  {
+    "problem_id": "navier_stokes_2d_taylor_green",
+    "plan_id": "plan_fd_implicit_backward_euler_64",
+    "coarse_success": true,
+    "direct_success": true,
+    "coarse_rejected_before_dense": false,
+    "coarse_execution_stage_runtime_s": 0.026739120483398438,
+    "direct_execution_stage_runtime_s": 0.02652597427368164,
+    "runtime_delta_s_direct_minus_coarse": -0.00021314620971679688,
+    "runtime_reduction_percent_vs_direct": -0.8035377231300221,
+    "coarse_dense_attempted": true,
+    "direct_dense_attempted": true,
+    "coarse_total_coarse_attempts": 1,
+    "coarse_total_dense_attempts": 1,
+    "direct_total_dense_attempts": 1,
+    "coarse_metrics": {
+      "l2_error": 0.00011984537586283713,
+      "max_error": 0.0001282579533354858,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 0.026739120483398438,
+      "analytic_skipped": false,
+      "analytic_error_note": null,
+      "explicit_l2_required": true,
+      "quality_metric_valid": true,
+      "residual_note": ""
+    },
+    "direct_metrics": {
+      "l2_error": 0.00011984537586283713,
+      "max_error": 0.0001282579533354858,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 0.02652597427368164,
+      "analytic_skipped": false,
+      "analytic_error_note": null,
+      "explicit_l2_required": true,
+      "quality_metric_valid": true,
+      "residual_note": ""
+    },
+    "coarse_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 0.00011984537586283713
+    },
+    "direct_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 0.00011984537586283713
+    }
+  }
+]

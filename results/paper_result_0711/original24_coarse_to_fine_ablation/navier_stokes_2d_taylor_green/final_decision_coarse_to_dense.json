@@ -1,0 +1,26 @@
+{
+  "best_plan_id": "plan_adi_128",
+  "reasoning": "Plan 'plan_adi_128' achieves the smallest L2 error (5.78e-5) and max error (6.20e-5) among all valid plans, indicating the highest accuracy. Its runtime (0.64s) is moderate and acceptable given the significant accuracy gain over all other plans. All stability and discretization principles are respected, and periodic boundary conditions are correctly handled. The failed spectral plan is discarded due to instability. The next best plan, 'plan_fd_implicit_backward_euler_64', is much faster (0.027s) but has an L2 error two orders of magnitude larger (1.20e-4), and lower spatial resolution. 'plan_fem_implicit_cn_128' and 'plan_fd_implicit_cn_128' are both less accurate (L2 errors 0.0100 and 0.137, respectively) despite similar or longer runtimes. Thus, 'plan_adi_128' offers the best balance of accuracy and efficiency.",
+  "ranking": [
+    {
+      "plan_id": "plan_adi_128",
+      "rank": 1
+    },
+    {
+      "plan_id": "plan_fd_implicit_backward_euler_64",
+      "rank": 2
+    },
+    {
+      "plan_id": "plan_fem_implicit_cn_128",
+      "rank": 3
+    },
+    {
+      "plan_id": "plan_fd_implicit_cn_128",
+      "rank": 4
+    },
+    {
+      "plan_id": "plan_spectral_fourier_64",
+      "rank": 5
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+[
+  {
+    "plan_id": "plan_fd_rk3_weno5",
+    "score": 100,
+    "rationale": "This plan uses a high-order WENO5 scheme with SSP-RK3 time integration, which is highly robust and accurate for capturing shocks and discontinuities in the 1D Euler equations. The pre-execution evaluation found no issues."
+  },
+  {
+    "plan_id": "plan_fd_rusanov_rk2",
+    "score": 90,
+    "rationale": "While stable and efficient, the second-order Rusanov scheme is more diffusive and less accurate near shocks than WENO or HLLC. The pre-execution evaluation recommends a more advanced shock-capturing method."
+  },
+  {
+    "plan_id": "plan_fd_lax_friedrichs_forward_euler",
+    "score": 85,
+    "rationale": "First-order Lax-Friedrichs with Forward Euler is robust but highly diffusive and low-order, leading to poor shock resolution. The evaluation suggests upgrading to a higher-order, shock-capturing method."
+  },
+  {
+    "plan_id": "plan_fd_hllc_rk4",
+    "score": 98,
+    "rationale": "The HLLC flux with MUSCL reconstruction and RK4 provides excellent shock resolution and high accuracy, though the fourth-order time stepping is somewhat excessive for this problem. The plan is robust and well-suited."
+  },
+  {
+    "plan_id": "plan_fd_weno3_rk3",
+    "score": 97,
+    "rationale": "WENO3 with SSP-RK3 is a strong, robust choice for this problem, balancing accuracy, stability, and computational cost. Slightly lower order than WENO5, but still highly suitable."
+  },
+  {
+    "plan_id": "plan_fd_rusanov_rk3_high_res",
+    "score": 90,
+    "rationale": "High spatial resolution partially compensates for the diffusive nature of the Rusanov flux, but the lack of a more advanced shock-capturing method limits accuracy. The evaluation recommends a higher-order or less diffusive scheme."
+  },
+  {
+    "plan_id": "plan_fd_lax_wendroff_rk2",
+    "score": 92,
+    "rationale": "Lax-Wendroff is second-order and less diffusive than Lax-Friedrichs, but can produce spurious oscillations near shocks. The plan is acceptable, but not as robust as WENO or HLLC-based approaches."
+  }
+]

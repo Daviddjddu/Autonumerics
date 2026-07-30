@@ -1,0 +1,292 @@
+[
+  {
+    "plan_id": "plan_03_Spectral_ETDRK4",
+    "plan": {
+      "plan_id": "plan_03_Spectral_ETDRK4",
+      "description": "Use Fourier spectral method in space with 128 modes and exponential time differencing Runge-Kutta 4 (ETDRK4) for efficient and accurate integration of the linear Schrödinger equation with periodic BCs.",
+      "literature_reference": "Cox and Matthews, J. Comput. Phys., 2002",
+      "spatial_discretization": {
+        "scheme": "Fourier_spectral",
+        "Nx": 128,
+        "Ny": null,
+        "Nz": null,
+        "order": null,
+        "extra_parameters": {
+          "boundary_condition": "periodic"
+        }
+      },
+      "time_stepping": {
+        "method": "ETDRK4",
+        "dt": 0.01,
+        "Nt": 100,
+        "t_final": 1.0,
+        "explicit_or_implicit": "explicit",
+        "order": 4,
+        "extra_parameters": {}
+      },
+      "_llm_score": 97,
+      "_llm_score_rationale": "Fourier spectral with ETDRK4 is highly accurate and efficient for linear periodic Schrödinger equations. The method is well-suited, computationally efficient, and implementation is clear for this problem."
+    },
+    "metrics": {
+      "runtime_s": 11.285948991775513,
+      "l2_error": 0.9588510772080235,
+      "max_error": 0.9588510772084065,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study/stability/ablation_2026-07-09_02-44-26/no_pipeline_stability/run_schrodinger_1d_free_periodic_mode_2026-07-09_04-54-42/code/plan_plan_03_Spectral_ETDRK4/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1
+  },
+  {
+    "plan_id": "plan_04_Spectral_SplitStep",
+    "plan": {
+      "plan_id": "plan_04_Spectral_SplitStep",
+      "description": "Use Fourier spectral spatial discretization with 256 modes and Strang splitting (split-step Fourier method) for time integration, well-suited for linear Schrödinger with periodic BCs.",
+      "literature_reference": "Feit, Fleck, and Steiger, J. Comput. Phys., 1982",
+      "spatial_discretization": {
+        "scheme": "Fourier_spectral",
+        "Nx": 256,
+        "Ny": null,
+        "Nz": null,
+        "order": null,
+        "extra_parameters": {
+          "boundary_condition": "periodic"
+        }
+      },
+      "time_stepping": {
+        "method": "Strang_splitting",
+        "dt": 0.005,
+        "Nt": 200,
+        "t_final": 1.0,
+        "explicit_or_implicit": "explicit",
+        "order": 2,
+        "extra_parameters": {}
+      },
+      "_llm_score": 95,
+      "_llm_score_rationale": "Split-step Fourier (Strang splitting) is a gold standard for linear Schrödinger with periodic BCs. High accuracy, efficiency, and clarity, especially with 256 modes. Slightly lower than ETDRK4 due to lower time accuracy."
+    },
+    "metrics": {
+      "runtime_s": 12.769738912582397,
+      "l2_error": 1.5036788321277391e-15,
+      "max_error": 2.0053283331865004e-15,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study/stability/ablation_2026-07-09_02-44-26/no_pipeline_stability/run_schrodinger_1d_free_periodic_mode_2026-07-09_04-54-42/code/plan_plan_04_Spectral_SplitStep/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1
+  },
+  {
+    "plan_id": "plan_09_Spectral_Leapfrog",
+    "plan": {
+      "plan_id": "plan_09_Spectral_Leapfrog",
+      "description": "Use Fourier spectral spatial discretization with 128 modes and Leapfrog explicit time-stepping for second-order time accuracy with periodic BCs.",
+      "literature_reference": "Standard Leapfrog method for Schrödinger equation",
+      "spatial_discretization": {
+        "scheme": "Fourier_spectral",
+        "Nx": 128,
+        "Ny": null,
+        "Nz": null,
+        "order": null,
+        "extra_parameters": {
+          "boundary_condition": "periodic"
+        }
+      },
+      "time_stepping": {
+        "method": "Leapfrog",
+        "dt": 0.005,
+        "Nt": 200,
+        "t_final": 1.0,
+        "explicit_or_implicit": "explicit",
+        "order": 2,
+        "extra_parameters": {}
+      },
+      "_llm_score": 85,
+      "_llm_score_rationale": "Spectral Leapfrog is efficient and accurate for this problem, though less stable than ETDRK4 or split-step. Implementation is simple and cost is low."
+    },
+    "metrics": {
+      "runtime_s": 8.149848937988281,
+      "l2_error": Infinity,
+      "max_error": 2.401836182706613e+245,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study/stability/ablation_2026-07-09_02-44-26/no_pipeline_stability/run_schrodinger_1d_free_periodic_mode_2026-07-09_04-54-42/code/plan_plan_09_Spectral_Leapfrog/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1
+  },
+  {
+    "plan_id": "plan_07_FD_SpectralDeferredCorrection",
+    "plan": {
+      "plan_id": "plan_07_FD_SpectralDeferredCorrection",
+      "description": "Use second-order finite difference spatial discretization with 128 points and spectral deferred correction (SDC) time-stepping of order 4 for high accuracy with periodic BCs.",
+      "literature_reference": "Dutt, Greengard, and Rokhlin, J. Comput. Phys., 2000",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 128,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "boundary_condition": "periodic"
+        }
+      },
+      "time_stepping": {
+        "method": "Spectral_Deferred_Correction",
+        "dt": 0.005,
+        "Nt": 200,
+        "t_final": 1.0,
+        "explicit_or_implicit": "explicit",
+        "order": 4,
+        "extra_parameters": {}
+      },
+      "_llm_score": 80,
+      "_llm_score_rationale": "SDC with finite differences is high-order and accurate, but more complex to implement and less efficient than spectral methods for this problem. Still a strong choice for accuracy."
+    },
+    "metrics": {
+      "runtime_s": 14.962122917175293,
+      "l2_error": Infinity,
+      "max_error": 1.2490209761226218e+175,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study/stability/ablation_2026-07-09_02-44-26/no_pipeline_stability/run_schrodinger_1d_free_periodic_mode_2026-07-09_04-54-42/code/plan_plan_07_FD_SpectralDeferredCorrection/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1
+  },
+  {
+    "plan_id": "plan_02_FD_RK4",
+    "plan": {
+      "plan_id": "plan_02_FD_RK4",
+      "description": "Use a fourth-order Runge-Kutta explicit time-stepping with second-order central finite differences in space on 256 grid points for high spatial resolution and accuracy with periodic BCs.",
+      "literature_reference": "Standard RK4 method for time integration",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 256,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "boundary_condition": "periodic"
+        }
+      },
+      "time_stepping": {
+        "method": "RK4",
+        "dt": 0.001,
+        "Nt": 1000,
+        "t_final": 1.0,
+        "explicit_or_implicit": "explicit",
+        "order": 4,
+        "extra_parameters": {}
+      },
+      "_llm_score": 78,
+      "_llm_score_rationale": "Explicit RK4 with fine spatial grid gives high accuracy, but explicit methods for Schrödinger can be limited by stability and require small time steps. Computational cost is higher, but implementation is clear."
+    },
+    "metrics": {
+      "runtime_s": 23.866220951080322,
+      "l2_error": 2.509919795624872e-05,
+      "max_error": 2.509919796216492e-05,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 2,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study/stability/ablation_2026-07-09_02-44-26/no_pipeline_stability/run_schrodinger_1d_free_periodic_mode_2026-07-09_04-54-42/code/plan_plan_02_FD_RK4/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 2
+  }
+]

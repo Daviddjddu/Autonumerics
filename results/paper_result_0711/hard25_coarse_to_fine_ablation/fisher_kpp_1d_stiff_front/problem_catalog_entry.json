@@ -1,0 +1,15 @@
+{
+  "id": "fisher_kpp_1d_stiff_front",
+  "family": "fisher_kpp",
+  "dimension": 1,
+  "order": 2,
+  "time_dependent": true,
+  "linear": false,
+  "stiff": true,
+  "description": "Solve the 1D Fisher-KPP equation u_t = D*u_xx + r*u*(1-u) on x in [0,1], t in [0,0.2].\nTake D = 1e-4 and r = 100.\nUse homogeneous Neumann boundary conditions.\nInitial condition: u(x,0) = 1 for x <= 0.2 and u(x,0) = 0 otherwise, smoothed over width 0.01.\nNo analytic solution is assumed.",
+  "targets": [
+    "stiff reaction",
+    "front propagation",
+    "stability awareness"
+  ]
+}

@@ -1,0 +1,300 @@
+[
+  {
+    "plan_id": "FEM_quadratic_Lagrange_CrankNicolson",
+    "plan": {
+      "plan_id": "FEM_quadratic_Lagrange_CrankNicolson",
+      "description": "Use quadratic Lagrange finite elements on a refined triangular mesh (~2000 elements) with Crank-Nicolson time stepping for higher spatial and temporal accuracy.",
+      "literature_reference": "Quarteroni, A., & Valli, A. (2008). Numerical Approximation of Partial Differential Equations.",
+      "spatial_discretization": {
+        "scheme": "finite_element_Lagrange_quadratic",
+        "Nx": 45,
+        "Ny": 45,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "mesh_type": "uniform triangular",
+          "boundary_conditions": "homogeneous Dirichlet"
+        }
+      },
+      "time_stepping": {
+        "method": "Crank-Nicolson",
+        "dt": 0.005,
+        "Nt": 40,
+        "t_final": 0.2,
+        "explicit_or_implicit": "implicit",
+        "order": 2,
+        "extra_parameters": {
+          "linear_solver": "direct"
+        }
+      },
+      "_llm_score": 92,
+      "_llm_score_rationale": "Quadratic FEM with Crank-Nicolson offers high spatial and temporal accuracy, and the refined mesh (~2000 elements) ensures excellent resolution. Computational cost is higher, but overall suitability and accuracy are excellent."
+    },
+    "metrics": {
+      "runtime_s": 22.57157015800476,
+      "l2_error": 0.0653922113163443,
+      "max_error": 0.07687176821867125,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study/stability/ablation_2026-07-09_02-44-26/no_pipeline_stability/run_reaction_diffusion_2d_linear_dirichlet_2026-07-09_04-50-09/code/plan_FEM_quadratic_Lagrange_CrankNicolson/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1
+  },
+  {
+    "plan_id": "Spectral_Fourier_Exponential_Integrator",
+    "plan": {
+      "plan_id": "Spectral_Fourier_Exponential_Integrator",
+      "description": "Use Fourier spectral method in space with 64x64 points (periodic extension) and exponential time differencing RK4 to handle stiffness efficiently.",
+      "literature_reference": "Cox, S. M., & Matthews, P. C. (2002). Exponential time differencing for stiff systems.",
+      "spatial_discretization": {
+        "scheme": "spectral_Fourier",
+        "Nx": 64,
+        "Ny": 64,
+        "Nz": null,
+        "order": null,
+        "extra_parameters": {
+          "boundary_conditions": "homogeneous Dirichlet enforced via extension"
+        }
+      },
+      "time_stepping": {
+        "method": "ETD_RK4",
+        "dt": 0.001,
+        "Nt": 200,
+        "t_final": 0.2,
+        "explicit_or_implicit": "explicit",
+        "order": 4,
+        "extra_parameters": {}
+      },
+      "_llm_score": 90,
+      "_llm_score_rationale": "Spectral Fourier with ETD-RK4 is highly accurate for smooth problems and efficiently handles stiff linear terms. The high-order time integrator and fine grid make this plan both accurate and computationally efficient."
+    },
+    "metrics": {
+      "runtime_s": 30.302676916122437,
+      "l2_error": 0.06535428006350381,
+      "max_error": 0.07684445205779544,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 2,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study/stability/ablation_2026-07-09_02-44-26/no_pipeline_stability/run_reaction_diffusion_2d_linear_dirichlet_2026-07-09_04-50-09/code/plan_Spectral_Fourier_Exponential_Integrator/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 2
+  },
+  {
+    "plan_id": "FD_implicit_CrankNicolson",
+    "plan": {
+      "plan_id": "FD_implicit_CrankNicolson",
+      "description": "Use second-order central finite differences in space with 40x40 grid and Crank-Nicolson implicit time stepping for unconditional stability and second-order accuracy in time.",
+      "literature_reference": "Crank, J., & Nicolson, P. (1996). A practical method for numerical evaluation of solutions of partial differential equations of the heat-conduction type.",
+      "spatial_discretization": {
+        "scheme": "finite_difference_central",
+        "Nx": 40,
+        "Ny": 40,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "boundary_conditions": "homogeneous Dirichlet"
+        }
+      },
+      "time_stepping": {
+        "method": "Crank-Nicolson",
+        "dt": 0.005,
+        "Nt": 40,
+        "t_final": 0.2,
+        "explicit_or_implicit": "implicit",
+        "order": 2,
+        "extra_parameters": {
+          "linear_solver": "direct"
+        }
+      },
+      "_llm_score": 85,
+      "_llm_score_rationale": "Crank-Nicolson is unconditionally stable and second-order accurate in time, and the spatial grid is reasonable. The plan is efficient and robust for linear reaction-diffusion problems, with direct solvers ensuring accuracy."
+    },
+    "metrics": {
+      "runtime_s": 20.441927909851074,
+      "l2_error": 0.0654124127645598,
+      "max_error": 0.07682779352041069,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study/stability/ablation_2026-07-09_02-44-26/no_pipeline_stability/run_reaction_diffusion_2d_linear_dirichlet_2026-07-09_04-50-09/code/plan_FD_implicit_CrankNicolson/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1
+  },
+  {
+    "plan_id": "Spectral_Chebyshev_backward_Euler",
+    "plan": {
+      "plan_id": "Spectral_Chebyshev_backward_Euler",
+      "description": "Use Chebyshev spectral collocation in space with 32x32 points and backward Euler implicit time stepping for stiff reaction-diffusion problem.",
+      "literature_reference": "Trefethen, L. N. (2000). Spectral Methods in MATLAB.",
+      "spatial_discretization": {
+        "scheme": "spectral_Chebyshev",
+        "Nx": 32,
+        "Ny": 32,
+        "Nz": null,
+        "order": null,
+        "extra_parameters": {
+          "boundary_conditions": "homogeneous Dirichlet"
+        }
+      },
+      "time_stepping": {
+        "method": "backward_euler",
+        "dt": 0.002,
+        "Nt": 100,
+        "t_final": 0.2,
+        "explicit_or_implicit": "implicit",
+        "order": 1,
+        "extra_parameters": {}
+      },
+      "_llm_score": 83,
+      "_llm_score_rationale": "Spectral Chebyshev methods provide high spatial accuracy for smooth problems and backward Euler is stable, though only first-order in time. Implementation is more complex, but well-suited for this PDE."
+    },
+    "metrics": {
+      "runtime_s": 19.65555477142334,
+      "l2_error": 0.0660805284954796,
+      "max_error": 0.07673363286022816,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study/stability/ablation_2026-07-09_02-44-26/no_pipeline_stability/run_reaction_diffusion_2d_linear_dirichlet_2026-07-09_04-50-09/code/plan_Spectral_Chebyshev_backward_Euler/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1
+  },
+  {
+    "plan_id": "FEM_linear_Lagrange_backward_Euler",
+    "plan": {
+      "plan_id": "FEM_linear_Lagrange_backward_Euler",
+      "description": "Use linear Lagrange finite elements on a uniform triangular mesh with approximately 1000 elements and backward Euler implicit time stepping for robustness.",
+      "literature_reference": "Thomée, V. (2006). Galerkin Finite Element Methods for Parabolic Problems.",
+      "spatial_discretization": {
+        "scheme": "finite_element_Lagrange_linear",
+        "Nx": 32,
+        "Ny": 32,
+        "Nz": null,
+        "order": 1,
+        "extra_parameters": {
+          "mesh_type": "uniform triangular",
+          "boundary_conditions": "homogeneous Dirichlet"
+        }
+      },
+      "time_stepping": {
+        "method": "backward_euler",
+        "dt": 0.01,
+        "Nt": 20,
+        "t_final": 0.2,
+        "explicit_or_implicit": "implicit",
+        "order": 1,
+        "extra_parameters": {
+          "linear_solver": "iterative"
+        }
+      },
+      "_llm_score": 75,
+      "_llm_score_rationale": "Linear FEM with backward Euler is robust and flexible, but only first-order accurate in time. The mesh is adequate, and iterative solvers are efficient for moderate problem sizes, but accuracy is lower than Crank-Nicolson."
+    },
+    "metrics": {
+      "runtime_s": 38.10553765296936,
+      "l2_error": 0.29211018144666934,
+      "max_error": 0.2772832983403416,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study/stability/ablation_2026-07-09_02-44-26/no_pipeline_stability/run_reaction_diffusion_2d_linear_dirichlet_2026-07-09_04-50-09/code/plan_FEM_linear_Lagrange_backward_Euler/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 2,
+    "total_dense_attempts": 1
+  }
+]

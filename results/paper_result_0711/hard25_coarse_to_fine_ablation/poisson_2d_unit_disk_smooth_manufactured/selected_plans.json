@@ -1,0 +1,212 @@
+[
+  {
+    "plan_id": "plan_01_fem_linear_p2",
+    "description": "Conforming Galerkin finite element method with quadratic (P2) elements on a triangular mesh of the unit disk.",
+    "literature_reference": "Brenner & Scott (2008), conforming Galerkin finite elements.",
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 5000,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "element_type": "triangular",
+        "mesh_generation": "unstructured mesh conforming to unit disk",
+        "mesh_quality": "quasi-uniform"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    },
+    "_plan_evaluation": {
+      "plan_id": "plan_01_fem_linear_p2",
+      "verdict": "accept",
+      "total_score": 100.0,
+      "stability_score": 100,
+      "geometry_score": 100,
+      "resolution_score": 100,
+      "cost_score": 100,
+      "red_flags": [],
+      "recommended_changes": [],
+      "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+      "operator_compatibility_score": 100,
+      "stability_proxies": {}
+    },
+    "_llm_score": 100,
+    "_llm_score_rationale": "Conforming FEM with quadratic elements on a mesh fitted to the disk is highly suitable for this elliptic PDE, ensuring stability, accuracy, and geometric fidelity. Pre-execution evaluation is fully positive."
+  },
+  {
+    "plan_id": "plan_02_fem_linear_p1",
+    "description": "Conforming Galerkin finite element method with linear (P1) elements on a refined triangular mesh of the unit disk.",
+    "literature_reference": "Brenner & Scott (2008), conforming Galerkin finite elements.",
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 10000,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "element_type": "triangular",
+        "mesh_generation": "unstructured mesh conforming to unit disk",
+        "mesh_quality": "quasi-uniform"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    },
+    "_plan_evaluation": {
+      "plan_id": "plan_02_fem_linear_p1",
+      "verdict": "accept",
+      "total_score": 100.0,
+      "stability_score": 100,
+      "geometry_score": 100,
+      "resolution_score": 100,
+      "cost_score": 100,
+      "red_flags": [],
+      "recommended_changes": [],
+      "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+      "operator_compatibility_score": 100,
+      "stability_proxies": {}
+    },
+    "_llm_score": 100,
+    "_llm_score_rationale": "Conforming FEM with linear elements on a refined mesh is robust, stable, and accurate for the Poisson problem on a disk, with full marks from the pre-execution assessment."
+  },
+  {
+    "plan_id": "plan_05_fem_higher_order_p3",
+    "description": "High-order conforming Galerkin finite element method with cubic (P3) elements on a high-quality triangular mesh of the unit disk for increased accuracy.",
+    "literature_reference": "Brenner & Scott (2008), conforming Galerkin finite elements.",
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 3000,
+      "Ny": null,
+      "Nz": null,
+      "order": 3,
+      "extra_parameters": {
+        "element_type": "triangular",
+        "mesh_generation": "unstructured mesh conforming to unit disk",
+        "mesh_quality": "high quality"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    },
+    "_plan_evaluation": {
+      "plan_id": "plan_05_fem_higher_order_p3",
+      "verdict": "accept",
+      "total_score": 100.0,
+      "stability_score": 100,
+      "geometry_score": 100,
+      "resolution_score": 100,
+      "cost_score": 100,
+      "red_flags": [],
+      "recommended_changes": [],
+      "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+      "operator_compatibility_score": 100,
+      "stability_proxies": {}
+    },
+    "_llm_score": 100,
+    "_llm_score_rationale": "High-order FEM (P3) on a fitted mesh provides excellent accuracy and stability for this smooth elliptic problem, with no structural issues per pre-execution evaluation."
+  },
+  {
+    "plan_id": "plan_09_fd_finite_volume_cartesian",
+    "description": "Finite volume method on a uniform Cartesian grid with embedded boundary cut-cell treatment for the unit disk, second-order accurate discretization of Laplacian.",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 101,
+      "Ny": 101,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_treatment": "cut-cell method enforcing u=0 on circle",
+        "grid_type": "uniform Cartesian",
+        "domain_embedding": "unit disk embedded in square [-1,1]^2"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    },
+    "_plan_evaluation": {
+      "plan_id": "plan_09_fd_finite_volume_cartesian",
+      "verdict": "accept",
+      "total_score": 100.0,
+      "stability_score": 100,
+      "geometry_score": 100,
+      "resolution_score": 100,
+      "cost_score": 100,
+      "red_flags": [],
+      "recommended_changes": [],
+      "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+      "operator_compatibility_score": 100,
+      "stability_proxies": {}
+    },
+    "_llm_score": 100,
+    "_llm_score_rationale": "Finite volume with cut-cell treatment accurately enforces boundary conditions and is robust for the disk geometry; pre-execution evaluation is fully positive."
+  },
+  {
+    "plan_id": "plan_10_fem_spectral_element_p4",
+    "description": "Spectral element method using high-order (P4) Lagrange polynomials on quadrilateral elements mapped to approximate the unit disk geometry.",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 2000,
+      "Ny": null,
+      "Nz": null,
+      "order": 4,
+      "extra_parameters": {
+        "element_type": "quadrilateral",
+        "mesh_generation": "curvilinear mesh approximating unit disk",
+        "spectral_element": true
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    },
+    "_plan_evaluation": {
+      "plan_id": "plan_10_fem_spectral_element_p4",
+      "verdict": "accept",
+      "total_score": 100.0,
+      "stability_score": 100,
+      "geometry_score": 100,
+      "resolution_score": 100,
+      "cost_score": 100,
+      "red_flags": [],
+      "recommended_changes": [],
+      "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+      "operator_compatibility_score": 100,
+      "stability_proxies": {}
+    },
+    "_llm_score": 100,
+    "_llm_score_rationale": "Spectral element method with high-order polynomials and curvilinear mesh is highly accurate and stable for smooth elliptic problems on curved domains; pre-execution evaluation is fully positive."
+  }
+]

@@ -1,0 +1,36 @@
+{
+  "id": "euler_1d_linear_acoustics",
+  "family": "euler",
+  "dimension": 1,
+  "order": 1,
+  "time_dependent": true,
+  "linear": true,
+  "stiff": false,
+  "parameters": {
+    "rho0": 1.0,
+    "c": 1.0
+  },
+  "domain": {
+    "x": [
+      0.0,
+      "2*pi"
+    ]
+  },
+  "t_span": [
+    0.0,
+    2.0
+  ],
+  "boundary_conditions": {
+    "type": "periodic"
+  },
+  "analytic_solution": {
+    "fields": {
+      "p": "sin(x) * cos(t)",
+      "u": "-cos(x) * sin(t)"
+    },
+    "space_variables": [
+      "x"
+    ]
+  },
+  "description": "Solve the 1D linearized compressible Euler (acoustics) system on x∈[0,2π], t∈[0,2], with periodic BCs:\n    p_t + c^2 rho0 u_x = 0,  u_t + (1/rho0) p_x = 0.\n    Take rho0=1, c=1 and initial condition p(x,0)=sin(x), u(x,0)=0.\n    Exact solution: p(x,t)=sin(x)cos(t),  u(x,t)=−cos(x)sin(t)."
+}

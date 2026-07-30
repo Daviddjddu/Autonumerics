@@ -1,0 +1,60 @@
+{
+  "id": "helmholtz_5d_dirichlet_prod_sin",
+  "family": "helmholtz",
+  "dimension": 5,
+  "order": 2,
+  "time_dependent": false,
+  "linear": true,
+  "stiff": false,
+  "parameters": {
+    "k": 3.0
+  },
+  "domain": {
+    "x1": [
+      0.0,
+      1.0
+    ],
+    "x2": [
+      0.0,
+      1.0
+    ],
+    "x3": [
+      0.0,
+      1.0
+    ],
+    "x4": [
+      0.0,
+      1.0
+    ],
+    "x5": [
+      0.0,
+      1.0
+    ]
+  },
+  "t_span": null,
+  "boundary_conditions": {
+    "type": "dirichlet",
+    "value": 0.0
+  },
+  "analytic_solution": {
+    "expression": "np.sin(np.pi*x1)*np.sin(np.pi*x2)*np.sin(np.pi*x3)*np.sin(np.pi*x4)*np.sin(np.pi*x5)",
+    "space_variables": [
+      "x1",
+      "x2",
+      "x3",
+      "x4",
+      "x5"
+    ]
+  },
+  "forcing_term": {
+    "expression": "(5*np.pi**2 + 9.0) * (np.sin(np.pi*x1)*np.sin(np.pi*x2)*np.sin(np.pi*x3)*np.sin(np.pi*x4)*np.sin(np.pi*x5))",
+    "space_variables": [
+      "x1",
+      "x2",
+      "x3",
+      "x4",
+      "x5"
+    ]
+  },
+  "description": "Solve the 5D Helmholtz equation on [0,1]^5 with homogeneous Dirichlet boundary conditions:\n    -Δu + k^2 u = f,  k=3.\n\n    Exact/analytic solution:\n    u(x1,x2,x3,x4,x5) = ∏_{i=1..5} sin(π x_i)\n    = sin(πx1) sin(πx2) sin(πx3) sin(πx4) sin(πx5).\n\n    Corresponding forcing:\n    f = (5π^2 + k^2) u = (5π^2 + 9) u.\n\n    Use variable names x1..x5."
+}

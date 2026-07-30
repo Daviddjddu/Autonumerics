@@ -1,0 +1,52 @@
+[
+  {
+    "plan_id": "plan_fd_explicit_rk4",
+    "score": 89,
+    "rationale": "Explicit RK4 with central differences is accurate and efficient for periodic problems, but explicit time stepping is stability-restrictive for diffusion-dominated PDEs, as noted in the evaluation. Acceptable with modifications."
+  },
+  {
+    "plan_id": "plan_fd_implicit_backward_euler",
+    "score": 98,
+    "rationale": "Implicit backward Euler is unconditionally stable and robust for diffusion-dominated problems, though first-order accuracy in time and a coarse grid slightly limit resolution. Still highly suitable."
+  },
+  {
+    "plan_id": "plan_fd_crank_nicolson",
+    "score": 100,
+    "rationale": "Crank-Nicolson with central differences is stable, second-order accurate, and efficient for this PDE with periodic BCs. No major weaknesses; fully suitable."
+  },
+  {
+    "plan_id": "plan_adi_method",
+    "score": 100,
+    "rationale": "ADI is efficient and unconditionally stable for multidimensional diffusion, with good accuracy and cost for this problem. Fully suitable."
+  },
+  {
+    "plan_id": "plan_spectral_fourier_explicit_rk3",
+    "score": 89,
+    "rationale": "Spectral Fourier methods are highly accurate for periodic problems, but explicit time stepping is stability-limited for diffusion. Acceptable with modifications."
+  },
+  {
+    "plan_id": "plan_spectral_fourier_imex",
+    "score": 100,
+    "rationale": "Spectral Fourier IMEX combines high spatial accuracy with robust time stepping for mixed convection-diffusion, making it highly suitable for this periodic problem."
+  },
+  {
+    "plan_id": "plan_fem_crank_nicolson",
+    "score": 98,
+    "rationale": "FEM with Crank-Nicolson is robust and accurate, but the mesh is somewhat coarse for 2D accuracy. Still a strong, stable choice."
+  },
+  {
+    "plan_id": "plan_fem_backward_euler",
+    "score": 93,
+    "rationale": "FEM with backward Euler is stable but only first-order accurate in time and uses a coarse mesh, limiting accuracy. Acceptable with recommended resolution improvements."
+  },
+  {
+    "plan_id": "plan_fv_upwind_explicit_euler",
+    "score": 89,
+    "rationale": "FV upwind with explicit Euler is robust for advection but explicit time stepping is restrictive for diffusion-dominated problems. Acceptable with modifications."
+  },
+  {
+    "plan_id": "plan_fv_implicit_euler",
+    "score": 98,
+    "rationale": "FV implicit Euler is stable and robust, but the coarse grid limits accuracy. Still a strong, efficient choice for this PDE."
+  }
+]

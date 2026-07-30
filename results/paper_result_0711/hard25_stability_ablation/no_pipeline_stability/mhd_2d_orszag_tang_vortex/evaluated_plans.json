@@ -1,0 +1,213 @@
+[
+  {
+    "plan_id": "plan_2_fv_hllc_rk4",
+    "plan": {
+      "plan_id": "plan_2_fv_hllc_rk4",
+      "description": "Finite volume method with HLLC approximate Riemann solver for better resolution of contact discontinuities on a 256x256 grid. Time stepping with classical explicit fourth-order Runge-Kutta (RK4) method. Suitable for ideal MHD with shocks and complex wave interactions.",
+      "literature_reference": "Miyoshi, T., & Kusano, K. (2005). A multi-state HLL approximate Riemann solver for ideal magnetohydrodynamics. Journal of Computational Physics, 208(1), 315-344.",
+      "spatial_discretization": {
+        "scheme": "finite volume",
+        "Nx": 256,
+        "Ny": 256,
+        "Nz": null,
+        "order": 1,
+        "extra_parameters": {
+          "flux": "HLLC"
+        }
+      },
+      "time_stepping": {
+        "method": "RK4",
+        "dt": 0.0003,
+        "Nt": null,
+        "t_final": 0.5,
+        "explicit_or_implicit": "explicit",
+        "order": 4,
+        "extra_parameters": {}
+      },
+      "_llm_score": 92,
+      "_llm_score_rationale": "The HLLC flux is well-suited for MHD, capturing contact and Alfvén waves more accurately than Rusanov or HLL. The 256x256 grid and RK4 time integration provide high accuracy, and the plan is computationally feasible and clear for this benchmark."
+    },
+    "error": "plan run exceeded 120 seconds",
+    "plan_timed_out": true,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 120.0,
+    "coarse_precheck_attempted": false,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": false,
+    "dense_evaluation_passed": false,
+    "last_failed_phase": "plan_timeout",
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 0
+  },
+  {
+    "plan_id": "plan_3_fd_weno5_rk3",
+    "plan": {
+      "plan_id": "plan_3_fd_weno5_rk3",
+      "description": "Fifth-order finite difference WENO scheme for spatial discretization on a 300x300 uniform grid to capture sharp gradients with high accuracy. Time integration with explicit SSP RK3 method. Periodic boundaries handled via ghost cells.",
+      "literature_reference": "Jiang, G.-S., & Shu, C.-W. (1996). Efficient implementation of weighted ENO schemes. Journal of Computational Physics, 126(1), 202-228.",
+      "spatial_discretization": {
+        "scheme": "finite difference",
+        "Nx": 300,
+        "Ny": 300,
+        "Nz": null,
+        "order": 5,
+        "extra_parameters": {
+          "reconstruction": "WENO5"
+        }
+      },
+      "time_stepping": {
+        "method": "SSP RK3",
+        "dt": 0.0002,
+        "Nt": null,
+        "t_final": 0.5,
+        "explicit_or_implicit": "explicit",
+        "order": 3,
+        "extra_parameters": {}
+      },
+      "_llm_score": 90,
+      "_llm_score_rationale": "WENO5 is highly accurate for capturing shocks and complex wave structures in MHD, and the 300x300 grid ensures good resolution. Implementation is more complex, but the method is well-established and suitable for this problem."
+    },
+    "error": "plan run exceeded 120 seconds",
+    "plan_timed_out": true,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 120.0,
+    "coarse_precheck_attempted": false,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": false,
+    "dense_evaluation_passed": false,
+    "last_failed_phase": "plan_timeout",
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 0
+  },
+  {
+    "plan_id": "plan_5_dg_p3_rk3",
+    "plan": {
+      "plan_id": "plan_5_dg_p3_rk3",
+      "description": "Discontinuous Galerkin method with polynomial degree 3 (fourth-order accuracy) on a 100x100 structured mesh. Uses local Lax-Friedrichs flux for numerical flux. Time stepping with explicit SSP RK3. Well-suited for conservation laws with complex wave structures and periodic boundaries.",
+      "literature_reference": "Cockburn, B., & Shu, C.-W. (1998). The Runge–Kutta Discontinuous Galerkin method for conservation laws V: multidimensional systems. Journal of Computational Physics, 141(2), 199-224.",
+      "spatial_discretization": {
+        "scheme": "discontinuous Galerkin",
+        "Nx": 100,
+        "Ny": 100,
+        "Nz": null,
+        "order": 4,
+        "extra_parameters": {
+          "flux": "local Lax-Friedrichs",
+          "polynomial_degree": 3
+        }
+      },
+      "time_stepping": {
+        "method": "SSP RK3",
+        "dt": 0.0007,
+        "Nt": null,
+        "t_final": 0.5,
+        "explicit_or_implicit": "explicit",
+        "order": 3,
+        "extra_parameters": {}
+      },
+      "_llm_score": 88,
+      "_llm_score_rationale": "DG methods with high-order polynomials are excellent for conservation laws and complex wave interactions. The 100x100 mesh with p=3 polynomials offers high accuracy, though computational cost and implementation complexity are higher than FV. Well-suited for this benchmark."
+    },
+    "error": "plan run exceeded 120 seconds",
+    "plan_timed_out": true,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 120.0,
+    "coarse_precheck_attempted": false,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": false,
+    "dense_evaluation_passed": false,
+    "last_failed_phase": "plan_timeout",
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 0
+  },
+  {
+    "plan_id": "plan_4_spectral_dealiasing_rk4",
+    "plan": {
+      "plan_id": "plan_4_spectral_dealiasing_rk4",
+      "description": "Pseudo-spectral method with Fourier basis exploiting periodic boundary conditions on a 256x256 grid. Dealiasing performed with 2/3 rule. Time integration with explicit classical RK4. Suitable for smooth parts of the solution and capturing turbulence features.",
+      "literature_reference": "Canuto, C., Hussaini, M. Y., Quarteroni, A., & Zang, T. A. (2006). Spectral Methods: Fundamentals in Single Domains. Springer.",
+      "spatial_discretization": {
+        "scheme": "pseudo-spectral",
+        "Nx": 256,
+        "Ny": 256,
+        "Nz": null,
+        "order": null,
+        "extra_parameters": {
+          "dealiasing": "2/3 rule"
+        }
+      },
+      "time_stepping": {
+        "method": "RK4",
+        "dt": 0.0001,
+        "Nt": null,
+        "t_final": 0.5,
+        "explicit_or_implicit": "explicit",
+        "order": 4,
+        "extra_parameters": {}
+      },
+      "_llm_score": 80,
+      "_llm_score_rationale": "Spectral methods are extremely accurate for smooth solutions and periodic domains, but the Orszag-Tang vortex develops shocks and discontinuities, where spectral methods may suffer from Gibbs phenomena. Dealiasing helps, but this method is less robust for strong shocks."
+    },
+    "error": "plan run exceeded 120 seconds",
+    "plan_timed_out": true,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 120.0,
+    "coarse_precheck_attempted": false,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": false,
+    "dense_evaluation_passed": false,
+    "last_failed_phase": "plan_timeout",
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 0
+  },
+  {
+    "plan_id": "plan_1_fv_rusanov_rk3",
+    "plan": {
+      "plan_id": "plan_1_fv_rusanov_rk3",
+      "description": "Use a finite volume method with a Rusanov (local Lax-Friedrichs) flux for spatial discretization on a uniform 200x200 grid. Time integration with a strong stability preserving third-order Runge-Kutta (SSP RK3) explicit scheme, suitable for hyperbolic conservation laws with shocks and discontinuities. Periodic boundary conditions are naturally handled.",
+      "literature_reference": "Toro, E. F. (2009). Riemann Solvers and Numerical Methods for Fluid Dynamics. Springer.",
+      "spatial_discretization": {
+        "scheme": "finite volume",
+        "Nx": 200,
+        "Ny": 200,
+        "Nz": null,
+        "order": 1,
+        "extra_parameters": {
+          "flux": "Rusanov"
+        }
+      },
+      "time_stepping": {
+        "method": "SSP RK3",
+        "dt": 0.0005,
+        "Nt": null,
+        "t_final": 0.5,
+        "explicit_or_implicit": "explicit",
+        "order": 3,
+        "extra_parameters": {}
+      },
+      "_llm_score": 75,
+      "_llm_score_rationale": "The finite volume method with Rusanov flux is robust and easy to implement, but the Rusanov flux is overly diffusive for MHD and may smear important features. The grid resolution and RK3 time stepping are reasonable, but accuracy may be limited compared to more advanced fluxes."
+    },
+    "error": "plan run exceeded 120 seconds",
+    "plan_timed_out": true,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 120.0,
+    "coarse_precheck_attempted": false,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": false,
+    "dense_evaluation_passed": false,
+    "last_failed_phase": "plan_timeout",
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 0
+  }
+]

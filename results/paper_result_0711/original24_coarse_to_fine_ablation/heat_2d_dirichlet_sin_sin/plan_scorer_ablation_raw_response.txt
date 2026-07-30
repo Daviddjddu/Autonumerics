@@ -1,0 +1,47 @@
+[
+  {
+    "plan_id": "plan_fd_backward_euler_lowres",
+    "score": 94,
+    "rationale": "Implicit backward Euler is robust and unconditionally stable for diffusion, but the low spatial resolution limits accuracy for a 2D problem. Recommended to increase grid resolution for better results."
+  },
+  {
+    "plan_id": "plan_fd_crank_nicolson_mediumres",
+    "score": 100,
+    "rationale": "Crank-Nicolson with medium spatial resolution offers second-order accuracy in time and space, unconditional stability, and balanced computational cost, making it highly suitable for this problem."
+  },
+  {
+    "plan_id": "plan_fd_adi_highres",
+    "score": 100,
+    "rationale": "ADI is efficient and unconditionally stable for multidimensional diffusion, and the high spatial resolution ensures excellent accuracy for the 2D heat equation."
+  },
+  {
+    "plan_id": "plan_fem_backward_euler_mediumres",
+    "score": 99,
+    "rationale": "FEM with backward Euler is robust and flexible for Dirichlet BCs, and the medium resolution is adequate, though not as high as possible. Slightly less accurate than higher-order/time plans but still excellent."
+  },
+  {
+    "plan_id": "plan_fem_crank_nicolson_highres",
+    "score": 100,
+    "rationale": "High-resolution quadratic FEM with Crank-Nicolson provides high accuracy, unconditional stability, and is well-suited for the given PDE and boundary conditions."
+  },
+  {
+    "plan_id": "plan_spectral_chebyshev_crank_nicolson",
+    "score": 99,
+    "rationale": "Spectral Chebyshev methods with Crank-Nicolson offer spectral spatial accuracy and robust time stepping, though the grid is not extremely fine. Excellent for smooth problems like this."
+  },
+  {
+    "plan_id": "plan_finite_volume_backward_euler",
+    "score": 100,
+    "rationale": "Finite volume with backward Euler is robust, conservative, and unconditionally stable, with sufficient resolution for accurate results on this problem."
+  },
+  {
+    "plan_id": "plan_finite_volume_crank_nicolson",
+    "score": 100,
+    "rationale": "Finite volume with Crank-Nicolson combines conservation, second-order accuracy, and unconditional stability, with high spatial resolution for excellent results."
+  },
+  {
+    "plan_id": "plan_fd_explicit_euler_lowres",
+    "score": 83,
+    "rationale": "Explicit Euler is simple but suffers from severe stability restrictions for diffusion and low spatial resolution, making it less suitable for this problem despite its low computational cost."
+  }
+]

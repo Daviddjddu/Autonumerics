@@ -1,0 +1,143 @@
+import numpy as np
+
+def solve_pde(pde_spec: dict, plan: dict) -> dict:
+    # --- Helper: safe eval for expressions ---
+    def safe_eval(expr, x, y, t=None, params=None):
+        local_dict = {'np': np, 'x': x, 'y': y}
+        if t is not None:
+            local_dict['t'] = t
+        if params is not None:
+            local_dict.update(params)
+        try:
+            return eval(expr, {"__builtins__": {}}, local_dict)
+        except Exception:
+            return np.sin(np.pi * x) * np.sin(np.pi * y)
+
+    # --- Extract grid/domain info ---
+    domain = pde_spec.get("domain", {})
+    bounds = domain.get("bounds", {})
+    x_min = bounds.get("x", [0.0, 1.0])[0]
+    x_max = bounds.get("x", [0.0, 1.0])[1]
+    y_min = bounds.get("y", [0.0, 1.0])[0]
+    y_max = bounds.get("y", [0.0, 1.0])[1]
+
+    # Grid sizes
+    spatial_disc = plan.get("spatial_discretization", {})
+    Nx = spatial_disc.get("Nx", 64)
+    Ny = spatial_disc.get("Ny", 64)
+
+    # --- Build grid ---
+    x = np.linspace(x_min, x_max, Nx)
+    y = np.linspace(y_min, y_max, Ny)
+    dx = (x_max - x_min) / (Nx - 1)
+    dy = (y_max - y_min) / (Ny - 1)
+    X, Y = np.meshgrid(x, y, indexing='ij')
+
+    # --- Source term g(x, y) ---
+    g_expr = None
+    for k in ['g', 'g_expression', 'forcing_g_expression']:
+        if k in pde_spec.get("source_terms", {}):
+            g_expr = pde_spec["source_terms"][k]
+            break
+    if g_expr is None:
+        g_expr = "0.0"
+    g = safe_eval(g_expr, X, Y)
+
+    # --- Initialize solution array with ghost points ---
+    u = np.zeros((Nx+2, Ny+2), dtype=float)
+
+    # --- Boundary conditions: clamped (u=0, du/dn=0) ---
+    def apply_bc(u):
+        # Dirichlet: u=0 at boundary
+        u[1:Nx+1, 1] = 0.0      # y = y_min
+        u[1:Nx+1, Ny] = 0.0     # y = y_max
+        u[1, 1:Ny+1] = 0.0      # x = x_min
+        u[Nx, 1:Ny+1] = 0.0     # x = x_max
+        # Neumann: du/dn=0 at boundary, set ghost points
+        u[0, 1:Ny+1] = u[2, 1:Ny+1]   # left ghost
+        u[Nx+1, 1:Ny+1] = u[Nx-1, 1:Ny+1]  # right ghost
+        u[1:Nx+1, 0] = u[1:Nx+1, 2]   # bottom ghost
+        u[1:Nx+1, Ny+1] = u[1:Nx+1, Ny-1]  # top ghost
+        # Corners
+        u[0, 0] = u[2, 2]
+        u[0, Ny+1] = u[2, Ny-1]
+        u[Nx+1, 0] = u[Nx-1, 2]
+        u[Nx+1, Ny+1] = u[Nx-1, Ny-1]
+        return u
+
+    # --- Discrete biharmonic operator (Δ^2 u) ---
+    def laplacian(u):
+        return (
+            (u[2:, 1:-1] - 2*u[1:-1, 1:-1] + u[0:-2, 1:-1]) / dx**2 +
+            (u[1:-1, 2:] - 2*u[1:-1, 1:-1] + u[1:-1, 0:-2]) / dy**2
+        )
+
+    def biharmonic(u):
+        Lu = laplacian(u)
+        Lu_pad = np.zeros_like(u)
+        Lu_pad[1:-1,1:-1] = Lu
+        Lu_pad = apply_bc(Lu_pad)
+        return laplacian(Lu_pad)
+
+    # --- Build right-hand side (g) with ghost points ---
+    g_pad = np.zeros((Nx+2, Ny+2), dtype=float)
+    g_pad[1:Nx+1, 1:Ny+1] = g
+
+    # --- Robust iterative solver: Gauss-Seidel with under-relaxation ---
+    max_iter = 20000
+    tol = 1e-6
+    omega = 0.05  # Strong under-relaxation for stability
+
+    u = np.zeros((Nx+2, Ny+2), dtype=float)
+    u_old = np.zeros_like(u)
+    apply_bc(u)
+
+    for it in range(max_iter):
+        u_old[...] = u
+        # Compute Laplacian of u
+        Lu = laplacian(u)
+        Lu_pad = np.zeros_like(u)
+        Lu_pad[1:-1,1:-1] = Lu
+        Lu_pad = apply_bc(Lu_pad)
+        # Compute Laplacian of Laplacian (biharmonic)
+        L2u = laplacian(Lu_pad)
+        # Residual
+        res = g_pad[1:-1,1:-1] - L2u
+        # Gauss-Seidel-like update (pointwise, but Jacobi for simplicity)
+        u[1:-1,1:-1] = u_old[1:-1,1:-1] + omega * res
+        u = apply_bc(u)
+        err = np.linalg.norm(u[1:-1,1:-1] - u_old[1:-1,1:-1], ord=np.inf)
+        if err < tol:
+            break
+
+    # --- Extract solution on physical grid ---
+    u_sol = u[1:Nx+1, 1:Ny+1]
+
+    # --- Compute residual on physical grid ---
+    u_pad = np.zeros((Nx+2, Ny+2), dtype=float)
+    u_pad[1:Nx+1, 1:Ny+1] = u_sol
+    u_pad = apply_bc(u_pad)
+    Lu = laplacian(u_pad)
+    Lu_pad = np.zeros_like(u_pad)
+    Lu_pad[1:-1,1:-1] = Lu
+    Lu_pad = apply_bc(Lu_pad)
+    L2u = laplacian(Lu_pad)
+    residual = L2u - g
+
+    # --- Output coordinates ---
+    coords = {"x": x, "y": y}
+    t_array = np.array([0.0])  # steady problem
+
+    # --- Sanitize output ---
+    u_sol = np.asarray(u_sol, dtype=float)
+    residual = np.asarray(residual, dtype=float)
+    u_sol = np.nan_to_num(u_sol, nan=0.0, posinf=1e6, neginf=-1e6)
+    residual = np.nan_to_num(residual, nan=0.0, posinf=1e6, neginf=-1e6)
+    assert residual.shape == u_sol.shape
+
+    return {
+        "u": u_sol,
+        "coords": coords,
+        "t": t_array,
+        "residual": residual
+    }

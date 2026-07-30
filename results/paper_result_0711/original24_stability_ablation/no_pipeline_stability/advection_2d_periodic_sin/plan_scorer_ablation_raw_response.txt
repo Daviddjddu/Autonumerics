@@ -1,0 +1,52 @@
+[
+  {
+    "plan_id": "plan_01_fd_upwind_rk3",
+    "score": 75,
+    "rationale": "Second-order upwind finite differences with third-order RK time stepping is robust and accurate for advection, but slightly more diffusive than higher-order or spectral methods. Implementation is straightforward and cost is moderate."
+  },
+  {
+    "plan_id": "plan_02_spectral_fourier_rk4",
+    "score": 98,
+    "rationale": "Fourier spectral methods are optimal for smooth, periodic problems like this; RK4 is highly accurate. Computational cost is low for moderate grid sizes, and implementation is clear with FFT libraries."
+  },
+  {
+    "plan_id": "plan_03_finite_volume_weno5_rk3",
+    "score": 85,
+    "rationale": "Fifth-order WENO is very accurate and robust, especially for problems with discontinuities, though here the solution is smooth. Slightly higher cost and complexity than spectral, but excellent accuracy."
+  },
+  {
+    "plan_id": "plan_04_discontinuous_galerkin_p2_rk3",
+    "score": 83,
+    "rationale": "DG with quadratic polynomials and RK3 is high-order and well-suited for advection. Implementation is more complex, but accuracy and efficiency are strong for smooth solutions."
+  },
+  {
+    "plan_id": "plan_05_finite_difference_central_crank_nicolson",
+    "score": 60,
+    "rationale": "Crank-Nicolson is unconditionally stable but can introduce dispersion errors for pure advection and is not ideal for hyperbolic problems. Implementation is easy but accuracy is limited."
+  },
+  {
+    "plan_id": "plan_06_finite_volume_muscl_hancock_rk2",
+    "score": 70,
+    "rationale": "MUSCL-Hancock is robust and second-order accurate, but lower order than other candidates and more diffusive for smooth solutions. Computational cost is moderate to high due to fine grid."
+  },
+  {
+    "plan_id": "plan_07_spectral_element_p4_rk4",
+    "score": 90,
+    "rationale": "Spectral element methods with high polynomial degree are very accurate for smooth, periodic problems. Slightly more complex to implement than global Fourier, but excellent accuracy and efficiency."
+  },
+  {
+    "plan_id": "plan_08_finite_difference_lax_wendroff",
+    "score": 68,
+    "rationale": "Lax-Wendroff is second-order and easy to implement, but can suffer from dispersion errors for advection and is less accurate than higher-order or spectral methods."
+  },
+  {
+    "plan_id": "plan_09_finite_volume_rusanov_rk3",
+    "score": 55,
+    "rationale": "Rusanov is very diffusive and only first-order in space, which is excessive for this smooth, periodic problem. RK3 helps, but overall accuracy is low and cost is high due to fine grid."
+  },
+  {
+    "plan_id": "plan_10_discontinuous_galerkin_p1_implicit_euler",
+    "score": 50,
+    "rationale": "DG with linear polynomials and implicit Euler is low order in both space and time, and implicit time stepping is unnecessary for linear advection. Accuracy and efficiency are both suboptimal."
+  }
+]

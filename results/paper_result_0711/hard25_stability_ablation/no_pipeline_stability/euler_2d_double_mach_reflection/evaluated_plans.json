@@ -1,0 +1,247 @@
+[
+  {
+    "plan_id": "plan_2_fvm_weno5_runge_kutta_4",
+    "plan": {
+      "plan_id": "plan_2_fvm_weno5_runge_kutta_4",
+      "description": "Finite volume method with fifth-order WENO spatial reconstruction and Roe approximate Riemann solver. Time integration with classical explicit fourth-order Runge-Kutta method. Grid resolution Nx=300, Ny=75 to balance accuracy and computational cost.",
+      "literature_reference": "Jiang, G.-S., & Shu, C.-W. (1996). Efficient implementation of weighted ENO schemes. Journal of Computational Physics.",
+      "spatial_discretization": {
+        "scheme": "Finite Volume Method with WENO5 reconstruction and Roe Riemann solver",
+        "Nx": 300,
+        "Ny": 75,
+        "Nz": null,
+        "order": 5,
+        "extra_parameters": {
+          "reconstruction": "WENO5",
+          "riemann_solver": "Roe"
+        }
+      },
+      "time_stepping": {
+        "method": "Classical Runge-Kutta 4th order",
+        "dt": 0.0001,
+        "Nt": null,
+        "t_final": 0.2,
+        "explicit_or_implicit": "explicit",
+        "order": 4,
+        "extra_parameters": {
+          "CFL": 0.4
+        }
+      },
+      "_llm_score": 92,
+      "_llm_score_rationale": "Fifth-order WENO with Roe and fourth-order Runge-Kutta provides high accuracy and excellent shock-capturing. The grid is slightly coarser, but the high-order scheme compensates. This plan balances accuracy, cost, and clarity very well for this benchmark."
+    },
+    "error": "plan run exceeded 120 seconds",
+    "plan_timed_out": true,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 120.0,
+    "coarse_precheck_attempted": false,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": false,
+    "dense_evaluation_passed": false,
+    "last_failed_phase": "plan_timeout",
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 0
+  },
+  {
+    "plan_id": "plan_5_fd_weno5_runge_kutta_3",
+    "plan": {
+      "plan_id": "plan_5_fd_weno5_runge_kutta_3",
+      "description": "Finite difference method with fifth-order WENO spatial discretization and local Lax-Friedrichs flux splitting. Time integration with SSP Runge-Kutta third-order explicit scheme. Grid Nx=400, Ny=100 for high resolution of shocks.",
+      "literature_reference": "Shu, C.-W. (1998). Essentially Non-Oscillatory and Weighted Essentially Non-Oscillatory Schemes for Hyperbolic Conservation Laws. NASA/CR-97-206253.",
+      "spatial_discretization": {
+        "scheme": "Finite Difference WENO5 with local Lax-Friedrichs flux splitting",
+        "Nx": 400,
+        "Ny": 100,
+        "Nz": null,
+        "order": 5,
+        "extra_parameters": {
+          "flux_splitting": "local Lax-Friedrichs"
+        }
+      },
+      "time_stepping": {
+        "method": "SSP Runge-Kutta 3rd order",
+        "dt": 5e-05,
+        "Nt": null,
+        "t_final": 0.2,
+        "explicit_or_implicit": "explicit",
+        "order": 3,
+        "extra_parameters": {
+          "CFL": 0.3
+        }
+      },
+      "_llm_score": 90,
+      "_llm_score_rationale": "Fifth-order WENO finite difference with a fine grid is highly accurate for shocks and discontinuities. The method is efficient and widely used for this class of problems, though boundary conditions may be more challenging than in FVM."
+    },
+    "error": "plan run exceeded 120 seconds",
+    "plan_timed_out": true,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 120.0,
+    "coarse_precheck_attempted": false,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": false,
+    "dense_evaluation_passed": false,
+    "last_failed_phase": "plan_timeout",
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 0
+  },
+  {
+    "plan_id": "plan_4_dg_p3_runge_kutta_3",
+    "plan": {
+      "plan_id": "plan_4_dg_p3_runge_kutta_3",
+      "description": "Discontinuous Galerkin method with polynomial degree 3 (fourth-order accuracy) for spatial discretization. Use local Lax-Friedrichs flux. Time integration with SSP Runge-Kutta third-order explicit scheme. Grid Nx=100, Ny=25 to keep computational cost manageable.",
+      "literature_reference": "Cockburn, B., & Shu, C.-W. (2001). Runge-Kutta Discontinuous Galerkin methods for convection-dominated problems. Journal of Scientific Computing.",
+      "spatial_discretization": {
+        "scheme": "Discontinuous Galerkin method with local Lax-Friedrichs flux",
+        "Nx": 100,
+        "Ny": 25,
+        "Nz": null,
+        "order": 4,
+        "extra_parameters": {
+          "polynomial_degree": 3,
+          "flux": "local Lax-Friedrichs"
+        }
+      },
+      "time_stepping": {
+        "method": "SSP Runge-Kutta 3rd order",
+        "dt": 0.0001,
+        "Nt": null,
+        "t_final": 0.2,
+        "explicit_or_implicit": "explicit",
+        "order": 3,
+        "extra_parameters": {
+          "CFL": 0.25
+        }
+      },
+      "_llm_score": 87,
+      "_llm_score_rationale": "DG with degree 3 polynomials and explicit third-order Runge-Kutta is highly accurate and suitable for complex shock interactions. The grid is coarse, but the high order compensates. Implementation is more complex but standard for this problem."
+    },
+    "metrics": {
+      "runtime_s": 68.82889103889465,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 27762.06956245081,
+      "relative_residual": 37.386670172017034,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "final_code_path": "corrected_results/ablation_study_hard25/stability_paired_rerun_last10/ablation_2026-07-10_15-19-16/no_pipeline_stability/run_euler_2d_double_mach_reflection_2026-07-10_15-30-26/code/plan_plan_4_dg_p3_runge_kutta_3/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 68.96186113357544
+  },
+  {
+    "plan_id": "plan_1_fvm_runge_kutta_3",
+    "plan": {
+      "plan_id": "plan_1_fvm_runge_kutta_3",
+      "description": "Use a finite volume method with a second-order MUSCL reconstruction and HLLC Riemann solver for spatial discretization. Time integration with a strong stability preserving third-order Runge-Kutta explicit scheme. Grid resolution Nx=400, Ny=100 to capture shock structures accurately.",
+      "literature_reference": "Toro, E. F. (2009). Riemann Solvers and Numerical Methods for Fluid Dynamics. Springer.",
+      "spatial_discretization": {
+        "scheme": "Finite Volume Method with MUSCL reconstruction and HLLC Riemann solver",
+        "Nx": 400,
+        "Ny": 100,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "reconstruction": "MUSCL",
+          "riemann_solver": "HLLC",
+          "limiter": "van Leer"
+        }
+      },
+      "time_stepping": {
+        "method": "SSP Runge-Kutta 3rd order",
+        "dt": 0.0005,
+        "Nt": null,
+        "t_final": 0.2,
+        "explicit_or_implicit": "explicit",
+        "order": 3,
+        "extra_parameters": {
+          "CFL": 0.5
+        }
+      },
+      "_llm_score": 85,
+      "_llm_score_rationale": "This plan uses a robust finite volume method with MUSCL and HLLC, which is well-suited for strong shocks and contact discontinuities. The grid is sufficiently fine for the double Mach reflection problem, and the method is standard and clear to implement. However, it is only second-order accurate in space."
+    },
+    "error": "plan run exceeded 120 seconds",
+    "plan_timed_out": true,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 120.0,
+    "coarse_precheck_attempted": false,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": false,
+    "dense_evaluation_passed": false,
+    "last_failed_phase": "plan_timeout",
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 0
+  },
+  {
+    "plan_id": "plan_6_fvm_muscl_hllc_runge_kutta_2",
+    "plan": {
+      "plan_id": "plan_6_fvm_muscl_hllc_runge_kutta_2",
+      "description": "Finite volume method with MUSCL reconstruction and HLLC Riemann solver. Use second-order explicit Runge-Kutta (Heun's method) for time integration. Grid Nx=500, Ny=125 for very fine resolution of shock interactions.",
+      "literature_reference": "Toro, E. F. (2009). Riemann Solvers and Numerical Methods for Fluid Dynamics. Springer.",
+      "spatial_discretization": {
+        "scheme": "Finite Volume Method with MUSCL reconstruction and HLLC Riemann solver",
+        "Nx": 500,
+        "Ny": 125,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "reconstruction": "MUSCL",
+          "riemann_solver": "HLLC",
+          "limiter": "MC limiter"
+        }
+      },
+      "time_stepping": {
+        "method": "Explicit Runge-Kutta 2nd order (Heun's method)",
+        "dt": 0.0002,
+        "Nt": null,
+        "t_final": 0.2,
+        "explicit_or_implicit": "explicit",
+        "order": 2,
+        "extra_parameters": {
+          "CFL": 0.5
+        }
+      },
+      "_llm_score": 83,
+      "_llm_score_rationale": "Very fine grid and robust FVM with HLLC and MUSCL, but only second-order in both space and time. This will be accurate due to the resolution, but computational cost is high for the order of accuracy."
+    },
+    "error": "plan run exceeded 120 seconds",
+    "plan_timed_out": true,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 120.0,
+    "coarse_precheck_attempted": false,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": false,
+    "dense_evaluation_passed": false,
+    "last_failed_phase": "plan_timeout",
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 0
+  }
+]

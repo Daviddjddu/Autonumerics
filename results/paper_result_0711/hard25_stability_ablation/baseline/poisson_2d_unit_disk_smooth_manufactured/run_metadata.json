@@ -1,0 +1,27 @@
+{
+  "problem_id": "poisson_2d_unit_disk_smooth_manufactured",
+  "problem_catalog": "hard25",
+  "seed": 1,
+  "condition_name": "baseline",
+  "include_planner_stability": true,
+  "include_selector_stability": true,
+  "shared_pde_spec": true,
+  "shared_formulation_runtime_s": 3.2453038692474365,
+  "use_coarse_grid": true,
+  "evaluation_mode": "full",
+  "solver_timeout_s": 120,
+  "plan_timeout_s": 120,
+  "max_restart_rounds": 2,
+  "coarse_retries": 4,
+  "dense_retries": 2,
+  "coarse_only_retries": 4,
+  "model_config": {
+    "formulator": "gpt-4.1",
+    "planner": "gpt-4.1-mini",
+    "selector": "gpt-4.1",
+    "coder": "gpt-4.1",
+    "critic": "gpt-4.1",
+    "reasoner": "gpt-4.1"
+  },
+  "shared_planner_output": true
+}
