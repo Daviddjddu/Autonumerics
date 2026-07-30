@@ -1,0 +1,52 @@
+[
+  {
+    "plan_id": "plan_fd_cartesian_100",
+    "score": 65,
+    "rationale": "Finite difference on a Cartesian grid is simple and efficient, but masking the unit disk leads to geometric errors near the boundary and suboptimal accuracy for curved domains. Implementation is straightforward, but accuracy is limited by boundary treatment."
+  },
+  {
+    "plan_id": "plan_fem_triangular_mesh_p2",
+    "score": 92,
+    "rationale": "Quadratic FEM on an unstructured mesh conforming to the disk is highly accurate, flexible, and well-suited for this geometry. Implementation is standard in FEM libraries, and boundary conditions are enforced strongly."
+  },
+  {
+    "plan_id": "plan_spectral_polar_chebyshev_50",
+    "score": 95,
+    "rationale": "Spectral methods in polar coordinates are ideal for smooth solutions on the disk, offering exponential convergence and high accuracy. Implementation is more complex but well-documented, and boundary conditions are handled naturally."
+  },
+  {
+    "plan_id": "plan_fdm_polar_80r_128theta",
+    "score": 80,
+    "rationale": "Finite difference in polar coordinates matches the domain well and provides good accuracy with second-order schemes. Implementation is more involved than Cartesian FDM but less accurate than spectral or high-order FEM."
+  },
+  {
+    "plan_id": "plan_fem_quadrilateral_mesh_p1",
+    "score": 75,
+    "rationale": "Linear FEM on mapped quadrilaterals is robust and easy to implement, but mapping introduces geometric approximation errors, and P1 elements are less accurate than higher-order or triangular FEM for curved domains."
+  },
+  {
+    "plan_id": "plan_spectral_element_p3",
+    "score": 93,
+    "rationale": "Spectral element methods with curved elements combine high accuracy and geometric fidelity, making them highly suitable for the disk. Implementation is more complex but offers excellent performance."
+  },
+  {
+    "plan_id": "plan_meshless_rbf_collocation",
+    "score": 78,
+    "rationale": "Meshless RBF methods are flexible and can achieve high accuracy, but require careful parameter tuning and can be computationally expensive for large node counts. Implementation is less standard."
+  },
+  {
+    "plan_id": "plan_fdm_embedded_boundary_120",
+    "score": 82,
+    "rationale": "Embedded boundary FDM improves accuracy near curved boundaries compared to masking, making it a strong choice for the disk. Implementation is more complex than standard FDM but less so than FEM or spectral methods."
+  },
+  {
+    "plan_id": "plan_fvm_unstructured_triangles",
+    "score": 83,
+    "rationale": "Finite volume on unstructured triangles conforms well to the disk and provides conservation and robustness. Accuracy is good, though typically not as high as spectral or high-order FEM, and implementation is standard in many codes."
+  },
+  {
+    "plan_id": "plan_isogeometric_analysis_nurbs",
+    "score": 90,
+    "rationale": "Isogeometric analysis with NURBS exactly represents the disk and offers high accuracy with smooth basis functions. Implementation is advanced and less common, but the method is highly suitable for this problem."
+  }
+]

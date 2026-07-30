@@ -1,0 +1,314 @@
+[
+  {
+    "plan_id": "plan_fd_cn_100",
+    "metrics": {
+      "runtime_s": 14.598810911178589,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 1408850294640.446,
+      "relative_residual": 10878169939.31182,
+      "num_attempts": 2,
+      "restarts_used": 0,
+      "restart_round": 1
+    },
+    "plan": {
+      "plan_id": "plan_fd_cn_100",
+      "description": "Finite difference spatial discretization with 100 points and implicit Crank-Nicolson time stepping for stability on stiff 4th order PDE with periodic BCs.",
+      "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 100,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "derivative_approximation": "central",
+          "boundary_conditions": "periodic"
+        }
+      },
+      "time_stepping": {
+        "method": "Crank-Nicolson",
+        "dt": 0.001,
+        "Nt": 100,
+        "t_final": 0.1,
+        "explicit_or_implicit": "implicit",
+        "order": 2,
+        "extra_parameters": {
+          "solver": "linear_system_solver",
+          "nonlinear_treatment": "Newton_iteration"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_cn_100",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Crank-Nicolson is a robust, unconditionally stable implicit method suitable for stiff, high-order PDEs like Cahn–Hilliard. The plan is well-matched to the problem and received a perfect pre-execution evaluation."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/original24_quality_rerun_2026-07-11/batch_2026-07-11_10-48-15/run_cahn_hilliard_1d_periodic_2026-07-11_11-02-56/code/plan_plan_fd_cn_100/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24_quality_rerun_2026-07-11/batch_2026-07-11_10-48-15/run_cahn_hilliard_1d_periodic_2026-07-11_11-02-56/code/plan_plan_fd_cn_100/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24_quality_rerun_2026-07-11/batch_2026-07-11_10-48-15/run_cahn_hilliard_1d_periodic_2026-07-11_11-02-56/code/plan_plan_fd_cn_100/saved_solver_Dense_R1_run.py"
+    }
+  },
+  {
+    "plan_id": "plan_fd_implicit_euler_200",
+    "metrics": {
+      "runtime_s": 12.168319940567017,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 2.2698001151029823e-13,
+      "relative_residual": 1.1899429051620646e-10,
+      "num_attempts": 2,
+      "restarts_used": 0,
+      "restart_round": 1
+    },
+    "plan": {
+      "plan_id": "plan_fd_implicit_euler_200",
+      "description": "Higher resolution finite difference with 200 points and fully implicit backward Euler time stepping to handle stiffness and ensure unconditional stability.",
+      "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 200,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "derivative_approximation": "central",
+          "boundary_conditions": "periodic"
+        }
+      },
+      "time_stepping": {
+        "method": "Backward Euler",
+        "dt": 0.005,
+        "Nt": 20,
+        "t_final": 0.1,
+        "explicit_or_implicit": "implicit",
+        "order": 1,
+        "extra_parameters": {
+          "solver": "nonlinear_solver",
+          "nonlinear_treatment": "Newton_iteration"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_implicit_euler_200",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Fully implicit backward Euler is very stable for stiff problems, and the higher spatial resolution further improves accuracy. The plan is efficient and robust, with a perfect pre-execution score."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/original24_quality_rerun_2026-07-11/batch_2026-07-11_10-48-15/run_cahn_hilliard_1d_periodic_2026-07-11_11-02-56/code/plan_plan_fd_implicit_euler_200/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24_quality_rerun_2026-07-11/batch_2026-07-11_10-48-15/run_cahn_hilliard_1d_periodic_2026-07-11_11-02-56/code/plan_plan_fd_implicit_euler_200/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24_quality_rerun_2026-07-11/batch_2026-07-11_10-48-15/run_cahn_hilliard_1d_periodic_2026-07-11_11-02-56/code/plan_plan_fd_implicit_euler_200/saved_solver_Dense_R1_run.py"
+    }
+  },
+  {
+    "plan_id": "plan_fd_adaptive_imex_128",
+    "metrics": {
+      "runtime_s": 20.41112208366394,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 0.002050551688238418,
+      "relative_residual": 1.6457033231426448,
+      "num_attempts": 3,
+      "restarts_used": 0,
+      "restart_round": 1
+    },
+    "plan": {
+      "plan_id": "plan_fd_adaptive_imex_128",
+      "description": "Finite difference with 128 points and adaptive IMEX time stepping combining implicit linear and explicit nonlinear terms with adaptive dt control.",
+      "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 128,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "derivative_approximation": "central",
+          "boundary_conditions": "periodic"
+        }
+      },
+      "time_stepping": {
+        "method": "Adaptive IMEX RK",
+        "dt": 0.001,
+        "Nt": null,
+        "t_final": 0.1,
+        "explicit_or_implicit": "semi-implicit",
+        "order": 3,
+        "extra_parameters": {
+          "dt_adaptation": true,
+          "implicit_terms": "linear 4th order derivative",
+          "explicit_terms": "nonlinear 2nd order derivative",
+          "output_dt": 0.001
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_adaptive_imex_128",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 99,
+      "_llm_score_rationale": "Adaptive IMEX is highly suitable for stiff, nonlinear PDEs, offering both stability and efficiency. Adaptive timestep control further enhances robustness. Pre-execution evaluation is perfect."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/original24_quality_rerun_2026-07-11/batch_2026-07-11_10-48-15/run_cahn_hilliard_1d_periodic_2026-07-11_11-02-56/code/plan_plan_fd_adaptive_imex_128/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24_quality_rerun_2026-07-11/batch_2026-07-11_10-48-15/run_cahn_hilliard_1d_periodic_2026-07-11_11-02-56/code/plan_plan_fd_adaptive_imex_128/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24_quality_rerun_2026-07-11/batch_2026-07-11_10-48-15/run_cahn_hilliard_1d_periodic_2026-07-11_11-02-56/code/plan_plan_fd_adaptive_imex_128/saved_solver_Dense_R1_run.py"
+    }
+  },
+  {
+    "plan_id": "plan_fd_semi_implicit_128",
+    "metrics": {
+      "runtime_s": 14.644176244735718,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 0.05554995817811953,
+      "relative_residual": 39.62616665726131,
+      "num_attempts": 2,
+      "restarts_used": 0,
+      "restart_round": 1
+    },
+    "plan": {
+      "plan_id": "plan_fd_semi_implicit_128",
+      "description": "Finite difference with 128 points and semi-implicit time stepping treating linear stiff terms implicitly and nonlinear terms explicitly for efficiency.",
+      "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 128,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "derivative_approximation": "central",
+          "boundary_conditions": "periodic"
+        }
+      },
+      "time_stepping": {
+        "method": "IMEX Euler",
+        "dt": 0.0005,
+        "Nt": 200,
+        "t_final": 0.1,
+        "explicit_or_implicit": "semi-implicit",
+        "order": 1,
+        "extra_parameters": {
+          "implicit_terms": "linear 4th order derivative",
+          "explicit_terms": "nonlinear 2nd order derivative"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_semi_implicit_128",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 98,
+      "_llm_score_rationale": "Semi-implicit (IMEX) schemes are well-suited for Cahn–Hilliard, balancing stability and efficiency by treating stiff linear terms implicitly. The plan is robust and efficient, with a perfect pre-execution score."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/original24_quality_rerun_2026-07-11/batch_2026-07-11_10-48-15/run_cahn_hilliard_1d_periodic_2026-07-11_11-02-56/code/plan_plan_fd_semi_implicit_128/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24_quality_rerun_2026-07-11/batch_2026-07-11_10-48-15/run_cahn_hilliard_1d_periodic_2026-07-11_11-02-56/code/plan_plan_fd_semi_implicit_128/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24_quality_rerun_2026-07-11/batch_2026-07-11_10-48-15/run_cahn_hilliard_1d_periodic_2026-07-11_11-02-56/code/plan_plan_fd_semi_implicit_128/saved_solver_Dense_R1_run.py"
+    }
+  },
+  {
+    "plan_id": "plan_fd_spectral_64",
+    "metrics": {
+      "runtime_s": 10.196478366851807,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 8330.370033180172,
+      "relative_residual": 12270.272714753384,
+      "num_attempts": 2,
+      "restarts_used": 0,
+      "restart_round": 1
+    },
+    "plan": {
+      "plan_id": "plan_fd_spectral_64",
+      "description": "Fourier spectral spatial discretization with 64 modes and semi-implicit time stepping to leverage periodic BCs and spectral accuracy.",
+      "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+      "spatial_discretization": {
+        "scheme": "spectral",
+        "Nx": 64,
+        "Ny": null,
+        "Nz": null,
+        "order": null,
+        "extra_parameters": {
+          "basis": "Fourier",
+          "boundary_conditions": "periodic"
+        }
+      },
+      "time_stepping": {
+        "method": "IMEX RK2",
+        "dt": 0.001,
+        "Nt": 100,
+        "t_final": 0.1,
+        "explicit_or_implicit": "semi-implicit",
+        "order": 2,
+        "extra_parameters": {
+          "implicit_terms": "linear 4th order derivative",
+          "explicit_terms": "nonlinear 2nd order derivative"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_spectral_64",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "Periodic boundary conditions are compatible with spectral discretization.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 97,
+      "_llm_score_rationale": "Spectral methods are highly accurate for smooth, periodic problems like this. The semi-implicit time stepping is appropriate, though the spatial resolution (64 modes) is moderate. Pre-execution evaluation is perfect."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/original24_quality_rerun_2026-07-11/batch_2026-07-11_10-48-15/run_cahn_hilliard_1d_periodic_2026-07-11_11-02-56/code/plan_plan_fd_spectral_64/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24_quality_rerun_2026-07-11/batch_2026-07-11_10-48-15/run_cahn_hilliard_1d_periodic_2026-07-11_11-02-56/code/plan_plan_fd_spectral_64/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24_quality_rerun_2026-07-11/batch_2026-07-11_10-48-15/run_cahn_hilliard_1d_periodic_2026-07-11_11-02-56/code/plan_plan_fd_spectral_64/saved_solver_Dense_R1_run.py"
+    }
+  }
+]

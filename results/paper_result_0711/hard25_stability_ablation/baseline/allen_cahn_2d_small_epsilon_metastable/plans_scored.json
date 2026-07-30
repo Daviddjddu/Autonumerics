@@ -1,0 +1,52 @@
+[
+  {
+    "plan_id": "plan_fd_cn_64x64",
+    "score": 100,
+    "rationale": "Crank-Nicolson is a robust, unconditionally stable implicit method suitable for stiff reaction-diffusion problems like Allen-Cahn with small epsilon. The 64x64 grid is adequate for moderate accuracy, and the plan is fully accepted by the pre-execution evaluator."
+  },
+  {
+    "plan_id": "plan_fd_semi_implicit_128x128",
+    "score": 100,
+    "rationale": "Semi-implicit IMEX Euler with a fine 128x128 grid provides high spatial resolution and stability for stiff diffusion. Fully accepted by the evaluator, this plan balances accuracy and efficiency well."
+  },
+  {
+    "plan_id": "plan_fd_explicit_rk4_64x64",
+    "score": 97,
+    "rationale": "Explicit RK4 is accurate but requires a very small time step for stability due to stiffness, making it computationally expensive. Accepted with modification due to cost concerns, but otherwise structurally sound."
+  },
+  {
+    "plan_id": "plan_fd_backward_euler_32x32",
+    "score": 99,
+    "rationale": "Fully implicit backward Euler is robust for stiff problems, but the 32x32 grid is likely too coarse to resolve sharp interfaces in Allen-Cahn with small epsilon. Accepted, but with a minor penalty for low spatial resolution."
+  },
+  {
+    "plan_id": "plan_fd_spectral_64x64_rk3",
+    "score": 100,
+    "rationale": "Spectral methods are ideal for periodic domains and provide high spatial accuracy. Explicit RK3 requires a small dt, but the plan is fully accepted and well-matched to the problem."
+  },
+  {
+    "plan_id": "plan_fd_spectral_imex_128x128",
+    "score": 100,
+    "rationale": "IMEX BDF2 with spectral discretization is highly suitable for stiff, periodic Allen-Cahn problems, offering both stability and high accuracy. Fully accepted by the evaluator."
+  },
+  {
+    "plan_id": "plan_fem_crank_nicolson_50x50",
+    "score": 100,
+    "rationale": "FEM with Crank-Nicolson is robust and accurate for reaction-diffusion equations. The 50x50 mesh is reasonable, and the plan is fully accepted."
+  },
+  {
+    "plan_id": "plan_fem_backward_euler_100x100",
+    "score": 100,
+    "rationale": "High-resolution FEM with implicit time stepping is robust and accurate for stiff Allen-Cahn problems. Fully accepted by the evaluator."
+  },
+  {
+    "plan_id": "plan_fd_tvd_runge_kutta_64x64",
+    "score": 90,
+    "rationale": "TVD RK2 is more suited for advection-dominated problems. For Allen-Cahn, explicit time stepping is inefficient due to stiffness, and the evaluator notes stability concerns. Accepted with modification, so a lower score is warranted."
+  },
+  {
+    "plan_id": "plan_fd_adaptive_imex_128x128",
+    "score": 100,
+    "rationale": "Adaptive IMEX with a fine grid is highly suitable for stiff reaction-diffusion, balancing stability, accuracy, and efficiency. Fully accepted by the evaluator."
+  }
+]

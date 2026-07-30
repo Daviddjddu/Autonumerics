@@ -1,0 +1,154 @@
+[
+  {
+    "plan_id": "plan_fd_rk4_128",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  {
+    "plan_id": "plan_fd_rk3_64",
+    "verdict": "accept_with_modification",
+    "total_score": 90.25,
+    "stability_score": 75,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [
+      "Transport-like PDE lacks a clearly upwind/conservative/shock-capturing discretization."
+    ],
+    "recommended_changes": [
+      "Use upwind finite volume, TVD, WENO, Godunov, or a limiter-based method."
+    ],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 90,
+    "stability_proxies": {
+      "transport_cfl_dt_a_over_dx": 0.20371832715762606
+    }
+  },
+  {
+    "plan_id": "plan_fd_cn_256",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  {
+    "plan_id": "plan_spectral_rk4_64",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "Periodic boundary conditions are compatible with spectral discretization.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  {
+    "plan_id": "plan_spectral_cn_128",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "Periodic boundary conditions are compatible with spectral discretization.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  {
+    "plan_id": "plan_fd_lw_128",
+    "verdict": "accept_with_modification",
+    "total_score": 90.25,
+    "stability_score": 75,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [
+      "Transport-like PDE lacks a clearly upwind/conservative/shock-capturing discretization."
+    ],
+    "recommended_changes": [
+      "Use upwind finite volume, TVD, WENO, Godunov, or a limiter-based method."
+    ],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 90,
+    "stability_proxies": {
+      "transport_cfl_dt_a_over_dx": 0.20371832715762606
+    }
+  },
+  {
+    "plan_id": "plan_fd_imex_64",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  {
+    "plan_id": "plan_fd_euler_256",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  {
+    "plan_id": "plan_fd_rk2_32",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  {
+    "plan_id": "plan_fd_backward_euler_64",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  }
+]

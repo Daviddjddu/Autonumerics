@@ -1,0 +1,69 @@
+{
+  "condition": null,
+  "corrected_best_metric": 5.027982683483108e-15,
+  "corrected_best_plan_id": "plan_07_fd_implicit_euler_200",
+  "corrected_quality_pass": true,
+  "frozen_candidate_file": "./results/paper_result_0711/original24_main_pipeline/burgers_1d_viscous_periodic/evaluated_plans.json",
+  "frozen_candidate_file_sha256": "6a5eaa5f431f238aee4d5daae8ec311b0e0a13ebbcbdd506adef54972fbf56f8",
+  "frozen_decision_file": "./results/paper_result_0711/original24_main_pipeline/burgers_1d_viscous_periodic/final_decision.json",
+  "frozen_decision_file_sha256": "d03f9a67b49e04a1177796e71943c3e4f8435e0c0e6931315135c9ed9fc22b88",
+  "metric_name": "independent_term_balanced_relative_residual",
+  "normalization_epsilon": 1e-12,
+  "original_best_plan_id": "plan_07_fd_implicit_euler_200",
+  "problem_id": "burgers_1d_viscous_periodic",
+  "quality_threshold": 0.01,
+  "ranking": [
+    {
+      "old_solver_reported_relative_residual": 4.5558829755284694e-14,
+      "plan_id": "plan_07_fd_implicit_euler_200",
+      "quality_pass_at_1e-2": true,
+      "rank": 1,
+      "runtime_s": 17.843252897262573,
+      "source_code_path": "./results/paper_result_0711/original24_main_pipeline/burgers_1d_viscous_periodic/code/plan_plan_07_fd_implicit_euler_200/saved_solver_Dense_R1_run.py",
+      "source_code_sha256": "29f727cc3ca0c550b22666bed274184a9e54280cca700eb0840293bc53a4b3fb",
+      "term_balanced_relative_residual": 5.027982683483108e-15
+    },
+    {
+      "old_solver_reported_relative_residual": 0.04266166992420641,
+      "plan_id": "plan_01_fd_cn_100",
+      "quality_pass_at_1e-2": true,
+      "rank": 2,
+      "runtime_s": 15.940972089767456,
+      "source_code_path": "./results/paper_result_0711/original24_main_pipeline/burgers_1d_viscous_periodic/code/plan_plan_01_fd_cn_100/saved_solver_Dense_R1_run.py",
+      "source_code_sha256": "e5472857c3eab97820cf3c0a9f90f7e443ed8e223b30a5dd5b457e3c7026c921",
+      "term_balanced_relative_residual": 0.0025087933502976577
+    },
+    {
+      "old_solver_reported_relative_residual": 0.05979435608257803,
+      "plan_id": "plan_05_fem_crank_nicolson_50",
+      "quality_pass_at_1e-2": true,
+      "rank": 3,
+      "runtime_s": 18.132203102111816,
+      "source_code_path": "./results/paper_result_0711/original24_main_pipeline/burgers_1d_viscous_periodic/code/plan_plan_05_fem_crank_nicolson_50/saved_solver_Dense_R1_run.py",
+      "source_code_sha256": "b445286511d8dfc30218006ce5046ab62c63c7cbbfbb10e93d842d447c601dde",
+      "term_balanced_relative_residual": 0.0057105829846032415
+    },
+    {
+      "old_solver_reported_relative_residual": 1.0185164092676762,
+      "plan_id": "plan_03_fv_godunov_tvd_rk2_150",
+      "quality_pass_at_1e-2": false,
+      "rank": 4,
+      "runtime_s": 19.566078901290894,
+      "source_code_path": "./results/paper_result_0711/original24_main_pipeline/burgers_1d_viscous_periodic/code/plan_plan_03_fv_godunov_tvd_rk2_150/saved_solver_Dense_R1_run.py",
+      "source_code_sha256": "cac81a10b9f2dec4a40b42ff158c367bbe13085188f60c840837963aec4324d5",
+      "term_balanced_relative_residual": 0.1327143841738946
+    },
+    {
+      "old_solver_reported_relative_residual": 81.03571792338386,
+      "plan_id": "plan_09_fem_imex_rk2_80",
+      "quality_pass_at_1e-2": false,
+      "rank": 5,
+      "runtime_s": 17.860865116119385,
+      "source_code_path": "./results/paper_result_0711/original24_main_pipeline/burgers_1d_viscous_periodic/code/plan_plan_09_fem_imex_rk2_80/saved_solver_Dense_R1_run.py",
+      "source_code_sha256": "a66eba4e1db877eb2ea083b7943388044ee2353b03ef1a20a9d144d90c26ad83",
+      "term_balanced_relative_residual": 0.8075819309690645
+    }
+  ],
+  "selection_changed": false,
+  "selection_rule": "minimum evaluator-owned term-balanced relative residual; frozen runtime then plan_id break exact ties"
+}

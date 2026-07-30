@@ -1,0 +1,165 @@
+{
+  "pricing_snapshot_date": "2026-04-27",
+  "pricing_note": "Estimated from API usage metadata and built-in per-1M-token rates. Override or extend rates with LLM_PRICE_OVERRIDES_JSON.",
+  "totals": {
+    "requests": 11,
+    "input_tokens": 36527,
+    "cached_input_tokens": 10624,
+    "cache_write_tokens": 0,
+    "output_tokens": 14325,
+    "total_tokens": 50852,
+    "estimated_cost_usd": 0.1521884,
+    "unestimated_requests": 0
+  },
+  "by_model": [
+    {
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "requests": 10,
+      "input_tokens": 33753,
+      "cached_input_tokens": 10624,
+      "cache_write_tokens": 0,
+      "output_tokens": 11967,
+      "total_tokens": 45720,
+      "estimated_cost_usd": 0.14730600000000002,
+      "unestimated_requests": 0,
+      "pricing_key": "openai:gpt-4.1"
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-4.1-mini",
+      "requests": 1,
+      "input_tokens": 2774,
+      "cached_input_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 2358,
+      "total_tokens": 5132,
+      "estimated_cost_usd": 0.0048824,
+      "unestimated_requests": 0,
+      "pricing_key": "openai:gpt-4.1-mini"
+    }
+  ],
+  "calls": [
+    {
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "input_tokens": 2274,
+      "cached_input_tokens": 1024,
+      "cache_write_tokens": 0,
+      "output_tokens": 254,
+      "total_tokens": 2528,
+      "estimated_cost_usd": 0.005044,
+      "pricing_key": "openai:gpt-4.1"
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-4.1-mini",
+      "input_tokens": 2774,
+      "cached_input_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 2358,
+      "total_tokens": 5132,
+      "estimated_cost_usd": 0.0048824,
+      "pricing_key": "openai:gpt-4.1-mini"
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "input_tokens": 4630,
+      "cached_input_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 743,
+      "total_tokens": 5373,
+      "estimated_cost_usd": 0.015204,
+      "pricing_key": "openai:gpt-4.1"
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "input_tokens": 3324,
+      "cached_input_tokens": 1920,
+      "cache_write_tokens": 0,
+      "output_tokens": 1889,
+      "total_tokens": 5213,
+      "estimated_cost_usd": 0.01888,
+      "pricing_key": "openai:gpt-4.1"
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "input_tokens": 3315,
+      "cached_input_tokens": 1920,
+      "cache_write_tokens": 0,
+      "output_tokens": 1496,
+      "total_tokens": 4811,
+      "estimated_cost_usd": 0.015718,
+      "pricing_key": "openai:gpt-4.1"
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "input_tokens": 3341,
+      "cached_input_tokens": 1920,
+      "cache_write_tokens": 0,
+      "output_tokens": 1792,
+      "total_tokens": 5133,
+      "estimated_cost_usd": 0.018138,
+      "pricing_key": "openai:gpt-4.1"
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "input_tokens": 3336,
+      "cached_input_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 1558,
+      "total_tokens": 4894,
+      "estimated_cost_usd": 0.019136,
+      "pricing_key": "openai:gpt-4.1"
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "input_tokens": 3324,
+      "cached_input_tokens": 1920,
+      "cache_write_tokens": 0,
+      "output_tokens": 1993,
+      "total_tokens": 5317,
+      "estimated_cost_usd": 0.019712,
+      "pricing_key": "openai:gpt-4.1"
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "input_tokens": 3319,
+      "cached_input_tokens": 1920,
+      "cache_write_tokens": 0,
+      "output_tokens": 1426,
+      "total_tokens": 4745,
+      "estimated_cost_usd": 0.015166,
+      "pricing_key": "openai:gpt-4.1"
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "input_tokens": 3060,
+      "cached_input_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 323,
+      "total_tokens": 3383,
+      "estimated_cost_usd": 0.008704,
+      "pricing_key": "openai:gpt-4.1"
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "input_tokens": 3830,
+      "cached_input_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 493,
+      "total_tokens": 4323,
+      "estimated_cost_usd": 0.011604,
+      "pricing_key": "openai:gpt-4.1"
+    }
+  ]
+}

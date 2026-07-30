@@ -1,0 +1,26 @@
+{
+  "best_plan_id": "plan_fd_cn_50x50",
+  "reasoning": "Among the successful plans, plan_fd_cn_50x50 achieves the lowest L2 error (6.41e-5) and max error (8.87e-6), which are orders of magnitude better than the other plans. Its runtime (0.022s) is also very fast and comparable to the other finite difference plans. The Crank-Nicolson method is unconditionally stable for diffusion and appropriate for this problem. The other plans either have much higher errors (plan_fd_be_100x100, plan_fd_imex_64x64, plan_fem_cn_50x50), or failed to run (plan_spectral_cn_128x128). Thus, plan_fd_cn_50x50 provides the best balance of accuracy and efficiency, with no stability or consistency issues.",
+  "ranking": [
+    {
+      "plan_id": "plan_fd_cn_50x50",
+      "rank": 1
+    },
+    {
+      "plan_id": "plan_fd_imex_64x64",
+      "rank": 2
+    },
+    {
+      "plan_id": "plan_fd_be_100x100",
+      "rank": 3
+    },
+    {
+      "plan_id": "plan_fem_cn_50x50",
+      "rank": 4
+    },
+    {
+      "plan_id": "plan_spectral_cn_128x128",
+      "rank": 5
+    }
+  ]
+}

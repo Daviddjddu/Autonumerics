@@ -1,0 +1,81 @@
+{
+  "problem_id": "advection_2d_periodic_sin",
+  "problem_catalog": "original24",
+  "seed": 1,
+  "model_config": {
+    "formulator": "gpt-4.1",
+    "planner": "gpt-4.1-mini",
+    "selector": "gpt-4.1",
+    "coder": "gpt-4.1",
+    "critic": "gpt-4.1",
+    "reasoner": "gpt-4.1"
+  },
+  "output_dir": "corrected_results/original24_rerun_5/batch_2026-07-09_10-38-22/run_advection_2d_periodic_sin_2026-07-09_10-56-40",
+  "family": "advection",
+  "dimension": 2,
+  "time_dependent": true,
+  "method_candidates": [
+    "finite_volume_upwind",
+    "finite_volume_godunov_tvd",
+    "explicit_ssprk"
+  ],
+  "num_raw_plans": 10,
+  "num_deduped_plans": 10,
+  "num_dedup_dropped": 0,
+  "num_evaluator_accept": 6,
+  "num_evaluator_accept_with_modification": 4,
+  "num_evaluator_reject": 0,
+  "num_selected_plans": 5,
+  "best_plan_id": "plan_05_fv_weno5_explicit_ssprk",
+  "runnable_solver_scripts": [
+    {
+      "plan_id": "plan_02_fv_godunov_tvd_runge_kutta",
+      "pde_spec_path": "corrected_results/original24_rerun_5/batch_2026-07-09_10-38-22/run_advection_2d_periodic_sin_2026-07-09_10-56-40/code/plan_plan_02_fv_godunov_tvd_runge_kutta/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24_rerun_5/batch_2026-07-09_10-38-22/run_advection_2d_periodic_sin_2026-07-09_10-56-40/code/plan_plan_02_fv_godunov_tvd_runge_kutta/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24_rerun_5/batch_2026-07-09_10-38-22/run_advection_2d_periodic_sin_2026-07-09_10-56-40/code/plan_plan_02_fv_godunov_tvd_runge_kutta/saved_solver_Dense_R1_run.py"
+    },
+    {
+      "plan_id": "plan_05_fv_weno5_explicit_ssprk",
+      "pde_spec_path": "corrected_results/original24_rerun_5/batch_2026-07-09_10-38-22/run_advection_2d_periodic_sin_2026-07-09_10-56-40/code/plan_plan_05_fv_weno5_explicit_ssprk/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24_rerun_5/batch_2026-07-09_10-38-22/run_advection_2d_periodic_sin_2026-07-09_10-56-40/code/plan_plan_05_fv_weno5_explicit_ssprk/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24_rerun_5/batch_2026-07-09_10-38-22/run_advection_2d_periodic_sin_2026-07-09_10-56-40/code/plan_plan_05_fv_weno5_explicit_ssprk/saved_solver_Dense_R1_run.py"
+    },
+    {
+      "plan_id": "plan_10_fv_high_order_tvd_runge_kutta",
+      "pde_spec_path": "corrected_results/original24_rerun_5/batch_2026-07-09_10-38-22/run_advection_2d_periodic_sin_2026-07-09_10-56-40/code/plan_plan_10_fv_high_order_tvd_runge_kutta/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24_rerun_5/batch_2026-07-09_10-38-22/run_advection_2d_periodic_sin_2026-07-09_10-56-40/code/plan_plan_10_fv_high_order_tvd_runge_kutta/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24_rerun_5/batch_2026-07-09_10-38-22/run_advection_2d_periodic_sin_2026-07-09_10-56-40/code/plan_plan_10_fv_high_order_tvd_runge_kutta/saved_solver_Dense_R1_run.py"
+    },
+    {
+      "plan_id": "plan_06_fd_central_implicit_crank_nicolson",
+      "pde_spec_path": "corrected_results/original24_rerun_5/batch_2026-07-09_10-38-22/run_advection_2d_periodic_sin_2026-07-09_10-56-40/code/plan_plan_06_fd_central_implicit_crank_nicolson/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24_rerun_5/batch_2026-07-09_10-38-22/run_advection_2d_periodic_sin_2026-07-09_10-56-40/code/plan_plan_06_fd_central_implicit_crank_nicolson/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24_rerun_5/batch_2026-07-09_10-38-22/run_advection_2d_periodic_sin_2026-07-09_10-56-40/code/plan_plan_06_fd_central_implicit_crank_nicolson/saved_solver_Dense_R1_run.py"
+    },
+    {
+      "plan_id": "plan_09_spectral_fourier_imex_euler",
+      "pde_spec_path": "corrected_results/original24_rerun_5/batch_2026-07-09_10-38-22/run_advection_2d_periodic_sin_2026-07-09_10-56-40/code/plan_plan_09_spectral_fourier_imex_euler/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24_rerun_5/batch_2026-07-09_10-38-22/run_advection_2d_periodic_sin_2026-07-09_10-56-40/code/plan_plan_09_spectral_fourier_imex_euler/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24_rerun_5/batch_2026-07-09_10-38-22/run_advection_2d_periodic_sin_2026-07-09_10-56-40/code/plan_plan_09_spectral_fourier_imex_euler/saved_solver_Dense_R1_run.py"
+    }
+  ],
+  "stage_times_s": {
+    "formulator_s": 5.1798670291900635,
+    "planner_s": 37.770710945129395,
+    "selector_scoring_s": 12.352811098098755,
+    "codegen_execution_s": 307.36499786376953,
+    "final_selection_s": 6.1869871616363525,
+    "final_report_s": 14.47672700881958
+  },
+  "api_cost_totals": {
+    "requests": 10,
+    "input_tokens": 33282,
+    "cached_input_tokens": 12288,
+    "cache_write_tokens": 0,
+    "output_tokens": 15872,
+    "total_tokens": 49154,
+    "estimated_cost_usd": 0.1567064,
+    "unestimated_requests": 0
+  },
+  "api_cost_report_path": "corrected_results/original24_rerun_5/batch_2026-07-09_10-38-22/run_advection_2d_periodic_sin_2026-07-09_10-56-40/api_cost_report.json"
+}

@@ -1,0 +1,52 @@
+[
+  {
+    "plan_id": "plan_01_finite_volume_upwind_runge_kutta",
+    "score": 65,
+    "rationale": "First-order upwind finite volume is robust and simple but introduces significant numerical diffusion, especially for smooth, compact initial data. The third-order time integration helps, but spatial accuracy is limiting."
+  },
+  {
+    "plan_id": "plan_02_spectral_fourier_explicit_runge_kutta",
+    "score": 95,
+    "rationale": "Spectral Fourier methods are ideal for smooth solutions and periodic domains, offering very high accuracy and efficiency. The explicit RK4 time stepping is standard and well-suited for this problem."
+  },
+  {
+    "plan_id": "plan_03_discontinuous_galerkin_rusanov_implicit_euler",
+    "score": 68,
+    "rationale": "DG methods are accurate and flexible, but using implicit Euler (first-order in time) on a linear advection problem is unnecessarily diffusive and computationally expensive compared to explicit high-order methods."
+  },
+  {
+    "plan_id": "",
+    "score": 92,
+    "rationale": "WENO5 finite difference is highly accurate for smooth and non-smooth solutions, and the 128x128 grid ensures good resolution. The third-order time stepping is appropriate, making this a strong, robust choice."
+  },
+  {
+    "plan_id": "plan_05_finite_volume_muscl_hancock_rk2",
+    "score": 80,
+    "rationale": "MUSCL-Hancock is a solid second-order method, balancing accuracy and computational cost. It is less accurate than spectral or WENO but more robust than first-order upwind, and implementation is straightforward."
+  },
+  {
+    "plan_id": "plan_06_spectral_element_method_radau_ii_a_implicit",
+    "score": 78,
+    "rationale": "Spectral element methods offer high spatial accuracy, but the implicit Radau IIA time stepping is more complex and may be overkill for a linear advection problem, increasing implementation and computational cost."
+  },
+  {
+    "plan_id": "plan_07_finite_difference_central_flux_lax_friedrichs_rk4",
+    "score": 75,
+    "rationale": "Second-order central differences with Lax-Friedrichs flux are easy to implement and reasonably accurate, but can be overly diffusive for advection-dominated problems. RK4 time stepping is a plus."
+  },
+  {
+    "plan_id": "",
+    "score": 85,
+    "rationale": "ENO3 finite volume is less accurate than WENO5 but still provides good resolution for smooth and discontinuous solutions. The 80x80 grid is adequate, and third-order time stepping is suitable."
+  },
+  {
+    "plan_id": "plan_09_discontinuous_galerkin_modal_lax_wendroff",
+    "score": 83,
+    "rationale": "DG with polynomial degree 2 and explicit Lax-Wendroff is accurate and well-suited for advection with moderate computational cost. This plan balances accuracy, cost, and robustness."
+  },
+  {
+    "plan_id": "plan_10_finite_volume_kurganov_tadmor_rk3",
+    "score": 82,
+    "rationale": "Kurganov-Tadmor central-upwind is a robust, high-resolution scheme for advection. The 90x90 grid and third-order time stepping provide a good balance of accuracy and efficiency."
+  }
+]

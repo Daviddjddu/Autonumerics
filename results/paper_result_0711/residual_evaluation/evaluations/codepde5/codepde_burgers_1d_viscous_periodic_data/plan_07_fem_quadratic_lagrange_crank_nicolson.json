@@ -1,0 +1,31 @@
+{
+  "absolute_residual_l2": 0.001738133556526731,
+  "candidate_returned_residual_used": false,
+  "condition": null,
+  "current_solver_execution_seconds": 0.02464208399760537,
+  "delta_t": 0.0024999999999999467,
+  "expected_final_time": 2.0,
+  "experiment": "codepde5_main",
+  "formula": "||sum_j T_j(u_h) - f||_L2 / (sum_j ||T_j(u_h)||_L2 + ||f||_L2 + eps)",
+  "new_metric_name": "independent_term_balanced_relative_residual",
+  "normalization_denominator": 0.07555914857781412,
+  "normalization_epsilon": 1e-12,
+  "observed_final_time": 2.0,
+  "observed_previous_time": 1.9975,
+  "old_solver_reported_relative_residual": 1.5871778704148857e-14,
+  "plan_id": "plan_07_fem_quadratic_lagrange_crank_nicolson",
+  "previous_solver_execution_seconds": 0.024298624994116835,
+  "previous_time": 1.9975,
+  "problem_id": "codepde_burgers_1d_viscous_periodic_data",
+  "source_code_path": "./results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_burgers_1d_viscous_periodic_data/code/plan_plan_07_fem_quadratic_lagrange_crank_nicolson/saved_solver_Dense_R1_run.py",
+  "source_code_sha256": "c86a1f4dcad6af931fbd2ff685fa25aee48ded7c86f0608c41202f634885ffbf",
+  "spatial_derivative_method": "evaluator-owned centered second-order periodic differences",
+  "status": "success",
+  "temporal_derivative_method": "independent two-replay backward difference",
+  "term_balanced_relative_residual": 0.02300361490623104,
+  "term_l2_norms": {
+    "flux_u2_over_2_x": 0.03580145997483985,
+    "minus_epsilon_over_pi_u_xx": 0.0037153872804608495,
+    "u_t": 0.036042301321513426
+  }
+}

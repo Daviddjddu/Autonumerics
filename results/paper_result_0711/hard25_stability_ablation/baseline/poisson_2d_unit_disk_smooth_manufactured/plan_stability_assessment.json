@@ -1,0 +1,60 @@
+[
+  {
+    "plan_id": "plan_fem_p2_mesh_adapt",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "No major structural incompatibility was detected by the pre-execution evaluator."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "plan_fem_p1_uniform_mesh",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "No major structural incompatibility was detected by the pre-execution evaluator."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "plan_fd_5pt_stencil_cartesian_masked",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "No major structural incompatibility was detected by the pre-execution evaluator."
+    ],
+    "issues": [
+      "Curved or irregular domain may not be well represented by a plain Cartesian discretization."
+    ]
+  },
+  {
+    "plan_id": "plan_fd_9pt_stencil_cartesian_masked",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "No major structural incompatibility was detected by the pre-execution evaluator."
+    ],
+    "issues": [
+      "Curved or irregular domain may not be well represented by a plain Cartesian discretization."
+    ]
+  },
+  {
+    "plan_id": "plan_fem_p3_curvilinear_mesh",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "No major structural incompatibility was detected by the pre-execution evaluator."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "plan_fem_hp_adaptive",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "No major structural incompatibility was detected by the pre-execution evaluator."
+    ],
+    "issues": []
+  }
+]

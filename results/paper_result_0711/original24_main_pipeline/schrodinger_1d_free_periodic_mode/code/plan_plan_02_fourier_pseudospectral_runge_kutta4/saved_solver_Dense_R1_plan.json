@@ -1,0 +1,46 @@
+{
+  "plan_id": "plan_02_fourier_pseudospectral_runge_kutta4",
+  "description": "Fourier pseudospectral spatial discretization combined with explicit classical 4th-order Runge-Kutta time-stepping for high accuracy on smooth periodic Schrödinger dynamics.",
+  "literature_reference": "Trefethen (2000), pseudospectral treatment of nonlinear terms.",
+  "spatial_discretization": {
+    "scheme": "spectral",
+    "Nx": 256,
+    "Ny": null,
+    "Nz": null,
+    "order": null,
+    "extra_parameters": {
+      "basis": "Fourier",
+      "domain": [
+        0.0,
+        6.283185307179586
+      ]
+    }
+  },
+  "time_stepping": {
+    "method": "Runge-Kutta 4",
+    "dt": 0.001,
+    "Nt": 1000,
+    "t_final": 1.0,
+    "explicit_or_implicit": "explicit",
+    "order": 4,
+    "extra_parameters": {
+      "stability_cfl": "dt chosen to satisfy stability for explicit scheme"
+    }
+  },
+  "_plan_evaluation": {
+    "plan_id": "plan_02_fourier_pseudospectral_runge_kutta4",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "Periodic boundary conditions are compatible with spectral discretization.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  "_llm_score": 99,
+  "_llm_score_rationale": "Fourier pseudospectral with RK4 is highly accurate and efficient for smooth periodic problems, though explicit time-stepping requires a small dt for stability, making it slightly less efficient than implicit methods."
+}

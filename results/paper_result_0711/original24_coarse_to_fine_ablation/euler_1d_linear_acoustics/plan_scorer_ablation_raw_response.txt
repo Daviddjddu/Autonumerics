@@ -1,0 +1,47 @@
+[
+  {
+    "plan_id": "plan_fd_1_explicit_rk4",
+    "score": 92,
+    "rationale": "Standard 2nd-order centered finite difference with RK4 is stable and accurate for this nonstiff linear wave problem, with moderate resolution and cost. Not optimal for smooth periodic data, but robust and widely used."
+  },
+  {
+    "plan_id": "plan_fd_2_explicit_rk3_lowres",
+    "score": 85,
+    "rationale": "Low spatial resolution and lower-order time stepping reduce accuracy, but the scheme is efficient and stable for this problem. Acceptable for coarse studies but not ideal for capturing wave propagation details."
+  },
+  {
+    "plan_id": "plan_fd_3_highorder_rk4",
+    "score": 96,
+    "rationale": "High-order spatial discretization and RK4 time stepping provide excellent accuracy for smooth periodic solutions, at increased computational cost. Well-suited for this problem."
+  },
+  {
+    "plan_id": "plan_fd_5_spectral_rk4",
+    "score": 99,
+    "rationale": "Fourier spectral methods are optimal for smooth, periodic problems like this; combined with RK4, this plan offers near-best accuracy and efficiency for the given PDE."
+  },
+  {
+    "plan_id": "plan_fd_6_finite_volume_rk3",
+    "score": 90,
+    "rationale": "Finite volume with MUSCL is robust and conservative, but less accurate than spectral or high-order FD for smooth periodic data. Still a solid, stable choice."
+  },
+  {
+    "plan_id": "plan_fd_7_fem_crank_nicolson",
+    "score": 87,
+    "rationale": "Crank-Nicolson is unconditionally stable and FEM is flexible, but low-order elements limit accuracy for smooth solutions. Computational cost is moderate."
+  },
+  {
+    "plan_id": "plan_fd_8_fem_backward_euler",
+    "score": 80,
+    "rationale": "Backward Euler is robust but only first-order accurate in time, leading to excessive numerical damping for wave problems. Acceptable for stability but not for accuracy."
+  },
+  {
+    "plan_id": "plan_fd_9_imex_fd_rk3",
+    "score": 86,
+    "rationale": "IMEX is unnecessary for this nonstiff, non-diffusive problem, adding complexity without benefit. Otherwise, the scheme is stable and accurate."
+  },
+  {
+    "plan_id": "plan_fd_10_spectral_etdrk4",
+    "score": 100,
+    "rationale": "Spectral ETDRK4 is highly efficient and accurate for linear periodic wave systems, exploiting the problem structure for optimal performance."
+  }
+]

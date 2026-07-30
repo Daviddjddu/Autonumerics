@@ -1,0 +1,47 @@
+[
+  {
+    "plan_id": "plan_fd_cn_implicit",
+    "score": 100,
+    "rationale": "Crank-Nicolson is unconditionally stable for linear problems and robust for mildly nonlinear ones like Allen–Cahn; moderate grid and time step ensure high accuracy and efficiency. Pre-execution evaluation is fully positive."
+  },
+  {
+    "plan_id": "plan_fd_backward_euler",
+    "score": 95,
+    "rationale": "Backward Euler is robust and stable, but first-order accuracy in time and a coarser grid reduce accuracy compared to Crank-Nicolson. Still, it is efficient and reliable per evaluation."
+  },
+  {
+    "plan_id": "plan_fd_rk4_explicit",
+    "score": 93,
+    "rationale": "Explicit RK4 is accurate for nonstiff problems, but Allen–Cahn can be moderately stiff for small eps; very small dt and fine grid make it stable but computationally expensive. Evaluation is positive."
+  },
+  {
+    "plan_id": "plan_fd_imex_euler",
+    "score": 97,
+    "rationale": "IMEX Euler is well-suited for reaction-diffusion equations, balancing stability (implicit diffusion) and efficiency. First-order time accuracy is a minor drawback. Evaluation is fully positive."
+  },
+  {
+    "plan_id": "plan_fd_imex_rk3",
+    "score": 99,
+    "rationale": "IMEX RK3 offers high-order time accuracy and stability for this mildly stiff problem, with a fine grid for accuracy. Computational cost is reasonable. Evaluation is fully positive."
+  },
+  {
+    "plan_id": "plan_fd_backward_diffusion_explicit_reaction",
+    "score": 97,
+    "rationale": "Operator splitting with implicit diffusion and explicit reaction is robust and efficient for Allen–Cahn; second-order accuracy is good. Evaluation is fully positive."
+  },
+  {
+    "plan_id": "plan_fd_low_order_explicit_euler",
+    "score": 85,
+    "rationale": "Explicit Euler is only conditionally stable and requires a very small dt for this problem; coarse grid further limits accuracy, making it suitable only for quick exploratory runs. Evaluation is positive."
+  },
+  {
+    "plan_id": "plan_fd_high_order_compact_scheme_rk4",
+    "score": 94,
+    "rationale": "High-order compact spatial scheme with RK4 is accurate but explicit time stepping is costly for stiff or moderately stiff problems. Suitable for high-accuracy needs if cost is acceptable. Evaluation is positive."
+  },
+  {
+    "plan_id": "plan_fd_semi_implicit_rk2",
+    "score": 98,
+    "rationale": "Semi-implicit RK2 is stable and efficient for Allen–Cahn, with good accuracy and moderate cost. Evaluation is fully positive."
+  }
+]

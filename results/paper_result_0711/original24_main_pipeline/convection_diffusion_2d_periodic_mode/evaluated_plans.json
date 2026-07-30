@@ -1,0 +1,311 @@
+[
+  {
+    "plan_id": "plan_fd_crank_nicolson",
+    "metrics": {
+      "runtime_s": 101.3929352760315,
+      "l2_error": 0.00575144163043957,
+      "max_error": 0.003622924533639993,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 4,
+      "restarts_used": 0,
+      "restart_round": 1
+    },
+    "plan": {
+      "plan_id": "plan_fd_crank_nicolson",
+      "description": "Crank-Nicolson scheme with 2nd-order central finite differences on a medium grid",
+      "literature_reference": "Strikwerda (2004), Crank-Nicolson time discretization",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 64,
+        "Ny": 64,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "stencil": "central",
+          "periodic_bc": true
+        }
+      },
+      "time_stepping": {
+        "method": "crank_nicolson",
+        "dt": 0.005,
+        "Nt": 100,
+        "t_final": 0.5,
+        "explicit_or_implicit": "implicit",
+        "order": 2,
+        "extra_parameters": {
+          "linear_solver": "efficient solver for periodic elliptic operator"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_crank_nicolson",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Crank-Nicolson with central differences is stable, second-order accurate, and efficient for this PDE with periodic BCs. No major weaknesses; fully suitable."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/original24_rerun_5/batch_2026-07-09_10-38-22/run_convection_diffusion_2d_periodic_mode_2026-07-09_10-49-40/code/plan_plan_fd_crank_nicolson/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24_rerun_5/batch_2026-07-09_10-38-22/run_convection_diffusion_2d_periodic_mode_2026-07-09_10-49-40/code/plan_plan_fd_crank_nicolson/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24_rerun_5/batch_2026-07-09_10-38-22/run_convection_diffusion_2d_periodic_mode_2026-07-09_10-49-40/code/plan_plan_fd_crank_nicolson/saved_solver_Dense_R1_run.py"
+    }
+  },
+  {
+    "plan_id": "plan_adi_method",
+    "metrics": {
+      "runtime_s": 66.96285796165466,
+      "l2_error": Infinity,
+      "max_error": 3.8876355574713015e+169,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 2,
+      "restarts_used": 0,
+      "restart_round": 1
+    },
+    "plan": {
+      "plan_id": "plan_adi_method",
+      "description": "Alternating Direction Implicit (ADI) method with 2nd-order central finite differences on a medium grid",
+      "literature_reference": "Strikwerda (2004), implicit finite-difference schemes",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 64,
+        "Ny": 64,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "stencil": "central",
+          "periodic_bc": true
+        }
+      },
+      "time_stepping": {
+        "method": "ADI",
+        "dt": 0.01,
+        "Nt": 50,
+        "t_final": 0.5,
+        "explicit_or_implicit": "implicit",
+        "order": 2,
+        "extra_parameters": {
+          "split_direction": "x then y alternating",
+          "linear_solver": "tridiagonal solvers per direction"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_adi_method",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "ADI is a reasonable multidimensional diffusion strategy.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "ADI is efficient and unconditionally stable for multidimensional diffusion, with good accuracy and cost for this problem. Fully suitable."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/original24_rerun_5/batch_2026-07-09_10-38-22/run_convection_diffusion_2d_periodic_mode_2026-07-09_10-49-40/code/plan_plan_adi_method/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24_rerun_5/batch_2026-07-09_10-38-22/run_convection_diffusion_2d_periodic_mode_2026-07-09_10-49-40/code/plan_plan_adi_method/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24_rerun_5/batch_2026-07-09_10-38-22/run_convection_diffusion_2d_periodic_mode_2026-07-09_10-49-40/code/plan_plan_adi_method/saved_solver_Dense_R1_run.py"
+    }
+  },
+  {
+    "plan_id": "plan_spectral_fourier_imex",
+    "metrics": {
+      "runtime_s": 33.69526481628418,
+      "l2_error": 0.009684879447577573,
+      "max_error": 0.005945622305208564,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 2,
+      "restarts_used": 0,
+      "restart_round": 1
+    },
+    "plan": {
+      "plan_id": "plan_spectral_fourier_imex",
+      "description": "Fourier spectral spatial discretization with IMEX time stepping: explicit RK for convection, implicit for diffusion",
+      "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+      "spatial_discretization": {
+        "scheme": "spectral",
+        "Nx": 128,
+        "Ny": 128,
+        "Nz": null,
+        "order": null,
+        "extra_parameters": {
+          "basis": "Fourier",
+          "periodic_bc": true,
+          "dealiasing": "2/3 rule"
+        }
+      },
+      "time_stepping": {
+        "method": "IMEX RK",
+        "dt": 0.005,
+        "Nt": 100,
+        "t_final": 0.5,
+        "explicit_or_implicit": "semi-implicit",
+        "order": 3,
+        "extra_parameters": {
+          "implicit_part": "diffusion",
+          "explicit_part": "convection"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_spectral_fourier_imex",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "Periodic boundary conditions are compatible with spectral discretization.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Spectral Fourier IMEX combines high spatial accuracy with robust time stepping for mixed convection-diffusion, making it highly suitable for this periodic problem."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/original24_rerun_5/batch_2026-07-09_10-38-22/run_convection_diffusion_2d_periodic_mode_2026-07-09_10-49-40/code/plan_plan_spectral_fourier_imex/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24_rerun_5/batch_2026-07-09_10-38-22/run_convection_diffusion_2d_periodic_mode_2026-07-09_10-49-40/code/plan_plan_spectral_fourier_imex/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24_rerun_5/batch_2026-07-09_10-38-22/run_convection_diffusion_2d_periodic_mode_2026-07-09_10-49-40/code/plan_plan_spectral_fourier_imex/saved_solver_Dense_R1_run.py"
+    }
+  },
+  {
+    "plan_id": "plan_fd_implicit_backward_euler",
+    "metrics": {
+      "runtime_s": 58.694584131240845,
+      "l2_error": 0.02407630071909316,
+      "max_error": 0.01523912967146912,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 2,
+      "restarts_used": 0,
+      "restart_round": 1
+    },
+    "plan": {
+      "plan_id": "plan_fd_implicit_backward_euler",
+      "description": "Implicit backward Euler with 2nd-order central finite differences on a coarse grid",
+      "literature_reference": "Strikwerda (2004), implicit finite-difference schemes",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 32,
+        "Ny": 32,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "stencil": "central",
+          "periodic_bc": true
+        }
+      },
+      "time_stepping": {
+        "method": "backward_euler",
+        "dt": 0.01,
+        "Nt": 50,
+        "t_final": 0.5,
+        "explicit_or_implicit": "implicit",
+        "order": 1,
+        "extra_parameters": {
+          "linear_solver": "direct or iterative for periodic Laplacian"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_implicit_backward_euler",
+        "verdict": "accept",
+        "total_score": 98.8,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 92,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "Grid is cheap but may be too coarse for multidimensional accuracy.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 98,
+      "_llm_score_rationale": "Implicit backward Euler is unconditionally stable and robust for diffusion-dominated problems, though first-order accuracy in time and a coarse grid slightly limit resolution. Still highly suitable."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/original24_rerun_5/batch_2026-07-09_10-38-22/run_convection_diffusion_2d_periodic_mode_2026-07-09_10-49-40/code/plan_plan_fd_implicit_backward_euler/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24_rerun_5/batch_2026-07-09_10-38-22/run_convection_diffusion_2d_periodic_mode_2026-07-09_10-49-40/code/plan_plan_fd_implicit_backward_euler/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24_rerun_5/batch_2026-07-09_10-38-22/run_convection_diffusion_2d_periodic_mode_2026-07-09_10-49-40/code/plan_plan_fd_implicit_backward_euler/saved_solver_Dense_R1_run.py"
+    }
+  },
+  {
+    "plan_id": "plan_fem_crank_nicolson",
+    "metrics": {
+      "runtime_s": 69.40883088111877,
+      "l2_error": 0.13560429487819184,
+      "max_error": 0.09087520499344992,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 2,
+      "restarts_used": 0,
+      "restart_round": 1
+    },
+    "plan": {
+      "plan_id": "plan_fem_crank_nicolson",
+      "description": "Continuous Galerkin finite element method with Crank-Nicolson time stepping on uniform triangular mesh",
+      "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+      "spatial_discretization": {
+        "scheme": "fem",
+        "Nx": 32,
+        "Ny": 32,
+        "Nz": null,
+        "order": 1,
+        "extra_parameters": {
+          "element_type": "P1 linear triangles",
+          "mesh_type": "uniform structured",
+          "periodic_bc": true
+        }
+      },
+      "time_stepping": {
+        "method": "crank_nicolson",
+        "dt": 0.01,
+        "Nt": 50,
+        "t_final": 0.5,
+        "explicit_or_implicit": "implicit",
+        "order": 2,
+        "extra_parameters": {
+          "linear_solver": "iterative solver with preconditioning"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fem_crank_nicolson",
+        "verdict": "accept",
+        "total_score": 98.8,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 92,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "Grid is cheap but may be too coarse for multidimensional accuracy.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 98,
+      "_llm_score_rationale": "FEM with Crank-Nicolson is robust and accurate, but the mesh is somewhat coarse for 2D accuracy. Still a strong, stable choice."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/original24_rerun_5/batch_2026-07-09_10-38-22/run_convection_diffusion_2d_periodic_mode_2026-07-09_10-49-40/code/plan_plan_fem_crank_nicolson/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24_rerun_5/batch_2026-07-09_10-38-22/run_convection_diffusion_2d_periodic_mode_2026-07-09_10-49-40/code/plan_plan_fem_crank_nicolson/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24_rerun_5/batch_2026-07-09_10-38-22/run_convection_diffusion_2d_periodic_mode_2026-07-09_10-49-40/code/plan_plan_fem_crank_nicolson/saved_solver_Dense_R1_run.py"
+    }
+  }
+]

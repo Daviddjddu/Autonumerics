@@ -1,0 +1,10 @@
+{
+  "best_plan_id": "plan_fv_muscl_rk2",
+  "reasoning": "Plan 'plan_fv_eno3_rk3' must be discarded due to explicit solver instability and failure. All other plans use appropriate explicit time stepping with CFL numbers within typical stability limits for hyperbolic conservation laws. Among the remaining plans, 'plan_fv_muscl_rk2' achieves the lowest residual_l2 (100.95) and lowest relative_residual (3.27), indicating the highest accuracy. While 'plan_fd_weno3_rk4' is faster (14.56s vs 20.17s), its residual_l2 (115.02) and relative_residual (3.73) are worse. 'plan_fd_weno5_rk3' is both slower and less accurate (residual_l2 524.21, relative_residual 4.74). 'plan_fv_rusanov_rk4' is much faster (0.12s) but has significantly higher residual_l2 (276.49), indicating much lower accuracy. Since accuracy is the priority for this benchmark problem and the runtime differences are moderate, 'plan_fv_muscl_rk2' is the best choice.",
+  "ranking": [
+    {"plan_id": "plan_fv_muscl_rk2", "rank": 1},
+    {"plan_id": "plan_fd_weno3_rk4", "rank": 2},
+    {"plan_id": "plan_fv_rusanov_rk4", "rank": 3},
+    {"plan_id": "plan_fd_weno5_rk3", "rank": 4}
+  ]
+}

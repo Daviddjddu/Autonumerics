@@ -1,0 +1,1214 @@
+{
+  "aggregates": {
+    "original24_coarse_to_fine": {
+      "coarse_to_dense": {
+        "denominator": 24,
+        "metric_eligible": 24,
+        "quality_fail_or_invalid": 5,
+        "quality_pass": 19,
+        "rows": [
+          {
+            "metric": 0.08826501692360415,
+            "metric_eligible": true,
+            "metric_name": "relative_l2",
+            "problem_id": "advection_2d_periodic_sin",
+            "quality_pass": false,
+            "selected_plan_id": "plan_01_fv_upwind_lowres"
+          },
+          {
+            "metric": 0.16344775191518032,
+            "metric_eligible": true,
+            "metric_name": "relative_l2",
+            "problem_id": "allen_cahn_1d_stationary_tanh",
+            "quality_pass": false,
+            "selected_plan_id": "plan_fd_be_200"
+          },
+          {
+            "metric": 0.75608520146858,
+            "metric_eligible": true,
+            "metric_name": "relative_l2",
+            "problem_id": "biharmonic_2d_dirichlet_sin_sin",
+            "quality_pass": false,
+            "selected_plan_id": "fem_lagrange_quad_order2"
+          },
+          {
+            "metric": 3.525993972948215e-10,
+            "metric_eligible": true,
+            "metric_name": "term_balanced_relative_residual",
+            "problem_id": "burgers_1d_viscous_periodic",
+            "quality_pass": true,
+            "selected_plan_id": "plan_08_fd_backward_euler",
+            "selection_changed": true
+          },
+          {
+            "metric": 0.0045123091995793166,
+            "metric_eligible": true,
+            "metric_name": "frozen_relative_residual",
+            "problem_id": "burgers_inviscid_1d_periodic_implicit",
+            "quality_pass": true,
+            "selected_plan_id": "plan_01_fv_upwind_explicit"
+          },
+          {
+            "metric": 0.00010227328556811556,
+            "metric_eligible": true,
+            "metric_name": "term_balanced_relative_residual",
+            "problem_id": "cahn_hilliard_1d_periodic",
+            "quality_pass": true,
+            "selected_plan_id": "FD_IMEX_RK4_128",
+            "selection_changed": false
+          },
+          {
+            "metric": 0.002221056524620659,
+            "metric_eligible": true,
+            "metric_name": "relative_l2",
+            "problem_id": "convection_diffusion_2d_periodic_mode",
+            "quality_pass": true,
+            "selected_plan_id": "plan_fd_imex_64x64"
+          },
+          {
+            "metric": 1.2286164919248697,
+            "metric_eligible": true,
+            "metric_name": "relative_l2",
+            "problem_id": "euler_1d_linear_acoustics",
+            "quality_pass": false,
+            "selected_plan_id": "plan_fd_5_spectral_rk4"
+          },
+          {
+            "metric": 0.004084892143286069,
+            "metric_eligible": true,
+            "metric_name": "relative_l2",
+            "problem_id": "fokker_planck_2d_ou_gaussian",
+            "quality_pass": true,
+            "selected_plan_id": "plan_fd_semi_implicit_rk2_90x90"
+          },
+          {
+            "metric": 0.00024256824896175822,
+            "metric_eligible": true,
+            "metric_name": "term_balanced_relative_residual",
+            "problem_id": "gray_scott_2d_periodic",
+            "quality_pass": true,
+            "selected_plan_id": "plan_fd_semi_implicit_100x100",
+            "selection_changed": false
+          },
+          {
+            "metric": 1.602645303508405e-08,
+            "metric_eligible": true,
+            "metric_name": "relative_l2",
+            "problem_id": "heat_1d_neumann_cosine",
+            "quality_pass": true,
+            "selected_plan_id": "plan_spectral_chebyshev_crank_nicolson"
+          },
+          {
+            "metric": 2.7050550962971576e-05,
+            "metric_eligible": true,
+            "metric_name": "relative_l2",
+            "problem_id": "heat_2d_dirichlet_sin_sin",
+            "quality_pass": true,
+            "selected_plan_id": "plan_fem_crank_nicolson_highres"
+          },
+          {
+            "metric": 0.0001511380822484727,
+            "metric_eligible": true,
+            "metric_name": "relative_l2",
+            "problem_id": "helmholtz_2d_dirichlet_sin_sin",
+            "quality_pass": true,
+            "selected_plan_id": "FD_2ndOrder_50x50"
+          },
+          {
+            "metric": 0.00862668393634734,
+            "metric_eligible": true,
+            "metric_name": "relative_l2",
+            "problem_id": "helmholtz_5d_dirichlet_prod_sin",
+            "quality_pass": true,
+            "selected_plan_id": "FD_5D_lowres_direct"
+          },
+          {
+            "metric": 0.0037160830866382923,
+            "metric_eligible": true,
+            "metric_name": "relative_l2",
+            "problem_id": "kdv_1d_soliton",
+            "quality_pass": true,
+            "selected_plan_id": "plan_fd_rk4_medium"
+          },
+          {
+            "metric": 5.716435083565071e-07,
+            "metric_eligible": true,
+            "metric_name": "relative_l2",
+            "problem_id": "laplace_2d_dirichlet_harmonic",
+            "quality_pass": true,
+            "selected_plan_id": "plan_fd_9_point_laplacian_50x50"
+          },
+          {
+            "metric": 0.001589020881603538,
+            "metric_eligible": true,
+            "metric_name": "relative_l2",
+            "problem_id": "maxwell_3d_plane_wave_periodic",
+            "quality_pass": true,
+            "selected_plan_id": "plan_fd_3d_rk2_medium"
+          },
+          {
+            "metric": 5.783044209593546e-05,
+            "metric_eligible": true,
+            "metric_name": "relative_l2",
+            "problem_id": "navier_stokes_2d_taylor_green",
+            "quality_pass": true,
+            "selected_plan_id": "plan_adi_128"
+          },
+          {
+            "metric": 4.4952370285011876e-14,
+            "metric_eligible": true,
+            "metric_name": "relative_l2",
+            "problem_id": "poisson_2d_dirichlet_sin_sin",
+            "quality_pass": true,
+            "selected_plan_id": "spectral_chebyshev_64x64"
+          },
+          {
+            "metric": 0.06537803045014332,
+            "metric_eligible": true,
+            "metric_name": "relative_l2",
+            "problem_id": "reaction_diffusion_2d_linear_dirichlet",
+            "quality_pass": false,
+            "selected_plan_id": "plan_fd_backward_euler_lowres"
+          },
+          {
+            "metric": 2.135891835746975e-14,
+            "metric_eligible": true,
+            "metric_name": "relative_l2",
+            "problem_id": "schrodinger_1d_free_periodic_mode",
+            "quality_pass": true,
+            "selected_plan_id": "plan_06_fourier_spectral_split_step"
+          },
+          {
+            "metric": 2.2803376952703156e-11,
+            "metric_eligible": true,
+            "metric_name": "relative_l2",
+            "problem_id": "shallow_water_1d_linearized",
+            "quality_pass": true,
+            "selected_plan_id": "plan_fd_spectral_rk4_high"
+          },
+          {
+            "metric": 6.409430494424051e-05,
+            "metric_eligible": true,
+            "metric_name": "relative_l2",
+            "problem_id": "vorticity_2d_diffusion_mode",
+            "quality_pass": true,
+            "selected_plan_id": "plan_fd_cn_50x50"
+          },
+          {
+            "metric": 1.1054732250378748e-11,
+            "metric_eligible": true,
+            "metric_name": "relative_l2",
+            "problem_id": "wave_1d_dirichlet_sine",
+            "quality_pass": true,
+            "selected_plan_id": "plan_02_fd_4th_order_runge_kutta"
+          }
+        ]
+      },
+      "direct_dense": {
+        "denominator": 24,
+        "metric_eligible": 23,
+        "quality_fail_or_invalid": 5,
+        "quality_pass": 19,
+        "rows": [
+          {
+            "metric": 5.2549286777703984e-08,
+            "metric_eligible": true,
+            "metric_name": "relative_l2",
+            "problem_id": "advection_2d_periodic_sin",
+            "quality_pass": true,
+            "selected_plan_id": "plan_05_fv_weno_highres"
+          },
+          {
+            "metric": 0.16344775191518032,
+            "metric_eligible": true,
+            "metric_name": "relative_l2",
+            "problem_id": "allen_cahn_1d_stationary_tanh",
+            "quality_pass": false,
+            "selected_plan_id": "plan_fd_be_200"
+          },
+          {
+            "metric": 0.75608520146858,
+            "metric_eligible": true,
+            "metric_name": "relative_l2",
+            "problem_id": "biharmonic_2d_dirichlet_sin_sin",
+            "quality_pass": false,
+            "selected_plan_id": "fem_lagrange_quad_order2"
+          },
+          {
+            "metric": 3.525993972948215e-10,
+            "metric_eligible": true,
+            "metric_name": "term_balanced_relative_residual",
+            "problem_id": "burgers_1d_viscous_periodic",
+            "quality_pass": true,
+            "selected_plan_id": "plan_08_fd_backward_euler",
+            "selection_changed": true
+          },
+          {
+            "metric": 0.0045123091995793166,
+            "metric_eligible": true,
+            "metric_name": "frozen_relative_residual",
+            "problem_id": "burgers_inviscid_1d_periodic_implicit",
+            "quality_pass": true,
+            "selected_plan_id": "plan_01_fv_upwind_explicit"
+          },
+          {
+            "metric": 0.0002478499631559902,
+            "metric_eligible": true,
+            "metric_name": "term_balanced_relative_residual",
+            "problem_id": "cahn_hilliard_1d_periodic",
+            "quality_pass": true,
+            "selected_plan_id": "FD_IMEX_RK4_128",
+            "selection_changed": false
+          },
+          {
+            "metric": 0.00484113201050084,
+            "metric_eligible": true,
+            "metric_name": "relative_l2",
+            "problem_id": "convection_diffusion_2d_periodic_mode",
+            "quality_pass": true,
+            "selected_plan_id": "plan_fd_cn_100x100"
+          },
+          {
+            "metric": 1.2286164919248697,
+            "metric_eligible": true,
+            "metric_name": "relative_l2",
+            "problem_id": "euler_1d_linear_acoustics",
+            "quality_pass": false,
+            "selected_plan_id": "plan_fd_5_spectral_rk4"
+          },
+          {
+            "metric": 0.009318949499147685,
+            "metric_eligible": true,
+            "metric_name": "relative_l2",
+            "problem_id": "fokker_planck_2d_ou_gaussian",
+            "quality_pass": true,
+            "selected_plan_id": "plan_fd_explicit_rk4_80x80"
+          },
+          {
+            "metric": 0.00024256824896175822,
+            "metric_eligible": true,
+            "metric_name": "term_balanced_relative_residual",
+            "problem_id": "gray_scott_2d_periodic",
+            "quality_pass": true,
+            "selected_plan_id": "plan_fd_semi_implicit_100x100",
+            "selection_changed": false
+          },
+          {
+            "metric": 1.602645303508405e-08,
+            "metric_eligible": true,
+            "metric_name": "relative_l2",
+            "problem_id": "heat_1d_neumann_cosine",
+            "quality_pass": true,
+            "selected_plan_id": "plan_spectral_chebyshev_crank_nicolson"
+          },
+          {
+            "metric": 1.616357684013277e-05,
+            "metric_eligible": true,
+            "metric_name": "relative_l2",
+            "problem_id": "heat_2d_dirichlet_sin_sin",
+            "quality_pass": true,
+            "selected_plan_id": "plan_fd_adi_highres"
+          },
+          {
+            "metric": 0.0001511380822484727,
+            "metric_eligible": true,
+            "metric_name": "relative_l2",
+            "problem_id": "helmholtz_2d_dirichlet_sin_sin",
+            "quality_pass": true,
+            "selected_plan_id": "FD_2ndOrder_50x50"
+          },
+          {
+            "metric": null,
+            "metric_eligible": false,
+            "metric_name": null,
+            "problem_id": "helmholtz_5d_dirichlet_prod_sin",
+            "quality_pass": false,
+            "selected_plan_id": "FD_5D_highorder_compact"
+          },
+          {
+            "metric": 0.0037160830866382923,
+            "metric_eligible": true,
+            "metric_name": "relative_l2",
+            "problem_id": "kdv_1d_soliton",
+            "quality_pass": true,
+            "selected_plan_id": "plan_fd_rk4_medium"
+          },
+          {
+            "metric": 5.716435083565071e-07,
+            "metric_eligible": true,
+            "metric_name": "relative_l2",
+            "problem_id": "laplace_2d_dirichlet_harmonic",
+            "quality_pass": true,
+            "selected_plan_id": "plan_fd_9_point_laplacian_50x50"
+          },
+          {
+            "metric": 0.001589020881603538,
+            "metric_eligible": true,
+            "metric_name": "relative_l2",
+            "problem_id": "maxwell_3d_plane_wave_periodic",
+            "quality_pass": true,
+            "selected_plan_id": "plan_fd_3d_rk2_medium"
+          },
+          {
+            "metric": 5.783044209593546e-05,
+            "metric_eligible": true,
+            "metric_name": "relative_l2",
+            "problem_id": "navier_stokes_2d_taylor_green",
+            "quality_pass": true,
+            "selected_plan_id": "plan_adi_128"
+          },
+          {
+            "metric": 4.4952370285011876e-14,
+            "metric_eligible": true,
+            "metric_name": "relative_l2",
+            "problem_id": "poisson_2d_dirichlet_sin_sin",
+            "quality_pass": true,
+            "selected_plan_id": "spectral_chebyshev_64x64"
+          },
+          {
+            "metric": 0.06537787237283757,
+            "metric_eligible": true,
+            "metric_name": "relative_l2",
+            "problem_id": "reaction_diffusion_2d_linear_dirichlet",
+            "quality_pass": false,
+            "selected_plan_id": "plan_fem_crank_nicolson_mediumres"
+          },
+          {
+            "metric": 3.2043261948251246e-15,
+            "metric_eligible": true,
+            "metric_name": "relative_l2",
+            "problem_id": "schrodinger_1d_free_periodic_mode",
+            "quality_pass": true,
+            "selected_plan_id": "plan_02_fourier_pseudospectral_runge_kutta4"
+          },
+          {
+            "metric": 2.2803376952703156e-11,
+            "metric_eligible": true,
+            "metric_name": "relative_l2",
+            "problem_id": "shallow_water_1d_linearized",
+            "quality_pass": true,
+            "selected_plan_id": "plan_fd_spectral_rk4_high"
+          },
+          {
+            "metric": 6.409430494424051e-05,
+            "metric_eligible": true,
+            "metric_name": "relative_l2",
+            "problem_id": "vorticity_2d_diffusion_mode",
+            "quality_pass": true,
+            "selected_plan_id": "plan_fd_cn_50x50"
+          },
+          {
+            "metric": 1.1054732250378748e-11,
+            "metric_eligible": true,
+            "metric_name": "relative_l2",
+            "problem_id": "wave_1d_dirichlet_sine",
+            "quality_pass": true,
+            "selected_plan_id": "plan_02_fd_4th_order_runge_kutta"
+          }
+        ]
+      }
+    },
+    "original24_main": {
+      "denominator": 24,
+      "metric_eligible": 24,
+      "quality_fail_or_invalid": 2,
+      "quality_pass": 22,
+      "rows": [
+        {
+          "metric": 7.664714992981766e-08,
+          "metric_eligible": true,
+          "metric_name": "relative_l2",
+          "problem_id": "advection_2d_periodic_sin",
+          "quality_pass": true,
+          "selected_plan_id": "plan_05_fv_weno5_explicit_ssprk"
+        },
+        {
+          "metric": 0.0008079324177195987,
+          "metric_eligible": true,
+          "metric_name": "relative_l2",
+          "problem_id": "allen_cahn_1d_stationary_tanh",
+          "quality_pass": true,
+          "selected_plan_id": "plan_fd_backward_diffusion_explicit_reaction"
+        },
+        {
+          "metric": 0.813319883548367,
+          "metric_eligible": true,
+          "metric_name": "relative_l2",
+          "problem_id": "biharmonic_2d_dirichlet_sin_sin",
+          "quality_pass": false,
+          "selected_plan_id": "plan_02_fem_nonconforming_morley"
+        },
+        {
+          "metric": 5.027982683483108e-15,
+          "metric_eligible": true,
+          "metric_name": "term_balanced_relative_residual",
+          "problem_id": "burgers_1d_viscous_periodic",
+          "quality_pass": true,
+          "selected_plan_id": "plan_07_fd_implicit_euler_200",
+          "selection_changed": false
+        },
+        {
+          "metric": 5.947463145369168e-11,
+          "metric_eligible": true,
+          "metric_name": "frozen_relative_residual",
+          "problem_id": "burgers_inviscid_1d_periodic_implicit",
+          "quality_pass": true,
+          "selected_plan_id": "plan_06_spectral_fourier_imex"
+        },
+        {
+          "metric": 1.8538884715152515e-12,
+          "metric_eligible": true,
+          "metric_name": "term_balanced_relative_residual",
+          "problem_id": "cahn_hilliard_1d_periodic",
+          "quality_pass": true,
+          "selected_plan_id": "plan_fd_implicit_euler_200",
+          "selection_changed": false
+        },
+        {
+          "metric": 0.00575144163043957,
+          "metric_eligible": true,
+          "metric_name": "relative_l2",
+          "problem_id": "convection_diffusion_2d_periodic_mode",
+          "quality_pass": true,
+          "selected_plan_id": "plan_fd_crank_nicolson"
+        },
+        {
+          "metric": 0.0001954598680477297,
+          "metric_eligible": true,
+          "metric_name": "relative_l2",
+          "problem_id": "euler_1d_linear_acoustics",
+          "quality_pass": true,
+          "selected_plan_id": "plan_fd_lax_wendroff_256"
+        },
+        {
+          "metric": 0.005755447041080279,
+          "metric_eligible": true,
+          "metric_name": "relative_l2",
+          "problem_id": "fokker_planck_2d_ou_gaussian",
+          "quality_pass": true,
+          "selected_plan_id": "plan_fd_explicit_rk4_80x80"
+        },
+        {
+          "metric": 0.0004048021506569752,
+          "metric_eligible": true,
+          "metric_name": "term_balanced_relative_residual",
+          "problem_id": "gray_scott_2d_periodic",
+          "quality_pass": true,
+          "selected_plan_id": "plan_fem_crank_nicolson_50x50",
+          "selection_changed": true
+        },
+        {
+          "metric": 1.1448257716675392e-05,
+          "metric_eligible": true,
+          "metric_name": "relative_l2",
+          "problem_id": "heat_1d_neumann_cosine",
+          "quality_pass": true,
+          "selected_plan_id": "plan_fem_quadratic_highres"
+        },
+        {
+          "metric": 1.616357684014404e-05,
+          "metric_eligible": true,
+          "metric_name": "relative_l2",
+          "problem_id": "heat_2d_dirichlet_sin_sin",
+          "quality_pass": true,
+          "selected_plan_id": "plan_fd_adi_highres"
+        },
+        {
+          "metric": 3.702465779745434e-05,
+          "metric_eligible": true,
+          "metric_name": "relative_l2",
+          "problem_id": "helmholtz_2d_dirichlet_sin_sin",
+          "quality_pass": true,
+          "selected_plan_id": "plan_fem_linear_triangles_100x100"
+        },
+        {
+          "metric": 0.0030573302086060153,
+          "metric_eligible": true,
+          "metric_name": "relative_l2",
+          "problem_id": "helmholtz_5d_dirichlet_prod_sin",
+          "quality_pass": true,
+          "selected_plan_id": "plan_fd_loworder_5d"
+        },
+        {
+          "metric": 2.7722717298022797e-05,
+          "metric_eligible": true,
+          "metric_name": "relative_l2",
+          "problem_id": "kdv_1d_soliton",
+          "quality_pass": true,
+          "selected_plan_id": "plan_fd_rk4_medium"
+        },
+        {
+          "metric": 2.427637047397979e-05,
+          "metric_eligible": true,
+          "metric_name": "relative_l2",
+          "problem_id": "laplace_2d_dirichlet_harmonic",
+          "quality_pass": true,
+          "selected_plan_id": "plan_fd_highorder_100x100"
+        },
+        {
+          "metric": 8.333323279968672e-11,
+          "metric_eligible": true,
+          "metric_name": "relative_l2",
+          "problem_id": "maxwell_3d_plane_wave_periodic",
+          "quality_pass": true,
+          "selected_plan_id": "plan_01_fd_rk4_spectral_spatial"
+        },
+        {
+          "metric": 9.999338620192282e-07,
+          "metric_eligible": true,
+          "metric_name": "relative_l2",
+          "problem_id": "navier_stokes_2d_taylor_green",
+          "quality_pass": true,
+          "selected_plan_id": "plan_spectral_fourier_256"
+        },
+        {
+          "metric": 2.328528911017935e-15,
+          "metric_eligible": true,
+          "metric_name": "relative_l2",
+          "problem_id": "poisson_2d_dirichlet_sin_sin",
+          "quality_pass": true,
+          "selected_plan_id": "spectral_chebyshev_32x32"
+        },
+        {
+          "metric": 0.06534110176913469,
+          "metric_eligible": true,
+          "metric_name": "relative_l2",
+          "problem_id": "reaction_diffusion_2d_linear_dirichlet",
+          "quality_pass": false,
+          "selected_plan_id": "plan_fd_crank_nicolson_mediumres"
+        },
+        {
+          "metric": 2.012175286529683e-14,
+          "metric_eligible": true,
+          "metric_name": "relative_l2",
+          "problem_id": "schrodinger_1d_free_periodic_mode",
+          "quality_pass": true,
+          "selected_plan_id": "plan_07_fourier_pseudospectral_split_step_fourier"
+        },
+        {
+          "metric": 2.2803064951404706e-11,
+          "metric_eligible": true,
+          "metric_name": "relative_l2",
+          "problem_id": "shallow_water_1d_linearized",
+          "quality_pass": true,
+          "selected_plan_id": "plan_spectral_rk4_64"
+        },
+        {
+          "metric": 0.0002563975275814842,
+          "metric_eligible": true,
+          "metric_name": "relative_l2",
+          "problem_id": "vorticity_2d_diffusion_mode",
+          "quality_pass": true,
+          "selected_plan_id": "plan_fd_semiimplicit_100x100"
+        },
+        {
+          "metric": 3.7737207364187775e-14,
+          "metric_eligible": true,
+          "metric_name": "relative_l2",
+          "problem_id": "wave_1d_dirichlet_sine",
+          "quality_pass": true,
+          "selected_plan_id": "plan_spectral_chebyshev_runge_kutta"
+        }
+      ]
+    },
+    "original24_stability": {
+      "baseline": {
+        "denominator": 24,
+        "metric_eligible": 23,
+        "quality_fail_or_invalid": 4,
+        "quality_pass": 20,
+        "rows": [
+          {
+            "metric": 0.004126548285765864,
+            "metric_eligible": true,
+            "metric_name": "relative_l2",
+            "problem_id": "advection_2d_periodic_sin",
+            "quality_pass": true,
+            "selected_plan_id": "plan_02_fv_godunov_tvd_mediumres"
+          },
+          {
+            "metric": 0.0006896016789960693,
+            "metric_eligible": true,
+            "metric_name": "relative_l2",
+            "problem_id": "allen_cahn_1d_stationary_tanh",
+            "quality_pass": true,
+            "selected_plan_id": "plan_fd_rk4_100"
+          },
+          {
+            "metric": 0.9999643678827923,
+            "metric_eligible": true,
+            "metric_name": "relative_l2",
+            "problem_id": "biharmonic_2d_dirichlet_sin_sin",
+            "quality_pass": false,
+            "selected_plan_id": "fem_lagrange_quad_order2"
+          },
+          {
+            "metric": 0.009493050178005799,
+            "metric_eligible": true,
+            "metric_name": "term_balanced_relative_residual",
+            "problem_id": "burgers_1d_viscous_periodic",
+            "quality_pass": true,
+            "selected_plan_id": "plan_01_fd_cn_100",
+            "selection_changed": true
+          },
+          {
+            "metric": 0.0007359388900521985,
+            "metric_eligible": true,
+            "metric_name": "frozen_relative_residual",
+            "problem_id": "burgers_inviscid_1d_periodic_implicit",
+            "quality_pass": true,
+            "selected_plan_id": "plan_08_fv_godunov_tvd_implicit_crank_nicolson"
+          },
+          {
+            "metric": 2.0920669138297915e-05,
+            "metric_eligible": true,
+            "metric_name": "term_balanced_relative_residual",
+            "problem_id": "cahn_hilliard_1d_periodic",
+            "quality_pass": true,
+            "selected_plan_id": "plan_fd_adaptive_imex_512",
+            "selection_changed": true
+          },
+          {
+            "metric": 0.00010324401925296942,
+            "metric_eligible": true,
+            "metric_name": "relative_l2",
+            "problem_id": "convection_diffusion_2d_periodic_mode",
+            "quality_pass": true,
+            "selected_plan_id": "plan_spectral_cn_128x128"
+          },
+          {
+            "metric": 1.0416333555455936e-11,
+            "metric_eligible": true,
+            "metric_name": "relative_l2",
+            "problem_id": "euler_1d_linear_acoustics",
+            "quality_pass": true,
+            "selected_plan_id": "plan_fd_10_spectral_fourier_with_rk4"
+          },
+          {
+            "metric": 0.005755447041080279,
+            "metric_eligible": true,
+            "metric_name": "relative_l2",
+            "problem_id": "fokker_planck_2d_ou_gaussian",
+            "quality_pass": true,
+            "selected_plan_id": "plan_fd_explicit_rk4_80x80"
+          },
+          {
+            "metric": 0.00024728547391020993,
+            "metric_eligible": true,
+            "metric_name": "term_balanced_relative_residual",
+            "problem_id": "gray_scott_2d_periodic",
+            "quality_pass": true,
+            "selected_plan_id": "plan_fem_backward_euler_50x50",
+            "selection_changed": false
+          },
+          {
+            "metric": 6.912045186300175e-06,
+            "metric_eligible": true,
+            "metric_name": "relative_l2",
+            "problem_id": "heat_1d_neumann_cosine",
+            "quality_pass": true,
+            "selected_plan_id": "plan_finite_volume_crank_nicolson"
+          },
+          {
+            "metric": 6.409264088877829e-08,
+            "metric_eligible": true,
+            "metric_name": "relative_l2",
+            "problem_id": "heat_2d_dirichlet_sin_sin",
+            "quality_pass": true,
+            "selected_plan_id": "plan_spectral_chebyshev_crank_nicolson"
+          },
+          {
+            "metric": 9.142870090649757e-05,
+            "metric_eligible": true,
+            "metric_name": "relative_l2",
+            "problem_id": "helmholtz_2d_dirichlet_sin_sin",
+            "quality_pass": true,
+            "selected_plan_id": "fem_quadratic_triangles_2000_elements"
+          },
+          {
+            "metric": null,
+            "metric_eligible": false,
+            "metric_name": null,
+            "problem_id": "helmholtz_5d_dirichlet_prod_sin",
+            "quality_pass": false,
+            "selected_plan_id": null
+          },
+          {
+            "metric": 4.847719092745298,
+            "metric_eligible": true,
+            "metric_name": "relative_l2",
+            "problem_id": "kdv_1d_soliton",
+            "quality_pass": false,
+            "selected_plan_id": "plan_fd_fem_crank_nicolson"
+          },
+          {
+            "metric": 2.531125547442548e-06,
+            "metric_eligible": true,
+            "metric_name": "relative_l2",
+            "problem_id": "laplace_2d_dirichlet_harmonic",
+            "quality_pass": true,
+            "selected_plan_id": "plan_fd_highorder_100x100"
+          },
+          {
+            "metric": 3.0929478323497818e-06,
+            "metric_eligible": true,
+            "metric_name": "relative_l2",
+            "problem_id": "maxwell_3d_plane_wave_periodic",
+            "quality_pass": true,
+            "selected_plan_id": "plan_fd_rk3_medium"
+          },
+          {
+            "metric": 4.999834581555533e-07,
+            "metric_eligible": true,
+            "metric_name": "relative_l2",
+            "problem_id": "navier_stokes_2d_taylor_green",
+            "quality_pass": true,
+            "selected_plan_id": "plan_spectral_pseudo_256"
+          },
+          {
+            "metric": 4.5035002906452046e-14,
+            "metric_eligible": true,
+            "metric_name": "relative_l2",
+            "problem_id": "poisson_2d_dirichlet_sin_sin",
+            "quality_pass": true,
+            "selected_plan_id": "plan_fd_spectral_chebyshev_64"
+          },
+          {
+            "metric": 0.06608049931906514,
+            "metric_eligible": true,
+            "metric_name": "relative_l2",
+            "problem_id": "reaction_diffusion_2d_linear_dirichlet",
+            "quality_pass": false,
+            "selected_plan_id": "plan_spectral_chebyshev_crank_nicolson"
+          },
+          {
+            "metric": 1.261038232477737e-14,
+            "metric_eligible": true,
+            "metric_name": "relative_l2",
+            "problem_id": "schrodinger_1d_free_periodic_mode",
+            "quality_pass": true,
+            "selected_plan_id": "plan_02_fourier_spectral_split_step"
+          },
+          {
+            "metric": 3.6554861814168137e-10,
+            "metric_eligible": true,
+            "metric_name": "relative_l2",
+            "problem_id": "shallow_water_1d_linearized",
+            "quality_pass": true,
+            "selected_plan_id": "plan_fd_spectral_rk4_high"
+          },
+          {
+            "metric": 0.000256397527580452,
+            "metric_eligible": true,
+            "metric_name": "relative_l2",
+            "problem_id": "vorticity_2d_diffusion_mode",
+            "quality_pass": true,
+            "selected_plan_id": "plan_fd_cn_50x50"
+          },
+          {
+            "metric": 1.1056443618537669e-11,
+            "metric_eligible": true,
+            "metric_name": "relative_l2",
+            "problem_id": "wave_1d_dirichlet_sine",
+            "quality_pass": true,
+            "selected_plan_id": "plan_02_fd_4th_order_runge_kutta"
+          }
+        ]
+      },
+      "no_pipeline_stability": {
+        "denominator": 24,
+        "metric_eligible": 23,
+        "quality_fail_or_invalid": 5,
+        "quality_pass": 19,
+        "rows": [
+          {
+            "metric": 2.3081417252931298e-10,
+            "metric_eligible": true,
+            "metric_name": "relative_l2",
+            "problem_id": "advection_2d_periodic_sin",
+            "quality_pass": true,
+            "selected_plan_id": "plan_07_spectral_element_p4_rk4"
+          },
+          {
+            "metric": 0.0006947832109477148,
+            "metric_eligible": true,
+            "metric_name": "relative_l2",
+            "problem_id": "allen_cahn_1d_stationary_tanh",
+            "quality_pass": true,
+            "selected_plan_id": "plan_8_operator_splitting_implicit_explicit"
+          },
+          {
+            "metric": 0.0008500532151734628,
+            "metric_eligible": true,
+            "metric_name": "relative_l2",
+            "problem_id": "biharmonic_2d_dirichlet_sin_sin",
+            "quality_pass": true,
+            "selected_plan_id": "plan_02_fem_lagrange_p2"
+          },
+          {
+            "metric": 0.003021680697715999,
+            "metric_eligible": true,
+            "metric_name": "term_balanced_relative_residual",
+            "problem_id": "burgers_1d_viscous_periodic",
+            "quality_pass": true,
+            "selected_plan_id": "plan_07_finite_difference_weno_rk3",
+            "selection_changed": true
+          },
+          {
+            "metric": 3.045101650166356e-11,
+            "metric_eligible": true,
+            "metric_name": "frozen_relative_residual",
+            "problem_id": "burgers_inviscid_1d_periodic_implicit",
+            "quality_pass": true,
+            "selected_plan_id": "plan_03_spectral_fourier_runge_kutta3"
+          },
+          {
+            "metric": 0.004978133411551323,
+            "metric_eligible": true,
+            "metric_name": "term_balanced_relative_residual",
+            "problem_id": "cahn_hilliard_1d_periodic",
+            "quality_pass": true,
+            "selected_plan_id": "plan_04_finite_difference_Crank_Nicolson",
+            "selection_changed": true
+          },
+          {
+            "metric": 1.0566765756208406e-12,
+            "metric_eligible": true,
+            "metric_name": "relative_l2",
+            "problem_id": "convection_diffusion_2d_periodic_mode",
+            "quality_pass": true,
+            "selected_plan_id": "plan_01_spectral_explicit_rk4"
+          },
+          {
+            "metric": 6.667269866158285e-10,
+            "metric_eligible": true,
+            "metric_name": "relative_l2",
+            "problem_id": "euler_1d_linear_acoustics",
+            "quality_pass": true,
+            "selected_plan_id": "plan_06_spectral_dealiased_runge_kutta"
+          },
+          {
+            "metric": 0.0007106125358730896,
+            "metric_eligible": true,
+            "metric_name": "relative_l2",
+            "problem_id": "fokker_planck_2d_ou_gaussian",
+            "quality_pass": true,
+            "selected_plan_id": "plan_04_spectral_chebyshev_backward_euler"
+          },
+          {
+            "metric": 0.06847170260986774,
+            "metric_eligible": true,
+            "metric_name": "term_balanced_relative_residual",
+            "problem_id": "gray_scott_2d_periodic",
+            "quality_pass": false,
+            "selected_plan_id": "plan_03_fd_crank_nicolson",
+            "selection_changed": false
+          },
+          {
+            "metric": 1.5833958303755305e-05,
+            "metric_eligible": true,
+            "metric_name": "relative_l2",
+            "problem_id": "heat_1d_neumann_cosine",
+            "quality_pass": true,
+            "selected_plan_id": "plan_02_fdm_crank_nicolson"
+          },
+          {
+            "metric": 6.600924974535651e-05,
+            "metric_eligible": true,
+            "metric_name": "relative_l2",
+            "problem_id": "heat_2d_dirichlet_sin_sin",
+            "quality_pass": true,
+            "selected_plan_id": "plan_fd_crank_nicolson"
+          },
+          {
+            "metric": 7.385906321401497e-13,
+            "metric_eligible": true,
+            "metric_name": "relative_l2",
+            "problem_id": "helmholtz_2d_dirichlet_sin_sin",
+            "quality_pass": true,
+            "selected_plan_id": "plan_04_spectral_chebyshev"
+          },
+          {
+            "metric": null,
+            "metric_eligible": false,
+            "metric_name": null,
+            "problem_id": "helmholtz_5d_dirichlet_prod_sin",
+            "quality_pass": false,
+            "selected_plan_id": null
+          },
+          {
+            "metric": 4.861563865461691,
+            "metric_eligible": true,
+            "metric_name": "relative_l2",
+            "problem_id": "kdv_1d_soliton",
+            "quality_pass": false,
+            "selected_plan_id": "plan_03_pseudospectral_IMEX"
+          },
+          {
+            "metric": 0.00019995780168942872,
+            "metric_eligible": true,
+            "metric_name": "relative_l2",
+            "problem_id": "laplace_2d_dirichlet_harmonic",
+            "quality_pass": true,
+            "selected_plan_id": "plan_02_fd_4th_order"
+          },
+          {
+            "metric": 8.333328397590487e-11,
+            "metric_eligible": true,
+            "metric_name": "relative_l2",
+            "problem_id": "maxwell_3d_plane_wave_periodic",
+            "quality_pass": true,
+            "selected_plan_id": "plan_10_spectral_deferred_correction"
+          },
+          {
+            "metric": 0.9730551856948645,
+            "metric_eligible": true,
+            "metric_name": "relative_l2",
+            "problem_id": "navier_stokes_2d_taylor_green",
+            "quality_pass": false,
+            "selected_plan_id": "plan_10_spectral_element_rk3"
+          },
+          {
+            "metric": 4.567998857735833e-12,
+            "metric_eligible": true,
+            "metric_name": "relative_l2",
+            "problem_id": "poisson_2d_dirichlet_sin_sin",
+            "quality_pass": true,
+            "selected_plan_id": "plan_05_spectral_chebyshev_64x64"
+          },
+          {
+            "metric": 0.0654124127645598,
+            "metric_eligible": true,
+            "metric_name": "relative_l2",
+            "problem_id": "reaction_diffusion_2d_linear_dirichlet",
+            "quality_pass": false,
+            "selected_plan_id": "FD_implicit_CrankNicolson"
+          },
+          {
+            "metric": 1.5036788321277391e-15,
+            "metric_eligible": true,
+            "metric_name": "relative_l2",
+            "problem_id": "schrodinger_1d_free_periodic_mode",
+            "quality_pass": true,
+            "selected_plan_id": "plan_04_Spectral_SplitStep"
+          },
+          {
+            "metric": 1.6666416672634177e-05,
+            "metric_eligible": true,
+            "metric_name": "relative_l2",
+            "problem_id": "shallow_water_1d_linearized",
+            "quality_pass": true,
+            "selected_plan_id": "plan_04_spectral_fourier_implicit_midpoint"
+          },
+          {
+            "metric": 2.035065177463477e-06,
+            "metric_eligible": true,
+            "metric_name": "relative_l2",
+            "problem_id": "vorticity_2d_diffusion_mode",
+            "quality_pass": true,
+            "selected_plan_id": "plan_07_fdm_fourth_order_explicit_rk3"
+          },
+          {
+            "metric": 4.196235327687275e-14,
+            "metric_eligible": true,
+            "metric_name": "relative_l2",
+            "problem_id": "wave_1d_dirichlet_sine",
+            "quality_pass": true,
+            "selected_plan_id": "plan_spectral_chebyshev_64_runge_kutta4"
+          }
+        ]
+      }
+    }
+  },
+  "corrected_selections": [
+    {
+      "condition": "coarse_to_dense",
+      "corrected_metric": 3.525993972948215e-10,
+      "corrected_selected_plan_id": "plan_08_fd_backward_euler",
+      "experiment": "coarse",
+      "original_selected_plan_id": "plan_09_spectral_fourier_imex_rk",
+      "problem_id": "burgers_1d_viscous_periodic",
+      "quality_pass": true,
+      "selection_changed": true
+    },
+    {
+      "condition": "coarse_to_dense",
+      "corrected_metric": 0.00010227328556811556,
+      "corrected_selected_plan_id": "FD_IMEX_RK4_128",
+      "experiment": "coarse",
+      "original_selected_plan_id": "FD_IMEX_RK4_128",
+      "problem_id": "cahn_hilliard_1d_periodic",
+      "quality_pass": true,
+      "selection_changed": false
+    },
+    {
+      "condition": "coarse_to_dense",
+      "corrected_metric": 0.00024256824896175822,
+      "corrected_selected_plan_id": "plan_fd_semi_implicit_100x100",
+      "experiment": "coarse",
+      "original_selected_plan_id": "plan_fd_semi_implicit_100x100",
+      "problem_id": "gray_scott_2d_periodic",
+      "quality_pass": true,
+      "selection_changed": false
+    },
+    {
+      "condition": "direct_dense",
+      "corrected_metric": 3.525993972948215e-10,
+      "corrected_selected_plan_id": "plan_08_fd_backward_euler",
+      "experiment": "coarse",
+      "original_selected_plan_id": "plan_09_spectral_fourier_imex_rk",
+      "problem_id": "burgers_1d_viscous_periodic",
+      "quality_pass": true,
+      "selection_changed": true
+    },
+    {
+      "condition": "direct_dense",
+      "corrected_metric": 0.0002478499631559902,
+      "corrected_selected_plan_id": "FD_IMEX_RK4_128",
+      "experiment": "coarse",
+      "original_selected_plan_id": "FD_IMEX_RK4_128",
+      "problem_id": "cahn_hilliard_1d_periodic",
+      "quality_pass": true,
+      "selection_changed": false
+    },
+    {
+      "condition": "direct_dense",
+      "corrected_metric": 0.00024256824896175822,
+      "corrected_selected_plan_id": "plan_fd_semi_implicit_100x100",
+      "experiment": "coarse",
+      "original_selected_plan_id": "plan_fd_semi_implicit_100x100",
+      "problem_id": "gray_scott_2d_periodic",
+      "quality_pass": true,
+      "selection_changed": false
+    },
+    {
+      "condition": null,
+      "corrected_metric": 5.027982683483108e-15,
+      "corrected_selected_plan_id": "plan_07_fd_implicit_euler_200",
+      "experiment": "main",
+      "original_selected_plan_id": "plan_07_fd_implicit_euler_200",
+      "problem_id": "burgers_1d_viscous_periodic",
+      "quality_pass": true,
+      "selection_changed": false
+    },
+    {
+      "condition": null,
+      "corrected_metric": 1.8538884715152515e-12,
+      "corrected_selected_plan_id": "plan_fd_implicit_euler_200",
+      "experiment": "main",
+      "original_selected_plan_id": "plan_fd_implicit_euler_200",
+      "problem_id": "cahn_hilliard_1d_periodic",
+      "quality_pass": true,
+      "selection_changed": false
+    },
+    {
+      "condition": null,
+      "corrected_metric": 0.0004048021506569752,
+      "corrected_selected_plan_id": "plan_fem_crank_nicolson_50x50",
+      "experiment": "main",
+      "original_selected_plan_id": "plan_spectral_fourier_64x64",
+      "problem_id": "gray_scott_2d_periodic",
+      "quality_pass": true,
+      "selection_changed": true
+    },
+    {
+      "condition": "baseline",
+      "corrected_metric": 0.009493050178005799,
+      "corrected_selected_plan_id": "plan_01_fd_cn_100",
+      "experiment": "stability",
+      "original_selected_plan_id": "plan_04_spectral_fourier_imex_128",
+      "problem_id": "burgers_1d_viscous_periodic",
+      "quality_pass": true,
+      "selection_changed": true
+    },
+    {
+      "condition": "baseline",
+      "corrected_metric": 2.0920669138297915e-05,
+      "corrected_selected_plan_id": "plan_fd_adaptive_imex_512",
+      "experiment": "stability",
+      "original_selected_plan_id": "plan_fd_imex_rk_256",
+      "problem_id": "cahn_hilliard_1d_periodic",
+      "quality_pass": true,
+      "selection_changed": true
+    },
+    {
+      "condition": "baseline",
+      "corrected_metric": 0.00024728547391020993,
+      "corrected_selected_plan_id": "plan_fem_backward_euler_50x50",
+      "experiment": "stability",
+      "original_selected_plan_id": "plan_fem_backward_euler_50x50",
+      "problem_id": "gray_scott_2d_periodic",
+      "quality_pass": true,
+      "selection_changed": false
+    },
+    {
+      "condition": "no_pipeline_stability",
+      "corrected_metric": 0.003021680697715999,
+      "corrected_selected_plan_id": "plan_07_finite_difference_weno_rk3",
+      "experiment": "stability",
+      "original_selected_plan_id": "plan_03_spectral_dealiased_rk3",
+      "problem_id": "burgers_1d_viscous_periodic",
+      "quality_pass": true,
+      "selection_changed": true
+    },
+    {
+      "condition": "no_pipeline_stability",
+      "corrected_metric": 0.004978133411551323,
+      "corrected_selected_plan_id": "plan_04_finite_difference_Crank_Nicolson",
+      "experiment": "stability",
+      "original_selected_plan_id": "plan_03_finite_difference_implicit_euler",
+      "problem_id": "cahn_hilliard_1d_periodic",
+      "quality_pass": true,
+      "selection_changed": true
+    },
+    {
+      "condition": "no_pipeline_stability",
+      "corrected_metric": 0.06847170260986774,
+      "corrected_selected_plan_id": "plan_03_fd_crank_nicolson",
+      "experiment": "stability",
+      "original_selected_plan_id": "plan_03_fd_crank_nicolson",
+      "problem_id": "gray_scott_2d_periodic",
+      "quality_pass": false,
+      "selection_changed": false
+    }
+  ],
+  "external_model_calls": false,
+  "frozen_artifacts_modified": false,
+  "heat_fallback_correction": {
+    "condition": "no_pipeline_stability",
+    "excluded_candidate_frozen_metrics": {
+      "analytic_skipped": true,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "dense_retries": 2,
+      "evaluation_level": "dense",
+      "evaluation_mode": "full",
+      "l2_error": null,
+      "max_error": null,
+      "max_restart_rounds": 2,
+      "num_attempts": 1,
+      "relative_residual": 1.9693930776734485,
+      "residual_l2": 1.1662848800872527,
+      "residual_note": "computed from residual array",
+      "restart_round": 1,
+      "restarts_used": 0,
+      "runtime_s": 11.543449878692627,
+      "used_coarse_grid": true
+    },
+    "excluded_candidate_id": "plan_09_fdm_adaptive_bdf",
+    "problem_id": "heat_1d_neumann_cosine",
+    "reason": "An explicit analytic solution is available, but this candidate fell back to an ordinary solver-reported residual. The residual is not metric-eligible under the corrected policy.",
+    "selected_plan_id": "plan_02_fdm_crank_nicolson",
+    "selected_plan_uses_relative_l2": true,
+    "selection_affected": false
+  },
+  "quality_threshold": 0.01,
+  "residual_problem_ids": [
+    "burgers_1d_viscous_periodic",
+    "cahn_hilliard_1d_periodic",
+    "gray_scott_2d_periodic"
+  ],
+  "scope": "Original24 term-balanced residual quality aggregation",
+  "selection_rule": "minimum evaluator-owned term-balanced relative residual; frozen runtime then plan_id break exact ties",
+  "solver_execution_repeated": false
+}

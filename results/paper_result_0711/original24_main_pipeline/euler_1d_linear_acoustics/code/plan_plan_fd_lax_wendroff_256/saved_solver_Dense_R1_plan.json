@@ -1,0 +1,44 @@
+{
+  "plan_id": "plan_fd_lax_wendroff_256",
+  "description": "Second-order finite difference with Lax-Wendroff explicit time stepping for wave propagation",
+  "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+  "spatial_discretization": {
+    "scheme": "finite_difference",
+    "Nx": 256,
+    "Ny": null,
+    "Nz": null,
+    "order": 2,
+    "extra_parameters": {
+      "boundary_condition": "periodic",
+      "derivative_approximation": "central_difference"
+    }
+  },
+  "time_stepping": {
+    "method": "Lax-Wendroff",
+    "dt": 0.004,
+    "Nt": 500,
+    "t_final": 2.0,
+    "explicit_or_implicit": "explicit",
+    "order": 2,
+    "extra_parameters": {
+      "cfl_condition": "dt <= dx / c",
+      "output_dt": 0.004
+    }
+  },
+  "_plan_evaluation": {
+    "plan_id": "plan_fd_lax_wendroff_256",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  "_llm_score": 93,
+  "_llm_score_rationale": "Lax-Wendroff is second-order and specifically designed for wave propagation, providing good accuracy and stability on a fine grid. Slightly less accurate than higher-order schemes but efficient and well-suited for this problem."
+}

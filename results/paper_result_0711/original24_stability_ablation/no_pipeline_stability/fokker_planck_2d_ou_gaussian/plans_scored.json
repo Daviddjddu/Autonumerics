@@ -1,0 +1,52 @@
+[
+  {
+    "plan_id": "plan_01_fdm_explicit_euler",
+    "score": 60,
+    "rationale": "Explicit Euler with central differences is simple and clear, but requires a very small time step for stability, making it computationally expensive for this 2D parabolic PDE. Accuracy is limited by first-order time stepping."
+  },
+  {
+    "plan_id": "plan_02_fdm_crank_nicolson",
+    "score": 83,
+    "rationale": "Crank-Nicolson is unconditionally stable and second-order accurate in time, making it well-suited for this linear parabolic PDE. The plan is efficient and clear, though solving large linear systems can be moderately costly."
+  },
+  {
+    "plan_id": "plan_03_fem_linear_triangles_backward_euler",
+    "score": 75,
+    "rationale": "FEM with linear triangles and backward Euler is robust and flexible for complex domains, but here the domain is simple. Backward Euler is only first-order accurate in time, but the method is stable and general."
+  },
+  {
+    "plan_id": "plan_04_spectral_chebyshev_backward_euler",
+    "score": 88,
+    "rationale": "Chebyshev spectral methods offer very high spatial accuracy for smooth solutions on bounded domains. Backward Euler is stable, and the plan is efficient for this problem, though implementation is more advanced."
+  },
+  {
+    "plan_id": "plan_05_spectral_fourier_rk4",
+    "score": 70,
+    "rationale": "Fourier spectral methods are highly accurate for periodic problems, but here Dirichlet BCs are only approximated. RK4 is accurate but explicit, so the small time step is needed for stability, making this less efficient."
+  },
+  {
+    "plan_id": "",
+    "score": 68,
+    "rationale": "Discontinuous Galerkin methods are powerful and high-order, but the plan lacks a specified time-stepping method. Explicit methods in DG for parabolic problems can be costly due to stability constraints."
+  },
+  {
+    "plan_id": "plan_07_fem_quadratic_triangles_crank_nicolson",
+    "score": 85,
+    "rationale": "Quadratic FEM with Crank-Nicolson provides high accuracy in both space and time, and is robust for this linear PDE. Computational cost is moderate, and the plan is well-suited for the problem."
+  },
+  {
+    "plan_id": "plan_08_fdm_upwind_implicit_euler",
+    "score": 72,
+    "rationale": "Upwind for convection and implicit Euler for time stepping is robust and stable, but only first-order accurate. The method is practical and easy to implement, but less accurate than higher-order alternatives."
+  },
+  {
+    "plan_id": "plan_09_meshless_rbf_collocation_rk4",
+    "score": 65,
+    "rationale": "Meshless RBF methods are flexible and can be accurate, but are computationally expensive and less standard for this simple domain. Explicit RK4 requires small time steps for stability."
+  },
+  {
+    "plan_id": "plan_10_operator_splitting_fdm",
+    "score": 78,
+    "rationale": "Operator splitting with appropriate schemes for diffusion and convection is efficient and can be accurate if splitting error is controlled. The plan is suitable and moderately efficient for this PDE."
+  }
+]

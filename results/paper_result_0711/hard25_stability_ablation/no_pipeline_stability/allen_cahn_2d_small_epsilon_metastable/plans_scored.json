@@ -1,0 +1,52 @@
+[
+  {
+    "plan_id": "plan_01_fd_explicit_euler",
+    "score": 55,
+    "rationale": "Explicit Euler with fine grid is simple and clear, but for stiff Allen-Cahn with small eps, the method is very inefficient (tiny dt) and may suffer from stability/accuracy issues. Computational cost is high for modest accuracy."
+  },
+  {
+    "plan_id": "plan_02_fd_crank_nicolson",
+    "score": 70,
+    "rationale": "Crank-Nicolson is unconditionally stable for linear terms and second order accurate in time. The grid is coarser, but the method is more suitable for stiff problems like Allen-Cahn. Implementation is standard and efficient."
+  },
+  {
+    "plan_id": "plan_03_spectral_fourier_explicit_rk4",
+    "score": 80,
+    "rationale": "Fourier spectral with RK4 is highly accurate for periodic problems and smooth solutions. However, explicit time stepping still requires small dt for stability due to stiffness, but the high spatial accuracy and suitability for periodic BCs are strong points."
+  },
+  {
+    "plan_id": "plan_04_spectral_fourier_ETD_RK4",
+    "score": 95,
+    "rationale": "ETD-RK4 is state-of-the-art for stiff, periodic, nonlinear PDEs like Allen-Cahn. It efficiently handles stiffness, allows larger dt, and leverages spectral accuracy. Implementation is more complex but highly suitable and efficient."
+  },
+  {
+    "plan_id": "plan_05_fem_linear_elements_backward_euler",
+    "score": 60,
+    "rationale": "FEM with linear elements and backward Euler is robust and stable, but low-order in both space and time. The coarse grid may limit accuracy, and periodic BCs are less natural for FEM, but the method is reliable."
+  },
+  {
+    "plan_id": "plan_06_fem_quadratic_elements_bdf2",
+    "score": 72,
+    "rationale": "Quadratic FEM and BDF2 improve both spatial and temporal accuracy over plan 05. BDF2 is well-suited for stiff problems. Periodic BCs are still less natural for FEM, but overall this is a solid, accurate approach."
+  },
+  {
+    "plan_id": "plan_07_fdm_compact_scheme_implicit_midpoint",
+    "score": 78,
+    "rationale": "Compact finite difference schemes offer high spatial accuracy, and implicit midpoint is stable and second order in time. This is a strong, efficient choice for smooth, periodic problems, though implementation is more involved."
+  },
+  {
+    "plan_id": "plan_08_spectral_chebyshev_implicit_euler",
+    "score": 50,
+    "rationale": "Chebyshev spectral methods are not natural for periodic domains and require workarounds. Implicit Euler is robust but only first order. This plan is mainly useful for comparison, not optimal for the given PDE."
+  },
+  {
+    "plan_id": "plan_09_fdm_upwind_explicit_rk3",
+    "score": 45,
+    "rationale": "Upwind schemes are unnecessary for purely diffusive (no advection) Allen-Cahn; they introduce unnecessary dissipation. Explicit RK3 is accurate but still limited by stiffness, making this plan suboptimal."
+  },
+  {
+    "plan_id": "plan_10_fem_discontinuous_galerkin_implicit_euler",
+    "score": 62,
+    "rationale": "DG FEM is flexible and can handle periodic BCs, but is more complex to implement and overkill for smooth, periodic Allen-Cahn. Implicit Euler is robust but low order. Accuracy is moderate, with higher computational cost."
+  }
+]

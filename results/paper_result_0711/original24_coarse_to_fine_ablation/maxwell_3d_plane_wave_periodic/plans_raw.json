@@ -1,0 +1,273 @@
+[
+  {
+    "plan_id": "plan_fd_3d_rk4_medium",
+    "description": "3D finite difference with 4th-order central differences in space and classical explicit RK4 time stepping, medium resolution",
+    "literature_reference": "Strikwerda (2004), standard Runge-Kutta time integration for nonstiff semi-discrete systems.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 64,
+      "Ny": 64,
+      "Nz": 64,
+      "order": 4,
+      "extra_parameters": {
+        "stencil": "central",
+        "periodic_bc": true
+      }
+    },
+    "time_stepping": {
+      "method": "RK4",
+      "dt": 0.01,
+      "Nt": 100,
+      "t_final": 1.0,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {
+        "cfl_condition": "dt chosen to satisfy CFL for wave speed c=1 on uniform grid"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_3d_rk3_low",
+    "description": "3D finite difference with 2nd-order central differences in space and explicit 3rd-order Runge-Kutta time stepping, low resolution",
+    "literature_reference": "Strikwerda (2004), standard Runge-Kutta time integration for nonstiff semi-discrete systems.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 32,
+      "Ny": 32,
+      "Nz": 32,
+      "order": 2,
+      "extra_parameters": {
+        "stencil": "central",
+        "periodic_bc": true
+      }
+    },
+    "time_stepping": {
+      "method": "RK3",
+      "dt": 0.02,
+      "Nt": 50,
+      "t_final": 1.0,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "cfl_condition": "dt chosen conservatively for stability"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_3d_crank_nicolson_high",
+    "description": "3D finite difference with 4th-order central differences in space and implicit Crank-Nicolson time stepping, high resolution",
+    "literature_reference": "Strikwerda (2004), implicit time stepping for wave equations.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 128,
+      "Ny": 128,
+      "Nz": 128,
+      "order": 4,
+      "extra_parameters": {
+        "stencil": "central",
+        "periodic_bc": true
+      }
+    },
+    "time_stepping": {
+      "method": "Crank-Nicolson",
+      "dt": 0.02,
+      "Nt": 50,
+      "t_final": 1.0,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "solver": "iterative linear solver for implicit step"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_3d_rk4_high",
+    "description": "3D finite difference with 6th-order central differences in space and explicit RK4 time stepping, high resolution",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 128,
+      "Ny": 128,
+      "Nz": 128,
+      "order": 6,
+      "extra_parameters": {
+        "stencil": "central",
+        "periodic_bc": true
+      }
+    },
+    "time_stepping": {
+      "method": "RK4",
+      "dt": 0.005,
+      "Nt": 200,
+      "t_final": 1.0,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {
+        "cfl_condition": "dt chosen to satisfy CFL for 6th-order scheme"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_3d_rk2_medium",
+    "description": "3D finite difference with 2nd-order central differences in space and explicit 2nd-order Runge-Kutta time stepping, medium resolution",
+    "literature_reference": "Strikwerda (2004), standard Runge-Kutta time integration for nonstiff semi-discrete systems.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 64,
+      "Ny": 64,
+      "Nz": 64,
+      "order": 2,
+      "extra_parameters": {
+        "stencil": "central",
+        "periodic_bc": true
+      }
+    },
+    "time_stepping": {
+      "method": "RK2",
+      "dt": 0.01,
+      "Nt": 100,
+      "t_final": 1.0,
+      "explicit_or_implicit": "explicit",
+      "order": 2,
+      "extra_parameters": {
+        "cfl_condition": "dt chosen conservatively for stability"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_3d_imex_rk_medium",
+    "description": "3D finite difference with 4th-order central differences in space and IMEX RK scheme treating curl terms explicitly, medium resolution",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 64,
+      "Ny": 64,
+      "Nz": 64,
+      "order": 4,
+      "extra_parameters": {
+        "stencil": "central",
+        "periodic_bc": true
+      }
+    },
+    "time_stepping": {
+      "method": "IMEX RK",
+      "dt": 0.02,
+      "Nt": 50,
+      "t_final": 1.0,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 3,
+      "extra_parameters": {
+        "explicit_terms": "curl operators",
+        "implicit_terms": "none (or stabilizing terms if added)"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_3d_backward_euler_low",
+    "description": "3D finite difference with 2nd-order central differences in space and implicit backward Euler time stepping, low resolution",
+    "literature_reference": "Strikwerda (2004), implicit time stepping for wave equations.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 32,
+      "Ny": 32,
+      "Nz": 32,
+      "order": 2,
+      "extra_parameters": {
+        "stencil": "central",
+        "periodic_bc": true
+      }
+    },
+    "time_stepping": {
+      "method": "Backward Euler",
+      "dt": 0.05,
+      "Nt": 20,
+      "t_final": 1.0,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {
+        "solver": "iterative linear solver"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_3d_rk4_low",
+    "description": "3D finite difference with 4th-order central differences in space and explicit RK4 time stepping, low resolution",
+    "literature_reference": "Strikwerda (2004), standard Runge-Kutta time integration for nonstiff semi-discrete systems.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 32,
+      "Ny": 32,
+      "Nz": 32,
+      "order": 4,
+      "extra_parameters": {
+        "stencil": "central",
+        "periodic_bc": true
+      }
+    },
+    "time_stepping": {
+      "method": "RK4",
+      "dt": 0.02,
+      "Nt": 50,
+      "t_final": 1.0,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {
+        "cfl_condition": "dt chosen to satisfy CFL"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_3d_rk3_high",
+    "description": "3D finite difference with 6th-order central differences in space and explicit 3rd-order Runge-Kutta time stepping, high resolution",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 128,
+      "Ny": 128,
+      "Nz": 128,
+      "order": 6,
+      "extra_parameters": {
+        "stencil": "central",
+        "periodic_bc": true
+      }
+    },
+    "time_stepping": {
+      "method": "RK3",
+      "dt": 0.0075,
+      "Nt": 133,
+      "t_final": 1.0,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "cfl_condition": "dt chosen to satisfy CFL for 6th-order scheme"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_3d_rk2_low",
+    "description": "3D finite difference with 2nd-order central differences in space and explicit 2nd-order Runge-Kutta time stepping, low resolution",
+    "literature_reference": "Strikwerda (2004), standard Runge-Kutta time integration for nonstiff semi-discrete systems.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 32,
+      "Ny": 32,
+      "Nz": 32,
+      "order": 2,
+      "extra_parameters": {
+        "stencil": "central",
+        "periodic_bc": true
+      }
+    },
+    "time_stepping": {
+      "method": "RK2",
+      "dt": 0.02,
+      "Nt": 50,
+      "t_final": 1.0,
+      "explicit_or_implicit": "explicit",
+      "order": 2,
+      "extra_parameters": {
+        "cfl_condition": "dt chosen conservatively for stability"
+      }
+    }
+  }
+]

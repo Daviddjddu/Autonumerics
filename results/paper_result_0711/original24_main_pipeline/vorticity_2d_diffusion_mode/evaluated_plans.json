@@ -1,0 +1,315 @@
+[
+  {
+    "plan_id": "plan_fd_cn_50x50",
+    "metrics": {
+      "runtime_s": 32.8739058971405,
+      "l2_error": 0.0002563975275813652,
+      "max_error": 3.547604783551983e-05,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 3,
+      "restarts_used": 0,
+      "restart_round": 1
+    },
+    "plan": {
+      "plan_id": "plan_fd_cn_50x50",
+      "description": "Finite difference with second-order central differences in space and Crank-Nicolson implicit time stepping on a 50x50 grid",
+      "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 50,
+        "Ny": 50,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "stencil": "central_5_point_laplacian",
+          "boundary_conditions": "periodic"
+        }
+      },
+      "time_stepping": {
+        "method": "Crank-Nicolson",
+        "dt": 0.01,
+        "Nt": 50,
+        "t_final": 0.5,
+        "explicit_or_implicit": "implicit",
+        "order": 2,
+        "extra_parameters": {
+          "linear_solver": "direct or iterative",
+          "notes": "Unconditionally stable for diffusion; dt chosen for accuracy"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_cn_50x50",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Crank-Nicolson is unconditionally stable and second-order accurate for diffusion problems; the 50x50 grid is adequate for the smooth initial condition and periodic BCs. Pre-execution evaluation is fully positive."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_vorticity_2d_diffusion_mode_2026-07-11_00-04-20/code/plan_plan_fd_cn_50x50/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_vorticity_2d_diffusion_mode_2026-07-11_00-04-20/code/plan_plan_fd_cn_50x50/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_vorticity_2d_diffusion_mode_2026-07-11_00-04-20/code/plan_plan_fd_cn_50x50/saved_solver_Dense_R1_run.py"
+    }
+  },
+  {
+    "plan_id": "plan_fd_imex_80x80",
+    "metrics": {
+      "runtime_s": 17.914567947387695,
+      "l2_error": 0.01941525571881899,
+      "max_error": 0.0026969951721973473,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 2,
+      "restarts_used": 0,
+      "restart_round": 1
+    },
+    "plan": {
+      "plan_id": "plan_fd_imex_80x80",
+      "description": "Finite difference with second-order central differences in space and IMEX time stepping (implicit diffusion, explicit zero advection) on an 80x80 grid",
+      "literature_reference": null,
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 80,
+        "Ny": 80,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "stencil": "central_5_point_laplacian",
+          "boundary_conditions": "periodic"
+        }
+      },
+      "time_stepping": {
+        "method": "IMEX Euler",
+        "dt": 0.005,
+        "Nt": 100,
+        "t_final": 0.5,
+        "explicit_or_implicit": "semi-implicit",
+        "order": 1,
+        "extra_parameters": {
+          "notes": "Implicit treatment of diffusion for stability, explicit for other terms (none here)"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_imex_80x80",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "IMEX Euler is well-suited for diffusion-dominated problems, providing stability with reasonable efficiency. The 80x80 grid is sufficient, and pre-execution evaluation is fully positive."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_vorticity_2d_diffusion_mode_2026-07-11_00-04-20/code/plan_plan_fd_imex_80x80/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_vorticity_2d_diffusion_mode_2026-07-11_00-04-20/code/plan_plan_fd_imex_80x80/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_vorticity_2d_diffusion_mode_2026-07-11_00-04-20/code/plan_plan_fd_imex_80x80/saved_solver_Dense_R1_run.py"
+    }
+  },
+  {
+    "plan_id": "plan_fd_semiimplicit_100x100",
+    "metrics": {
+      "runtime_s": 15.862667083740234,
+      "l2_error": 0.0002563975275814842,
+      "max_error": 3.56164710919038e-05,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 2,
+      "restarts_used": 0,
+      "restart_round": 1
+    },
+    "plan": {
+      "plan_id": "plan_fd_semiimplicit_100x100",
+      "description": "Finite difference with second-order central differences and semi-implicit Crank-Nicolson/explicit Euler splitting on a 100x100 grid",
+      "literature_reference": null,
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 100,
+        "Ny": 100,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "stencil": "central_5_point_laplacian",
+          "boundary_conditions": "periodic"
+        }
+      },
+      "time_stepping": {
+        "method": "Semi-implicit CN/Euler",
+        "dt": 0.01,
+        "Nt": 50,
+        "t_final": 0.5,
+        "explicit_or_implicit": "semi-implicit",
+        "order": 2,
+        "extra_parameters": {
+          "notes": "Implicit diffusion, explicit other terms (none here)"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_semiimplicit_100x100",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Semi-implicit Crank-Nicolson/explicit Euler splitting is robust and efficient for pure diffusion. The 100x100 grid ensures high spatial accuracy. Pre-execution evaluation is fully positive."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_vorticity_2d_diffusion_mode_2026-07-11_00-04-20/code/plan_plan_fd_semiimplicit_100x100/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_vorticity_2d_diffusion_mode_2026-07-11_00-04-20/code/plan_plan_fd_semiimplicit_100x100/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_vorticity_2d_diffusion_mode_2026-07-11_00-04-20/code/plan_plan_fd_semiimplicit_100x100/saved_solver_Dense_R1_run.py"
+    }
+  },
+  {
+    "plan_id": "plan_fd_be_100x100",
+    "metrics": {
+      "runtime_s": 99.50457715988159,
+      "l2_error": 0.07751305012700964,
+      "max_error": 0.010767425626655086,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 2,
+      "restarts_used": 0,
+      "restart_round": 1
+    },
+    "plan": {
+      "plan_id": "plan_fd_be_100x100",
+      "description": "Finite difference with second-order central differences in space and backward Euler implicit time stepping on a 100x100 grid",
+      "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 100,
+        "Ny": 100,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "stencil": "central_5_point_laplacian",
+          "boundary_conditions": "periodic"
+        }
+      },
+      "time_stepping": {
+        "method": "Backward Euler",
+        "dt": 0.02,
+        "Nt": 25,
+        "t_final": 0.5,
+        "explicit_or_implicit": "implicit",
+        "order": 1,
+        "extra_parameters": {
+          "linear_solver": "iterative",
+          "notes": "Unconditionally stable, first-order in time"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_be_100x100",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 98,
+      "_llm_score_rationale": "Backward Euler is unconditionally stable but only first-order accurate in time; the 100x100 grid provides high spatial resolution. Pre-execution evaluation is fully positive, but lower time accuracy than CN."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_vorticity_2d_diffusion_mode_2026-07-11_00-04-20/code/plan_plan_fd_be_100x100/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_vorticity_2d_diffusion_mode_2026-07-11_00-04-20/code/plan_plan_fd_be_100x100/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_vorticity_2d_diffusion_mode_2026-07-11_00-04-20/code/plan_plan_fd_be_100x100/saved_solver_Dense_R1_run.py"
+    }
+  },
+  {
+    "plan_id": "plan_fd_rk4_64x64",
+    "metrics": {
+      "runtime_s": 24.990880012512207,
+      "l2_error": 0.0015861818076232952,
+      "max_error": 0.00022033831227064038,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 3,
+      "restarts_used": 0,
+      "restart_round": 1
+    },
+    "plan": {
+      "plan_id": "plan_fd_rk4_64x64",
+      "description": "Finite difference with second-order central differences in space and explicit classical Runge-Kutta 4th order time stepping on a 64x64 grid",
+      "literature_reference": "Strikwerda (2004), standard Runge-Kutta time integration for nonstiff semi-discrete systems.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 64,
+        "Ny": 64,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "stencil": "central_5_point_laplacian",
+          "boundary_conditions": "periodic"
+        }
+      },
+      "time_stepping": {
+        "method": "RK4",
+        "dt": 0.0005,
+        "Nt": 1000,
+        "t_final": 0.5,
+        "explicit_or_implicit": "explicit",
+        "order": 4,
+        "extra_parameters": {
+          "notes": "dt chosen to satisfy CFL condition for diffusion"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_rk4_64x64",
+        "verdict": "accept_with_modification",
+        "total_score": 89.5,
+        "stability_score": 70,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [
+          "Explicit time stepping for diffusion-like dynamics is stability-restrictive."
+        ],
+        "recommended_changes": [
+          "Use implicit, Crank-Nicolson, ADI, IMEX, or reduce dt substantially."
+        ],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {
+          "diffusion_ratio_dt_k_d_over_dx2": 0.2048
+        }
+      },
+      "_llm_score": 89,
+      "_llm_score_rationale": "Explicit RK4 is accurate but requires a very small time step for stability in diffusion problems, making it computationally expensive. Pre-execution evaluation flags stability and recommends implicit methods."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_vorticity_2d_diffusion_mode_2026-07-11_00-04-20/code/plan_plan_fd_rk4_64x64/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_vorticity_2d_diffusion_mode_2026-07-11_00-04-20/code/plan_plan_fd_rk4_64x64/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_vorticity_2d_diffusion_mode_2026-07-11_00-04-20/code/plan_plan_fd_rk4_64x64/saved_solver_Dense_R1_run.py"
+    }
+  }
+]

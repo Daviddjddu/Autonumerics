@@ -1,0 +1,45 @@
+{
+  "plan_id": "plan_07_fv_central_flux_rk2",
+  "description": "Second-order finite volume with central flux spatial discretization combined with explicit second-order Runge-Kutta time stepping for moderate accuracy and simplicity.",
+  "literature_reference": null,
+  "spatial_discretization": {
+    "scheme": "finite_volume",
+    "Nx": 120,
+    "Ny": null,
+    "Nz": null,
+    "order": 2,
+    "extra_parameters": {
+      "flux": "central"
+    }
+  },
+  "time_stepping": {
+    "method": "runge_kutta_2",
+    "dt": 0.004,
+    "Nt": 500,
+    "t_final": 2.0,
+    "explicit_or_implicit": "explicit",
+    "order": 2,
+    "extra_parameters": {
+      "CFL": 0.5,
+      "output_dt": 0.004
+    }
+  },
+  "_plan_evaluation": {
+    "plan_id": "plan_07_fv_central_flux_rk2",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "The spatial discretization is compatible with transport/shock-capturing needs.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {
+      "transport_cfl_dt_a_over_dx": 0.48000000000000004
+    }
+  },
+  "_llm_score": 95,
+  "_llm_score_rationale": "Second-order FV with central flux and RK2 is simple and accurate for smooth solutions, but central flux can be less robust for pure advection compared to upwind. Fully accepted by pre-execution evaluation."
+}

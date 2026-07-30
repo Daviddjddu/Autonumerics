@@ -1,0 +1,274 @@
+[
+  {
+    "plan_id": "plan_01_fd_upwind_explicit",
+    "description": "First-order upwind finite difference with explicit Euler time stepping for 1D linear advection with periodic BCs.",
+    "literature_reference": "LeVeque (2002), finite-volume and upwind ideas for transport.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 100,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "stencil": "upwind"
+      }
+    },
+    "time_stepping": {
+      "method": "explicit_euler",
+      "dt": 0.005,
+      "Nt": 400,
+      "t_final": 2.0,
+      "explicit_or_implicit": "explicit",
+      "order": 1,
+      "extra_parameters": {
+        "CFL": 0.5,
+        "output_dt": 0.005
+      }
+    }
+  },
+  {
+    "plan_id": "plan_02_fv_godunov_tvd_rk3",
+    "description": "Second-order finite volume Godunov scheme with TVD Runge-Kutta 3rd order explicit time stepping for sharp resolution and stability.",
+    "literature_reference": "LeVeque (2002), Godunov/TVD finite-volume schemes.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 150,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "reconstruction": "MUSCL",
+        "limiter": "minmod"
+      }
+    },
+    "time_stepping": {
+      "method": "ssp_runge_kutta_3",
+      "dt": 0.003,
+      "Nt": 667,
+      "t_final": 2.0,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL": 0.6,
+        "output_dt": 0.003
+      }
+    }
+  },
+  {
+    "plan_id": "plan_03_spectral_fourier_rk4",
+    "description": "Fourier spectral method in space with classical explicit 4th order Runge-Kutta time stepping, exploiting periodicity and smooth initial data.",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "spectral",
+      "Nx": 128,
+      "Ny": null,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "basis": "Fourier",
+        "dealiasing": "2/3 rule"
+      }
+    },
+    "time_stepping": {
+      "method": "runge_kutta_4",
+      "dt": 0.002,
+      "Nt": 1000,
+      "t_final": 2.0,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {
+        "CFL": 0.4,
+        "output_dt": 0.002
+      }
+    }
+  },
+  {
+    "plan_id": "plan_04_fv_upwind_implicit_euler",
+    "description": "First-order finite volume upwind spatial discretization with implicit Euler time stepping for unconditional stability at larger time steps.",
+    "literature_reference": "LeVeque (2002), finite-volume and upwind ideas for transport.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 100,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "flux": "upwind"
+      }
+    },
+    "time_stepping": {
+      "method": "implicit_euler",
+      "dt": 0.02,
+      "Nt": 100,
+      "t_final": 2.0,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {
+        "output_dt": 0.02,
+        "solver": "direct_linear"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_05_fem_linear_lagrange_crank_nicolson",
+    "description": "Linear Lagrange finite element method with Crank-Nicolson implicit time stepping for second-order accuracy in space and time on periodic domain.",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 80,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "element_type": "linear_lagrange",
+        "periodic_bc": true
+      }
+    },
+    "time_stepping": {
+      "method": "crank_nicolson",
+      "dt": 0.01,
+      "Nt": 200,
+      "t_final": 2.0,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "output_dt": 0.01,
+        "solver": "iterative"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_06_fd_weno5_ssprk3",
+    "description": "Fifth-order finite difference WENO scheme for spatial discretization with third-order SSP Runge-Kutta explicit time stepping for high-resolution non-oscillatory solution.",
+    "literature_reference": "LeVeque (2002), Godunov/TVD finite-volume schemes.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 200,
+      "Ny": null,
+      "Nz": null,
+      "order": 5,
+      "extra_parameters": {
+        "reconstruction": "WENO5"
+      }
+    },
+    "time_stepping": {
+      "method": "ssp_runge_kutta_3",
+      "dt": 0.0015,
+      "Nt": 1333,
+      "t_final": 2.0,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL": 0.5,
+        "output_dt": 0.0015
+      }
+    }
+  },
+  {
+    "plan_id": "plan_07_fv_central_flux_rk2",
+    "description": "Second-order finite volume with central flux spatial discretization combined with explicit second-order Runge-Kutta time stepping for moderate accuracy and simplicity.",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 120,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "flux": "central"
+      }
+    },
+    "time_stepping": {
+      "method": "runge_kutta_2",
+      "dt": 0.004,
+      "Nt": 500,
+      "t_final": 2.0,
+      "explicit_or_implicit": "explicit",
+      "order": 2,
+      "extra_parameters": {
+        "CFL": 0.5,
+        "output_dt": 0.004
+      }
+    }
+  },
+  {
+    "plan_id": "plan_08_spectral_chebyshev_rk4",
+    "description": "Chebyshev spectral method in space with explicit fourth-order Runge-Kutta time stepping, using periodic extension and high accuracy for smooth initial data.",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "spectral",
+      "Nx": 64,
+      "Ny": null,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "basis": "Chebyshev",
+        "periodic_extension": true
+      }
+    },
+    "time_stepping": {
+      "method": "runge_kutta_4",
+      "dt": 0.001,
+      "Nt": 2000,
+      "t_final": 2.0,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {
+        "output_dt": 0.001
+      }
+    }
+  },
+  {
+    "plan_id": "plan_09_fv_upwind_imex_rk",
+    "description": "Finite volume upwind spatial discretization with IMEX Runge-Kutta time stepping treating advection explicitly and possible stiff terms implicitly (though stiffness is low here).",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 100,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "flux": "upwind"
+      }
+    },
+    "time_stepping": {
+      "method": "imex_runge_kutta",
+      "dt": 0.01,
+      "Nt": 200,
+      "t_final": 2.0,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 2,
+      "extra_parameters": {
+        "output_dt": 0.01
+      }
+    }
+  },
+  {
+    "plan_id": "plan_10_fv_high_order_weno_ssprk3",
+    "description": "High-order finite volume WENO spatial discretization with third-order SSP Runge-Kutta explicit time stepping for very accurate and stable advection solution.",
+    "literature_reference": "LeVeque (2002), Godunov/TVD finite-volume schemes.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 250,
+      "Ny": null,
+      "Nz": null,
+      "order": 5,
+      "extra_parameters": {
+        "reconstruction": "WENO5"
+      }
+    },
+    "time_stepping": {
+      "method": "ssp_runge_kutta_3",
+      "dt": 0.001,
+      "Nt": 2000,
+      "t_final": 2.0,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL": 0.5,
+        "output_dt": 0.001
+      }
+    }
+  }
+]

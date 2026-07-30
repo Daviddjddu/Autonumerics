@@ -1,0 +1,42 @@
+{
+  "plan_id": "plan_fem_linear_triangles_100x100",
+  "description": "Linear Lagrange finite element method on a 100x100 structured triangular mesh with homogeneous Dirichlet boundary conditions.",
+  "literature_reference": "Brenner & Scott (2008), conforming Galerkin finite elements.",
+  "spatial_discretization": {
+    "scheme": "finite_element_galerkin",
+    "Nx": 100,
+    "Ny": 100,
+    "Nz": null,
+    "order": 1,
+    "extra_parameters": {
+      "element_type": "triangular",
+      "mesh_type": "structured",
+      "boundary_conditions": "homogeneous Dirichlet"
+    }
+  },
+  "time_stepping": {
+    "method": null,
+    "dt": null,
+    "Nt": null,
+    "t_final": null,
+    "explicit_or_implicit": null,
+    "order": null,
+    "extra_parameters": {}
+  },
+  "_plan_evaluation": {
+    "plan_id": "plan_fem_linear_triangles_100x100",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  "_llm_score": 100,
+  "_llm_score_rationale": "Accepted by pre-execution evaluation with perfect scores; linear FEM on a fine mesh is robust, accurate, and efficient for the 2D Helmholtz equation with Dirichlet BCs."
+}

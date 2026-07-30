@@ -1,0 +1,52 @@
+[
+  {
+    "plan_id": "plan_01_fd_2nd_order_leapfrog",
+    "score": 100,
+    "rationale": "Accepted by pre-execution evaluation with full marks; standard, stable, and efficient for the 1D wave equation with Dirichlet BCs."
+  },
+  {
+    "plan_id": "plan_02_fd_4th_order_runge_kutta",
+    "score": 100,
+    "rationale": "Accepted with full marks; higher-order accuracy in both space and time, suitable for smooth wave problems, and stability is ensured by conservative dt."
+  },
+  {
+    "plan_id": "plan_03_fem_linear_elements_central_difference_time",
+    "score": 100,
+    "rationale": "Accepted with full marks; FEM with central difference is robust and standard for wave equations, and mass lumping is appropriate for explicit time stepping."
+  },
+  {
+    "plan_id": "plan_04_fem_quadratic_elements_implicit_midpoint",
+    "score": 100,
+    "rationale": "Accepted with full marks; implicit midpoint is unconditionally stable, quadratic FEM gives higher spatial accuracy, and large dt increases efficiency."
+  },
+  {
+    "plan_id": "plan_05_spectral_chebyshev_collocation_runge_kutta",
+    "score": 100,
+    "rationale": "Accepted with full marks; spectral accuracy is ideal for smooth solutions, and small dt ensures stability for explicit RK4."
+  },
+  {
+    "plan_id": "plan_06_finite_volume_upwind_leapfrog",
+    "score": 100,
+    "rationale": "Accepted with full marks; upwind FV is robust for hyperbolic PDEs, and leapfrog is stable under CFL, making this plan suitable and efficient."
+  },
+  {
+    "plan_id": "plan_07_finite_difference_2nd_order_crank_nicolson",
+    "score": 100,
+    "rationale": "Accepted with full marks; Crank-Nicolson is stable and accurate for wave equations, allowing larger time steps for efficiency."
+  },
+  {
+    "plan_id": "plan_08_fem_linear_elements_runge_kutta_3rd_order",
+    "score": 100,
+    "rationale": "Accepted with full marks; FEM with explicit RK3 is stable and accurate for this problem, and the time step is chosen for stability."
+  },
+  {
+    "plan_id": "plan_09_spectral_fourier_collocation_leapfrog",
+    "score": 100,
+    "rationale": "Accepted with full marks; spectral Fourier with leapfrog is highly accurate for smooth, periodic/Dirichlet problems, and dt is chosen for stability."
+  },
+  {
+    "plan_id": "plan_10_finite_volume_second_order_runge_kutta",
+    "score": 100,
+    "rationale": "Accepted with full marks; FV with RK2 is robust for hyperbolic equations, and the plan is stable and efficient for the given setup."
+  }
+]

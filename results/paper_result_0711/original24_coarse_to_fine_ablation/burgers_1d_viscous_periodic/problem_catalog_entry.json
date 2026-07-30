@@ -1,0 +1,14 @@
+{
+  "id": "burgers_1d_viscous_periodic",
+  "family": "burgers",
+  "dimension": 1,
+  "order": 2,
+  "time_dependent": true,
+  "linear": false,
+  "stiff": false,
+  "t_span": [
+    0.0,
+    0.2
+  ],
+  "description": "Solve the 1D viscous Burgers equation u_t + u*u_x = nu*u_xx on x in [0,1], t in [0,0.2].\nTake nu = 0.01. Periodic boundary conditions.\nInitial condition u(x,0)=sin(2*pi*x).\nNo analytic solution provided."
+}

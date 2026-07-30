@@ -1,0 +1,15 @@
+{
+  "id": "conservation_law_1d_nonconvex_flux",
+  "family": "scalar_conservation_law",
+  "dimension": 1,
+  "order": 1,
+  "time_dependent": true,
+  "linear": false,
+  "stiff": false,
+  "description": "Solve the 1D scalar conservation law u_t + f(u)_x = 0 on x in [-1,1], t in [0,0.4].\nTake the nonconvex flux f(u) = u^2*(1-u)^2 and use outflow boundary conditions.\nInitial condition: u(x,0) = 0.8 for x < 0 and u(x,0) = 0.2 for x >= 0.\nReference solution: Riemann solution for a nonconvex flux.",
+  "targets": [
+    "nonconvex flux",
+    "plan selection",
+    "Riemann structure"
+  ]
+}

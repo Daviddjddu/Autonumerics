@@ -1,0 +1,80 @@
+[
+  {
+    "plan_id": "plan_1_fv_rusanov_rk3",
+    "stability_score": 75.0,
+    "stability_label": "moderate_risk",
+    "strengths": [
+      "No major structural incompatibility was detected by the pre-execution evaluator."
+    ],
+    "issues": [
+      "Transport-like PDE lacks a clearly upwind/conservative/shock-capturing discretization."
+    ]
+  },
+  {
+    "plan_id": "plan_2_fv_hllc_rk4",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "No major structural incompatibility was detected by the pre-execution evaluator."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "plan_3_fd_weno5_rk3",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "No major structural incompatibility was detected by the pre-execution evaluator."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "plan_4_spectral_dealiasing_rk4",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "Periodic boundary conditions are compatible with spectral discretization."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "plan_5_dg_p3_rk3",
+    "stability_score": 75.0,
+    "stability_label": "moderate_risk",
+    "strengths": [
+      "No major structural incompatibility was detected by the pre-execution evaluator."
+    ],
+    "issues": [
+      "Transport-like PDE lacks a clearly upwind/conservative/shock-capturing discretization."
+    ]
+  },
+  {
+    "plan_id": "plan_6_fv_hll_rk2",
+    "stability_score": 75.0,
+    "stability_label": "moderate_risk",
+    "strengths": [
+      "No major structural incompatibility was detected by the pre-execution evaluator."
+    ],
+    "issues": [
+      "Transport-like PDE lacks a clearly upwind/conservative/shock-capturing discretization."
+    ]
+  },
+  {
+    "plan_id": "plan_7_fd_central_diff_crank_nicolson",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "No major structural incompatibility was detected by the pre-execution evaluator."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "plan_9_dg_p2_implicit_euler",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "No major structural incompatibility was detected by the pre-execution evaluator."
+    ],
+    "issues": []
+  }
+]

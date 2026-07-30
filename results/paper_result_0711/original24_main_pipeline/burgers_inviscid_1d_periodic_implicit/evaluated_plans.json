@@ -1,0 +1,323 @@
+[
+  {
+    "plan_id": "plan_01_fv_upwind_explicit",
+    "metrics": {
+      "runtime_s": 17.787214040756226,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 0.008155448466490684,
+      "relative_residual": 0.004610569300907289,
+      "num_attempts": 2,
+      "restarts_used": 0,
+      "restart_round": 1
+    },
+    "plan": {
+      "plan_id": "plan_01_fv_upwind_explicit",
+      "description": "Explicit first-order upwind finite volume scheme with SSPRK time stepping for 1D inviscid Burgers with periodic BCs",
+      "literature_reference": "LeVeque (2002), finite-volume and upwind ideas for transport.",
+      "spatial_discretization": {
+        "scheme": "finite_volume",
+        "Nx": 200,
+        "Ny": null,
+        "Nz": null,
+        "order": 1,
+        "extra_parameters": {
+          "flux_type": "upwind",
+          "reconstruction": "piecewise_constant"
+        }
+      },
+      "time_stepping": {
+        "method": "SSP-RK3",
+        "dt": 0.001,
+        "Nt": 300,
+        "t_final": 0.3,
+        "explicit_or_implicit": "explicit",
+        "order": 3,
+        "extra_parameters": {
+          "CFL": 0.5,
+          "output_dt": 0.01
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_01_fv_upwind_explicit",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "The spatial discretization is compatible with transport/shock-capturing needs.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {
+          "transport_cfl_dt_a_over_dx": 0.03183098861837907
+        }
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Accepted by pre-execution evaluation with perfect scores; upwind finite volume with SSPRK is robust, stable, and efficient for inviscid Burgers with shocks."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_burgers_inviscid_1d_periodic_implicit_2026-07-08_22-00-41/code/plan_plan_01_fv_upwind_explicit/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_burgers_inviscid_1d_periodic_implicit_2026-07-08_22-00-41/code/plan_plan_01_fv_upwind_explicit/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_burgers_inviscid_1d_periodic_implicit_2026-07-08_22-00-41/code/plan_plan_01_fv_upwind_explicit/saved_solver_Dense_R1_run.py"
+    }
+  },
+  {
+    "plan_id": "plan_02_fv_godunov_tvd_explicit",
+    "metrics": {
+      "runtime_s": 65.35767984390259,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 2.748265628351665e+16,
+      "relative_residual": 1.0,
+      "num_attempts": 4,
+      "restarts_used": 0,
+      "restart_round": 1
+    },
+    "plan": {
+      "plan_id": "plan_02_fv_godunov_tvd_explicit",
+      "description": "Explicit second-order finite volume Godunov scheme with TVD limiter and SSPRK time stepping for shock capturing",
+      "literature_reference": "LeVeque (2002), Godunov/TVD finite-volume schemes.",
+      "spatial_discretization": {
+        "scheme": "finite_volume",
+        "Nx": 300,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "flux_type": "godunov",
+          "limiter": "minmod",
+          "reconstruction": "linear"
+        }
+      },
+      "time_stepping": {
+        "method": "SSP-RK3",
+        "dt": 0.0005,
+        "Nt": 600,
+        "t_final": 0.3,
+        "explicit_or_implicit": "explicit",
+        "order": 3,
+        "extra_parameters": {
+          "CFL": 0.4,
+          "output_dt": 0.01
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_02_fv_godunov_tvd_explicit",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "The spatial discretization is compatible with transport/shock-capturing needs.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {
+          "transport_cfl_dt_a_over_dx": 0.023873241463784303
+        }
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Accepted with perfect scores; Godunov/TVD with limiter and SSPRK is highly suitable for shock capturing and stability in transport-dominated problems."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_burgers_inviscid_1d_periodic_implicit_2026-07-08_22-00-41/code/plan_plan_02_fv_godunov_tvd_explicit/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_burgers_inviscid_1d_periodic_implicit_2026-07-08_22-00-41/code/plan_plan_02_fv_godunov_tvd_explicit/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_burgers_inviscid_1d_periodic_implicit_2026-07-08_22-00-41/code/plan_plan_02_fv_godunov_tvd_explicit/saved_solver_Dense_R1_run.py"
+    }
+  },
+  {
+    "plan_id": "plan_03_fv_lax_friedrichs_explicit",
+    "metrics": {
+      "runtime_s": 12.124333143234253,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 0.011117319260640584,
+      "relative_residual": 0.006312299711763129,
+      "num_attempts": 2,
+      "restarts_used": 0,
+      "restart_round": 1
+    },
+    "plan": {
+      "plan_id": "plan_03_fv_lax_friedrichs_explicit",
+      "description": "Explicit first-order finite volume Lax-Friedrichs scheme as a robust baseline",
+      "literature_reference": null,
+      "spatial_discretization": {
+        "scheme": "finite_volume",
+        "Nx": 150,
+        "Ny": null,
+        "Nz": null,
+        "order": 1,
+        "extra_parameters": {
+          "flux_type": "lax_friedrichs",
+          "reconstruction": "piecewise_constant"
+        }
+      },
+      "time_stepping": {
+        "method": "forward_euler",
+        "dt": 0.0015,
+        "Nt": 200,
+        "t_final": 0.3,
+        "explicit_or_implicit": "explicit",
+        "order": 1,
+        "extra_parameters": {
+          "CFL": 0.5,
+          "output_dt": 0.01
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_03_fv_lax_friedrichs_explicit",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "The spatial discretization is compatible with transport/shock-capturing needs.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {
+          "transport_cfl_dt_a_over_dx": 0.03580986219567645
+        }
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Accepted with perfect scores; Lax-Friedrichs is robust and stable, though more diffusive, making it a safe baseline for inviscid Burgers."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_burgers_inviscid_1d_periodic_implicit_2026-07-08_22-00-41/code/plan_plan_03_fv_lax_friedrichs_explicit/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_burgers_inviscid_1d_periodic_implicit_2026-07-08_22-00-41/code/plan_plan_03_fv_lax_friedrichs_explicit/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_burgers_inviscid_1d_periodic_implicit_2026-07-08_22-00-41/code/plan_plan_03_fv_lax_friedrichs_explicit/saved_solver_Dense_R1_run.py"
+    }
+  },
+  {
+    "plan_id": "plan_04_fem_cg_implicit_midpoint",
+    "metrics": {
+      "runtime_s": 14.030526876449585,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 0.000729855573271888,
+      "relative_residual": 0.00041178681555608494,
+      "num_attempts": 2,
+      "restarts_used": 0,
+      "restart_round": 1
+    },
+    "plan": {
+      "plan_id": "plan_04_fem_cg_implicit_midpoint",
+      "description": "Continuous Galerkin FEM with implicit midpoint time stepping for stable nonlinear convection with periodic BCs",
+      "literature_reference": null,
+      "spatial_discretization": {
+        "scheme": "fem",
+        "Nx": 100,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "element_type": "Lagrange",
+          "quadrature_order": 3,
+          "periodic_mesh": true
+        }
+      },
+      "time_stepping": {
+        "method": "implicit_midpoint",
+        "dt": 0.01,
+        "Nt": 30,
+        "t_final": 0.3,
+        "explicit_or_implicit": "implicit",
+        "order": 2,
+        "extra_parameters": {
+          "nonlinear_solver": "Newton",
+          "tolerance": 1e-08,
+          "output_dt": 0.01
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_04_fem_cg_implicit_midpoint",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Accepted with perfect scores; implicit midpoint with CG FEM is stable and suitable for nonlinear convection, though less common for shocks."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_burgers_inviscid_1d_periodic_implicit_2026-07-08_22-00-41/code/plan_plan_04_fem_cg_implicit_midpoint/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_burgers_inviscid_1d_periodic_implicit_2026-07-08_22-00-41/code/plan_plan_04_fem_cg_implicit_midpoint/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_burgers_inviscid_1d_periodic_implicit_2026-07-08_22-00-41/code/plan_plan_04_fem_cg_implicit_midpoint/saved_solver_Dense_R1_run.py"
+    }
+  },
+  {
+    "plan_id": "plan_06_spectral_fourier_imex",
+    "metrics": {
+      "runtime_s": 21.277689933776855,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 1.0541603955083635e-10,
+      "relative_residual": 5.947463145369168e-11,
+      "num_attempts": 2,
+      "restarts_used": 0,
+      "restart_round": 1
+    },
+    "plan": {
+      "plan_id": "plan_06_spectral_fourier_imex",
+      "description": "Fourier spectral spatial discretization with IMEX RK time stepping treating nonlinear convection explicitly",
+      "literature_reference": null,
+      "spatial_discretization": {
+        "scheme": "spectral",
+        "Nx": 256,
+        "Ny": null,
+        "Nz": null,
+        "order": null,
+        "extra_parameters": {
+          "basis": "Fourier",
+          "periodic": true,
+          "dealiasing": "2/3-rule"
+        }
+      },
+      "time_stepping": {
+        "method": "IMEX_RK",
+        "dt": 0.001,
+        "Nt": 300,
+        "t_final": 0.3,
+        "explicit_or_implicit": "semi-implicit",
+        "order": 3,
+        "extra_parameters": {
+          "explicit_part": "nonlinear convection",
+          "implicit_part": "none (for inviscid)",
+          "output_dt": 0.01
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_06_spectral_fourier_imex",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "Periodic boundary conditions are compatible with spectral discretization.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Accepted with perfect scores; IMEX with Fourier spectral is stable and efficient for periodic, smooth transport, though explicit treatment of nonlinearity may limit shock resolution."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_burgers_inviscid_1d_periodic_implicit_2026-07-08_22-00-41/code/plan_plan_06_spectral_fourier_imex/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_burgers_inviscid_1d_periodic_implicit_2026-07-08_22-00-41/code/plan_plan_06_spectral_fourier_imex/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_burgers_inviscid_1d_periodic_implicit_2026-07-08_22-00-41/code/plan_plan_06_spectral_fourier_imex/saved_solver_Dense_R1_run.py"
+    }
+  }
+]

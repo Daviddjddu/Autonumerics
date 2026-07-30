@@ -1,0 +1,11 @@
+{
+  "best_plan_id": "plan_spectral_chebyshev_crank_nicolson",
+  "reasoning": "All plans use appropriate implicit time-stepping and correctly handle homogeneous Neumann boundary conditions for the 1D heat equation. No plan violates stability or accuracy principles. Among all, 'plan_spectral_chebyshev_crank_nicolson' achieves the smallest L2 error (1.6e-8), which is orders of magnitude lower than the next best (finite difference/volume, ~1.6e-5), and is also very efficient (runtime 0.0105s). The spectral-Chebyshev method is especially well-suited for smooth solutions like cos(pi x), and the Crank-Nicolson scheme is unconditionally stable and second-order accurate. Other plans are either less accurate (by several orders of magnitude) or, in the case of FEM, much less accurate (L2 error ~0.55). Thus, the spectral-Chebyshev Crank-Nicolson plan is the clear best choice, with the finite volume and finite difference Crank-Nicolson plans tied for second due to identical error and similar runtimes.",
+  "ranking": [
+    {"plan_id": "plan_spectral_chebyshev_crank_nicolson", "rank": 1},
+    {"plan_id": "plan_finite_volume_crank_nicolson_highres", "rank": 2},
+    {"plan_id": "plan_fd_crank_nicolson_mediumres", "rank": 2},
+    {"plan_id": "plan_fd_implicit_midpoint_highres", "rank": 4},
+    {"plan_id": "plan_fem_linear_crank_nicolson", "rank": 5}
+  ]
+}

@@ -1,0 +1,411 @@
+[
+  {
+    "plan_id": "plan_01_fd_2nd_order_leapfrog",
+    "plan": {
+      "plan_id": "plan_01_fd_2nd_order_leapfrog",
+      "description": "Second-order centered finite difference in space with leapfrog explicit time stepping for the 1D wave equation with Dirichlet BCs.",
+      "literature_reference": "Strikwerda (2004), centered second-order wave time discretizations.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 100,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "boundary_condition_type": "Dirichlet",
+          "grid_spacing": 0.01
+        }
+      },
+      "time_stepping": {
+        "method": "leapfrog",
+        "dt": 0.005,
+        "Nt": 1000,
+        "t_final": 5.0,
+        "explicit_or_implicit": "explicit",
+        "order": 2,
+        "extra_parameters": {
+          "cfl_condition": "dt <= dx / c",
+          "stability_note": "dt chosen to satisfy CFL condition dt <= dx / c with c=1"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_01_fd_2nd_order_leapfrog",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "This plan uses a classic, stable, and efficient explicit scheme for the 1D wave equation, with second-order accuracy in both space and time and CFL-respecting parameters. Pre-execution evaluation found no issues."
+    },
+    "metrics": {
+      "runtime_s": 8.442389965057373,
+      "l2_error": 1.238010348229491e-07,
+      "max_error": 1.2378545655167272e-07,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "analytic_error_note": null,
+      "explicit_l2_required": true,
+      "quality_metric_valid": true,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/original24_wave_euler_stability_rerun_2026-07-11/ablation_2026-07-11_20-40-06/baseline/run_wave_1d_dirichlet_sine_2026-07-11_20-41-43/code/plan_plan_01_fd_2nd_order_leapfrog/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 8.654099941253662
+  },
+  {
+    "plan_id": "plan_02_fd_4th_order_runge_kutta",
+    "plan": {
+      "plan_id": "plan_02_fd_4th_order_runge_kutta",
+      "description": "Fourth-order finite difference spatial discretization combined with classical explicit RK4 time stepping for improved accuracy.",
+      "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 200,
+        "Ny": null,
+        "Nz": null,
+        "order": 4,
+        "extra_parameters": {
+          "boundary_condition_type": "Dirichlet",
+          "grid_spacing": 0.005
+        }
+      },
+      "time_stepping": {
+        "method": "runge_kutta_4",
+        "dt": 0.0025,
+        "Nt": 2000,
+        "t_final": 5.0,
+        "explicit_or_implicit": "explicit",
+        "order": 4,
+        "extra_parameters": {
+          "cfl_condition": "dt <= dx / c",
+          "stability_note": "dt chosen conservatively for stability with RK4"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_02_fd_4th_order_runge_kutta",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Fourth-order spatial and temporal accuracy with explicit RK4 and fine grid; very high accuracy for smooth solutions, and pre-execution evaluation found no issues."
+    },
+    "metrics": {
+      "runtime_s": 8.434844970703125,
+      "l2_error": 1.1056443618537669e-11,
+      "max_error": 5.272256589639035e-11,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "analytic_error_note": null,
+      "explicit_l2_required": true,
+      "quality_metric_valid": true,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/original24_wave_euler_stability_rerun_2026-07-11/ablation_2026-07-11_20-40-06/baseline/run_wave_1d_dirichlet_sine_2026-07-11_20-41-43/code/plan_plan_02_fd_4th_order_runge_kutta/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 8.60648798942566
+  },
+  {
+    "plan_id": "plan_03_fem_linear_elements_crank_nicolson",
+    "plan": {
+      "plan_id": "plan_03_fem_linear_elements_crank_nicolson",
+      "description": "Linear finite element spatial discretization with Crank-Nicolson implicit time stepping for unconditional stability and moderate accuracy.",
+      "literature_reference": "Brenner & Scott (2008) for FEM; Strikwerda (2004) for Crank-Nicolson.",
+      "spatial_discretization": {
+        "scheme": "fem",
+        "Nx": 50,
+        "Ny": null,
+        "Nz": null,
+        "order": 1,
+        "extra_parameters": {
+          "boundary_condition_type": "Dirichlet",
+          "element_type": "linear"
+        }
+      },
+      "time_stepping": {
+        "method": "crank_nicolson",
+        "dt": 0.05,
+        "Nt": 100,
+        "t_final": 5.0,
+        "explicit_or_implicit": "implicit",
+        "order": 2,
+        "extra_parameters": {
+          "stability_note": "Unconditionally stable implicit method"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_03_fem_linear_elements_crank_nicolson",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Linear FEM with Crank-Nicolson is robust, unconditionally stable, and well-suited for the wave equation with Dirichlet BCs; pre-execution evaluation found no issues."
+    },
+    "metrics": {
+      "runtime_s": 13.232799053192139,
+      "l2_error": 1.536713523404295,
+      "max_error": 1.535923984894037,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "analytic_error_note": null,
+      "explicit_l2_required": true,
+      "quality_metric_valid": true,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/original24_wave_euler_stability_rerun_2026-07-11/ablation_2026-07-11_20-40-06/baseline/run_wave_1d_dirichlet_sine_2026-07-11_20-41-43/code/plan_plan_03_fem_linear_elements_crank_nicolson/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 13.409502029418945
+  },
+  {
+    "plan_id": "plan_04_spectral_chebyshev_collocation_leapfrog",
+    "plan": {
+      "plan_id": "plan_04_spectral_chebyshev_collocation_leapfrog",
+      "description": "Spectral method using Chebyshev collocation in space with leapfrog explicit time stepping for high accuracy on smooth solution.",
+      "literature_reference": "Trefethen (2000) for spectral methods.",
+      "spatial_discretization": {
+        "scheme": "spectral",
+        "Nx": 64,
+        "Ny": null,
+        "Nz": null,
+        "order": null,
+        "extra_parameters": {
+          "basis": "Chebyshev",
+          "boundary_condition_type": "Dirichlet"
+        }
+      },
+      "time_stepping": {
+        "method": "leapfrog",
+        "dt": 0.001,
+        "Nt": 5000,
+        "t_final": 5.0,
+        "explicit_or_implicit": "explicit",
+        "order": 2,
+        "extra_parameters": {
+          "cfl_condition": "dt <= dx_min / c",
+          "stability_note": "Small dt due to spectral spatial discretization"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_04_spectral_chebyshev_collocation_leapfrog",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Spectral Chebyshev collocation offers very high accuracy for smooth solutions, and leapfrog time stepping is stable with small dt; pre-execution evaluation found no issues."
+    },
+    "metrics": {
+      "runtime_s": 11.30609393119812,
+      "l2_error": 1.012593888226889e-08,
+      "max_error": 1.0118188509267156e-08,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "analytic_error_note": null,
+      "explicit_l2_required": true,
+      "quality_metric_valid": true,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/original24_wave_euler_stability_rerun_2026-07-11/ablation_2026-07-11_20-40-06/baseline/run_wave_1d_dirichlet_sine_2026-07-11_20-41-43/code/plan_plan_04_spectral_chebyshev_collocation_leapfrog/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 11.482343912124634
+  },
+  {
+    "plan_id": "plan_05_fv_second_order_tvd_runge_kutta",
+    "plan": {
+      "plan_id": "plan_05_fv_second_order_tvd_runge_kutta",
+      "description": "Second-order finite volume method with TVD Runge-Kutta explicit time stepping for robust wave propagation with Dirichlet BCs.",
+      "literature_reference": "LeVeque (2002) for finite volume methods.",
+      "spatial_discretization": {
+        "scheme": "finite_volume",
+        "Nx": 100,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "reconstruction": "MUSCL",
+          "boundary_condition_type": "Dirichlet"
+        }
+      },
+      "time_stepping": {
+        "method": "tvd_runge_kutta_2",
+        "dt": 0.005,
+        "Nt": 1000,
+        "t_final": 5.0,
+        "explicit_or_implicit": "explicit",
+        "order": 2,
+        "extra_parameters": {
+          "cfl_condition": "dt <= dx / c",
+          "stability_note": "TVD RK2 for stability and monotonicity"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_05_fv_second_order_tvd_runge_kutta",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Second-order TVD finite volume with RK2 is robust for wave propagation and handles Dirichlet BCs well; pre-execution evaluation found no issues."
+    },
+    "metrics": {
+      "runtime_s": 17.238485097885132,
+      "l2_error": 5.521731425798416e+29,
+      "max_error": 6.541358452493928e+29,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "analytic_error_note": null,
+      "explicit_l2_required": true,
+      "quality_metric_valid": true,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/original24_wave_euler_stability_rerun_2026-07-11/ablation_2026-07-11_20-40-06/baseline/run_wave_1d_dirichlet_sine_2026-07-11_20-41-43/code/plan_plan_05_fv_second_order_tvd_runge_kutta/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 2,
+    "total_dense_attempts": 1,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 17.412152767181396
+  }
+]

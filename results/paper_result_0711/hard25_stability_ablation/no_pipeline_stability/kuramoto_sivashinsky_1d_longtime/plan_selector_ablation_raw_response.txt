@@ -1,0 +1,8 @@
+{
+  "best_plan_id": "plan_03_pseudospectral_Crank_Nicolson_AB2",
+  "reasoning": "Among the evaluated plans, only plan_03 and plan_05 completed execution and reported residual errors. Plan_03 achieves a much lower residual_l2 (0.00494) and relative_residual (0.00298) compared to plan_05 (residual_l2 0.05267, relative_residual 0.0317), indicating significantly higher accuracy. Additionally, plan_03 is over four times faster (14.2s vs 60.6s). No analytic solution is available, so residual errors are the primary metric. Therefore, plan_03 is the best choice, being both more accurate and more efficient.",
+  "ranking": [
+    {"plan_id": "plan_03_pseudospectral_Crank_Nicolson_AB2", "rank": 1},
+    {"plan_id": "plan_05_spectral_deferred_correction", "rank": 2}
+  ]
+}

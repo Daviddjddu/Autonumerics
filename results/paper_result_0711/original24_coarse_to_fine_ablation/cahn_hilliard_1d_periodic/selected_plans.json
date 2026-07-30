@@ -1,0 +1,224 @@
+[
+  {
+    "plan_id": "FD_CN_100_implicit",
+    "description": "Finite difference spatial discretization with 100 points and implicit Crank-Nicolson time stepping for stability on the stiff 4th-order Cahn-Hilliard equation with periodic BCs.",
+    "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 100,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "derivative_approximation": "central",
+        "periodic_bc": true
+      }
+    },
+    "time_stepping": {
+      "method": "Crank-Nicolson",
+      "dt": 0.001,
+      "Nt": 100,
+      "t_final": 0.1,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "linear_solver": "direct or iterative",
+        "stability_notes": "Unconditionally stable for linear terms; suitable for stiff 4th order PDE."
+      }
+    },
+    "_plan_evaluation": {
+      "plan_id": "FD_CN_100_implicit",
+      "verdict": "accept",
+      "total_score": 100.0,
+      "stability_score": 100,
+      "geometry_score": 100,
+      "resolution_score": 100,
+      "cost_score": 100,
+      "red_flags": [],
+      "recommended_changes": [],
+      "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+      "operator_compatibility_score": 100,
+      "stability_proxies": {}
+    },
+    "_llm_score": 100,
+    "_llm_score_rationale": "Implicit Crank-Nicolson is robust for stiff, high-order PDEs like Cahn–Hilliard; the plan is fully compatible with periodic BCs and achieves a strong balance of stability, accuracy, and efficiency."
+  },
+  {
+    "plan_id": "FD_IMEX_RK4_128",
+    "description": "Finite difference with 128 points and IMEX Runge-Kutta 4th order time stepping: implicit treatment of linear stiff terms and explicit for nonlinear terms, periodic BCs.",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 128,
+      "Ny": null,
+      "Nz": null,
+      "order": 4,
+      "extra_parameters": {
+        "derivative_approximation": "central",
+        "periodic_bc": true
+      }
+    },
+    "time_stepping": {
+      "method": "IMEX Runge-Kutta 4",
+      "dt": 0.0005,
+      "Nt": 200,
+      "t_final": 0.1,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 4,
+      "extra_parameters": {
+        "implicit_terms": "linear 4th order derivatives",
+        "explicit_terms": "nonlinear cubic terms",
+        "stability_notes": "IMEX scheme balances stiffness and nonlinear accuracy"
+      }
+    },
+    "_plan_evaluation": {
+      "plan_id": "FD_IMEX_RK4_128",
+      "verdict": "accept",
+      "total_score": 100.0,
+      "stability_score": 100,
+      "geometry_score": 100,
+      "resolution_score": 100,
+      "cost_score": 100,
+      "red_flags": [],
+      "recommended_changes": [],
+      "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+      "operator_compatibility_score": 100,
+      "stability_proxies": {}
+    },
+    "_llm_score": 100,
+    "_llm_score_rationale": "IMEX RK4 with high-order finite differences is highly suitable for stiff nonlinear PDEs, providing both stability and high accuracy; pre-execution evaluation found no issues."
+  },
+  {
+    "plan_id": "FD_Spectral_64_CN",
+    "description": "Fourier spectral spatial discretization with 64 modes and implicit Crank-Nicolson time stepping for periodic 1D Cahn-Hilliard equation.",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "spectral",
+      "Nx": 64,
+      "Ny": null,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "basis": "Fourier",
+        "periodic_bc": true
+      }
+    },
+    "time_stepping": {
+      "method": "Crank-Nicolson",
+      "dt": 0.001,
+      "Nt": 100,
+      "t_final": 0.1,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "stability_notes": "Spectral accuracy in space with stable implicit time stepping"
+      }
+    },
+    "_plan_evaluation": {
+      "plan_id": "FD_Spectral_64_CN",
+      "verdict": "accept",
+      "total_score": 100.0,
+      "stability_score": 100,
+      "geometry_score": 100,
+      "resolution_score": 100,
+      "cost_score": 100,
+      "red_flags": [],
+      "recommended_changes": [],
+      "reasoning_summary": "Periodic boundary conditions are compatible with spectral discretization.",
+      "operator_compatibility_score": 100,
+      "stability_proxies": {}
+    },
+    "_llm_score": 100,
+    "_llm_score_rationale": "Spectral methods with Crank-Nicolson are ideal for periodic, stiff, high-order PDEs, offering spectral accuracy and unconditional stability for the linear part."
+  },
+  {
+    "plan_id": "FD_Spectral_128_IMEX_RK4",
+    "description": "Fourier spectral discretization with 128 modes and IMEX Runge-Kutta 4 time stepping: implicit linear terms, explicit nonlinear terms, periodic BCs.",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "spectral",
+      "Nx": 128,
+      "Ny": null,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "basis": "Fourier",
+        "periodic_bc": true
+      }
+    },
+    "time_stepping": {
+      "method": "IMEX Runge-Kutta 4",
+      "dt": 0.0005,
+      "Nt": 200,
+      "t_final": 0.1,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 4,
+      "extra_parameters": {
+        "implicit_terms": "linear 4th order derivatives",
+        "explicit_terms": "nonlinear cubic terms",
+        "stability_notes": "IMEX scheme balances spectral accuracy and stiffness"
+      }
+    },
+    "_plan_evaluation": {
+      "plan_id": "FD_Spectral_128_IMEX_RK4",
+      "verdict": "accept",
+      "total_score": 100.0,
+      "stability_score": 100,
+      "geometry_score": 100,
+      "resolution_score": 100,
+      "cost_score": 100,
+      "red_flags": [],
+      "recommended_changes": [],
+      "reasoning_summary": "Periodic boundary conditions are compatible with spectral discretization.",
+      "operator_compatibility_score": 100,
+      "stability_proxies": {}
+    },
+    "_llm_score": 100,
+    "_llm_score_rationale": "Fourier spectral with IMEX RK4 is highly suitable for this problem, combining spectral accuracy, stability for stiff terms, and efficient nonlinear treatment."
+  },
+  {
+    "plan_id": "FD_Spectral_256_IMEX_RK3",
+    "description": "High resolution Fourier spectral method with 256 modes and IMEX 3rd order Runge-Kutta time stepping for accurate and stable integration of stiff nonlinear PDE with periodic BCs.",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "spectral",
+      "Nx": 256,
+      "Ny": null,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "basis": "Fourier",
+        "periodic_bc": true
+      }
+    },
+    "time_stepping": {
+      "method": "IMEX Runge-Kutta 3",
+      "dt": 0.00025,
+      "Nt": 400,
+      "t_final": 0.1,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 3,
+      "extra_parameters": {
+        "implicit_terms": "linear 4th order derivatives",
+        "explicit_terms": "nonlinear cubic terms",
+        "stability_notes": "High spatial and temporal accuracy with stable IMEX scheme"
+      }
+    },
+    "_plan_evaluation": {
+      "plan_id": "FD_Spectral_256_IMEX_RK3",
+      "verdict": "accept",
+      "total_score": 100.0,
+      "stability_score": 100,
+      "geometry_score": 100,
+      "resolution_score": 100,
+      "cost_score": 100,
+      "red_flags": [],
+      "recommended_changes": [],
+      "reasoning_summary": "Periodic boundary conditions are compatible with spectral discretization.",
+      "operator_compatibility_score": 100,
+      "stability_proxies": {}
+    },
+    "_llm_score": 100,
+    "_llm_score_rationale": "High-resolution spectral with IMEX RK3 is extremely well-suited for this periodic, stiff, nonlinear PDE, providing excellent stability, accuracy, and efficiency."
+  }
+]

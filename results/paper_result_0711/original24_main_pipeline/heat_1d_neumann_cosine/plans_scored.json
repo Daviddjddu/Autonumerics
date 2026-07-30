@@ -1,0 +1,52 @@
+[
+  {
+    "plan_id": "plan_fd_backward_euler_lowres",
+    "score": 90,
+    "rationale": "Implicit backward Euler is unconditionally stable for the heat equation and robust for Neumann BCs, but the low spatial resolution (Nx=50) and first-order time accuracy limit its accuracy compared to higher-order or higher-resolution alternatives."
+  },
+  {
+    "plan_id": "plan_fd_crank_nicolson_mediumres",
+    "score": 98,
+    "rationale": "Crank-Nicolson is unconditionally stable and second-order accurate in time, and the medium spatial resolution (Nx=100) is appropriate for this problem, making this plan both efficient and highly accurate."
+  },
+  {
+    "plan_id": "plan_fem_linear_mediumres",
+    "score": 92,
+    "rationale": "Linear FEM with backward Euler is stable and handles Neumann BCs naturally, but is only first-order in time and uses linear elements, so accuracy is somewhat less than higher-order or spectral approaches."
+  },
+  {
+    "plan_id": "plan_fem_quadratic_highres",
+    "score": 99,
+    "rationale": "Quadratic FEM with Crank-Nicolson at high resolution (Nx=120) offers excellent accuracy and stability for the heat equation with Neumann BCs, though at higher computational cost, which is justified for high-accuracy needs."
+  },
+  {
+    "plan_id": "plan_spectral_chebyshev_mediumres",
+    "score": 97,
+    "rationale": "Chebyshev spectral methods provide very high spatial accuracy for smooth problems like this, and backward Euler ensures stability, though only first-order in time; overall, this is an efficient and robust choice."
+  },
+  {
+    "plan_id": "plan_spectral_fourier_highres",
+    "score": 98,
+    "rationale": "Fourier spectral methods (with even extension for Neumann BCs) are highly accurate for smooth solutions, and Crank-Nicolson provides second-order time accuracy and stability; high resolution (Nx=128) further boosts accuracy."
+  },
+  {
+    "plan_id": "plan_finite_volume_implicit_lowres",
+    "score": 89,
+    "rationale": "Finite volume with backward Euler is robust and stable, but the low spatial resolution (Nx=50) and first-order time accuracy limit its suitability for high-accuracy needs."
+  },
+  {
+    "plan_id": "plan_finite_volume_crank_nicolson_mediumres",
+    "score": 95,
+    "rationale": "Medium-resolution finite volume with Crank-Nicolson is stable and second-order accurate in time, providing a good balance of accuracy and efficiency for the heat equation."
+  },
+  {
+    "plan_id": "plan_fd_explicit_euler_stable",
+    "score": 70,
+    "rationale": "Explicit Euler is only conditionally stable for diffusion problems and requires a very small time step, making it inefficient and less robust compared to implicit or semi-implicit alternatives, though it is acceptable for demonstration."
+  },
+  {
+    "plan_id": "plan_imex_spectral_mediumres",
+    "score": 97,
+    "rationale": "IMEX with Chebyshev spectral discretization is highly stable and accurate for diffusion-dominated problems, and the medium resolution is efficient for smooth solutions with Neumann BCs."
+  }
+]

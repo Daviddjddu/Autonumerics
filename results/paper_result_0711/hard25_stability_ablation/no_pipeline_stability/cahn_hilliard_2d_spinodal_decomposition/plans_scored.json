@@ -1,0 +1,52 @@
+[
+  {
+    "plan_id": "plan_01_spectral_ETDRK4",
+    "score": 98,
+    "rationale": "Fourier spectral with ETDRK4 is a gold standard for periodic Cahn-Hilliard, offering high accuracy, efficiency, and clarity. The fine grid and small dt ensure excellent resolution of sharp interfaces."
+  },
+  {
+    "plan_id": "plan_02_FD_implicit_BDF2",
+    "score": 83,
+    "rationale": "Second-order FD with BDF2 is robust and stable for stiff PDEs, but lower spatial resolution and order than spectral. Newton solver adds complexity but is standard for this equation."
+  },
+  {
+    "plan_id": "plan_03_FEM_CG_implicit_midpoint",
+    "score": 78,
+    "rationale": "CG FEM with quadratic elements is flexible and accurate, but the 32x32 mesh is relatively coarse for Cahn-Hilliard, and periodic BCs are nontrivial to implement in FEM. Implicit midpoint is stable but less common for this PDE."
+  },
+  {
+    "plan_id": "plan_04_FD_implicit_explicit_split",
+    "score": 87,
+    "rationale": "IMEX FD is efficient for stiff nonlinear PDEs and the 96x96 grid is reasonable. This approach balances stability, accuracy, and computational cost well, though not as accurate as spectral for periodic problems."
+  },
+  {
+    "plan_id": "plan_05_spectral_ETD_RK3",
+    "score": 92,
+    "rationale": "Spectral ETD-RK3 is highly suitable for periodic Cahn-Hilliard, though slightly less accurate and stable than ETDRK4. The 64x64 grid is adequate but not as fine as plan 01."
+  },
+  {
+    "plan_id": "plan_06_FD_fourth_order_implicit_RK4",
+    "score": 80,
+    "rationale": "Fourth-order FD is accurate, but the 48x48 grid is coarse for this problem. Implicit RK4 is powerful but complex to implement and computationally intensive for nonlinear PDEs."
+  },
+  {
+    "plan_id": "plan_07_FD_second_order_CN",
+    "score": 81,
+    "rationale": "Crank-Nicolson is stable and second-order accurate, and the 128x128 grid is good. However, CN can be less robust for highly nonlinear, stiff problems like Cahn-Hilliard unless carefully implemented."
+  },
+  {
+    "plan_id": "plan_08_FEM_DG_implicit_BDF1",
+    "score": 70,
+    "rationale": "DG FEM is flexible but first-order in time and space is low for Cahn-Hilliard, and 40x40 is coarse. Backward Euler is robust but diffusive, making this plan less accurate overall."
+  },
+  {
+    "plan_id": "plan_09_FD_spectral_element_IMEX",
+    "score": 85,
+    "rationale": "Spectral element IMEX is accurate and efficient, especially for periodic domains. 8x8 elements with order 6 polynomials give good resolution, though implementation is more complex than pure spectral."
+  },
+  {
+    "plan_id": "plan_10_FD_second_order_RK3_explicit",
+    "score": 65,
+    "rationale": "Explicit RK3 with FD on a very fine grid is simple but likely inefficient and unstable for stiff, fourth-order Cahn-Hilliard unless dt is extremely small, leading to high computational cost."
+  }
+]

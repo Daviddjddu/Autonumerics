@@ -1,0 +1,277 @@
+[
+  {
+    "plan_id": "plan_01_fv_upwind_explicit",
+    "description": "Finite volume upwind scheme with explicit SSPRK3 time stepping for 1D viscous Burgers with periodic BCs",
+    "literature_reference": "LeVeque (2002), finite-volume and upwind ideas for transport.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 256,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "flux_type": "upwind",
+        "reconstruction": "piecewise_constant",
+        "periodic_bc": true
+      }
+    },
+    "time_stepping": {
+      "method": "SSPRK3",
+      "dt": 0.0005,
+      "Nt": 4000,
+      "t_final": 2.0,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL": 0.4,
+        "output_dt": 0.01
+      }
+    },
+    "_plan_evaluation": {
+      "plan_id": "plan_01_fv_upwind_explicit",
+      "verdict": "reject",
+      "total_score": 74.8,
+      "stability_score": 28,
+      "geometry_score": 100,
+      "resolution_score": 100,
+      "cost_score": 100,
+      "red_flags": [
+        "Explicit time stepping for diffusion-like dynamics is stability-restrictive.",
+        "Explicit diffusion proxy exceeds a conservative parabolic stability scale."
+      ],
+      "recommended_changes": [
+        "Use implicit, Crank-Nicolson, ADI, IMEX, or reduce dt substantially.",
+        "Reduce dt, use implicit/ADI/Crank-Nicolson, or use IMEX splitting."
+      ],
+      "reasoning_summary": "The spatial discretization is compatible with transport/shock-capturing needs.",
+      "operator_compatibility_score": 100,
+      "stability_proxies": {
+        "diffusion_ratio_dt_k_d_over_dx2": 32.768,
+        "transport_cfl_dt_a_over_dx": 0.128
+      }
+    },
+    "_llm_score": 28,
+    "_llm_score_rationale": "Explicit time stepping is highly restrictive for diffusion-dominated problems, leading to poor stability despite good geometric and resolution properties. Pre-execution evaluation flags major stability issues."
+  },
+  {
+    "plan_id": "plan_02_fv_godunov_tvd_explicit",
+    "description": "Finite volume Godunov scheme with TVD MUSCL reconstruction and explicit SSPRK3 time stepping",
+    "literature_reference": "LeVeque (2002), Godunov/TVD finite-volume schemes.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 512,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "flux_type": "godunov",
+        "reconstruction": "MUSCL_TVD",
+        "limiter": "van_leer",
+        "periodic_bc": true
+      }
+    },
+    "time_stepping": {
+      "method": "SSPRK3",
+      "dt": 0.00025,
+      "Nt": 8000,
+      "t_final": 2.0,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL": 0.3,
+        "output_dt": 0.01
+      }
+    },
+    "_plan_evaluation": {
+      "plan_id": "plan_02_fv_godunov_tvd_explicit",
+      "verdict": "reject",
+      "total_score": 74.8,
+      "stability_score": 28,
+      "geometry_score": 100,
+      "resolution_score": 100,
+      "cost_score": 100,
+      "red_flags": [
+        "Explicit time stepping for diffusion-like dynamics is stability-restrictive.",
+        "Explicit diffusion proxy exceeds a conservative parabolic stability scale."
+      ],
+      "recommended_changes": [
+        "Use implicit, Crank-Nicolson, ADI, IMEX, or reduce dt substantially.",
+        "Reduce dt, use implicit/ADI/Crank-Nicolson, or use IMEX splitting."
+      ],
+      "reasoning_summary": "The spatial discretization is compatible with transport/shock-capturing needs.",
+      "operator_compatibility_score": 100,
+      "stability_proxies": {
+        "diffusion_ratio_dt_k_d_over_dx2": 65.536,
+        "transport_cfl_dt_a_over_dx": 0.128
+      }
+    },
+    "_llm_score": 28,
+    "_llm_score_rationale": "Although the spatial discretization is suitable for transport, explicit time stepping is unstable for the viscous Burgers equation. Pre-execution evaluation flags severe stability limitations."
+  },
+  {
+    "plan_id": "plan_04_spectral_fourier_explicit_rk4",
+    "description": "Fourier spectral method in space with explicit classical RK4 time stepping for periodic viscous Burgers",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "spectral",
+      "Nx": 512,
+      "Ny": null,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "basis": "Fourier",
+        "periodic_bc": true,
+        "dealising": "2/3_rule"
+      }
+    },
+    "time_stepping": {
+      "method": "RK4",
+      "dt": 0.0001,
+      "Nt": 20000,
+      "t_final": 2.0,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {
+        "CFL": 0.2,
+        "output_dt": 0.01
+      }
+    },
+    "_plan_evaluation": {
+      "plan_id": "plan_04_spectral_fourier_explicit_rk4",
+      "verdict": "reject",
+      "total_score": 65.05,
+      "stability_score": 3,
+      "geometry_score": 100,
+      "resolution_score": 100,
+      "cost_score": 100,
+      "red_flags": [
+        "Explicit time stepping for diffusion-like dynamics is stability-restrictive.",
+        "Transport-like PDE lacks a clearly upwind/conservative/shock-capturing discretization.",
+        "Explicit diffusion proxy exceeds a conservative parabolic stability scale."
+      ],
+      "recommended_changes": [
+        "Use implicit, Crank-Nicolson, ADI, IMEX, or reduce dt substantially.",
+        "Use upwind finite volume, TVD, WENO, Godunov, or a limiter-based method.",
+        "Reduce dt, use implicit/ADI/Crank-Nicolson, or use IMEX splitting."
+      ],
+      "reasoning_summary": "Periodic boundary conditions are compatible with spectral discretization.",
+      "operator_compatibility_score": 90,
+      "stability_proxies": {
+        "diffusion_ratio_dt_k_d_over_dx2": 26.2144,
+        "transport_cfl_dt_a_over_dx": 0.0512
+      }
+    },
+    "_llm_score": 3,
+    "_llm_score_rationale": "Explicit RK4 is extremely unstable for diffusion-dominated problems, despite high spatial accuracy. Pre-execution evaluation flags critical stability issues."
+  },
+  {
+    "plan_id": "plan_08_finite_difference_weno5_explicit_ssprk3",
+    "description": "Fifth-order WENO finite difference scheme with explicit SSPRK3 time stepping for convection-dominated viscous Burgers",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 512,
+      "Ny": null,
+      "Nz": null,
+      "order": 5,
+      "extra_parameters": {
+        "reconstruction": "WENO5",
+        "periodic_bc": true
+      }
+    },
+    "time_stepping": {
+      "method": "SSPRK3",
+      "dt": 0.0002,
+      "Nt": 10000,
+      "t_final": 2.0,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL": 0.3,
+        "output_dt": 0.01
+      }
+    },
+    "_plan_evaluation": {
+      "plan_id": "plan_08_finite_difference_weno5_explicit_ssprk3",
+      "verdict": "reject",
+      "total_score": 65.05,
+      "stability_score": 3,
+      "geometry_score": 100,
+      "resolution_score": 100,
+      "cost_score": 100,
+      "red_flags": [
+        "Explicit time stepping for diffusion-like dynamics is stability-restrictive.",
+        "Transport-like PDE lacks a clearly upwind/conservative/shock-capturing discretization.",
+        "Explicit diffusion proxy exceeds a conservative parabolic stability scale."
+      ],
+      "recommended_changes": [
+        "Use implicit, Crank-Nicolson, ADI, IMEX, or reduce dt substantially.",
+        "Use upwind finite volume, TVD, WENO, Godunov, or a limiter-based method.",
+        "Reduce dt, use implicit/ADI/Crank-Nicolson, or use IMEX splitting."
+      ],
+      "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+      "operator_compatibility_score": 90,
+      "stability_proxies": {
+        "diffusion_ratio_dt_k_d_over_dx2": 52.4288,
+        "transport_cfl_dt_a_over_dx": 0.1024
+      }
+    },
+    "_llm_score": 3,
+    "_llm_score_rationale": "Despite high-order WENO spatial accuracy, explicit time stepping is unstable for diffusion. Pre-execution evaluation flags severe stability issues."
+  },
+  {
+    "plan_id": "plan_10_finite_difference_central_explicit_rk4",
+    "description": "Second-order central finite difference spatial discretization with explicit classical RK4 time stepping",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 256,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "stencil": "central",
+        "periodic_bc": true
+      }
+    },
+    "time_stepping": {
+      "method": "RK4",
+      "dt": 0.0005,
+      "Nt": 4000,
+      "t_final": 2.0,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {
+        "CFL": 0.4,
+        "output_dt": 0.01
+      }
+    },
+    "_plan_evaluation": {
+      "plan_id": "plan_10_finite_difference_central_explicit_rk4",
+      "verdict": "reject",
+      "total_score": 65.05,
+      "stability_score": 3,
+      "geometry_score": 100,
+      "resolution_score": 100,
+      "cost_score": 100,
+      "red_flags": [
+        "Explicit time stepping for diffusion-like dynamics is stability-restrictive.",
+        "Transport-like PDE lacks a clearly upwind/conservative/shock-capturing discretization.",
+        "Explicit diffusion proxy exceeds a conservative parabolic stability scale."
+      ],
+      "recommended_changes": [
+        "Use implicit, Crank-Nicolson, ADI, IMEX, or reduce dt substantially.",
+        "Use upwind finite volume, TVD, WENO, Godunov, or a limiter-based method.",
+        "Reduce dt, use implicit/ADI/Crank-Nicolson, or use IMEX splitting."
+      ],
+      "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+      "operator_compatibility_score": 90,
+      "stability_proxies": {
+        "diffusion_ratio_dt_k_d_over_dx2": 32.768,
+        "transport_cfl_dt_a_over_dx": 0.128
+      }
+    },
+    "_llm_score": 3,
+    "_llm_score_rationale": "Explicit RK4 with central differences is unstable for the viscous Burgers equation. Pre-execution evaluation flags critical stability issues."
+  }
+]

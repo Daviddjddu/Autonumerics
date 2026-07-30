@@ -1,0 +1,289 @@
+[
+  {
+    "plan_id": "fd_rk3_weno5",
+    "description": "Fifth-order WENO finite difference spatial discretization with third-order explicit Runge-Kutta time stepping for shock capturing in 1D ideal MHD.",
+    "literature_reference": "Strikwerda (2004) for finite difference and standard RK time integration; WENO methods are standard for hyperbolic conservation laws.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 400,
+      "Ny": null,
+      "Nz": null,
+      "order": 5,
+      "extra_parameters": {
+        "reconstruction": "WENO5",
+        "flux_type": "HLLD Riemann solver",
+        "grid_type": "uniform"
+      }
+    },
+    "time_stepping": {
+      "method": "explicit Runge-Kutta 3rd order",
+      "dt": 0.00025,
+      "Nt": 400,
+      "t_final": 0.1,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL": 0.6,
+        "output_dt": 0.001
+      }
+    }
+  },
+  {
+    "plan_id": "fd_rk4_lf_flux",
+    "description": "Fourth-order explicit Runge-Kutta with second-order finite difference and Lax-Friedrichs flux splitting for robustness on shocks.",
+    "literature_reference": "Strikwerda (2004) for finite difference and RK4; Lax-Friedrichs flux splitting is classical for hyperbolic PDEs.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 200,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "flux_type": "Lax-Friedrichs",
+        "grid_type": "uniform"
+      }
+    },
+    "time_stepping": {
+      "method": "explicit Runge-Kutta 4th order",
+      "dt": 0.0005,
+      "Nt": 200,
+      "t_final": 0.1,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {
+        "CFL": 0.5,
+        "output_dt": 0.001
+      }
+    }
+  },
+  {
+    "plan_id": "fd_rk3_muscl_hll",
+    "description": "Second-order MUSCL finite difference with HLL Riemann solver and third-order explicit Runge-Kutta time stepping for shock capturing.",
+    "literature_reference": "Strikwerda (2004) for finite difference and RK3; MUSCL and HLL are standard shock-capturing techniques in hyperbolic PDEs.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 300,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "reconstruction": "MUSCL",
+        "flux_type": "HLL",
+        "grid_type": "uniform"
+      }
+    },
+    "time_stepping": {
+      "method": "explicit Runge-Kutta 3rd order",
+      "dt": 0.00033,
+      "Nt": 303,
+      "t_final": 0.1,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL": 0.6,
+        "output_dt": 0.001
+      }
+    }
+  },
+  {
+    "plan_id": "fd_rk2_lf_lowres",
+    "description": "Low-resolution second-order finite difference with Lax-Friedrichs flux and second-order explicit Runge-Kutta for fast exploratory runs.",
+    "literature_reference": "Strikwerda (2004) for finite difference and RK2; Lax-Friedrichs flux for stability.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 100,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "flux_type": "Lax-Friedrichs",
+        "grid_type": "uniform"
+      }
+    },
+    "time_stepping": {
+      "method": "explicit Runge-Kutta 2nd order",
+      "dt": 0.001,
+      "Nt": 100,
+      "t_final": 0.1,
+      "explicit_or_implicit": "explicit",
+      "order": 2,
+      "extra_parameters": {
+        "CFL": 0.5,
+        "output_dt": 0.001
+      }
+    }
+  },
+  {
+    "plan_id": "fd_rk3_eno3_hllc",
+    "description": "Third-order ENO finite difference with HLLC approximate Riemann solver and third-order explicit Runge-Kutta time stepping for improved shock resolution.",
+    "literature_reference": "Strikwerda (2004) for finite difference and RK3; ENO and HLLC are classical for hyperbolic conservation laws.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 350,
+      "Ny": null,
+      "Nz": null,
+      "order": 3,
+      "extra_parameters": {
+        "reconstruction": "ENO3",
+        "flux_type": "HLLC",
+        "grid_type": "uniform"
+      }
+    },
+    "time_stepping": {
+      "method": "explicit Runge-Kutta 3rd order",
+      "dt": 0.00028,
+      "Nt": 357,
+      "t_final": 0.1,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL": 0.6,
+        "output_dt": 0.001
+      }
+    }
+  },
+  {
+    "plan_id": "fd_rk3_hll_roe_flux",
+    "description": "Third-order finite difference with Roe approximate Riemann solver and third-order explicit Runge-Kutta time stepping for accurate wave capturing.",
+    "literature_reference": "Strikwerda (2004) for finite difference and RK3; Roe flux is classical for hyperbolic systems.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 300,
+      "Ny": null,
+      "Nz": null,
+      "order": 3,
+      "extra_parameters": {
+        "flux_type": "Roe",
+        "grid_type": "uniform"
+      }
+    },
+    "time_stepping": {
+      "method": "explicit Runge-Kutta 3rd order",
+      "dt": 0.00033,
+      "Nt": 303,
+      "t_final": 0.1,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL": 0.6,
+        "output_dt": 0.001
+      }
+    }
+  },
+  {
+    "plan_id": "fd_rk3_weno3_hll",
+    "description": "Third-order WENO finite difference with HLL flux and third-order explicit Runge-Kutta time stepping for balanced accuracy and robustness.",
+    "literature_reference": "Strikwerda (2004) for finite difference and RK3; WENO3 and HLL flux standard for hyperbolic PDEs.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 250,
+      "Ny": null,
+      "Nz": null,
+      "order": 3,
+      "extra_parameters": {
+        "reconstruction": "WENO3",
+        "flux_type": "HLL",
+        "grid_type": "uniform"
+      }
+    },
+    "time_stepping": {
+      "method": "explicit Runge-Kutta 3rd order",
+      "dt": 0.0004,
+      "Nt": 250,
+      "t_final": 0.1,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL": 0.6,
+        "output_dt": 0.001
+      }
+    }
+  },
+  {
+    "plan_id": "fd_rk3_muscl_lf",
+    "description": "Second-order MUSCL finite difference with Lax-Friedrichs flux and third-order explicit Runge-Kutta time stepping for stable shock capturing.",
+    "literature_reference": "Strikwerda (2004) for finite difference and RK3; MUSCL and Lax-Friedrichs flux are classical methods.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 300,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "reconstruction": "MUSCL",
+        "flux_type": "Lax-Friedrichs",
+        "grid_type": "uniform"
+      }
+    },
+    "time_stepping": {
+      "method": "explicit Runge-Kutta 3rd order",
+      "dt": 0.00033,
+      "Nt": 303,
+      "t_final": 0.1,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL": 0.6,
+        "output_dt": 0.001
+      }
+    }
+  },
+  {
+    "plan_id": "fd_rk4_weno5_hlld",
+    "description": "High-order fifth-order WENO finite difference with HLLD Riemann solver and fourth-order explicit Runge-Kutta time stepping for high accuracy.",
+    "literature_reference": "Strikwerda (2004) for finite difference and RK4; WENO5 and HLLD are standard for ideal MHD shock capturing.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 500,
+      "Ny": null,
+      "Nz": null,
+      "order": 5,
+      "extra_parameters": {
+        "reconstruction": "WENO5",
+        "flux_type": "HLLD",
+        "grid_type": "uniform"
+      }
+    },
+    "time_stepping": {
+      "method": "explicit Runge-Kutta 4th order",
+      "dt": 0.0002,
+      "Nt": 500,
+      "t_final": 0.1,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {
+        "CFL": 0.6,
+        "output_dt": 0.001
+      }
+    }
+  },
+  {
+    "plan_id": "fd_rk2_muscl_hll",
+    "description": "Second-order MUSCL finite difference with HLL flux and second-order explicit Runge-Kutta time stepping for a balance of efficiency and accuracy.",
+    "literature_reference": "Strikwerda (2004) for finite difference and RK2; MUSCL and HLL flux are classical shock-capturing methods.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 200,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "reconstruction": "MUSCL",
+        "flux_type": "HLL",
+        "grid_type": "uniform"
+      }
+    },
+    "time_stepping": {
+      "method": "explicit Runge-Kutta 2nd order",
+      "dt": 0.0005,
+      "Nt": 200,
+      "t_final": 0.1,
+      "explicit_or_implicit": "explicit",
+      "order": 2,
+      "extra_parameters": {
+        "CFL": 0.5,
+        "output_dt": 0.001
+      }
+    }
+  }
+]

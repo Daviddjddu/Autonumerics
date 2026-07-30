@@ -1,0 +1,46 @@
+{
+  "plan_id": "plan_03_fv_godunov_tvd_rk2_150",
+  "description": "Finite volume Godunov scheme with TVD limiter for nonlinear convection and implicit backward Euler for diffusion, combined with IMEX RK2 time stepping.",
+  "literature_reference": "LeVeque, R. J. (2002). Finite Volume Methods for Hyperbolic Problems.",
+  "spatial_discretization": {
+    "scheme": "finite_volume",
+    "Nx": 150,
+    "Ny": null,
+    "Nz": null,
+    "order": 2,
+    "extra_parameters": {
+      "flux": "Godunov",
+      "limiter": "TVD",
+      "periodic": true,
+      "diffusion_discretization": "central_difference"
+    }
+  },
+  "time_stepping": {
+    "method": "IMEX RK2",
+    "dt": 0.001,
+    "Nt": 200,
+    "t_final": 0.2,
+    "explicit_or_implicit": "semi-implicit",
+    "order": 2,
+    "extra_parameters": {
+      "implicit_part": "diffusion",
+      "explicit_part": "convection"
+    }
+  },
+  "_plan_evaluation": {
+    "plan_id": "plan_03_fv_godunov_tvd_rk2_150",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "The spatial discretization is compatible with transport/shock-capturing needs.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  "_llm_score": 100,
+  "_llm_score_rationale": "Godunov/TVD with IMEX RK2 is highly suitable for nonlinear transport with diffusion; pre-execution evaluation found no issues."
+}

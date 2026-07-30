@@ -1,0 +1,251 @@
+{
+  "abstain": false,
+  "abstention_reason": null,
+  "batch_job_label": "original24_main_agent_batch_gpt41_v2_20260713",
+  "blind_evaluator_version": "0.2.0-sidecar",
+  "candidate_pool_scope": "main",
+  "equivalent_preferred_set": [
+    "candidate_E"
+  ],
+  "evaluator_mode_version": "agent_blind_evaluator_v2",
+  "experiment_label": "original24_main_agent_batch_gpt41_v2_20260713",
+  "global_warnings": [
+    "No candidate provides solution arrays, error diagnostics, or refinement evidence; all numerical verification scores are conservative."
+  ],
+  "input_manifest_hash": "91aeded1bb32faf04b56caefdd57f90add31f1eb6fa4f167efd702e2c6d7070d",
+  "locked": true,
+  "mode": "agent_blind_evaluator",
+  "model": "gpt-4.1",
+  "problem_id": "navier_stokes_2d_taylor_green",
+  "prompt_sha256": "918d0d891a98865f8381822ce95d89cfb869bac9a41aaa5059882e22308cbc09",
+  "ranking": [
+    {
+      "candidate_id": "candidate_E",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 1,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Solver runtime is higher than others (1.8s), but grid is denser (256x256); no evidence of excessive retries or inefficiency."
+        ],
+        "implementation_fidelity": [
+          "Plan and code summary indicate correct PDE, domain, BCs, and method; functions for projection and dealiasing are present; no evidence of missing terms or incorrect setup."
+        ],
+        "method_pde_compatibility": [
+          "Fourier spectral method with dealiasing and IMEX time stepping is highly suitable for 2D periodic Navier-Stokes; explicit nonlinear and implicit diffusion treatment is appropriate."
+        ],
+        "numerical_verification": [
+          "No direct diagnostics, but spectral method with dealiasing and semi-implicit IMEX time stepping is robust for periodic incompressible Navier-Stokes; successful execution with no failure or instability reported."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 2,
+        "implementation_fidelity": 16,
+        "method_pde_compatibility": 22,
+        "numerical_verification": 22,
+        "total": 62
+      },
+      "strengths": [
+        "Spectral method with dealiasing is highly accurate for periodic flows",
+        "IMEX time stepping is robust for Navier-Stokes",
+        "No execution failures or instability"
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "No solution or error diagnostics available"
+      ],
+      "weaknesses": [
+        "No direct numerical diagnostics or refinement evidence",
+        "Higher runtime than other candidates"
+      ]
+    },
+    {
+      "candidate_id": "candidate_D",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 2,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Moderate runtime (0.17s) for 128x128 grid; no retries or inefficiency."
+        ],
+        "implementation_fidelity": [
+          "Plan and code summary match PDE, domain, and method; projection and divergence/gradient routines present."
+        ],
+        "method_pde_compatibility": [
+          "Finite difference with staggered grid and Crank-Nicolson is appropriate for incompressible Navier-Stokes with periodic BCs."
+        ],
+        "numerical_verification": [
+          "No diagnostics, but finite difference Crank-Nicolson with projection and periodic BCs is standard and stable for this problem; successful execution."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 3,
+        "implementation_fidelity": 16,
+        "method_pde_compatibility": 20,
+        "numerical_verification": 20,
+        "total": 59
+      },
+      "strengths": [
+        "Standard, robust method for periodic Navier-Stokes",
+        "No execution failures"
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "No solution or error diagnostics available"
+      ],
+      "weaknesses": [
+        "No direct diagnostics or refinement evidence"
+      ]
+    },
+    {
+      "candidate_id": "candidate_C",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 3,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Longest runtime (5.89s) for 128x128 grid; no retries, but less efficient than others."
+        ],
+        "implementation_fidelity": [
+          "Plan and code summary match PDE, domain, and method; pressure Poisson and periodic padding present."
+        ],
+        "method_pde_compatibility": [
+          "ADI is suitable for implicit diffusion in periodic Navier-Stokes; finite difference with staggered grid is appropriate."
+        ],
+        "numerical_verification": [
+          "No diagnostics, but ADI method with projection and periodic BCs is stable for this problem; successful execution."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 1,
+        "implementation_fidelity": 16,
+        "method_pde_compatibility": 19,
+        "numerical_verification": 19,
+        "total": 55
+      },
+      "strengths": [
+        "Stable, standard method for periodic Navier-Stokes"
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "No solution or error diagnostics available"
+      ],
+      "weaknesses": [
+        "No direct diagnostics or refinement evidence",
+        "Significantly slower than other candidates"
+      ]
+    },
+    {
+      "candidate_id": "candidate_A",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 4,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Fast runtime (0.11s) for 128x128 grid; no retries."
+        ],
+        "implementation_fidelity": [
+          "Plan and code summary match PDE, domain, and method; stabilization and projection routines present."
+        ],
+        "method_pde_compatibility": [
+          "FEM with stabilized equal-order elements is less standard for periodic Navier-Stokes but plausible; periodic BCs and SUPG stabilization noted."
+        ],
+        "numerical_verification": [
+          "No diagnostics, but stabilized FEM (P1-P1) with Crank-Nicolson is plausible for periodic Navier-Stokes; successful execution."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 4,
+        "implementation_fidelity": 15,
+        "method_pde_compatibility": 17,
+        "numerical_verification": 18,
+        "total": 54
+      },
+      "strengths": [
+        "Stabilized FEM is plausible for this problem",
+        "Efficient execution"
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "No solution or error diagnostics available"
+      ],
+      "weaknesses": [
+        "No direct diagnostics or refinement evidence",
+        "Less standard for periodic Navier-Stokes"
+      ]
+    },
+    {
+      "candidate_id": "candidate_B",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 5,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Fastest runtime (0.026s) for 64x64 grid; no retries."
+        ],
+        "implementation_fidelity": [
+          "Plan and code summary match PDE, domain, and method; projection and Poisson solver present."
+        ],
+        "method_pde_compatibility": [
+          "FEM with Taylor-Hood elements is standard for incompressible flow, but 64x64 grid is coarser than others; backward Euler is stable but less accurate."
+        ],
+        "numerical_verification": [
+          "No diagnostics, but FEM with Taylor-Hood elements and backward Euler is plausible for periodic Navier-Stokes; successful execution."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 5,
+        "implementation_fidelity": 15,
+        "method_pde_compatibility": 16,
+        "numerical_verification": 16,
+        "total": 52
+      },
+      "strengths": [
+        "Standard FEM elements for incompressible flow",
+        "Very efficient execution"
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "No solution or error diagnostics available"
+      ],
+      "weaknesses": [
+        "No direct diagnostics or refinement evidence",
+        "Coarser grid and lower-order time stepping"
+      ]
+    }
+  ],
+  "seed": 20260713,
+  "selected_candidate_id": "candidate_E",
+  "selection_basis": [
+    "Candidate_E uses a highly compatible spectral method with dealiasing and robust IMEX time stepping for periodic Navier-Stokes, with no execution failures or instability.",
+    "No candidate provides direct numerical diagnostics or refinement evidence, so selection is based on method suitability, implementation fidelity, and successful execution.",
+    "Candidate_E's method is most likely to provide accurate and stable results for this problem class."
+  ],
+  "temperature": 0.0,
+  "timestamp_utc": "2026-07-13T17:44:09.857996+00:00"
+}

@@ -1,0 +1,212 @@
+[
+  {
+    "problem_id": "schrodinger_1d_free_periodic_mode",
+    "plan_id": "plan_01_fourier_spectral_crank_nicolson",
+    "coarse_success": true,
+    "direct_success": true,
+    "coarse_rejected_before_dense": false,
+    "coarse_execution_stage_runtime_s": 0.004164218902587891,
+    "direct_execution_stage_runtime_s": 0.008832931518554688,
+    "runtime_delta_s_direct_minus_coarse": 0.004668712615966797,
+    "runtime_reduction_percent_vs_direct": 52.8557546966098,
+    "coarse_dense_attempted": true,
+    "direct_dense_attempted": true,
+    "coarse_total_coarse_attempts": 1,
+    "coarse_total_dense_attempts": 1,
+    "direct_total_dense_attempts": 1,
+    "coarse_metrics": {
+      "l2_error": 0.9588501630628232,
+      "max_error": 0.9588501630632061,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 0.004164218902587891,
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "direct_metrics": {
+      "l2_error": 0.9588501630628232,
+      "max_error": 0.9588501630632061,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 0.008832931518554688,
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "coarse_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 0.9588501630628232
+    },
+    "direct_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 0.9588501630628232
+    }
+  },
+  {
+    "problem_id": "schrodinger_1d_free_periodic_mode",
+    "plan_id": "plan_02_fourier_pseudospectral_runge_kutta4",
+    "coarse_success": false,
+    "direct_success": true,
+    "coarse_rejected_before_dense": true,
+    "coarse_execution_stage_runtime_s": 0.0993499755859375,
+    "direct_execution_stage_runtime_s": 32.125499963760376,
+    "runtime_delta_s_direct_minus_coarse": 32.02614998817444,
+    "runtime_reduction_percent_vs_direct": 99.69074418857913,
+    "coarse_dense_attempted": false,
+    "direct_dense_attempted": true,
+    "coarse_total_coarse_attempts": 0,
+    "coarse_total_dense_attempts": 0,
+    "direct_total_dense_attempts": 3,
+    "coarse_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": null,
+      "analytic_skipped": null,
+      "residual_note": null
+    },
+    "direct_metrics": {
+      "l2_error": 3.2043261948251246e-15,
+      "max_error": 8.089405248744294e-15,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 32.125499963760376,
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "coarse_primary_quality": {
+      "metric_name": null,
+      "metric_value": null
+    },
+    "direct_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 3.2043261948251246e-15
+    }
+  },
+  {
+    "problem_id": "schrodinger_1d_free_periodic_mode",
+    "plan_id": "plan_06_fourier_spectral_split_step",
+    "coarse_success": true,
+    "direct_success": true,
+    "coarse_rejected_before_dense": false,
+    "coarse_execution_stage_runtime_s": 0.002607107162475586,
+    "direct_execution_stage_runtime_s": 0.0012679100036621094,
+    "runtime_delta_s_direct_minus_coarse": -0.0013391971588134766,
+    "runtime_reduction_percent_vs_direct": -105.62241444151937,
+    "coarse_dense_attempted": true,
+    "direct_dense_attempted": true,
+    "coarse_total_coarse_attempts": 1,
+    "coarse_total_dense_attempts": 1,
+    "direct_total_dense_attempts": 1,
+    "coarse_metrics": {
+      "l2_error": 2.135891835746975e-14,
+      "max_error": 2.1885548574919252e-14,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 0.002607107162475586,
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "direct_metrics": {
+      "l2_error": 2.135891835746975e-14,
+      "max_error": 2.1885548574919252e-14,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 0.0012679100036621094,
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "coarse_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 2.135891835746975e-14
+    },
+    "direct_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 2.135891835746975e-14
+    }
+  },
+  {
+    "problem_id": "schrodinger_1d_free_periodic_mode",
+    "plan_id": "plan_03_finite_difference_implicit_midpoint",
+    "coarse_success": true,
+    "direct_success": true,
+    "coarse_rejected_before_dense": false,
+    "coarse_execution_stage_runtime_s": 0.03224015235900879,
+    "direct_execution_stage_runtime_s": 0.028723955154418945,
+    "runtime_delta_s_direct_minus_coarse": -0.0035161972045898438,
+    "runtime_reduction_percent_vs_direct": -12.241340670833438,
+    "coarse_dense_attempted": true,
+    "direct_dense_attempted": true,
+    "coarse_total_coarse_attempts": 1,
+    "coarse_total_dense_attempts": 1,
+    "direct_total_dense_attempts": 1,
+    "coarse_metrics": {
+      "l2_error": 0.9587620612138971,
+      "max_error": 0.9587620612142842,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 0.03224015235900879,
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "direct_metrics": {
+      "l2_error": 0.9587620612138971,
+      "max_error": 0.9587620612142842,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 0.028723955154418945,
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "coarse_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 0.9587620612138971
+    },
+    "direct_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 0.9587620612138971
+    }
+  },
+  {
+    "problem_id": "schrodinger_1d_free_periodic_mode",
+    "plan_id": "plan_10_finite_element_crank_nicolson_high_order",
+    "coarse_success": true,
+    "direct_success": true,
+    "coarse_rejected_before_dense": false,
+    "coarse_execution_stage_runtime_s": 0.006245851516723633,
+    "direct_execution_stage_runtime_s": 0.001714944839477539,
+    "runtime_delta_s_direct_minus_coarse": -0.004530906677246094,
+    "runtime_reduction_percent_vs_direct": -264.2013068260809,
+    "coarse_dense_attempted": true,
+    "direct_dense_attempted": true,
+    "coarse_total_coarse_attempts": 1,
+    "coarse_total_dense_attempts": 1,
+    "direct_total_dense_attempts": 1,
+    "coarse_metrics": {
+      "l2_error": 0.0016053494731071351,
+      "max_error": 0.001605349473111441,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 0.006245851516723633,
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "direct_metrics": {
+      "l2_error": 0.0016053494731071351,
+      "max_error": 0.001605349473111441,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 0.001714944839477539,
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "coarse_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 0.0016053494731071351
+    },
+    "direct_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 0.0016053494731071351
+    }
+  }
+]

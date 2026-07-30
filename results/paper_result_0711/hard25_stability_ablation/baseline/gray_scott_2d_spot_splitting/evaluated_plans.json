@@ -1,0 +1,310 @@
+[
+  {
+    "plan_id": "plan_fd_semi_implicit_128x128",
+    "plan": {
+      "plan_id": "plan_fd_semi_implicit_128x128",
+      "description": "Finite difference with semi-implicit IMEX time stepping: implicit diffusion, explicit reaction, on 128x128 grid.",
+      "literature_reference": null,
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 128,
+        "Ny": 128,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "boundary_conditions": "periodic"
+        }
+      },
+      "time_stepping": {
+        "method": "IMEX Euler",
+        "dt": 5.0,
+        "Nt": 800,
+        "t_final": 4000.0,
+        "explicit_or_implicit": "semi-implicit",
+        "order": 1,
+        "extra_parameters": {
+          "implicit_terms": "diffusion",
+          "explicit_terms": "reaction"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_semi_implicit_128x128",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Semi-implicit IMEX splitting is highly appropriate for reaction-diffusion systems, offering stability and efficiency. The 128x128 grid provides good resolution, and the plan is fully accepted."
+    },
+    "metrics": {
+      "runtime_s": 19.927145957946777,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 0.00019000690665676716,
+      "relative_residual": 0.00032197037980130443,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "final_code_path": "corrected_results/ablation_study_hard25/stability_paired_rerun_last10/ablation_2026-07-10_15-19-16/baseline/run_gray_scott_2d_spot_splitting_2026-07-10_15-55-03/code/plan_plan_fd_semi_implicit_128x128/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 20.065980195999146
+  },
+  {
+    "plan_id": "plan_fd_imex_rk2_100x100",
+    "plan": {
+      "plan_id": "plan_fd_imex_rk2_100x100",
+      "description": "Finite difference with IMEX 2nd-order Runge-Kutta: implicit diffusion, explicit reaction, on 100x100 grid.",
+      "literature_reference": null,
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 100,
+        "Ny": 100,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "boundary_conditions": "periodic"
+        }
+      },
+      "time_stepping": {
+        "method": "IMEX RK2",
+        "dt": 2.0,
+        "Nt": 2000,
+        "t_final": 4000.0,
+        "explicit_or_implicit": "semi-implicit",
+        "order": 2,
+        "extra_parameters": {
+          "implicit_terms": "diffusion",
+          "explicit_terms": "reaction"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_imex_rk2_100x100",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "IMEX RK2 is well-suited for reaction-diffusion systems, balancing stability and efficiency. The 100x100 grid is adequate, and the plan is fully accepted."
+    },
+    "metrics": {
+      "runtime_s": 21.113192319869995,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 0.0002928957628620081,
+      "relative_residual": 0.0004961996126992213,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "final_code_path": "corrected_results/ablation_study_hard25/stability_paired_rerun_last10/ablation_2026-07-10_15-19-16/baseline/run_gray_scott_2d_spot_splitting_2026-07-10_15-55-03/code/plan_plan_fd_imex_rk2_100x100/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 21.237865924835205
+  },
+  {
+    "plan_id": "plan_fd_cn_100x100",
+    "plan": {
+      "plan_id": "plan_fd_cn_100x100",
+      "description": "Finite difference spatial discretization with Crank-Nicolson implicit time stepping on a 100x100 grid for stability and moderate accuracy.",
+      "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 100,
+        "Ny": 100,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "boundary_conditions": "periodic"
+        }
+      },
+      "time_stepping": {
+        "method": "Crank-Nicolson",
+        "dt": 1.0,
+        "Nt": 4000,
+        "t_final": 4000.0,
+        "explicit_or_implicit": "implicit",
+        "order": 2,
+        "extra_parameters": {}
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_cn_100x100",
+        "verdict": "accept_with_modification",
+        "total_score": 97.3,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 82,
+        "red_flags": [],
+        "recommended_changes": [
+          "Time-history storage may be expensive; consider saving only diagnostics/final state."
+        ],
+        "reasoning_summary": "Time-history storage may be expensive; consider saving only diagnostics/final state.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 97,
+      "_llm_score_rationale": "Crank-Nicolson is a stable, second-order implicit method well-suited for diffusion-dominated systems. The 100x100 grid is adequate for moderate accuracy. Minor deduction for potential time-history storage cost, as noted in the evaluation."
+    },
+    "metrics": {
+      "runtime_s": 21.126094102859497,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 0.0003019431050268982,
+      "relative_residual": 0.0005142503729762794,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "final_code_path": "corrected_results/ablation_study_hard25/stability_paired_rerun_last10/ablation_2026-07-10_15-19-16/baseline/run_gray_scott_2d_spot_splitting_2026-07-10_15-55-03/code/plan_plan_fd_cn_100x100/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 21.22484588623047
+  },
+  {
+    "plan_id": "plan_fd_backward_euler_64x64",
+    "plan": {
+      "plan_id": "plan_fd_backward_euler_64x64",
+      "description": "Low-resolution finite difference with fully implicit backward Euler time stepping for robustness on 64x64 grid.",
+      "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 64,
+        "Ny": 64,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "boundary_conditions": "periodic"
+        }
+      },
+      "time_stepping": {
+        "method": "Backward Euler",
+        "dt": 10.0,
+        "Nt": 400,
+        "t_final": 4000.0,
+        "explicit_or_implicit": "implicit",
+        "order": 1,
+        "extra_parameters": {}
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_backward_euler_64x64",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 90,
+      "_llm_score_rationale": "Fully implicit backward Euler is robust and stable, but the 64x64 grid is relatively low resolution, which may limit accuracy for pattern formation. Accepted, but with a deduction for lower spatial accuracy."
+    },
+    "metrics": {
+      "runtime_s": 17.607619047164917,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 0.0005251748726986125,
+      "relative_residual": 0.0009508691904568211,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "final_code_path": "corrected_results/ablation_study_hard25/stability_paired_rerun_last10/ablation_2026-07-10_15-19-16/baseline/run_gray_scott_2d_spot_splitting_2026-07-10_15-55-03/code/plan_plan_fd_backward_euler_64x64/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 17.713056087493896
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "id": "poisson_2d_unit_disk_smooth_manufactured",
+  "family": "poisson",
+  "dimension": 2,
+  "order": 2,
+  "time_dependent": false,
+  "linear": true,
+  "stiff": false,
+  "description": "Solve the 2D Poisson equation -Delta u = f on the unit disk x^2 + y^2 < 1.\nUse homogeneous Dirichlet boundary conditions u = 0 on x^2 + y^2 = 1.\nLet the exact solution be u(x,y) = (1 - x^2 - y^2)*(x^3 - 3*x*y^2).\nSet the forcing to f(x,y) = 16*(x^3 - 3*x*y^2).\nAnalytic solution: (1 - x^2 - y^2)*(x^3 - 3*x*y^2)."
+}

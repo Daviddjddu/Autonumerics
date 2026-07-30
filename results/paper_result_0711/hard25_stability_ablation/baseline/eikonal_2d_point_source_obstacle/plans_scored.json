@@ -1,0 +1,22 @@
+[
+  {
+    "plan_id": "plan_fd_upwind_fast_marching",
+    "score": 93,
+    "rationale": "This plan is highly stable and efficient for the Eikonal equation, with optimal resolution and cost, but is penalized for imperfect obstacle representation on a Cartesian grid. Accept_with_modification verdict and high pre-evaluation scores justify a high rating."
+  },
+  {
+    "plan_id": "plan_fem_linear_lagrange",
+    "score": 85,
+    "rationale": "The FEM approach conforms well to the obstacle geometry and is stable, but the lack of grid resolution details introduces uncertainty in accuracy and cost. Accept_with_modification and strong geometry handling support a solid score."
+  },
+  {
+    "plan_id": "plan_fem_quadratic_lagrange",
+    "score": 85,
+    "rationale": "Quadratic FEM offers potentially higher accuracy for smooth solutions and excellent geometry conformity, but, like the linear FEM, suffers from underspecified grid resolution and uncertain cost. Accept_with_modification and high geometry score justify the rating."
+  },
+  {
+    "plan_id": "plan_fd_second_order_eno",
+    "score": 93,
+    "rationale": "The second-order ENO scheme provides high accuracy and stability for the Eikonal equation, with efficient computation. The main drawback is imperfect obstacle representation on a Cartesian grid, but the plan is otherwise robust and efficient, as reflected in the pre-evaluation."
+  }
+]

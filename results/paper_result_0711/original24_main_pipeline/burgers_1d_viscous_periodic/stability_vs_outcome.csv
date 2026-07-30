@@ -1,0 +1,6 @@
+plan_id,status,evaluator_verdict,evaluator_total_score,evaluator_stability_score,evaluator_geometry_score,evaluator_resolution_score,evaluator_cost_score,stability_score,stability_label,runtime_s,l2_error,residual_l2,relative_residual,num_attempts,restarts_used,error
+plan_01_fd_cn_100,success,accept,100.0,100,100,100,100,100.0,low_risk,15.940972089767456,,0.026775199622747433,0.04266166992420641,2,0,
+plan_03_fv_godunov_tvd_rk2_150,success,accept,100.0,100,100,100,100,100.0,low_risk,19.566078901290894,,0.6095319849733664,1.0185164092676762,2,0,
+plan_05_fem_crank_nicolson_50,success,accept,100.0,100,100,100,100,100.0,low_risk,18.132203102111816,,0.03781200855888925,0.05979435608257803,2,0,
+plan_07_fd_implicit_euler_200,success,accept,100.0,100,100,100,100,100.0,low_risk,17.843252897262573,,2.831691422420919e-14,4.5558829755284694e-14,2,0,
+plan_09_fem_imex_rk2_80,success,accept,100.0,100,100,100,100,100.0,low_risk,17.860865116119385,,63.2124470130227,81.03571792338386,2,0,

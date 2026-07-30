@@ -1,0 +1,327 @@
+[
+  {
+    "plan_id": "plan_spectral_chebyshev_64_runge_kutta4",
+    "plan": {
+      "plan_id": "plan_spectral_chebyshev_64_runge_kutta4",
+      "description": "Use spectral collocation with Chebyshev points (64 points) in space and classical explicit 4th-order Runge-Kutta for time stepping.",
+      "literature_reference": "Trefethen, L. N. (2000). Spectral Methods in MATLAB. SIAM.",
+      "spatial_discretization": {
+        "scheme": "spectral_chebyshev",
+        "Nx": 64,
+        "Ny": null,
+        "Nz": null,
+        "order": null,
+        "extra_parameters": {
+          "boundary_conditions": "Dirichlet"
+        }
+      },
+      "time_stepping": {
+        "method": "RK4",
+        "dt": 0.001,
+        "Nt": 5000,
+        "t_final": 5.0,
+        "explicit_or_implicit": "explicit",
+        "order": 4,
+        "extra_parameters": {}
+      },
+      "_llm_score": 93,
+      "_llm_score_rationale": "Spectral Chebyshev methods are highly accurate for smooth solutions like this one. RK4 is efficient and easy to implement. Computational cost is higher due to small dt, but accuracy is excellent."
+    },
+    "metrics": {
+      "runtime_s": 10.32794976234436,
+      "l2_error": 4.196235327687275e-14,
+      "max_error": 4.9404924595819466e-14,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "analytic_error_note": null,
+      "explicit_l2_required": true,
+      "quality_metric_valid": true,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/original24_wave_euler_stability_rerun_2026-07-11/ablation_2026-07-11_20-40-06/no_pipeline_stability/run_wave_1d_dirichlet_sine_2026-07-11_20-42-50/code/plan_plan_spectral_chebyshev_64_runge_kutta4/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 10.520610094070435
+  },
+  {
+    "plan_id": "plan_fem_quadratic_100_elements_generalized_alpha",
+    "plan": {
+      "plan_id": "plan_fem_quadratic_100_elements_generalized_alpha",
+      "description": "Use quadratic finite elements with 100 elements and generalized-alpha method for time integration to provide numerical dissipation control.",
+      "literature_reference": "Chung, J., & Hulbert, G. M. (1993). A time integration algorithm for structural dynamics with improved numerical dissipation: The generalized-alpha method. Journal of Applied Mechanics.",
+      "spatial_discretization": {
+        "scheme": "finite_element_quadratic",
+        "Nx": 100,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "boundary_conditions": "Dirichlet"
+        }
+      },
+      "time_stepping": {
+        "method": "generalized-alpha",
+        "dt": 0.01,
+        "Nt": 500,
+        "t_final": 5.0,
+        "explicit_or_implicit": "implicit",
+        "order": 2,
+        "extra_parameters": {
+          "rho_inf": 0.8
+        }
+      },
+      "_llm_score": 90,
+      "_llm_score_rationale": "Quadratic FEM with 100 elements and generalized-alpha time integration offers high accuracy and good numerical dissipation control. Computational cost is higher but justified by accuracy and robustness."
+    },
+    "metrics": {
+      "runtime_s": 16.252650022506714,
+      "l2_error": 0.9999999999985858,
+      "max_error": 1.0,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 1,
+      "restart_round": 2,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "analytic_error_note": null,
+      "explicit_l2_required": true,
+      "quality_metric_valid": true,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/original24_wave_euler_stability_rerun_2026-07-11/ablation_2026-07-11_20-40-06/no_pipeline_stability/run_wave_1d_dirichlet_sine_2026-07-11_20-42-50/code/plan_plan_fem_quadratic_100_elements_generalized_alpha/code_Dense_R2_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 1,
+    "total_coarse_attempts": 2,
+    "total_dense_attempts": 1,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 57.24007606506348
+  },
+  {
+    "plan_id": "plan_fdm_high_order_8th_explicit_runge_kutta",
+    "plan": {
+      "plan_id": "plan_fdm_high_order_8th_explicit_runge_kutta",
+      "description": "Use 8th-order finite difference scheme in space with 80 grid points and explicit classical 4th-order Runge-Kutta time stepping.",
+      "literature_reference": "Fornberg, B. (1996). A Practical Guide to Pseudospectral Methods. Cambridge University Press.",
+      "spatial_discretization": {
+        "scheme": "finite_difference_central",
+        "Nx": 80,
+        "Ny": null,
+        "Nz": null,
+        "order": 8,
+        "extra_parameters": {
+          "boundary_conditions": "Dirichlet"
+        }
+      },
+      "time_stepping": {
+        "method": "RK4",
+        "dt": 0.001,
+        "Nt": 5000,
+        "t_final": 5.0,
+        "explicit_or_implicit": "explicit",
+        "order": 4,
+        "extra_parameters": {}
+      },
+      "_llm_score": 88,
+      "_llm_score_rationale": "8th-order finite differences with RK4 provide high accuracy and efficiency for smooth problems. Nx=80 is sufficient, and implementation is manageable, though boundary treatment is more complex."
+    },
+    "metrics": {
+      "runtime_s": 32.39358305931091,
+      "l2_error": Infinity,
+      "max_error": 4.95622955999328e+301,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "analytic_error_note": null,
+      "explicit_l2_required": true,
+      "quality_metric_valid": true,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/original24_wave_euler_stability_rerun_2026-07-11/ablation_2026-07-11_20-40-06/no_pipeline_stability/run_wave_1d_dirichlet_sine_2026-07-11_20-42-50/code/plan_plan_fdm_high_order_8th_explicit_runge_kutta/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 3,
+    "total_dense_attempts": 1,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 32.64705729484558
+  },
+  {
+    "plan_id": "plan_spectral_fourier_128_leapfrog",
+    "plan": {
+      "plan_id": "plan_spectral_fourier_128_leapfrog",
+      "description": "Use Fourier spectral method with 128 modes and leapfrog explicit time stepping, applying Dirichlet BCs via penalty or tau method.",
+      "literature_reference": "Boyd, J. P. (2001). Chebyshev and Fourier Spectral Methods. Dover Publications.",
+      "spatial_discretization": {
+        "scheme": "spectral_fourier",
+        "Nx": 128,
+        "Ny": null,
+        "Nz": null,
+        "order": null,
+        "extra_parameters": {
+          "boundary_conditions": "Dirichlet (enforced via penalty)"
+        }
+      },
+      "time_stepping": {
+        "method": "leapfrog",
+        "dt": 0.002,
+        "Nt": 2500,
+        "t_final": 5.0,
+        "explicit_or_implicit": "explicit",
+        "order": 2,
+        "extra_parameters": {}
+      },
+      "_llm_score": 85,
+      "_llm_score_rationale": "Fourier spectral methods are very accurate for periodic problems, but here Dirichlet BCs require special treatment, which can complicate implementation. High spatial resolution and leapfrog are otherwise suitable."
+    },
+    "metrics": {
+      "runtime_s": 45.92247009277344,
+      "l2_error": 4.742935289481321e-11,
+      "max_error": 1.0846745723824824e-10,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 2,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "analytic_error_note": null,
+      "explicit_l2_required": true,
+      "quality_metric_valid": true,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/original24_wave_euler_stability_rerun_2026-07-11/ablation_2026-07-11_20-40-06/no_pipeline_stability/run_wave_1d_dirichlet_sine_2026-07-11_20-42-50/code/plan_plan_spectral_fourier_128_leapfrog/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 3,
+    "total_dense_attempts": 2,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 46.12272381782532
+  },
+  {
+    "plan_id": "plan_fdm_spectral_element_p3_newmark",
+    "plan": {
+      "plan_id": "plan_fdm_spectral_element_p3_newmark",
+      "description": "Use spectral element method with polynomial degree 3 and 20 elements combined with Newmark-beta implicit time integration.",
+      "literature_reference": "Patera, A. T. (1984). A spectral element method for fluid dynamics: Laminar flow in a channel expansion. Journal of Computational Physics.",
+      "spatial_discretization": {
+        "scheme": "spectral_element",
+        "Nx": 20,
+        "Ny": null,
+        "Nz": null,
+        "order": 3,
+        "extra_parameters": {
+          "boundary_conditions": "Dirichlet"
+        }
+      },
+      "time_stepping": {
+        "method": "Newmark-beta",
+        "dt": 0.02,
+        "Nt": 250,
+        "t_final": 5.0,
+        "explicit_or_implicit": "implicit",
+        "order": 2,
+        "extra_parameters": {
+          "beta": 0.25,
+          "gamma": 0.5
+        }
+      },
+      "_llm_score": 83,
+      "_llm_score_rationale": "Spectral element methods combine high accuracy with geometric flexibility. P3 with 20 elements is efficient, and Newmark-beta is robust. Implementation is more complex but justified for accuracy."
+    },
+    "metrics": {
+      "runtime_s": 28.24437713623047,
+      "l2_error": 1.7152724498525475e+64,
+      "max_error": 1.9714240165183668e+64,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "analytic_error_note": null,
+      "explicit_l2_required": true,
+      "quality_metric_valid": true,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/original24_wave_euler_stability_rerun_2026-07-11/ablation_2026-07-11_20-40-06/no_pipeline_stability/run_wave_1d_dirichlet_sine_2026-07-11_20-42-50/code/plan_plan_fdm_spectral_element_p3_newmark/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 2,
+    "total_dense_attempts": 1,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 28.508251905441284
+  }
+]

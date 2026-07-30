@@ -1,0 +1,19 @@
+{
+  "definition": "After a Blind Evaluator selection is frozen, map its alias through the private alias map and rank the selected candidate's authoritative evaluator-side diagnostic among candidates in the same frozen pool under the final metric policy. Rank 1 is the smallest value; tied values share the smallest applicable rank.",
+  "blind_selected_quality_pass_count": 12,
+  "blind_selected_quality_pass_rate": 0.5,
+  "lowest_diagnostic_count": 7,
+  "lowest_diagnostic_rate": 0.2916666666666667,
+  "metric_priority": [
+    "l2_error",
+    "implicit_residual",
+    "term_balanced_relative_residual"
+  ],
+  "quality_threshold": 0.01,
+  "row_count": 24,
+  "status_counts": {
+    "ranked": 24
+  },
+  "within_top_3_count": 14,
+  "within_top_3_rate": 0.5833333333333334
+}

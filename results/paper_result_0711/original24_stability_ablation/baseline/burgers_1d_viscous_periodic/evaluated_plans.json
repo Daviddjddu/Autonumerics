@@ -1,0 +1,383 @@
+[
+  {
+    "plan_id": "plan_01_fd_cn_100",
+    "plan": {
+      "plan_id": "plan_01_fd_cn_100",
+      "description": "Finite difference with 2nd-order central differences in space and Crank-Nicolson implicit time stepping for stability and moderate accuracy.",
+      "literature_reference": "Strikwerda, J. C. (2004). Finite Difference Schemes and Partial Differential Equations.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 100,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "boundary_conditions": "periodic",
+          "derivative_approximations": "central_difference"
+        }
+      },
+      "time_stepping": {
+        "method": "Crank-Nicolson",
+        "dt": 0.001,
+        "Nt": 200,
+        "t_final": 0.2,
+        "explicit_or_implicit": "implicit",
+        "order": 2,
+        "extra_parameters": {
+          "stability": "unconditionally stable for diffusion, stable for convection-diffusion with moderate CFL",
+          "notes": "Implicit treatment of diffusion and trapezoidal rule for convection"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_01_fd_cn_100",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Crank-Nicolson with central differences is stable and accurate for convection-diffusion, and the plan is fully accepted by the evaluator with no red flags."
+    },
+    "metrics": {
+      "runtime_s": 21.44994807243347,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 0.05838396911037584,
+      "relative_residual": 0.09310932756290545,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "final_code_path": "corrected_results/ablation_study/stability/ablation_2026-07-09_02-44-26/baseline/run_burgers_1d_viscous_periodic_2026-07-09_05-30-21/code/plan_plan_01_fd_cn_100/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1
+  },
+  {
+    "plan_id": "plan_04_spectral_fourier_imex_128",
+    "plan": {
+      "plan_id": "plan_04_spectral_fourier_imex_128",
+      "description": "Fourier spectral method in space with IMEX time stepping: implicit diffusion and explicit convection, moderate resolution.",
+      "literature_reference": "Trefethen, L. N. (2000). Spectral Methods in MATLAB.",
+      "spatial_discretization": {
+        "scheme": "spectral",
+        "Nx": 128,
+        "Ny": null,
+        "Nz": null,
+        "order": null,
+        "extra_parameters": {
+          "basis": "Fourier",
+          "boundary_conditions": "periodic"
+        }
+      },
+      "time_stepping": {
+        "method": "IMEX RK",
+        "dt": 0.001,
+        "Nt": 200,
+        "t_final": 0.2,
+        "explicit_or_implicit": "semi-implicit",
+        "order": 3,
+        "extra_parameters": {
+          "implicit_part": "diffusion",
+          "explicit_part": "convection",
+          "notes": "Allows larger dt than fully explicit schemes"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_04_spectral_fourier_imex_128",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "Periodic boundary conditions are compatible with spectral discretization.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Spectral Fourier with IMEX is highly stable and accurate for periodic convection-diffusion; fully accepted by evaluator with no issues."
+    },
+    "metrics": {
+      "runtime_s": 19.596000909805298,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 0.009112044303835934,
+      "relative_residual": 0.014561362887852994,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "final_code_path": "corrected_results/ablation_study/stability/ablation_2026-07-09_02-44-26/baseline/run_burgers_1d_viscous_periodic_2026-07-09_05-30-21/code/plan_plan_04_spectral_fourier_imex_128/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1
+  },
+  {
+    "plan_id": "plan_05_fem_crank_nicolson_50",
+    "plan": {
+      "plan_id": "plan_05_fem_crank_nicolson_50",
+      "description": "Finite element method with linear elements and Crank-Nicolson time stepping, low spatial resolution for robustness.",
+      "literature_reference": "Brenner, S. C. & Scott, L. R. (2008). The Mathematical Theory of Finite Element Methods.",
+      "spatial_discretization": {
+        "scheme": "fem",
+        "Nx": 50,
+        "Ny": null,
+        "Nz": null,
+        "order": 1,
+        "extra_parameters": {
+          "element_type": "linear Lagrange",
+          "boundary_conditions": "periodic"
+        }
+      },
+      "time_stepping": {
+        "method": "Crank-Nicolson",
+        "dt": 0.002,
+        "Nt": 100,
+        "t_final": 0.2,
+        "explicit_or_implicit": "implicit",
+        "order": 2,
+        "extra_parameters": {
+          "notes": "Stable implicit scheme suitable for diffusion-dominated problems"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_05_fem_crank_nicolson_50",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "FEM with Crank-Nicolson is robust and stable, though low spatial resolution; fully accepted by evaluator with no red flags."
+    },
+    "metrics": {
+      "runtime_s": 90.59852504730225,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 0.1389608375756111,
+      "relative_residual": 5.0342378748453775,
+      "num_attempts": 3,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "final_code_path": "corrected_results/ablation_study/stability/ablation_2026-07-09_02-44-26/baseline/run_burgers_1d_viscous_periodic_2026-07-09_05-30-21/code/plan_plan_05_fem_crank_nicolson_50/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 3,
+    "total_dense_attempts": 3
+  },
+  {
+    "plan_id": "plan_08_fem_backward_euler_100",
+    "plan": {
+      "plan_id": "plan_08_fem_backward_euler_100",
+      "description": "Finite element method with linear elements and backward Euler implicit time stepping for robust stability at moderate resolution.",
+      "literature_reference": "Brenner, S. C. & Scott, L. R. (2008). The Mathematical Theory of Finite Element Methods.",
+      "spatial_discretization": {
+        "scheme": "fem",
+        "Nx": 100,
+        "Ny": null,
+        "Nz": null,
+        "order": 1,
+        "extra_parameters": {
+          "element_type": "linear Lagrange",
+          "boundary_conditions": "periodic"
+        }
+      },
+      "time_stepping": {
+        "method": "Backward Euler",
+        "dt": 0.005,
+        "Nt": 40,
+        "t_final": 0.2,
+        "explicit_or_implicit": "implicit",
+        "order": 1,
+        "extra_parameters": {
+          "notes": "Unconditionally stable implicit method, good for stiff diffusion"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_08_fem_backward_euler_100",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "FEM with backward Euler is robust and unconditionally stable, suitable for diffusion; fully accepted by evaluator."
+    },
+    "metrics": {
+      "runtime_s": 15.217680215835571,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 0.017534142638566147,
+      "relative_residual": 33.355930805899014,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "final_code_path": "corrected_results/ablation_study/stability/ablation_2026-07-09_02-44-26/baseline/run_burgers_1d_viscous_periodic_2026-07-09_05-30-21/code/plan_plan_08_fem_backward_euler_100/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1
+  },
+  {
+    "plan_id": "plan_10_fv_central_diffusion_upwind_convection_imex_128",
+    "plan": {
+      "plan_id": "plan_10_fv_central_diffusion_upwind_convection_imex_128",
+      "description": "Finite volume with central difference for diffusion and upwind for convection combined in an IMEX time stepping scheme, moderate resolution.",
+      "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+      "spatial_discretization": {
+        "scheme": "finite_volume",
+        "Nx": 128,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "convection_flux": "upwind",
+          "diffusion_flux": "central_difference",
+          "boundary_conditions": "periodic"
+        }
+      },
+      "time_stepping": {
+        "method": "IMEX RK",
+        "dt": 0.001,
+        "Nt": 200,
+        "t_final": 0.2,
+        "explicit_or_implicit": "semi-implicit",
+        "order": 2,
+        "extra_parameters": {
+          "implicit_part": "diffusion",
+          "explicit_part": "convection",
+          "notes": "Stable and efficient for convection-diffusion problems"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_10_fv_central_diffusion_upwind_convection_imex_128",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "The spatial discretization is compatible with transport/shock-capturing needs.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "IMEX FV with upwind convection and central diffusion is stable and efficient for convection-diffusion; fully accepted by evaluator."
+    },
+    "metrics": {
+      "runtime_s": 16.679394006729126,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 34.2396232089523,
+      "relative_residual": 50.557868825391445,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "final_code_path": "corrected_results/ablation_study/stability/ablation_2026-07-09_02-44-26/baseline/run_burgers_1d_viscous_periodic_2026-07-09_05-30-21/code/plan_plan_10_fv_central_diffusion_upwind_convection_imex_128/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1
+  }
+]

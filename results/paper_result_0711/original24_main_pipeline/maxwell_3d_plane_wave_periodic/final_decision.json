@@ -1,0 +1,26 @@
+{
+  "best_plan_id": "plan_01_fd_rk4_spectral_spatial",
+  "reasoning": "Plan 01 employs a Fourier spectral method in space and explicit RK4 time stepping, which is ideal for the 3D Maxwell system with periodic boundary conditions. The method is highly accurate for smooth, periodic problems, as evidenced by its extremely low L2 error (8.33e-11), which is orders of magnitude better than the other successful plans. Although its runtime (65.25 s) is higher than the others, the accuracy gain is substantial and justifies the additional computational cost. All other plans either failed or have significantly higher errors. Plan 10, while efficient and stable, has an L2 error (2.85e-3) that is much larger than Plan 01. Plan 07, despite using a spectral element method, has an L2 error (~1.0) that is unacceptably high. Thus, Plan 01 is the clear choice for best balancing accuracy and appropriate method selection for this problem.",
+  "ranking": [
+    {
+      "plan_id": "plan_01_fd_rk4_spectral_spatial",
+      "rank": 1
+    },
+    {
+      "plan_id": "plan_10_fd_central_diff_rk2_medium_res",
+      "rank": 2
+    },
+    {
+      "plan_id": "plan_07_fd_spectral_element_rk4",
+      "rank": 3
+    },
+    {
+      "plan_id": "plan_04_fd_central_diff_imex_euler",
+      "rank": 4
+    },
+    {
+      "plan_id": "plan_09_fd_upwind_rk3_low_res",
+      "rank": 5
+    }
+  ]
+}

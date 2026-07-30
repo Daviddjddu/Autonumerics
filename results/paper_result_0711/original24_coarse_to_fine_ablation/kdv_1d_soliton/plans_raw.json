@@ -1,0 +1,316 @@
+[
+  {
+    "plan_id": "plan_fd_rk4_medium",
+    "description": "Medium-resolution 4th-order finite difference spatial discretization with classical explicit RK4 time stepping for the KdV equation with periodic BCs.",
+    "literature_reference": "Strikwerda (2004), standard Runge-Kutta time integration for nonstiff semi-discrete systems.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 256,
+      "Ny": null,
+      "Nz": null,
+      "order": 4,
+      "extra_parameters": {
+        "derivative_approximations": "central difference for u_x and u_xxx",
+        "periodic_bc": true,
+        "domain": [
+          -20.0,
+          20.0
+        ]
+      }
+    },
+    "time_stepping": {
+      "method": "RK4",
+      "dt": 0.001,
+      "Nt": 1000,
+      "t_final": 1.0,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {
+        "cfl_condition": "dt chosen to satisfy stability for explicit RK4 with 4th order FD",
+        "output_dt": 0.001
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_cn_implicit_highres",
+    "description": "High-resolution 6th-order finite difference spatial discretization with implicit Crank-Nicolson time stepping to handle dispersive term implicitly and nonlinear term explicitly (IMEX).",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 512,
+      "Ny": null,
+      "Nz": null,
+      "order": 6,
+      "extra_parameters": {
+        "derivative_approximations": "central difference for u_x and u_xxx",
+        "periodic_bc": true,
+        "domain": [
+          -20.0,
+          20.0
+        ]
+      }
+    },
+    "time_stepping": {
+      "method": "Crank-Nicolson IMEX",
+      "dt": 0.01,
+      "Nt": 100,
+      "t_final": 1.0,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 2,
+      "extra_parameters": {
+        "nonlinear_term": "explicit RK2",
+        "linear_dispersive_term": "implicit CN",
+        "output_dt": 0.01
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_loworder_rk3_coarse",
+    "description": "Coarse grid 2nd-order finite difference spatial discretization with strong stability preserving explicit RK3 time stepping for robustness.",
+    "literature_reference": "Strikwerda (2004), finite difference schemes on structured grids.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 128,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "derivative_approximations": "central difference for u_x and u_xxx",
+        "periodic_bc": true,
+        "domain": [
+          -20.0,
+          20.0
+        ]
+      }
+    },
+    "time_stepping": {
+      "method": "SSP RK3",
+      "dt": 0.0005,
+      "Nt": 2000,
+      "t_final": 1.0,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "cfl_condition": "dt chosen conservatively for stability",
+        "output_dt": 0.0005
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_spectral_like_256_rk4",
+    "description": "Medium resolution 4th-order finite difference with spectral-like accuracy using compact finite differences and explicit RK4 time stepping.",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 256,
+      "Ny": null,
+      "Nz": null,
+      "order": 6,
+      "extra_parameters": {
+        "derivative_approximations": "compact finite difference schemes for u_x and u_xxx",
+        "periodic_bc": true,
+        "domain": [
+          -20.0,
+          20.0
+        ]
+      }
+    },
+    "time_stepping": {
+      "method": "RK4",
+      "dt": 0.001,
+      "Nt": 1000,
+      "t_final": 1.0,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {
+        "output_dt": 0.001
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_adi_implicit_medium",
+    "description": "Medium resolution 4th-order finite difference spatial discretization with implicit ADI scheme for time stepping to handle dispersive term efficiently.",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 256,
+      "Ny": null,
+      "Nz": null,
+      "order": 4,
+      "extra_parameters": {
+        "derivative_approximations": "central difference for u_x and u_xxx",
+        "periodic_bc": true,
+        "domain": [
+          -20.0,
+          20.0
+        ]
+      }
+    },
+    "time_stepping": {
+      "method": "ADI implicit",
+      "dt": 0.005,
+      "Nt": 200,
+      "t_final": 1.0,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "output_dt": 0.005
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_rk3_highres",
+    "description": "High resolution 6th-order finite difference spatial discretization with explicit SSP RK3 time stepping for improved accuracy and stability.",
+    "literature_reference": "Strikwerda (2004), finite difference schemes on structured grids.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 512,
+      "Ny": null,
+      "Nz": null,
+      "order": 6,
+      "extra_parameters": {
+        "derivative_approximations": "central difference for u_x and u_xxx",
+        "periodic_bc": true,
+        "domain": [
+          -20.0,
+          20.0
+        ]
+      }
+    },
+    "time_stepping": {
+      "method": "SSP RK3",
+      "dt": 0.0005,
+      "Nt": 2000,
+      "t_final": 1.0,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "output_dt": 0.0005
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_rk2_loworder_coarse",
+    "description": "Coarse grid 2nd-order finite difference spatial discretization with explicit RK2 time stepping for a low-cost exploratory simulation.",
+    "literature_reference": "Strikwerda (2004), standard Runge-Kutta time integration for nonstiff semi-discrete systems.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 128,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "derivative_approximations": "central difference for u_x and u_xxx",
+        "periodic_bc": true,
+        "domain": [
+          -20.0,
+          20.0
+        ]
+      }
+    },
+    "time_stepping": {
+      "method": "RK2",
+      "dt": 0.001,
+      "Nt": 1000,
+      "t_final": 1.0,
+      "explicit_or_implicit": "explicit",
+      "order": 2,
+      "extra_parameters": {
+        "output_dt": 0.001
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_imex_rk4_medium",
+    "description": "Medium resolution 4th-order finite difference spatial discretization with IMEX RK4 time stepping: implicit for linear dispersive term, explicit for nonlinear term.",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 256,
+      "Ny": null,
+      "Nz": null,
+      "order": 4,
+      "extra_parameters": {
+        "derivative_approximations": "central difference for u_x and u_xxx",
+        "periodic_bc": true,
+        "domain": [
+          -20.0,
+          20.0
+        ]
+      }
+    },
+    "time_stepping": {
+      "method": "IMEX RK4",
+      "dt": 0.005,
+      "Nt": 200,
+      "t_final": 1.0,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 4,
+      "extra_parameters": {
+        "output_dt": 0.005
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_rk4_highres_small_dt",
+    "description": "High resolution 8th-order finite difference spatial discretization with explicit RK4 time stepping and small dt for high accuracy and stability.",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 1024,
+      "Ny": null,
+      "Nz": null,
+      "order": 8,
+      "extra_parameters": {
+        "derivative_approximations": "central difference for u_x and u_xxx",
+        "periodic_bc": true,
+        "domain": [
+          -20.0,
+          20.0
+        ]
+      }
+    },
+    "time_stepping": {
+      "method": "RK4",
+      "dt": 0.00025,
+      "Nt": 4000,
+      "t_final": 1.0,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {
+        "output_dt": 0.00025
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_cn_implicit_loworder",
+    "description": "Low resolution 2nd-order finite difference spatial discretization with fully implicit Crank-Nicolson time stepping for unconditional stability.",
+    "literature_reference": "Strikwerda (2004), finite difference schemes on structured grids.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 128,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "derivative_approximations": "central difference for u_x and u_xxx",
+        "periodic_bc": true,
+        "domain": [
+          -20.0,
+          20.0
+        ]
+      }
+    },
+    "time_stepping": {
+      "method": "Crank-Nicolson",
+      "dt": 0.01,
+      "Nt": 100,
+      "t_final": 1.0,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "output_dt": 0.01
+      }
+    }
+  }
+]

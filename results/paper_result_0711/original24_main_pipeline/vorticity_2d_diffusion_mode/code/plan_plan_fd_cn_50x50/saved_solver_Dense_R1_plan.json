@@ -1,0 +1,44 @@
+{
+  "plan_id": "plan_fd_cn_50x50",
+  "description": "Finite difference with second-order central differences in space and Crank-Nicolson implicit time stepping on a 50x50 grid",
+  "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+  "spatial_discretization": {
+    "scheme": "finite_difference",
+    "Nx": 50,
+    "Ny": 50,
+    "Nz": null,
+    "order": 2,
+    "extra_parameters": {
+      "stencil": "central_5_point_laplacian",
+      "boundary_conditions": "periodic"
+    }
+  },
+  "time_stepping": {
+    "method": "Crank-Nicolson",
+    "dt": 0.01,
+    "Nt": 50,
+    "t_final": 0.5,
+    "explicit_or_implicit": "implicit",
+    "order": 2,
+    "extra_parameters": {
+      "linear_solver": "direct or iterative",
+      "notes": "Unconditionally stable for diffusion; dt chosen for accuracy"
+    }
+  },
+  "_plan_evaluation": {
+    "plan_id": "plan_fd_cn_50x50",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  "_llm_score": 100,
+  "_llm_score_rationale": "Crank-Nicolson is unconditionally stable and second-order accurate for diffusion problems; the 50x50 grid is adequate for the smooth initial condition and periodic BCs. Pre-execution evaluation is fully positive."
+}

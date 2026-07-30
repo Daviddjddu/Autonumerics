@@ -1,0 +1,26 @@
+{
+  "best_plan_id": "plan_fd_adi_highres",
+  "reasoning": "All plans use appropriate implicit schemes for the 2D heat equation with Dirichlet boundary conditions and reasonable time steps. 'plan_finite_volume_crank_nicolson' is immediately disqualified due to catastrophic error (l2_error ~1e52), indicating a numerical instability or implementation failure. Among the remaining plans, 'plan_fd_adi_highres' achieves the lowest l2_error (1.62e-5) and max_error (1.33e-5), outperforming all others in accuracy. Its runtime (16.46s) is moderate and acceptable given its high accuracy. 'plan_fem_crank_nicolson_highres' is much faster (0.11s) but has a higher l2_error (2.71e-5), so the accuracy gain of 'plan_fd_adi_highres' justifies the extra runtime. 'plan_fd_crank_nicolson_mediumres' is less accurate and slower than 'plan_fd_adi_highres'. 'plan_finite_volume_backward_euler' is both less accurate and not significantly faster. Thus, 'plan_fd_adi_highres' best balances accuracy and efficiency.",
+  "ranking": [
+    {
+      "plan_id": "plan_fd_adi_highres",
+      "rank": 1
+    },
+    {
+      "plan_id": "plan_fem_crank_nicolson_highres",
+      "rank": 2
+    },
+    {
+      "plan_id": "plan_fd_crank_nicolson_mediumres",
+      "rank": 3
+    },
+    {
+      "plan_id": "plan_finite_volume_backward_euler",
+      "rank": 4
+    },
+    {
+      "plan_id": "plan_finite_volume_crank_nicolson",
+      "rank": 5
+    }
+  ]
+}

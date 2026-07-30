@@ -1,0 +1,28 @@
+[
+  {
+    "plan_id": "plan_04_spectral_fourier_ETD_RK4",
+    "description": "Use Fourier spectral method in space with Nx=128, Ny=128 and exponential time differencing Runge-Kutta 4th order (ETD-RK4) to efficiently handle stiffness from the linear diffusion term.",
+    "literature_reference": "Cox and Matthews, 2002, J. Comput. Phys.",
+    "spatial_discretization": {
+      "scheme": "fourier_spectral",
+      "Nx": 128,
+      "Ny": 128,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "ETD_RK4",
+      "dt": 0.001,
+      "Nt": 200,
+      "t_final": 0.2,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {}
+    },
+    "_llm_score": 95,
+    "_llm_score_rationale": "ETD-RK4 is state-of-the-art for stiff, periodic, nonlinear PDEs like Allen-Cahn. It efficiently handles stiffness, allows larger dt, and leverages spectral accuracy. Implementation is more complex but highly suitable and efficient."
+  }
+]

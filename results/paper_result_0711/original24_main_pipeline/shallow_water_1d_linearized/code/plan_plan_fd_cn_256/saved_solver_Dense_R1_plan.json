@@ -1,0 +1,44 @@
+{
+  "plan_id": "plan_fd_cn_256",
+  "description": "Second-order finite difference spatial discretization with Crank-Nicolson implicit time stepping on a fine grid",
+  "literature_reference": "Strikwerda (2004), Crank-Nicolson for stable implicit time integration of linear PDEs.",
+  "spatial_discretization": {
+    "scheme": "finite_difference",
+    "Nx": 256,
+    "Ny": null,
+    "Nz": null,
+    "order": 2,
+    "extra_parameters": {
+      "boundary_conditions": "periodic",
+      "derivative_approximation": "central_difference"
+    }
+  },
+  "time_stepping": {
+    "method": "Crank-Nicolson",
+    "dt": 0.05,
+    "Nt": 40,
+    "t_final": 2.0,
+    "explicit_or_implicit": "implicit",
+    "order": 2,
+    "extra_parameters": {
+      "output_dt": 0.05,
+      "linear_solver": "FFT-based solver exploiting periodic BCs"
+    }
+  },
+  "_plan_evaluation": {
+    "plan_id": "plan_fd_cn_256",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  "_llm_score": 100,
+  "_llm_score_rationale": "Accepted without red flags; Crank-Nicolson is stable and accurate for linear wave equations, and the fine grid ensures high resolution."
+}

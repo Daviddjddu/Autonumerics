@@ -1,0 +1,118 @@
+[
+  {
+    "plan_id": "plan_fd_loworder_5d",
+    "verdict": "accept_with_modification",
+    "total_score": 89.8,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 55,
+    "cost_score": 92,
+    "red_flags": [
+      "Grid spacing cannot be inferred from the plan/domain.",
+      "Grid resolution appears low for a multidimensional PDE."
+    ],
+    "recommended_changes": [
+      "Specify Nx/Ny/Nz and domain bounds so stability proxies can be checked.",
+      "Increase spatial resolution or justify the coarse grid with convergence checks."
+    ],
+    "reasoning_summary": "Grid is cheap but may be too coarse for multidimensional accuracy.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  {
+    "plan_id": "plan_fd_highorder_5d",
+    "verdict": "accept_with_modification",
+    "total_score": 94.8,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 80,
+    "cost_score": 92,
+    "red_flags": [
+      "Grid spacing cannot be inferred from the plan/domain."
+    ],
+    "recommended_changes": [
+      "Specify Nx/Ny/Nz and domain bounds so stability proxies can be checked."
+    ],
+    "reasoning_summary": "Grid is cheap but may be too coarse for multidimensional accuracy.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  {
+    "plan_id": "plan_fem_linear_5d",
+    "verdict": "accept_with_modification",
+    "total_score": 89.8,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 55,
+    "cost_score": 92,
+    "red_flags": [
+      "Grid spacing cannot be inferred from the plan/domain.",
+      "Grid resolution appears low for a multidimensional PDE."
+    ],
+    "recommended_changes": [
+      "Specify Nx/Ny/Nz and domain bounds so stability proxies can be checked.",
+      "Increase spatial resolution or justify the coarse grid with convergence checks."
+    ],
+    "reasoning_summary": "Grid is cheap but may be too coarse for multidimensional accuracy.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  {
+    "plan_id": "plan_fem_quadratic_5d",
+    "verdict": "accept_with_modification",
+    "total_score": 89.8,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 55,
+    "cost_score": 92,
+    "red_flags": [
+      "Grid spacing cannot be inferred from the plan/domain.",
+      "Grid resolution appears low for a multidimensional PDE."
+    ],
+    "recommended_changes": [
+      "Specify Nx/Ny/Nz and domain bounds so stability proxies can be checked.",
+      "Increase spatial resolution or justify the coarse grid with convergence checks."
+    ],
+    "reasoning_summary": "Grid is cheap but may be too coarse for multidimensional accuracy.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  {
+    "plan_id": "plan_fd_spectral_5d",
+    "verdict": "accept_with_modification",
+    "total_score": 94.8,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 80,
+    "cost_score": 92,
+    "red_flags": [
+      "Grid spacing cannot be inferred from the plan/domain."
+    ],
+    "recommended_changes": [
+      "Specify Nx/Ny/Nz and domain bounds so stability proxies can be checked."
+    ],
+    "reasoning_summary": "Grid is cheap but may be too coarse for multidimensional accuracy.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  {
+    "plan_id": "plan_fem_hp_5d",
+    "verdict": "accept_with_modification",
+    "total_score": 89.8,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 55,
+    "cost_score": 92,
+    "red_flags": [
+      "Grid spacing cannot be inferred from the plan/domain.",
+      "Grid resolution appears low for a multidimensional PDE."
+    ],
+    "recommended_changes": [
+      "Specify Nx/Ny/Nz and domain bounds so stability proxies can be checked.",
+      "Increase spatial resolution or justify the coarse grid with convergence checks."
+    ],
+    "reasoning_summary": "Grid is cheap but may be too coarse for multidimensional accuracy.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  }
+]

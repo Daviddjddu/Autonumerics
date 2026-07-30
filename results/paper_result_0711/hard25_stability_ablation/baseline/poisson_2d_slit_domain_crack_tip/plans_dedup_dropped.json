@@ -1,0 +1,57 @@
+[
+  {
+    "plan_id": "plan_04_fd_nonuniform_grid_refined_near_crack",
+    "duplicate_of": "plan_03_fd_uniform_grid_2nd_order",
+    "signature": [
+      "finite_difference",
+      2,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "plan_id": "plan_05_fem_mixed_order_elements",
+    "duplicate_of": "plan_01_fem_triangular_mesh",
+    "signature": [
+      "finite_element_galerkin",
+      1,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "plan_id": "plan_07_fem_discontinuous_galerkin",
+    "duplicate_of": "plan_01_fem_triangular_mesh",
+    "signature": [
+      "finite_element_galerkin",
+      1,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "plan_id": "plan_09_fd_mimetic_finite_difference",
+    "duplicate_of": "plan_03_fd_uniform_grid_2nd_order",
+    "signature": [
+      "finite_difference",
+      2,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "plan_id": "plan_10_fem_nonconforming_elements",
+    "duplicate_of": "plan_01_fem_triangular_mesh",
+    "signature": [
+      "finite_element_galerkin",
+      1,
+      null,
+      null,
+      null
+    ]
+  }
+]

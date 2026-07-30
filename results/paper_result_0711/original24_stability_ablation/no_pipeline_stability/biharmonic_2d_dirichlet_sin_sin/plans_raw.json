@@ -1,0 +1,256 @@
+[
+  {
+    "plan_id": "plan_01_fdm_2nd_order",
+    "description": "Use a second-order finite difference method on a uniform grid with 50x50 points to discretize the biharmonic operator via a standard 13-point stencil. Solve the resulting linear system directly using a sparse direct solver.",
+    "literature_reference": "Lele, S.K., 'Compact finite difference schemes with spectral-like resolution', J. Comput. Phys., 1992.",
+    "spatial_discretization": {
+      "scheme": "finite difference",
+      "Nx": 50,
+      "Ny": 50,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "stencil": "13-point biharmonic stencil",
+        "grid_type": "uniform"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_02_fem_lagrange_p2",
+    "description": "Apply a finite element method using quadratic (P2) Lagrange elements on a structured triangular mesh with approximately 2000 elements. Enforce Navier boundary conditions weakly and solve the resulting linear system with a conjugate gradient solver preconditioned by algebraic multigrid.",
+    "literature_reference": "Brenner, S.C. and Scott, L.R., 'The Mathematical Theory of Finite Element Methods', 2008.",
+    "spatial_discretization": {
+      "scheme": "finite element",
+      "Nx": 45,
+      "Ny": 45,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "element_type": "Lagrange P2",
+        "mesh_type": "structured triangular",
+        "boundary_condition_implementation": "weak enforcement"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_03_spectral_chebyshev",
+    "description": "Use a spectral collocation method with Chebyshev polynomials on a 40x40 grid. Enforce Navier boundary conditions strongly by modifying the differentiation matrices. Solve the resulting dense linear system using a direct solver.",
+    "literature_reference": "Trefethen, L.N., 'Spectral Methods in MATLAB', 2000.",
+    "spatial_discretization": {
+      "scheme": "spectral collocation",
+      "Nx": 40,
+      "Ny": 40,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "basis": "Chebyshev polynomials",
+        "collocation_points": "Gauss-Lobatto"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_04_fdm_4th_order",
+    "description": "Employ a fourth-order finite difference scheme on a 60x60 uniform grid using a 25-point stencil for the biharmonic operator. Solve the resulting sparse linear system with a multigrid solver tailored for biharmonic problems.",
+    "literature_reference": "Levin, D., 'High-order finite difference methods for the biharmonic equation', J. Comput. Phys., 1998.",
+    "spatial_discretization": {
+      "scheme": "finite difference",
+      "Nx": 60,
+      "Ny": 60,
+      "Nz": null,
+      "order": 4,
+      "extra_parameters": {
+        "stencil": "25-point biharmonic stencil",
+        "grid_type": "uniform"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_05_fem_argyris_element",
+    "description": "Use the Argyris finite element method (fifth-order) on an unstructured triangular mesh with about 1000 elements to capture the biharmonic operator with high accuracy. Enforce Navier boundary conditions strongly. Solve the linear system with a direct sparse solver.",
+    "literature_reference": "Argyris, J.H., Fried, I., and Scharpf, D.W., 'The TUBA family of plate elements for the matrix displacement method', The Aeronautical Journal, 1968.",
+    "spatial_discretization": {
+      "scheme": "finite element",
+      "Nx": 32,
+      "Ny": 32,
+      "Nz": null,
+      "order": 5,
+      "extra_parameters": {
+        "element_type": "Argyris",
+        "mesh_type": "unstructured triangular",
+        "boundary_condition_implementation": "strong enforcement"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_06_fdm_mixed_formulation",
+    "description": "Use a mixed finite difference formulation that splits the biharmonic equation into two coupled Poisson equations. Discretize each with second-order finite differences on a 50x50 uniform grid and solve the coupled system iteratively with a block Gauss-Seidel method.",
+    "literature_reference": "Glowinski, R., 'Numerical Methods for Nonlinear Variational Problems', 1984.",
+    "spatial_discretization": {
+      "scheme": "finite difference (mixed formulation)",
+      "Nx": 50,
+      "Ny": 50,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "formulation": "split biharmonic into two Poisson",
+        "grid_type": "uniform"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_07_isogeometric_analysis",
+    "description": "Apply isogeometric analysis (IGA) using cubic B-splines with maximum continuity (C2) on a 30x30 control point grid. Enforce Navier boundary conditions strongly and solve the resulting linear system with a direct solver.",
+    "literature_reference": "Cottrell, J.A., Hughes, T.J.R., and Bazilevs, Y., 'Isogeometric Analysis: Toward Integration of CAD and FEA', 2009.",
+    "spatial_discretization": {
+      "scheme": "isogeometric analysis",
+      "Nx": 30,
+      "Ny": 30,
+      "Nz": null,
+      "order": 3,
+      "extra_parameters": {
+        "basis": "cubic B-splines",
+        "continuity": "C2"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_08_spectral_fourier",
+    "description": "Use a Fourier spectral method with 64x64 modes on the unit square with periodic extension and enforce Navier boundary conditions by penalty method. Solve the resulting linear system in spectral space.",
+    "literature_reference": "Canuto, C., Hussaini, M.Y., Quarteroni, A., and Zang, T.A., 'Spectral Methods: Fundamentals in Single Domains', 2006.",
+    "spatial_discretization": {
+      "scheme": "spectral Fourier",
+      "Nx": 64,
+      "Ny": 64,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "basis": "Fourier modes",
+        "boundary_condition_implementation": "penalty method"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_09_meshless_rbf_collocation",
+    "description": "Use a meshless radial basis function (RBF) collocation method with Gaussian kernels on 1000 scattered points in the domain. Enforce Navier boundary conditions by collocation. Solve the dense linear system with an iterative solver.",
+    "literature_reference": "Fasshauer, G.E., 'Meshfree Approximation Methods with MATLAB', 2007.",
+    "spatial_discretization": {
+      "scheme": "meshless RBF collocation",
+      "Nx": 1000,
+      "Ny": null,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "kernel": "Gaussian",
+        "shape_parameter": 1.0,
+        "point_distribution": "scattered"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_10_discontinuous_galerkin",
+    "description": "Employ a discontinuous Galerkin (DG) method with polynomial degree 3 on a structured quadrilateral mesh with 40x40 elements. Use interior penalty formulation to handle the biharmonic operator and enforce Navier boundary conditions weakly. Solve the linear system with a block preconditioned GMRES solver.",
+    "literature_reference": "Arnold, D.N., Brezzi, F., Cockburn, B., and Marini, L.D., 'Unified analysis of discontinuous Galerkin methods for elliptic problems', SIAM J. Numer. Anal., 2002.",
+    "spatial_discretization": {
+      "scheme": "discontinuous Galerkin",
+      "Nx": 40,
+      "Ny": 40,
+      "Nz": null,
+      "order": 3,
+      "extra_parameters": {
+        "element_type": "quadrilateral",
+        "penalty_parameter": 10.0,
+        "boundary_condition_implementation": "weak enforcement"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "best_plan_id": "plan_03_pseudospectral_IMEX",
+  "reasoning": "All plans are evaluated using the analytic L2 error, so the primary criterion is the smallest L2 error. Plan_03_pseudospectral_IMEX achieves the lowest L2 error (4.86), outperforming all other plans in accuracy. Although its runtime (23.71 s) is higher than others, the improvement in accuracy is significant and justifies the additional computational cost. The next best plans (plan_01_spectral_ETDRK4, plan_06_spectral_deferred_correction, and plan_10_pseudo_spectral_Splitting) have similar, but higher, L2 errors (5.01–5.04) and are faster, but the accuracy gain from plan_03_pseudospectral_IMEX is substantial enough to warrant its selection. Plan_08_pseudospectral_Rosenbrock is both less accurate and not the fastest, so it ranks lowest.",
+  "ranking": [
+    {"plan_id": "plan_03_pseudospectral_IMEX", "rank": 1},
+    {"plan_id": "plan_01_spectral_ETDRK4", "rank": 2},
+    {"plan_id": "plan_06_spectral_deferred_correction", "rank": 3},
+    {"plan_id": "plan_10_pseudo_spectral_Splitting", "rank": 4},
+    {"plan_id": "plan_08_pseudospectral_Rosenbrock", "rank": 5}
+  ]
+}

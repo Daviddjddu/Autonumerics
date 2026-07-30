@@ -1,0 +1,383 @@
+[
+  {
+    "plan_id": "fd_2nd_order_uniform_50x50",
+    "plan": {
+      "plan_id": "fd_2nd_order_uniform_50x50",
+      "description": "Second-order central finite difference discretization on a 50x50 uniform grid with direct sparse solver",
+      "literature_reference": "Strikwerda (2004), finite-difference elliptic discretizations",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 50,
+        "Ny": 50,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "grid_type": "uniform",
+          "boundary_condition": "homogeneous Dirichlet"
+        }
+      },
+      "time_stepping": {
+        "method": null,
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": null,
+        "order": null,
+        "extra_parameters": {}
+      },
+      "_plan_evaluation": {
+        "plan_id": "fd_2nd_order_uniform_50x50",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Standard second-order finite difference discretization for elliptic PDEs on a uniform grid is robust, efficient, and well-suited for this problem. Pre-execution evaluation found no issues."
+    },
+    "branch_name": "coarse_to_dense",
+    "metrics": {
+      "branch_name": "coarse_to_dense",
+      "runtime_s": 0.23874187469482422,
+      "l2_error": 0.00034262228387231736,
+      "max_error": 0.00034227030675892944,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1,
+    "execution_stage_runtime_s": 0.23874187469482422
+  },
+  {
+    "plan_id": "fd_4th_order_uniform_50x50",
+    "plan": {
+      "plan_id": "fd_4th_order_uniform_50x50",
+      "description": "Fourth-order accurate finite difference scheme on a 50x50 uniform grid with homogeneous Dirichlet BC",
+      "literature_reference": "Strikwerda (2004), higher-order finite difference elliptic discretizations",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 50,
+        "Ny": 50,
+        "Nz": null,
+        "order": 4,
+        "extra_parameters": {
+          "grid_type": "uniform",
+          "boundary_condition": "homogeneous Dirichlet"
+        }
+      },
+      "time_stepping": {
+        "method": null,
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": null,
+        "order": null,
+        "extra_parameters": {}
+      },
+      "_plan_evaluation": {
+        "plan_id": "fd_4th_order_uniform_50x50",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Fourth-order finite difference provides higher accuracy on the same grid, with similar stability and efficiency for this problem. Pre-execution evaluation found no issues."
+    },
+    "branch_name": "coarse_to_dense",
+    "metrics": {
+      "branch_name": "coarse_to_dense",
+      "runtime_s": 0.17510604858398438,
+      "l2_error": 8.84233978494611e-07,
+      "max_error": 5.811455052739944e-07,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1,
+    "execution_stage_runtime_s": 0.17510604858398438
+  },
+  {
+    "plan_id": "spectral_chebyshev_64x64",
+    "plan": {
+      "plan_id": "spectral_chebyshev_64x64",
+      "description": "Chebyshev spectral collocation method on 64x64 points with homogeneous Dirichlet BC enforced strongly",
+      "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise",
+      "spatial_discretization": {
+        "scheme": "spectral",
+        "Nx": 64,
+        "Ny": 64,
+        "Nz": null,
+        "order": null,
+        "extra_parameters": {
+          "basis": "Chebyshev polynomials",
+          "boundary_condition": "homogeneous Dirichlet",
+          "collocation_points": "Gauss-Lobatto"
+        }
+      },
+      "time_stepping": {
+        "method": null,
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": null,
+        "order": null,
+        "extra_parameters": {}
+      },
+      "_plan_evaluation": {
+        "plan_id": "spectral_chebyshev_64x64",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Spectral Chebyshev methods are highly accurate and efficient for smooth solutions on simple domains with Dirichlet BC. Pre-execution evaluation found no issues."
+    },
+    "branch_name": "coarse_to_dense",
+    "metrics": {
+      "branch_name": "coarse_to_dense",
+      "runtime_s": 0.7686190605163574,
+      "l2_error": 4.4952370285011876e-14,
+      "max_error": 4.107825191113079e-14,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1,
+    "execution_stage_runtime_s": 0.7686190605163574
+  },
+  {
+    "plan_id": "fem_linear_triangular_mesh_10000_elements",
+    "plan": {
+      "plan_id": "fem_linear_triangular_mesh_10000_elements",
+      "description": "Linear Lagrange finite element method on a triangular mesh with ~10,000 elements",
+      "literature_reference": "Brenner & Scott (2008), conforming Galerkin finite elements",
+      "spatial_discretization": {
+        "scheme": "fem",
+        "Nx": null,
+        "Ny": null,
+        "Nz": null,
+        "order": 1,
+        "extra_parameters": {
+          "element_type": "triangular",
+          "num_elements": 10000,
+          "boundary_condition": "homogeneous Dirichlet"
+        }
+      },
+      "time_stepping": {
+        "method": null,
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": null,
+        "order": null,
+        "extra_parameters": {}
+      },
+      "_plan_evaluation": {
+        "plan_id": "fem_linear_triangular_mesh_10000_elements",
+        "verdict": "accept_with_modification",
+        "total_score": 85.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 55,
+        "cost_score": 60,
+        "red_flags": [
+          "Grid spacing cannot be inferred from the plan/domain."
+        ],
+        "recommended_changes": [
+          "Specify Nx/Ny/Nz and domain bounds so stability proxies can be checked."
+        ],
+        "reasoning_summary": "Grid size is underspecified, so runtime and memory cost are uncertain.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 85,
+      "_llm_score_rationale": "Linear FEM is robust and flexible for elliptic PDEs, but resolution and cost are uncertain due to underspecified mesh details. Pre-execution evaluation recommends clarifying grid parameters."
+    },
+    "branch_name": "coarse_to_dense",
+    "metrics": {
+      "branch_name": "coarse_to_dense",
+      "runtime_s": 22.816939115524292,
+      "l2_error": 8.225076220942087e-05,
+      "max_error": 8.225076220735872e-05,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1,
+    "execution_stage_runtime_s": 22.816939115524292
+  },
+  {
+    "plan_id": "fem_quadratic_triangular_mesh_2500_elements",
+    "plan": {
+      "plan_id": "fem_quadratic_triangular_mesh_2500_elements",
+      "description": "Quadratic Lagrange finite element method on a triangular mesh with ~2500 elements for higher accuracy",
+      "literature_reference": "Brenner & Scott (2008), higher-order conforming finite elements",
+      "spatial_discretization": {
+        "scheme": "fem",
+        "Nx": null,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "element_type": "triangular",
+          "num_elements": 2500,
+          "boundary_condition": "homogeneous Dirichlet"
+        }
+      },
+      "time_stepping": {
+        "method": null,
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": null,
+        "order": null,
+        "extra_parameters": {}
+      },
+      "_plan_evaluation": {
+        "plan_id": "fem_quadratic_triangular_mesh_2500_elements",
+        "verdict": "accept_with_modification",
+        "total_score": 85.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 55,
+        "cost_score": 60,
+        "red_flags": [
+          "Grid spacing cannot be inferred from the plan/domain."
+        ],
+        "recommended_changes": [
+          "Specify Nx/Ny/Nz and domain bounds so stability proxies can be checked."
+        ],
+        "reasoning_summary": "Grid size is underspecified, so runtime and memory cost are uncertain.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 85,
+      "_llm_score_rationale": "Quadratic FEM offers higher accuracy per element, but mesh resolution and computational cost are unclear. Pre-execution evaluation recommends specifying mesh/grid details."
+    },
+    "branch_name": "coarse_to_dense",
+    "metrics": {
+      "branch_name": "coarse_to_dense",
+      "runtime_s": 0.3854398727416992,
+      "l2_error": 0.0003290517629398108,
+      "max_error": 0.0003290517629419565,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1,
+    "execution_stage_runtime_s": 0.3854398727416992
+  }
+]

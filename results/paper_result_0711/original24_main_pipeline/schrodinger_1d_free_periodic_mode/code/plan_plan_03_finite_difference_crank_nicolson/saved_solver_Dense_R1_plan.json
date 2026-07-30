@@ -1,0 +1,44 @@
+{
+  "plan_id": "plan_03_finite_difference_crank_nicolson",
+  "description": "Second-order central finite difference spatial discretization with Crank-Nicolson implicit time-stepping for stable and accurate solution with periodic BCs.",
+  "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+  "spatial_discretization": {
+    "scheme": "finite_difference",
+    "Nx": 200,
+    "Ny": null,
+    "Nz": null,
+    "order": 2,
+    "extra_parameters": {
+      "boundary_conditions": "periodic",
+      "domain": [
+        0.0,
+        6.283185307179586
+      ]
+    }
+  },
+  "time_stepping": {
+    "method": "Crank-Nicolson",
+    "dt": 0.005,
+    "Nt": 200,
+    "t_final": 1.0,
+    "explicit_or_implicit": "implicit",
+    "order": 2,
+    "extra_parameters": {}
+  },
+  "_plan_evaluation": {
+    "plan_id": "plan_03_finite_difference_crank_nicolson",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  "_llm_score": 95,
+  "_llm_score_rationale": "Second-order finite difference with Crank-Nicolson is stable and accurate, but less efficient and lower-order in space than spectral methods for smooth periodic problems."
+}

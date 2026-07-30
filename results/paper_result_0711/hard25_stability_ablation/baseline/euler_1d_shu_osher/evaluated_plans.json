@@ -1,0 +1,390 @@
+[
+  {
+    "plan_id": "plan_fv_muscl_rk2",
+    "plan": {
+      "plan_id": "plan_fv_muscl_rk2",
+      "description": "Second-order finite volume method with MUSCL reconstruction and minmod limiter combined with second-order TVD Runge-Kutta time stepping.",
+      "literature_reference": "LeVeque, R. J. (2002). Finite Volume Methods for Hyperbolic Problems.",
+      "spatial_discretization": {
+        "scheme": "finite_volume",
+        "Nx": 300,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "reconstruction": "MUSCL",
+          "limiter": "minmod",
+          "flux": "Rusanov",
+          "boundary_conditions": "outflow"
+        }
+      },
+      "time_stepping": {
+        "method": "TVD-RK2",
+        "dt": 0.003,
+        "Nt": 600,
+        "t_final": 1.8,
+        "explicit_or_implicit": "explicit",
+        "order": 2,
+        "extra_parameters": {
+          "CFL": 0.5,
+          "output_dt": 0.01
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fv_muscl_rk2",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "The spatial discretization is compatible with transport/shock-capturing needs.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {
+          "transport_cfl_dt_a_over_dx": 0.09
+        }
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Accepted without reservation; MUSCL with minmod limiter and TVD-RK2 is a standard, robust, and efficient shock-capturing scheme for 1D Euler, fully compatible with the problem's requirements."
+    },
+    "metrics": {
+      "runtime_s": 44.908210039138794,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 390.29925816419757,
+      "relative_residual": 3.5352148924622524,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "final_code_path": "corrected_results/ablation_study_hard25/stability_paired_rerun_next5/ablation_2026-07-10_13-20-27/baseline/run_euler_1d_shu_osher_2026-07-10_14-14-06/code/plan_plan_fv_muscl_rk2/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 2,
+    "total_dense_attempts": 1,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 45.05679798126221
+  },
+  {
+    "plan_id": "plan_fv_eno3_rk3",
+    "plan": {
+      "plan_id": "plan_fv_eno3_rk3",
+      "description": "Third-order finite volume method with ENO spatial reconstruction and third-order SSP Runge-Kutta time stepping for robust shock capturing.",
+      "literature_reference": "LeVeque, R. J. (2002). Finite Volume Methods for Hyperbolic Problems.",
+      "spatial_discretization": {
+        "scheme": "finite_volume",
+        "Nx": 350,
+        "Ny": null,
+        "Nz": null,
+        "order": 3,
+        "extra_parameters": {
+          "reconstruction": "ENO3",
+          "flux": "HLLC",
+          "boundary_conditions": "outflow"
+        }
+      },
+      "time_stepping": {
+        "method": "SSP-RK3",
+        "dt": 0.002,
+        "Nt": 900,
+        "t_final": 1.8,
+        "explicit_or_implicit": "explicit",
+        "order": 3,
+        "extra_parameters": {
+          "CFL": 0.55,
+          "output_dt": 0.01
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fv_eno3_rk3",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "The spatial discretization is compatible with transport/shock-capturing needs.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {
+          "transport_cfl_dt_a_over_dx": 0.07
+        }
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Accepted without reservation; ENO3 with SSP-RK3 and HLLC flux is highly suitable for capturing shocks and complex wave interactions in the Euler equations."
+    },
+    "metrics": {
+      "runtime_s": 58.52468013763428,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 431.3385657711211,
+      "relative_residual": 3.9054996611960053,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "final_code_path": "corrected_results/ablation_study_hard25/stability_paired_rerun_next5/ablation_2026-07-10_13-20-27/baseline/run_euler_1d_shu_osher_2026-07-10_14-14-06/code/plan_plan_fv_eno3_rk3/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 3,
+    "total_dense_attempts": 1,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 58.634336948394775
+  },
+  {
+    "plan_id": "plan_fd_upwind_rk2",
+    "plan": {
+      "plan_id": "plan_fd_upwind_rk2",
+      "description": "First-order upwind finite difference scheme with second-order TVD Runge-Kutta time stepping for a robust baseline solution.",
+      "literature_reference": "Strikwerda, J. C. (2004). Finite Difference Schemes and Partial Differential Equations.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 200,
+        "Ny": null,
+        "Nz": null,
+        "order": 1,
+        "extra_parameters": {
+          "flux_splitting": "Rusanov",
+          "boundary_conditions": "outflow"
+        }
+      },
+      "time_stepping": {
+        "method": "TVD-RK2",
+        "dt": 0.004,
+        "Nt": 450,
+        "t_final": 1.8,
+        "explicit_or_implicit": "explicit",
+        "order": 2,
+        "extra_parameters": {
+          "CFL": 0.7,
+          "output_dt": 0.01
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_upwind_rk2",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Accepted without reservation; first-order upwind with TVD-RK2 is robust and stable for shocks, though less accurate, but the evaluation found no issues."
+    },
+    "metrics": {
+      "runtime_s": 27.05803608894348,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 210.4763288700864,
+      "relative_residual": 1.9131370439778832,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "final_code_path": "corrected_results/ablation_study_hard25/stability_paired_rerun_next5/ablation_2026-07-10_13-20-27/baseline/run_euler_1d_shu_osher_2026-07-10_14-14-06/code/plan_plan_fd_upwind_rk2/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 2,
+    "total_dense_attempts": 1,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 27.16581702232361
+  },
+  {
+    "plan_id": "plan_fd_central_rk4",
+    "plan": {
+      "plan_id": "plan_fd_central_rk4",
+      "description": "Fourth-order central finite difference spatial discretization with classical RK4 time stepping and added artificial viscosity for stability.",
+      "literature_reference": "Strikwerda, J. C. (2004). Finite Difference Schemes and Partial Differential Equations.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 600,
+        "Ny": null,
+        "Nz": null,
+        "order": 4,
+        "extra_parameters": {
+          "flux": "central_difference",
+          "artificial_viscosity": "second_order",
+          "boundary_conditions": "outflow"
+        }
+      },
+      "time_stepping": {
+        "method": "RK4",
+        "dt": 0.001,
+        "Nt": 1800,
+        "t_final": 1.8,
+        "explicit_or_implicit": "explicit",
+        "order": 4,
+        "extra_parameters": {
+          "CFL": 0.3,
+          "output_dt": 0.01
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_central_rk4",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Accepted without reservation; central differences with artificial viscosity and RK4 can be stable and accurate for smooth and moderate shock problems, and the evaluation found no issues."
+    },
+    "error": "plan run exceeded 120 seconds",
+    "plan_timed_out": true,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 120.0,
+    "coarse_precheck_attempted": false,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": false,
+    "dense_evaluation_passed": false,
+    "last_failed_phase": "plan_timeout",
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 0
+  },
+  {
+    "plan_id": "plan_fv_rusanov_rk3",
+    "plan": {
+      "plan_id": "plan_fv_rusanov_rk3",
+      "description": "Second-order finite volume method with Rusanov flux and third-order SSP Runge-Kutta time stepping for a balance of robustness and accuracy.",
+      "literature_reference": "LeVeque, R. J. (2002). Finite Volume Methods for Hyperbolic Problems.",
+      "spatial_discretization": {
+        "scheme": "finite_volume",
+        "Nx": 350,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "flux": "Rusanov",
+          "reconstruction": "linear",
+          "limiter": "van_leer",
+          "boundary_conditions": "outflow"
+        }
+      },
+      "time_stepping": {
+        "method": "SSP-RK3",
+        "dt": 0.002,
+        "Nt": 900,
+        "t_final": 1.8,
+        "explicit_or_implicit": "explicit",
+        "order": 3,
+        "extra_parameters": {
+          "CFL": 0.55,
+          "output_dt": 0.01
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fv_rusanov_rk3",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "The spatial discretization is compatible with transport/shock-capturing needs.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {
+          "transport_cfl_dt_a_over_dx": 0.07
+        }
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Accepted without reservation; finite volume with Rusanov flux, van Leer limiter, and SSP-RK3 is robust, conservative, and well-suited for the Euler shock-entropy problem."
+    },
+    "metrics": {
+      "runtime_s": 20.45582103729248,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 228.53723879575605,
+      "relative_residual": 2.075909590582786,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "final_code_path": "corrected_results/ablation_study_hard25/stability_paired_rerun_next5/ablation_2026-07-10_13-20-27/baseline/run_euler_1d_shu_osher_2026-07-10_14-14-06/code/plan_plan_fv_rusanov_rk3/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 20.63386583328247
+  }
+]

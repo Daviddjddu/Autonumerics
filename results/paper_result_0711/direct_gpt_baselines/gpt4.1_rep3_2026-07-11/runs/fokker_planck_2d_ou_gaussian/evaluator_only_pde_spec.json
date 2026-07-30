@@ -1,0 +1,126 @@
+{
+  "equation_type": "Fokker\u2013Planck (Ornstein\u2013Uhlenbeck)",
+  "governing_equation": "rho_t = D*(rho_xx + rho_yy) + ( (lambda*x)*rho )_x + ( (lambda*y)*rho )_y",
+  "spatial_dimension": 2,
+  "time_dependent": true,
+  "spatial_variables": [
+    "x",
+    "y"
+  ],
+  "time_variable": "t",
+  "t_span": [
+    0.0,
+    1.0
+  ],
+  "final_time": 1.0,
+  "domain": {
+    "bounds": {
+      "x": [
+        -6.0,
+        6.0
+      ],
+      "y": [
+        -6.0,
+        6.0
+      ]
+    },
+    "x_min": -6.0,
+    "x_max": 6.0,
+    "y_min": -6.0,
+    "y_max": 6.0
+  },
+  "initial_condition": "(1/(2*np.pi))*np.exp(-(x**2 + y**2)/2)",
+  "boundary_conditions": {
+    "type": "Dirichlet",
+    "values": "Taken from the exact solution on the boundary \u2202\u03a9"
+  },
+  "parameters": {
+    "D": 0.5,
+    "lambda": 1.0,
+    "L": 6.0
+  },
+  "source_terms": {},
+  "analytic_solution_status": "provided",
+  "analytic_solution_source_text": "The exact solution remains Gaussian with variance sigma2(t)=D/lambda + (1-D/lambda)*exp(-2*lambda*t): \u03c1(x,y,t) = (1/(2*pi*sigma2(t))) * exp(-(x^2+y^2)/(2*sigma2(t))).",
+  "analytic_solution": {
+    "type": "explicit",
+    "expression": "(1/(2*np.pi*sigma2_t)) * np.exp(-(x**2 + y**2)/(2*sigma2_t))",
+    "space_variables": [
+      "x",
+      "y"
+    ]
+  },
+  "missing_required_information": [],
+  "notes": "sigma2_t = D/lambda + (1 - D/lambda)*np.exp(-2*lambda*t); D, lambda, and L are specified in parameters.",
+  "problem_features": [
+    {
+      "name": "spatial_dimension",
+      "value": 2.0,
+      "description": "Number of spatial dimensions"
+    },
+    {
+      "name": "operator_order",
+      "value": 2.0,
+      "description": "Highest stated spatial derivative order"
+    },
+    {
+      "name": "time_dependent",
+      "value": 1.0,
+      "description": "Whether the PDE evolves in time"
+    },
+    {
+      "name": "linear",
+      "value": 0.0,
+      "description": "Whether the PDE is linear"
+    },
+    {
+      "name": "stiff",
+      "value": 0.0,
+      "description": "Whether stiffness is indicated"
+    },
+    {
+      "name": "periodic_bc",
+      "value": 0.0,
+      "description": "Whether periodic boundary conditions are present"
+    },
+    {
+      "name": "analytic_solution_available",
+      "value": 1.0,
+      "description": "Whether an exact or manufactured solution is available"
+    },
+    {
+      "name": "parameter_count",
+      "value": 3.0,
+      "description": "Number of explicit PDE parameters"
+    },
+    {
+      "name": "transport_dominated_hint",
+      "value": 0.0,
+      "description": "Whether transport or conservation structure appears"
+    },
+    {
+      "name": "diffusion_dominated_hint",
+      "value": 0.0,
+      "description": "Whether diffusion or elliptic structure appears"
+    },
+    {
+      "name": "wave_like_hint",
+      "value": 0.0,
+      "description": "Whether oscillatory or wave structure appears"
+    },
+    {
+      "name": "reaction_term_hint",
+      "value": 0.0,
+      "description": "Whether a reaction/source mechanism appears"
+    },
+    {
+      "name": "high_order_operator_hint",
+      "value": 0.0,
+      "description": "Whether higher-order spatial operators are likely"
+    }
+  ],
+  "id": "fokker_planck_2d_ou_gaussian",
+  "family": "fokker_planck",
+  "dimension": 2,
+  "description": "Solve the 2D Fokker\u2013Planck (Ornstein\u2013Uhlenbeck) equation for a density \u03c1(x,y,t)\n    on the truncated domain [-L,L]\u00d7[-L,L], t\u2208[0,1]:\n    \u03c1_t = D(\u03c1_xx + \u03c1_yy) + \u2207\u00b7( (lambda\u00b7[x,y]) \u03c1 ),\n    with Dirichlet BCs taken from the exact solution on \u2202\u03a9.\n    Take D=0.5, lambda=1.0, L=6.0, and the initial condition \u03c1(x,y,0)=(1/(2\u03c0))np.exp(-(x**2+y**2)/2).\n    The exact solution remains Gaussian with variance sigma2(t)=D/lambda + (1-D/lambda)*np.exp(-2*lambda*t):\n    \u03c1(x,y,t) = (1/(2*np.pi*sigma2(t))) * np.exp(-(x**2+y**2)/(2*sigma2(t)))."
+}

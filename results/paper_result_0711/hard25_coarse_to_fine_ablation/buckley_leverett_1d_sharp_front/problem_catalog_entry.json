@@ -1,0 +1,15 @@
+{
+  "id": "buckley_leverett_1d_sharp_front",
+  "family": "buckley_leverett",
+  "dimension": 1,
+  "order": 1,
+  "time_dependent": true,
+  "linear": false,
+  "stiff": false,
+  "description": "Solve the 1D Buckley-Leverett equation S_t + f(S)_x = 0 on x in [0,1], t in [0,0.5].\nTake fractional flow f(S) = S^2 / (S^2 + M*(1-S)^2) with M = 0.5.\nUse initial condition S(x,0) = 0, left boundary condition S(0,t) = 1, and\noutflow boundary condition at x = 1.\nReference solution: self-similar Buckley-Leverett entropy solution with a sharp saturation front.",
+  "targets": [
+    "nonconvex flux",
+    "shock/front tracking",
+    "stability awareness"
+  ]
+}

@@ -1,0 +1,35 @@
+[
+  {
+    "plan_id": "plan_fd_eno3_rk3",
+    "duplicate_of": "plan_fd_weno3_rk3",
+    "signature": [
+      "finite_difference",
+      3,
+      "SSP-RK3",
+      "explicit",
+      3
+    ]
+  },
+  {
+    "plan_id": "plan_fd_muscl_hll_rk3",
+    "duplicate_of": "plan_fd_rusanov_rk3_high_res",
+    "signature": [
+      "finite_difference",
+      2,
+      "SSP-RK3",
+      "explicit",
+      3
+    ]
+  },
+  {
+    "plan_id": "plan_fd_rusanov_forward_euler_low_res",
+    "duplicate_of": "plan_fd_lax_friedrichs_forward_euler",
+    "signature": [
+      "finite_difference",
+      1,
+      "Forward Euler",
+      "explicit",
+      1
+    ]
+  }
+]

@@ -1,0 +1,37 @@
+[
+  {
+    "plan_id": "plan_01_fv_upwind_first_order",
+    "score": 100,
+    "rationale": "Accepted by pre-execution evaluation with perfect scores; robust, stable, and efficient for conservation laws, though only first-order accurate."
+  },
+  {
+    "plan_id": "plan_02_fv_godunov_tvd_muscl_rk3",
+    "score": 100,
+    "rationale": "Accepted with perfect scores; high accuracy, TVD property, and robust for nonconvex fluxes, with strong literature support."
+  },
+  {
+    "plan_id": "plan_03_fv_weno5_rk3",
+    "score": 100,
+    "rationale": "Accepted with perfect scores; WENO5 is highly accurate and robust for nonconvex conservation laws, resolving discontinuities sharply."
+  },
+  {
+    "plan_id": "plan_04_fd_lax_friedrichs_first_order",
+    "score": 90,
+    "rationale": "Accepted with modification; stable and simple but less accurate and more diffusive than upwind/TVD/WENO schemes, as flagged in evaluation."
+  },
+  {
+    "plan_id": "plan_05_fv_godunov_tvd_rk4",
+    "score": 100,
+    "rationale": "Accepted with perfect scores; combines TVD Godunov with high-order RK4, offering accuracy and stability for the problem."
+  },
+  {
+    "plan_id": "plan_06_fv_upwind_second_order_rk2",
+    "score": 100,
+    "rationale": "Accepted with perfect scores; second-order upwind with limiter and SSP RK2 is robust, accurate, and efficient for this PDE."
+  },
+  {
+    "plan_id": "plan_07_fv_godunov_tvd_eno3_rk3",
+    "score": 100,
+    "rationale": "Accepted with perfect scores; ENO3 with Godunov flux and SSP RK3 is well-suited for nonconvex conservation laws, balancing accuracy and stability."
+  }
+]

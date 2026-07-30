@@ -1,0 +1,253 @@
+{
+  "abstain": false,
+  "abstention_reason": null,
+  "batch_job_label": "original24_main_agent_batch_gpt41_v2_20260713",
+  "blind_evaluator_version": "0.2.0-sidecar",
+  "candidate_pool_scope": "main",
+  "equivalent_preferred_set": [
+    "candidate_A"
+  ],
+  "evaluator_mode_version": "agent_blind_evaluator_v2",
+  "experiment_label": "original24_main_agent_batch_gpt41_v2_20260713",
+  "global_warnings": [
+    "No candidate provides solution arrays, error diagnostics, or refinement evidence; all scores are conservative and based on method and implementation evidence."
+  ],
+  "input_manifest_hash": "c89386596e7e03180f8b6b800b8decefba6d43c90f311cea1d7838db73fad894",
+  "locked": true,
+  "mode": "agent_blind_evaluator",
+  "model": "gpt-4.1",
+  "problem_id": "schrodinger_1d_free_periodic_mode",
+  "prompt_sha256": "918d0d891a98865f8381822ce95d89cfb869bac9a41aaa5059882e22308cbc09",
+  "ranking": [
+    {
+      "candidate_id": "candidate_A",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 1,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Solver-only runtime is lowest among candidates with similar methods; no restarts or retries."
+        ],
+        "implementation_fidelity": [
+          "Plan, code summary, and execution metadata all match the required PDE, BCs, and method; no evidence of mismatch."
+        ],
+        "method_pde_compatibility": [
+          "Fourier spectral + Crank-Nicolson is highly compatible with linear periodic Schr\u00f6dinger; unconditionally stable and accurate for smooth solutions."
+        ],
+        "numerical_verification": [
+          "No diagnostics or refinement, but plan and code summary indicate stable, appropriate spectral-Crank-Nicolson method for smooth periodic Schr\u00f6dinger; successful execution."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 5,
+        "implementation_fidelity": 17,
+        "method_pde_compatibility": 23,
+        "numerical_verification": 18,
+        "total": 63
+      },
+      "strengths": [
+        "Highly compatible method for problem type",
+        "Efficient execution",
+        "Stable implicit time-stepping"
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "No solution or error diagnostics available"
+      ],
+      "weaknesses": [
+        "No direct numerical diagnostics or refinement evidence"
+      ]
+    },
+    {
+      "candidate_id": "candidate_E",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 2,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Solver-only runtime is low, but not as fast as candidate_A; no restarts or retries."
+        ],
+        "implementation_fidelity": [
+          "Plan, code summary, and execution metadata match the required PDE, BCs, and method; no evidence of mismatch."
+        ],
+        "method_pde_compatibility": [
+          "Split-step Fourier is highly compatible for linear periodic Schr\u00f6dinger; exploits structure for efficiency and accuracy."
+        ],
+        "numerical_verification": [
+          "No diagnostics or refinement, but split-step Fourier is a standard, stable, and accurate method for linear periodic Schr\u00f6dinger; successful execution."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 4,
+        "implementation_fidelity": 16,
+        "method_pde_compatibility": 23,
+        "numerical_verification": 17,
+        "total": 60
+      },
+      "strengths": [
+        "Highly compatible method for problem type",
+        "Efficient and structure-exploiting time-stepping"
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "No solution or error diagnostics available"
+      ],
+      "weaknesses": [
+        "No direct numerical diagnostics or refinement evidence"
+      ]
+    },
+    {
+      "candidate_id": "candidate_D",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 3,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "No solver-only runtime available; cannot assess efficiency."
+        ],
+        "implementation_fidelity": [
+          "Plan, code summary, and execution metadata match the required PDE, BCs, and method; no evidence of mismatch."
+        ],
+        "method_pde_compatibility": [
+          "Fourier pseudospectral + RK4 is compatible for smooth periodic Schr\u00f6dinger, provided dt is chosen for stability."
+        ],
+        "numerical_verification": [
+          "No diagnostics or refinement, but explicit RK4 with Fourier pseudospectral is standard and accurate for smooth periodic Schr\u00f6dinger if dt is sufficiently small; plan claims stability constraint is respected."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 0,
+        "implementation_fidelity": 16,
+        "method_pde_compatibility": 23,
+        "numerical_verification": 17,
+        "total": 56
+      },
+      "strengths": [
+        "Compatible method for problem type",
+        "High-order time-stepping"
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "No solution or error diagnostics available",
+        "No runtime data"
+      ],
+      "weaknesses": [
+        "No direct numerical diagnostics or refinement evidence",
+        "No efficiency data"
+      ]
+    },
+    {
+      "candidate_id": "candidate_C",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 4,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Solver-only runtime is higher than spectral methods; no restarts or retries."
+        ],
+        "implementation_fidelity": [
+          "Plan, code summary, and execution metadata match the required PDE, BCs, and method; no evidence of mismatch."
+        ],
+        "method_pde_compatibility": [
+          "Finite difference is compatible but less optimal for smooth periodic Schr\u00f6dinger than spectral methods."
+        ],
+        "numerical_verification": [
+          "No diagnostics or refinement, but Crank-Nicolson with finite differences is stable and standard for linear periodic Schr\u00f6dinger; less accurate for smooth periodic solutions than spectral."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 3,
+        "implementation_fidelity": 16,
+        "method_pde_compatibility": 18,
+        "numerical_verification": 15,
+        "total": 52
+      },
+      "strengths": [
+        "Stable implicit time-stepping",
+        "Standard method"
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "No solution or error diagnostics available"
+      ],
+      "weaknesses": [
+        "Less optimal for smooth periodic solutions",
+        "No direct numerical diagnostics or refinement evidence"
+      ]
+    },
+    {
+      "candidate_id": "candidate_B",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 5,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Solver-only runtime is moderate; no restarts or retries."
+        ],
+        "implementation_fidelity": [
+          "Plan, code summary, and execution metadata match the required PDE, BCs, and method; no evidence of mismatch."
+        ],
+        "method_pde_compatibility": [
+          "FEM is compatible but not optimal for smooth periodic Schr\u00f6dinger; spectral methods are preferable."
+        ],
+        "numerical_verification": [
+          "No diagnostics or refinement, but FEM with Crank-Nicolson is stable and standard for linear periodic Schr\u00f6dinger; lower-order spatial accuracy than spectral or high-order FD."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 4,
+        "implementation_fidelity": 16,
+        "method_pde_compatibility": 16,
+        "numerical_verification": 14,
+        "total": 50
+      },
+      "strengths": [
+        "Stable implicit time-stepping",
+        "Standard method"
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "No solution or error diagnostics available"
+      ],
+      "weaknesses": [
+        "Lower spatial accuracy for smooth periodic solutions",
+        "No direct numerical diagnostics or refinement evidence"
+      ]
+    }
+  ],
+  "seed": 20260713,
+  "selected_candidate_id": "candidate_A",
+  "selection_basis": [
+    "All candidates lack direct numerical diagnostics or refinement evidence; selection is based on method compatibility, implementation fidelity, and available efficiency data.",
+    "Candidate_A uses the most compatible and efficient method (Fourier spectral + Crank-Nicolson) for the smooth periodic linear Schr\u00f6dinger equation, with the lowest solver runtime.",
+    "Candidates_E and D use highly compatible spectral methods but lack efficiency data or are less efficient.",
+    "Candidates_C and B use less optimal spatial discretizations for this problem class."
+  ],
+  "temperature": 0.0,
+  "timestamp_utc": "2026-07-13T17:44:09.859050+00:00"
+}

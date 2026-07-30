@@ -1,0 +1,306 @@
+[
+  {
+    "plan_id": "plan_01_spectral_ETDRK4",
+    "plan": {
+      "plan_id": "plan_01_spectral_ETDRK4",
+      "description": "Use a Fourier spectral method in space with 128x128 modes exploiting periodic BCs, combined with an exponential time differencing Runge-Kutta 4th order (ETDRK4) scheme for time stepping to handle stiffness efficiently.",
+      "literature_reference": "Cox and Matthews, J. Comput. Phys., 2002",
+      "spatial_discretization": {
+        "scheme": "Fourier spectral",
+        "Nx": 128,
+        "Ny": 128,
+        "Nz": null,
+        "order": null,
+        "extra_parameters": {
+          "domain": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "periodic": true
+        }
+      },
+      "time_stepping": {
+        "method": "ETDRK4",
+        "dt": 0.0001,
+        "Nt": 500,
+        "t_final": 0.05,
+        "explicit_or_implicit": "explicit",
+        "order": 4,
+        "extra_parameters": {}
+      },
+      "_llm_score": 98,
+      "_llm_score_rationale": "Fourier spectral with ETDRK4 is a gold standard for periodic Cahn-Hilliard, offering high accuracy, efficiency, and clarity. The fine grid and small dt ensure excellent resolution of sharp interfaces."
+    },
+    "metrics": {
+      "runtime_s": 36.526512145996094,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 1.7343283366415174,
+      "relative_residual": 78.97055060287947,
+      "num_attempts": 2,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "final_code_path": "corrected_results/ablation_study_hard25/stability/ablation_2026-07-09_23-20-50/no_pipeline_stability/run_cahn_hilliard_2d_spinodal_decomposition_2026-07-10_03-34-35/code/plan_plan_01_spectral_ETDRK4/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 2
+  },
+  {
+    "plan_id": "plan_05_spectral_ETD_RK3",
+    "plan": {
+      "plan_id": "plan_05_spectral_ETD_RK3",
+      "description": "Apply Fourier spectral discretization with 64x64 modes and periodic BCs, combined with a third-order exponential time differencing Runge-Kutta (ETD-RK3) scheme for time integration.",
+      "literature_reference": "Kassam and Trefethen, SIAM J. Sci. Comput., 2005",
+      "spatial_discretization": {
+        "scheme": "Fourier spectral",
+        "Nx": 64,
+        "Ny": 64,
+        "Nz": null,
+        "order": null,
+        "extra_parameters": {
+          "domain": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "periodic": true
+        }
+      },
+      "time_stepping": {
+        "method": "ETD-RK3",
+        "dt": 0.0005,
+        "Nt": 100,
+        "t_final": 0.05,
+        "explicit_or_implicit": "explicit",
+        "order": 3,
+        "extra_parameters": {}
+      },
+      "_llm_score": 92,
+      "_llm_score_rationale": "Spectral ETD-RK3 is highly suitable for periodic Cahn-Hilliard, though slightly less accurate and stable than ETDRK4. The 64x64 grid is adequate but not as fine as plan 01."
+    },
+    "metrics": {
+      "runtime_s": 40.36434602737427,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 0.0,
+      "relative_residual": 0.0,
+      "num_attempts": 2,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "final_code_path": "corrected_results/ablation_study_hard25/stability/ablation_2026-07-09_23-20-50/no_pipeline_stability/run_cahn_hilliard_2d_spinodal_decomposition_2026-07-10_03-34-35/code/plan_plan_05_spectral_ETD_RK3/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 2
+  },
+  {
+    "plan_id": "plan_04_FD_implicit_explicit_split",
+    "plan": {
+      "plan_id": "plan_04_FD_implicit_explicit_split",
+      "description": "Use a 96x96 second-order finite difference spatial discretization with periodic BCs, and a semi-implicit IMEX time stepping scheme treating linear terms implicitly and nonlinear terms explicitly.",
+      "literature_reference": "Shen et al., SIAM J. Numer. Anal., 2010",
+      "spatial_discretization": {
+        "scheme": "finite difference",
+        "Nx": 96,
+        "Ny": 96,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "boundary_conditions": "periodic"
+        }
+      },
+      "time_stepping": {
+        "method": "IMEX (implicit-explicit)",
+        "dt": 0.0002,
+        "Nt": 250,
+        "t_final": 0.05,
+        "explicit_or_implicit": "semi-implicit",
+        "order": 2,
+        "extra_parameters": {}
+      },
+      "_llm_score": 87,
+      "_llm_score_rationale": "IMEX FD is efficient for stiff nonlinear PDEs and the 96x96 grid is reasonable. This approach balances stability, accuracy, and computational cost well, though not as accurate as spectral for periodic problems."
+    },
+    "metrics": {
+      "runtime_s": 24.712258100509644,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 664.1313920828536,
+      "relative_residual": 889.5929935956715,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "final_code_path": "corrected_results/ablation_study_hard25/stability/ablation_2026-07-09_23-20-50/no_pipeline_stability/run_cahn_hilliard_2d_spinodal_decomposition_2026-07-10_03-34-35/code/plan_plan_04_FD_implicit_explicit_split/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1
+  },
+  {
+    "plan_id": "plan_09_FD_spectral_element_IMEX",
+    "plan": {
+      "plan_id": "plan_09_FD_spectral_element_IMEX",
+      "description": "Use a spectral element method with 8x8 elements and polynomial order 6 in each element, periodic BCs, combined with an IMEX time stepping scheme treating linear terms implicitly and nonlinear terms explicitly.",
+      "literature_reference": "Karniadakis and Sherwin, Spectral/hp Element Methods, 2005",
+      "spatial_discretization": {
+        "scheme": "spectral element",
+        "Nx": 8,
+        "Ny": 8,
+        "Nz": null,
+        "order": 6,
+        "extra_parameters": {
+          "boundary_conditions": "periodic"
+        }
+      },
+      "time_stepping": {
+        "method": "IMEX",
+        "dt": 0.0002,
+        "Nt": 250,
+        "t_final": 0.05,
+        "explicit_or_implicit": "semi-implicit",
+        "order": 2,
+        "extra_parameters": {}
+      },
+      "_llm_score": 85,
+      "_llm_score_rationale": "Spectral element IMEX is accurate and efficient, especially for periodic domains. 8x8 elements with order 6 polynomials give good resolution, though implementation is more complex than pure spectral."
+    },
+    "metrics": {
+      "runtime_s": 18.976336002349854,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 14.863875672741976,
+      "relative_residual": 19.98788824239138,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "final_code_path": "corrected_results/ablation_study_hard25/stability/ablation_2026-07-09_23-20-50/no_pipeline_stability/run_cahn_hilliard_2d_spinodal_decomposition_2026-07-10_03-34-35/code/plan_plan_09_FD_spectral_element_IMEX/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1
+  },
+  {
+    "plan_id": "plan_02_FD_implicit_BDF2",
+    "plan": {
+      "plan_id": "plan_02_FD_implicit_BDF2",
+      "description": "Use a second-order central finite difference scheme on a uniform 64x64 grid with periodic boundary conditions, combined with a second-order backward differentiation formula (BDF2) implicit time stepping to handle stiffness.",
+      "literature_reference": "Ascher and Petzold, Computer Methods for ODEs and DAEs, 1998",
+      "spatial_discretization": {
+        "scheme": "finite difference",
+        "Nx": 64,
+        "Ny": 64,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "boundary_conditions": "periodic"
+        }
+      },
+      "time_stepping": {
+        "method": "BDF2",
+        "dt": 0.0005,
+        "Nt": 100,
+        "t_final": 0.05,
+        "explicit_or_implicit": "implicit",
+        "order": 2,
+        "extra_parameters": {
+          "nonlinear_solver": "Newton"
+        }
+      },
+      "_llm_score": 83,
+      "_llm_score_rationale": "Second-order FD with BDF2 is robust and stable for stiff PDEs, but lower spatial resolution and order than spectral. Newton solver adds complexity but is standard for this equation."
+    },
+    "metrics": {
+      "runtime_s": 32.62720704078674,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 0.015457437926536142,
+      "relative_residual": 35.678498034309925,
+      "num_attempts": 2,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "final_code_path": "corrected_results/ablation_study_hard25/stability/ablation_2026-07-09_23-20-50/no_pipeline_stability/run_cahn_hilliard_2d_spinodal_decomposition_2026-07-10_03-34-35/code/plan_plan_02_FD_implicit_BDF2/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 2
+  }
+]

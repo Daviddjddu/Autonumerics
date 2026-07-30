@@ -1,0 +1,9 @@
+
+## Mandatory rank serialization check
+
+The ranking list must assign a relative rank to every candidate. Before emitting
+JSON, sort your own ranking and verify the sequence of *distinct* rank values
+is exactly `1, 2, ..., K`, with no skipped number. Ties are allowed only when
+candidates are genuinely equivalent: for example, ranks `[1, 1, 2, 3]` are
+valid, while `[1, 1, 3, 4]` and `[1, 2, 4]` are invalid. Do not use
+competition-ranking gaps. This requirement applies even to rejected candidates.

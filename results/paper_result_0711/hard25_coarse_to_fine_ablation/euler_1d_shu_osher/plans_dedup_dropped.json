@@ -1,0 +1,24 @@
+[
+  {
+    "plan_id": "plan_fv_weno3_rk3",
+    "duplicate_of": "plan_fv_eno3_rk3",
+    "signature": [
+      "finite_volume",
+      3,
+      "RK3 SSP",
+      "explicit",
+      3
+    ]
+  },
+  {
+    "plan_id": "plan_fv_muscl_rk3",
+    "duplicate_of": "plan_fv_eno3_rk3",
+    "signature": [
+      "finite_volume",
+      3,
+      "RK3 SSP",
+      "explicit",
+      3
+    ]
+  }
+]

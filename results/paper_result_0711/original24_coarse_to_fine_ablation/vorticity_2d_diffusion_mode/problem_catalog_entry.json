@@ -1,0 +1,37 @@
+{
+  "id": "vorticity_2d_diffusion_mode",
+  "family": "vorticity",
+  "dimension": 2,
+  "order": 2,
+  "time_dependent": true,
+  "linear": true,
+  "stiff": false,
+  "parameters": {
+    "nu": 0.05
+  },
+  "domain": {
+    "x": [
+      0.0,
+      1.0
+    ],
+    "y": [
+      0.0,
+      1.0
+    ]
+  },
+  "t_span": [
+    0.0,
+    0.5
+  ],
+  "boundary_conditions": {
+    "type": "periodic"
+  },
+  "analytic_solution": {
+    "expression": "exp(-nu*(2*pi)^2*(1+1)*t) * sin(2*pi*x) * sin(2*pi*y)",
+    "space_variables": [
+      "x",
+      "y"
+    ]
+  },
+  "description": "Solve the 2D vorticity diffusion equation\n    ω_t = nu (ω_xx + ω_yy) on [0,1]×[0,1], t∈[0,0.5], with periodic BCs.\n    Take nu=0.05 and initial condition ω(x,y,0)=sin(2πx)sin(2πy).\n    Exact solution: exp(−nu (2π)^2·2 t) · sin(2πx)sin(2πy)."
+}

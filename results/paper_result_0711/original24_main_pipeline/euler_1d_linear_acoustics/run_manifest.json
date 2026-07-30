@@ -1,0 +1,80 @@
+{
+  "problem_id": "euler_1d_linear_acoustics",
+  "problem_catalog": "original24",
+  "seed": 1,
+  "model_config": {
+    "formulator": "gpt-4.1",
+    "planner": "gpt-4.1-mini",
+    "selector": "gpt-4.1",
+    "coder": "gpt-4.1",
+    "critic": "gpt-4.1",
+    "reasoner": "gpt-4.1"
+  },
+  "output_dir": "corrected_results/original24_rerun_5/batch_2026-07-09_10-38-22/run_euler_1d_linear_acoustics_2026-07-09_11-09-31",
+  "family": "euler",
+  "dimension": 1,
+  "time_dependent": true,
+  "method_candidates": [
+    "finite_difference",
+    "runge_kutta"
+  ],
+  "num_raw_plans": 10,
+  "num_deduped_plans": 7,
+  "num_dedup_dropped": 3,
+  "num_evaluator_accept": 7,
+  "num_evaluator_accept_with_modification": 0,
+  "num_evaluator_reject": 0,
+  "num_selected_plans": 5,
+  "best_plan_id": "plan_fd_lax_wendroff_256",
+  "runnable_solver_scripts": [
+    {
+      "plan_id": "plan_fd_rk3_512",
+      "pde_spec_path": "corrected_results/original24_rerun_5/batch_2026-07-09_10-38-22/run_euler_1d_linear_acoustics_2026-07-09_11-09-31/code/plan_plan_fd_rk3_512/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24_rerun_5/batch_2026-07-09_10-38-22/run_euler_1d_linear_acoustics_2026-07-09_11-09-31/code/plan_plan_fd_rk3_512/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24_rerun_5/batch_2026-07-09_10-38-22/run_euler_1d_linear_acoustics_2026-07-09_11-09-31/code/plan_plan_fd_rk3_512/saved_solver_Dense_R1_run.py"
+    },
+    {
+      "plan_id": "plan_fd_rk4_256",
+      "pde_spec_path": "corrected_results/original24_rerun_5/batch_2026-07-09_10-38-22/run_euler_1d_linear_acoustics_2026-07-09_11-09-31/code/plan_plan_fd_rk4_256/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24_rerun_5/batch_2026-07-09_10-38-22/run_euler_1d_linear_acoustics_2026-07-09_11-09-31/code/plan_plan_fd_rk4_256/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24_rerun_5/batch_2026-07-09_10-38-22/run_euler_1d_linear_acoustics_2026-07-09_11-09-31/code/plan_plan_fd_rk4_256/saved_solver_Dense_R1_run.py"
+    },
+    {
+      "plan_id": "plan_fd_lax_wendroff_256",
+      "pde_spec_path": "corrected_results/original24_rerun_5/batch_2026-07-09_10-38-22/run_euler_1d_linear_acoustics_2026-07-09_11-09-31/code/plan_plan_fd_lax_wendroff_256/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24_rerun_5/batch_2026-07-09_10-38-22/run_euler_1d_linear_acoustics_2026-07-09_11-09-31/code/plan_plan_fd_lax_wendroff_256/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24_rerun_5/batch_2026-07-09_10-38-22/run_euler_1d_linear_acoustics_2026-07-09_11-09-31/code/plan_plan_fd_lax_wendroff_256/saved_solver_Dense_R1_run.py"
+    },
+    {
+      "plan_id": "plan_fd_rk2_128",
+      "pde_spec_path": "corrected_results/original24_rerun_5/batch_2026-07-09_10-38-22/run_euler_1d_linear_acoustics_2026-07-09_11-09-31/code/plan_plan_fd_rk2_128/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24_rerun_5/batch_2026-07-09_10-38-22/run_euler_1d_linear_acoustics_2026-07-09_11-09-31/code/plan_plan_fd_rk2_128/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24_rerun_5/batch_2026-07-09_10-38-22/run_euler_1d_linear_acoustics_2026-07-09_11-09-31/code/plan_plan_fd_rk2_128/saved_solver_Dense_R1_run.py"
+    },
+    {
+      "plan_id": "plan_fd_crank_nicolson_64",
+      "pde_spec_path": "corrected_results/original24_rerun_5/batch_2026-07-09_10-38-22/run_euler_1d_linear_acoustics_2026-07-09_11-09-31/code/plan_plan_fd_crank_nicolson_64/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24_rerun_5/batch_2026-07-09_10-38-22/run_euler_1d_linear_acoustics_2026-07-09_11-09-31/code/plan_plan_fd_crank_nicolson_64/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24_rerun_5/batch_2026-07-09_10-38-22/run_euler_1d_linear_acoustics_2026-07-09_11-09-31/code/plan_plan_fd_crank_nicolson_64/saved_solver_Dense_R1_run.py"
+    }
+  ],
+  "stage_times_s": {
+    "formulator_s": 10.303715705871582,
+    "planner_s": 97.90647006034851,
+    "selector_scoring_s": 18.12518286705017,
+    "codegen_execution_s": 270.55595207214355,
+    "final_selection_s": 7.273051023483276,
+    "final_report_s": 24.37440276145935
+  },
+  "api_cost_totals": {
+    "requests": 10,
+    "input_tokens": 30510,
+    "cached_input_tokens": 11264,
+    "cache_write_tokens": 0,
+    "output_tokens": 12250,
+    "total_tokens": 42760,
+    "estimated_cost_usd": 0.1227704,
+    "unestimated_requests": 0
+  },
+  "api_cost_report_path": "corrected_results/original24_rerun_5/batch_2026-07-09_10-38-22/run_euler_1d_linear_acoustics_2026-07-09_11-09-31/api_cost_report.json"
+}

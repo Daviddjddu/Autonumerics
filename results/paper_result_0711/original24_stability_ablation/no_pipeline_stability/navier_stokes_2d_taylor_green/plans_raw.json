@@ -1,0 +1,267 @@
+[
+  {
+    "plan_id": "plan_01_spectral_euler",
+    "description": "Use a Fourier spectral method for spatial discretization with 64x64 modes and explicit Euler time stepping with small dt to resolve nonlinear dynamics.",
+    "literature_reference": "Canuto et al., Spectral Methods in Fluid Dynamics, 1988",
+    "spatial_discretization": {
+      "scheme": "Fourier spectral",
+      "Nx": 64,
+      "Ny": 64,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "domain": "[0,2*pi]x[0,2*pi]",
+        "dealising": "2/3-rule"
+      }
+    },
+    "time_stepping": {
+      "method": "Explicit Euler",
+      "dt": 0.0001,
+      "Nt": 10000,
+      "t_final": 1.0,
+      "explicit_or_implicit": "explicit",
+      "order": 1,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_02_spectral_rk4",
+    "description": "Fourier spectral spatial discretization with 128x128 modes and classical explicit 4th order Runge-Kutta time stepping for improved accuracy.",
+    "literature_reference": "Canuto et al., Spectral Methods in Fluid Dynamics, 1988",
+    "spatial_discretization": {
+      "scheme": "Fourier spectral",
+      "Nx": 128,
+      "Ny": 128,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "domain": "[0,2*pi]x[0,2*pi]",
+        "dealising": "2/3-rule"
+      }
+    },
+    "time_stepping": {
+      "method": "RK4",
+      "dt": 0.0005,
+      "Nt": 2000,
+      "t_final": 1.0,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_03_finite_difference_crank_nicolson",
+    "description": "Second-order central finite difference spatial discretization on 128x128 uniform grid with Crank-Nicolson implicit time stepping for stability at moderate time step.",
+    "literature_reference": "Ferziger and Peric, Computational Methods for Fluid Dynamics, 3rd Ed., 2002",
+    "spatial_discretization": {
+      "scheme": "Finite difference - central difference",
+      "Nx": 128,
+      "Ny": 128,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_type": "uniform",
+        "domain": "[0,2*pi]x[0,2*pi]"
+      }
+    },
+    "time_stepping": {
+      "method": "Crank-Nicolson",
+      "dt": 0.001,
+      "Nt": 1000,
+      "t_final": 1.0,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "linear_solver": "GMRES"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_04_finite_volume_runge_kutta",
+    "description": "Finite volume method on 64x64 uniform grid with 2nd order spatial reconstruction and explicit 3rd order Runge-Kutta time stepping.",
+    "literature_reference": "LeVeque, Finite Volume Methods for Hyperbolic Problems, 2002",
+    "spatial_discretization": {
+      "scheme": "Finite volume",
+      "Nx": 64,
+      "Ny": 64,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "reconstruction": "MUSCL",
+        "domain": "[0,2*pi]x[0,2*pi]",
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "Strong Stability Preserving RK3",
+      "dt": 0.0005,
+      "Nt": 2000,
+      "t_final": 1.0,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_05_discontinuous_galerkin_rk4",
+    "description": "Discontinuous Galerkin method with polynomial degree 3 on 32x32 elements and explicit RK4 time stepping for high-order accuracy and local conservation.",
+    "literature_reference": "Cockburn and Shu, Runge-Kutta Discontinuous Galerkin Methods for Convection-Dominated Problems, 2001",
+    "spatial_discretization": {
+      "scheme": "Discontinuous Galerkin",
+      "Nx": 32,
+      "Ny": 32,
+      "Nz": null,
+      "order": 4,
+      "extra_parameters": {
+        "polynomial_degree": 3,
+        "domain": "[0,2*pi]x[0,2*pi]",
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "RK4",
+      "dt": 0.001,
+      "Nt": 1000,
+      "t_final": 1.0,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_06_pseudo_spectral_implicit_explicit",
+    "description": "Pseudo-spectral method with 96x96 modes, treating nonlinear terms explicitly and viscous terms implicitly using IMEX time stepping for larger stable dt.",
+    "literature_reference": "Ascher et al., Implicit-Explicit Runge-Kutta Methods for Time-Dependent PDEs, 1997",
+    "spatial_discretization": {
+      "scheme": "Fourier pseudo-spectral",
+      "Nx": 96,
+      "Ny": 96,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "domain": "[0,2*pi]x[0,2*pi]",
+        "dealising": "2/3-rule"
+      }
+    },
+    "time_stepping": {
+      "method": "IMEX RK",
+      "dt": 0.001,
+      "Nt": 1000,
+      "t_final": 1.0,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 3,
+      "extra_parameters": {
+        "implicit_terms": "viscous",
+        "explicit_terms": "nonlinear convection"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_07_marker_and_cell_finite_difference",
+    "description": "Marker-and-Cell (MAC) finite difference method on staggered 100x100 grid with second-order spatial discretization and projection method for incompressibility, using explicit RK2 time stepping.",
+    "literature_reference": "Harlow and Welch, Numerical Calculation of Time-Dependent Viscous Incompressible Flow of Fluid with Free Surface, 1965",
+    "spatial_discretization": {
+      "scheme": "Finite difference - MAC grid",
+      "Nx": 100,
+      "Ny": 100,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_type": "staggered",
+        "domain": "[0,2*pi]x[0,2*pi]",
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "RK2",
+      "dt": 0.0005,
+      "Nt": 2000,
+      "t_final": 1.0,
+      "explicit_or_implicit": "explicit",
+      "order": 2,
+      "extra_parameters": {
+        "projection_method": "Chorin's projection"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_08_lattice_boltzmann_method",
+    "description": "Lattice Boltzmann method (D2Q9) on 128x128 lattice with BGK collision operator and explicit time stepping for incompressible flow simulation.",
+    "literature_reference": "Succi, The Lattice Boltzmann Equation for Fluid Dynamics and Beyond, 2001",
+    "spatial_discretization": {
+      "scheme": "Lattice Boltzmann D2Q9",
+      "Nx": 128,
+      "Ny": 128,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "domain": "[0,2*pi]x[0,2*pi]",
+        "relaxation_time": 0.6
+      }
+    },
+    "time_stepping": {
+      "method": "Explicit",
+      "dt": 0.001,
+      "Nt": 1000,
+      "t_final": 1.0,
+      "explicit_or_implicit": "explicit",
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_09_finite_element_stokes_projection",
+    "description": "Finite element method with Taylor-Hood elements (P2-P1) on a structured mesh with 50x50 elements, using backward Euler time stepping and pressure projection for incompressibility enforcement.",
+    "literature_reference": "Gresho and Sani, Incompressible Flow and the Finite Element Method, 1998",
+    "spatial_discretization": {
+      "scheme": "Finite element - Taylor-Hood (P2-P1)",
+      "Nx": 50,
+      "Ny": 50,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "mesh_type": "structured quadrilateral",
+        "domain": "[0,2*pi]x[0,2*pi]",
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "Backward Euler",
+      "dt": 0.001,
+      "Nt": 1000,
+      "t_final": 1.0,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {
+        "pressure_projection": true,
+        "linear_solver": "direct"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_10_spectral_element_rk3",
+    "description": "Spectral element method with polynomial degree 5 on 16x16 elements and explicit 3rd order Runge-Kutta time stepping for high accuracy and geometric flexibility.",
+    "literature_reference": "Patera, A Spectral Element Method for Fluid Dynamics: Laminar Flow in a Channel Expansion, 1984",
+    "spatial_discretization": {
+      "scheme": "Spectral element",
+      "Nx": 16,
+      "Ny": 16,
+      "Nz": null,
+      "order": 6,
+      "extra_parameters": {
+        "polynomial_degree": 5,
+        "domain": "[0,2*pi]x[0,2*pi]",
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "RK3",
+      "dt": 0.0005,
+      "Nt": 2000,
+      "t_final": 1.0,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {}
+    }
+  }
+]

@@ -1,0 +1,288 @@
+[
+  {
+    "plan_id": "plan_fd_rk3_weno5",
+    "description": "Fifth-order WENO finite difference spatial discretization with third-order explicit Runge-Kutta time stepping for shock capturing",
+    "literature_reference": "LeVeque, R. J. (2002). Finite Volume Methods for Hyperbolic Problems.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 450,
+      "Ny": null,
+      "Nz": null,
+      "order": 5,
+      "extra_parameters": {
+        "reconstruction": "WENO5",
+        "flux_splitting": "Lax-Friedrichs",
+        "grid_spacing": 0.02
+      }
+    },
+    "time_stepping": {
+      "method": "SSP RK3",
+      "dt": 4e-05,
+      "Nt": 1500,
+      "t_final": 0.06,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL": 0.6,
+        "output_dt": 0.001
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_rusanov_fv_euler_forward",
+    "description": "First-order finite volume method with Rusanov flux and forward Euler explicit time stepping for robust shock capturing",
+    "literature_reference": "LeVeque, R. J. (2002). Finite Volume Methods for Hyperbolic Problems.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 300,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "flux": "Rusanov",
+        "grid_spacing": 0.03
+      }
+    },
+    "time_stepping": {
+      "method": "Forward Euler",
+      "dt": 2e-05,
+      "Nt": 3000,
+      "t_final": 0.06,
+      "explicit_or_implicit": "explicit",
+      "order": 1,
+      "extra_parameters": {
+        "CFL": 0.5,
+        "output_dt": 0.001
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_muscl_hancock_rk4",
+    "description": "Second-order MUSCL-Hancock finite volume scheme with fourth-order explicit Runge-Kutta time stepping",
+    "literature_reference": "LeVeque, R. J. (2002). Finite Volume Methods for Hyperbolic Problems.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 400,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "reconstruction": "MUSCL",
+        "limiter": "minmod",
+        "grid_spacing": 0.0225
+      }
+    },
+    "time_stepping": {
+      "method": "RK4",
+      "dt": 3e-05,
+      "Nt": 2000,
+      "t_final": 0.06,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {
+        "CFL": 0.6,
+        "output_dt": 0.001
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_lax_friedrichs_rk2",
+    "description": "First-order Lax-Friedrichs finite difference scheme with second-order explicit Runge-Kutta time stepping",
+    "literature_reference": "Strikwerda, J. C. (2004). Finite Difference Schemes and Partial Differential Equations.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 300,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "flux_splitting": "Lax-Friedrichs",
+        "grid_spacing": 0.03
+      }
+    },
+    "time_stepping": {
+      "method": "RK2",
+      "dt": 2.5e-05,
+      "Nt": 2400,
+      "t_final": 0.06,
+      "explicit_or_implicit": "explicit",
+      "order": 2,
+      "extra_parameters": {
+        "CFL": 0.5,
+        "output_dt": 0.001
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_eno3_rk3",
+    "description": "Third-order ENO finite difference scheme with third-order explicit Runge-Kutta time stepping for shock resolution",
+    "literature_reference": "LeVeque, R. J. (2002). Finite Volume Methods for Hyperbolic Problems.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 400,
+      "Ny": null,
+      "Nz": null,
+      "order": 3,
+      "extra_parameters": {
+        "reconstruction": "ENO3",
+        "flux_splitting": "Roe",
+        "grid_spacing": 0.0225
+      }
+    },
+    "time_stepping": {
+      "method": "SSP RK3",
+      "dt": 3e-05,
+      "Nt": 2000,
+      "t_final": 0.06,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL": 0.6,
+        "output_dt": 0.001
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_central_diff_rk4",
+    "description": "Fourth-order central finite difference spatial discretization with fourth-order explicit Runge-Kutta time stepping (less dissipative, may require filtering)",
+    "literature_reference": "Strikwerda, J. C. (2004). Finite Difference Schemes and Partial Differential Equations.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 500,
+      "Ny": null,
+      "Nz": null,
+      "order": 4,
+      "extra_parameters": {
+        "flux_splitting": "central",
+        "grid_spacing": 0.018
+      }
+    },
+    "time_stepping": {
+      "method": "RK4",
+      "dt": 2e-05,
+      "Nt": 3000,
+      "t_final": 0.06,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {
+        "CFL": 0.4,
+        "filtering": "spectral_filter",
+        "output_dt": 0.001
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_rusanov_fv_implicit_euler",
+    "description": "First-order finite volume with Rusanov flux and implicit backward Euler time stepping for larger stable time steps",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 300,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "flux": "Rusanov",
+        "grid_spacing": 0.03
+      }
+    },
+    "time_stepping": {
+      "method": "Backward Euler",
+      "dt": 0.0001,
+      "Nt": 600,
+      "t_final": 0.06,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {
+        "nonlinear_solver": "Newton",
+        "output_dt": 0.001
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_muscl_hancock_imex_rk",
+    "description": "Second-order MUSCL-Hancock finite volume with IMEX Runge-Kutta time stepping treating convective terms explicitly and pressure terms implicitly",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 400,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "reconstruction": "MUSCL",
+        "limiter": "van Leer",
+        "grid_spacing": 0.0225
+      }
+    },
+    "time_stepping": {
+      "method": "IMEX RK",
+      "dt": 5e-05,
+      "Nt": 1200,
+      "t_final": 0.06,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 2,
+      "extra_parameters": {
+        "CFL": 0.6,
+        "output_dt": 0.001
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_weno3_rk3_coarse",
+    "description": "Third-order WENO finite difference with third-order explicit Runge-Kutta at coarser resolution for faster approximate solution",
+    "literature_reference": "LeVeque, R. J. (2002). Finite Volume Methods for Hyperbolic Problems.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 200,
+      "Ny": null,
+      "Nz": null,
+      "order": 3,
+      "extra_parameters": {
+        "reconstruction": "WENO3",
+        "flux_splitting": "Lax-Friedrichs",
+        "grid_spacing": 0.045
+      }
+    },
+    "time_stepping": {
+      "method": "SSP RK3",
+      "dt": 8e-05,
+      "Nt": 750,
+      "t_final": 0.06,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL": 0.6,
+        "output_dt": 0.001
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_rusanov_fv_rk3_highres",
+    "description": "High-resolution first-order finite volume with Rusanov flux and third-order explicit Runge-Kutta time stepping",
+    "literature_reference": "LeVeque, R. J. (2002). Finite Volume Methods for Hyperbolic Problems.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 600,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "flux": "Rusanov",
+        "grid_spacing": 0.015
+      }
+    },
+    "time_stepping": {
+      "method": "SSP RK3",
+      "dt": 1.5e-05,
+      "Nt": 4000,
+      "t_final": 0.06,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL": 0.5,
+        "output_dt": 0.001
+      }
+    }
+  }
+]

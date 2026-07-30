@@ -1,0 +1,26 @@
+{
+  "best_plan_id": "plan_fd_cn_1000",
+  "reasoning": "All evaluated solver plans failed due to numerical instability (underflow errors), as indicated by their error messages. Each plan's failure suggests that the chosen time step (dt) is too large for the stiffness of the Fisher-KPP equation with the given parameters (D=1e-4, r=100), or that the semi-implicit/implicit treatment is insufficiently robust for the reaction term. According to the evaluation principles, any plan that fails basic stability or accuracy requirements must be discarded, regardless of other metrics. Therefore, no plan is admissible.",
+  "ranking": [
+    {
+      "plan_id": "plan_fd_cn_1000",
+      "rank": 1
+    },
+    {
+      "plan_id": "plan_fd_backward_euler_500",
+      "rank": 2
+    },
+    {
+      "plan_id": "plan_fd_imex_rk_800",
+      "rank": 3
+    },
+    {
+      "plan_id": "plan_fd_semiimplicit_euler_600",
+      "rank": 4
+    },
+    {
+      "plan_id": "plan_fd_cn_high_order_400",
+      "rank": 5
+    }
+  ]
+}

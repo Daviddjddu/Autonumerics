@@ -1,0 +1,26 @@
+{
+  "best_plan_id": "plan_06_fem_semi_implicit",
+  "reasoning": "Plans 01 and 03 failed due to numerical instability and are discarded. Among the successful plans (05, 06, 08), plan_06_fem_semi_implicit achieves a residual_l2 of 0.00496 and relative_residual of 0.00299, which are orders of magnitude lower than plan_05_spectral_imex_bdf2 (residual_l2 9.53, relative_residual 0.465). Plan_08_finite_difference_implicit_euler achieves zero residuals but at a runtime of 37.56s, which is over 380 times slower than plan_06 (0.098s). Since plan_06 achieves extremely low residuals at a fraction of the runtime, it is preferred. Plan_05 is less accurate than plan_06, and plan_08, while accurate, is prohibitively slow. All successful plans use appropriate discretizations and boundary conditions for the periodic, stiff, high-order Kuramoto-Sivashinsky equation.",
+  "ranking": [
+    {
+      "plan_id": "plan_06_fem_semi_implicit",
+      "rank": 1
+    },
+    {
+      "plan_id": "plan_08_finite_difference_implicit_euler",
+      "rank": 2
+    },
+    {
+      "plan_id": "plan_05_spectral_imex_bdf2",
+      "rank": 3
+    },
+    {
+      "plan_id": "plan_01_etdrk4_spectral",
+      "rank": 4
+    },
+    {
+      "plan_id": "plan_03_finite_difference_crank_nicolson",
+      "rank": 5
+    }
+  ]
+}

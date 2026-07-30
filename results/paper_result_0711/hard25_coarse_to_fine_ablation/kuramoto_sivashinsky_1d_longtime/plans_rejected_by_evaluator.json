@@ -1,0 +1,115 @@
+[
+  {
+    "plan_id": "plan_04_finite_volume_upwind_explicit",
+    "description": "Finite volume discretization with upwind flux for nonlinear convection and central differences for diffusion terms; explicit RK3 time stepping.",
+    "literature_reference": "LeVeque (2002), finite volume methods for nonlinear PDEs.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 256,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "domain": [
+          0.0,
+          100.53096491487338
+        ],
+        "periodic_bc": true,
+        "flux_type": "upwind for u*u_x"
+      }
+    },
+    "time_stepping": {
+      "method": "RK3 SSP",
+      "dt": 0.005,
+      "Nt": 20000,
+      "t_final": 100.0,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "stability_notes": "Small dt required for explicit stability due to 4th order derivative",
+        "output_dt": 0.005
+      }
+    },
+    "_plan_evaluation": {
+      "plan_id": "plan_04_finite_volume_upwind_explicit",
+      "verdict": "reject",
+      "total_score": 79.7,
+      "stability_score": 42,
+      "geometry_score": 100,
+      "resolution_score": 100,
+      "cost_score": 100,
+      "red_flags": [
+        "Explicit time stepping for diffusion-like dynamics is stability-restrictive.",
+        "Explicit stepping for a high-order operator is vulnerable to severe timestep restrictions."
+      ],
+      "recommended_changes": [
+        "Use implicit, Crank-Nicolson, ADI, IMEX, or reduce dt substantially.",
+        "Use semi-implicit, IMEX, ETD, or spectral implicit treatment."
+      ],
+      "reasoning_summary": "The spatial discretization is compatible with transport/shock-capturing needs.",
+      "operator_compatibility_score": 100,
+      "stability_proxies": {
+        "diffusion_ratio_dt_k_d_over_dx2": 0.03242277876554809,
+        "transport_cfl_dt_a_over_dx": 0.012732395447351628
+      }
+    },
+    "_llm_score": 80,
+    "_llm_score_rationale": "Rejected due to explicit time stepping for stiff high-order terms, which is unstable or requires impractically small dt; upwind flux is not needed for this smooth, periodic problem."
+  },
+  {
+    "plan_id": "plan_10_finite_volume_weno_explicit",
+    "description": "Finite volume discretization with 5th-order WENO scheme for nonlinear convection and central differences for diffusion; explicit SSP RK3 time stepping.",
+    "literature_reference": "LeVeque (2002), high-order finite volume methods for nonlinear PDEs.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 256,
+      "Ny": null,
+      "Nz": null,
+      "order": 5,
+      "extra_parameters": {
+        "domain": [
+          0.0,
+          100.53096491487338
+        ],
+        "periodic_bc": true,
+        "flux_type": "WENO5 for nonlinear term"
+      }
+    },
+    "time_stepping": {
+      "method": "RK3 SSP",
+      "dt": 0.002,
+      "Nt": 50000,
+      "t_final": 100.0,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "stability_notes": "Very small dt required due to stiffness and high-order scheme",
+        "output_dt": 0.002
+      }
+    },
+    "_plan_evaluation": {
+      "plan_id": "plan_10_finite_volume_weno_explicit",
+      "verdict": "reject",
+      "total_score": 79.7,
+      "stability_score": 42,
+      "geometry_score": 100,
+      "resolution_score": 100,
+      "cost_score": 100,
+      "red_flags": [
+        "Explicit time stepping for diffusion-like dynamics is stability-restrictive.",
+        "Explicit stepping for a high-order operator is vulnerable to severe timestep restrictions."
+      ],
+      "recommended_changes": [
+        "Use implicit, Crank-Nicolson, ADI, IMEX, or reduce dt substantially.",
+        "Use semi-implicit, IMEX, ETD, or spectral implicit treatment."
+      ],
+      "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+      "operator_compatibility_score": 100,
+      "stability_proxies": {
+        "diffusion_ratio_dt_k_d_over_dx2": 0.012969111506219235
+      }
+    },
+    "_llm_score": 80,
+    "_llm_score_rationale": "Rejected due to explicit time stepping for stiff high-order terms, which is unstable or requires very small dt; WENO is unnecessary for smooth, periodic solutions."
+  }
+]

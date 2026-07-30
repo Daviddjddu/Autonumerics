@@ -1,0 +1,383 @@
+[
+  {
+    "plan_id": "plan_fd_cn_100",
+    "plan": {
+      "plan_id": "plan_fd_cn_100",
+      "description": "Finite difference spatial discretization with 2nd order central differences and Crank-Nicolson implicit time stepping for stability and moderate accuracy",
+      "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 100,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "grid_spacing": 0.02,
+          "boundary_condition_type": "Dirichlet"
+        }
+      },
+      "time_stepping": {
+        "method": "Crank-Nicolson",
+        "dt": 0.001,
+        "Nt": 500,
+        "t_final": 0.5,
+        "explicit_or_implicit": "implicit",
+        "order": 2,
+        "extra_parameters": {
+          "solver": "linear system solver (e.g. Thomas algorithm for tridiagonal)",
+          "stability_notes": "Unconditionally stable for diffusion term; nonlinear reaction treated implicitly or semi-implicitly"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_cn_100",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Crank-Nicolson with central differences is stable, accurate, and efficient for this reaction-diffusion PDE. The plan is fully accepted with no red flags."
+    },
+    "metrics": {
+      "runtime_s": 22.4062557220459,
+      "l2_error": 0.25847858626720427,
+      "max_error": 0.9999999999989593,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study/stability/ablation_2026-07-09_02-44-26/baseline/run_allen_cahn_1d_stationary_tanh_2026-07-09_02-53-20/code/plan_plan_fd_cn_100/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1
+  },
+  {
+    "plan_id": "plan_fd_be_200",
+    "plan": {
+      "plan_id": "plan_fd_be_200",
+      "description": "Finite difference with finer grid (200 points) and backward Euler implicit time stepping for robust stability on stiff nonlinear reaction-diffusion",
+      "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 200,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "grid_spacing": 0.01,
+          "boundary_condition_type": "Dirichlet"
+        }
+      },
+      "time_stepping": {
+        "method": "Backward Euler",
+        "dt": 0.005,
+        "Nt": 100,
+        "t_final": 0.5,
+        "explicit_or_implicit": "implicit",
+        "order": 1,
+        "extra_parameters": {
+          "nonlinear_solver": "Newton-Raphson for nonlinear system",
+          "stability_notes": "Unconditionally stable; suitable for stiff reaction terms"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_be_200",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Backward Euler with a fine grid is robust for stiff nonlinearities and provides high resolution; fully accepted with no issues."
+    },
+    "metrics": {
+      "runtime_s": 16.336880207061768,
+      "l2_error": 7.203084018328736,
+      "max_error": 8.299130009903756,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study/stability/ablation_2026-07-09_02-44-26/baseline/run_allen_cahn_1d_stationary_tanh_2026-07-09_02-53-20/code/plan_plan_fd_be_200/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1
+  },
+  {
+    "plan_id": "plan_fd_rk4_100",
+    "plan": {
+      "plan_id": "plan_fd_rk4_100",
+      "description": "Finite difference spatial discretization with 2nd order central differences and explicit classical 4th order Runge-Kutta time stepping with small dt for stability",
+      "literature_reference": "Strikwerda (2004), standard Runge-Kutta time integration for nonstiff semi-discrete systems.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 100,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "grid_spacing": 0.02,
+          "boundary_condition_type": "Dirichlet"
+        }
+      },
+      "time_stepping": {
+        "method": "Runge-Kutta 4",
+        "dt": 0.0001,
+        "Nt": 5000,
+        "t_final": 0.5,
+        "explicit_or_implicit": "explicit",
+        "order": 4,
+        "extra_parameters": {
+          "stability_notes": "Small dt required due to explicit treatment of diffusion and nonlinear reaction"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_rk4_100",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Explicit RK4 is stable here due to small dt, and the plan is fully accepted, though it is less efficient than implicit methods for stiff problems."
+    },
+    "metrics": {
+      "runtime_s": 15.353034019470215,
+      "l2_error": 0.0006896016789960693,
+      "max_error": 0.0031024376635281903,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study/stability/ablation_2026-07-09_02-44-26/baseline/run_allen_cahn_1d_stationary_tanh_2026-07-09_02-53-20/code/plan_plan_fd_rk4_100/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1
+  },
+  {
+    "plan_id": "plan_fd_imex_100",
+    "plan": {
+      "plan_id": "plan_fd_imex_100",
+      "description": "Finite difference with 100 points and IMEX (implicit-explicit) time stepping: implicit for diffusion, explicit for nonlinear reaction",
+      "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 100,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "grid_spacing": 0.02,
+          "boundary_condition_type": "Dirichlet"
+        }
+      },
+      "time_stepping": {
+        "method": "IMEX RK (e.g. ARS(2,2,2))",
+        "dt": 0.001,
+        "Nt": 500,
+        "t_final": 0.5,
+        "explicit_or_implicit": "semi-implicit",
+        "order": 2,
+        "extra_parameters": {
+          "implicit_part": "diffusion term",
+          "explicit_part": "nonlinear reaction",
+          "stability_notes": "Allows larger dt than fully explicit; avoids nonlinear implicit solves"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_imex_100",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "IMEX is well-suited for reaction-diffusion, balancing stability and efficiency; plan is fully accepted."
+    },
+    "metrics": {
+      "runtime_s": 28.396762132644653,
+      "l2_error": 0.05603307311334487,
+      "max_error": 0.16257531046457774,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study/stability/ablation_2026-07-09_02-44-26/baseline/run_allen_cahn_1d_stationary_tanh_2026-07-09_02-53-20/code/plan_plan_fd_imex_100/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1
+  },
+  {
+    "plan_id": "plan_fem_cn_50",
+    "plan": {
+      "plan_id": "plan_fem_cn_50",
+      "description": "Finite element method with linear elements and Crank-Nicolson time stepping for moderate resolution and implicit stability",
+      "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+      "spatial_discretization": {
+        "scheme": "fem",
+        "Nx": 50,
+        "Ny": null,
+        "Nz": null,
+        "order": 1,
+        "extra_parameters": {
+          "element_type": "linear Lagrange",
+          "boundary_condition_type": "Dirichlet",
+          "mesh_type": "uniform 1D mesh"
+        }
+      },
+      "time_stepping": {
+        "method": "Crank-Nicolson",
+        "dt": 0.002,
+        "Nt": 250,
+        "t_final": 0.5,
+        "explicit_or_implicit": "implicit",
+        "order": 2,
+        "extra_parameters": {
+          "nonlinear_solver": "Newton iteration",
+          "stability_notes": "Implicit scheme stable for stiff reaction-diffusion"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fem_cn_50",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "FEM with Crank-Nicolson is stable and accurate for this PDE; plan is fully accepted."
+    },
+    "metrics": {
+      "runtime_s": 25.3819260597229,
+      "l2_error": 0.0030052239895005596,
+      "max_error": 0.011813409618401605,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study/stability/ablation_2026-07-09_02-44-26/baseline/run_allen_cahn_1d_stationary_tanh_2026-07-09_02-53-20/code/plan_plan_fem_cn_50/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1
+  }
+]

@@ -1,0 +1,26 @@
+{
+  "best_plan_id": "plan_02_fourier_pseudospectral_runge_kutta4",
+  "reasoning": "All plans use appropriate discretizations and time-stepping for the linear 1D Schrödinger equation with periodic BCs. Plan_02 (Fourier pseudospectral + RK4) achieves an extremely low L2 error (3.2e-15), orders of magnitude better than all others, and is consistent with the analytic plane-wave solution. Although its runtime (32.1s) is much higher than the next most accurate plan (plan_06, split-step, L2 error 2.1e-14, runtime 0.0013s), the error improvement is substantial (over 6x lower in absolute terms and near machine precision). Plan_06 is a strong second choice for practical use due to its efficiency and still excellent accuracy. All other plans have much higher errors (O(1) or 1e-3). No plan violates stability or appropriateness. Given the analytic solution is available, accuracy is prioritized, so plan_02 is best.",
+  "ranking": [
+    {
+      "plan_id": "plan_02_fourier_pseudospectral_runge_kutta4",
+      "rank": 1
+    },
+    {
+      "plan_id": "plan_06_fourier_spectral_split_step",
+      "rank": 2
+    },
+    {
+      "plan_id": "plan_10_finite_element_crank_nicolson_high_order",
+      "rank": 3
+    },
+    {
+      "plan_id": "plan_03_finite_difference_implicit_midpoint",
+      "rank": 4
+    },
+    {
+      "plan_id": "plan_01_fourier_spectral_crank_nicolson",
+      "rank": 5
+    }
+  ]
+}

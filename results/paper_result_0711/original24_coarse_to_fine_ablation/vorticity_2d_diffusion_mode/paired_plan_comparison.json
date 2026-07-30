@@ -1,0 +1,212 @@
+[
+  {
+    "problem_id": "vorticity_2d_diffusion_mode",
+    "plan_id": "plan_fd_cn_50x50",
+    "coarse_success": true,
+    "direct_success": true,
+    "coarse_rejected_before_dense": false,
+    "coarse_execution_stage_runtime_s": 0.02207207679748535,
+    "direct_execution_stage_runtime_s": 0.01607990264892578,
+    "runtime_delta_s_direct_minus_coarse": -0.00599217414855957,
+    "runtime_reduction_percent_vs_direct": -37.264990214103555,
+    "coarse_dense_attempted": true,
+    "direct_dense_attempted": true,
+    "coarse_total_coarse_attempts": 1,
+    "coarse_total_dense_attempts": 1,
+    "direct_total_dense_attempts": 1,
+    "coarse_metrics": {
+      "l2_error": 6.409430494424051e-05,
+      "max_error": 8.868309494508564e-06,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 0.02207207679748535,
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "direct_metrics": {
+      "l2_error": 6.409430494424051e-05,
+      "max_error": 8.868309494508564e-06,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 0.01607990264892578,
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "coarse_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 6.409430494424051e-05
+    },
+    "direct_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 6.409430494424051e-05
+    }
+  },
+  {
+    "problem_id": "vorticity_2d_diffusion_mode",
+    "plan_id": "plan_fd_be_100x100",
+    "coarse_success": true,
+    "direct_success": true,
+    "coarse_rejected_before_dense": false,
+    "coarse_execution_stage_runtime_s": 0.018845081329345703,
+    "direct_execution_stage_runtime_s": 0.0073888301849365234,
+    "runtime_delta_s_direct_minus_coarse": -0.01145625114440918,
+    "runtime_reduction_percent_vs_direct": -155.0482398115582,
+    "coarse_dense_attempted": true,
+    "direct_dense_attempted": true,
+    "coarse_total_coarse_attempts": 1,
+    "coarse_total_dense_attempts": 1,
+    "direct_total_dense_attempts": 1,
+    "coarse_metrics": {
+      "l2_error": 0.038697567590419465,
+      "max_error": 0.005375522963932816,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 0.018845081329345703,
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "direct_metrics": {
+      "l2_error": 0.038697567590419465,
+      "max_error": 0.005375522963932816,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 0.0073888301849365234,
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "coarse_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 0.038697567590419465
+    },
+    "direct_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 0.038697567590419465
+    }
+  },
+  {
+    "problem_id": "vorticity_2d_diffusion_mode",
+    "plan_id": "plan_fd_imex_64x64",
+    "coarse_success": true,
+    "direct_success": true,
+    "coarse_rejected_before_dense": false,
+    "coarse_execution_stage_runtime_s": 0.010472297668457031,
+    "direct_execution_stage_runtime_s": 17.244216918945312,
+    "runtime_delta_s_direct_minus_coarse": 17.233744621276855,
+    "runtime_reduction_percent_vs_direct": 99.93927066843521,
+    "coarse_dense_attempted": true,
+    "direct_dense_attempted": true,
+    "coarse_total_coarse_attempts": 1,
+    "coarse_total_dense_attempts": 1,
+    "direct_total_dense_attempts": 2,
+    "coarse_metrics": {
+      "l2_error": 0.019415255718808862,
+      "max_error": 0.002696995172195793,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 0.010472297668457031,
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "direct_metrics": {
+      "l2_error": 6.40943049507878e-05,
+      "max_error": 8.903412528848964e-06,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 17.244216918945312,
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "coarse_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 0.019415255718808862
+    },
+    "direct_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 6.40943049507878e-05
+    }
+  },
+  {
+    "problem_id": "vorticity_2d_diffusion_mode",
+    "plan_id": "plan_spectral_cn_128x128",
+    "coarse_success": false,
+    "direct_success": false,
+    "coarse_rejected_before_dense": true,
+    "coarse_execution_stage_runtime_s": 0.004130125045776367,
+    "direct_execution_stage_runtime_s": 101.453458070755,
+    "runtime_delta_s_direct_minus_coarse": 101.44932794570923,
+    "runtime_reduction_percent_vs_direct": 99.99592904458427,
+    "coarse_dense_attempted": false,
+    "direct_dense_attempted": true,
+    "coarse_total_coarse_attempts": 0,
+    "coarse_total_dense_attempts": 0,
+    "direct_total_dense_attempts": 0,
+    "coarse_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": null,
+      "analytic_skipped": null,
+      "residual_note": null
+    },
+    "direct_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": null,
+      "analytic_skipped": null,
+      "residual_note": null
+    },
+    "coarse_primary_quality": {
+      "metric_name": null,
+      "metric_value": null
+    },
+    "direct_primary_quality": {
+      "metric_name": null,
+      "metric_value": null
+    }
+  },
+  {
+    "problem_id": "vorticity_2d_diffusion_mode",
+    "plan_id": "plan_fem_cn_50x50",
+    "coarse_success": true,
+    "direct_success": true,
+    "coarse_rejected_before_dense": false,
+    "coarse_execution_stage_runtime_s": 0.3647470474243164,
+    "direct_execution_stage_runtime_s": 77.57846903800964,
+    "runtime_delta_s_direct_minus_coarse": 77.21372199058533,
+    "runtime_reduction_percent_vs_direct": 99.52983469260575,
+    "coarse_dense_attempted": true,
+    "direct_dense_attempted": true,
+    "coarse_total_coarse_attempts": 1,
+    "coarse_total_dense_attempts": 1,
+    "direct_total_dense_attempts": 2,
+    "coarse_metrics": {
+      "l2_error": 0.628581147231514,
+      "max_error": 0.08697265944036436,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 0.3647470474243164,
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "direct_metrics": {
+      "l2_error": 0.00253557420943098,
+      "max_error": 0.0003508308086782319,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 77.57846903800964,
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "coarse_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 0.628581147231514
+    },
+    "direct_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 0.00253557420943098
+    }
+  }
+]

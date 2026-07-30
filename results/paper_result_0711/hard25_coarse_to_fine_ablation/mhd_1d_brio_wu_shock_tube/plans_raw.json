@@ -1,0 +1,286 @@
+[
+  {
+    "plan_id": "plan_fd_rk3_lowres",
+    "description": "Low-resolution finite difference with 3rd-order SSP Runge-Kutta explicit time stepping for shock capturing",
+    "literature_reference": "Strikwerda (2004), standard Runge-Kutta time integration for nonstiff semi-discrete systems.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 200,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "flux_reconstruction": "MUSCL with minmod limiter",
+        "conservative_form": true
+      }
+    },
+    "time_stepping": {
+      "method": "SSP Runge-Kutta 3rd order",
+      "dt": 0.0005,
+      "Nt": 200,
+      "t_final": 0.1,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL": 0.5,
+        "output_dt": 0.001
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_rk4_medres",
+    "description": "Medium-resolution finite difference with classical 4th-order Runge-Kutta explicit time stepping and WENO5 spatial reconstruction",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 400,
+      "Ny": null,
+      "Nz": null,
+      "order": 5,
+      "extra_parameters": {
+        "flux_reconstruction": "WENO5",
+        "conservative_form": true
+      }
+    },
+    "time_stepping": {
+      "method": "classical Runge-Kutta 4th order",
+      "dt": 0.00025,
+      "Nt": 400,
+      "t_final": 0.1,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {
+        "CFL": 0.4,
+        "output_dt": 0.001
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_rk2_lowres_roe",
+    "description": "Low-resolution finite difference with Roe approximate Riemann solver and 2nd-order TVD Runge-Kutta explicit time stepping",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 200,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "flux_solver": "Roe approximate Riemann solver",
+        "limiter": "van Leer",
+        "conservative_form": true
+      }
+    },
+    "time_stepping": {
+      "method": "TVD Runge-Kutta 2nd order",
+      "dt": 0.0005,
+      "Nt": 200,
+      "t_final": 0.1,
+      "explicit_or_implicit": "explicit",
+      "order": 2,
+      "extra_parameters": {
+        "CFL": 0.5,
+        "output_dt": 0.001
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_implicit_euler_lowres",
+    "description": "Low-resolution finite difference with first-order implicit Euler time stepping for enhanced stability at larger time steps",
+    "literature_reference": "Strikwerda (2004), implicit finite difference schemes for stability.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 200,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "flux_reconstruction": "MUSCL with minmod limiter",
+        "conservative_form": true
+      }
+    },
+    "time_stepping": {
+      "method": "implicit Euler",
+      "dt": 0.001,
+      "Nt": 100,
+      "t_final": 0.1,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {
+        "nonlinear_solver": "Newton-Raphson",
+        "output_dt": 0.001
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_crank_nicolson_medres",
+    "description": "Medium-resolution finite difference with Crank-Nicolson semi-implicit time stepping for improved accuracy and stability",
+    "literature_reference": "Strikwerda (2004), Crank-Nicolson method for parabolic and hyperbolic PDEs.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 400,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "flux_reconstruction": "MUSCL with van Leer limiter",
+        "conservative_form": true
+      }
+    },
+    "time_stepping": {
+      "method": "Crank-Nicolson",
+      "dt": 0.0005,
+      "Nt": 200,
+      "t_final": 0.1,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "nonlinear_solver": "Newton-Krylov",
+        "output_dt": 0.001
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_rk3_highres_weno",
+    "description": "High-resolution finite difference with WENO7 spatial reconstruction and 3rd-order SSP Runge-Kutta explicit time stepping",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 800,
+      "Ny": null,
+      "Nz": null,
+      "order": 7,
+      "extra_parameters": {
+        "flux_reconstruction": "WENO7",
+        "conservative_form": true
+      }
+    },
+    "time_stepping": {
+      "method": "SSP Runge-Kutta 3rd order",
+      "dt": 0.000125,
+      "Nt": 800,
+      "t_final": 0.1,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL": 0.5,
+        "output_dt": 0.001
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_rusanov_rk3_medres",
+    "description": "Medium-resolution finite difference with Rusanov flux and 3rd-order SSP Runge-Kutta explicit time stepping",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 400,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "flux_solver": "Rusanov (local Lax-Friedrichs)",
+        "limiter": "minmod",
+        "conservative_form": true
+      }
+    },
+    "time_stepping": {
+      "method": "SSP Runge-Kutta 3rd order",
+      "dt": 0.00025,
+      "Nt": 400,
+      "t_final": 0.1,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL": 0.5,
+        "output_dt": 0.001
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_imex_rk_lowres",
+    "description": "Low-resolution finite difference with IMEX Runge-Kutta time stepping treating convective terms explicitly and stiff source terms implicitly",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 200,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "flux_reconstruction": "MUSCL with van Leer limiter",
+        "conservative_form": true
+      }
+    },
+    "time_stepping": {
+      "method": "IMEX Runge-Kutta 2nd order",
+      "dt": 0.0005,
+      "Nt": 200,
+      "t_final": 0.1,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 2,
+      "extra_parameters": {
+        "CFL": 0.5,
+        "output_dt": 0.001
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_lax_friedrichs_rk2_lowres",
+    "description": "Low-resolution finite difference with Lax-Friedrichs flux splitting and 2nd-order TVD Runge-Kutta explicit time stepping",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 200,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "flux_solver": "Lax-Friedrichs",
+        "limiter": "none",
+        "conservative_form": true
+      }
+    },
+    "time_stepping": {
+      "method": "TVD Runge-Kutta 2nd order",
+      "dt": 0.0005,
+      "Nt": 200,
+      "t_final": 0.1,
+      "explicit_or_implicit": "explicit",
+      "order": 2,
+      "extra_parameters": {
+        "CFL": 0.4,
+        "output_dt": 0.001
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_rk3_medres_hllc",
+    "description": "Medium-resolution finite difference with HLLC approximate Riemann solver and 3rd-order SSP Runge-Kutta explicit time stepping",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 400,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "flux_solver": "HLLC approximate Riemann solver",
+        "limiter": "van Leer",
+        "conservative_form": true
+      }
+    },
+    "time_stepping": {
+      "method": "SSP Runge-Kutta 3rd order",
+      "dt": 0.00025,
+      "Nt": 400,
+      "t_final": 0.1,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL": 0.5,
+        "output_dt": 0.001
+      }
+    }
+  }
+]

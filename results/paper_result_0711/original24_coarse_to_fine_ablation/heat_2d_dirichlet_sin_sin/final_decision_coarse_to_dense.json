@@ -1,0 +1,26 @@
+{
+  "best_plan_id": "plan_fem_crank_nicolson_highres",
+  "reasoning": "Among the evaluated plans, 'plan_fd_adi_highres' failed to execute and is disqualified. 'plan_finite_volume_crank_nicolson' produced astronomically large errors (l2_error ~1e52), indicating a severe instability or implementation error, so it is also disqualified. The remaining three plans are: 'plan_fem_crank_nicolson_highres', 'plan_fd_crank_nicolson_mediumres', and 'plan_finite_volume_backward_euler'. Of these, 'plan_fem_crank_nicolson_highres' achieves the lowest l2_error (2.7e-5) and max_error (2.2e-5), with a very fast runtime (0.45s). 'plan_fd_crank_nicolson_mediumres' is less accurate (l2_error 6.7e-5) and much slower (24.5s). 'plan_finite_volume_backward_euler' is both less accurate (l2_error 4.6e-4) and slower (16.1s) than the best plan. All three use appropriate implicit time stepping and Dirichlet BCs, so there are no stability or consistency violations. Therefore, 'plan_fem_crank_nicolson_highres' is the clear best choice, with the other two ranked by accuracy.",
+  "ranking": [
+    {
+      "plan_id": "plan_fem_crank_nicolson_highres",
+      "rank": 1
+    },
+    {
+      "plan_id": "plan_fd_crank_nicolson_mediumres",
+      "rank": 2
+    },
+    {
+      "plan_id": "plan_finite_volume_backward_euler",
+      "rank": 3
+    },
+    {
+      "plan_id": "plan_fd_adi_highres",
+      "rank": 4
+    },
+    {
+      "plan_id": "plan_finite_volume_crank_nicolson",
+      "rank": 5
+    }
+  ]
+}

@@ -1,0 +1,279 @@
+[
+  {
+    "plan_id": "plan_fd_backward_euler_lowres",
+    "description": "Low-resolution finite difference with implicit backward Euler time stepping for stability and simplicity.",
+    "literature_reference": "Strikwerda (2004), implicit finite-difference schemes.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 50,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_condition": "homogeneous Neumann",
+        "grid_spacing_uniform": true
+      }
+    },
+    "time_stepping": {
+      "method": "backward_euler",
+      "dt": 0.005,
+      "Nt": 40,
+      "t_final": 0.2,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {
+        "stability": "unconditionally stable for diffusion",
+        "notes": "dt chosen for moderate temporal resolution"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_crank_nicolson_mediumres",
+    "description": "Medium-resolution finite difference with Crank-Nicolson time stepping for second-order accuracy in time and space.",
+    "literature_reference": "Strikwerda (2004), Crank-Nicolson time discretization.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 100,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_condition": "homogeneous Neumann",
+        "grid_spacing_uniform": true
+      }
+    },
+    "time_stepping": {
+      "method": "crank_nicolson",
+      "dt": 0.002,
+      "Nt": 100,
+      "t_final": 0.2,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "stability": "unconditionally stable and second-order accurate",
+        "notes": "dt chosen for temporal accuracy"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_implicit_midpoint_highres",
+    "description": "High-resolution finite difference with implicit midpoint method for second-order time accuracy and stability.",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 200,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_condition": "homogeneous Neumann",
+        "grid_spacing_uniform": true
+      }
+    },
+    "time_stepping": {
+      "method": "implicit_midpoint",
+      "dt": 0.001,
+      "Nt": 200,
+      "t_final": 0.2,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "stability": "unconditionally stable, symplectic",
+        "notes": "suitable for linear diffusion"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fem_linear_crank_nicolson",
+    "description": "Linear finite element spatial discretization with Crank-Nicolson time stepping for smooth solution and Neumann BCs.",
+    "literature_reference": "Brenner & Scott (2008); Strikwerda (2004) for Crank-Nicolson.",
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 80,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "boundary_condition": "homogeneous Neumann",
+        "mesh_type": "uniform 1D mesh"
+      }
+    },
+    "time_stepping": {
+      "method": "crank_nicolson",
+      "dt": 0.0025,
+      "Nt": 80,
+      "t_final": 0.2,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "notes": "FEM handles Neumann BC naturally"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fem_quadratic_backward_euler",
+    "description": "Quadratic finite element spatial discretization with backward Euler time stepping for robustness and smooth solution.",
+    "literature_reference": "Brenner & Scott (2008); Strikwerda (2004) for backward Euler.",
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 60,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_condition": "homogeneous Neumann",
+        "mesh_type": "uniform 1D mesh"
+      }
+    },
+    "time_stepping": {
+      "method": "backward_euler",
+      "dt": 0.005,
+      "Nt": 40,
+      "t_final": 0.2,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {
+        "notes": "Robust implicit scheme with quadratic FEM"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_spectral_chebyshev_crank_nicolson",
+    "description": "Chebyshev spectral spatial discretization with Crank-Nicolson time stepping for high accuracy on smooth solution with Neumann BCs.",
+    "literature_reference": "Trefethen (2000) for spectral methods; Strikwerda (2004) for Crank-Nicolson.",
+    "spatial_discretization": {
+      "scheme": "spectral",
+      "Nx": 64,
+      "Ny": null,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "basis": "Chebyshev polynomials",
+        "boundary_condition": "homogeneous Neumann enforced via tau method"
+      }
+    },
+    "time_stepping": {
+      "method": "crank_nicolson",
+      "dt": 0.001,
+      "Nt": 200,
+      "t_final": 0.2,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "notes": "High accuracy spectral in space with stable time stepping"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_finite_volume_implicit_euler",
+    "description": "Finite volume spatial discretization with implicit Euler time stepping for conservative diffusion discretization and Neumann BCs.",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 50,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "boundary_condition": "homogeneous Neumann",
+        "grid_spacing_uniform": true,
+        "flux_form": "diffusive flux"
+      }
+    },
+    "time_stepping": {
+      "method": "backward_euler",
+      "dt": 0.005,
+      "Nt": 40,
+      "t_final": 0.2,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {
+        "notes": "Conservative scheme with robust implicit time stepping"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_finite_volume_crank_nicolson_highres",
+    "description": "High-resolution finite volume with Crank-Nicolson time stepping for improved accuracy and conservation.",
+    "literature_reference": "Strikwerda (2004) for Crank-Nicolson.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 100,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_condition": "homogeneous Neumann",
+        "grid_spacing_uniform": true,
+        "flux_form": "diffusive flux"
+      }
+    },
+    "time_stepping": {
+      "method": "crank_nicolson",
+      "dt": 0.002,
+      "Nt": 100,
+      "t_final": 0.2,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "notes": "Balanced accuracy and stability with conservation"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_explicit_euler_stable",
+    "description": "Low-resolution finite difference with explicit Euler time stepping using stable dt for demonstration and baseline.",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 50,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_condition": "homogeneous Neumann",
+        "grid_spacing_uniform": true
+      }
+    },
+    "time_stepping": {
+      "method": "explicit_euler",
+      "dt": 0.0001,
+      "Nt": 2000,
+      "t_final": 0.2,
+      "explicit_or_implicit": "explicit",
+      "order": 1,
+      "extra_parameters": {
+        "stability": "dt respects CFL condition dt <= dx^2/(2*alpha)",
+        "notes": "Explicit method with small dt for stability"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_imex_cn_fe",
+    "description": "Finite difference spatial discretization with IMEX scheme: Crank-Nicolson for diffusion and forward Euler for explicit terms (none here), demonstrating IMEX structure.",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 100,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_condition": "homogeneous Neumann",
+        "grid_spacing_uniform": true
+      }
+    },
+    "time_stepping": {
+      "method": "imex_crank_nicolson_forward_euler",
+      "dt": 0.002,
+      "Nt": 100,
+      "t_final": 0.2,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 2,
+      "extra_parameters": {
+        "notes": "IMEX scheme reduces to CN implicit for pure diffusion",
+        "stability": "unconditionally stable for diffusion"
+      }
+    }
+  }
+]

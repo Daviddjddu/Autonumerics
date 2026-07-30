@@ -1,0 +1,82 @@
+% Generated from hard25_execution_only_summary.json.
+% Hard25 residual quality is intentionally not reported.
+\begin{table}[t]
+\centering
+\caption{Hard25 stability-awareness ablation under the primary
+intention-to-treat analysis. All 25 problems are retained; failed, timed-out,
+or zero-success conditions contribute zero candidate completion. W/T/L is
+computed problemwise.}
+\label{tab:hard25-stability-itt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrrrr}
+\toprule
+Metric & Baseline & No stability & $\Delta$ & W/T/L \\
+\midrule
+Mean candidate completion & 0.6080 & 0.5520 & +0.0560 & 11/8/6 \\
+Mean restart-penalized execution score & 0.5888 & 0.5440 & +0.0448 & 12/6/7 \\
+Mean successful plans (of 5) & 2.9200 & 2.7600 & +0.1600 & 10/8/7 \\
+\bottomrule
+\end{tabular}
+}
+\par\smallskip
+\footnotesize Problem-level ITT completion is 22/25 for the baseline and
+21/25 without stability; mean condition wall time is
+341.2\,s and 357.1\,s, respectively.
+The timer excludes shared formulation and planner generation but includes
+condition-specific scoring, selection, code generation, execution, repair, and
+final selection.
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Sensitivity analysis for the 18/25
+Hard25 problems on which both stability-ablation conditions completed. This
+completed-condition subset is secondary to the intention-to-treat analysis.}
+\label{tab:hard25-stability-completed-sensitivity}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrrrr}
+\toprule
+Metric & Baseline & No stability & $\Delta$ & W/T/L \\
+\midrule
+Mean candidate completion & 0.7889 & 0.6667 & +0.1222 & 7/8/3 \\
+Mean restart-penalized execution score & 0.7689 & 0.6556 & +0.1133 & 8/6/4 \\
+Mean successful plans (of 5) & 3.7778 & 3.3333 & +0.4444 & 6/8/4 \\
+\bottomrule
+\end{tabular}
+}
+\par\smallskip
+\footnotesize Mean condition wall time on this subset is
+277.4\,s for the baseline and
+332.5\,s without stability. The timer uses
+the same condition-specific scope as Table~\ref{tab:hard25-stability-itt}.
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Hard25 coarse-to-fine Design~B execution-stage results. Runtime
+statistics use the 14/25 problems completed by both
+branches. Each branch timer includes coarse/dense solver attempts and Critic
+repairs from the shared initial code, but excludes shared formulation,
+planning, selection, and initial code generation. No Hard25 residual-quality
+comparison is reported.}
+\label{tab:hard25-coarse-to-fine-execution}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lr}
+\toprule
+Metric & Hard25 \\
+\midrule
+Completed runtime pairs & 14/25 \\
+Mean runtime delta (direct $-$ coarse) &
++94.88\,s \\
+Median runtime delta (direct $-$ coarse) &
++74.25\,s \\
+Runtime reduction vs. direct dense &
++68.02\% \\
+Faster/tie/slower & 11/0/3 \\
+Coarse rejections & 16/69 \\
+ITT branch completion (coarse/direct) &
+19/25 / 15/25 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}

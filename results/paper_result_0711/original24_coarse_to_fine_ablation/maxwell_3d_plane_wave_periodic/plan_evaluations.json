@@ -1,0 +1,124 @@
+[
+  {
+    "plan_id": "plan_fd_3d_rk4_medium",
+    "verdict": "accept_with_modification",
+    "total_score": 97.3,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 82,
+    "red_flags": [],
+    "recommended_changes": [
+      "Time-history storage may be expensive; consider saving only diagnostics/final state."
+    ],
+    "reasoning_summary": "Time-history storage may be expensive; consider saving only diagnostics/final state.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  {
+    "plan_id": "plan_fd_3d_rk3_low",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  {
+    "plan_id": "plan_fd_3d_crank_nicolson_high",
+    "verdict": "accept_with_modification",
+    "total_score": 85.75,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 5,
+    "red_flags": [],
+    "recommended_changes": [
+      "Storing all time snapshots may be memory-heavy; prefer sparse snapshot storage."
+    ],
+    "reasoning_summary": "Very large spatial grid may create substantial memory/runtime burden. Storing all time snapshots may be memory-heavy; prefer sparse snapshot storage. Large multidimensional implicit solve may require sparse/iterative linear algebra.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  {
+    "plan_id": "plan_fd_3d_rk4_high",
+    "verdict": "accept_with_modification",
+    "total_score": 88.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 20,
+    "red_flags": [],
+    "recommended_changes": [
+      "Storing all time snapshots may be memory-heavy; prefer sparse snapshot storage."
+    ],
+    "reasoning_summary": "Very large spatial grid may create substantial memory/runtime burden. Storing all time snapshots may be memory-heavy; prefer sparse snapshot storage.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  {
+    "plan_id": "plan_fd_3d_rk2_medium",
+    "verdict": "accept_with_modification",
+    "total_score": 97.3,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 82,
+    "red_flags": [],
+    "recommended_changes": [
+      "Time-history storage may be expensive; consider saving only diagnostics/final state."
+    ],
+    "reasoning_summary": "Time-history storage may be expensive; consider saving only diagnostics/final state.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  {
+    "plan_id": "plan_fd_3d_imex_rk_medium",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  {
+    "plan_id": "plan_fd_3d_backward_euler_low",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  {
+    "plan_id": "plan_fd_3d_rk3_high",
+    "verdict": "accept_with_modification",
+    "total_score": 88.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 20,
+    "red_flags": [],
+    "recommended_changes": [
+      "Storing all time snapshots may be memory-heavy; prefer sparse snapshot storage."
+    ],
+    "reasoning_summary": "Very large spatial grid may create substantial memory/runtime burden. Storing all time snapshots may be memory-heavy; prefer sparse snapshot storage.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  }
+]

@@ -1,0 +1,180 @@
+[
+  {
+    "problem_id": "advection_2d_periodic_sin",
+    "status": "success",
+    "runtime_s": 0.03261612495407462,
+    "l2_error": 0.03781493985950285,
+    "residual_l2": null,
+    "relative_residual": null
+  },
+  {
+    "problem_id": "allen_cahn_1d_stationary_tanh",
+    "status": "success",
+    "runtime_s": 0.29803437495138496,
+    "l2_error": 2.621618740037918e-06,
+    "residual_l2": null,
+    "relative_residual": null
+  },
+  {
+    "problem_id": "biharmonic_2d_dirichlet_sin_sin",
+    "status": "failed",
+    "error": "Solver returned 'u' with shape (65, 65), fewer dimensions than the 4 spatial coordinates provided.",
+    "traceback": "Traceback (most recent call last):\n  File \"./direct_gpt_5.5_rep2_2026-07-11/direct_gpt55_batch.py\", line 311, in _evaluate_one\n    result = run_generated_solver(code, visible, plan)\n  File \"./paper_basis_0710/scripts/runner_single_prob.py\", line 1222, in run_generated_solver\n    raise ValueError(\n    ...<2 lines>...\n    )\nValueError: Solver returned 'u' with shape (65, 65), fewer dimensions than the 4 spatial coordinates provided.\n"
+  },
+  {
+    "problem_id": "burgers_1d_viscous_periodic",
+    "status": "success",
+    "runtime_s": 0.3933244170038961,
+    "l2_error": null,
+    "residual_l2": 2.848854672108566e-07,
+    "relative_residual": 4.5527811536878505e-07,
+    "residual_note": "computed from residual array"
+  },
+  {
+    "problem_id": "burgers_inviscid_1d_periodic_implicit",
+    "status": "failed",
+    "error": "Evaluator could not evaluate the declared analytic solution.",
+    "traceback": "Traceback (most recent call last):\n  File \"./direct_gpt_5.5_rep2_2026-07-11/direct_gpt55_batch.py\", line 335, in _evaluate_one\n    raise RuntimeError(\"Evaluator could not evaluate the declared analytic solution.\")\nRuntimeError: Evaluator could not evaluate the declared analytic solution.\n"
+  },
+  {
+    "problem_id": "cahn_hilliard_1d_periodic",
+    "status": "success",
+    "runtime_s": 0.03077825001673773,
+    "l2_error": null,
+    "residual_l2": 5.611291434021652e-09,
+    "relative_residual": 4.128868748315941e-06,
+    "residual_note": "computed from residual array"
+  },
+  {
+    "problem_id": "convection_diffusion_2d_periodic_mode",
+    "status": "failed",
+    "error": "Numerical instability detected during solver execution: underflow encountered in ifft; underflow encountered in multiply; underflow encountered in multiply",
+    "traceback": "Traceback (most recent call last):\n  File \"./direct_gpt_5.5_rep2_2026-07-11/direct_gpt55_batch.py\", line 311, in _evaluate_one\n    result = run_generated_solver(code, visible, plan)\n  File \"./paper_basis_0710/scripts/runner_single_prob.py\", line 1199, in run_generated_solver\n    raise NumericalInstabilityError(\n        f\"Numerical instability detected during solver execution: {warning_summary}\"\n    )\nrunner_single_prob.NumericalInstabilityError: Numerical instability detected during solver execution: underflow encountered in ifft; underflow encountered in multiply; underflow encountered in multiply\n"
+  },
+  {
+    "problem_id": "euler_1d_linear_acoustics",
+    "status": "success",
+    "runtime_s": 0.015687833016272634,
+    "l2_error": 3.074712473027161e-16,
+    "residual_l2": null,
+    "relative_residual": null
+  },
+  {
+    "problem_id": "fokker_planck_2d_ou_gaussian",
+    "status": "failed",
+    "error": "Evaluator could not evaluate the declared analytic solution.",
+    "traceback": "Traceback (most recent call last):\n  File \"./direct_gpt_5.5_rep2_2026-07-11/direct_gpt55_batch.py\", line 335, in _evaluate_one\n    raise RuntimeError(\"Evaluator could not evaluate the declared analytic solution.\")\nRuntimeError: Evaluator could not evaluate the declared analytic solution.\n"
+  },
+  {
+    "problem_id": "gray_scott_2d_periodic",
+    "status": "failed",
+    "error": "Numerical instability detected during solver execution: underflow encountered in multiply; underflow encountered in multiply; underflow encountered in multiply",
+    "traceback": "Traceback (most recent call last):\n  File \"./direct_gpt_5.5_rep2_2026-07-11/direct_gpt55_batch.py\", line 311, in _evaluate_one\n    result = run_generated_solver(code, visible, plan)\n  File \"./paper_basis_0710/scripts/runner_single_prob.py\", line 1199, in run_generated_solver\n    raise NumericalInstabilityError(\n        f\"Numerical instability detected during solver execution: {warning_summary}\"\n    )\nrunner_single_prob.NumericalInstabilityError: Numerical instability detected during solver execution: underflow encountered in multiply; underflow encountered in multiply; underflow encountered in multiply\n"
+  },
+  {
+    "problem_id": "heat_1d_neumann_cosine",
+    "status": "success",
+    "runtime_s": 0.14857316698180512,
+    "l2_error": 4.058527091250119e-06,
+    "residual_l2": null,
+    "relative_residual": null
+  },
+  {
+    "problem_id": "heat_2d_dirichlet_sin_sin",
+    "status": "success",
+    "runtime_s": 0.0453281250083819,
+    "l2_error": 8.872128577540166e-06,
+    "residual_l2": null,
+    "relative_residual": null
+  },
+  {
+    "problem_id": "helmholtz_2d_dirichlet_sin_sin",
+    "status": "success",
+    "runtime_s": 0.004779208975378424,
+    "l2_error": 2.2148325624830216e-05,
+    "residual_l2": null,
+    "relative_residual": null
+  },
+  {
+    "problem_id": "helmholtz_5d_dirichlet_prod_sin",
+    "status": "success",
+    "runtime_s": 0.030520083964802325,
+    "l2_error": 8.679467192511344e-16,
+    "residual_l2": null,
+    "relative_residual": null
+  },
+  {
+    "problem_id": "kdv_1d_soliton",
+    "status": "failed",
+    "error": "Evaluator could not evaluate the declared analytic solution.",
+    "traceback": "Traceback (most recent call last):\n  File \"./direct_gpt_5.5_rep2_2026-07-11/direct_gpt55_batch.py\", line 335, in _evaluate_one\n    raise RuntimeError(\"Evaluator could not evaluate the declared analytic solution.\")\nRuntimeError: Evaluator could not evaluate the declared analytic solution.\n"
+  },
+  {
+    "problem_id": "laplace_2d_dirichlet_harmonic",
+    "status": "success",
+    "runtime_s": 0.015166416997089982,
+    "l2_error": 2.99152478964551e-05,
+    "residual_l2": null,
+    "relative_residual": null
+  },
+  {
+    "problem_id": "maxwell_3d_plane_wave_periodic",
+    "status": "failed",
+    "error": "Evaluator could not evaluate the declared analytic solution.",
+    "traceback": "Traceback (most recent call last):\n  File \"./direct_gpt_5.5_rep2_2026-07-11/direct_gpt55_batch.py\", line 335, in _evaluate_one\n    raise RuntimeError(\"Evaluator could not evaluate the declared analytic solution.\")\nRuntimeError: Evaluator could not evaluate the declared analytic solution.\n"
+  },
+  {
+    "problem_id": "navier_stokes_2d_taylor_green",
+    "status": "success",
+    "runtime_s": 0.5085608750232495,
+    "l2_error": 7.221533795452804e-16,
+    "residual_l2": null,
+    "relative_residual": null
+  },
+  {
+    "problem_id": "poisson_2d_dirichlet_sin_sin",
+    "status": "success",
+    "runtime_s": 0.00586237502284348,
+    "l2_error": 1.2549945473262296e-05,
+    "residual_l2": null,
+    "relative_residual": null
+  },
+  {
+    "problem_id": "reaction_diffusion_2d_linear_dirichlet",
+    "status": "success",
+    "runtime_s": 0.024980791960842907,
+    "l2_error": 0.0653531596623359,
+    "residual_l2": null,
+    "relative_residual": null
+  },
+  {
+    "problem_id": "schrodinger_1d_free_periodic_mode",
+    "status": "success",
+    "runtime_s": 0.004693125025369227,
+    "l2_error": 2.982817324599633e-16,
+    "residual_l2": null,
+    "relative_residual": null
+  },
+  {
+    "problem_id": "shallow_water_1d_linearized",
+    "status": "success",
+    "runtime_s": 0.0345475830254145,
+    "l2_error": 2.3609827184629934e-11,
+    "residual_l2": null,
+    "relative_residual": null
+  },
+  {
+    "problem_id": "vorticity_2d_diffusion_mode",
+    "status": "failed",
+    "error": "Numerical instability detected during solver execution: underflow encountered in multiply; underflow encountered in multiply; underflow encountered in multiply",
+    "traceback": "Traceback (most recent call last):\n  File \"./direct_gpt_5.5_rep2_2026-07-11/direct_gpt55_batch.py\", line 311, in _evaluate_one\n    result = run_generated_solver(code, visible, plan)\n  File \"./paper_basis_0710/scripts/runner_single_prob.py\", line 1199, in run_generated_solver\n    raise NumericalInstabilityError(\n        f\"Numerical instability detected during solver execution: {warning_summary}\"\n    )\nrunner_single_prob.NumericalInstabilityError: Numerical instability detected during solver execution: underflow encountered in multiply; underflow encountered in multiply; underflow encountered in multiply\n"
+  },
+  {
+    "problem_id": "wave_1d_dirichlet_sine",
+    "status": "success",
+    "runtime_s": 0.033767250017262995,
+    "l2_error": 2.960353269281503e-11,
+    "residual_l2": null,
+    "relative_residual": null
+  }
+]

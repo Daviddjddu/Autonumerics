@@ -1,0 +1,52 @@
+[
+  {
+    "plan_id": "plan_fd_backward_euler_lowres",
+    "score": 94,
+    "rationale": "Implicit backward Euler is robust and unconditionally stable for diffusion, but the low spatial resolution limits accuracy for this 2D problem. Efficiency is high, but accuracy is the main concern."
+  },
+  {
+    "plan_id": "plan_fd_crank_nicolson_mediumres",
+    "score": 100,
+    "rationale": "Crank-Nicolson with medium resolution provides second-order accuracy in time and space, is unconditionally stable, and is efficient for this problem. No major weaknesses."
+  },
+  {
+    "plan_id": "plan_fd_adi_highres",
+    "score": 100,
+    "rationale": "ADI is highly efficient and stable for multidimensional diffusion, and the high spatial resolution ensures excellent accuracy. Well-suited for this PDE."
+  },
+  {
+    "plan_id": "plan_fem_backward_euler_mediumres",
+    "score": 99,
+    "rationale": "FEM with backward Euler is robust and flexible for complex geometries, and the medium resolution is adequate. First-order time accuracy is a minor limitation compared to Crank-Nicolson."
+  },
+  {
+    "plan_id": "plan_fem_crank_nicolson_highres",
+    "score": 100,
+    "rationale": "High-resolution FEM with Crank-Nicolson offers excellent accuracy, stability, and flexibility for the 2D heat equation. No significant drawbacks."
+  },
+  {
+    "plan_id": "plan_spectral_chebyshev_crank_nicolson",
+    "score": 99,
+    "rationale": "Spectral Chebyshev methods are highly accurate for smooth problems with Dirichlet BCs, and Crank-Nicolson is stable. Slightly lower efficiency for very large grids, but overall excellent."
+  },
+  {
+    "plan_id": "plan_finite_volume_implicit_backward_euler",
+    "score": 99,
+    "rationale": "Finite volume with implicit time stepping is robust and conservative. The resolution is moderate, and first-order time accuracy is a minor limitation."
+  },
+  {
+    "plan_id": "plan_finite_volume_crank_nicolson_highres",
+    "score": 100,
+    "rationale": "High-resolution finite volume with Crank-Nicolson is accurate, stable, and efficient for this diffusion-dominated PDE. No major weaknesses."
+  },
+  {
+    "plan_id": "plan_fd_explicit_euler_lowres",
+    "score": 83,
+    "rationale": "Explicit Euler is simple but suffers from severe stability restrictions for diffusion and low spatial resolution. Only suitable for demonstration or very small problems."
+  },
+  {
+    "plan_id": "plan_fd_imex_semi_implicit_mediumres",
+    "score": 100,
+    "rationale": "IMEX with implicit diffusion is stable and efficient for this problem, and the medium resolution is sufficient. Well-matched to the PDE structure."
+  }
+]

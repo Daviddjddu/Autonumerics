@@ -1,0 +1,26 @@
+{
+  "best_plan_id": "plan_03_finite_difference_implicit_crank_nicolson",
+  "reasoning": "Among the evaluated plans, only plan_03 and plan_06 completed successfully and reported residual errors. Plan_03 (finite difference, Crank-Nicolson) has a residual_l2 of 1.0e14 and relative_residual of 2.4e5, while plan_06 (FEM, backward Euler) has catastrophic residuals (residual_l2 ~1.6e101, relative_residual ~6.0e100), indicating a numerically unstable or failed solution. Although plan_06 is faster, its error is many orders of magnitude worse, making it unusable. Plan_03, while not highly accurate, is the only plan with a physically plausible residual and no evidence of instability or gross inaccuracy. All spectral and IMEX plans exceeded runtime limits and did not complete, so cannot be considered. Therefore, plan_03 is the only viable and most appropriate choice.",
+  "ranking": [
+    {
+      "plan_id": "plan_03_finite_difference_implicit_crank_nicolson",
+      "rank": 1
+    },
+    {
+      "plan_id": "plan_06_fem_galerkin_implicit",
+      "rank": 2
+    },
+    {
+      "plan_id": "plan_01_etdrk4_spectral",
+      "rank": 3
+    },
+    {
+      "plan_id": "plan_04_finite_volume_upwind_semi_implicit",
+      "rank": 4
+    },
+    {
+      "plan_id": "plan_05_spectral_dealiasing_imex_bdf2",
+      "rank": 5
+    }
+  ]
+}

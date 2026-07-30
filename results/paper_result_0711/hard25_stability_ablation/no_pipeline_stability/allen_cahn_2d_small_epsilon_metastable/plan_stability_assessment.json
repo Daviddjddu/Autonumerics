@@ -1,0 +1,97 @@
+[
+  {
+    "plan_id": "plan_01_fd_explicit_euler",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "Storing all time snapshots may be memory-heavy; prefer sparse snapshot storage."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "plan_02_fd_crank_nicolson",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "No major structural incompatibility was detected by the pre-execution evaluator."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "plan_03_spectral_fourier_explicit_rk4",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "Periodic boundary conditions are compatible with spectral discretization. Time-history storage may be expensive; consider saving only diagnostics/final state."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "plan_04_spectral_fourier_ETD_RK4",
+    "stability_score": 28.0,
+    "stability_label": "high_risk",
+    "strengths": [
+      "Periodic boundary conditions are compatible with spectral discretization."
+    ],
+    "issues": [
+      "Explicit time stepping for diffusion-like dynamics is stability-restrictive.",
+      "Explicit diffusion proxy exceeds a conservative parabolic stability scale."
+    ]
+  },
+  {
+    "plan_id": "plan_05_fem_linear_elements_backward_euler",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "Grid is cheap but may be too coarse for multidimensional accuracy."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "plan_06_fem_quadratic_elements_bdf2",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "Grid is cheap but may be too coarse for multidimensional accuracy."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "plan_07_fdm_compact_scheme_implicit_midpoint",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "No major structural incompatibility was detected by the pre-execution evaluator."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "plan_08_spectral_chebyshev_implicit_euler",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "Periodic boundary conditions are compatible with spectral discretization."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "plan_09_fdm_upwind_explicit_rk3",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "Time-history storage may be expensive; consider saving only diagnostics/final state."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "plan_10_fem_discontinuous_galerkin_implicit_euler",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "Grid is cheap but may be too coarse for multidimensional accuracy."
+    ],
+    "issues": [
+      "Resolution may be marginal for sharp gradients, waves, or high-order dynamics."
+    ]
+  }
+]

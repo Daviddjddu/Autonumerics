@@ -1,0 +1,52 @@
+{
+  "plan_id": "plan_fd_imex_cn_lowres",
+  "description": "Low-resolution finite difference with IMEX Crank-Nicolson for linear dispersive term and explicit RK for nonlinear term",
+  "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+  "spatial_discretization": {
+    "scheme": "finite_difference",
+    "Nx": 128,
+    "Ny": null,
+    "Nz": null,
+    "order": 4,
+    "extra_parameters": {
+      "derivative_approximations": {
+        "u_x": "fourth_order_central",
+        "u_xxx": "fourth_order_central"
+      },
+      "domain": [
+        -20.0,
+        20.0
+      ],
+      "boundary_conditions": "periodic"
+    }
+  },
+  "time_stepping": {
+    "method": "IMEX",
+    "dt": 0.005,
+    "Nt": 200,
+    "t_final": 1.0,
+    "explicit_or_implicit": "semi-implicit",
+    "order": 2,
+    "extra_parameters": {
+      "implicit_part": "Crank-Nicolson for u_xxx",
+      "explicit_part": "RK2 for nonlinear 6*u*u_x",
+      "output_dt": 0.005
+    }
+  },
+  "_plan_evaluation": {
+    "plan_id": "plan_fd_imex_cn_lowres",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  "_llm_score": 100,
+  "_llm_score_rationale": "IMEX Crank-Nicolson treats the stiff linear dispersive term implicitly, ensuring stability, while explicit RK handles the nonlinear term efficiently. Although spatial resolution is lower, the plan is robust, efficient, and well-suited for the KdV equation."
+}

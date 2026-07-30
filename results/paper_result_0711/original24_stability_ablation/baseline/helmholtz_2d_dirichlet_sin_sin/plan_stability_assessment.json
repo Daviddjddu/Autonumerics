@@ -1,0 +1,62 @@
+[
+  {
+    "plan_id": "fd_2nd_order_uniform_50x50",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "No major structural incompatibility was detected by the pre-execution evaluator."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "fd_4th_order_uniform_50x50",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "No major structural incompatibility was detected by the pre-execution evaluator."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "fem_linear_triangles_2000_elements",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "Grid size is underspecified, so runtime and memory cost are uncertain."
+    ],
+    "issues": [
+      "Grid spacing cannot be inferred from the plan/domain."
+    ]
+  },
+  {
+    "plan_id": "fem_quadratic_triangles_2000_elements",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "Grid size is underspecified, so runtime and memory cost are uncertain."
+    ],
+    "issues": [
+      "Grid spacing cannot be inferred from the plan/domain."
+    ]
+  },
+  {
+    "plan_id": "fem_cubic_triangles_1000_elements",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "Grid size is underspecified, so runtime and memory cost are uncertain."
+    ],
+    "issues": [
+      "Grid spacing cannot be inferred from the plan/domain."
+    ]
+  },
+  {
+    "plan_id": "fem_mixed_order_quadrilateral_40x40",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "Grid is cheap but may be too coarse for multidimensional accuracy."
+    ],
+    "issues": []
+  }
+]

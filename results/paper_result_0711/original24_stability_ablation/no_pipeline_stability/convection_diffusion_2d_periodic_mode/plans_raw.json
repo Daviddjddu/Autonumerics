@@ -1,0 +1,262 @@
+[
+  {
+    "plan_id": "plan_01_spectral_explicit_rk4",
+    "description": "Use a Fourier spectral method in space with 64x64 modes exploiting periodic BCs, combined with explicit classical 4th-order Runge-Kutta time stepping for accuracy and simplicity.",
+    "literature_reference": "Canuto et al., Spectral Methods in Fluid Dynamics, 1988",
+    "spatial_discretization": {
+      "scheme": "Fourier spectral",
+      "Nx": 64,
+      "Ny": 64,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "domain": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "periodic": true
+      }
+    },
+    "time_stepping": {
+      "method": "RK4",
+      "dt": 0.001,
+      "Nt": 500,
+      "t_final": 0.5,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_02_finite_difference_upwind_implicit_euler",
+    "description": "Apply second-order central finite differences for diffusion terms and first-order upwind scheme for convection on a 100x100 grid, with implicit Euler time stepping for stability at larger time steps.",
+    "literature_reference": "LeVeque, Finite Difference Methods for Ordinary and Partial Differential Equations, 2007",
+    "spatial_discretization": {
+      "scheme": "finite difference",
+      "Nx": 100,
+      "Ny": 100,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "convection_scheme": "first-order upwind",
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "Backward Euler",
+      "dt": 0.01,
+      "Nt": 50,
+      "t_final": 0.5,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_03_finite_volume_muscl_rk3",
+    "description": "Use a finite volume method with MUSCL reconstruction for convection terms on a 80x80 uniform grid, combined with a third-order strong stability preserving Runge-Kutta (SSP-RK3) explicit time integrator.",
+    "literature_reference": "Shu and Osher, High-order finite difference and finite volume WENO schemes and discontinuous Galerkin methods, 2009",
+    "spatial_discretization": {
+      "scheme": "finite volume",
+      "Nx": 80,
+      "Ny": 80,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "reconstruction": "MUSCL",
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "SSP-RK3",
+      "dt": 0.002,
+      "Nt": 250,
+      "t_final": 0.5,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_04_discontinuous_galerkin_p3_implicit_crank_nicolson",
+    "description": "Employ a 2D discontinuous Galerkin method with polynomial degree 3 on a 40x40 mesh, using Crank-Nicolson implicit time stepping for second-order accuracy and stability.",
+    "literature_reference": "Cockburn and Shu, The Runge-Kutta Discontinuous Galerkin Method for Conservation Laws V: Multidimensional Systems, 2001",
+    "spatial_discretization": {
+      "scheme": "discontinuous Galerkin",
+      "Nx": 40,
+      "Ny": 40,
+      "Nz": null,
+      "order": 4,
+      "extra_parameters": {
+        "polynomial_degree": 3,
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "Crank-Nicolson",
+      "dt": 0.005,
+      "Nt": 100,
+      "t_final": 0.5,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_05_pseudo_spectral_dealiasing_rk2",
+    "description": "Use a pseudo-spectral Fourier method with 128x128 grid points and 2/3-rule dealiasing for nonlinear terms, combined with second-order explicit Runge-Kutta time stepping.",
+    "literature_reference": "Boyd, Chebyshev and Fourier Spectral Methods, 2001",
+    "spatial_discretization": {
+      "scheme": "pseudo-spectral Fourier",
+      "Nx": 128,
+      "Ny": 128,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "dealiasing": "2/3-rule",
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "RK2",
+      "dt": 0.0005,
+      "Nt": 1000,
+      "t_final": 0.5,
+      "explicit_or_implicit": "explicit",
+      "order": 2,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_06_compact_finite_difference_crank_nicolson",
+    "description": "Apply sixth-order compact finite difference schemes for spatial derivatives on a 100x100 grid with periodic BCs, combined with Crank-Nicolson implicit time stepping for stability and accuracy.",
+    "literature_reference": "Lele, Compact finite difference schemes with spectral-like resolution, 1992",
+    "spatial_discretization": {
+      "scheme": "compact finite difference",
+      "Nx": 100,
+      "Ny": 100,
+      "Nz": null,
+      "order": 6,
+      "extra_parameters": {
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "Crank-Nicolson",
+      "dt": 0.005,
+      "Nt": 100,
+      "t_final": 0.5,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_07_finite_element_linear_bdf2",
+    "description": "Use linear finite elements on a structured 50x50 triangular mesh with periodic BCs, combined with second-order backward differentiation formula (BDF2) implicit time stepping.",
+    "literature_reference": "Quarteroni and Valli, Numerical Approximation of Partial Differential Equations, 1994",
+    "spatial_discretization": {
+      "scheme": "finite element",
+      "Nx": 50,
+      "Ny": 50,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "element_type": "linear triangles",
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "BDF2",
+      "dt": 0.01,
+      "Nt": 50,
+      "t_final": 0.5,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_08_spectral_element_runge_kutta_4",
+    "description": "Employ spectral element method with polynomial degree 5 on a 16x16 element mesh, periodic BCs, and classical explicit RK4 time stepping for high accuracy in space and time.",
+    "literature_reference": "Patera, A spectral element method for fluid dynamics: laminar flow in a channel expansion, 1984",
+    "spatial_discretization": {
+      "scheme": "spectral element",
+      "Nx": 16,
+      "Ny": 16,
+      "Nz": null,
+      "order": 6,
+      "extra_parameters": {
+        "polynomial_degree": 5,
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "RK4",
+      "dt": 0.001,
+      "Nt": 500,
+      "t_final": 0.5,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_09_finite_difference_weno5_implicit_explicit",
+    "description": "Use fifth-order WENO scheme for convection terms and second-order central differences for diffusion on a 100x100 grid, with implicit-explicit (IMEX) time stepping treating diffusion implicitly and convection explicitly.",
+    "literature_reference": "Ascher et al., Implicit-explicit Runge-Kutta methods for time-dependent partial differential equations, 1997",
+    "spatial_discretization": {
+      "scheme": "finite difference",
+      "Nx": 100,
+      "Ny": 100,
+      "Nz": null,
+      "order": 5,
+      "extra_parameters": {
+        "convection_scheme": "WENO5",
+        "diffusion_scheme": "central difference 2nd order",
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "IMEX RK",
+      "dt": 0.005,
+      "Nt": 100,
+      "t_final": 0.5,
+      "explicit_or_implicit": "implicit-explicit",
+      "order": 3,
+      "extra_parameters": {
+        "implicit_part": "diffusion",
+        "explicit_part": "convection"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_10_meshless_rbf_finite_difference_rk3",
+    "description": "Apply meshless radial basis function finite difference (RBF-FD) method on 2500 scattered nodes in the unit square with periodic BCs, combined with explicit third-order Runge-Kutta time stepping.",
+    "literature_reference": "Fornberg and Flyer, A Primer on Radial Basis Functions with Applications to the Geosciences, 2015",
+    "spatial_discretization": {
+      "scheme": "RBF-FD",
+      "Nx": 50,
+      "Ny": 50,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "node_distribution": "scattered",
+        "boundary_conditions": "periodic",
+        "rbf_type": "Gaussian",
+        "shape_parameter": 2.0
+      }
+    },
+    "time_stepping": {
+      "method": "RK3",
+      "dt": 0.001,
+      "Nt": 500,
+      "t_final": 0.5,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {}
+    }
+  }
+]

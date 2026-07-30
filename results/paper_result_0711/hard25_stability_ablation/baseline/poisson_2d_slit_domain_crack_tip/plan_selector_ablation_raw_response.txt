@@ -1,0 +1,10 @@
+{
+  "best_plan_id": "plan_02_fem_quadratic_elements",
+  "reasoning": "Among the evaluated plans, plan_02_fem_quadratic_elements and plan_08_fem_hp_adaptive both use advanced finite element methods with explicit slit boundary handling and local refinement near the crack tip, which is essential for resolving the singularity in this Poisson problem. Both achieve nearly identical L2 errors (0.2654 vs 0.2665), with plan_02_fem_quadratic_elements being marginally more accurate. Although plan_08_fem_hp_adaptive is faster (25.14s vs 55.76s), the difference in runtime is moderate and justified by the slightly better accuracy of plan_02_fem_quadratic_elements. Both plans are stable, appropriate, and do not violate any numerical principles. The other plans are either much less accurate (plan_01_fem_triangular_mesh, plan_03_fd_uniform_grid_2nd_order) or failed to complete (plan_06_fd_fourth_order_scheme). Therefore, plan_02_fem_quadratic_elements is the best choice, with plan_08_fem_hp_adaptive as a close second.",
+  "ranking": [
+    {"plan_id": "plan_02_fem_quadratic_elements", "rank": 1},
+    {"plan_id": "plan_08_fem_hp_adaptive", "rank": 2},
+    {"plan_id": "plan_01_fem_triangular_mesh", "rank": 3},
+    {"plan_id": "plan_03_fd_uniform_grid_2nd_order", "rank": 4}
+  ]
+}

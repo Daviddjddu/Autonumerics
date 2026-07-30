@@ -1,0 +1,174 @@
+[
+  {
+    "plan_id": "plan_1_fvm_runge_kutta_3",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  {
+    "plan_id": "plan_2_fvm_weno5_runge_kutta_4",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  {
+    "plan_id": "plan_3_fvm_muscl_hll_implicit_euler",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  {
+    "plan_id": "plan_4_dg_p3_runge_kutta_3",
+    "verdict": "accept_with_modification",
+    "total_score": 86.65,
+    "stability_score": 75,
+    "geometry_score": 100,
+    "resolution_score": 82,
+    "cost_score": 100,
+    "red_flags": [
+      "Transport-like PDE lacks a clearly upwind/conservative/shock-capturing discretization.",
+      "Resolution may be marginal for sharp gradients, waves, or high-order dynamics."
+    ],
+    "recommended_changes": [
+      "Use upwind finite volume, TVD, WENO, Godunov, or a limiter-based method.",
+      "Increase resolution or use adaptive/shock-capturing discretization."
+    ],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 90,
+    "stability_proxies": {
+      "transport_cfl_dt_a_over_dx": 0.0025
+    }
+  },
+  {
+    "plan_id": "plan_5_fd_weno5_runge_kutta_3",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "The spatial discretization is compatible with transport/shock-capturing needs.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {
+      "transport_cfl_dt_a_over_dx": 0.005
+    }
+  },
+  {
+    "plan_id": "plan_6_fvm_muscl_hllc_runge_kutta_2",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  {
+    "plan_id": "plan_7_spectral_difference_p2_runge_kutta_4",
+    "verdict": "accept_with_modification",
+    "total_score": 84.05,
+    "stability_score": 75,
+    "geometry_score": 100,
+    "resolution_score": 75,
+    "cost_score": 92,
+    "red_flags": [
+      "Transport-like PDE lacks a clearly upwind/conservative/shock-capturing discretization.",
+      "Grid resolution appears low for a multidimensional PDE."
+    ],
+    "recommended_changes": [
+      "Use upwind finite volume, TVD, WENO, Godunov, or a limiter-based method.",
+      "Increase spatial resolution or justify the coarse grid with convergence checks."
+    ],
+    "reasoning_summary": "Grid is cheap but may be too coarse for multidimensional accuracy.",
+    "operator_compatibility_score": 90,
+    "stability_proxies": {
+      "transport_cfl_dt_a_over_dx": 0.002
+    }
+  },
+  {
+    "plan_id": "plan_8_fvm_roe_weno3_runge_kutta_3",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "The spatial discretization is compatible with transport/shock-capturing needs.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {
+      "transport_cfl_dt_a_over_dx": 0.007200000000000001
+    }
+  },
+  {
+    "plan_id": "plan_9_fvm_muscl_hll_implicit_crank_nicolson",
+    "verdict": "accept_with_modification",
+    "total_score": 96.4,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 82,
+    "cost_score": 100,
+    "red_flags": [
+      "Resolution may be marginal for sharp gradients, waves, or high-order dynamics."
+    ],
+    "recommended_changes": [
+      "Increase resolution or use adaptive/shock-capturing discretization."
+    ],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  {
+    "plan_id": "plan_10_dg_p2_lax_friedrichs_runge_kutta_4",
+    "verdict": "accept_with_modification",
+    "total_score": 86.65,
+    "stability_score": 75,
+    "geometry_score": 100,
+    "resolution_score": 82,
+    "cost_score": 100,
+    "red_flags": [
+      "Transport-like PDE lacks a clearly upwind/conservative/shock-capturing discretization.",
+      "Resolution may be marginal for sharp gradients, waves, or high-order dynamics."
+    ],
+    "recommended_changes": [
+      "Use upwind finite volume, TVD, WENO, Godunov, or a limiter-based method.",
+      "Increase resolution or use adaptive/shock-capturing discretization."
+    ],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 90,
+    "stability_proxies": {
+      "transport_cfl_dt_a_over_dx": 0.0024000000000000002
+    }
+  }
+]

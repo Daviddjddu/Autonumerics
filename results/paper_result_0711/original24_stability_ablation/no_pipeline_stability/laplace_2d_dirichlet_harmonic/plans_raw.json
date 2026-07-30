@@ -1,0 +1,245 @@
+[
+  {
+    "plan_id": "plan_01_fd_2nd_order",
+    "description": "Solve the 2D Laplace equation on a unit square with Dirichlet boundary conditions using a second-order central finite difference scheme on a uniform grid with 50x50 points. Since the problem is steady-state, no time stepping is needed. The resulting linear system is solved using a direct sparse solver.",
+    "literature_reference": "Strikwerda, J. C. (2004). Finite Difference Schemes and Partial Differential Equations.",
+    "spatial_discretization": {
+      "scheme": "finite_difference_central_2nd_order",
+      "Nx": 50,
+      "Ny": 50,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_type": "uniform"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_02_fd_4th_order",
+    "description": "Use a fourth-order accurate finite difference scheme on a uniform 50x50 grid to discretize the Laplace equation with Dirichlet boundary conditions. Solve the resulting linear system using an iterative solver such as conjugate gradient with an appropriate preconditioner.",
+    "literature_reference": "Lele, S. K. (1992). Compact finite difference schemes with spectral-like resolution.",
+    "spatial_discretization": {
+      "scheme": "finite_difference_central_4th_order",
+      "Nx": 50,
+      "Ny": 50,
+      "Nz": null,
+      "order": 4,
+      "extra_parameters": {
+        "grid_type": "uniform"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_03_fem_linear_triangles",
+    "description": "Apply the finite element method with linear triangular elements on a uniform mesh of approximately 2000 elements to solve the Laplace equation with Dirichlet boundary conditions. Use a direct sparse solver for the resulting linear system.",
+    "literature_reference": "Brenner, S. C., & Scott, L. R. (2008). The Mathematical Theory of Finite Element Methods.",
+    "spatial_discretization": {
+      "scheme": "finite_element_linear_triangles",
+      "Nx": 45,
+      "Ny": 45,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "mesh_type": "uniform_triangular"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_04_fem_quadratic_triangles",
+    "description": "Use quadratic triangular finite elements on a uniform mesh with approximately 1000 elements to discretize the Laplace equation with Dirichlet boundary conditions. Solve the linear system using a multigrid preconditioned iterative solver.",
+    "literature_reference": "Ciarlet, P. G. (2002). The Finite Element Method for Elliptic Problems.",
+    "spatial_discretization": {
+      "scheme": "finite_element_quadratic_triangles",
+      "Nx": 32,
+      "Ny": 32,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "mesh_type": "uniform_triangular"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_05_fvm_cell_centered",
+    "description": "Employ a finite volume method with cell-centered values on a 50x50 uniform grid to discretize the Laplace equation with Dirichlet boundary conditions. Use a Gauss-Seidel iterative solver with relaxation to solve the linear system.",
+    "literature_reference": "Versteeg, H. K., & Malalasekera, W. (2007). An Introduction to Computational Fluid Dynamics: The Finite Volume Method.",
+    "spatial_discretization": {
+      "scheme": "finite_volume_cell_centered",
+      "Nx": 50,
+      "Ny": 50,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_type": "uniform"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_06_spectral_chebyshev",
+    "description": "Use a spectral collocation method with Chebyshev points in both x and y directions with 40 points each to solve the Laplace equation with Dirichlet boundary conditions. The resulting dense linear system is solved using a direct solver.",
+    "literature_reference": "Trefethen, L. N. (2000). Spectral Methods in MATLAB.",
+    "spatial_discretization": {
+      "scheme": "spectral_chebyshev_collocation",
+      "Nx": 40,
+      "Ny": 40,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "collocation_points": "Chebyshev"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_07_spectral_fourier_chebyshev",
+    "description": "Apply a spectral method using Fourier basis in x (periodic extension assumed) and Chebyshev basis in y with 64 modes in x and 40 modes in y to solve the Laplace equation with Dirichlet boundary conditions. Solve the resulting system via spectral diagonalization.",
+    "literature_reference": "Canuto, C., Hussaini, M. Y., Quarteroni, A., & Zang, T. A. (2006). Spectral Methods: Fundamentals in Single Domains.",
+    "spatial_discretization": {
+      "scheme": "spectral_fourier_chebyshev",
+      "Nx": 64,
+      "Ny": 40,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "boundary_conditions_x": "periodic_extension",
+        "boundary_conditions_y": "Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_08_meshless_rbf_collocation",
+    "description": "Use a meshless radial basis function (RBF) collocation method with Gaussian RBFs centered at 1000 scattered points in the domain to solve the Laplace equation with Dirichlet boundary conditions. Solve the resulting dense linear system with a direct solver.",
+    "literature_reference": "Fasshauer, G. E. (2007). Meshfree Approximation Methods with MATLAB.",
+    "spatial_discretization": {
+      "scheme": "meshless_rbf_collocation",
+      "Nx": 1000,
+      "Ny": null,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "rbf_type": "Gaussian",
+        "shape_parameter": 1.0,
+        "point_distribution": "scattered"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_09_multigrid_fd",
+    "description": "Discretize the Laplace equation using a second-order finite difference scheme on a 128x128 uniform grid and solve the resulting linear system using a geometric multigrid solver with V-cycles and Gauss-Seidel smoothing.",
+    "literature_reference": "Briggs, W. L., Henson, V. E., & McCormick, S. F. (2000). A Multigrid Tutorial.",
+    "spatial_discretization": {
+      "scheme": "finite_difference_central_2nd_order",
+      "Nx": 128,
+      "Ny": 128,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_type": "uniform"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_10_boundary_element_method",
+    "description": "Use the boundary element method (BEM) to solve the Laplace equation with Dirichlet boundary conditions by discretizing only the boundary into 200 elements. Solve the resulting dense linear system using a direct solver.",
+    "literature_reference": "Brebbia, C. A., Telles, J. C. F., & Wrobel, L. C. (2012). Boundary Element Techniques: Theory and Applications in Engineering.",
+    "spatial_discretization": {
+      "scheme": "boundary_element_method",
+      "Nx": 200,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "element_type": "linear_boundary_elements"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  }
+]

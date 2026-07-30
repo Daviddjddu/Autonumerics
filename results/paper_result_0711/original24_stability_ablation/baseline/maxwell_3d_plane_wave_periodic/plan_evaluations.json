@@ -1,0 +1,148 @@
+[
+  {
+    "plan_id": "plan_fd_rk4_medium",
+    "verdict": "accept_with_modification",
+    "total_score": 97.3,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 82,
+    "red_flags": [],
+    "recommended_changes": [
+      "Time-history storage may be expensive; consider saving only diagnostics/final state."
+    ],
+    "reasoning_summary": "Time-history storage may be expensive; consider saving only diagnostics/final state.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  {
+    "plan_id": "plan_fd_rk3_lowres",
+    "verdict": "accept_with_modification",
+    "total_score": 86.65,
+    "stability_score": 75,
+    "geometry_score": 100,
+    "resolution_score": 82,
+    "cost_score": 100,
+    "red_flags": [
+      "Transport-like PDE lacks a clearly upwind/conservative/shock-capturing discretization.",
+      "Resolution may be marginal for sharp gradients, waves, or high-order dynamics."
+    ],
+    "recommended_changes": [
+      "Use upwind finite volume, TVD, WENO, Godunov, or a limiter-based method.",
+      "Increase resolution or use adaptive/shock-capturing discretization."
+    ],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 90,
+    "stability_proxies": {
+      "transport_cfl_dt_a_over_dx": 0.10185916357881303
+    }
+  },
+  {
+    "plan_id": "plan_fd_crank_nicolson_highres",
+    "verdict": "accept_with_modification",
+    "total_score": 88.3,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 22,
+    "red_flags": [],
+    "recommended_changes": [
+      "Time-history storage may be expensive; consider saving only diagnostics/final state."
+    ],
+    "reasoning_summary": "Very large spatial grid may create substantial memory/runtime burden. Time-history storage may be expensive; consider saving only diagnostics/final state. Large multidimensional implicit solve may require sparse/iterative linear algebra.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  {
+    "plan_id": "plan_fd_imex_rk_medium",
+    "verdict": "accept_with_modification",
+    "total_score": 97.3,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 82,
+    "red_flags": [],
+    "recommended_changes": [
+      "Time-history storage may be expensive; consider saving only diagnostics/final state."
+    ],
+    "reasoning_summary": "Time-history storage may be expensive; consider saving only diagnostics/final state.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  {
+    "plan_id": "plan_fd_rk4_highres",
+    "verdict": "accept_with_modification",
+    "total_score": 88.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 20,
+    "red_flags": [],
+    "recommended_changes": [
+      "Storing all time snapshots may be memory-heavy; prefer sparse snapshot storage."
+    ],
+    "reasoning_summary": "Very large spatial grid may create substantial memory/runtime burden. Storing all time snapshots may be memory-heavy; prefer sparse snapshot storage.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  {
+    "plan_id": "plan_fd_rk2_lowres",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  {
+    "plan_id": "plan_fd_backward_euler_coarse",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  {
+    "plan_id": "plan_fd_rk3_medium",
+    "verdict": "accept_with_modification",
+    "total_score": 97.3,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 82,
+    "red_flags": [],
+    "recommended_changes": [
+      "Time-history storage may be expensive; consider saving only diagnostics/final state."
+    ],
+    "reasoning_summary": "Time-history storage may be expensive; consider saving only diagnostics/final state.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  {
+    "plan_id": "plan_fd_rk4_medium_eno",
+    "verdict": "accept_with_modification",
+    "total_score": 97.3,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 82,
+    "red_flags": [],
+    "recommended_changes": [
+      "Time-history storage may be expensive; consider saving only diagnostics/final state."
+    ],
+    "reasoning_summary": "Time-history storage may be expensive; consider saving only diagnostics/final state.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  }
+]

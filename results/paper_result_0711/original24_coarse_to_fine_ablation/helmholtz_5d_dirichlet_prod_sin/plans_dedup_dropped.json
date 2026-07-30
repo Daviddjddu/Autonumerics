@@ -1,0 +1,57 @@
+[
+  {
+    "plan_id": "FD_5D_medres_iterative",
+    "duplicate_of": "FD_5D_lowres_direct",
+    "signature": [
+      "finite_difference",
+      2,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "plan_id": "FEM_5D_loworder_tensorproduct",
+    "duplicate_of": "FEM_5D_loworder_linear",
+    "signature": [
+      "finite_element_galerkin",
+      1,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "plan_id": "FEM_5D_mixed_order",
+    "duplicate_of": "FEM_5D_loworder_linear",
+    "signature": [
+      "finite_element_galerkin",
+      1,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "plan_id": "FD_5D_loworder_multigrid",
+    "duplicate_of": "FD_5D_lowres_direct",
+    "signature": [
+      "finite_difference",
+      2,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "plan_id": "FEM_5D_adaptive_mesh",
+    "duplicate_of": "FEM_5D_loworder_linear",
+    "signature": [
+      "finite_element_galerkin",
+      1,
+      null,
+      null,
+      null
+    ]
+  }
+]

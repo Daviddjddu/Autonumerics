@@ -1,0 +1,85 @@
+{
+  "candidate_returned_residual_used": false,
+  "formula": "||sum_j T_j(u_h) - f||_L2 / (sum_j ||T_j(u_h)||_L2 + ||f||_L2 + eps)",
+  "frozen_execution_status": "success",
+  "frozen_runtime_s": 0.013567166985012591,
+  "initial_residual_replay_diagnostic": {
+    "absolute_residual_l2": 0.0021323826481346167,
+    "current_solver_execution_seconds": 0.01066674999310635,
+    "delta_t": 9.999999999998899e-05,
+    "expected_final_time": 0.2,
+    "normalization_denominator": 6.11076764321828,
+    "normalization_epsilon": 1e-12,
+    "observed_final_time": 0.2,
+    "observed_previous_time": 0.19990000000000002,
+    "previous_solver_execution_seconds": 0.010530083993216977,
+    "previous_time": 0.19990000000000002,
+    "spatial_derivative_method": "evaluator-owned centered second-order periodic differences",
+    "status": "success",
+    "temporal_derivative_method": "independent two-replay backward difference",
+    "term_balanced_relative_residual": 0.00034895495502944404,
+    "term_l2_norms": {
+      "minus_nu_u_xx": 2.047445171780164,
+      "u_t": 1.236964115990517,
+      "u_times_u_x": 2.8263583554465987
+    }
+  },
+  "model": "gpt-4.1",
+  "new_metric_name": "independent_term_balanced_relative_residual",
+  "normalization_epsilon": 1e-12,
+  "old_solver_reported_relative_residual": 0.0023749805856222114,
+  "problem_id": "burgers_1d_viscous_periodic",
+  "replicate": "gpt4.1_rep3_2026-07-11",
+  "residual_metric_status": "success",
+  "residual_replay_diagnostic": {
+    "absolute_residual_l2": 0.0021323826481346167,
+    "current_solver_execution_seconds": 0.01066674999310635,
+    "delta_t": 9.999999999998899e-05,
+    "expected_final_time": 0.2,
+    "normalization_denominator": 6.11076764321828,
+    "normalization_epsilon": 1e-12,
+    "observed_final_time": 0.2,
+    "observed_previous_time": 0.19990000000000002,
+    "previous_solver_execution_seconds": 0.010530083993216977,
+    "previous_time": 0.19990000000000002,
+    "spatial_derivative_method": "evaluator-owned centered second-order periodic differences",
+    "status": "success",
+    "temporal_derivative_method": "independent two-replay backward difference",
+    "term_balanced_relative_residual": 0.00034895495502944404,
+    "term_l2_norms": {
+      "minus_nu_u_xx": 2.047445171780164,
+      "u_t": 1.236964115990517,
+      "u_times_u_x": 2.8263583554465987
+    }
+  },
+  "solution_leakage_check": "passed",
+  "solver_input": "solver_visible_pde_spec.json",
+  "source_artifacts": {
+    "code": {
+      "path": "./results/paper_result_0711/direct_gpt_baselines/gpt4.1_rep3_2026-07-11/runs/burgers_1d_viscous_periodic/generated_solver.py",
+      "sha256": "fc7cda1271ebcd355adf528dc97eaebd434b8a244b3b2ab01cb103df2d7d74d2"
+    },
+    "evaluator_spec": {
+      "path": "./results/paper_result_0711/direct_gpt_baselines/gpt4.1_rep3_2026-07-11/runs/burgers_1d_viscous_periodic/evaluator_only_pde_spec.json",
+      "sha256": "9abdf33dfb5b189a116ab13c929d91d542fc6e0aaf704c42ce52c5d360976c5e"
+    },
+    "plan": {
+      "path": "./results/paper_result_0711/direct_gpt_baselines/gpt4.1_rep3_2026-07-11/runs/burgers_1d_viscous_periodic/direct_plan.json",
+      "sha256": "4f963ad67faf09f1c3b339a0b8bcff7df357b761e46ab3a12451f51978003315"
+    },
+    "result": {
+      "path": "./results/paper_result_0711/direct_gpt_baselines/gpt4.1_rep3_2026-07-11/runs/burgers_1d_viscous_periodic/result.json",
+      "sha256": "e1201dfe8d2790f15ba9eea6feb655901af821b4fff2e710a0ed6b74def22c10"
+    },
+    "solver_spec": {
+      "path": "./results/paper_result_0711/direct_gpt_baselines/gpt4.1_rep3_2026-07-11/runs/burgers_1d_viscous_periodic/solver_visible_pde_spec.json",
+      "sha256": "e89ca7ff1aa9abfd92554001fdb0f74a3e5fc95efc5e2673adefcd2d50c3561a"
+    }
+  },
+  "term_balanced_relative_residual": 0.00034895495502944404,
+  "time_horizon_adapter": {
+    "applied": false,
+    "reason": "initial replay honored the requested time horizon",
+    "replacements": []
+  }
+}

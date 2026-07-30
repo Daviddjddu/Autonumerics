@@ -1,0 +1,55 @@
+[
+  {
+    "plan_id": "plan_08_finite_volume_muscl_hancock",
+    "description": "Use a finite volume method with MUSCL reconstruction and Hancock predictor-corrector time stepping for second-order accuracy and reduced numerical diffusion.",
+    "literature_reference": "Toro, E. F. (2009). Riemann Solvers and Numerical Methods for Fluid Dynamics. Springer.",
+    "spatial_discretization": {
+      "scheme": "finite volume",
+      "Nx": 100,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "reconstruction": "MUSCL",
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "Hancock predictor-corrector",
+      "dt": 0.003,
+      "Nt": null,
+      "t_final": 2.0,
+      "explicit_or_implicit": "explicit",
+      "order": 2,
+      "extra_parameters": {}
+    },
+    "_llm_score": 77,
+    "_llm_score_rationale": "MUSCL-Hancock is a good second-order method with reduced diffusion, but finite volume is less optimal for smooth, linear problems compared to spectral or high-order FD. Still robust and accurate."
+  },
+  {
+    "plan_id": "plan_10_finite_difference_runge_kutta_chebyshev",
+    "description": "Use 2nd-order finite difference spatial discretization with periodic BCs and explicit Runge-Kutta-Chebyshev time stepping for enhanced stability with larger time steps.",
+    "literature_reference": "Verwer, J. G., Sommeijer, B. P., & Blom, J. G. (1999). An Explicit Runge-Kutta-Chebyshev Scheme for the Time Integration of Large Systems of Reaction-Diffusion Equations. SIAM Journal on Scientific Computing.",
+    "spatial_discretization": {
+      "scheme": "finite difference",
+      "Nx": 120,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "Runge-Kutta-Chebyshev",
+      "dt": 0.02,
+      "Nt": null,
+      "t_final": 2.0,
+      "explicit_or_implicit": "explicit",
+      "order": 2,
+      "extra_parameters": {}
+    },
+    "_llm_score": 73,
+    "_llm_score_rationale": "Runge-Kutta-Chebyshev is designed for stiff problems, which is unnecessary here. Second-order FD is adequate, but this approach is less optimal for a non-stiff, smooth, periodic PDE."
+  }
+]

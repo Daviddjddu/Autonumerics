@@ -1,0 +1,42 @@
+{
+  "plan_id": "plan_fd_cell_centered_fvm_80x80",
+  "description": "Use a finite volume method with cell-centered control volumes on an 80x80 uniform grid, discretizing the divergence form with Dirichlet zero boundary conditions.",
+  "literature_reference": null,
+  "spatial_discretization": {
+    "scheme": "finite_volume",
+    "Nx": 80,
+    "Ny": 80,
+    "Nz": null,
+    "order": 2,
+    "extra_parameters": {
+      "grid_type": "uniform Cartesian",
+      "flux_approximation": "central differences",
+      "conservative_form": true
+    }
+  },
+  "time_stepping": {
+    "method": null,
+    "dt": null,
+    "Nt": null,
+    "t_final": null,
+    "explicit_or_implicit": null,
+    "order": null,
+    "extra_parameters": {}
+  },
+  "_plan_evaluation": {
+    "plan_id": "plan_fd_cell_centered_fvm_80x80",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  "_llm_score": 100,
+  "_llm_score_rationale": "Cell-centered FVM is robust for divergence-form elliptic PDEs, especially with variable coefficients. The 80x80 grid balances accuracy and efficiency. Pre-execution evaluation is fully positive."
+}

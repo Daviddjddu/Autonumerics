@@ -1,0 +1,54 @@
+[
+  {
+    "plan_id": "plan_fv_tvd_rk3_128x128",
+    "description": "Finite volume method with TVD Runge-Kutta 3 explicit time stepping on 128x128 grid for conservative reaction-diffusion approximation.",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 128,
+      "Ny": 128,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_conditions": "periodic",
+        "flux_limiter": "minmod"
+      }
+    },
+    "time_stepping": {
+      "method": "TVD Runge-Kutta 3",
+      "dt": 0.0001,
+      "Nt": 10000,
+      "t_final": 1.0,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "stability": "CFL limited by diffusion, very small dt required"
+      }
+    },
+    "_plan_evaluation": {
+      "plan_id": "plan_fv_tvd_rk3_128x128",
+      "verdict": "reject",
+      "total_score": 69.55,
+      "stability_score": 28,
+      "geometry_score": 100,
+      "resolution_score": 100,
+      "cost_score": 65,
+      "red_flags": [
+        "Explicit time stepping for diffusion-like dynamics is stability-restrictive.",
+        "Explicit diffusion proxy exceeds a conservative parabolic stability scale."
+      ],
+      "recommended_changes": [
+        "Use implicit, Crank-Nicolson, ADI, IMEX, or reduce dt substantially.",
+        "Reduce dt, use implicit/ADI/Crank-Nicolson, or use IMEX splitting.",
+        "Storing all time snapshots may be memory-heavy; prefer sparse snapshot storage."
+      ],
+      "reasoning_summary": "Storing all time snapshots may be memory-heavy; prefer sparse snapshot storage.",
+      "operator_compatibility_score": 100,
+      "stability_proxies": {
+        "diffusion_ratio_dt_k_d_over_dx2": 3.2768
+      }
+    },
+    "_llm_score": 70,
+    "_llm_score_rationale": "Explicit TVD Runge-Kutta is not efficient for diffusion-dominated problems due to severe timestep restrictions, as noted in the pre-execution rejection and red flags."
+  }
+]

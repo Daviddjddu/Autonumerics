@@ -1,0 +1,307 @@
+[
+  {
+    "plan_id": "plan_fd_2ndorder_leapfrog",
+    "metrics": {
+      "runtime_s": 15.543163299560547,
+      "l2_error": 1.3964888467852637e-07,
+      "max_error": 1.3963130840455307e-07,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 2,
+      "restarts_used": 1,
+      "restart_round": 2
+    },
+    "plan": {
+      "plan_id": "plan_fd_2ndorder_leapfrog",
+      "description": "Second-order finite difference in space with leapfrog explicit time stepping for the 1D wave equation with Dirichlet BCs.",
+      "literature_reference": "Strikwerda (2004), centered second-order wave time discretizations.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 100,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "boundary_conditions": "homogeneous Dirichlet"
+        }
+      },
+      "time_stepping": {
+        "method": "leapfrog",
+        "dt": 0.0045,
+        "Nt": 1111,
+        "t_final": 5.0,
+        "explicit_or_implicit": "explicit",
+        "order": 2,
+        "extra_parameters": {
+          "cfl": 0.9,
+          "output_dt": 0.01
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_2ndorder_leapfrog",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Leapfrog with second-order finite differences is a classical, efficient, and stable method for the 1D wave equation under the given CFL. The plan is fully compatible and accepted by the pre-execution evaluation."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_wave_1d_dirichlet_sine_2026-07-08_21-55-47/code/plan_plan_fd_2ndorder_leapfrog/saved_solver_Dense_R2_pde_spec.json",
+      "plan_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_wave_1d_dirichlet_sine_2026-07-08_21-55-47/code/plan_plan_fd_2ndorder_leapfrog/saved_solver_Dense_R2_plan.json",
+      "solver_script_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_wave_1d_dirichlet_sine_2026-07-08_21-55-47/code/plan_plan_fd_2ndorder_leapfrog/saved_solver_Dense_R2_run.py"
+    }
+  },
+  {
+    "plan_id": "plan_fd_4thorder_runge_kutta",
+    "metrics": {
+      "runtime_s": 24.378419160842896,
+      "l2_error": 1.1056443618537669e-11,
+      "max_error": 5.272256589639035e-11,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 2,
+      "restarts_used": 0,
+      "restart_round": 1
+    },
+    "plan": {
+      "plan_id": "plan_fd_4thorder_runge_kutta",
+      "description": "Fourth-order finite difference spatial discretization with classical explicit RK4 time stepping for improved accuracy.",
+      "literature_reference": "Strikwerda (2004), standard Runge-Kutta time integration for nonstiff semi-discrete systems.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 200,
+        "Ny": null,
+        "Nz": null,
+        "order": 4,
+        "extra_parameters": {
+          "boundary_conditions": "homogeneous Dirichlet"
+        }
+      },
+      "time_stepping": {
+        "method": "RK4",
+        "dt": 0.0025,
+        "Nt": 2000,
+        "t_final": 5.0,
+        "explicit_or_implicit": "explicit",
+        "order": 4,
+        "extra_parameters": {
+          "cfl": 0.8,
+          "output_dt": 0.01
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_4thorder_runge_kutta",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Fourth-order finite difference with RK4 provides high accuracy for smooth solutions and is efficient for nonstiff wave problems. The plan is accepted and well-suited for this PDE."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_wave_1d_dirichlet_sine_2026-07-08_21-55-47/code/plan_plan_fd_4thorder_runge_kutta/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_wave_1d_dirichlet_sine_2026-07-08_21-55-47/code/plan_plan_fd_4thorder_runge_kutta/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_wave_1d_dirichlet_sine_2026-07-08_21-55-47/code/plan_plan_fd_4thorder_runge_kutta/saved_solver_Dense_R1_run.py"
+    }
+  },
+  {
+    "plan_id": "plan_fem_linear_crank_nicolson",
+    "metrics": {
+      "runtime_s": 21.378752946853638,
+      "l2_error": 6168328.281658629,
+      "max_error": 11510388.874944685,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 2,
+      "restarts_used": 0,
+      "restart_round": 1
+    },
+    "plan": {
+      "plan_id": "plan_fem_linear_crank_nicolson",
+      "description": "Linear finite element spatial discretization with Crank-Nicolson implicit time stepping for unconditional stability and moderate accuracy.",
+      "literature_reference": null,
+      "spatial_discretization": {
+        "scheme": "fem",
+        "Nx": 50,
+        "Ny": null,
+        "Nz": null,
+        "order": 1,
+        "extra_parameters": {
+          "boundary_conditions": "homogeneous Dirichlet"
+        }
+      },
+      "time_stepping": {
+        "method": "Crank-Nicolson",
+        "dt": 0.05,
+        "Nt": 100,
+        "t_final": 5.0,
+        "explicit_or_implicit": "implicit",
+        "order": 2,
+        "extra_parameters": {
+          "output_dt": 0.05
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fem_linear_crank_nicolson",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Linear FEM with Crank-Nicolson is unconditionally stable and robust for the wave equation, with moderate accuracy and efficiency. The plan is accepted and methodologically sound."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_wave_1d_dirichlet_sine_2026-07-08_21-55-47/code/plan_plan_fem_linear_crank_nicolson/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_wave_1d_dirichlet_sine_2026-07-08_21-55-47/code/plan_plan_fem_linear_crank_nicolson/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_wave_1d_dirichlet_sine_2026-07-08_21-55-47/code/plan_plan_fem_linear_crank_nicolson/saved_solver_Dense_R1_run.py"
+    }
+  },
+  {
+    "plan_id": "plan_fem_quadratic_implicit_midpoint",
+    "metrics": {
+      "runtime_s": 32.151936054229736,
+      "l2_error": Infinity,
+      "max_error": 1.2627244983447715e+208,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 2,
+      "restarts_used": 0,
+      "restart_round": 1
+    },
+    "plan": {
+      "plan_id": "plan_fem_quadratic_implicit_midpoint",
+      "description": "Quadratic finite element spatial discretization combined with implicit midpoint time stepping for symplectic energy preservation.",
+      "literature_reference": null,
+      "spatial_discretization": {
+        "scheme": "fem",
+        "Nx": 80,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "boundary_conditions": "homogeneous Dirichlet"
+        }
+      },
+      "time_stepping": {
+        "method": "implicit midpoint",
+        "dt": 0.025,
+        "Nt": 200,
+        "t_final": 5.0,
+        "explicit_or_implicit": "implicit",
+        "order": 2,
+        "extra_parameters": {
+          "symplectic": true,
+          "output_dt": 0.025
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fem_quadratic_implicit_midpoint",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Quadratic FEM with implicit midpoint is symplectic and accurate for wave propagation, preserving energy and stability. The plan is accepted and highly suitable."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_wave_1d_dirichlet_sine_2026-07-08_21-55-47/code/plan_plan_fem_quadratic_implicit_midpoint/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_wave_1d_dirichlet_sine_2026-07-08_21-55-47/code/plan_plan_fem_quadratic_implicit_midpoint/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_wave_1d_dirichlet_sine_2026-07-08_21-55-47/code/plan_plan_fem_quadratic_implicit_midpoint/saved_solver_Dense_R1_run.py"
+    }
+  },
+  {
+    "plan_id": "plan_spectral_chebyshev_runge_kutta",
+    "metrics": {
+      "runtime_s": 22.462464094161987,
+      "l2_error": 3.7737207364187775e-14,
+      "max_error": 3.9968028886505635e-14,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 2,
+      "restarts_used": 0,
+      "restart_round": 1
+    },
+    "plan": {
+      "plan_id": "plan_spectral_chebyshev_runge_kutta",
+      "description": "Chebyshev spectral spatial discretization with classical RK4 explicit time stepping for high accuracy on smooth solution.",
+      "literature_reference": "Trefethen (2000) spectral methods principles referenced implicitly.",
+      "spatial_discretization": {
+        "scheme": "spectral",
+        "Nx": 64,
+        "Ny": null,
+        "Nz": null,
+        "order": null,
+        "extra_parameters": {
+          "basis": "Chebyshev",
+          "boundary_conditions": "homogeneous Dirichlet"
+        }
+      },
+      "time_stepping": {
+        "method": "RK4",
+        "dt": 0.001,
+        "Nt": 5000,
+        "t_final": 5.0,
+        "explicit_or_implicit": "explicit",
+        "order": 4,
+        "extra_parameters": {
+          "cfl": 0.5,
+          "output_dt": 0.01
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_spectral_chebyshev_runge_kutta",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Chebyshev spectral with RK4 is highly accurate for smooth solutions like the sine initial condition, and the plan is accepted with no structural issues."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_wave_1d_dirichlet_sine_2026-07-08_21-55-47/code/plan_plan_spectral_chebyshev_runge_kutta/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_wave_1d_dirichlet_sine_2026-07-08_21-55-47/code/plan_plan_spectral_chebyshev_runge_kutta/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_wave_1d_dirichlet_sine_2026-07-08_21-55-47/code/plan_plan_spectral_chebyshev_runge_kutta/saved_solver_Dense_R1_run.py"
+    }
+  }
+]

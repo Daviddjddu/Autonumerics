@@ -1,0 +1,26 @@
+{
+  "best_plan_id": "plan_fd_crank_nicolson",
+  "reasoning": "The ADI method (plan_adi_method) is unstable, as indicated by infinite L2 error and enormous max error, so it is discarded. The FEM Crank-Nicolson plan (plan_fem_crank_nicolson) has much higher L2 and max errors than all other stable plans. The backward Euler FD plan (plan_fd_implicit_backward_euler) is stable but has higher error than the remaining candidates. The spectral Fourier IMEX plan (plan_spectral_fourier_imex) is fastest and accurate, but its L2 error (0.0097) is higher than the FD Crank-Nicolson plan (0.0058), which is significantly more accurate for only about 3x the runtime (101s vs 33s). Since the analytic solution is available and accuracy is prioritized, the FD Crank-Nicolson plan is the best choice. All plans use appropriate periodic BCs and discretizations for the PDE.",
+  "ranking": [
+    {
+      "plan_id": "plan_fd_crank_nicolson",
+      "rank": 1
+    },
+    {
+      "plan_id": "plan_spectral_fourier_imex",
+      "rank": 2
+    },
+    {
+      "plan_id": "plan_fd_implicit_backward_euler",
+      "rank": 3
+    },
+    {
+      "plan_id": "plan_fem_crank_nicolson",
+      "rank": 4
+    },
+    {
+      "plan_id": "plan_adi_method",
+      "rank": 5
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "condition": "baseline",
+  "corrected_best_metric": 0.009493050178005799,
+  "corrected_best_plan_id": "plan_01_fd_cn_100",
+  "corrected_quality_pass": true,
+  "frozen_candidate_file": "./results/paper_result_0711/original24_stability_ablation/baseline/burgers_1d_viscous_periodic/evaluated_plans.json",
+  "frozen_candidate_file_sha256": "ac34208ac02f635c2ac2eb59a820d478747b2c338cf28b8dfcc2328bd20f4524",
+  "frozen_decision_file": "./results/paper_result_0711/original24_stability_ablation/baseline/burgers_1d_viscous_periodic/final_decision.json",
+  "frozen_decision_file_sha256": "f19a120f91bb056835ae2b0493d2f159c588611c76ea1830db12e72fbe9aec95",
+  "metric_name": "independent_term_balanced_relative_residual",
+  "normalization_epsilon": 1e-12,
+  "original_best_plan_id": "plan_04_spectral_fourier_imex_128",
+  "problem_id": "burgers_1d_viscous_periodic",
+  "quality_threshold": 0.01,
+  "ranking": [
+    {
+      "old_solver_reported_relative_residual": 0.09310932756290545,
+      "plan_id": "plan_01_fd_cn_100",
+      "quality_pass_at_1e-2": true,
+      "rank": 1,
+      "runtime_s": 21.44994807243347,
+      "source_code_path": "./results/paper_result_0711/original24_stability_ablation/baseline/burgers_1d_viscous_periodic/code/plan_plan_01_fd_cn_100/code_Dense_R1_final.py",
+      "source_code_sha256": "483e33b722921c14e7a53784db6f221d00ff81abc04b6345851bb165bf5bb226",
+      "term_balanced_relative_residual": 0.009493050178005799
+    },
+    {
+      "old_solver_reported_relative_residual": 0.014561362887852994,
+      "plan_id": "plan_04_spectral_fourier_imex_128",
+      "quality_pass_at_1e-2": true,
+      "rank": 2,
+      "runtime_s": 19.596000909805298,
+      "source_code_path": "./results/paper_result_0711/original24_stability_ablation/baseline/burgers_1d_viscous_periodic/code/plan_plan_04_spectral_fourier_imex_128/code_Dense_R1_final.py",
+      "source_code_sha256": "c59d4805baed0e4a7ffbcd64b7b2d0faac27e72f94d73c8eb7b790466c186893",
+      "term_balanced_relative_residual": 0.009870918115428551
+    },
+    {
+      "old_solver_reported_relative_residual": 50.557868825391445,
+      "plan_id": "plan_10_fv_central_diffusion_upwind_convection_imex_128",
+      "quality_pass_at_1e-2": false,
+      "rank": 3,
+      "runtime_s": 16.679394006729126,
+      "source_code_path": "./results/paper_result_0711/original24_stability_ablation/baseline/burgers_1d_viscous_periodic/code/plan_plan_10_fv_central_diffusion_upwind_convection_imex_128/code_Dense_R1_final.py",
+      "source_code_sha256": "8ddee2bd62c6f29e637d9462f5afa1de2541878ab57d698dcc4ce10f95889a40",
+      "term_balanced_relative_residual": 0.45381542682199244
+    },
+    {
+      "old_solver_reported_relative_residual": 5.0342378748453775,
+      "plan_id": "plan_05_fem_crank_nicolson_50",
+      "quality_pass_at_1e-2": false,
+      "rank": 4,
+      "runtime_s": 90.59852504730225,
+      "source_code_path": "./results/paper_result_0711/original24_stability_ablation/baseline/burgers_1d_viscous_periodic/code/plan_plan_05_fem_crank_nicolson_50/code_Dense_R1_final.py",
+      "source_code_sha256": "476db465a3945c0bc44755216272c1a862e3c5c82cd07d2894be670e67d3d1e6",
+      "term_balanced_relative_residual": 0.6085533036948455
+    },
+    {
+      "old_solver_reported_relative_residual": 33.355930805899014,
+      "plan_id": "plan_08_fem_backward_euler_100",
+      "quality_pass_at_1e-2": false,
+      "rank": 5,
+      "runtime_s": 15.217680215835571,
+      "source_code_path": "./results/paper_result_0711/original24_stability_ablation/baseline/burgers_1d_viscous_periodic/code/plan_plan_08_fem_backward_euler_100/code_Dense_R1_final.py",
+      "source_code_sha256": "a606c0759f3a24db2ae7fbe525cd72c6616ca0d57362864f58eb78df40f0abd1",
+      "term_balanced_relative_residual": 0.9801406331284872
+    }
+  ],
+  "selection_changed": true,
+  "selection_rule": "minimum evaluator-owned term-balanced relative residual; frozen runtime then plan_id break exact ties"
+}

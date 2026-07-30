@@ -1,0 +1,255 @@
+{
+  "abstain": false,
+  "abstention_reason": null,
+  "batch_job_label": "original24_main_agent_batch_gpt41_v2_20260713",
+  "blind_evaluator_version": "0.2.0-sidecar",
+  "candidate_pool_scope": "main",
+  "equivalent_preferred_set": [
+    "candidate_C"
+  ],
+  "evaluator_mode_version": "agent_blind_evaluator_v2",
+  "experiment_label": "original24_main_agent_batch_gpt41_v2_20260713",
+  "global_warnings": [
+    "No candidate provides solution arrays, error diagnostics, or refinement evidence; accuracy is inferred from method and implementation only."
+  ],
+  "input_manifest_hash": "b92c8729d91bc52ac15a63897c01e5bbc4b77698cd9df70ae9d86ffd005c8829",
+  "locked": true,
+  "mode": "agent_blind_evaluator",
+  "model": "gpt-4.1",
+  "problem_id": "advection_2d_periodic_sin",
+  "prompt_sha256": "918d0d891a98865f8381822ce95d89cfb869bac9a41aaa5059882e22308cbc09",
+  "ranking": [
+    {
+      "candidate_id": "candidate_C",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 1,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Execution time is higher than others (8.45s), but this is expected for high-order WENO5 on a larger grid (120x120); no evidence of inefficiency beyond method cost."
+        ],
+        "implementation_fidelity": [
+          "Plan and code summary match the PDE, domain, BCs, and method; no evidence of missing terms or parameter errors."
+        ],
+        "method_pde_compatibility": [
+          "WENO5 finite volume with SSPRK3 is highly compatible with 2D linear advection, periodic BCs, and smooth/steep features."
+        ],
+        "numerical_verification": [
+          "No diagnostics or refinement, but plan and code indicate a robust high-order WENO5 finite volume method with SSPRK3, which is well-suited for advection and expected to be stable and accurate for smooth and steep gradients."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 2,
+        "implementation_fidelity": 17,
+        "method_pde_compatibility": 23,
+        "numerical_verification": 22,
+        "total": 64
+      },
+      "strengths": [
+        "High-order spatial accuracy (WENO5)",
+        "Method well-matched to advection and periodic BCs",
+        "Robustness for both smooth and steep gradients"
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "No output or error diagnostics available; accuracy not directly verified"
+      ],
+      "weaknesses": [
+        "No direct numerical diagnostics or refinement evidence",
+        "Higher computational cost"
+      ]
+    },
+    {
+      "candidate_id": "candidate_B",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 2,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Execution time (0.30s) is reasonable for a 100x100 grid and method."
+        ],
+        "implementation_fidelity": [
+          "Plan and code summary match the PDE, domain, BCs, and method; no evidence of missing terms or parameter errors."
+        ],
+        "method_pde_compatibility": [
+          "Finite volume with TVD RK3 and minmod limiter is compatible with linear advection and periodic BCs."
+        ],
+        "numerical_verification": [
+          "No diagnostics or refinement, but plan and code indicate a standard TVD RK3 finite volume method with minmod limiter, which is robust and stable for advection."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 4,
+        "implementation_fidelity": 17,
+        "method_pde_compatibility": 20,
+        "numerical_verification": 18,
+        "total": 59
+      },
+      "strengths": [
+        "Robust TVD method for advection",
+        "Good method-PDE match",
+        "Efficient execution"
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "No output or error diagnostics available; accuracy not directly verified"
+      ],
+      "weaknesses": [
+        "No direct numerical diagnostics or refinement evidence",
+        "Lower spatial order than WENO5"
+      ]
+    },
+    {
+      "candidate_id": "candidate_A",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 3,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Execution time (0.056s) is efficient for an 80x80 grid and method."
+        ],
+        "implementation_fidelity": [
+          "Plan and code summary match the PDE, domain, BCs, and method; no evidence of missing terms or parameter errors."
+        ],
+        "method_pde_compatibility": [
+          "Finite volume Godunov/TVD with minmod limiter and SSPRK3 is compatible with linear advection and periodic BCs."
+        ],
+        "numerical_verification": [
+          "No diagnostics or refinement, but plan and code indicate a standard Godunov/TVD finite volume method with minmod limiter and SSPRK3, which is robust and stable for advection."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 5,
+        "implementation_fidelity": 17,
+        "method_pde_compatibility": 19,
+        "numerical_verification": 17,
+        "total": 58
+      },
+      "strengths": [
+        "Robust TVD method for advection",
+        "Efficient execution"
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "No output or error diagnostics available; accuracy not directly verified"
+      ],
+      "weaknesses": [
+        "No direct numerical diagnostics or refinement evidence",
+        "Lower spatial order than WENO5"
+      ]
+    },
+    {
+      "candidate_id": "candidate_E",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 4,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Execution time (0.01s) is efficient for a 64x64 grid and spectral method."
+        ],
+        "implementation_fidelity": [
+          "Plan and code summary match the PDE, domain, BCs, and method; no evidence of missing terms or parameter errors."
+        ],
+        "method_pde_compatibility": [
+          "Spectral method is highly compatible with smooth periodic advection, but IMEX Euler is only first-order in time."
+        ],
+        "numerical_verification": [
+          "No diagnostics or refinement, but plan and code indicate a spectral method with IMEX Euler, which is generally accurate for smooth periodic advection but only first-order in time."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 5,
+        "implementation_fidelity": 16,
+        "method_pde_compatibility": 17,
+        "numerical_verification": 15,
+        "total": 53
+      },
+      "strengths": [
+        "Spectral accuracy in space for smooth solutions",
+        "Efficient execution"
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "No output or error diagnostics available; accuracy not directly verified"
+      ],
+      "weaknesses": [
+        "Only first-order time stepping",
+        "No direct numerical diagnostics or refinement evidence"
+      ]
+    },
+    {
+      "candidate_id": "candidate_D",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 5,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Execution time (0.003s) is efficient for an 80x80 grid and implicit method."
+        ],
+        "implementation_fidelity": [
+          "Plan and code summary match the PDE, domain, BCs, and method; no evidence of missing terms or parameter errors."
+        ],
+        "method_pde_compatibility": [
+          "Central difference with Crank-Nicolson is stable but not ideal for pure advection; may not capture wave propagation accurately."
+        ],
+        "numerical_verification": [
+          "No diagnostics or refinement, but plan and code indicate a second-order central difference with Crank-Nicolson, which is stable but not upwind and may introduce dispersion for advection."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 5,
+        "implementation_fidelity": 15,
+        "method_pde_compatibility": 13,
+        "numerical_verification": 13,
+        "total": 46
+      },
+      "strengths": [
+        "Unconditionally stable time stepping",
+        "Efficient execution"
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "No output or error diagnostics available; accuracy not directly verified"
+      ],
+      "weaknesses": [
+        "Central difference is not upwind; may cause dispersion for advection",
+        "No direct numerical diagnostics or refinement evidence"
+      ]
+    }
+  ],
+  "seed": 20260713,
+  "selected_candidate_id": "candidate_C",
+  "selection_basis": [
+    "Candidate_C uses a high-order WENO5 finite volume method with SSPRK3, which is best suited for 2D linear advection with periodic BCs and expected to provide the most accurate and robust results for both smooth and steep gradients.",
+    "No candidate provides direct numerical diagnostics or refinement evidence, so selection is based on method suitability and implementation evidence.",
+    "All candidates match the problem specification and executed successfully; no hard failures.",
+    "Efficiency is only used as a tie-breaker; candidate_C's higher computational cost is justified by its higher-order method."
+  ],
+  "temperature": 0.0,
+  "timestamp_utc": "2026-07-13T17:44:09.852493+00:00"
+}

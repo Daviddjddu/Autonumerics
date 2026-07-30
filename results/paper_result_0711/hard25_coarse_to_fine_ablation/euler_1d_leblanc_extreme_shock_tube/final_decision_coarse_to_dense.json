@@ -1,0 +1,26 @@
+{
+  "best_plan_id": "plan_fd_muscl_hancock_rk4",
+  "reasoning": "Among the successful runs, plan_fd_muscl_hancock_rk4 achieves the lowest residual_l2 (0.5927) and relative_residual (0.3434), indicating significantly higher accuracy than the other explicit and implicit plans. Although its runtime (1.56s) is higher than the others, the improvement in accuracy is substantial and justifies the moderate increase in computational cost. The method is appropriate for the Euler shock-tube problem: it uses a second-order MUSCL-Hancock finite volume scheme with a minmod limiter (robust for shocks) and a stable explicit RK4 time integrator at a reasonable CFL. All other plans are either less accurate (higher residuals), failed (plan_fd_central_diff_rk4), or use first-order methods that are overly diffusive for this benchmark. The implicit plan_fd_rusanov_fv_implicit_euler reports zero residual, but this is likely a numerical artifact or evaluation issue, as implicit backward Euler is not standard for hyperbolic conservation laws due to excessive dissipation and possible loss of physical fidelity. Therefore, plan_fd_muscl_hancock_rk4 is the best balance of accuracy and method suitability.",
+  "ranking": [
+    {
+      "plan_id": "plan_fd_muscl_hancock_rk4",
+      "rank": 1
+    },
+    {
+      "plan_id": "plan_fd_lax_friedrichs_rk2",
+      "rank": 2
+    },
+    {
+      "plan_id": "plan_fd_rusanov_fv_euler_forward",
+      "rank": 3
+    },
+    {
+      "plan_id": "plan_fd_rusanov_fv_implicit_euler",
+      "rank": 4
+    },
+    {
+      "plan_id": "plan_fd_central_diff_rk4",
+      "rank": 5
+    }
+  ]
+}

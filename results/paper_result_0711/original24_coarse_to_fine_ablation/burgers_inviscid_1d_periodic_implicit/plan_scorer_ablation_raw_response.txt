@@ -1,0 +1,42 @@
+[
+  {
+    "plan_id": "plan_01_fv_upwind_explicit",
+    "score": 100,
+    "rationale": "Explicit upwind finite volume with SSPRK3 is robust, stable, and well-suited for transport-dominated problems like inviscid Burgers; plan evaluation is fully positive."
+  },
+  {
+    "plan_id": "plan_02_fv_godunov_tvd_explicit",
+    "score": 100,
+    "rationale": "Second-order Godunov/TVD with SSPRK3 is highly suitable for shock-capturing and transport, offering higher accuracy than first-order upwind; plan evaluation is fully positive."
+  },
+  {
+    "plan_id": "plan_03_fv_upwind_implicit_euler",
+    "score": 100,
+    "rationale": "Implicit upwind finite volume with backward Euler is robust and stable, though less accurate due to first-order time stepping; plan evaluation is fully positive."
+  },
+  {
+    "plan_id": "plan_04_fv_godunov_tvd_implicit_crank_nicolson",
+    "score": 100,
+    "rationale": "Second-order Godunov/TVD with Crank-Nicolson combines accuracy, stability, and shock-capturing; plan evaluation is fully positive."
+  },
+  {
+    "plan_id": "plan_05_fd_weno_explicit_ssprk",
+    "score": 90,
+    "rationale": "WENO5 with SSPRK3 is highly accurate and good for shocks, but plan evaluation flags lack of explicit conservative/upwind structure; stability is slightly penalized."
+  },
+  {
+    "plan_id": "plan_06_spectral_fourier_explicit_rk4",
+    "score": 90,
+    "rationale": "Spectral Fourier with RK4 is efficient for smooth solutions but less robust for shocks; plan evaluation flags lack of conservative/shock-capturing structure, so stability is penalized."
+  },
+  {
+    "plan_id": "plan_07_fem_galerkin_explicit_ssprk",
+    "score": 90,
+    "rationale": "Low-order continuous FEM with SSPRK3 is less ideal for transport/shocks due to lack of upwinding or limiters; plan evaluation flags this and stability is penalized."
+  },
+  {
+    "plan_id": "plan_08_fem_discontinuous_galerkin_implicit",
+    "score": 100,
+    "rationale": "Discontinuous Galerkin FEM with implicit time stepping is robust, accurate, and well-suited for conservation laws and shocks; plan evaluation is fully positive."
+  }
+]

@@ -1,0 +1,24 @@
+[
+  {
+    "plan_id": "plan_09_fv_upwind_ssprk_mediumres",
+    "duplicate_of": "plan_01_fv_upwind_rungekutta",
+    "signature": [
+      "finite_volume",
+      2,
+      "SSP RK3",
+      "explicit",
+      3
+    ]
+  },
+  {
+    "plan_id": "plan_10_fv_godunov_tvd_imex",
+    "duplicate_of": "plan_05_fv_upwind_imex",
+    "signature": [
+      "finite_volume",
+      2,
+      "IMEX SSP RK(3,3,2)",
+      "semi-implicit",
+      2
+    ]
+  }
+]

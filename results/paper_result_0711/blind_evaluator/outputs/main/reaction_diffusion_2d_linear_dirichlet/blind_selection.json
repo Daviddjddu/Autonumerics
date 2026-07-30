@@ -1,0 +1,261 @@
+{
+  "abstain": false,
+  "abstention_reason": null,
+  "batch_job_label": "original24_main_agent_batch_gpt41_v2_20260713",
+  "blind_evaluator_version": "0.2.0-sidecar",
+  "candidate_pool_scope": "main",
+  "equivalent_preferred_set": [
+    "candidate_B"
+  ],
+  "evaluator_mode_version": "agent_blind_evaluator_v2",
+  "experiment_label": "original24_main_agent_batch_gpt41_v2_20260713",
+  "global_warnings": [
+    "No candidate provides numerical diagnostics, output, or refinement evidence; accuracy is inferred from method and implementation only."
+  ],
+  "input_manifest_hash": "b347a85b36b284ada51c08d66048ac54ef09967194f32e9a0a6bb5f51e7372bf",
+  "locked": true,
+  "mode": "agent_blind_evaluator",
+  "model": "gpt-4.1",
+  "problem_id": "reaction_diffusion_2d_linear_dirichlet",
+  "prompt_sha256": "918d0d891a98865f8381822ce95d89cfb869bac9a41aaa5059882e22308cbc09",
+  "ranking": [
+    {
+      "candidate_id": "candidate_B",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 1,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "No solver-only timing, but spectral methods are typically efficient for moderate grid sizes; one restart used, but execution succeeded."
+        ],
+        "implementation_fidelity": [
+          "Code summary and plan indicate correct PDE, BCs, and method; no evidence of major implementation errors, but no output or diagnostics to confirm."
+        ],
+        "method_pde_compatibility": [
+          "Spectral Chebyshev collocation is well-suited for smooth linear reaction-diffusion with Dirichlet BCs on a box; Crank-Nicolson is stable and accurate for this problem."
+        ],
+        "numerical_verification": [
+          "No diagnostics or refinement, but spectral Chebyshev method is highly accurate for smooth problems and plan/code match the linear reaction-diffusion PDE with Dirichlet BCs."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 2,
+        "implementation_fidelity": 16,
+        "method_pde_compatibility": 22,
+        "numerical_verification": 23,
+        "total": 63
+      },
+      "strengths": [
+        "Spectral method offers high accuracy for smooth solutions.",
+        "Crank-Nicolson is appropriate for this linear PDE.",
+        "Plan and code summary are consistent with the problem specification."
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "No output or diagnostics provided; accuracy is inferred from method suitability, not verified."
+      ],
+      "weaknesses": [
+        "No numerical diagnostics or refinement evidence.",
+        "One restart required.",
+        "No direct evidence of BC/IC satisfaction or stability."
+      ]
+    },
+    {
+      "candidate_id": "candidate_E",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata",
+        "solver_replay_timing"
+      ],
+      "relative_rank": 2,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Solver-only timing available (0.63s), efficient for high-resolution grid (120x120)."
+        ],
+        "implementation_fidelity": [
+          "Plan and code summary match the problem; no evidence of major errors, but no output or diagnostics to confirm."
+        ],
+        "method_pde_compatibility": [
+          "ADI is efficient and stable for linear parabolic PDEs on rectangular domains with Dirichlet BCs."
+        ],
+        "numerical_verification": [
+          "No diagnostics or refinement, but ADI is a robust implicit method for 2D reaction-diffusion; plan/code match PDE and BCs."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 4,
+        "implementation_fidelity": 16,
+        "method_pde_compatibility": 21,
+        "numerical_verification": 21,
+        "total": 62
+      },
+      "strengths": [
+        "ADI is efficient and stable for this problem.",
+        "High spatial resolution.",
+        "Solver timing available and efficient."
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "No output or diagnostics provided; accuracy is inferred from method suitability, not verified."
+      ],
+      "weaknesses": [
+        "No numerical diagnostics or refinement evidence.",
+        "No direct evidence of BC/IC satisfaction or stability."
+      ]
+    },
+    {
+      "candidate_id": "candidate_D",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 3,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "No solver-only timing, but moderate grid size (80x80) and successful execution."
+        ],
+        "implementation_fidelity": [
+          "Plan and code summary match the problem; no evidence of major errors, but no output or diagnostics to confirm."
+        ],
+        "method_pde_compatibility": [
+          "Crank-Nicolson finite difference is appropriate for linear reaction-diffusion with Dirichlet BCs."
+        ],
+        "numerical_verification": [
+          "No diagnostics or refinement, but Crank-Nicolson finite difference is standard for this PDE; plan/code match problem."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 2,
+        "implementation_fidelity": 16,
+        "method_pde_compatibility": 20,
+        "numerical_verification": 20,
+        "total": 58
+      },
+      "strengths": [
+        "Standard, robust method for this PDE.",
+        "Plan and code summary are consistent."
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "No output or diagnostics provided; accuracy is inferred from method suitability, not verified."
+      ],
+      "weaknesses": [
+        "No numerical diagnostics or refinement evidence.",
+        "No direct evidence of BC/IC satisfaction or stability."
+      ]
+    },
+    {
+      "candidate_id": "candidate_C",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata",
+        "solver_replay_timing"
+      ],
+      "relative_rank": 4,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Solver-only timing available (4.31s), slower than others for similar resolution."
+        ],
+        "implementation_fidelity": [
+          "Plan and code summary match the problem; no evidence of major errors, but no output or diagnostics to confirm."
+        ],
+        "method_pde_compatibility": [
+          "FEM with P1 elements is suitable for 2D reaction-diffusion, but lower order than other candidates."
+        ],
+        "numerical_verification": [
+          "No diagnostics or refinement, but FEM with Crank-Nicolson is appropriate for this PDE; plan/code match problem."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 1,
+        "implementation_fidelity": 15,
+        "method_pde_compatibility": 18,
+        "numerical_verification": 18,
+        "total": 52
+      },
+      "strengths": [
+        "FEM offers flexibility for complex domains.",
+        "Plan and code summary are consistent."
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "No output or diagnostics provided; accuracy is inferred from method suitability, not verified."
+      ],
+      "weaknesses": [
+        "Lower spatial order (P1) than other candidates.",
+        "No numerical diagnostics or refinement evidence.",
+        "Slower than other candidates."
+      ]
+    },
+    {
+      "candidate_id": "candidate_A",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata",
+        "solver_replay_timing"
+      ],
+      "relative_rank": 4,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Solver-only timing available (3.47s), moderate for grid size (50x50)."
+        ],
+        "implementation_fidelity": [
+          "Plan and code summary match the problem; no evidence of major errors, but no output or diagnostics to confirm."
+        ],
+        "method_pde_compatibility": [
+          "Finite volume is suitable for conservation laws and reaction-diffusion; backward Euler is robust but only first order in time."
+        ],
+        "numerical_verification": [
+          "No diagnostics or refinement, but implicit finite volume is robust for reaction-diffusion; plan/code match problem."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 2,
+        "implementation_fidelity": 15,
+        "method_pde_compatibility": 18,
+        "numerical_verification": 17,
+        "total": 52
+      },
+      "strengths": [
+        "Finite volume is robust for conservation and reaction-diffusion.",
+        "Plan and code summary are consistent."
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "No output or diagnostics provided; accuracy is inferred from method suitability, not verified."
+      ],
+      "weaknesses": [
+        "First-order time stepping (backward Euler) is less accurate than Crank-Nicolson.",
+        "No numerical diagnostics or refinement evidence.",
+        "No direct evidence of BC/IC satisfaction or stability."
+      ]
+    }
+  ],
+  "seed": 20260713,
+  "selected_candidate_id": "candidate_B",
+  "selection_basis": [
+    "All candidates lack numerical diagnostics and refinement evidence; selection is based on method suitability and implementation consistency.",
+    "Candidate_B uses a spectral method with Crank-Nicolson, which is highly accurate for smooth linear problems and matches the PDE and BCs.",
+    "Candidate_E is a close second with a robust ADI scheme and high resolution, but spectral methods are generally more accurate for smooth problems.",
+    "No candidate provides direct evidence of output correctness, so scores are conservative and based on method and implementation."
+  ],
+  "temperature": 0.0,
+  "timestamp_utc": "2026-07-13T17:44:09.858747+00:00"
+}

@@ -1,0 +1,11 @@
+{
+  "best_plan_id": "plan_fd_crank_nicolson",
+  "reasoning": "Among all plans, plan_fd_crank_nicolson achieves the smallest L2 error (6.600924974535651e-05) and max error (5.412926380299332e-05), which are the most important metrics since an analytic solution is available. Although its runtime (74.94s) is higher than the other plans, the accuracy improvement is significant compared to the next best plan (plan_fdm_adi_crank_nicolson, L2 error 6.72e-05, runtime 22.37s). The difference in L2 error between these two is small, but plan_fd_crank_nicolson is still the most accurate. If efficiency were prioritized over a marginal accuracy gain, plan_fdm_adi_crank_nicolson would be preferable, but per instructions, a moderately slower method is acceptable if it is significantly more accurate. The other plans have much higher errors and are not competitive.",
+  "ranking": [
+    {"plan_id": "plan_fd_crank_nicolson", "rank": 1},
+    {"plan_id": "plan_fdm_adi_crank_nicolson", "rank": 2},
+    {"plan_id": "plan_fem_quadratic_lagrange_bdf2", "rank": 3},
+    {"plan_id": "plan_spectral_chebyshev_backward_euler", "rank": 4},
+    {"plan_id": "plan_fem_linear_lagrange_backward_euler", "rank": 5}
+  ]
+}

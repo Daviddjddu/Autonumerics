@@ -1,0 +1,52 @@
+[
+  {
+    "plan_id": "plan_fd_backward_euler_lowres",
+    "score": 92,
+    "rationale": "Implicit backward Euler is robust and stable for diffusion/reaction, but low spatial resolution (50x50) limits accuracy for a 2D problem. Efficiency is high due to low cost, but accuracy is not optimal."
+  },
+  {
+    "plan_id": "plan_fd_crank_nicolson_mediumres",
+    "score": 98,
+    "rationale": "Crank-Nicolson is unconditionally stable and second-order accurate in time. Medium spatial resolution (100x100) is suitable for 2D, balancing accuracy and efficiency well."
+  },
+  {
+    "plan_id": "plan_fd_adi_highres",
+    "score": 99,
+    "rationale": "ADI is efficient and stable for multidimensional diffusion, and the high spatial resolution (200x200) provides excellent accuracy, though at increased computational cost. Very strong overall for this PDE."
+  },
+  {
+    "plan_id": "plan_fem_crank_nicolson_mediumres",
+    "score": 97,
+    "rationale": "FEM with Crank-Nicolson is stable and accurate, and offers geometric flexibility. Medium mesh (50x50) is reasonable, but linear elements may be less accurate than spectral or high-res FD/ADI for smooth solutions."
+  },
+  {
+    "plan_id": "plan_fem_backward_euler_coarse",
+    "score": 88,
+    "rationale": "Backward Euler is robust, but the coarse mesh (30x30) limits spatial accuracy for 2D. Suitable for exploratory or low-accuracy needs, but not optimal for quantitative results."
+  },
+  {
+    "plan_id": "plan_spectral_chebyshev_crank_nicolson",
+    "score": 100,
+    "rationale": "Spectral Chebyshev with Crank-Nicolson is highly accurate and stable for smooth problems with Dirichlet BCs. The 64x64 grid is sufficient for spectral convergence, making this the most accurate and efficient for this PDE."
+  },
+  {
+    "plan_id": "plan_finite_volume_implicit_euler",
+    "score": 92,
+    "rationale": "Finite volume with implicit Euler is robust and conservative, but only first-order accurate in time and space. Good for robustness, but less accurate than Crank-Nicolson or spectral approaches."
+  },
+  {
+    "plan_id": "plan_finite_volume_crank_nicolson",
+    "score": 96,
+    "rationale": "Finite volume with Crank-Nicolson improves temporal accuracy and maintains conservation. Medium-high resolution (100x100) is appropriate, making this a strong, robust, and accurate choice."
+  },
+  {
+    "plan_id": "plan_fd_explicit_runge_kutta_lowres",
+    "score": 60,
+    "rationale": "Explicit RK4 is not suitable for diffusion-dominated problems due to severe stability restrictions, as noted in the evaluation. Only appropriate for exploratory or pedagogical runs with very small dt."
+  },
+  {
+    "plan_id": "plan_fem_imex_euler_mediumres",
+    "score": 95,
+    "rationale": "IMEX Euler is stable and efficient for reaction-diffusion, treating stiffness appropriately. Medium mesh (60x60) is reasonable, but only first-order in time, so slightly less accurate than Crank-Nicolson-based plans."
+  }
+]

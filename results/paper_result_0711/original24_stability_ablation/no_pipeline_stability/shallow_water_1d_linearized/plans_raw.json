@@ -1,0 +1,261 @@
+[
+  {
+    "plan_id": "plan_01_fd_explicit_rk4",
+    "description": "Use a classical 4th-order explicit Runge-Kutta method for time integration combined with a 2nd-order central finite difference scheme for spatial derivatives on a uniform grid with periodic boundary conditions.",
+    "literature_reference": "LeVeque, R. J. (2007). Finite Difference Methods for Ordinary and Partial Differential Equations. SIAM.",
+    "spatial_discretization": {
+      "scheme": "finite_difference_central",
+      "Nx": 128,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_type": "uniform",
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "RK4",
+      "dt": 0.01,
+      "Nt": 200,
+      "t_final": 2.0,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_02_fd_implicit_crank_nicolson",
+    "description": "Apply a 2nd-order central finite difference scheme in space with periodic BCs and use the Crank-Nicolson implicit time-stepping method to allow larger time steps with unconditional stability.",
+    "literature_reference": "Crank, J., & Nicolson, P. (1996). A practical method for numerical evaluation of solutions of partial differential equations of the heat-conduction type. Advances in Computational Mathematics.",
+    "spatial_discretization": {
+      "scheme": "finite_difference_central",
+      "Nx": 64,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_type": "uniform",
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "Crank-Nicolson",
+      "dt": 0.05,
+      "Nt": 40,
+      "t_final": 2.0,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_03_spectral_fourier_explicit_euler",
+    "description": "Use a Fourier spectral method for spatial discretization exploiting periodicity, combined with explicit forward Euler time stepping for simplicity and demonstration purposes.",
+    "literature_reference": "Canuto, C., Hussaini, M. Y., Quarteroni, A., & Zang, T. A. (2006). Spectral Methods: Fundamentals in Single Domains. Springer.",
+    "spatial_discretization": {
+      "scheme": "spectral_fourier",
+      "Nx": 64,
+      "Ny": null,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "domain": [
+          0,
+          6.283185307179586
+        ],
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "Forward Euler",
+      "dt": 0.001,
+      "Nt": 2000,
+      "t_final": 2.0,
+      "explicit_or_implicit": "explicit",
+      "order": 1,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_04_spectral_fourier_implicit_midpoint",
+    "description": "Employ a Fourier spectral method in space with periodic BCs and use the implicit midpoint method (a symplectic integrator) for time stepping to preserve energy properties of the linear system.",
+    "literature_reference": "Hairer, E., Lubich, C., & Wanner, G. (2006). Geometric Numerical Integration: Structure-Preserving Algorithms for Ordinary Differential Equations. Springer.",
+    "spatial_discretization": {
+      "scheme": "spectral_fourier",
+      "Nx": 128,
+      "Ny": null,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "domain": [
+          0,
+          6.283185307179586
+        ],
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "Implicit Midpoint",
+      "dt": 0.01,
+      "Nt": 200,
+      "t_final": 2.0,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_05_finite_volume_upwind_rk3",
+    "description": "Use a finite volume method with first-order upwind fluxes for spatial discretization on a uniform grid with periodic BCs, combined with a 3rd-order strong stability preserving Runge-Kutta method for time integration.",
+    "literature_reference": "Shu, C.-W. (1988). Total-variation-diminishing time discretizations. SIAM Journal on Scientific and Statistical Computing.",
+    "spatial_discretization": {
+      "scheme": "finite_volume_upwind",
+      "Nx": 100,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "grid_type": "uniform",
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "SSP RK3",
+      "dt": 0.005,
+      "Nt": 400,
+      "t_final": 2.0,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_06_discontinuous_galerkin_p2_rk4",
+    "description": "Apply a 1D discontinuous Galerkin method with polynomial degree 2 for spatial discretization and periodic BCs, combined with a classical 4th-order explicit Runge-Kutta method for time stepping.",
+    "literature_reference": "Cockburn, B., & Shu, C.-W. (2001). Runge–Kutta Discontinuous Galerkin Methods for Convection-Dominated Problems. Journal of Scientific Computing.",
+    "spatial_discretization": {
+      "scheme": "discontinuous_galerkin",
+      "Nx": 40,
+      "Ny": null,
+      "Nz": null,
+      "order": 3,
+      "extra_parameters": {
+        "polynomial_degree": 2,
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "RK4",
+      "dt": 0.01,
+      "Nt": 200,
+      "t_final": 2.0,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_07_pseudo_spectral_chebyshev_implicit_euler",
+    "description": "Use a pseudo-spectral method with Chebyshev polynomials for spatial discretization (treating periodicity via domain extension or mapping) and implicit Euler time stepping for stability.",
+    "literature_reference": "Trefethen, L. N. (2000). Spectral Methods in MATLAB. SIAM.",
+    "spatial_discretization": {
+      "scheme": "pseudo_spectral_chebyshev",
+      "Nx": 64,
+      "Ny": null,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "domain": [
+          0,
+          6.283185307179586
+        ],
+        "boundary_conditions": "periodic (via domain extension)"
+      }
+    },
+    "time_stepping": {
+      "method": "Implicit Euler",
+      "dt": 0.02,
+      "Nt": 100,
+      "t_final": 2.0,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_08_finite_difference_weno5_rk3",
+    "description": "Use a 5th-order Weighted Essentially Non-Oscillatory (WENO) finite difference scheme for spatial discretization to capture sharp gradients if they develop, combined with a 3rd-order Runge-Kutta explicit time integrator.",
+    "literature_reference": "Jiang, G.-S., & Shu, C.-W. (1996). Efficient implementation of weighted ENO schemes. Journal of Computational Physics.",
+    "spatial_discretization": {
+      "scheme": "finite_difference_weno5",
+      "Nx": 128,
+      "Ny": null,
+      "Nz": null,
+      "order": 5,
+      "extra_parameters": {
+        "grid_type": "uniform",
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "RK3",
+      "dt": 0.005,
+      "Nt": 400,
+      "t_final": 2.0,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_09_finite_element_linear_crank_nicolson",
+    "description": "Discretize spatial derivatives using linear finite elements on a uniform mesh with periodic BCs, and advance in time using the Crank-Nicolson implicit method for second-order accuracy and stability.",
+    "literature_reference": "Quarteroni, A., Sacco, R., & Saleri, F. (2007). Numerical Mathematics. Springer.",
+    "spatial_discretization": {
+      "scheme": "finite_element_linear",
+      "Nx": 50,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "mesh_type": "uniform",
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "Crank-Nicolson",
+      "dt": 0.02,
+      "Nt": 100,
+      "t_final": 2.0,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_10_finite_volume_central_rk2",
+    "description": "Use a finite volume method with central fluxes for spatial discretization on a uniform grid with periodic BCs, combined with a 2nd-order explicit Runge-Kutta method for time integration.",
+    "literature_reference": "LeVeque, R. J. (2002). Finite Volume Methods for Hyperbolic Problems. Cambridge University Press.",
+    "spatial_discretization": {
+      "scheme": "finite_volume_central",
+      "Nx": 100,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_type": "uniform",
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "RK2",
+      "dt": 0.01,
+      "Nt": 200,
+      "t_final": 2.0,
+      "explicit_or_implicit": "explicit",
+      "order": 2,
+      "extra_parameters": {}
+    }
+  }
+]

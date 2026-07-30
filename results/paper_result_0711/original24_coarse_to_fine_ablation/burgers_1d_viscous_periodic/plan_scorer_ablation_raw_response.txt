@@ -1,0 +1,52 @@
+[
+  {
+    "plan_id": "plan_01_fd_crank_nicolson",
+    "score": 100,
+    "rationale": "Crank-Nicolson is unconditionally stable for parabolic problems, and the second-order finite difference is accurate and efficient for smooth, periodic Burgers. Pre-execution evaluation found no issues."
+  },
+  {
+    "plan_id": "plan_02_fv_upwind_explicit_ssprk3",
+    "score": 83,
+    "rationale": "Explicit SSPRK3 is stability-restrictive for viscous terms, risking instability or excessive cost unless dt is very small. Upwind FV is suitable for transport, but the plan is penalized for explicit diffusion. Pre-execution evaluation recommends implicit/semi-implicit time stepping."
+  },
+  {
+    "plan_id": "plan_03_fv_godunov_tvd_muscl",
+    "score": 83,
+    "rationale": "Godunov-TVD with MUSCL is robust for shocks, but explicit RK2 is stability-limited for viscous Burgers. Penalized for explicit handling of diffusion. Pre-execution evaluation recommends implicit/semi-implicit time stepping."
+  },
+  {
+    "plan_id": "plan_04_spectral_fourier_explicit_rk4",
+    "score": 80,
+    "rationale": "Spectral Fourier is highly accurate for smooth, periodic problems, but explicit RK4 is stability-restrictive for viscous terms. Penalized for lack of upwinding and explicit diffusion. Pre-execution evaluation recommends implicit or IMEX time stepping."
+  },
+  {
+    "plan_id": "plan_05_fem_crank_nicolson",
+    "score": 100,
+    "rationale": "FEM with Crank-Nicolson is stable and accurate for viscous Burgers, and periodic BCs are well handled. Pre-execution evaluation found no issues."
+  },
+  {
+    "plan_id": "plan_06_fv_upwind_imex_euler",
+    "score": 100,
+    "rationale": "IMEX Euler is well-suited for convection-diffusion, balancing stability and efficiency. Upwind FV is robust for transport. Pre-execution evaluation found no issues."
+  },
+  {
+    "plan_id": "plan_07_fv_godunov_tvd_ssprk4",
+    "score": 83,
+    "rationale": "Godunov-TVD with SSPRK4 is accurate for transport, but explicit time stepping is stability-restrictive for viscous terms. Penalized for explicit diffusion. Pre-execution evaluation recommends implicit/semi-implicit time stepping."
+  },
+  {
+    "plan_id": "plan_08_fd_backward_euler",
+    "score": 100,
+    "rationale": "Backward Euler is unconditionally stable and robust for viscous Burgers, though only first-order accurate in time. Pre-execution evaluation found no issues."
+  },
+  {
+    "plan_id": "plan_09_spectral_fourier_imex_rk",
+    "score": 100,
+    "rationale": "Spectral Fourier with IMEX RK is highly accurate and stable for periodic, smooth Burgers, efficiently handling both convection and diffusion. Pre-execution evaluation found no issues."
+  },
+  {
+    "plan_id": "plan_10_fem_backward_euler",
+    "score": 100,
+    "rationale": "FEM with backward Euler is robust and stable for viscous Burgers, though only first-order in time. Pre-execution evaluation found no issues."
+  }
+]

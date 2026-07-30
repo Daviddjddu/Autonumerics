@@ -1,0 +1,6 @@
+plan_id,status,evaluator_verdict,evaluator_total_score,evaluator_stability_score,evaluator_geometry_score,evaluator_resolution_score,evaluator_cost_score,stability_score,stability_label,runtime_s,l2_error,residual_l2,relative_residual,num_attempts,restarts_used,error
+plan_fd_cn_128,success,accept,100.0,100,100,100,100,100.0,low_risk,50.33914804458618,0.019799354464630527,,,2,0,
+plan_spectral_fourier_256,success,accept,100.0,100,100,100,100,100.0,low_risk,79.29109978675842,9.999338620192282e-07,,,2,1,
+plan_fd_adi_128,success,accept,100.0,100,100,100,100,100.0,low_risk,73.94003391265869,0.01348131397037025,,,2,0,
+plan_fem_stabilized_128,success,accept,100.0,100,100,100,100,100.0,low_risk,120.00605916976929,2.965320865216887e-05,,,3,0,
+plan_fem_taylor_ho_64,success,accept,100.0,100,100,100,100,100.0,low_risk,38.00325393676758,0.00011649763766257925,,,2,0,

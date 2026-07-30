@@ -1,0 +1,52 @@
+[
+  {
+    "plan_id": "plan_01_fd_explicit_rk4",
+    "score": 85,
+    "rationale": "A robust, classical approach with high-order time integration and reasonable spatial resolution. Well-suited for smooth, linear, periodic problems like this. Computational cost is moderate and implementation is straightforward."
+  },
+  {
+    "plan_id": "plan_02_fd_implicit_crank_nicolson",
+    "score": 70,
+    "rationale": "Crank-Nicolson is stable and second-order accurate, but the lower spatial and temporal resolution (Nx=64, Nt=40) may limit accuracy for this smooth, oscillatory problem. Implementation is standard but less efficient than explicit for this linear, non-stiff case."
+  },
+  {
+    "plan_id": "plan_03_spectral_fourier_explicit_euler",
+    "score": 80,
+    "rationale": "Spectral Fourier is ideal for periodic, smooth solutions, but the explicit Euler time step is only first-order accurate and requires a small dt for stability. Still, this plan is accurate and efficient for demonstration, though not optimal for long time integration."
+  },
+  {
+    "plan_id": "plan_04_spectral_fourier_implicit_midpoint",
+    "score": 95,
+    "rationale": "This is nearly optimal: spectral accuracy in space for periodic, smooth data, and a symplectic, second-order implicit midpoint method preserves the energy structure of the linear system. High accuracy and stability with reasonable computational cost."
+  },
+  {
+    "plan_id": "plan_05_finite_volume_upwind_rk3",
+    "score": 65,
+    "rationale": "Upwind finite volume is robust for advection-dominated or discontinuous problems, but overkill for this smooth, linear case. First-order spatial accuracy limits solution quality, though the RK3 time integrator is good."
+  },
+  {
+    "plan_id": "plan_06_discontinuous_galerkin_p2_rk4",
+    "score": 88,
+    "rationale": "DG with polynomial degree 2 and RK4 is highly accurate and flexible, though more complex to implement. For this smooth, periodic problem, it's somewhat more than necessary but will yield excellent results."
+  },
+  {
+    "plan_id": "plan_07_pseudo_spectral_chebyshev_implicit_euler",
+    "score": 60,
+    "rationale": "Chebyshev methods are less natural for periodic domains than Fourier, and implicit Euler is only first-order accurate and dissipative. This plan is suboptimal for the given problem."
+  },
+  {
+    "plan_id": "plan_08_finite_difference_weno5_rk3",
+    "score": 75,
+    "rationale": "WENO5 is designed for problems with shocks or steep gradients, which are not present here. While high-order and accurate, it's unnecessarily complex and more computationally expensive than needed for this smooth, linear PDE."
+  },
+  {
+    "plan_id": "plan_09_finite_element_linear_crank_nicolson",
+    "score": 68,
+    "rationale": "Linear finite elements and Crank-Nicolson are stable and standard, but the low spatial order and moderate resolution limit accuracy for this oscillatory, periodic problem. Implementation is more involved than finite difference or spectral."
+  },
+  {
+    "plan_id": "plan_10_finite_volume_central_rk2",
+    "score": 72,
+    "rationale": "Central finite volume is simple and second-order accurate, but less efficient than spectral or high-order finite difference for smooth, periodic solutions. RK2 is adequate but not optimal for accuracy."
+  }
+]

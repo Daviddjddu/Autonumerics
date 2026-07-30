@@ -1,0 +1,26 @@
+{
+  "best_plan_id": "plan_06_fd_spectral_cn",
+  "reasoning": "All plans use appropriate implicit or semi-implicit time stepping for the stiff, fourth-order Cahn-Hilliard equation with periodic boundary conditions. Plan_06_fd_spectral_cn achieves the lowest residual_l2 (0.0701), which is orders of magnitude better than all other plans, indicating a much more accurate solution. Although its runtime (28.8s) is higher than some alternatives, the accuracy gain is substantial and justifies the extra computational cost. The spectral method is also well-suited for periodic domains and smooth solutions, further supporting its selection. No plan violates stability or boundary condition requirements.",
+  "ranking": [
+    {
+      "plan_id": "plan_06_fd_spectral_cn",
+      "rank": 1
+    },
+    {
+      "plan_id": "plan_01_fd_cn_implicit",
+      "rank": 2
+    },
+    {
+      "plan_id": "plan_03_fd_semi_implicit_rk",
+      "rank": 3
+    },
+    {
+      "plan_id": "plan_05_fd_spectral_spatial_imex",
+      "rank": 4
+    },
+    {
+      "plan_id": "plan_02_fd_backward_euler",
+      "rank": 5
+    }
+  ]
+}

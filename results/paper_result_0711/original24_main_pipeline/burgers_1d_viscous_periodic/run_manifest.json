@@ -1,0 +1,81 @@
+{
+  "problem_id": "burgers_1d_viscous_periodic",
+  "problem_catalog": "original24",
+  "seed": 1,
+  "model_config": {
+    "formulator": "gpt-4.1",
+    "planner": "gpt-4.1-mini",
+    "selector": "gpt-4.1",
+    "coder": "gpt-4.1",
+    "critic": "gpt-4.1",
+    "reasoner": "gpt-4.1"
+  },
+  "output_dir": "corrected_results/original24/batch_2026-07-08_22-19-34/run_burgers_1d_viscous_periodic_2026-07-08_22-19-34",
+  "family": "burgers",
+  "dimension": 1,
+  "time_dependent": true,
+  "method_candidates": [
+    "finite_volume_upwind",
+    "finite_volume_godunov_tvd",
+    "explicit_ssprk"
+  ],
+  "num_raw_plans": 10,
+  "num_deduped_plans": 10,
+  "num_dedup_dropped": 0,
+  "num_evaluator_accept": 6,
+  "num_evaluator_accept_with_modification": 4,
+  "num_evaluator_reject": 0,
+  "num_selected_plans": 5,
+  "best_plan_id": "plan_07_fd_implicit_euler_200",
+  "runnable_solver_scripts": [
+    {
+      "plan_id": "plan_01_fd_cn_100",
+      "pde_spec_path": "corrected_results/original24/batch_2026-07-08_22-19-34/run_burgers_1d_viscous_periodic_2026-07-08_22-19-34/code/plan_plan_01_fd_cn_100/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24/batch_2026-07-08_22-19-34/run_burgers_1d_viscous_periodic_2026-07-08_22-19-34/code/plan_plan_01_fd_cn_100/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24/batch_2026-07-08_22-19-34/run_burgers_1d_viscous_periodic_2026-07-08_22-19-34/code/plan_plan_01_fd_cn_100/saved_solver_Dense_R1_run.py"
+    },
+    {
+      "plan_id": "plan_03_fv_godunov_tvd_rk2_150",
+      "pde_spec_path": "corrected_results/original24/batch_2026-07-08_22-19-34/run_burgers_1d_viscous_periodic_2026-07-08_22-19-34/code/plan_plan_03_fv_godunov_tvd_rk2_150/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24/batch_2026-07-08_22-19-34/run_burgers_1d_viscous_periodic_2026-07-08_22-19-34/code/plan_plan_03_fv_godunov_tvd_rk2_150/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24/batch_2026-07-08_22-19-34/run_burgers_1d_viscous_periodic_2026-07-08_22-19-34/code/plan_plan_03_fv_godunov_tvd_rk2_150/saved_solver_Dense_R1_run.py"
+    },
+    {
+      "plan_id": "plan_05_fem_crank_nicolson_50",
+      "pde_spec_path": "corrected_results/original24/batch_2026-07-08_22-19-34/run_burgers_1d_viscous_periodic_2026-07-08_22-19-34/code/plan_plan_05_fem_crank_nicolson_50/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24/batch_2026-07-08_22-19-34/run_burgers_1d_viscous_periodic_2026-07-08_22-19-34/code/plan_plan_05_fem_crank_nicolson_50/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24/batch_2026-07-08_22-19-34/run_burgers_1d_viscous_periodic_2026-07-08_22-19-34/code/plan_plan_05_fem_crank_nicolson_50/saved_solver_Dense_R1_run.py"
+    },
+    {
+      "plan_id": "plan_07_fd_implicit_euler_200",
+      "pde_spec_path": "corrected_results/original24/batch_2026-07-08_22-19-34/run_burgers_1d_viscous_periodic_2026-07-08_22-19-34/code/plan_plan_07_fd_implicit_euler_200/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24/batch_2026-07-08_22-19-34/run_burgers_1d_viscous_periodic_2026-07-08_22-19-34/code/plan_plan_07_fd_implicit_euler_200/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24/batch_2026-07-08_22-19-34/run_burgers_1d_viscous_periodic_2026-07-08_22-19-34/code/plan_plan_07_fd_implicit_euler_200/saved_solver_Dense_R1_run.py"
+    },
+    {
+      "plan_id": "plan_09_fem_imex_rk2_80",
+      "pde_spec_path": "corrected_results/original24/batch_2026-07-08_22-19-34/run_burgers_1d_viscous_periodic_2026-07-08_22-19-34/code/plan_plan_09_fem_imex_rk2_80/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24/batch_2026-07-08_22-19-34/run_burgers_1d_viscous_periodic_2026-07-08_22-19-34/code/plan_plan_09_fem_imex_rk2_80/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24/batch_2026-07-08_22-19-34/run_burgers_1d_viscous_periodic_2026-07-08_22-19-34/code/plan_plan_09_fem_imex_rk2_80/saved_solver_Dense_R1_run.py"
+    }
+  ],
+  "stage_times_s": {
+    "formulator_s": 2.9455339908599854,
+    "planner_s": 62.7998321056366,
+    "selector_scoring_s": 8.194699048995972,
+    "codegen_execution_s": 89.3445897102356,
+    "final_selection_s": 3.0920138359069824,
+    "final_report_s": 5.703265905380249
+  },
+  "api_cost_totals": {
+    "requests": 10,
+    "input_tokens": 31601,
+    "cached_input_tokens": 11264,
+    "cache_write_tokens": 0,
+    "output_tokens": 12913,
+    "total_tokens": 44514,
+    "estimated_cost_usd": 0.13123880000000002,
+    "unestimated_requests": 0
+  },
+  "api_cost_report_path": "corrected_results/original24/batch_2026-07-08_22-19-34/run_burgers_1d_viscous_periodic_2026-07-08_22-19-34/api_cost_report.json"
+}

@@ -1,0 +1,47 @@
+[
+  {
+    "plan_id": "plan_1_fvm_godunov",
+    "score": 85,
+    "rationale": "Godunov's method with the exact Riemann solver is highly accurate for scalar conservation laws, especially with nonconvex fluxes. The method is robust and well-understood, but being first-order, it is more diffusive than higher-order schemes."
+  },
+  {
+    "plan_id": "plan_3_fvm_muscl_runge_kutta2",
+    "score": 88,
+    "rationale": "The MUSCL scheme with minmod limiter provides second-order accuracy and good shock capturing while controlling spurious oscillations. It balances accuracy, cost, and implementation clarity well for this problem."
+  },
+  {
+    "plan_id": "plan_4_fvm_weno5_runge_kutta3",
+    "score": 95,
+    "rationale": "WENO5 with third-order time stepping is highly accurate, especially for problems with sharp gradients and nonconvex fluxes. The increased resolution and high order make it very suitable, though at higher computational cost."
+  },
+  {
+    "plan_id": "plan_5_discontinuous_galerkin_p2_runge_kutta3",
+    "score": 90,
+    "rationale": "DG methods are highly accurate and flexible for conservation laws. Third-order accuracy with a reasonable number of elements offers a strong balance of accuracy and efficiency, though implementation is more complex."
+  },
+  {
+    "plan_id": "plan_6_discontinuous_galerkin_p3_runge_kutta4",
+    "score": 93,
+    "rationale": "Fourth-order DG with high-order time stepping is very accurate and efficient for smooth and discontinuous solutions. Slightly fewer elements may affect resolution of fine features, but overall this is an excellent, though more complex, choice."
+  },
+  {
+    "plan_id": "plan_7_finite_difference_upwind_first_order",
+    "score": 65,
+    "rationale": "First-order upwind finite difference is simple and robust but highly diffusive, especially for nonconvex fluxes and discontinuities. High grid resolution helps, but accuracy is limited."
+  },
+  {
+    "plan_id": "plan_8_finite_difference_weno5_runge_kutta3",
+    "score": 94,
+    "rationale": "Fifth-order WENO finite difference with third-order time stepping is highly accurate for nonconvex conservation laws, capturing shocks and rarefactions well. Computational cost is higher, but suitability is excellent."
+  },
+  {
+    "plan_id": "plan_9_fvm_hllc_flux_runge_kutta3",
+    "score": 80,
+    "rationale": "HLLC flux is robust and less diffusive than simpler solvers, but for nonconvex scalar fluxes, it may not be as accurate as exact Riemann or WENO-based approaches. Still, it is a solid and efficient choice."
+  },
+  {
+    "plan_id": "plan_10_fvm_kurg_petrov_galerkin",
+    "score": 83,
+    "rationale": "The Kurganov-Tadmor central scheme is non-oscillatory and second-order accurate, making it a good compromise between accuracy and simplicity. It is less accurate than WENO or DG but more accurate than first-order methods."
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "id": "euler_2d_double_mach_reflection",
+  "family": "euler",
+  "dimension": 2,
+  "order": 1,
+  "time_dependent": true,
+  "linear": false,
+  "stiff": false,
+  "description": "Solve the 2D compressible Euler equations in conservative form\nU_t + F(U)_x + G(U)_y = 0 on [0,4]x[0,1], t in [0,0.2].\nTake gamma = 1.4.\nA Mach 10 shock is initially located along the line x = 1/6 + y/sqrt(3).\nUse state ahead of the shock (rho,u,v,p) = (1.4, 0, 0, 1) and state behind\nthe shock (rho,u,v,p) = (8.0, 8.25*cos(pi/6), -8.25*sin(pi/6), 116.5).\nUse left inflow with post-shock state, right outflow, bottom reflective wall\nfor x > 1/6 with post-shock inflow for x <= 1/6, and top boundary given by\ntime-dependent continuation of the incident shock.\nReference solution: double Mach reflection benchmark."
+}

@@ -1,0 +1,26 @@
+{
+  "best_plan_id": "plan_fv_hllc_rk3",
+  "reasoning": "Among the evaluated plans, 'plan_fv_hllc_rk3' is the only one that completed successfully and achieved zero residual error (residual_l2 = 0.0, relative_residual = 0.0), indicating an accurate solution within the evaluation framework. Its runtime (0.18s) is also the fastest among the successful runs. 'plan_fd_weno3_rk3' and 'plan_fd_muscl_rk3' both completed, but their residual errors are orders of magnitude higher (3.05 and 17.29, respectively), and their runtimes are slower. 'plan_fd_weno5_rk4' and 'plan_fv_godunov_rk2' both failed due to implementation or stability errors and must be discarded. Therefore, 'plan_fv_hllc_rk3' is the clear best choice, balancing accuracy (zero residual) and efficiency (fastest runtime).",
+  "ranking": [
+    {
+      "plan_id": "plan_fv_hllc_rk3",
+      "rank": 1
+    },
+    {
+      "plan_id": "plan_fd_weno3_rk3",
+      "rank": 2
+    },
+    {
+      "plan_id": "plan_fd_muscl_rk3",
+      "rank": 3
+    },
+    {
+      "plan_id": "plan_fd_weno5_rk4",
+      "rank": 4
+    },
+    {
+      "plan_id": "plan_fv_godunov_rk2",
+      "rank": 5
+    }
+  ]
+}

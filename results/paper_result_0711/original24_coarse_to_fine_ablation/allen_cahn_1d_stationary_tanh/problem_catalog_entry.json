@@ -1,0 +1,33 @@
+{
+  "id": "allen_cahn_1d_stationary_tanh",
+  "family": "allen_cahn",
+  "dimension": 1,
+  "order": 2,
+  "time_dependent": true,
+  "linear": false,
+  "stiff": true,
+  "parameters": {
+    "eps": 0.05
+  },
+  "domain": {
+    "x": [
+      -1.0,
+      1.0
+    ]
+  },
+  "t_span": [
+    0.0,
+    0.5
+  ],
+  "boundary_conditions": {
+    "type": "dirichlet",
+    "value": "from_analytic_solution"
+  },
+  "analytic_solution": {
+    "expression": "tanh(x/(sqrt(2)*eps))",
+    "space_variables": [
+      "x"
+    ]
+  },
+  "description": "Solve the 1D Allen–Cahn equation\n    u_t = eps^2 u_xx + u − u^3 on x∈[-1,1], t∈[0,0.5], with Dirichlet BCs taken from the exact solution at x=±1.\n    Take eps=0.05 and the stationary exact solution u(x,t)=tanh(x/(sqrt(2) eps)) (time-independent),\n    so the initial condition is u(x,0)=tanh(x/(sqrt(2) eps))."
+}

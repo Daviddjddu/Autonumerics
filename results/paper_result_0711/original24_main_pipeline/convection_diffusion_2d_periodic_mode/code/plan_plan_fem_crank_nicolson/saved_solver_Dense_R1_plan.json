@@ -1,0 +1,44 @@
+{
+  "plan_id": "plan_fem_crank_nicolson",
+  "description": "Continuous Galerkin finite element method with Crank-Nicolson time stepping on uniform triangular mesh",
+  "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+  "spatial_discretization": {
+    "scheme": "fem",
+    "Nx": 32,
+    "Ny": 32,
+    "Nz": null,
+    "order": 1,
+    "extra_parameters": {
+      "element_type": "P1 linear triangles",
+      "mesh_type": "uniform structured",
+      "periodic_bc": true
+    }
+  },
+  "time_stepping": {
+    "method": "crank_nicolson",
+    "dt": 0.01,
+    "Nt": 50,
+    "t_final": 0.5,
+    "explicit_or_implicit": "implicit",
+    "order": 2,
+    "extra_parameters": {
+      "linear_solver": "iterative solver with preconditioning"
+    }
+  },
+  "_plan_evaluation": {
+    "plan_id": "plan_fem_crank_nicolson",
+    "verdict": "accept",
+    "total_score": 98.8,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 92,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "Grid is cheap but may be too coarse for multidimensional accuracy.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  "_llm_score": 98,
+  "_llm_score_rationale": "FEM with Crank-Nicolson is robust and accurate, but the mesh is somewhat coarse for 2D accuracy. Still a strong, stable choice."
+}

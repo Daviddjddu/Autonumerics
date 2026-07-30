@@ -1,0 +1,286 @@
+[
+  {
+    "plan_id": "plan_fd_rk4_medium",
+    "description": "Medium-resolution 4th-order finite difference spatial discretization with classical explicit RK4 time stepping for the KdV equation with periodic BCs.",
+    "literature_reference": "Strikwerda (2004), standard Runge-Kutta time integration for nonstiff semi-discrete systems.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 256,
+      "Ny": null,
+      "Nz": null,
+      "order": 4,
+      "extra_parameters": {
+        "derivative_approximations": "4th-order central differences for u_x and u_xxx",
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "RK4",
+      "dt": 0.001,
+      "Nt": 1000,
+      "t_final": 1.0,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {
+        "stability_note": "dt chosen to satisfy CFL condition for nonlinear advection and dispersive terms",
+        "output_dt": 0.001
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_rk3_high",
+    "description": "High-resolution 6th-order finite difference spatial discretization with 3rd-order strong stability preserving Runge-Kutta (SSP-RK3) explicit time stepping.",
+    "literature_reference": "Strikwerda (2004), SSP-RK methods for nonlinear PDEs.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 512,
+      "Ny": null,
+      "Nz": null,
+      "order": 6,
+      "extra_parameters": {
+        "derivative_approximations": "6th-order central differences for u_x and u_xxx",
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "SSP-RK3",
+      "dt": 0.0005,
+      "Nt": 2000,
+      "t_final": 1.0,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "stability_note": "Smaller dt for stability due to higher spatial resolution and nonlinear terms",
+        "output_dt": 0.0005
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_cn_implicit",
+    "description": "Medium-resolution 4th-order finite difference spatial discretization with implicit Crank-Nicolson time stepping to handle dispersive term implicitly for stability.",
+    "literature_reference": "Strikwerda (2004), Crank-Nicolson for parabolic and dispersive PDEs.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 256,
+      "Ny": null,
+      "Nz": null,
+      "order": 4,
+      "extra_parameters": {
+        "derivative_approximations": "4th-order central differences",
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "Crank-Nicolson",
+      "dt": 0.01,
+      "Nt": 100,
+      "t_final": 1.0,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "nonlinear_solver": "Newton iteration for nonlinear term",
+        "output_dt": 0.01
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_imex_rk_medium",
+    "description": "Medium-resolution 4th-order finite difference spatial discretization with IMEX RK scheme: implicit treatment of linear dispersive term u_xxx and explicit RK4 for nonlinear advection.",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 256,
+      "Ny": null,
+      "Nz": null,
+      "order": 4,
+      "extra_parameters": {
+        "derivative_approximations": "4th-order central differences",
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "IMEX RK4",
+      "dt": 0.005,
+      "Nt": 200,
+      "t_final": 1.0,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 4,
+      "extra_parameters": {
+        "implicit_part": "linear dispersive term u_xxx",
+        "explicit_part": "nonlinear advection 6*u*u_x",
+        "output_dt": 0.005
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_loworder_euler",
+    "description": "Low-resolution 2nd-order finite difference spatial discretization with explicit forward Euler time stepping as a baseline robust method.",
+    "literature_reference": "Strikwerda (2004), finite difference schemes on structured grids.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 128,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "derivative_approximations": "2nd-order central differences",
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "Forward Euler",
+      "dt": 0.0001,
+      "Nt": 10000,
+      "t_final": 1.0,
+      "explicit_or_implicit": "explicit",
+      "order": 1,
+      "extra_parameters": {
+        "stability_note": "Very small dt for stability due to explicit Euler and nonlinear dispersive terms",
+        "output_dt": 0.0001
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_spectral_pseudospectral_rk4",
+    "description": "High-resolution Fourier spectral spatial discretization with pseudospectral evaluation of nonlinear term and explicit RK4 time stepping.",
+    "literature_reference": "Not directly from retrieved_context; inspired by spectral methods for periodic smooth problems.",
+    "spatial_discretization": {
+      "scheme": "spectral",
+      "Nx": 512,
+      "Ny": null,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "basis": "Fourier",
+        "nonlinear_term_evaluation": "pseudospectral",
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "RK4",
+      "dt": 0.0005,
+      "Nt": 2000,
+      "t_final": 1.0,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {
+        "stability_note": "dt chosen for stability with spectral differentiation and nonlinear term",
+        "output_dt": 0.0005
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_spectral_imex",
+    "description": "Fourier spectral spatial discretization with IMEX time stepping: implicit linear dispersive term and explicit nonlinear term.",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "spectral",
+      "Nx": 256,
+      "Ny": null,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "basis": "Fourier",
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "IMEX RK3",
+      "dt": 0.005,
+      "Nt": 200,
+      "t_final": 1.0,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 3,
+      "extra_parameters": {
+        "implicit_part": "linear dispersive term",
+        "explicit_part": "nonlinear advection",
+        "output_dt": 0.005
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_finite_volume_rk3",
+    "description": "Medium-resolution finite volume spatial discretization with 3rd-order SSP Runge-Kutta explicit time stepping, conservative formulation for nonlinear term.",
+    "literature_reference": "Strikwerda (2004), finite difference and finite volume methods for nonlinear PDEs.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 256,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "flux_reconstruction": "2nd-order MUSCL",
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "SSP-RK3",
+      "dt": 0.001,
+      "Nt": 1000,
+      "t_final": 1.0,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "stability_note": "dt chosen for nonlinear stability with finite volume scheme",
+        "output_dt": 0.001
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_fem_crank_nicolson",
+    "description": "Medium-resolution finite element spatial discretization (continuous Galerkin, piecewise linear) with Crank-Nicolson implicit time stepping for stability and accuracy.",
+    "literature_reference": "Brenner & Scott (2008), FEM for dispersive PDEs.",
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 256,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "element_type": "continuous Galerkin, linear elements",
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "Crank-Nicolson",
+      "dt": 0.01,
+      "Nt": 100,
+      "t_final": 1.0,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "nonlinear_solver": "Newton iteration",
+        "output_dt": 0.01
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_fem_imex_rk",
+    "description": "Finite element spatial discretization with IMEX Runge-Kutta time stepping: implicit linear dispersive term and explicit nonlinear term for efficiency and stability.",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 128,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "element_type": "continuous Galerkin, quadratic elements",
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "IMEX RK4",
+      "dt": 0.005,
+      "Nt": 200,
+      "t_final": 1.0,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 4,
+      "extra_parameters": {
+        "implicit_part": "linear dispersive term",
+        "explicit_part": "nonlinear advection",
+        "output_dt": 0.005
+      }
+    }
+  }
+]

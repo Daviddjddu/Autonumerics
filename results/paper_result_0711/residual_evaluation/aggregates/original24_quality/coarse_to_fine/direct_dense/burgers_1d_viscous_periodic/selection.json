@@ -1,0 +1,69 @@
+{
+  "condition": "direct_dense",
+  "corrected_best_metric": 3.525993972948215e-10,
+  "corrected_best_plan_id": "plan_08_fd_backward_euler",
+  "corrected_quality_pass": true,
+  "frozen_candidate_file": "./results/paper_result_0711/original24_coarse_to_fine_ablation/burgers_1d_viscous_periodic/evaluated_plans_direct_dense.json",
+  "frozen_candidate_file_sha256": "3f6b2daca91f943e2d1b83160e730fdf45035382eee72cd68dc51c8e9bae19cd",
+  "frozen_decision_file": "./results/paper_result_0711/original24_coarse_to_fine_ablation/burgers_1d_viscous_periodic/final_decision_direct_dense.json",
+  "frozen_decision_file_sha256": "2ad2a3dafbd816012ee4e588d190b1f5c11b155cd05a4f7460386ac61be5f892",
+  "metric_name": "independent_term_balanced_relative_residual",
+  "normalization_epsilon": 1e-12,
+  "original_best_plan_id": "plan_09_spectral_fourier_imex_rk",
+  "problem_id": "burgers_1d_viscous_periodic",
+  "quality_threshold": 0.01,
+  "ranking": [
+    {
+      "old_solver_reported_relative_residual": 4.065387254977188,
+      "plan_id": "plan_08_fd_backward_euler",
+      "quality_pass_at_1e-2": true,
+      "rank": 1,
+      "runtime_s": 0.009070158004760742,
+      "source_code_path": "./results/paper_result_0711/original24_coarse_to_fine_ablation/burgers_1d_viscous_periodic/code/plan_plan_08_fd_backward_euler/direct_dense/code_direct_dense_R1_final.py",
+      "source_code_sha256": "ba4329bce21a1badac1a5ed1d382d9e6a12ecc78524b965c877110336fbb7564",
+      "term_balanced_relative_residual": 3.525993972948215e-10
+    },
+    {
+      "old_solver_reported_relative_residual": 1.9792862984456594,
+      "plan_id": "plan_01_fd_crank_nicolson",
+      "quality_pass_at_1e-2": true,
+      "rank": 2,
+      "runtime_s": 0.1366899013519287,
+      "source_code_path": "./results/paper_result_0711/original24_coarse_to_fine_ablation/burgers_1d_viscous_periodic/code/plan_plan_01_fd_crank_nicolson/direct_dense/code_direct_dense_R1_final.py",
+      "source_code_sha256": "ea3092d67015b909842676877bf9d833ae3af265ea985a97493ef5308f5f2bb9",
+      "term_balanced_relative_residual": 0.0012119762000935177
+    },
+    {
+      "old_solver_reported_relative_residual": 2.0044330083790007,
+      "plan_id": "plan_05_fem_crank_nicolson",
+      "quality_pass_at_1e-2": true,
+      "rank": 3,
+      "runtime_s": 0.04236888885498047,
+      "source_code_path": "./results/paper_result_0711/original24_coarse_to_fine_ablation/burgers_1d_viscous_periodic/code/plan_plan_05_fem_crank_nicolson/direct_dense/code_direct_dense_R1_final.py",
+      "source_code_sha256": "9ca20b28c9020ae4b6f2391d4e62df660508631a6d9e2951dffd0a97af7e94aa",
+      "term_balanced_relative_residual": 0.002415163362042898
+    },
+    {
+      "old_solver_reported_relative_residual": 0.007436470802838185,
+      "plan_id": "plan_09_spectral_fourier_imex_rk",
+      "quality_pass_at_1e-2": true,
+      "rank": 4,
+      "runtime_s": 0.022088050842285156,
+      "source_code_path": "./results/paper_result_0711/original24_coarse_to_fine_ablation/burgers_1d_viscous_periodic/code/plan_plan_09_spectral_fourier_imex_rk/direct_dense/code_direct_dense_R1_final.py",
+      "source_code_sha256": "63a1947320c97a2d9ff7e5ae70b5c24ce3c9596ed7e7ffef230a9a753396708f",
+      "term_balanced_relative_residual": 0.0037160438540715796
+    },
+    {
+      "old_solver_reported_relative_residual": 7.04404492556425,
+      "plan_id": "plan_06_fv_upwind_imex_euler",
+      "quality_pass_at_1e-2": false,
+      "rank": 5,
+      "runtime_s": 0.03408694267272949,
+      "source_code_path": "./results/paper_result_0711/original24_coarse_to_fine_ablation/burgers_1d_viscous_periodic/code/plan_plan_06_fv_upwind_imex_euler/direct_dense/code_direct_dense_R1_final.py",
+      "source_code_sha256": "52a0ccb77391a8dc2203d1fe82c4a4d4809cf2f7716801dae8dbf7487140191f",
+      "term_balanced_relative_residual": 0.05470101556140144
+    }
+  ],
+  "selection_changed": true,
+  "selection_rule": "minimum evaluator-owned term-balanced relative residual; frozen runtime then plan_id break exact ties"
+}

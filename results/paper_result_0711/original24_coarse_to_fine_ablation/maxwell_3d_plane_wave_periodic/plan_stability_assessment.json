@@ -1,0 +1,74 @@
+[
+  {
+    "plan_id": "plan_fd_3d_rk4_medium",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "Time-history storage may be expensive; consider saving only diagnostics/final state."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "plan_fd_3d_rk3_low",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "No major structural incompatibility was detected by the pre-execution evaluator."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "plan_fd_3d_crank_nicolson_high",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "Very large spatial grid may create substantial memory/runtime burden. Storing all time snapshots may be memory-heavy; prefer sparse snapshot storage. Large multidimensional implicit solve may require sparse/iterative linear algebra."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "plan_fd_3d_rk4_high",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "Very large spatial grid may create substantial memory/runtime burden. Storing all time snapshots may be memory-heavy; prefer sparse snapshot storage."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "plan_fd_3d_rk2_medium",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "Time-history storage may be expensive; consider saving only diagnostics/final state."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "plan_fd_3d_imex_rk_medium",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "No major structural incompatibility was detected by the pre-execution evaluator."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "plan_fd_3d_backward_euler_low",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "No major structural incompatibility was detected by the pre-execution evaluator."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "plan_fd_3d_rk3_high",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "Very large spatial grid may create substantial memory/runtime burden. Storing all time snapshots may be memory-heavy; prefer sparse snapshot storage."
+    ],
+    "issues": []
+  }
+]

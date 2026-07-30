@@ -1,0 +1,276 @@
+[
+  {
+    "plan_id": "plan_fd_2ndorder_leapfrog",
+    "description": "Second-order finite difference in space with leapfrog explicit time stepping for the 1D wave equation with Dirichlet BCs.",
+    "literature_reference": "Strikwerda (2004), centered second-order wave time discretizations.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 100,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_conditions": "homogeneous Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": "leapfrog",
+      "dt": 0.0045,
+      "Nt": 1111,
+      "t_final": 5.0,
+      "explicit_or_implicit": "explicit",
+      "order": 2,
+      "extra_parameters": {
+        "cfl": 0.9,
+        "output_dt": 0.01
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_4thorder_runge_kutta",
+    "description": "Fourth-order finite difference spatial discretization with classical explicit RK4 time stepping for improved accuracy.",
+    "literature_reference": "Strikwerda (2004), standard Runge-Kutta time integration for nonstiff semi-discrete systems.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 200,
+      "Ny": null,
+      "Nz": null,
+      "order": 4,
+      "extra_parameters": {
+        "boundary_conditions": "homogeneous Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": "RK4",
+      "dt": 0.0025,
+      "Nt": 2000,
+      "t_final": 5.0,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {
+        "cfl": 0.8,
+        "output_dt": 0.01
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fem_linear_crank_nicolson",
+    "description": "Linear finite element spatial discretization with Crank-Nicolson implicit time stepping for unconditional stability and moderate accuracy.",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 50,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "boundary_conditions": "homogeneous Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": "Crank-Nicolson",
+      "dt": 0.05,
+      "Nt": 100,
+      "t_final": 5.0,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "output_dt": 0.05
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fem_quadratic_implicit_midpoint",
+    "description": "Quadratic finite element spatial discretization combined with implicit midpoint time stepping for symplectic energy preservation.",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 80,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_conditions": "homogeneous Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": "implicit midpoint",
+      "dt": 0.025,
+      "Nt": 200,
+      "t_final": 5.0,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "symplectic": true,
+        "output_dt": 0.025
+      }
+    }
+  },
+  {
+    "plan_id": "plan_spectral_chebyshev_runge_kutta",
+    "description": "Chebyshev spectral spatial discretization with classical RK4 explicit time stepping for high accuracy on smooth solution.",
+    "literature_reference": "Trefethen (2000) spectral methods principles referenced implicitly.",
+    "spatial_discretization": {
+      "scheme": "spectral",
+      "Nx": 64,
+      "Ny": null,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "basis": "Chebyshev",
+        "boundary_conditions": "homogeneous Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": "RK4",
+      "dt": 0.001,
+      "Nt": 5000,
+      "t_final": 5.0,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {
+        "cfl": 0.5,
+        "output_dt": 0.01
+      }
+    }
+  },
+  {
+    "plan_id": "plan_finite_volume_upwind_lax_wendroff",
+    "description": "Finite volume discretization with Lax-Wendroff explicit time stepping adapted for wave equation via first-order system formulation.",
+    "literature_reference": "LeVeque (2002) finite volume methods for hyperbolic problems.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 100,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_conditions": "homogeneous Dirichlet",
+        "reconstruction": "piecewise linear"
+      }
+    },
+    "time_stepping": {
+      "method": "Lax-Wendroff",
+      "dt": 0.0045,
+      "Nt": 1111,
+      "t_final": 5.0,
+      "explicit_or_implicit": "explicit",
+      "order": 2,
+      "extra_parameters": {
+        "cfl": 0.9,
+        "output_dt": 0.01
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_2ndorder_implicit_newmark_beta",
+    "description": "Second-order finite difference spatial discretization with implicit Newmark-beta time stepping for unconditional stability and second-order accuracy.",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 100,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_conditions": "homogeneous Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": "Newmark-beta",
+      "dt": 0.02,
+      "Nt": 250,
+      "t_final": 5.0,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "beta": 0.25,
+        "gamma": 0.5,
+        "output_dt": 0.02
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fem_linear_explicit_runge_kutta",
+    "description": "Linear finite element spatial discretization with explicit RK4 time stepping for moderate accuracy and simplicity.",
+    "literature_reference": "Strikwerda (2004), standard Runge-Kutta time integration for nonstiff semi-discrete systems.",
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 100,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "boundary_conditions": "homogeneous Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": "RK4",
+      "dt": 0.005,
+      "Nt": 1000,
+      "t_final": 5.0,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {
+        "cfl": 0.8,
+        "output_dt": 0.01
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_2ndorder_staggered_leapfrog",
+    "description": "Second-order finite difference staggered grid spatial discretization with leapfrog time stepping for improved wave propagation accuracy.",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 100,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_type": "staggered",
+        "boundary_conditions": "homogeneous Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": "leapfrog",
+      "dt": 0.0045,
+      "Nt": 1111,
+      "t_final": 5.0,
+      "explicit_or_implicit": "explicit",
+      "order": 2,
+      "extra_parameters": {
+        "cfl": 0.9,
+        "output_dt": 0.01
+      }
+    }
+  },
+  {
+    "plan_id": "plan_spectral_legendre_implicit_midpoint",
+    "description": "Legendre spectral spatial discretization with implicit midpoint time stepping for symplectic integration and high accuracy.",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "spectral",
+      "Nx": 48,
+      "Ny": null,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "basis": "Legendre",
+        "boundary_conditions": "homogeneous Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": "implicit midpoint",
+      "dt": 0.01,
+      "Nt": 500,
+      "t_final": 5.0,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "symplectic": true,
+        "output_dt": 0.01
+      }
+    }
+  }
+]

@@ -1,0 +1,43 @@
+{
+  "plan_id": "plan_fd_crank_nicolson_64",
+  "description": "Second-order finite difference spatial discretization with implicit Crank-Nicolson time stepping on coarse grid",
+  "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+  "spatial_discretization": {
+    "scheme": "finite_difference",
+    "Nx": 64,
+    "Ny": null,
+    "Nz": null,
+    "order": 2,
+    "extra_parameters": {
+      "boundary_condition": "periodic",
+      "derivative_approximation": "central_difference"
+    }
+  },
+  "time_stepping": {
+    "method": "Crank-Nicolson",
+    "dt": 0.02,
+    "Nt": 100,
+    "t_final": 2.0,
+    "explicit_or_implicit": "implicit",
+    "order": 2,
+    "extra_parameters": {
+      "output_dt": 0.02
+    }
+  },
+  "_plan_evaluation": {
+    "plan_id": "plan_fd_crank_nicolson_64",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  "_llm_score": 88,
+  "_llm_score_rationale": "Crank-Nicolson is unconditionally stable and second-order accurate, but the coarse grid (Nx=64) limits spatial resolution for wave propagation. Suitable for stability, but accuracy is less than higher-resolution explicit schemes."
+}

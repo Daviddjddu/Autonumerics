@@ -1,0 +1,212 @@
+[
+  {
+    "problem_id": "poisson_2d_unit_disk_smooth_manufactured",
+    "plan_id": "plan_01_fem_linear_p2",
+    "coarse_success": false,
+    "direct_success": true,
+    "coarse_rejected_before_dense": false,
+    "coarse_execution_stage_runtime_s": 96.0,
+    "direct_execution_stage_runtime_s": 29.75172209739685,
+    "runtime_delta_s_direct_minus_coarse": -66.24827790260315,
+    "runtime_reduction_percent_vs_direct": -222.67039765203907,
+    "coarse_dense_attempted": null,
+    "direct_dense_attempted": true,
+    "coarse_total_coarse_attempts": 0,
+    "coarse_total_dense_attempts": 0,
+    "direct_total_dense_attempts": 2,
+    "coarse_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": null,
+      "analytic_skipped": null,
+      "residual_note": null
+    },
+    "direct_metrics": {
+      "l2_error": 0.08759391010889304,
+      "max_error": 0.036848627200000074,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 29.75172209739685,
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "coarse_primary_quality": {
+      "metric_name": null,
+      "metric_value": null
+    },
+    "direct_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 0.08759391010889304
+    }
+  },
+  {
+    "problem_id": "poisson_2d_unit_disk_smooth_manufactured",
+    "plan_id": "plan_02_fem_linear_p1",
+    "coarse_success": false,
+    "direct_success": true,
+    "coarse_rejected_before_dense": false,
+    "coarse_execution_stage_runtime_s": 96.0,
+    "direct_execution_stage_runtime_s": 0.27660703659057617,
+    "runtime_delta_s_direct_minus_coarse": -95.72339296340942,
+    "runtime_reduction_percent_vs_direct": -34606.27543799465,
+    "coarse_dense_attempted": null,
+    "direct_dense_attempted": true,
+    "coarse_total_coarse_attempts": 0,
+    "coarse_total_dense_attempts": 0,
+    "direct_total_dense_attempts": 1,
+    "coarse_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": null,
+      "analytic_skipped": null,
+      "residual_note": null
+    },
+    "direct_metrics": {
+      "l2_error": 1.898956734979061,
+      "max_error": 0.35697096527922856,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 0.27660703659057617,
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "coarse_primary_quality": {
+      "metric_name": null,
+      "metric_value": null
+    },
+    "direct_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 1.898956734979061
+    }
+  },
+  {
+    "problem_id": "poisson_2d_unit_disk_smooth_manufactured",
+    "plan_id": "plan_05_fem_higher_order_p3",
+    "coarse_success": false,
+    "direct_success": true,
+    "coarse_rejected_before_dense": false,
+    "coarse_execution_stage_runtime_s": 96.0,
+    "direct_execution_stage_runtime_s": 0.3412637710571289,
+    "runtime_delta_s_direct_minus_coarse": -95.65873622894287,
+    "runtime_reduction_percent_vs_direct": -28030.73292328157,
+    "coarse_dense_attempted": null,
+    "direct_dense_attempted": true,
+    "coarse_total_coarse_attempts": 0,
+    "coarse_total_dense_attempts": 0,
+    "direct_total_dense_attempts": 1,
+    "coarse_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": null,
+      "analytic_skipped": null,
+      "residual_note": null
+    },
+    "direct_metrics": {
+      "l2_error": 0.08845351780919951,
+      "max_error": 0.03053208527379845,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 0.3412637710571289,
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "coarse_primary_quality": {
+      "metric_name": null,
+      "metric_value": null
+    },
+    "direct_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 0.08845351780919951
+    }
+  },
+  {
+    "problem_id": "poisson_2d_unit_disk_smooth_manufactured",
+    "plan_id": "plan_09_fd_finite_volume_cartesian",
+    "coarse_success": false,
+    "direct_success": true,
+    "coarse_rejected_before_dense": false,
+    "coarse_execution_stage_runtime_s": 96.0,
+    "direct_execution_stage_runtime_s": 6.048979043960571,
+    "runtime_delta_s_direct_minus_coarse": -89.95102095603943,
+    "runtime_reduction_percent_vs_direct": -1487.0446781568608,
+    "coarse_dense_attempted": null,
+    "direct_dense_attempted": true,
+    "coarse_total_coarse_attempts": 0,
+    "coarse_total_dense_attempts": 0,
+    "direct_total_dense_attempts": 1,
+    "coarse_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": null,
+      "analytic_skipped": null,
+      "residual_note": null
+    },
+    "direct_metrics": {
+      "l2_error": 0.08913350014032638,
+      "max_error": 0.037271203200000075,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 6.048979043960571,
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "coarse_primary_quality": {
+      "metric_name": null,
+      "metric_value": null
+    },
+    "direct_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 0.08913350014032638
+    }
+  },
+  {
+    "problem_id": "poisson_2d_unit_disk_smooth_manufactured",
+    "plan_id": "plan_10_fem_spectral_element_p4",
+    "coarse_success": false,
+    "direct_success": true,
+    "coarse_rejected_before_dense": false,
+    "coarse_execution_stage_runtime_s": 96.0,
+    "direct_execution_stage_runtime_s": 6.047846078872681,
+    "runtime_delta_s_direct_minus_coarse": -89.95215392112732,
+    "runtime_reduction_percent_vs_direct": -1487.341985031048,
+    "coarse_dense_attempted": null,
+    "direct_dense_attempted": true,
+    "coarse_total_coarse_attempts": 0,
+    "coarse_total_dense_attempts": 0,
+    "direct_total_dense_attempts": 1,
+    "coarse_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": null,
+      "analytic_skipped": null,
+      "residual_note": null
+    },
+    "direct_metrics": {
+      "l2_error": 0.04589618732162773,
+      "max_error": 0.020078642909474243,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 6.047846078872681,
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "coarse_primary_quality": {
+      "metric_name": null,
+      "metric_value": null
+    },
+    "direct_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 0.04589618732162773
+    }
+  }
+]

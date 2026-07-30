@@ -1,0 +1,74 @@
+{
+  "problem_id": "heat_1d_neumann_cosine",
+  "problem_catalog": "original24",
+  "seed": 1,
+  "model_config": {
+    "formulator": "gpt-4.1",
+    "planner": "gpt-4.1-mini",
+    "selector": "gpt-4.1",
+    "coder": "gpt-4.1",
+    "critic": "gpt-4.1",
+    "reasoner": "gpt-4.1"
+  },
+  "output_dir": "corrected_results/original24/batch_2026-07-08_21-30-33/run_heat_1d_neumann_cosine_2026-07-08_21-45-17",
+  "family": "heat",
+  "dimension": 1,
+  "time_dependent": true,
+  "method_candidates": [
+    "finite_difference_implicit",
+    "crank_nicolson"
+  ],
+  "num_raw_plans": 10,
+  "num_deduped_plans": 10,
+  "num_dedup_dropped": 0,
+  "num_evaluator_accept": 9,
+  "num_evaluator_accept_with_modification": 1,
+  "num_evaluator_reject": 0,
+  "num_selected_plans": 5,
+  "best_plan_id": "plan_fem_quadratic_highres",
+  "runnable_solver_scripts": [
+    {
+      "plan_id": "plan_fem_quadratic_highres",
+      "pde_spec_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_heat_1d_neumann_cosine_2026-07-08_21-45-17/code/plan_plan_fem_quadratic_highres/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_heat_1d_neumann_cosine_2026-07-08_21-45-17/code/plan_plan_fem_quadratic_highres/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_heat_1d_neumann_cosine_2026-07-08_21-45-17/code/plan_plan_fem_quadratic_highres/saved_solver_Dense_R1_run.py"
+    },
+    {
+      "plan_id": "plan_fd_crank_nicolson_mediumres",
+      "pde_spec_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_heat_1d_neumann_cosine_2026-07-08_21-45-17/code/plan_plan_fd_crank_nicolson_mediumres/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_heat_1d_neumann_cosine_2026-07-08_21-45-17/code/plan_plan_fd_crank_nicolson_mediumres/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_heat_1d_neumann_cosine_2026-07-08_21-45-17/code/plan_plan_fd_crank_nicolson_mediumres/saved_solver_Dense_R1_run.py"
+    },
+    {
+      "plan_id": "plan_spectral_chebyshev_mediumres",
+      "pde_spec_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_heat_1d_neumann_cosine_2026-07-08_21-45-17/code/plan_plan_spectral_chebyshev_mediumres/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_heat_1d_neumann_cosine_2026-07-08_21-45-17/code/plan_plan_spectral_chebyshev_mediumres/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_heat_1d_neumann_cosine_2026-07-08_21-45-17/code/plan_plan_spectral_chebyshev_mediumres/saved_solver_Dense_R1_run.py"
+    },
+    {
+      "plan_id": "plan_imex_spectral_mediumres",
+      "pde_spec_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_heat_1d_neumann_cosine_2026-07-08_21-45-17/code/plan_plan_imex_spectral_mediumres/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_heat_1d_neumann_cosine_2026-07-08_21-45-17/code/plan_plan_imex_spectral_mediumres/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_heat_1d_neumann_cosine_2026-07-08_21-45-17/code/plan_plan_imex_spectral_mediumres/saved_solver_Dense_R1_run.py"
+    }
+  ],
+  "stage_times_s": {
+    "formulator_s": 2.1936349868774414,
+    "planner_s": 28.40478014945984,
+    "selector_scoring_s": 6.649320840835571,
+    "codegen_execution_s": 166.86226296424866,
+    "final_selection_s": 3.0141241550445557,
+    "final_report_s": 6.3489179611206055
+  },
+  "api_cost_totals": {
+    "requests": 15,
+    "input_tokens": 45016,
+    "cached_input_tokens": 16256,
+    "cache_write_tokens": 0,
+    "output_tokens": 20235,
+    "total_tokens": 65251,
+    "estimated_cost_usd": 0.2118496,
+    "unestimated_requests": 0
+  },
+  "api_cost_report_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_heat_1d_neumann_cosine_2026-07-08_21-45-17/api_cost_report.json"
+}

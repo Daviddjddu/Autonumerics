@@ -1,0 +1,291 @@
+[
+  {
+    "plan_id": "plan_fd_cn_100",
+    "description": "Finite difference spatial discretization with 2nd order central differences and Crank-Nicolson implicit time stepping for stability and moderate accuracy",
+    "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 100,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_spacing": 0.02,
+        "boundary_condition_type": "Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": "Crank-Nicolson",
+      "dt": 0.001,
+      "Nt": 500,
+      "t_final": 0.5,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "solver": "linear system solver (e.g. Thomas algorithm for tridiagonal)",
+        "stability_notes": "Unconditionally stable for diffusion term; nonlinear reaction treated implicitly or semi-implicitly"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_be_200",
+    "description": "Finite difference with finer grid (200 points) and backward Euler implicit time stepping for robust stability on stiff nonlinear reaction-diffusion",
+    "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 200,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_spacing": 0.01,
+        "boundary_condition_type": "Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": "Backward Euler",
+      "dt": 0.005,
+      "Nt": 100,
+      "t_final": 0.5,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {
+        "nonlinear_solver": "Newton-Raphson for nonlinear system",
+        "stability_notes": "Unconditionally stable; suitable for stiff reaction terms"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_rk4_100",
+    "description": "Finite difference spatial discretization with 2nd order central differences and explicit classical 4th order Runge-Kutta time stepping with small dt for stability",
+    "literature_reference": "Strikwerda (2004), standard Runge-Kutta time integration for nonstiff semi-discrete systems.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 100,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_spacing": 0.02,
+        "boundary_condition_type": "Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": "Runge-Kutta 4",
+      "dt": 0.0001,
+      "Nt": 5000,
+      "t_final": 0.5,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {
+        "stability_notes": "Small dt required due to explicit treatment of diffusion and nonlinear reaction"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_rk3_150",
+    "description": "Finite difference with 150 grid points and explicit 3rd order strong stability preserving Runge-Kutta (SSP-RK3) time stepping for better stability in nonlinear reaction-diffusion",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 150,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_spacing": 0.013333333333333334,
+        "boundary_condition_type": "Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": "SSP Runge-Kutta 3",
+      "dt": 5e-05,
+      "Nt": 10000,
+      "t_final": 0.5,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "stability_notes": "SSP property helps maintain stability for nonlinear terms; small dt needed"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_imex_100",
+    "description": "Finite difference with 100 points and IMEX (implicit-explicit) time stepping: implicit for diffusion, explicit for nonlinear reaction",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 100,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_spacing": 0.02,
+        "boundary_condition_type": "Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": "IMEX RK (e.g. ARS(2,2,2))",
+      "dt": 0.001,
+      "Nt": 500,
+      "t_final": 0.5,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 2,
+      "extra_parameters": {
+        "implicit_part": "diffusion term",
+        "explicit_part": "nonlinear reaction",
+        "stability_notes": "Allows larger dt than fully explicit; avoids nonlinear implicit solves"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fem_cn_50",
+    "description": "Finite element method with linear elements and Crank-Nicolson time stepping for moderate resolution and implicit stability",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 50,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "element_type": "linear Lagrange",
+        "boundary_condition_type": "Dirichlet",
+        "mesh_type": "uniform 1D mesh"
+      }
+    },
+    "time_stepping": {
+      "method": "Crank-Nicolson",
+      "dt": 0.002,
+      "Nt": 250,
+      "t_final": 0.5,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "nonlinear_solver": "Newton iteration",
+        "stability_notes": "Implicit scheme stable for stiff reaction-diffusion"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fem_be_100",
+    "description": "Finite element method with quadratic elements and backward Euler time stepping for higher spatial accuracy and robust implicit stability",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 100,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "element_type": "quadratic Lagrange",
+        "boundary_condition_type": "Dirichlet",
+        "mesh_type": "uniform 1D mesh"
+      }
+    },
+    "time_stepping": {
+      "method": "Backward Euler",
+      "dt": 0.005,
+      "Nt": 100,
+      "t_final": 0.5,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {
+        "nonlinear_solver": "Newton iteration",
+        "stability_notes": "Robust for stiff nonlinearities"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_spectral_rk4_64",
+    "description": "Fourier spectral spatial discretization with 64 modes and explicit RK4 time stepping for smooth solution and periodic extension approximation",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "spectral",
+      "Nx": 64,
+      "Ny": null,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "basis": "Fourier",
+        "boundary_condition_type": "Dirichlet approximated by smooth extension",
+        "domain": [
+          -1.0,
+          1.0
+        ]
+      }
+    },
+    "time_stepping": {
+      "method": "Runge-Kutta 4",
+      "dt": 0.0001,
+      "Nt": 5000,
+      "t_final": 0.5,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {
+        "stability_notes": "Small dt due to explicit treatment of diffusion and nonlinear reaction"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_spectral_imex_64",
+    "description": "Fourier spectral spatial discretization with 64 modes and IMEX time stepping: implicit for diffusion, explicit for nonlinear reaction",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "spectral",
+      "Nx": 64,
+      "Ny": null,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "basis": "Fourier",
+        "boundary_condition_type": "Dirichlet approximated by smooth extension",
+        "domain": [
+          -1.0,
+          1.0
+        ]
+      }
+    },
+    "time_stepping": {
+      "method": "IMEX RK (e.g. ARS(2,2,2))",
+      "dt": 0.001,
+      "Nt": 500,
+      "t_final": 0.5,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 2,
+      "extra_parameters": {
+        "implicit_part": "diffusion",
+        "explicit_part": "nonlinear reaction",
+        "stability_notes": "Allows larger dt than fully explicit"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fvm_be_100",
+    "description": "Finite volume method with 100 cells and backward Euler implicit time stepping for conservative discretization and robust stability",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 100,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "reconstruction": "piecewise constant",
+        "boundary_condition_type": "Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": "Backward Euler",
+      "dt": 0.005,
+      "Nt": 100,
+      "t_final": 0.5,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {
+        "nonlinear_solver": "Newton iteration",
+        "stability_notes": "Unconditionally stable implicit scheme"
+      }
+    }
+  }
+]

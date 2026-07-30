@@ -1,0 +1,56 @@
+{
+  "problem_id": "codepde_darcy_2d_dirichlet_zero_rhs1_batch_coeff",
+  "problem_catalog": "data_derived_5",
+  "seed": 1,
+  "model_config": {
+    "formulator": "gpt-4.1",
+    "planner": "gpt-4.1-mini",
+    "selector": "gpt-4.1",
+    "coder": "gpt-4.1",
+    "critic": "gpt-4.1",
+    "reasoner": "gpt-4.1"
+  },
+  "output_dir": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_darcy_2d_dirichlet_zero_rhs1_batch_coeff_2026-07-11_01-21-54",
+  "family": "darcy",
+  "dimension": 2,
+  "time_dependent": false,
+  "method_candidates": [
+    "finite_element_galerkin",
+    "finite_difference_poisson"
+  ],
+  "num_raw_plans": 10,
+  "num_deduped_plans": 7,
+  "num_dedup_dropped": 3,
+  "num_evaluator_accept": 7,
+  "num_evaluator_accept_with_modification": 0,
+  "num_evaluator_reject": 0,
+  "num_selected_plans": 5,
+  "best_plan_id": "plan_fd_cell_centered_fvm_80x80",
+  "runnable_solver_scripts": [
+    {
+      "plan_id": "plan_fd_cell_centered_fvm_80x80",
+      "pde_spec_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_darcy_2d_dirichlet_zero_rhs1_batch_coeff_2026-07-11_01-21-54/code/plan_plan_fd_cell_centered_fvm_80x80/saved_solver_Dense_R2_pde_spec.json",
+      "plan_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_darcy_2d_dirichlet_zero_rhs1_batch_coeff_2026-07-11_01-21-54/code/plan_plan_fd_cell_centered_fvm_80x80/saved_solver_Dense_R2_plan.json",
+      "solver_script_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_darcy_2d_dirichlet_zero_rhs1_batch_coeff_2026-07-11_01-21-54/code/plan_plan_fd_cell_centered_fvm_80x80/saved_solver_Dense_R2_run.py"
+    }
+  ],
+  "stage_times_s": {
+    "formulator_s": 3.2659430503845215,
+    "planner_s": 18.941461086273193,
+    "selector_scoring_s": 6.956423044204712,
+    "codegen_execution_s": 919.3675708770752,
+    "final_selection_s": 2.846562147140503,
+    "final_report_s": 4.710541009902954
+  },
+  "api_cost_totals": {
+    "requests": 51,
+    "input_tokens": 211755,
+    "cached_input_tokens": 72064,
+    "cache_write_tokens": 0,
+    "output_tokens": 101161,
+    "total_tokens": 312916,
+    "estimated_cost_usd": 1.1051804,
+    "unestimated_requests": 0
+  },
+  "api_cost_report_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_darcy_2d_dirichlet_zero_rhs1_batch_coeff_2026-07-11_01-21-54/api_cost_report.json"
+}

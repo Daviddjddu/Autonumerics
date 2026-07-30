@@ -1,0 +1,6 @@
+{
+  "problem_id": "shallow_water_1d_linearized",
+  "status": "failed",
+  "error": "ufunc 'subtract' did not contain a loop with signature matching types (dtype('<U3'), dtype('<U3')) -> None",
+  "traceback": "Traceback (most recent call last):\n  File \"./direct_gpt_5.5_rep3_2026-07-11/direct_gpt55_batch.py\", line 337, in _evaluate_one\n    dv = _infer_cell_volume({k: v for k, v in coords.items() if k != \"t\"})\n  File \"./paper_basis_0710/scripts/runner_single_prob.py\", line 753, in _infer_cell_volume\n    h = float(np.mean(np.diff(a)))\n                      ~~~~~~~^^^\n  File \"/opt/miniconda3/lib/python3.13/site-packages/numpy/lib/_function_base_impl.py\", line 1529, in diff\n    a = op(a[slice1], a[slice2])\nnumpy._core._exceptions._UFuncNoLoopError: ufunc 'subtract' did not contain a loop with signature matching types (dtype('<U3'), dtype('<U3')) -> None\n"
+}

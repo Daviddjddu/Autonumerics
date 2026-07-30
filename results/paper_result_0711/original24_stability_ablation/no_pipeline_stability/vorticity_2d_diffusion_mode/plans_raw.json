@@ -1,0 +1,242 @@
+[
+  {
+    "plan_id": "plan_01_fd_explicit",
+    "description": "Use a second-order central finite difference scheme in space with 64x64 grid points and explicit forward Euler time stepping with stability-limited time step for the 2D vorticity diffusion equation with periodic boundary conditions.",
+    "literature_reference": "Strikwerda, J. C. (2004). Finite Difference Schemes and Partial Differential Equations. SIAM.",
+    "spatial_discretization": {
+      "scheme": "finite difference - central difference",
+      "Nx": 64,
+      "Ny": 64,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "forward Euler",
+      "dt": 0.0001,
+      "Nt": null,
+      "t_final": 0.5,
+      "explicit_or_implicit": "explicit",
+      "order": 1,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_02_fd_implicit_crank_nicolson",
+    "description": "Apply second-order central finite difference in space with 64x64 grid and Crank-Nicolson implicit time stepping for stability and second-order accuracy in time for the 2D vorticity diffusion problem with periodic BCs.",
+    "literature_reference": "Crank, J., & Nicolson, P. (1996). A practical method for numerical evaluation of solutions of partial differential equations of the heat-conduction type. Advances in Computational Mathematics.",
+    "spatial_discretization": {
+      "scheme": "finite difference - central difference",
+      "Nx": 64,
+      "Ny": 64,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "Crank-Nicolson",
+      "dt": 0.005,
+      "Nt": null,
+      "t_final": 0.5,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_03_spectral_fourier_explicit_rk4",
+    "description": "Use Fourier spectral method in space exploiting periodic BCs with 64x64 modes and explicit classical Runge-Kutta 4th order time stepping for the 2D vorticity diffusion equation.",
+    "literature_reference": "Canuto, C., Hussaini, M. Y., Quarteroni, A., & Zang, T. A. (2006). Spectral Methods: Fundamentals in Single Domains. Springer.",
+    "spatial_discretization": {
+      "scheme": "spectral - Fourier",
+      "Nx": 64,
+      "Ny": 64,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "Runge-Kutta 4",
+      "dt": 0.001,
+      "Nt": null,
+      "t_final": 0.5,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_04_spectral_fourier_implicit_euler",
+    "description": "Fourier spectral spatial discretization with 128x128 modes and implicit backward Euler time stepping for unconditional stability in the 2D vorticity diffusion problem with periodic BCs.",
+    "literature_reference": "Boyd, J. P. (2001). Chebyshev and Fourier Spectral Methods. Dover Publications.",
+    "spatial_discretization": {
+      "scheme": "spectral - Fourier",
+      "Nx": 128,
+      "Ny": 128,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "backward Euler",
+      "dt": 0.01,
+      "Nt": null,
+      "t_final": 0.5,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_05_fem_linear_lagrange_crank_nicolson",
+    "description": "Use linear Lagrange finite elements on a uniform 64x64 mesh with periodic boundary conditions and Crank-Nicolson implicit time stepping for the 2D vorticity diffusion equation.",
+    "literature_reference": "Quarteroni, A., & Valli, A. (2008). Numerical Approximation of Partial Differential Equations. Springer.",
+    "spatial_discretization": {
+      "scheme": "finite element - linear Lagrange",
+      "Nx": 64,
+      "Ny": 64,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "Crank-Nicolson",
+      "dt": 0.005,
+      "Nt": null,
+      "t_final": 0.5,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_06_fem_quadratic_lagrange_backward_euler",
+    "description": "Apply quadratic Lagrange finite elements on a 32x32 mesh with periodic BCs and backward Euler implicit time stepping for stable and accurate solution of the 2D vorticity diffusion.",
+    "literature_reference": "Brenner, S. C., & Scott, L. R. (2008). The Mathematical Theory of Finite Element Methods. Springer.",
+    "spatial_discretization": {
+      "scheme": "finite element - quadratic Lagrange",
+      "Nx": 32,
+      "Ny": 32,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "backward Euler",
+      "dt": 0.01,
+      "Nt": null,
+      "t_final": 0.5,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_07_fdm_fourth_order_explicit_rk3",
+    "description": "Use fourth-order finite difference scheme in space with 64x64 grid points and explicit third-order Runge-Kutta time stepping for the 2D vorticity diffusion with periodic BCs.",
+    "literature_reference": "Lele, S. K. (1992). Compact finite difference schemes with spectral-like resolution. Journal of Computational Physics.",
+    "spatial_discretization": {
+      "scheme": "finite difference - compact fourth order",
+      "Nx": 64,
+      "Ny": 64,
+      "Nz": null,
+      "order": 4,
+      "extra_parameters": {
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "Runge-Kutta 3",
+      "dt": 0.0005,
+      "Nt": null,
+      "t_final": 0.5,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_08_fdm_fourth_order_implicit_bdf2",
+    "description": "Employ fourth-order finite difference spatial discretization with 64x64 grid and second-order backward differentiation formula (BDF2) implicit time stepping for the 2D vorticity diffusion with periodic BCs.",
+    "literature_reference": "Ascher, U. M., & Petzold, L. R. (1998). Computer Methods for Ordinary Differential Equations and Differential-Algebraic Equations. SIAM.",
+    "spatial_discretization": {
+      "scheme": "finite difference - compact fourth order",
+      "Nx": 64,
+      "Ny": 64,
+      "Nz": null,
+      "order": 4,
+      "extra_parameters": {
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "BDF2",
+      "dt": 0.005,
+      "Nt": null,
+      "t_final": 0.5,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_09_pseudospectral_chebyshev_implicit",
+    "description": "Use Chebyshev pseudospectral method in space with 64x64 points and implicit backward Euler time stepping for the 2D vorticity diffusion on a periodic domain (mapped accordingly).",
+    "literature_reference": "Trefethen, L. N. (2000). Spectral Methods in MATLAB. SIAM.",
+    "spatial_discretization": {
+      "scheme": "pseudospectral - Chebyshev",
+      "Nx": 64,
+      "Ny": 64,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "boundary_conditions": "periodic (mapped domain)"
+      }
+    },
+    "time_stepping": {
+      "method": "backward Euler",
+      "dt": 0.01,
+      "Nt": null,
+      "t_final": 0.5,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_10_discontinuous_galerkin_explicit_rk4",
+    "description": "Apply a discontinuous Galerkin method with polynomial degree 2 on a 32x32 mesh and explicit fourth-order Runge-Kutta time stepping for the 2D vorticity diffusion with periodic boundary conditions.",
+    "literature_reference": "Cockburn, B., & Shu, C.-W. (2001). Runge-Kutta Discontinuous Galerkin Methods for Convection-Dominated Problems. Journal of Scientific Computing.",
+    "spatial_discretization": {
+      "scheme": "discontinuous Galerkin",
+      "Nx": 32,
+      "Ny": 32,
+      "Nz": null,
+      "order": 3,
+      "extra_parameters": {
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "Runge-Kutta 4",
+      "dt": 0.0005,
+      "Nt": null,
+      "t_final": 0.5,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {}
+    }
+  }
+]

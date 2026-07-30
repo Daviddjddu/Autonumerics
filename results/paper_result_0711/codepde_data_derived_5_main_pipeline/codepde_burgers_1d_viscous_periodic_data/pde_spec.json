@@ -1,0 +1,129 @@
+{
+  "equation_type": "viscous Burgers equation",
+  "governing_equation": "u_t + (u**2/2)_x = (epsilon/pi) * u_xx",
+  "spatial_dimension": 1,
+  "time_dependent": true,
+  "spatial_variables": [
+    "x"
+  ],
+  "time_variable": "t",
+  "t_span": [
+    0.0,
+    2.0
+  ],
+  "final_time": 2.0,
+  "domain": {
+    "bounds": {
+      "x": [
+        0.0,
+        1.0
+      ]
+    },
+    "x_min": 0.0,
+    "x_max": 1.0
+  },
+  "initial_condition": "0.773714371 + 0.0001213836558*np.cos(2*np.pi*1*x/1) + 1.259464205e-06*np.sin(2*np.pi*1*x/1) + 0.000151665697*np.cos(2*np.pi*2*x/1) + 3.143173623e-06*np.sin(2*np.pi*2*x/1) + 0.0002595576017*np.cos(2*np.pi*3*x/1) + 8.077160181e-06*np.sin(2*np.pi*3*x/1) + 0.05832746562*np.cos(2*np.pi*4*x/1) + 0.002417940492*np.sin(2*np.pi*4*x/1) + (-0.0002036012126)*np.cos(2*np.pi*5*x/1) + (-1.054431805e-05)*np.sin(2*np.pi*5*x/1) + (-9.148168993e-05)*np.cos(2*np.pi*6*x/1) + (-5.685258474e-06)*np.sin(2*np.pi*6*x/1) + (-5.543515535e-05)*np.cos(2*np.pi*7*x/1) + (-4.015287891e-06)*np.sin(2*np.pi*7*x/1) + (-3.811865869e-05)*np.cos(2*np.pi*8*x/1) + (-3.15397685e-06)*np.sin(2*np.pi*8*x/1)",
+  "boundary_conditions": {
+    "type": "periodic",
+    "values": {}
+  },
+  "parameters": {
+    "epsilon": 0.01
+  },
+  "source_terms": {},
+  "analytic_solution_status": "not_provided",
+  "analytic_solution_source_text": null,
+  "analytic_solution": null,
+  "missing_required_information": [],
+  "notes": null,
+  "problem_features": [
+    {
+      "name": "spatial_dimension",
+      "value": 1.0,
+      "description": "Number of spatial dimensions"
+    },
+    {
+      "name": "operator_order",
+      "value": 2.0,
+      "description": "Highest stated spatial derivative order"
+    },
+    {
+      "name": "time_dependent",
+      "value": 1.0,
+      "description": "Whether the PDE evolves in time"
+    },
+    {
+      "name": "linear",
+      "value": 0.0,
+      "description": "Whether the PDE is linear"
+    },
+    {
+      "name": "stiff",
+      "value": 0.0,
+      "description": "Whether stiffness is indicated"
+    },
+    {
+      "name": "periodic_bc",
+      "value": 1.0,
+      "description": "Whether periodic boundary conditions are present"
+    },
+    {
+      "name": "analytic_solution_available",
+      "value": 0.0,
+      "description": "Whether an exact or manufactured solution is available"
+    },
+    {
+      "name": "parameter_count",
+      "value": 1.0,
+      "description": "Number of explicit PDE parameters"
+    },
+    {
+      "name": "transport_dominated_hint",
+      "value": 1.0,
+      "description": "Whether transport or conservation structure appears"
+    },
+    {
+      "name": "diffusion_dominated_hint",
+      "value": 1.0,
+      "description": "Whether diffusion or elliptic structure appears"
+    },
+    {
+      "name": "wave_like_hint",
+      "value": 0.0,
+      "description": "Whether oscillatory or wave structure appears"
+    },
+    {
+      "name": "reaction_term_hint",
+      "value": 0.0,
+      "description": "Whether a reaction/source mechanism appears"
+    },
+    {
+      "name": "high_order_operator_hint",
+      "value": 0.0,
+      "description": "Whether higher-order spatial operators are likely"
+    }
+  ],
+  "id": "codepde_burgers_1d_viscous_periodic_data",
+  "family": "burgers",
+  "dimension": 1,
+  "description": "Solve the 1D viscous Burgers equation\n    u_t + ∂_x(u**2/2) = (epsilon/np.pi) u_xx on x∈[0,1], t∈[0,2], with periodic boundary conditions.\n    Use epsilon=0.01, so the implemented diffusion coefficient is 0.01/np.pi; CodePDE labels this dataset Nu=0.01. Analytic solution not provided.\n    Initial condition: u(x,0) = 0.773714371 + 0.0001213836558*np.cos(2*np.pi*1*x/1) + 1.259464205e-06*np.sin(2*np.pi*1*x/1) + 0.000151665697*np.cos(2*np.pi*2*x/1) + 3.143173623e-06*np.sin(2*np.pi*2*x/1) + 0.0002595576017*np.cos(2*np.pi*3*x/1) + 8.077160181e-06*np.sin(2*np.pi*3*x/1) + 0.05832746562*np.cos(2*np.pi*4*x/1) + 0.002417940492*np.sin(2*np.pi*4*x/1) + (-0.0002036012126)*np.cos(2*np.pi*5*x/1) + (-1.054431805e-05)*np.sin(2*np.pi*5*x/1) + (-9.148168993e-05)*np.cos(2*np.pi*6*x/1) + (-5.685258474e-06)*np.sin(2*np.pi*6*x/1) + (-5.543515535e-05)*np.cos(2*np.pi*7*x/1) + (-4.015287891e-06)*np.sin(2*np.pi*7*x/1) + (-3.811865869e-05)*np.cos(2*np.pi*8*x/1) + (-3.15397685e-06)*np.sin(2*np.pi*8*x/1).\n    The solver should predict u(·,t) at specified time steps t=t1,…,tT, producing an output of shape [batch_size, T+1, N].\n    Internal sub-timestepping may be used for stability.",
+  "pdebench_source": {
+    "dataset": "Burgers/1D_Burgers_Sols_Nu0.01_development.hdf5",
+    "generator": "pdebench/data_gen/data_gen_NLE/BurgersEq/burgers_multi_solution_Hydra.py",
+    "grid": {
+      "nx": 1024,
+      "x": [
+        0.0,
+        1.0
+      ]
+    },
+    "time": {
+      "t_span": [
+        0.0,
+        2.0
+      ],
+      "dt_save": 0.01
+    },
+    "coefficient_note": "PDEBench implements the diffusion coefficient as epsilon/np.pi with epsilon=0.01."
+  }
+}

@@ -1,0 +1,318 @@
+[
+  {
+    "plan_id": "plan_fd_cn_implicit",
+    "metrics": {
+      "runtime_s": 20.287960052490234,
+      "l2_error": 0.2596339745176258,
+      "max_error": 0.9999999999989593,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 2,
+      "restarts_used": 0,
+      "restart_round": 1
+    },
+    "plan": {
+      "plan_id": "plan_fd_cn_implicit",
+      "description": "Implicit Crank-Nicolson finite difference scheme with moderate spatial resolution",
+      "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 100,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "grid_spacing": 0.02
+        }
+      },
+      "time_stepping": {
+        "method": "Crank-Nicolson",
+        "dt": 0.005,
+        "Nt": 100,
+        "t_final": 0.5,
+        "explicit_or_implicit": "implicit",
+        "order": 2,
+        "extra_parameters": {}
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_cn_implicit",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Crank-Nicolson is unconditionally stable for linear problems and robust for mildly nonlinear ones like Allen–Cahn; moderate grid and time step ensure high accuracy and efficiency. Pre-execution evaluation is fully positive."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_allen_cahn_1d_stationary_tanh_2026-07-08_21-33-59/code/plan_plan_fd_cn_implicit/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_allen_cahn_1d_stationary_tanh_2026-07-08_21-33-59/code/plan_plan_fd_cn_implicit/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_allen_cahn_1d_stationary_tanh_2026-07-08_21-33-59/code/plan_plan_fd_cn_implicit/saved_solver_Dense_R1_run.py"
+    }
+  },
+  {
+    "plan_id": "plan_fd_imex_rk3",
+    "metrics": {
+      "runtime_s": 21.08337116241455,
+      "l2_error": 0.1200327080780506,
+      "max_error": 0.7448336417113997,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 2,
+      "restarts_used": 0,
+      "restart_round": 1
+    },
+    "plan": {
+      "plan_id": "plan_fd_imex_rk3",
+      "description": "Third-order IMEX Runge-Kutta with implicit diffusion and explicit reaction, fine grid",
+      "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 150,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "grid_spacing": 0.0133
+        }
+      },
+      "time_stepping": {
+        "method": "IMEX RK3",
+        "dt": 0.0025,
+        "Nt": 200,
+        "t_final": 0.5,
+        "explicit_or_implicit": "semi-implicit",
+        "order": 3,
+        "extra_parameters": {
+          "implicit_terms": [
+            "diffusion"
+          ],
+          "explicit_terms": [
+            "reaction"
+          ]
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_imex_rk3",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 99,
+      "_llm_score_rationale": "IMEX RK3 offers high-order time accuracy and stability for this mildly stiff problem, with a fine grid for accuracy. Computational cost is reasonable. Evaluation is fully positive."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_allen_cahn_1d_stationary_tanh_2026-07-08_21-33-59/code/plan_plan_fd_imex_rk3/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_allen_cahn_1d_stationary_tanh_2026-07-08_21-33-59/code/plan_plan_fd_imex_rk3/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_allen_cahn_1d_stationary_tanh_2026-07-08_21-33-59/code/plan_plan_fd_imex_rk3/saved_solver_Dense_R1_run.py"
+    }
+  },
+  {
+    "plan_id": "plan_fd_semi_implicit_rk2",
+    "metrics": {
+      "runtime_s": 20.84619426727295,
+      "l2_error": 0.16647326560062523,
+      "max_error": 0.9999999999989593,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 2,
+      "restarts_used": 0,
+      "restart_round": 1
+    },
+    "plan": {
+      "plan_id": "plan_fd_semi_implicit_rk2",
+      "description": "Semi-implicit RK2: implicit diffusion, explicit nonlinear reaction, medium grid",
+      "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 100,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "grid_spacing": 0.02
+        }
+      },
+      "time_stepping": {
+        "method": "Semi-implicit RK2",
+        "dt": 0.005,
+        "Nt": 100,
+        "t_final": 0.5,
+        "explicit_or_implicit": "semi-implicit",
+        "order": 2,
+        "extra_parameters": {
+          "implicit_terms": [
+            "diffusion"
+          ],
+          "explicit_terms": [
+            "reaction"
+          ]
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_semi_implicit_rk2",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 98,
+      "_llm_score_rationale": "Semi-implicit RK2 is stable and efficient for Allen–Cahn, with good accuracy and moderate cost. Evaluation is fully positive."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_allen_cahn_1d_stationary_tanh_2026-07-08_21-33-59/code/plan_plan_fd_semi_implicit_rk2/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_allen_cahn_1d_stationary_tanh_2026-07-08_21-33-59/code/plan_plan_fd_semi_implicit_rk2/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_allen_cahn_1d_stationary_tanh_2026-07-08_21-33-59/code/plan_plan_fd_semi_implicit_rk2/saved_solver_Dense_R1_run.py"
+    }
+  },
+  {
+    "plan_id": "plan_fd_imex_euler",
+    "metrics": {
+      "runtime_s": 18.881759881973267,
+      "l2_error": 0.10679895381565682,
+      "max_error": 0.6217832974009176,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 2,
+      "restarts_used": 0,
+      "restart_round": 1
+    },
+    "plan": {
+      "plan_id": "plan_fd_imex_euler",
+      "description": "IMEX Euler scheme: implicit for diffusion term, explicit for nonlinear reaction, medium grid",
+      "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 100,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "grid_spacing": 0.02
+        }
+      },
+      "time_stepping": {
+        "method": "IMEX Euler",
+        "dt": 0.005,
+        "Nt": 100,
+        "t_final": 0.5,
+        "explicit_or_implicit": "semi-implicit",
+        "order": 1,
+        "extra_parameters": {
+          "implicit_terms": [
+            "diffusion"
+          ],
+          "explicit_terms": [
+            "reaction"
+          ]
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_imex_euler",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 97,
+      "_llm_score_rationale": "IMEX Euler is well-suited for reaction-diffusion equations, balancing stability (implicit diffusion) and efficiency. First-order time accuracy is a minor drawback. Evaluation is fully positive."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_allen_cahn_1d_stationary_tanh_2026-07-08_21-33-59/code/plan_plan_fd_imex_euler/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_allen_cahn_1d_stationary_tanh_2026-07-08_21-33-59/code/plan_plan_fd_imex_euler/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_allen_cahn_1d_stationary_tanh_2026-07-08_21-33-59/code/plan_plan_fd_imex_euler/saved_solver_Dense_R1_run.py"
+    }
+  },
+  {
+    "plan_id": "plan_fd_backward_diffusion_explicit_reaction",
+    "metrics": {
+      "runtime_s": 20.637766122817993,
+      "l2_error": 0.0008079324177195987,
+      "max_error": 0.0036590014529467862,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 2,
+      "restarts_used": 0,
+      "restart_round": 1
+    },
+    "plan": {
+      "plan_id": "plan_fd_backward_diffusion_explicit_reaction",
+      "description": "Operator splitting: implicit backward Euler for diffusion, explicit RK2 for reaction, medium grid",
+      "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 100,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "grid_spacing": 0.02
+        }
+      },
+      "time_stepping": {
+        "method": "Operator Splitting",
+        "dt": 0.005,
+        "Nt": 100,
+        "t_final": 0.5,
+        "explicit_or_implicit": "mixed",
+        "order": 2,
+        "extra_parameters": {
+          "splitting": {
+            "diffusion": "Backward Euler implicit",
+            "reaction": "RK2 explicit"
+          }
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_backward_diffusion_explicit_reaction",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 97,
+      "_llm_score_rationale": "Operator splitting with implicit diffusion and explicit reaction is robust and efficient for Allen–Cahn; second-order accuracy is good. Evaluation is fully positive."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_allen_cahn_1d_stationary_tanh_2026-07-08_21-33-59/code/plan_plan_fd_backward_diffusion_explicit_reaction/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_allen_cahn_1d_stationary_tanh_2026-07-08_21-33-59/code/plan_plan_fd_backward_diffusion_explicit_reaction/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_allen_cahn_1d_stationary_tanh_2026-07-08_21-33-59/code/plan_plan_fd_backward_diffusion_explicit_reaction/saved_solver_Dense_R1_run.py"
+    }
+  }
+]

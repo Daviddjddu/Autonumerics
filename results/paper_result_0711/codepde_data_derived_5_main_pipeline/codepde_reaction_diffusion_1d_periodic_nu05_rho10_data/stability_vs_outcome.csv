@@ -1,0 +1,29 @@
+plan_id,status,evaluator_verdict,evaluator_total_score,evaluator_stability_score,evaluator_geometry_score,evaluator_resolution_score,evaluator_cost_score,stability_score,stability_label,runtime_s,l2_error,residual_l2,relative_residual,num_attempts,restarts_used,error
+plan_fd_cn_1024,failed,accept,100.0,100,100,100,100,100.0,low_risk,,,,,,,"Solver failed after 3 attempts in Dense_R2.
+Failure: Traceback (most recent call last):
+  File ""./paper_basis_0710/scripts/runner_single_prob.py"", line 1192, in run_generated_solver
+    result = env[""solve_pde""](solver_pde_spec, plan)
+  File ""<string>"", line 121, in solve_pde
+  File ""<string>"", line 104, in solve_periodic_tridiag_jacobi
+  File ""/opt/miniconda3/envs/llm-pde/lib/python3.13/site-packages/numpy/lib/_twodim_base_impl.py"", line 326, in diag
+    return diagonal(v, k)
+  File ""/opt/miniconda3/envs/llm-pde/lib/python3.13/site-packages/numpy/_core/fromnumeric.py"", line 1666, in _diagonal_dispatcher
+    def _diagonal_dispatcher(a, offset=None, axis1=None, axis2=None):
+    
+  File ""./paper_basis_0710/scripts/runner_single_prob.py"", line 1010, in _timeout_handler
+    raise SolverTimeoutError(""Solver execution timed out (exceeded 120 seconds)."")
+runner_single_prob.SolverTimeoutError: Solver execution timed out (exceeded 120 seconds).
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File ""./paper_basis_0710/scripts/runner_single_prob.py"", line 1296, in run_with_critic
+    result = run_generated_solver(code, pde_spec, plan)
+  File ""./paper_basis_0710/scripts/runner_single_prob.py"", line 1194, in run_generated_solver
+    raise RuntimeError(f""Solver execution failed with runtime error: {e}"") from e
+RuntimeError: Solver execution failed with runtime error: Solver execution timed out (exceeded 120 seconds).
+"
+plan_spectral_imex_1024,success,accept,100.0,100,100,100,100,100.0,low_risk,23.010441064834595,,0.00045702587976429387,0.0006249614600176939,2,0,
+plan_fd_semiimplicit_1024,success,accept,100.0,100,100,100,100,100.0,low_risk,23.442545890808105,,0.0009080882026211544,0.001242880226131059,2,0,
+plan_fd_backward_euler_512,success,accept,100.0,100,100,100,100,100.0,low_risk,20.43359899520874,,0.3732453471085672,0.7390802195510084,2,0,
+plan_fv_cn_512,success,accept,100.0,100,100,100,100,100.0,low_risk,20.97261691093445,,0.1967804986134583,0.3570074343598472,2,0,

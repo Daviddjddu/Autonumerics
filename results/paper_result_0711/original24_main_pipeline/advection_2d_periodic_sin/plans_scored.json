@@ -1,0 +1,52 @@
+[
+  {
+    "plan_id": "plan_01_fd_upwind_explicit",
+    "score": 90,
+    "rationale": "First-order upwind finite difference with SSPRK3 is robust and efficient for advection, but lacks conservative/shock-capturing structure; pre-execution evaluation recommends higher-order or conservative schemes for improved accuracy."
+  },
+  {
+    "plan_id": "plan_02_fv_godunov_tvd_runge_kutta",
+    "score": 100,
+    "rationale": "Godunov finite volume with TVD reconstruction and SSPRK3 is highly suitable for advection, balancing accuracy, stability, and efficiency; fully accepted by pre-execution evaluation."
+  },
+  {
+    "plan_id": "plan_03_spectral_fourier_explicit_rk4",
+    "score": 90,
+    "rationale": "Spectral Fourier with explicit RK4 is highly accurate for smooth periodic problems but lacks conservative/upwind structure for transport; pre-execution evaluation suggests more robust conservative schemes."
+  },
+  {
+    "plan_id": "plan_04_fem_linear_lagrange_explicit_ssprk",
+    "score": 90,
+    "rationale": "Linear FEM with explicit SSPRK3 is stable and efficient but not optimal for advection-dominated problems due to lack of upwind/conservative features; pre-execution evaluation recommends TVD/WENO/Godunov-type schemes."
+  },
+  {
+    "plan_id": "plan_05_fv_weno5_explicit_ssprk",
+    "score": 100,
+    "rationale": "High-order WENO5 finite volume with SSPRK3 is excellent for smooth and steep gradients in advection, providing high accuracy and robustness; fully accepted by pre-execution evaluation."
+  },
+  {
+    "plan_id": "plan_06_fd_central_implicit_crank_nicolson",
+    "score": 95,
+    "rationale": "Second-order central FD with Crank-Nicolson is stable and efficient, but central schemes can be dispersive for advection; implicit time stepping is not needed for non-stiff advection, but plan is fully accepted."
+  },
+  {
+    "plan_id": "plan_07_fv_upwind_explicit_euler",
+    "score": 85,
+    "rationale": "First-order upwind FV with explicit Euler is robust and stable but low-order in both space and time, leading to significant numerical diffusion; accepted as a baseline but not optimal for accuracy."
+  },
+  {
+    "plan_id": "plan_08_fem_discontinuous_galerkin_explicit_ssprk",
+    "score": 85,
+    "rationale": "DG FEM with SSPRK3 is high-order and locally conservative, but the coarse grid and flagged resolution issues reduce expected accuracy; pre-execution evaluation recommends higher resolution or adaptive methods."
+  },
+  {
+    "plan_id": "plan_09_spectral_fourier_imex_euler",
+    "score": 95,
+    "rationale": "Spectral Fourier with IMEX Euler is stable and accurate for smooth periodic advection, but first-order time stepping is less accurate than RK3/4; fully accepted by pre-execution evaluation."
+  },
+  {
+    "plan_id": "plan_10_fv_high_order_tvd_runge_kutta",
+    "score": 100,
+    "rationale": "High-order TVD FV with RK3 and minmod limiter is well-suited for advection, balancing accuracy, stability, and efficiency; fully accepted by pre-execution evaluation."
+  }
+]

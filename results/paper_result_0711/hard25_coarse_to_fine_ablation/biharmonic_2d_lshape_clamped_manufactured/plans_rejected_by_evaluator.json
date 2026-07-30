@@ -1,0 +1,52 @@
+[
+  {
+    "plan_id": "plan_fem_semi_implicit_splitting",
+    "description": "Semi-implicit splitting method for biharmonic using two Poisson solves per iteration with backward Euler time stepping",
+    "literature_reference": "Hundsdorfer and Verwer (2003), semi-implicit splitting methods",
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 120,
+      "Ny": 120,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "element_type": "continuous Lagrange",
+        "mesh_type": "unstructured triangular mesh"
+      }
+    },
+    "time_stepping": {
+      "method": "Backward Euler",
+      "dt": 0.005,
+      "Nt": 2000,
+      "t_final": 10.0,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {
+        "splitting": "biharmonic split into two Poisson solves",
+        "steady_state_approach": true
+      }
+    },
+    "_plan_evaluation": {
+      "plan_id": "plan_fem_semi_implicit_splitting",
+      "verdict": "reject",
+      "total_score": 90.8,
+      "stability_score": 100,
+      "geometry_score": 100,
+      "resolution_score": 100,
+      "cost_score": 82,
+      "red_flags": [
+        "Steady problem includes unnecessary time stepping.",
+        "Elliptic-looking steady problem is paired with an evolution integrator."
+      ],
+      "recommended_changes": [
+        "Use a steady linear/nonlinear solve instead of pseudo-time stepping unless justified.",
+        "Time-history storage may be expensive; consider saving only diagnostics/final state."
+      ],
+      "reasoning_summary": "Time-history storage may be expensive; consider saving only diagnostics/final state.",
+      "operator_compatibility_score": 35,
+      "stability_proxies": {}
+    },
+    "_llm_score": 91,
+    "_llm_score_rationale": "Plan is rejected due to unnecessary time stepping for a steady problem, leading to inefficiency. The splitting approach is stable, but the time integration is not justified."
+  }
+]

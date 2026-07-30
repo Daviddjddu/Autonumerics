@@ -1,0 +1,32 @@
+{
+  "id": "schrodinger_1d_free_periodic_mode",
+  "family": "schrodinger",
+  "dimension": 1,
+  "order": 2,
+  "time_dependent": true,
+  "linear": true,
+  "stiff": false,
+  "parameters": {
+    "m": 1.0
+  },
+  "domain": {
+    "x": [
+      0.0,
+      "2*pi"
+    ]
+  },
+  "t_span": [
+    0.0,
+    1.0
+  ],
+  "boundary_conditions": {
+    "type": "periodic"
+  },
+  "analytic_solution": {
+    "expression": "exp(1j*m*x) * exp(-1j*0.5*m^2*t)",
+    "space_variables": [
+      "x"
+    ]
+  },
+  "description": "Solve the 1D free Schrödinger equation\n    i u_t = −0.5 u_xx on x∈[0,2π], t∈[0,1], with periodic BCs.\n    Take the plane-wave initial condition u(x,0)=exp(i m x) with m=1.\n    Exact solution: u(x,t)=exp(i m x) · exp(−i·0.5 m^2 t)."
+}

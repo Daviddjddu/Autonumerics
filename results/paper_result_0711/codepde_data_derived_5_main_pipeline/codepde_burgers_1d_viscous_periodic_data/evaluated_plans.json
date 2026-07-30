@@ -1,0 +1,251 @@
+[
+  {
+    "plan_id": "plan_03_finite_difference_crank_nicolson",
+    "metrics": {
+      "runtime_s": 25.6995267868042,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 0.0014000803813625966,
+      "relative_residual": 0.0018095563457232264,
+      "num_attempts": 2,
+      "restarts_used": 0,
+      "restart_round": 1
+    },
+    "plan": {
+      "plan_id": "plan_03_finite_difference_crank_nicolson",
+      "description": "Second-order central finite difference in space with Crank-Nicolson implicit time stepping for diffusion and explicit treatment of nonlinear convection",
+      "literature_reference": null,
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 256,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "periodic_bc": true,
+          "stencil": "central"
+        }
+      },
+      "time_stepping": {
+        "method": "IMEX Crank-Nicolson / explicit RK2",
+        "dt": 0.001,
+        "Nt": 2000,
+        "t_final": 2.0,
+        "explicit_or_implicit": "semi-implicit",
+        "order": 2,
+        "extra_parameters": {
+          "treat_diffusion_implicit": true,
+          "treat_convection_explicit": true,
+          "output_dt": 0.01
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_03_finite_difference_crank_nicolson",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "IMEX Crank-Nicolson is well-suited for viscous Burgers, providing stability and accuracy with reasonable efficiency. Pre-execution evaluation fully accepts this plan."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_burgers_1d_viscous_periodic_data_2026-07-11_00-44-33/code/plan_plan_03_finite_difference_crank_nicolson/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_burgers_1d_viscous_periodic_data_2026-07-11_00-44-33/code/plan_plan_03_finite_difference_crank_nicolson/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_burgers_1d_viscous_periodic_data_2026-07-11_00-44-33/code/plan_plan_03_finite_difference_crank_nicolson/saved_solver_Dense_R1_run.py"
+    }
+  },
+  {
+    "plan_id": "plan_05_spectral_fourier_imex",
+    "metrics": {
+      "runtime_s": 18.18636393547058,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 0.0008311696232737547,
+      "relative_residual": 0.0010742589906962692,
+      "num_attempts": 2,
+      "restarts_used": 0,
+      "restart_round": 1
+    },
+    "plan": {
+      "plan_id": "plan_05_spectral_fourier_imex",
+      "description": "Fourier spectral spatial discretization with IMEX time stepping: implicit diffusion and explicit nonlinear convection",
+      "literature_reference": null,
+      "spatial_discretization": {
+        "scheme": "spectral",
+        "Nx": 512,
+        "Ny": null,
+        "Nz": null,
+        "order": null,
+        "extra_parameters": {
+          "basis": "Fourier",
+          "periodic_bc": true,
+          "dealising": "2/3_rule"
+        }
+      },
+      "time_stepping": {
+        "method": "IMEX RK3",
+        "dt": 0.001,
+        "Nt": 2000,
+        "t_final": 2.0,
+        "explicit_or_implicit": "semi-implicit",
+        "order": 3,
+        "extra_parameters": {
+          "implicit_diffusion": true,
+          "explicit_convection": true,
+          "output_dt": 0.01
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_05_spectral_fourier_imex",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "Periodic boundary conditions are compatible with spectral discretization.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "IMEX spectral method is ideal for periodic, viscous Burgers, combining stability, high accuracy, and efficiency. Fully accepted by pre-execution evaluation."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_burgers_1d_viscous_periodic_data_2026-07-11_00-44-33/code/plan_plan_05_spectral_fourier_imex/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_burgers_1d_viscous_periodic_data_2026-07-11_00-44-33/code/plan_plan_05_spectral_fourier_imex/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_burgers_1d_viscous_periodic_data_2026-07-11_00-44-33/code/plan_plan_05_spectral_fourier_imex/saved_solver_Dense_R1_run.py"
+    }
+  },
+  {
+    "plan_id": "plan_06_fem_linear_lagrange_backward_euler",
+    "metrics": {
+      "runtime_s": 22.922508001327515,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 0.004793598908283615,
+      "relative_residual": 0.0004369469543468066,
+      "num_attempts": 2,
+      "restarts_used": 0,
+      "restart_round": 1
+    },
+    "plan": {
+      "plan_id": "plan_06_fem_linear_lagrange_backward_euler",
+      "description": "Finite element method with linear Lagrange elements and fully implicit backward Euler time stepping",
+      "literature_reference": null,
+      "spatial_discretization": {
+        "scheme": "fem",
+        "Nx": 128,
+        "Ny": null,
+        "Nz": null,
+        "order": 1,
+        "extra_parameters": {
+          "element_type": "linear_lagrange",
+          "periodic_bc": true
+        }
+      },
+      "time_stepping": {
+        "method": "backward_euler",
+        "dt": 0.005,
+        "Nt": 400,
+        "t_final": 2.0,
+        "explicit_or_implicit": "implicit",
+        "order": 1,
+        "extra_parameters": {
+          "output_dt": 0.01
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_06_fem_linear_lagrange_backward_euler",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Fully implicit backward Euler is robust and stable for diffusion, though lower order. Pre-execution evaluation fully accepts this plan."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_burgers_1d_viscous_periodic_data_2026-07-11_00-44-33/code/plan_plan_06_fem_linear_lagrange_backward_euler/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_burgers_1d_viscous_periodic_data_2026-07-11_00-44-33/code/plan_plan_06_fem_linear_lagrange_backward_euler/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_burgers_1d_viscous_periodic_data_2026-07-11_00-44-33/code/plan_plan_06_fem_linear_lagrange_backward_euler/saved_solver_Dense_R1_run.py"
+    }
+  },
+  {
+    "plan_id": "plan_07_fem_quadratic_lagrange_crank_nicolson",
+    "metrics": {
+      "runtime_s": 18.91125798225403,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 1.2280258556043607e-14,
+      "relative_residual": 1.5871778704148857e-14,
+      "num_attempts": 2,
+      "restarts_used": 0,
+      "restart_round": 1
+    },
+    "plan": {
+      "plan_id": "plan_07_fem_quadratic_lagrange_crank_nicolson",
+      "description": "Finite element method with quadratic Lagrange elements and Crank-Nicolson time stepping for improved accuracy",
+      "literature_reference": null,
+      "spatial_discretization": {
+        "scheme": "fem",
+        "Nx": 128,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "element_type": "quadratic_lagrange",
+          "periodic_bc": true
+        }
+      },
+      "time_stepping": {
+        "method": "crank_nicolson",
+        "dt": 0.0025,
+        "Nt": 800,
+        "t_final": 2.0,
+        "explicit_or_implicit": "implicit",
+        "order": 2,
+        "extra_parameters": {
+          "output_dt": 0.01
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_07_fem_quadratic_lagrange_crank_nicolson",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Crank-Nicolson with quadratic FEM offers improved accuracy and stability for this PDE. Pre-execution evaluation fully accepts this plan."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_burgers_1d_viscous_periodic_data_2026-07-11_00-44-33/code/plan_plan_07_fem_quadratic_lagrange_crank_nicolson/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_burgers_1d_viscous_periodic_data_2026-07-11_00-44-33/code/plan_plan_07_fem_quadratic_lagrange_crank_nicolson/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_burgers_1d_viscous_periodic_data_2026-07-11_00-44-33/code/plan_plan_07_fem_quadratic_lagrange_crank_nicolson/saved_solver_Dense_R1_run.py"
+    }
+  }
+]

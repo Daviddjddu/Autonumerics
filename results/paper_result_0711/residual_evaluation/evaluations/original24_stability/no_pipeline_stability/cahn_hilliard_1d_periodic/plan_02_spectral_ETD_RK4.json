@@ -1,0 +1,31 @@
+{
+  "absolute_residual_l2": 37264.30279650216,
+  "candidate_returned_residual_used": false,
+  "condition": "no_pipeline_stability",
+  "current_solver_execution_seconds": 51.67433362500742,
+  "delta_t": 0.001,
+  "expected_final_time": 0.1,
+  "experiment": "original24_stability",
+  "formula": "||sum_j T_j(u_h) - f||_L2 / (sum_j ||T_j(u_h)||_L2 + ||f||_L2 + eps)",
+  "new_metric_name": "independent_term_balanced_relative_residual",
+  "normalization_denominator": 38434.15721087543,
+  "normalization_epsilon": 1e-12,
+  "observed_final_time": 0.1,
+  "observed_previous_time": 0.099,
+  "old_solver_reported_relative_residual": 57886.700582336736,
+  "plan_id": "plan_02_spectral_ETD_RK4",
+  "previous_solver_execution_seconds": 51.2099109999981,
+  "previous_time": 0.099,
+  "problem_id": "cahn_hilliard_1d_periodic",
+  "source_code_path": "./results/paper_result_0711/original24_stability_ablation/no_pipeline_stability/cahn_hilliard_1d_periodic/code/plan_plan_02_spectral_ETD_RK4/code_Dense_R1_final.py",
+  "source_code_sha256": "544dd5a45ffc970b45d4c4f8154738f2247856f1dcec1472973e9d882acd0e4f",
+  "spatial_derivative_method": "evaluator-owned centered second-order periodic differences",
+  "status": "success",
+  "temporal_derivative_method": "independent two-replay backward difference",
+  "term_balanced_relative_residual": 0.9695621161157595,
+  "term_l2_norms": {
+    "eps2_u_xxxx": 27322.716644012424,
+    "u3_minus_u_xx": 9832.126737954297,
+    "u_t": 1279.313828908715
+  }
+}

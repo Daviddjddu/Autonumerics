@@ -1,0 +1,47 @@
+[
+  {
+    "plan_id": "plan_01_fd_2nd_order_leapfrog",
+    "score": 100,
+    "rationale": "This plan uses a classic, stable, and efficient explicit scheme for the 1D wave equation, with second-order accuracy in both space and time and CFL-respecting parameters. Pre-execution evaluation found no issues."
+  },
+  {
+    "plan_id": "plan_02_fd_4th_order_runge_kutta",
+    "score": 100,
+    "rationale": "Fourth-order spatial and temporal accuracy with explicit RK4 and fine grid; very high accuracy for smooth solutions, and pre-execution evaluation found no issues."
+  },
+  {
+    "plan_id": "plan_03_fem_linear_elements_crank_nicolson",
+    "score": 100,
+    "rationale": "Linear FEM with Crank-Nicolson is robust, unconditionally stable, and well-suited for the wave equation with Dirichlet BCs; pre-execution evaluation found no issues."
+  },
+  {
+    "plan_id": "plan_04_spectral_chebyshev_collocation_leapfrog",
+    "score": 100,
+    "rationale": "Spectral Chebyshev collocation offers very high accuracy for smooth solutions, and leapfrog time stepping is stable with small dt; pre-execution evaluation found no issues."
+  },
+  {
+    "plan_id": "plan_05_fv_second_order_tvd_runge_kutta",
+    "score": 100,
+    "rationale": "Second-order TVD finite volume with RK2 is robust for wave propagation and handles Dirichlet BCs well; pre-execution evaluation found no issues."
+  },
+  {
+    "plan_id": "plan_06_fem_quadratic_elements_implicit_midpoint",
+    "score": 100,
+    "rationale": "Quadratic FEM with implicit midpoint is unconditionally stable, symplectic, and accurate for the wave equation; pre-execution evaluation found no issues."
+  },
+  {
+    "plan_id": "plan_08_spectral_fourier_collocation_runge_kutta",
+    "score": 100,
+    "rationale": "Fourier spectral collocation with RK4 is highly accurate for smooth, sine-initialized wave problems with Dirichlet BCs; pre-execution evaluation found no issues."
+  },
+  {
+    "plan_id": "plan_09_fv_first_order_upwind_runge_kutta",
+    "score": 100,
+    "rationale": "First-order upwind FV with RK2 is robust and stable, though less accurate, but pre-execution evaluation found no issues."
+  },
+  {
+    "plan_id": "plan_10_fem_cubic_elements_crank_nicolson",
+    "score": 100,
+    "rationale": "Cubic FEM with Crank-Nicolson provides high spatial accuracy and unconditional stability; pre-execution evaluation found no issues."
+  }
+]

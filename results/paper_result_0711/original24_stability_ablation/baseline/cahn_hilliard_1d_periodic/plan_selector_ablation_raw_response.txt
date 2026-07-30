@@ -1,0 +1,11 @@
+{
+  "best_plan_id": "plan_fd_imex_rk_256",
+  "reasoning": "All plans use appropriate discretization and time-stepping for the stiff, nonlinear, 4th-order Cahn–Hilliard equation with periodic BCs. No plan violates stability or boundary condition requirements. Comparing residual errors, plan_fd_imex_rk_256 achieves the lowest residual_l2 (0.0534) and relative_residual (39.63), indicating the highest accuracy. Although its runtime (58.54s) is higher than some alternatives, the accuracy gain is significant. The next best plans (plan_fd_cn_100 and plan_fd_adaptive_imex_512) have higher residuals (0.1059 and 0.1069, respectively) and similar or slightly lower runtimes, but do not match the accuracy of plan_fd_imex_rk_256. The other plans have much larger residuals and are less accurate. Therefore, plan_fd_imex_rk_256 best balances accuracy and efficiency.",
+  "ranking": [
+    {"plan_id": "plan_fd_imex_rk_256", "rank": 1},
+    {"plan_id": "plan_fd_cn_100", "rank": 2},
+    {"plan_id": "plan_fd_adaptive_imex_512", "rank": 3},
+    {"plan_id": "plan_fd_spectral_collocation_128", "rank": 4},
+    {"plan_id": "plan_fd_semi_implicit_200", "rank": 5}
+  ]
+}

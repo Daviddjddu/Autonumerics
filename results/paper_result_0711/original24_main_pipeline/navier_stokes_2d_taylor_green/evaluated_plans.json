@@ -1,0 +1,318 @@
+[
+  {
+    "plan_id": "plan_fd_cn_128",
+    "metrics": {
+      "runtime_s": 50.33914804458618,
+      "l2_error": 0.019799354464630527,
+      "max_error": 0.019407293592111685,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 2,
+      "restarts_used": 0,
+      "restart_round": 1
+    },
+    "plan": {
+      "plan_id": "plan_fd_cn_128",
+      "description": "Finite difference spatial discretization with 128x128 grid and Crank-Nicolson implicit time stepping for 2D incompressible Navier-Stokes with periodic BCs.",
+      "literature_reference": "Strikwerda (2004), Crank-Nicolson time discretization.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 128,
+        "Ny": 128,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "staggered_grid": true,
+          "periodic_bc": true
+        }
+      },
+      "time_stepping": {
+        "method": "Crank-Nicolson",
+        "dt": 0.01,
+        "Nt": 100,
+        "t_final": 1.0,
+        "explicit_or_implicit": "implicit",
+        "order": 2,
+        "extra_parameters": {
+          "solver": "iterative_linear_solver",
+          "pressure_projection": true,
+          "output_dt": 0.01
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_cn_128",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Crank-Nicolson with a 128x128 finite difference grid is robust, second-order accurate in time, and well-suited for diffusion-dominated incompressible Navier-Stokes with periodic BCs. Pre-execution evaluation is fully positive."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/original24_rerun_reaction_biharmonic_ns/batch_2026-07-09_11-58-23/run_navier_stokes_2d_taylor_green_2026-07-09_12-26-23/code/plan_plan_fd_cn_128/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24_rerun_reaction_biharmonic_ns/batch_2026-07-09_11-58-23/run_navier_stokes_2d_taylor_green_2026-07-09_12-26-23/code/plan_plan_fd_cn_128/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24_rerun_reaction_biharmonic_ns/batch_2026-07-09_11-58-23/run_navier_stokes_2d_taylor_green_2026-07-09_12-26-23/code/plan_plan_fd_cn_128/saved_solver_Dense_R1_run.py"
+    }
+  },
+  {
+    "plan_id": "plan_spectral_fourier_256",
+    "metrics": {
+      "runtime_s": 79.29109978675842,
+      "l2_error": 9.999338620192282e-07,
+      "max_error": 9.801338453074848e-07,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 2,
+      "restarts_used": 1,
+      "restart_round": 2
+    },
+    "plan": {
+      "plan_id": "plan_spectral_fourier_256",
+      "description": "Fourier spectral method in space with 256x256 modes and semi-implicit IMEX time stepping for nonlinear convection and viscous diffusion.",
+      "literature_reference": null,
+      "spatial_discretization": {
+        "scheme": "spectral",
+        "Nx": 256,
+        "Ny": 256,
+        "Nz": null,
+        "order": null,
+        "extra_parameters": {
+          "basis": "Fourier",
+          "periodic_bc": true,
+          "dealiasing": "2/3-rule"
+        }
+      },
+      "time_stepping": {
+        "method": "IMEX Runge-Kutta",
+        "dt": 0.005,
+        "Nt": 200,
+        "t_final": 1.0,
+        "explicit_or_implicit": "semi-implicit",
+        "order": 3,
+        "extra_parameters": {
+          "implicit_for_diffusion": true,
+          "explicit_for_nonlinear": true,
+          "output_dt": 0.01
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_spectral_fourier_256",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "Periodic boundary conditions are compatible with spectral discretization.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Fourier spectral methods are optimal for periodic domains, and the IMEX scheme efficiently handles nonlinear and diffusive terms with high accuracy and stability. Pre-execution evaluation is fully positive."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/original24_rerun_reaction_biharmonic_ns/batch_2026-07-09_11-58-23/run_navier_stokes_2d_taylor_green_2026-07-09_12-26-23/code/plan_plan_spectral_fourier_256/saved_solver_Dense_R2_pde_spec.json",
+      "plan_path": "corrected_results/original24_rerun_reaction_biharmonic_ns/batch_2026-07-09_11-58-23/run_navier_stokes_2d_taylor_green_2026-07-09_12-26-23/code/plan_plan_spectral_fourier_256/saved_solver_Dense_R2_plan.json",
+      "solver_script_path": "corrected_results/original24_rerun_reaction_biharmonic_ns/batch_2026-07-09_11-58-23/run_navier_stokes_2d_taylor_green_2026-07-09_12-26-23/code/plan_plan_spectral_fourier_256/saved_solver_Dense_R2_run.py"
+    }
+  },
+  {
+    "plan_id": "plan_fd_adi_128",
+    "metrics": {
+      "runtime_s": 73.94003391265869,
+      "l2_error": 0.01348131397037025,
+      "max_error": 0.01485515798377779,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 2,
+      "restarts_used": 0,
+      "restart_round": 1
+    },
+    "plan": {
+      "plan_id": "plan_fd_adi_128",
+      "description": "Finite difference spatial discretization with 128x128 grid and Alternating Direction Implicit (ADI) time stepping for efficient implicit treatment of diffusion.",
+      "literature_reference": "Strikwerda (2004), implicit finite-difference schemes.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 128,
+        "Ny": 128,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "staggered_grid": true,
+          "periodic_bc": true
+        }
+      },
+      "time_stepping": {
+        "method": "ADI",
+        "dt": 0.01,
+        "Nt": 100,
+        "t_final": 1.0,
+        "explicit_or_implicit": "implicit",
+        "order": 2,
+        "extra_parameters": {
+          "pressure_projection": true,
+          "output_dt": 0.01
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_adi_128",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "ADI is a reasonable multidimensional diffusion strategy.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 98,
+      "_llm_score_rationale": "ADI is efficient and stable for multidimensional diffusion, and the 128x128 grid is adequate. Second-order accuracy in time is a plus. Pre-execution evaluation is fully positive."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/original24_rerun_reaction_biharmonic_ns/batch_2026-07-09_11-58-23/run_navier_stokes_2d_taylor_green_2026-07-09_12-26-23/code/plan_plan_fd_adi_128/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24_rerun_reaction_biharmonic_ns/batch_2026-07-09_11-58-23/run_navier_stokes_2d_taylor_green_2026-07-09_12-26-23/code/plan_plan_fd_adi_128/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24_rerun_reaction_biharmonic_ns/batch_2026-07-09_11-58-23/run_navier_stokes_2d_taylor_green_2026-07-09_12-26-23/code/plan_plan_fd_adi_128/saved_solver_Dense_R1_run.py"
+    }
+  },
+  {
+    "plan_id": "plan_fem_stabilized_128",
+    "metrics": {
+      "runtime_s": 120.00605916976929,
+      "l2_error": 2.965320865216887e-05,
+      "max_error": 3.1816442000732586e-05,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 3,
+      "restarts_used": 0,
+      "restart_round": 1
+    },
+    "plan": {
+      "plan_id": "plan_fem_stabilized_128",
+      "description": "Finite element method with stabilized equal-order interpolation (P1-P1) on 128x128 mesh and Crank-Nicolson time stepping.",
+      "literature_reference": null,
+      "spatial_discretization": {
+        "scheme": "fem",
+        "Nx": 128,
+        "Ny": 128,
+        "Nz": null,
+        "order": 1,
+        "extra_parameters": {
+          "element_type": "P1-P1 stabilized",
+          "periodic_bc": true,
+          "mesh_type": "structured"
+        }
+      },
+      "time_stepping": {
+        "method": "Crank-Nicolson",
+        "dt": 0.01,
+        "Nt": 100,
+        "t_final": 1.0,
+        "explicit_or_implicit": "implicit",
+        "order": 2,
+        "extra_parameters": {
+          "stabilization": "SUPG",
+          "pressure_projection": false,
+          "output_dt": 0.01
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fem_stabilized_128",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 96,
+      "_llm_score_rationale": "Stabilized FEM with Crank-Nicolson is robust and accurate for incompressible flow on periodic domains. The 128x128 mesh is sufficient. Pre-execution evaluation is positive."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/original24_rerun_reaction_biharmonic_ns/batch_2026-07-09_11-58-23/run_navier_stokes_2d_taylor_green_2026-07-09_12-26-23/code/plan_plan_fem_stabilized_128/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24_rerun_reaction_biharmonic_ns/batch_2026-07-09_11-58-23/run_navier_stokes_2d_taylor_green_2026-07-09_12-26-23/code/plan_plan_fem_stabilized_128/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24_rerun_reaction_biharmonic_ns/batch_2026-07-09_11-58-23/run_navier_stokes_2d_taylor_green_2026-07-09_12-26-23/code/plan_plan_fem_stabilized_128/saved_solver_Dense_R1_run.py"
+    }
+  },
+  {
+    "plan_id": "plan_fem_taylor_ho_64",
+    "metrics": {
+      "runtime_s": 38.00325393676758,
+      "l2_error": 0.00011649763766257925,
+      "max_error": 0.0001245029279173819,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 2,
+      "restarts_used": 0,
+      "restart_round": 1
+    },
+    "plan": {
+      "plan_id": "plan_fem_taylor_ho_64",
+      "description": "Finite element method with Taylor-Hood elements (P2-P1) on 64x64 mesh and implicit backward Euler time stepping.",
+      "literature_reference": null,
+      "spatial_discretization": {
+        "scheme": "fem",
+        "Nx": 64,
+        "Ny": 64,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "element_type": "Taylor-Hood (P2-P1)",
+          "periodic_bc": true,
+          "mesh_type": "structured"
+        }
+      },
+      "time_stepping": {
+        "method": "Backward Euler",
+        "dt": 0.01,
+        "Nt": 100,
+        "t_final": 1.0,
+        "explicit_or_implicit": "implicit",
+        "order": 1,
+        "extra_parameters": {
+          "pressure_projection": false,
+          "output_dt": 0.01
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fem_taylor_ho_64",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 93,
+      "_llm_score_rationale": "Taylor-Hood FEM is stable and accurate for incompressible flow, but the 64x64 mesh is moderate in resolution and Backward Euler is only first-order in time. Pre-execution evaluation is positive."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/original24_rerun_reaction_biharmonic_ns/batch_2026-07-09_11-58-23/run_navier_stokes_2d_taylor_green_2026-07-09_12-26-23/code/plan_plan_fem_taylor_ho_64/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24_rerun_reaction_biharmonic_ns/batch_2026-07-09_11-58-23/run_navier_stokes_2d_taylor_green_2026-07-09_12-26-23/code/plan_plan_fem_taylor_ho_64/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24_rerun_reaction_biharmonic_ns/batch_2026-07-09_11-58-23/run_navier_stokes_2d_taylor_green_2026-07-09_12-26-23/code/plan_plan_fem_taylor_ho_64/saved_solver_Dense_R1_run.py"
+    }
+  }
+]

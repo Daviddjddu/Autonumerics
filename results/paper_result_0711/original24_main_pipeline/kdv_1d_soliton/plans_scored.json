@@ -1,0 +1,47 @@
+[
+  {
+    "plan_id": "plan_fd_rk4_medium",
+    "score": 90,
+    "rationale": "Explicit RK4 with high-order finite differences is accurate and efficient for nonstiff problems, but the explicit treatment of the third derivative imposes severe timestep restrictions for stability. Acceptable, but a semi-implicit or spectral method would be preferable."
+  },
+  {
+    "plan_id": "plan_fd_rk3_highres",
+    "score": 90,
+    "rationale": "High spatial resolution and SSP-RK3 provide good accuracy and stability for nonlinear dispersive PDEs, but explicit stepping for the third derivative is still vulnerable to timestep restrictions. Acceptable, but could be improved with an IMEX or spectral approach."
+  },
+  {
+    "plan_id": "plan_fd_imex_cn_lowres",
+    "score": 100,
+    "rationale": "IMEX Crank-Nicolson treats the stiff linear dispersive term implicitly, ensuring stability, while explicit RK handles the nonlinear term efficiently. Although spatial resolution is lower, the plan is robust, efficient, and well-suited for the KdV equation."
+  },
+  {
+    "plan_id": "plan_spectral_rk4_highres",
+    "score": 90,
+    "rationale": "Spectral discretization is highly accurate for periodic problems, but explicit RK4 for the third derivative still faces timestep restrictions. Acceptable, but a semi-implicit or IMEX time-stepping would be more robust."
+  },
+  {
+    "plan_id": "plan_spectral_imex_cn",
+    "score": 100,
+    "rationale": "Fourier spectral method with IMEX Crank-Nicolson is highly suitable for the periodic KdV equation, combining spectral accuracy with robust stability for the stiff linear term. This plan is efficient, accurate, and well-matched to the problem."
+  },
+  {
+    "plan_id": "plan_fd_loworder_euler",
+    "score": 70,
+    "rationale": "Low-order spatial and temporal discretization with explicit Euler is inefficient and less accurate, requiring a very small timestep for stability. Acceptable only for demonstration or coarse results; not recommended for high-accuracy needs."
+  },
+  {
+    "plan_id": "plan_fd_rk2_medium",
+    "score": 85,
+    "rationale": "Medium-resolution, fourth-order finite differences with explicit RK2 is reasonable, but explicit treatment of the third derivative limits timestep size. More accurate and stable than Euler, but less so than higher-order or semi-implicit methods."
+  },
+  {
+    "plan_id": "plan_fd_imex_sdirk_medium",
+    "score": 100,
+    "rationale": "IMEX SDIRK efficiently and robustly treats the stiff linear dispersive term, while explicit RK handles the nonlinear term. This plan is stable, accurate, and computationally efficient for the KdV equation."
+  },
+  {
+    "plan_id": "plan_fd_rk4_veryhighres",
+    "score": 90,
+    "rationale": "Very high spatial resolution and RK4 yield high accuracy, but explicit time-stepping for the third derivative is still subject to severe timestep restrictions. Computational cost is high, and a semi-implicit or spectral method would be preferable."
+  }
+]

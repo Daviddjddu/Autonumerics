@@ -1,0 +1,41 @@
+{
+  "plan_id": "plan_fd_4th_order_uniform_50x50",
+  "description": "Fourth-order central finite difference discretization on a 50x50 uniform grid for improved spatial accuracy solving the Helmholtz equation.",
+  "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+  "spatial_discretization": {
+    "scheme": "finite_difference",
+    "Nx": 50,
+    "Ny": 50,
+    "Nz": null,
+    "order": 4,
+    "extra_parameters": {
+      "grid_type": "uniform",
+      "stencil": "9-point Laplacian"
+    }
+  },
+  "time_stepping": {
+    "method": null,
+    "dt": null,
+    "Nt": null,
+    "t_final": null,
+    "explicit_or_implicit": null,
+    "order": null,
+    "extra_parameters": {}
+  },
+  "_plan_evaluation": {
+    "plan_id": "plan_fd_4th_order_uniform_50x50",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  "_llm_score": 100,
+  "_llm_score_rationale": "Accepted by pre-execution evaluation with perfect scores; 4th-order FD offers higher accuracy at similar cost and is well-suited for smooth solutions on uniform grids."
+}

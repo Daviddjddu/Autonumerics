@@ -1,0 +1,30 @@
+{
+  "absolute_residual_l2": 0.002123322859452857,
+  "candidate_returned_residual_used": false,
+  "condition": null,
+  "current_solver_execution_seconds": 0.006443833000957966,
+  "delta_t": 0.010000000000000009,
+  "expected_final_time": 2.0,
+  "experiment": "codepde5_main",
+  "formula": "||sum_j T_j(u_h) - f||_L2 / (sum_j ||T_j(u_h)||_L2 + ||f||_L2 + eps)",
+  "new_metric_name": "independent_term_balanced_relative_residual",
+  "normalization_denominator": 0.20578402153553713,
+  "normalization_epsilon": 1e-12,
+  "observed_final_time": 2.0,
+  "observed_previous_time": 1.99,
+  "old_solver_reported_relative_residual": 0.0796926857228727,
+  "plan_id": "plan_05_fem_linear_lagrange_crank_nicolson",
+  "previous_solver_execution_seconds": 0.006485042002168484,
+  "previous_time": 1.99,
+  "problem_id": "codepde_advection_1d_periodic_beta01_data",
+  "source_code_path": "./results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_advection_1d_periodic_beta01_data/code/plan_plan_05_fem_linear_lagrange_crank_nicolson/saved_solver_Dense_R1_run.py",
+  "source_code_sha256": "64043575fb3d09d25fddf28a57e0ef25e4fb579ef6fdf5f19f2aa34745c4d67f",
+  "spatial_derivative_method": "evaluator-owned centered second-order periodic differences",
+  "status": "success",
+  "temporal_derivative_method": "independent two-replay backward difference",
+  "term_balanced_relative_residual": 0.01031821053747935,
+  "term_l2_norms": {
+    "beta_u_x": 0.1020498353471142,
+    "u_t": 0.10373418618742292
+  }
+}

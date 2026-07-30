@@ -1,0 +1,288 @@
+[
+  {
+    "plan_id": "plan_fd_rk3_weno5",
+    "description": "Fifth-order WENO finite difference spatial discretization with third-order explicit Runge-Kutta time stepping for shock capturing",
+    "literature_reference": "Strikwerda (2004), standard Runge-Kutta time integration for nonstiff semi-discrete systems",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 400,
+      "Ny": null,
+      "Nz": null,
+      "order": 5,
+      "extra_parameters": {
+        "reconstruction": "WENO5",
+        "flux_splitting": "Lax-Friedrichs",
+        "boundary_conditions": "outflow"
+      }
+    },
+    "time_stepping": {
+      "method": "explicit Runge-Kutta 3rd order (RK3 SSP)",
+      "dt": 0.00025,
+      "Nt": 800,
+      "t_final": 0.2,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL": 0.6,
+        "output_dt": 0.001
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fv_hllc_rk2",
+    "description": "Second-order finite volume method with HLLC Riemann solver and second-order TVD Runge-Kutta time stepping",
+    "literature_reference": "Strikwerda (2004), standard Runge-Kutta time integration for nonstiff semi-discrete systems",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 200,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "reconstruction": "MUSCL with minmod limiter",
+        "riemann_solver": "HLLC",
+        "boundary_conditions": "outflow"
+      }
+    },
+    "time_stepping": {
+      "method": "explicit TVD Runge-Kutta 2nd order",
+      "dt": 0.0005,
+      "Nt": 400,
+      "t_final": 0.2,
+      "explicit_or_implicit": "explicit",
+      "order": 2,
+      "extra_parameters": {
+        "CFL": 0.5,
+        "output_dt": 0.002
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_lf_rk4",
+    "description": "Second-order finite difference with Lax-Friedrichs flux splitting and classical fourth-order explicit Runge-Kutta time stepping",
+    "literature_reference": "Strikwerda (2004), standard Runge-Kutta time integration for nonstiff semi-discrete systems",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 300,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "flux_splitting": "Lax-Friedrichs",
+        "boundary_conditions": "outflow"
+      }
+    },
+    "time_stepping": {
+      "method": "explicit Runge-Kutta 4th order (RK4)",
+      "dt": 0.0002,
+      "Nt": 1000,
+      "t_final": 0.2,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {
+        "CFL": 0.6,
+        "output_dt": 0.001
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fv_godunov_euler",
+    "description": "First-order Godunov finite volume method with exact Riemann solver and forward Euler time stepping",
+    "literature_reference": "Strikwerda (2004)",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 100,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "riemann_solver": "exact",
+        "boundary_conditions": "outflow"
+      }
+    },
+    "time_stepping": {
+      "method": "explicit forward Euler",
+      "dt": 0.0001,
+      "Nt": 2000,
+      "t_final": 0.2,
+      "explicit_or_implicit": "explicit",
+      "order": 1,
+      "extra_parameters": {
+        "CFL": 0.4,
+        "output_dt": 0.005
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_weno3_rk3",
+    "description": "Third-order WENO finite difference with third-order SSP Runge-Kutta time stepping",
+    "literature_reference": "Strikwerda (2004), standard Runge-Kutta time integration for nonstiff semi-discrete systems",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 300,
+      "Ny": null,
+      "Nz": null,
+      "order": 3,
+      "extra_parameters": {
+        "reconstruction": "WENO3",
+        "flux_splitting": "Rusanov",
+        "boundary_conditions": "outflow"
+      }
+    },
+    "time_stepping": {
+      "method": "explicit Runge-Kutta 3rd order (RK3 SSP)",
+      "dt": 0.0003,
+      "Nt": 667,
+      "t_final": 0.2,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL": 0.5,
+        "output_dt": 0.001
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fv_roe_rk3",
+    "description": "Second-order finite volume method with Roe approximate Riemann solver and third-order SSP Runge-Kutta time stepping",
+    "literature_reference": "Strikwerda (2004), standard Runge-Kutta time integration for nonstiff semi-discrete systems",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 250,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "reconstruction": "MUSCL with van Leer limiter",
+        "riemann_solver": "Roe",
+        "boundary_conditions": "outflow"
+      }
+    },
+    "time_stepping": {
+      "method": "explicit Runge-Kutta 3rd order (RK3 SSP)",
+      "dt": 0.0003,
+      "Nt": 667,
+      "t_final": 0.2,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL": 0.55,
+        "output_dt": 0.001
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_central_rk2",
+    "description": "Second-order central finite difference with artificial viscosity and second-order explicit Runge-Kutta time stepping",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 300,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "artificial_viscosity": "second-order Laplacian smoothing",
+        "boundary_conditions": "outflow"
+      }
+    },
+    "time_stepping": {
+      "method": "explicit Runge-Kutta 2nd order",
+      "dt": 0.0003,
+      "Nt": 667,
+      "t_final": 0.2,
+      "explicit_or_implicit": "explicit",
+      "order": 2,
+      "extra_parameters": {
+        "CFL": 0.4,
+        "output_dt": 0.001
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fv_hll_rk3",
+    "description": "Second-order finite volume with HLL approximate Riemann solver and third-order SSP Runge-Kutta time stepping",
+    "literature_reference": "Strikwerda (2004), standard Runge-Kutta time integration for nonstiff semi-discrete systems",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 300,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "reconstruction": "MUSCL with minmod limiter",
+        "riemann_solver": "HLL",
+        "boundary_conditions": "outflow"
+      }
+    },
+    "time_stepping": {
+      "method": "explicit Runge-Kutta 3rd order (RK3 SSP)",
+      "dt": 0.00025,
+      "Nt": 800,
+      "t_final": 0.2,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL": 0.5,
+        "output_dt": 0.001
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_upwind_rk2",
+    "description": "First-order upwind finite difference with second-order explicit Runge-Kutta time stepping",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 150,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "flux_splitting": "Rusanov",
+        "boundary_conditions": "outflow"
+      }
+    },
+    "time_stepping": {
+      "method": "explicit Runge-Kutta 2nd order",
+      "dt": 0.0005,
+      "Nt": 400,
+      "t_final": 0.2,
+      "explicit_or_implicit": "explicit",
+      "order": 2,
+      "extra_parameters": {
+        "CFL": 0.4,
+        "output_dt": 0.002
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fv_muscl_rk4",
+    "description": "Third-order MUSCL finite volume with van Albada limiter and classical fourth-order explicit Runge-Kutta time stepping",
+    "literature_reference": "Strikwerda (2004), standard Runge-Kutta time integration for nonstiff semi-discrete systems",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 400,
+      "Ny": null,
+      "Nz": null,
+      "order": 3,
+      "extra_parameters": {
+        "reconstruction": "MUSCL with van Albada limiter",
+        "riemann_solver": "HLLC",
+        "boundary_conditions": "outflow"
+      }
+    },
+    "time_stepping": {
+      "method": "explicit Runge-Kutta 4th order (RK4)",
+      "dt": 0.0002,
+      "Nt": 1000,
+      "t_final": 0.2,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {
+        "CFL": 0.55,
+        "output_dt": 0.001
+      }
+    }
+  }
+]

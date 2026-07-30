@@ -1,0 +1,288 @@
+[
+  {
+    "plan_id": "plan_01_fv_upwind_lowres",
+    "description": "Low-resolution finite volume upwind scheme with first-order explicit Euler time stepping",
+    "literature_reference": "LeVeque (2002), finite-volume and upwind ideas for transport.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 64,
+      "Ny": 64,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "flux_type": "upwind",
+        "reconstruction": "piecewise_constant"
+      }
+    },
+    "time_stepping": {
+      "method": "explicit_euler",
+      "dt": 0.005,
+      "Nt": 1257,
+      "t_final": 6.283185307179586,
+      "explicit_or_implicit": "explicit",
+      "order": 1,
+      "extra_parameters": {
+        "cfl_estimate": 0.8,
+        "output_dt": 0.01
+      }
+    }
+  },
+  {
+    "plan_id": "plan_02_fv_godunov_tvd_muscl",
+    "description": "Medium-resolution finite volume Godunov scheme with MUSCL reconstruction and second-order TVD Runge-Kutta time stepping",
+    "literature_reference": "LeVeque (2002), Godunov/TVD finite-volume schemes.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 128,
+      "Ny": 128,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "flux_type": "godunov",
+        "reconstruction": "MUSCL",
+        "limiter": "van_leer"
+      }
+    },
+    "time_stepping": {
+      "method": "ssp_rk2",
+      "dt": 0.0025,
+      "Nt": 2513,
+      "t_final": 6.283185307179586,
+      "explicit_or_implicit": "explicit",
+      "order": 2,
+      "extra_parameters": {
+        "cfl_estimate": 0.8,
+        "output_dt": 0.01
+      }
+    }
+  },
+  {
+    "plan_id": "plan_03_fv_godunov_tvd_weno5_ssprk3",
+    "description": "High-resolution finite volume Godunov scheme with 5th-order WENO reconstruction and third-order SSP Runge-Kutta time stepping",
+    "literature_reference": "LeVeque (2002), Godunov/TVD finite-volume schemes.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 256,
+      "Ny": 256,
+      "Nz": null,
+      "order": 5,
+      "extra_parameters": {
+        "flux_type": "godunov",
+        "reconstruction": "WENO5",
+        "limiter": null
+      }
+    },
+    "time_stepping": {
+      "method": "ssp_rk3",
+      "dt": 0.00125,
+      "Nt": 5027,
+      "t_final": 6.283185307179586,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "cfl_estimate": 0.8,
+        "output_dt": 0.01
+      }
+    }
+  },
+  {
+    "plan_id": "plan_04_fd_upwind_first_order",
+    "description": "Finite difference first-order upwind scheme with explicit Euler time stepping",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 128,
+      "Ny": 128,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "upwind_direction": "local_characteristic",
+        "stencil": "one_sided"
+      }
+    },
+    "time_stepping": {
+      "method": "explicit_euler",
+      "dt": 0.0025,
+      "Nt": 2513,
+      "t_final": 6.283185307179586,
+      "explicit_or_implicit": "explicit",
+      "order": 1,
+      "extra_parameters": {
+        "cfl_estimate": 0.8,
+        "output_dt": 0.01
+      }
+    }
+  },
+  {
+    "plan_id": "plan_05_fd_lax_wendroff_second_order",
+    "description": "Finite difference Lax-Wendroff second-order scheme with explicit time stepping",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 128,
+      "Ny": 128,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "stencil": "central",
+        "scheme_type": "Lax-Wendroff"
+      }
+    },
+    "time_stepping": {
+      "method": "explicit",
+      "dt": 0.0015,
+      "Nt": 4189,
+      "t_final": 6.283185307179586,
+      "explicit_or_implicit": "explicit",
+      "order": 2,
+      "extra_parameters": {
+        "cfl_estimate": 0.6,
+        "output_dt": 0.01
+      }
+    }
+  },
+  {
+    "plan_id": "plan_06_spectral_fourier_pseudospectral_rk3",
+    "description": "Fourier spectral method with 3rd-order explicit SSP Runge-Kutta time stepping for smooth advection",
+    "literature_reference": "Trefethen (2000), Spectral Methods in MATLAB.",
+    "spatial_discretization": {
+      "scheme": "spectral",
+      "Nx": 128,
+      "Ny": 128,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "basis": "Fourier",
+        "aliasing_treatment": "2/3_rule"
+      }
+    },
+    "time_stepping": {
+      "method": "ssp_rk3",
+      "dt": 0.001,
+      "Nt": 6283,
+      "t_final": 6.283185307179586,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "cfl_estimate": 0.8,
+        "output_dt": 0.01
+      }
+    }
+  },
+  {
+    "plan_id": "plan_07_fem_cg_linear_explicit_rk3",
+    "description": "Finite element method with continuous linear elements and explicit third-order Runge-Kutta time stepping",
+    "literature_reference": "Brenner & Scott (2008), The Mathematical Theory of Finite Element Methods.",
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 64,
+      "Ny": 64,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "element_type": "triangular",
+        "mesh_type": "structured"
+      }
+    },
+    "time_stepping": {
+      "method": "ssp_rk3",
+      "dt": 0.005,
+      "Nt": 1257,
+      "t_final": 6.283185307179586,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "cfl_estimate": 0.8,
+        "output_dt": 0.01
+      }
+    }
+  },
+  {
+    "plan_id": "plan_08_fem_dg_p2_ssprk3",
+    "description": "Discontinuous Galerkin FEM with quadratic elements and SSP RK3 explicit time stepping",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 64,
+      "Ny": 64,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "method_variant": "discontinuous_galerkin",
+        "element_type": "triangular",
+        "mesh_type": "structured"
+      }
+    },
+    "time_stepping": {
+      "method": "ssp_rk3",
+      "dt": 0.003,
+      "Nt": 2094,
+      "t_final": 6.283185307179586,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "cfl_estimate": 0.7,
+        "output_dt": 0.01
+      }
+    }
+  },
+  {
+    "plan_id": "plan_09_fv_upwind_adaptive_mesh",
+    "description": "Finite volume upwind scheme with adaptive mesh refinement and second-order SSP RK2 time stepping",
+    "literature_reference": "LeVeque (2002), finite-volume and upwind ideas for transport.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 128,
+      "Ny": 128,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "flux_type": "upwind",
+        "reconstruction": "piecewise_constant",
+        "adaptive_mesh_refinement": true,
+        "refinement_criteria": "gradient_magnitude"
+      }
+    },
+    "time_stepping": {
+      "method": "ssp_rk2",
+      "dt": 0.0025,
+      "Nt": 2513,
+      "t_final": 6.283185307179586,
+      "explicit_or_implicit": "explicit",
+      "order": 2,
+      "extra_parameters": {
+        "cfl_estimate": 0.8,
+        "output_dt": 0.01
+      }
+    }
+  },
+  {
+    "plan_id": "plan_10_fv_godunov_tvd_eno3_ssprk3",
+    "description": "Finite volume Godunov scheme with 3rd-order ENO reconstruction and SSP RK3 explicit time stepping",
+    "literature_reference": "LeVeque (2002), Godunov/TVD finite-volume schemes.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 192,
+      "Ny": 192,
+      "Nz": null,
+      "order": 3,
+      "extra_parameters": {
+        "flux_type": "godunov",
+        "reconstruction": "ENO3",
+        "limiter": null
+      }
+    },
+    "time_stepping": {
+      "method": "ssp_rk3",
+      "dt": 0.0015,
+      "Nt": 4189,
+      "t_final": 6.283185307179586,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "cfl_estimate": 0.8,
+        "output_dt": 0.01
+      }
+    }
+  }
+]

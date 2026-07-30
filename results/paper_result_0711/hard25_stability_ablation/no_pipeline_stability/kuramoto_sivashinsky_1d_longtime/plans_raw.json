@@ -1,0 +1,248 @@
+[
+  {
+    "plan_id": "plan_01_spectral_ETDRK4",
+    "description": "Use a Fourier spectral method for spatial discretization with 512 modes to exploit periodicity and high accuracy. Time integration with the Exponential Time Differencing Runge-Kutta 4th order (ETDRK4) method, well-suited for stiff nonlinear PDEs like Kuramoto-Sivashinsky over long time intervals.",
+    "literature_reference": "Cox and Matthews, J. Comput. Phys., 2002",
+    "spatial_discretization": {
+      "scheme": "Fourier spectral",
+      "Nx": 512,
+      "Ny": null,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "domain_length": 100.53096491487338,
+        "periodic": true
+      }
+    },
+    "time_stepping": {
+      "method": "ETDRK4",
+      "dt": 0.25,
+      "Nt": 400,
+      "t_final": 100.0,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_02_finite_difference_4th_order_RK4",
+    "description": "Use a 4th-order finite difference scheme for spatial derivatives on a uniform grid with 1024 points. Time integration with classical explicit Runge-Kutta 4th order (RK4) method with small timestep to handle stiffness and ensure stability.",
+    "literature_reference": "Lele, J. Comput. Phys., 1992",
+    "spatial_discretization": {
+      "scheme": "finite difference",
+      "Nx": 1024,
+      "Ny": null,
+      "Nz": null,
+      "order": 4,
+      "extra_parameters": {
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "RK4",
+      "dt": 0.01,
+      "Nt": 10000,
+      "t_final": 100.0,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_03_pseudospectral_Crank_Nicolson_AB2",
+    "description": "Pseudospectral method with FFT for spatial discretization using 256 modes. Time stepping with semi-implicit Crank-Nicolson for linear terms and Adams-Bashforth 2nd order for nonlinear terms to improve stability and efficiency.",
+    "literature_reference": "Trefethen, Spectral Methods in MATLAB, 2000",
+    "spatial_discretization": {
+      "scheme": "Fourier pseudospectral",
+      "Nx": 256,
+      "Ny": null,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "periodic": true
+      }
+    },
+    "time_stepping": {
+      "method": "Crank-Nicolson + Adams-Bashforth 2",
+      "dt": 0.1,
+      "Nt": 1000,
+      "t_final": 100.0,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 2,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_04_finite_volume_upwind_RK3",
+    "description": "Finite volume method with 1st order upwind scheme for nonlinear convection term and central differences for diffusion terms on 512 cells. Time integration with strong stability preserving Runge-Kutta 3rd order (SSP-RK3) explicit method.",
+    "literature_reference": "Gottlieb and Shu, SIAM Review, 1998",
+    "spatial_discretization": {
+      "scheme": "finite volume",
+      "Nx": 512,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "boundary_conditions": "periodic",
+        "flux_splitting": "upwind"
+      }
+    },
+    "time_stepping": {
+      "method": "SSP-RK3",
+      "dt": 0.005,
+      "Nt": 20000,
+      "t_final": 100.0,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_05_spectral_deferred_correction",
+    "description": "Fourier spectral spatial discretization with 384 modes combined with spectral deferred correction (SDC) time stepping to achieve high order accuracy and stability for long time integration.",
+    "literature_reference": "Dutt, Greengard, and Rokhlin, BIT Numerical Mathematics, 2000",
+    "spatial_discretization": {
+      "scheme": "Fourier spectral",
+      "Nx": 384,
+      "Ny": null,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "periodic": true
+      }
+    },
+    "time_stepping": {
+      "method": "Spectral Deferred Correction",
+      "dt": 0.2,
+      "Nt": 500,
+      "t_final": 100.0,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {
+        "correction_iterations": 3
+      }
+    }
+  },
+  {
+    "plan_id": "plan_06_finite_difference_2nd_order_IMEX",
+    "description": "Use 2nd order finite difference scheme on 2048 points for spatial discretization. Time stepping with an IMEX (Implicit-Explicit) scheme treating linear stiff terms implicitly and nonlinear terms explicitly for stability and efficiency.",
+    "literature_reference": "Ascher, Ruuth, and Spiteri, SIAM J. Numer. Anal., 1997",
+    "spatial_discretization": {
+      "scheme": "finite difference",
+      "Nx": 2048,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "IMEX Runge-Kutta",
+      "dt": 0.05,
+      "Nt": 2000,
+      "t_final": 100.0,
+      "explicit_or_implicit": "implicit-explicit",
+      "order": 3,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_07_chebyshev_collocation_BDF2",
+    "description": "Chebyshev spectral collocation method for spatial discretization with 256 points mapped to periodic domain. Time stepping with second order backward differentiation formula (BDF2) implicit method for stiff terms.",
+    "literature_reference": "Trefethen, Spectral Methods in MATLAB, 2000",
+    "spatial_discretization": {
+      "scheme": "Chebyshev spectral collocation",
+      "Nx": 256,
+      "Ny": null,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "domain_mapping": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "BDF2",
+      "dt": 0.1,
+      "Nt": 1000,
+      "t_final": 100.0,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_08_discontinuous_galerkin_RKDG",
+    "description": "Discontinuous Galerkin method with polynomial degree 3 on 128 elements for spatial discretization. Time integration with explicit strong stability preserving Runge-Kutta (SSP-RK) method of order 3.",
+    "literature_reference": "Cockburn and Shu, J. Sci. Comput., 1998",
+    "spatial_discretization": {
+      "scheme": "discontinuous Galerkin",
+      "Nx": 128,
+      "Ny": null,
+      "Nz": null,
+      "order": 3,
+      "extra_parameters": {
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "SSP-RK3",
+      "dt": 0.01,
+      "Nt": 10000,
+      "t_final": 100.0,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_09_pseudospectral_ETD_RK3",
+    "description": "Fourier pseudospectral method with 768 modes for spatial discretization. Time stepping with third order exponential time differencing Runge-Kutta (ETD-RK3) method to balance accuracy and computational cost.",
+    "literature_reference": "Kassam and Trefethen, SIAM J. Sci. Comput., 2005",
+    "spatial_discretization": {
+      "scheme": "Fourier pseudospectral",
+      "Nx": 768,
+      "Ny": null,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "periodic": true
+      }
+    },
+    "time_stepping": {
+      "method": "ETD-RK3",
+      "dt": 0.15,
+      "Nt": 667,
+      "t_final": 100.0,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_10_finite_difference_6th_order_RKF45_adaptive",
+    "description": "Use 6th order finite difference scheme on 512 points for spatial discretization. Time integration with adaptive Runge-Kutta-Fehlberg 4(5) method with adaptive timestep control to efficiently handle stiffness and long time integration.",
+    "literature_reference": "Fehlberg, NASA Technical Report R-315, 1969",
+    "spatial_discretization": {
+      "scheme": "finite difference",
+      "Nx": 512,
+      "Ny": null,
+      "Nz": null,
+      "order": 6,
+      "extra_parameters": {
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "RKF45 adaptive",
+      "dt": null,
+      "Nt": null,
+      "t_final": 100.0,
+      "explicit_or_implicit": "explicit",
+      "order": 5,
+      "extra_parameters": {
+        "tolerance": 1e-06
+      }
+    }
+  }
+]

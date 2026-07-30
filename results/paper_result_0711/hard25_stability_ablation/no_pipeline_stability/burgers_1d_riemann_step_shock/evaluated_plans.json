@@ -1,0 +1,218 @@
+[
+  {
+    "plan_id": "plan_5_fdm_weno5_explicit_rk3",
+    "plan": {
+      "plan_id": "plan_5_fdm_weno5_explicit_rk3",
+      "description": "Fifth-order Weighted Essentially Non-Oscillatory (WENO5) finite difference scheme for spatial discretization to sharply capture shocks without spurious oscillations. Time integration with explicit SSP RK3 method. 400 grid points.",
+      "literature_reference": "Jiang, G.-S., & Shu, C.-W. (1996). Efficient implementation of weighted ENO schemes.",
+      "spatial_discretization": {
+        "scheme": "Finite Difference Method (FDM) WENO5",
+        "Nx": 400,
+        "Ny": null,
+        "Nz": null,
+        "order": 5,
+        "extra_parameters": {
+          "mesh_type": "uniform"
+        }
+      },
+      "time_stepping": {
+        "method": "SSP Runge-Kutta 3",
+        "dt": 0.0008,
+        "Nt": null,
+        "t_final": 0.6,
+        "explicit_or_implicit": "explicit",
+        "order": 3,
+        "extra_parameters": {}
+      },
+      "_llm_score": 95,
+      "_llm_score_rationale": "WENO5 is state-of-the-art for shock capturing with minimal oscillations and high accuracy. RK3 is well-suited for explicit time integration. Computational cost is higher but justified by accuracy."
+    },
+    "error": "Solver failed after 3 attempts in Dense_R2.\nFailure: Stability Error: Numerical instability detected during solver execution: underflow encountered in square; underflow encountered in multiply; underflow encountered in square\nHint: Reduce time step (dt) or check CFL.",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": false,
+    "last_failed_phase": "dense",
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 2,
+    "total_coarse_attempts": 2,
+    "total_dense_attempts": 0,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 93.2410979270935
+  },
+  {
+    "plan_id": "plan_3_fvm_hllc_second_order",
+    "plan": {
+      "plan_id": "plan_3_fvm_hllc_second_order",
+      "description": "Finite Volume Method with HLLC approximate Riemann solver, second-order MUSCL reconstruction with van Leer limiter. 300 cells. Time integration with explicit RK4 method for accuracy.",
+      "literature_reference": "Toro, E. F. (2009). Riemann Solvers and Numerical Methods for Fluid Dynamics.",
+      "spatial_discretization": {
+        "scheme": "Finite Volume Method (FVM) with HLLC flux and MUSCL reconstruction",
+        "Nx": 300,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "limiter": "van Leer",
+          "mesh_type": "uniform"
+        }
+      },
+      "time_stepping": {
+        "method": "Classical Runge-Kutta 4 (RK4)",
+        "dt": 0.0015,
+        "Nt": null,
+        "t_final": 0.6,
+        "explicit_or_implicit": "explicit",
+        "order": 4,
+        "extra_parameters": {}
+      },
+      "_llm_score": 91,
+      "_llm_score_rationale": "HLLC flux with MUSCL-van Leer and RK4 time stepping offers high accuracy for shocks and smooth regions, with reasonable computational cost and clear implementation. Good balance of accuracy and efficiency."
+    },
+    "error": "Solver failed after 1 attempts in Coarse_R2.\nFailure: Shape/Index Error: Solver execution failed with runtime error: operands could not be broadcast together with shapes (75,) (74,) \nHint: Rebuild coarse-grid array sizes and boundary indexing carefully.",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": false,
+    "dense_evaluation_passed": false,
+    "last_failed_phase": "coarse",
+    "coarse_failure_rounds": 2,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 0,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 20.092269897460938
+  },
+  {
+    "plan_id": "plan_10_fvm_kurganov_tadmor_central_scheme",
+    "plan": {
+      "plan_id": "plan_10_fvm_kurganov_tadmor_central_scheme",
+      "description": "Central-upwind finite volume scheme by Kurganov and Tadmor, second-order with minmod limiter, designed for non-oscillatory shock capturing without Riemann solvers. 350 cells. Time integration with SSP RK3 explicit method.",
+      "literature_reference": "Kurganov, A., & Tadmor, E. (2000). New high-resolution central schemes for nonlinear conservation laws and convection–diffusion equations.",
+      "spatial_discretization": {
+        "scheme": "Finite Volume Method (FVM) Kurganov-Tadmor central scheme",
+        "Nx": 350,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "limiter": "minmod",
+          "mesh_type": "uniform"
+        }
+      },
+      "time_stepping": {
+        "method": "SSP Runge-Kutta 3",
+        "dt": 0.0012,
+        "Nt": null,
+        "t_final": 0.6,
+        "explicit_or_implicit": "explicit",
+        "order": 3,
+        "extra_parameters": {}
+      },
+      "_llm_score": 90,
+      "_llm_score_rationale": "Kurganov-Tadmor central schemes are non-oscillatory, second-order, and avoid Riemann solvers, making them efficient and accurate for shocks. Implementation is clear and cost is moderate."
+    },
+    "error": "Solver failed after 1 attempts in Coarse_R2.\nFailure: Stability Error: Numerical instability detected during solver execution: underflow encountered in square; underflow encountered in square; underflow encountered in multiply\nHint: Reduce time step (dt) or check CFL.",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": false,
+    "dense_evaluation_passed": false,
+    "last_failed_phase": "coarse",
+    "coarse_failure_rounds": 2,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 0,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 21.896164894104004
+  },
+  {
+    "plan_id": "plan_2_fvm_rusanov_second_order",
+    "plan": {
+      "plan_id": "plan_2_fvm_rusanov_second_order",
+      "description": "Second-order Finite Volume Method using Rusanov (local Lax-Friedrichs) flux with MUSCL reconstruction and minmod limiter to reduce oscillations near the shock. 400 cells for better resolution. Time stepping with SSP RK3 explicit method.",
+      "literature_reference": "Toro, E. F. (2009). Riemann Solvers and Numerical Methods for Fluid Dynamics.",
+      "spatial_discretization": {
+        "scheme": "Finite Volume Method (FVM) with Rusanov flux and MUSCL reconstruction",
+        "Nx": 400,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "limiter": "minmod",
+          "mesh_type": "uniform"
+        }
+      },
+      "time_stepping": {
+        "method": "Strong Stability Preserving Runge-Kutta 3 (SSP RK3)",
+        "dt": 0.001,
+        "Nt": null,
+        "t_final": 0.6,
+        "explicit_or_implicit": "explicit",
+        "order": 3,
+        "extra_parameters": {}
+      },
+      "_llm_score": 89,
+      "_llm_score_rationale": "Second-order FVM with MUSCL and minmod limiter balances accuracy and stability for shocks. Rusanov flux is robust and the higher resolution (400 cells) improves accuracy, though cost is higher than first-order."
+    },
+    "error": "Solver failed after 1 attempts in Coarse_R2.\nFailure: Shape/Index Error: Solver execution failed with runtime error: could not broadcast input array from shape (100,) into shape (99,)\nHint: Rebuild coarse-grid array sizes and boundary indexing carefully.",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": false,
+    "dense_evaluation_passed": false,
+    "last_failed_phase": "coarse",
+    "coarse_failure_rounds": 2,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 0,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 19.36663794517517
+  },
+  {
+    "plan_id": "plan_1_fvm_godunov_first_order",
+    "plan": {
+      "plan_id": "plan_1_fvm_godunov_first_order",
+      "description": "Use a first-order Finite Volume Method with Godunov flux to capture the shock accurately. Spatial discretization with 200 uniform cells. Time integration with explicit forward Euler, CFL-based dt, final time 0.6.",
+      "literature_reference": "Godunov, S. K. (1959). A difference method for numerical calculation of discontinuous solutions of the equations of hydrodynamics.",
+      "spatial_discretization": {
+        "scheme": "Finite Volume Method (FVM) with Godunov flux",
+        "Nx": 200,
+        "Ny": null,
+        "Nz": null,
+        "order": 1,
+        "extra_parameters": {
+          "mesh_type": "uniform",
+          "reconstruction": "piecewise constant"
+        }
+      },
+      "time_stepping": {
+        "method": "Forward Euler",
+        "dt": 0.002,
+        "Nt": null,
+        "t_final": 0.6,
+        "explicit_or_implicit": "explicit",
+        "order": 1,
+        "extra_parameters": {
+          "CFL": 0.9
+        }
+      },
+      "_llm_score": 80,
+      "_llm_score_rationale": "Godunov's method is robust and captures shocks correctly, but being first-order, it is more diffusive and less accurate than higher-order schemes. Computational cost and implementation are straightforward."
+    },
+    "error": "Solver failed after 1 attempts in Coarse_R2.\nFailure: Stability Error: Numerical instability detected during solver execution: underflow encountered in square; underflow encountered in square; underflow encountered in square\nHint: Reduce time step (dt) or check CFL.",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": false,
+    "dense_evaluation_passed": false,
+    "last_failed_phase": "coarse",
+    "coarse_failure_rounds": 2,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 0,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 21.08118200302124
+  }
+]

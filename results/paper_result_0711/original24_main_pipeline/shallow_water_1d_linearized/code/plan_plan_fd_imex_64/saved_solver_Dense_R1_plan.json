@@ -1,0 +1,49 @@
+{
+  "plan_id": "plan_fd_imex_64",
+  "description": "Finite difference spatial discretization with IMEX Runge-Kutta time stepping (explicit for advection, implicit for coupling) on medium grid",
+  "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+  "spatial_discretization": {
+    "scheme": "finite_difference",
+    "Nx": 64,
+    "Ny": null,
+    "Nz": null,
+    "order": 2,
+    "extra_parameters": {
+      "boundary_conditions": "periodic",
+      "derivative_approximation": "central_difference"
+    }
+  },
+  "time_stepping": {
+    "method": "IMEX RK",
+    "dt": 0.02,
+    "Nt": 100,
+    "t_final": 2.0,
+    "explicit_or_implicit": "semi-implicit",
+    "order": 3,
+    "extra_parameters": {
+      "output_dt": 0.02,
+      "implicit_terms": [
+        "coupling terms"
+      ],
+      "explicit_terms": [
+        "advection terms"
+      ]
+    }
+  },
+  "_plan_evaluation": {
+    "plan_id": "plan_fd_imex_64",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  "_llm_score": 100,
+  "_llm_score_rationale": "Accepted without red flags; IMEX RK is robust for mixed problems, though for this linear, nonstiff PDE, the benefit over explicit is marginal."
+}

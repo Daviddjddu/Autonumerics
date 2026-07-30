@@ -1,0 +1,264 @@
+[
+  {
+    "plan_id": "plan_01_fem_linear_lagrange",
+    "description": "Steady 1D convection-diffusion solved with linear Lagrange finite elements and Galerkin formulation.",
+    "literature_reference": "Brenner & Scott (2008), conforming Galerkin finite elements.",
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 100,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "element_type": "Lagrange",
+        "stabilization": "none",
+        "mesh_type": "uniform"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_02_fem_linear_lagrange_suprress_oscillations",
+    "description": "Linear Lagrange FEM with Streamline Upwind Petrov-Galerkin (SUPG) stabilization to handle boundary layer and reduce spurious oscillations.",
+    "literature_reference": "Brenner & Scott (2008), conforming Galerkin finite elements with SUPG stabilization.",
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 100,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "element_type": "Lagrange",
+        "stabilization": "SUPG",
+        "mesh_type": "uniform"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_03_fem_quadratic_lagrange",
+    "description": "Higher-order quadratic Lagrange finite elements for improved accuracy in boundary layer resolution without stabilization.",
+    "literature_reference": "Brenner & Scott (2008), higher-order conforming Galerkin finite elements.",
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 50,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "element_type": "Lagrange",
+        "stabilization": "none",
+        "mesh_type": "uniform"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_04_fd_central_difference",
+    "description": "Second-order central finite difference discretization of steady convection-diffusion with uniform grid and Dirichlet BCs.",
+    "literature_reference": "Strikwerda (2004), finite-difference elliptic discretizations.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 200,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "stencil": "central",
+        "mesh_type": "uniform"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_05_fd_upwind_difference",
+    "description": "First-order upwind finite difference scheme for convection term combined with second-order central difference for diffusion to stabilize boundary layer solution.",
+    "literature_reference": "Strikwerda (2004), finite-difference elliptic discretizations with upwind for convection.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 200,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "stencil": "upwind",
+        "mesh_type": "uniform",
+        "mixed_order": true,
+        "diffusion_order": 2
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_06_fd_central_difference_refined_mesh",
+    "description": "Second-order central finite difference with refined mesh (Nx=400) to better resolve sharp boundary layer without stabilization.",
+    "literature_reference": "Strikwerda (2004), finite-difference elliptic discretizations.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 400,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "stencil": "central",
+        "mesh_type": "uniform"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_07_fem_linear_lagrange_layer_refined",
+    "description": "Linear Lagrange FEM with mesh refinement near x=1 to resolve boundary layer accurately without stabilization.",
+    "literature_reference": "Brenner & Scott (2008), conforming Galerkin finite elements with mesh adaptivity.",
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 100,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "element_type": "Lagrange",
+        "stabilization": "none",
+        "mesh_type": "graded",
+        "mesh_refinement_region": "[0.8,1.0]",
+        "mesh_refinement_factor": 4
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_08_fem_linear_lagrange_supg_layer_refined",
+    "description": "Linear Lagrange FEM with SUPG stabilization and mesh refinement near boundary layer for robust and accurate solution.",
+    "literature_reference": "Brenner & Scott (2008), conforming Galerkin finite elements with SUPG stabilization and mesh adaptivity.",
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 100,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "element_type": "Lagrange",
+        "stabilization": "SUPG",
+        "mesh_type": "graded",
+        "mesh_refinement_region": "[0.8,1.0]",
+        "mesh_refinement_factor": 4
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_09_fd_scharfetter_gummel",
+    "description": "Finite difference discretization using Scharfetter-Gummel scheme tailored for convection-diffusion to handle boundary layers robustly.",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 200,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "stencil": "Scharfetter-Gummel",
+        "mesh_type": "uniform"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_10_fem_discontinuous_galerkin",
+    "description": "Discontinuous Galerkin FEM with linear polynomials and upwind flux for convection term to capture boundary layer with stability and local conservation.",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 80,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "element_type": "discontinuous_galerkin",
+        "flux_type": "upwind",
+        "mesh_type": "uniform"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  }
+]

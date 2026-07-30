@@ -1,0 +1,22 @@
+{
+  "best_plan_id": "fem_linear_lagrange",
+  "reasoning": "The 'fd_upwind_fast_marching' plan must be discarded due to a stability error and solver failure. The 'fem_quadratic_lagrange' and 'fd_second_order_eno' plans both yield extremely large residuals (relative_residual ≈ 2.0 and ≈ 1.4, respectively), indicating severe inaccuracy or solver failure. In contrast, 'fem_linear_lagrange' achieves a very small relative residual (3.4e-7) and a reasonable runtime (0.09s), indicating a stable and accurate solution. All plans use appropriate discretizations and boundary treatments for the Eikonal equation with obstacle, but only 'fem_linear_lagrange' produces a numerically sane result. Therefore, it is selected as the best plan.",
+  "ranking": [
+    {
+      "plan_id": "fem_linear_lagrange",
+      "rank": 1
+    },
+    {
+      "plan_id": "fd_second_order_eno",
+      "rank": 2
+    },
+    {
+      "plan_id": "fem_quadratic_lagrange",
+      "rank": 3
+    },
+    {
+      "plan_id": "fd_upwind_fast_marching",
+      "rank": 4
+    }
+  ]
+}

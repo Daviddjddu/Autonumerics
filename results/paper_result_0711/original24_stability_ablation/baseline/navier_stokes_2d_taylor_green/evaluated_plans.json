@@ -1,0 +1,394 @@
+[
+  {
+    "plan_id": "plan_fd_implicit_cn_128",
+    "plan": {
+      "plan_id": "plan_fd_implicit_cn_128",
+      "description": "Implicit finite difference spatial discretization with Crank-Nicolson time stepping on a 128x128 grid for periodic 2D Navier-Stokes.",
+      "literature_reference": "Strikwerda (2004), implicit finite-difference schemes and Crank-Nicolson time discretization.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 128,
+        "Ny": 128,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "stencil": "central_difference",
+          "periodic_bc": true
+        }
+      },
+      "time_stepping": {
+        "method": "Crank-Nicolson",
+        "dt": 0.005,
+        "Nt": 200,
+        "t_final": 1.0,
+        "explicit_or_implicit": "implicit",
+        "order": 2,
+        "extra_parameters": {
+          "solver": "iterative_linear_solver",
+          "tolerance": 1e-08
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_implicit_cn_128",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Implicit Crank-Nicolson with 2nd-order FD on a 128x128 grid is robust, accurate, and efficient for diffusion-dominated incompressible Navier–Stokes with periodic BCs; pre-execution evaluation is fully positive."
+    },
+    "metrics": {
+      "runtime_s": 14.563541889190674,
+      "l2_error": 6.860304937149303e-06,
+      "max_error": 7.220101593203212e-06,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "analytic_error_note": null,
+      "explicit_l2_required": true,
+      "quality_metric_valid": true,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/original24_maxwell_ns_ablation_rerun_2026-07-11/ablation_2026-07-11_19-06-55/baseline/run_navier_stokes_2d_taylor_green_2026-07-11_19-13-12/code/plan_plan_fd_implicit_cn_128/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 14.760112762451172
+  },
+  {
+    "plan_id": "plan_fem_cn_128",
+    "plan": {
+      "plan_id": "plan_fem_cn_128",
+      "description": "Second-order finite element method with Crank-Nicolson time stepping on 128x128 mesh for improved accuracy.",
+      "literature_reference": "Brenner & Scott (2008), Crank-Nicolson FEM for Navier-Stokes.",
+      "spatial_discretization": {
+        "scheme": "fem",
+        "Nx": 128,
+        "Ny": 128,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "element_type": "Q2",
+          "periodic_bc": true,
+          "mesh_type": "structured"
+        }
+      },
+      "time_stepping": {
+        "method": "Crank-Nicolson",
+        "dt": 0.005,
+        "Nt": 200,
+        "t_final": 1.0,
+        "explicit_or_implicit": "implicit",
+        "order": 2,
+        "extra_parameters": {
+          "solver": "gmres_with_preconditioning"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fem_cn_128",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Second-order FEM with Crank-Nicolson on 128x128 mesh is robust, accurate, and efficient for this PDE; pre-execution evaluation is fully positive."
+    },
+    "metrics": {
+      "runtime_s": 13.85444974899292,
+      "l2_error": 1.4050414964491021e-05,
+      "max_error": 1.4938277764932837e-05,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "analytic_error_note": null,
+      "explicit_l2_required": true,
+      "quality_metric_valid": true,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/original24_maxwell_ns_ablation_rerun_2026-07-11/ablation_2026-07-11_19-06-55/baseline/run_navier_stokes_2d_taylor_green_2026-07-11_19-13-12/code/plan_plan_fem_cn_128/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 14.011725187301636
+  },
+  {
+    "plan_id": "plan_adi_128",
+    "plan": {
+      "plan_id": "plan_adi_128",
+      "description": "Alternating Direction Implicit (ADI) method with second-order finite difference spatial discretization on 128x128 grid for efficient implicit treatment.",
+      "literature_reference": "Strikwerda (2004), ADI schemes for parabolic PDEs.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 128,
+        "Ny": 128,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "stencil": "central_difference",
+          "periodic_bc": true
+        }
+      },
+      "time_stepping": {
+        "method": "ADI",
+        "dt": 0.01,
+        "Nt": 100,
+        "t_final": 1.0,
+        "explicit_or_implicit": "implicit",
+        "order": 2,
+        "extra_parameters": {
+          "splitting": "directional",
+          "solver": "tridiagonal_solver"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_adi_128",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "ADI is a reasonable multidimensional diffusion strategy.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 98,
+      "_llm_score_rationale": "ADI is efficient and stable for multidimensional diffusion, and 128x128 grid gives good resolution; slightly less general than full implicit CN but still highly suitable per evaluation."
+    },
+    "metrics": {
+      "runtime_s": 19.754250049591064,
+      "l2_error": 2.8784254264531377e-05,
+      "max_error": 3.076906689938506e-05,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 1,
+      "restart_round": 2,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "analytic_error_note": null,
+      "explicit_l2_required": true,
+      "quality_metric_valid": true,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/original24_maxwell_ns_ablation_rerun_2026-07-11/ablation_2026-07-11_19-06-55/baseline/run_navier_stokes_2d_taylor_green_2026-07-11_19-13-12/code/plan_plan_adi_128/code_Dense_R2_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 1,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 38.63744497299194
+  },
+  {
+    "plan_id": "plan_pseudo_spectral_imex_128",
+    "plan": {
+      "plan_id": "plan_pseudo_spectral_imex_128",
+      "description": "Pseudo-spectral Fourier method with IMEX time stepping on 128x128 grid balancing nonlinear convection and viscous diffusion.",
+      "literature_reference": null,
+      "spatial_discretization": {
+        "scheme": "spectral",
+        "Nx": 128,
+        "Ny": 128,
+        "Nz": null,
+        "order": null,
+        "extra_parameters": {
+          "basis": "Fourier",
+          "dealiasing": "2/3-rule",
+          "periodic_bc": true
+        }
+      },
+      "time_stepping": {
+        "method": "IMEX Euler",
+        "dt": 0.005,
+        "Nt": 200,
+        "t_final": 1.0,
+        "explicit_or_implicit": "semi-implicit",
+        "order": 1,
+        "extra_parameters": {
+          "implicit_part": "viscous diffusion",
+          "explicit_part": "nonlinear convection"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_pseudo_spectral_imex_128",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "Periodic boundary conditions are compatible with spectral discretization.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 98,
+      "_llm_score_rationale": "Pseudo-spectral IMEX on 128x128 grid is highly accurate and efficient for periodic, smooth problems; pre-execution evaluation is fully positive."
+    },
+    "error": "Solver failed after 1 attempts in Coarse_R2.\nFailure: Stability Error: Numerical instability detected during solver execution: underflow encountered in ifft; underflow encountered in divide; underflow encountered in divide\nHint: Reduce time step (dt) or check CFL.",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": false,
+    "dense_evaluation_passed": false,
+    "last_failed_phase": "coarse",
+    "coarse_failure_rounds": 2,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 0,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 27.15728521347046
+  },
+  {
+    "plan_id": "plan_spectral_pseudo_256",
+    "plan": {
+      "plan_id": "plan_spectral_pseudo_256",
+      "description": "Fourier spectral spatial discretization with semi-implicit IMEX time stepping on 256x256 grid exploiting periodicity and smoothness.",
+      "literature_reference": null,
+      "spatial_discretization": {
+        "scheme": "spectral",
+        "Nx": 256,
+        "Ny": 256,
+        "Nz": null,
+        "order": null,
+        "extra_parameters": {
+          "basis": "Fourier",
+          "dealiasing": "2/3-rule",
+          "periodic_bc": true
+        }
+      },
+      "time_stepping": {
+        "method": "IMEX Runge-Kutta",
+        "dt": 0.0025,
+        "Nt": 400,
+        "t_final": 1.0,
+        "explicit_or_implicit": "semi-implicit",
+        "order": 3,
+        "extra_parameters": {
+          "implicit_part": "viscous diffusion",
+          "explicit_part": "nonlinear convection"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_spectral_pseudo_256",
+        "verdict": "accept_with_modification",
+        "total_score": 97.3,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 82,
+        "red_flags": [],
+        "recommended_changes": [
+          "Time-history storage may be expensive; consider saving only diagnostics/final state."
+        ],
+        "reasoning_summary": "Periodic boundary conditions are compatible with spectral discretization. Time-history storage may be expensive; consider saving only diagnostics/final state.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 97,
+      "_llm_score_rationale": "Spectral Fourier with IMEX on 256x256 grid is highly accurate and efficient for periodic, smooth problems, but high cost and storage requirements slightly reduce the score despite excellent stability and accuracy."
+    },
+    "metrics": {
+      "runtime_s": 17.11757779121399,
+      "l2_error": 4.999834581555533e-07,
+      "max_error": 4.900831234166958e-07,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "analytic_error_note": null,
+      "explicit_l2_required": true,
+      "quality_metric_valid": true,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/original24_maxwell_ns_ablation_rerun_2026-07-11/ablation_2026-07-11_19-06-55/baseline/run_navier_stokes_2d_taylor_green_2026-07-11_19-13-12/code/plan_plan_spectral_pseudo_256/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 17.320667266845703
+  }
+]

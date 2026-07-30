@@ -1,0 +1,46 @@
+[
+  {
+    "plan_id": "plan_fem_p1_mesh_grading_singularity",
+    "duplicate_of": "plan_fem_p1_uniform_mesh",
+    "signature": [
+      "finite_element_galerkin",
+      1,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "plan_id": "plan_fd_2nd_order_nonuniform_grid",
+    "duplicate_of": "plan_fd_5pt_uniform_grid",
+    "signature": [
+      "finite_difference",
+      2,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "plan_id": "plan_fd_multigrid_solver",
+    "duplicate_of": "plan_fd_5pt_uniform_grid",
+    "signature": [
+      "finite_difference",
+      2,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "plan_id": "plan_fem_mixed_method",
+    "duplicate_of": "plan_fem_p1_uniform_mesh",
+    "signature": [
+      "finite_element_galerkin",
+      1,
+      null,
+      null,
+      null
+    ]
+  }
+]

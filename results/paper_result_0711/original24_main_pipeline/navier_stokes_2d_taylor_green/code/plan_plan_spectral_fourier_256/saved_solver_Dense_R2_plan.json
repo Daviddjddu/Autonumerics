@@ -1,0 +1,46 @@
+{
+  "plan_id": "plan_spectral_fourier_256",
+  "description": "Fourier spectral method in space with 256x256 modes and semi-implicit IMEX time stepping for nonlinear convection and viscous diffusion.",
+  "literature_reference": null,
+  "spatial_discretization": {
+    "scheme": "spectral",
+    "Nx": 256,
+    "Ny": 256,
+    "Nz": null,
+    "order": null,
+    "extra_parameters": {
+      "basis": "Fourier",
+      "periodic_bc": true,
+      "dealiasing": "2/3-rule"
+    }
+  },
+  "time_stepping": {
+    "method": "IMEX Runge-Kutta",
+    "dt": 0.005,
+    "Nt": 200,
+    "t_final": 1.0,
+    "explicit_or_implicit": "semi-implicit",
+    "order": 3,
+    "extra_parameters": {
+      "implicit_for_diffusion": true,
+      "explicit_for_nonlinear": true,
+      "output_dt": 0.01
+    }
+  },
+  "_plan_evaluation": {
+    "plan_id": "plan_spectral_fourier_256",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "Periodic boundary conditions are compatible with spectral discretization.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  "_llm_score": 100,
+  "_llm_score_rationale": "Fourier spectral methods are optimal for periodic domains, and the IMEX scheme efficiently handles nonlinear and diffusive terms with high accuracy and stability. Pre-execution evaluation is fully positive."
+}

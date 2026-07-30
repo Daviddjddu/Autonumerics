@@ -1,0 +1,52 @@
+[
+  {
+    "plan_id": "plan_01_fd_cn_100",
+    "score": 100,
+    "rationale": "Crank-Nicolson with central differences is stable and accurate for convection-diffusion, and the plan is fully accepted by the evaluator with no red flags."
+  },
+  {
+    "plan_id": "plan_02_fv_upwind_rk3_200",
+    "score": 89,
+    "rationale": "Upwind FV with explicit RK3 is suitable for advection but explicit time stepping is restrictive for diffusion; evaluator recommends implicit/IMEX for better stability."
+  },
+  {
+    "plan_id": "plan_03_fv_godunov_tvd_rk3_400",
+    "score": 83,
+    "rationale": "Godunov/TVD with explicit RK3 is high-resolution for shocks but explicit time stepping is stability-limited for diffusion; evaluator suggests implicit/IMEX for robustness."
+  },
+  {
+    "plan_id": "plan_04_spectral_fourier_imex_128",
+    "score": 100,
+    "rationale": "Spectral Fourier with IMEX is highly stable and accurate for periodic convection-diffusion; fully accepted by evaluator with no issues."
+  },
+  {
+    "plan_id": "plan_05_fem_crank_nicolson_50",
+    "score": 100,
+    "rationale": "FEM with Crank-Nicolson is robust and stable, though low spatial resolution; fully accepted by evaluator with no red flags."
+  },
+  {
+    "plan_id": "plan_06_fv_weno5_rk3_256",
+    "score": 89,
+    "rationale": "WENO5 FV with explicit RK3 is high-order and accurate for transport, but explicit time stepping is restrictive for diffusion; evaluator recommends implicit/IMEX."
+  },
+  {
+    "plan_id": "plan_07_fd_upwind_euler_100",
+    "score": 80,
+    "rationale": "First-order upwind with explicit Euler is stable only with very small dt and is low order; evaluator flags stability and recommends higher-order or implicit/IMEX."
+  },
+  {
+    "plan_id": "plan_08_fem_backward_euler_100",
+    "score": 100,
+    "rationale": "FEM with backward Euler is robust and unconditionally stable, suitable for diffusion; fully accepted by evaluator."
+  },
+  {
+    "plan_id": "plan_09_spectral_fourier_explicit_rk4_64",
+    "score": 80,
+    "rationale": "Spectral with explicit RK4 is accurate for smooth solutions but explicit time stepping is restrictive for diffusion; evaluator flags stability and recommends implicit/IMEX."
+  },
+  {
+    "plan_id": "plan_10_fv_central_diffusion_upwind_convection_imex_128",
+    "score": 100,
+    "rationale": "IMEX FV with upwind convection and central diffusion is stable and efficient for convection-diffusion; fully accepted by evaluator."
+  }
+]

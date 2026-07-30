@@ -1,0 +1,298 @@
+[
+  {
+    "plan_id": "plan_fem_quadratic_triangles",
+    "plan": {
+      "plan_id": "plan_fem_quadratic_triangles",
+      "description": "Quadratic Lagrange finite element method on an unstructured triangular mesh with Dirichlet BCs",
+      "literature_reference": "Brenner & Scott (2008), conforming Galerkin finite elements",
+      "spatial_discretization": {
+        "scheme": "fem",
+        "Nx": 50,
+        "Ny": 50,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "element_type": "triangular",
+          "mesh_type": "unstructured",
+          "mesh_generation": "uniform refinement"
+        }
+      },
+      "time_stepping": {
+        "method": null,
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": null,
+        "order": null,
+        "extra_parameters": {}
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fem_quadratic_triangles",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 98,
+      "_llm_score_rationale": "Quadratic FEM offers higher accuracy per degree of freedom than linear FEM or standard FD, with robust stability and flexibility. Slightly higher computational cost is justified by accuracy gain. Pre-execution evaluation is fully positive."
+    },
+    "branch_name": "coarse_to_dense",
+    "metrics": {
+      "branch_name": "coarse_to_dense",
+      "runtime_s": 0.24608373641967773,
+      "l2_error": 0.00020005722562150925,
+      "max_error": 0.00011865135058752863,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1,
+    "execution_stage_runtime_s": 0.24608373641967773
+  },
+  {
+    "plan_id": "plan_fd_9_point_laplacian_50x50",
+    "plan": {
+      "plan_id": "plan_fd_9_point_laplacian_50x50",
+      "description": "Finite difference discretization using a 9-point Laplacian stencil on a 50x50 grid with Dirichlet BCs",
+      "literature_reference": "Strikwerda (2004), finite-difference elliptic discretizations",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 50,
+        "Ny": 50,
+        "Nz": null,
+        "order": 4,
+        "extra_parameters": {
+          "stencil": "9-point Laplacian"
+        }
+      },
+      "time_stepping": {
+        "method": null,
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": null,
+        "order": null,
+        "extra_parameters": {}
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_9_point_laplacian_50x50",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 97,
+      "_llm_score_rationale": "The 9-point FD stencil provides higher (fourth) order accuracy than the standard 5-point, with similar stability and efficiency for this problem. Pre-execution evaluation is fully positive."
+    },
+    "branch_name": "coarse_to_dense",
+    "metrics": {
+      "branch_name": "coarse_to_dense",
+      "runtime_s": 1.0395758152008057,
+      "l2_error": 5.716435083565071e-07,
+      "max_error": 3.340595325362905e-07,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1,
+    "execution_stage_runtime_s": 1.0395758152008057
+  },
+  {
+    "plan_id": "plan_fd_50x50_dirichlet",
+    "plan": {
+      "plan_id": "plan_fd_50x50_dirichlet",
+      "description": "Second-order finite difference discretization on a 50x50 grid with Dirichlet BCs",
+      "literature_reference": "Strikwerda (2004), finite-difference elliptic discretizations",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 50,
+        "Ny": 50,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "stencil": "5-point Laplacian"
+        }
+      },
+      "time_stepping": {
+        "method": null,
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": null,
+        "order": null,
+        "extra_parameters": {}
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_50x50_dirichlet",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 95,
+      "_llm_score_rationale": "Standard 5-point finite difference discretization is robust, efficient, and well-suited for regular domains with Dirichlet BCs. Accuracy is second order; efficiency is high. Pre-execution evaluation is fully positive."
+    },
+    "branch_name": "coarse_to_dense",
+    "metrics": {
+      "branch_name": "coarse_to_dense",
+      "runtime_s": 0.07825899124145508,
+      "l2_error": 0.0001921089781969094,
+      "max_error": 0.00011478908074208372,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1,
+    "execution_stage_runtime_s": 0.07825899124145508
+  },
+  {
+    "plan_id": "plan_fem_linear_triangles",
+    "plan": {
+      "plan_id": "plan_fem_linear_triangles",
+      "description": "Linear Lagrange finite element method on an unstructured triangular mesh with Dirichlet BCs",
+      "literature_reference": "Brenner & Scott (2008), conforming Galerkin finite elements",
+      "spatial_discretization": {
+        "scheme": "fem",
+        "Nx": 50,
+        "Ny": 50,
+        "Nz": null,
+        "order": 1,
+        "extra_parameters": {
+          "element_type": "triangular",
+          "mesh_type": "unstructured",
+          "mesh_generation": "uniform refinement"
+        }
+      },
+      "time_stepping": {
+        "method": null,
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": null,
+        "order": null,
+        "extra_parameters": {}
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fem_linear_triangles",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 95,
+      "_llm_score_rationale": "Linear FEM on unstructured triangles is robust and flexible for complex geometries, though for this regular domain, it is slightly less efficient than FD. Accuracy is first order, but method is stable and pre-execution evaluation is fully positive."
+    },
+    "branch_name": "coarse_to_dense",
+    "metrics": {
+      "branch_name": "coarse_to_dense",
+      "runtime_s": 0.16955208778381348,
+      "l2_error": 0.00020005722562150925,
+      "max_error": 0.00011865135058752863,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1,
+    "execution_stage_runtime_s": 0.16955208778381348
+  }
+]

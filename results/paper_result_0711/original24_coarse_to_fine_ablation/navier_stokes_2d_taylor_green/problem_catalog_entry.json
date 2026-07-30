@@ -1,0 +1,45 @@
+{
+  "id": "navier_stokes_2d_taylor_green",
+  "family": "navier_stokes",
+  "dimension": 2,
+  "order": 2,
+  "time_dependent": true,
+  "linear": false,
+  "stiff": true,
+  "parameters": {
+    "nu": 0.01
+  },
+  "domain": {
+    "x": [
+      0.0,
+      "2*pi"
+    ],
+    "y": [
+      0.0,
+      "2*pi"
+    ]
+  },
+  "t_span": [
+    0.0,
+    1.0
+  ],
+  "boundary_conditions": {
+    "type": "periodic"
+  },
+  "analytic_solution": {
+    "fields": {
+      "u": "sin(x) * cos(y) * exp(-2*nu*t)",
+      "v": "-cos(x) * sin(y) * exp(-2*nu*t)",
+      "p": "0.25 * (cos(2*x) + cos(2*y)) * exp(-4*nu*t)"
+    },
+    "space_variables": [
+      "x",
+      "y"
+    ],
+    "field_order": [
+      "u",
+      "v"
+    ]
+  },
+  "description": "Solve the 2D incompressible Navier–Stokes equations u_t + (u·∇)u = -∇p + nu Δu, ∇·u=0 on [0,2π]×[0,2π], t∈[0,1], with periodic BCs.\n    Take viscosity nu=0.01 and use the Taylor–Green vortex exact solution:\n    u=sin(x)cos(y)exp(−2 nu t),  v=−cos(x)sin(y)exp(−2 nu t),\n    p=(1/4)(cos(2x)+cos(2y))exp(−4 nu t)."
+}

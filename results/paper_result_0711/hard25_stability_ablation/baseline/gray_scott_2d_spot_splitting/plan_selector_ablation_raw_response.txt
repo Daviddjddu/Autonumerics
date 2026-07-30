@@ -1,0 +1,10 @@
+{
+  "best_plan_id": "plan_fd_semi_implicit_128x128",
+  "reasoning": "All plans use appropriate periodic boundary conditions and stable, suitable time-stepping for a reaction-diffusion system. The plan_fd_semi_implicit_128x128 plan uses a semi-implicit IMEX Euler method with implicit diffusion and explicit reaction, which is well-suited for this type of problem. It also uses the finest spatial resolution (128x128), which is expected to yield higher accuracy. Its residual_l2 (0.0001900) and relative_residual (0.000322) are the lowest among all plans, indicating the most accurate solution. Its runtime (19.93s) is only slightly higher than the fastest plan (plan_fd_backward_euler_64x64 at 17.61s), but the accuracy gain is substantial. The other plans have higher residuals and/or coarser grids. Therefore, plan_fd_semi_implicit_128x128 offers the best balance of accuracy and efficiency.",
+  "ranking": [
+    {"plan_id": "plan_fd_semi_implicit_128x128", "rank": 1},
+    {"plan_id": "plan_fd_imex_rk2_100x100", "rank": 2},
+    {"plan_id": "plan_fd_cn_100x100", "rank": 3},
+    {"plan_id": "plan_fd_backward_euler_64x64", "rank": 4}
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "best_plan_id": "plan_fd_imex_rk3_150x150",
+  "reasoning": "All plans use appropriate periodic boundary conditions and stable time stepping for reaction-diffusion. No plan violates stability or discretization principles. Among the plans, 'plan_fd_imex_rk3_150x150' achieves the lowest residual errors (residual_l2: 8.13e-5, relative_residual: 1.48e-4), indicating the highest accuracy. Although its runtime (21.04s) is significantly higher than others, the improvement in accuracy is substantial compared to the next best ('plan_fd_cn_100x100' with residual_l2: 1.99e-4, relative_residual: 3.62e-4, runtime: 1.76s). For a long-time, nonlinear reaction-diffusion system, accuracy is critical for capturing pattern dynamics, and the higher-order IMEX RK3 scheme with a finer grid is justified. The fastest plan ('plan_fd_semiimplicit_128x128', runtime: 0.52s) reports extremely low residuals, but these are likely at or below solver tolerance/noise floor, and the lack of L2 error or further context makes it less trustworthy for accuracy. Therefore, 'plan_fd_imex_rk3_150x150' is selected as the best balance of accuracy and stability.",
+  "ranking": [
+    {
+      "plan_id": "plan_fd_imex_rk3_150x150",
+      "rank": 1
+    },
+    {
+      "plan_id": "plan_fd_cn_100x100",
+      "rank": 2
+    },
+    {
+      "plan_id": "plan_fd_imex_rk2_100x100",
+      "rank": 3
+    },
+    {
+      "plan_id": "plan_fd_semiimplicit_128x128",
+      "rank": 4
+    },
+    {
+      "plan_id": "plan_fd_backward_euler_64x64",
+      "rank": 5
+    }
+  ]
+}

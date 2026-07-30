@@ -1,0 +1,36 @@
+{
+  "id": "shallow_water_1d_linearized",
+  "family": "shallow_water",
+  "dimension": 1,
+  "order": 2,
+  "time_dependent": true,
+  "linear": true,
+  "stiff": false,
+  "parameters": {
+    "H": 1.0,
+    "g": 1.0
+  },
+  "domain": {
+    "x": [
+      0.0,
+      "2*pi"
+    ]
+  },
+  "t_span": [
+    0.0,
+    2.0
+  ],
+  "boundary_conditions": {
+    "type": "periodic"
+  },
+  "analytic_solution": {
+    "fields": {
+      "eta": "sin(x) * cos(t)",
+      "u": "-cos(x) * sin(t)"
+    },
+    "space_variables": [
+      "x"
+    ]
+  },
+  "description": "Solve the 1D linearized shallow-water system on x∈[0,2π], t∈[0,2], with periodic BCs:\n    η_t + H u_x = 0,  u_t + g η_x = 0.\n    Take H=1, g=1 and the single-mode initial condition η(x,0)=sin(x), u(x,0)=0.\n    Exact solution: η(x,t)=sin(x)cos(t),  u(x,t)=−cos(x)sin(t)."
+}

@@ -1,0 +1,6 @@
+{
+  "problem_id": "biharmonic_2d_dirichlet_sin_sin",
+  "status": "failed",
+  "error": "Solver execution failed with runtime error: Singular matrix",
+  "traceback": "Traceback (most recent call last):\n  File \"./paper_basis_0710/scripts/runner_single_prob.py\", line 1192, in run_generated_solver\n    result = env[\"solve_pde\"](solver_pde_spec, plan)\n  File \"<string>\", line 86, in solve_pde\n  File \"/opt/miniconda3/lib/python3.13/site-packages/numpy/linalg/_linalg.py\", line 452, in solve\n    r = gufunc(a, b, signature=signature)\n  File \"/opt/miniconda3/lib/python3.13/site-packages/numpy/linalg/_linalg.py\", line 145, in _raise_linalgerror_singular\n    raise LinAlgError(\"Singular matrix\")\nnumpy.linalg.LinAlgError: Singular matrix\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"./direct_gpt_4.1_rep3_2026-07-11/direct_gpt41_batch.py\", line 311, in _evaluate_one\n    result = run_generated_solver(code, visible, plan)\n  File \"./paper_basis_0710/scripts/runner_single_prob.py\", line 1194, in run_generated_solver\n    raise RuntimeError(f\"Solver execution failed with runtime error: {e}\") from e\nRuntimeError: Solver execution failed with runtime error: Singular matrix\n"
+}

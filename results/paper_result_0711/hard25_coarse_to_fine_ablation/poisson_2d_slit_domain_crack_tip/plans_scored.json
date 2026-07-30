@@ -1,0 +1,27 @@
+[
+  {
+    "plan_id": "plan_01_fem_p1_uniform_mesh",
+    "score": 100,
+    "rationale": "This plan is fully compatible with the problem geometry and boundary conditions, offers robust stability, and achieves good resolution near the singularity via mesh refinement. The pre-execution evaluation found no issues."
+  },
+  {
+    "plan_id": "plan_02_fem_p2_adaptive_mesh",
+    "score": 98,
+    "rationale": "Higher-order FEM with adaptive refinement is highly suitable for singularities and complex domains, offering improved accuracy. Slightly penalized for potential coarseness in multidimensional accuracy and higher computational cost, as noted in the evaluation."
+  },
+  {
+    "plan_id": "plan_04_fd_5pt_laplacian_uniform_grid",
+    "score": 100,
+    "rationale": "Standard finite difference method with explicit slit boundary treatment is stable, efficient, and compatible with the domain. The evaluation found no structural issues."
+  },
+  {
+    "plan_id": "plan_05_fd_9pt_laplacian_higher_order",
+    "score": 100,
+    "rationale": "Higher-order finite difference with careful boundary treatment provides improved accuracy and remains efficient. The evaluation found no issues."
+  },
+  {
+    "plan_id": "plan_07_fem_p3_high_order_uniform_mesh",
+    "score": 98,
+    "rationale": "High-order FEM is accurate away from the singularity, but the uniform mesh may not resolve the crack tip as well as adaptive approaches. Slight penalty for potential under-resolution near the singularity and higher cost, as noted in the evaluation."
+  }
+]

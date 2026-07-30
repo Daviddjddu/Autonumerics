@@ -1,0 +1,44 @@
+{
+  "plan_id": "plan_adi_method",
+  "description": "Alternating Direction Implicit (ADI) method with 2nd-order central finite differences on a medium grid",
+  "literature_reference": "Strikwerda (2004), implicit finite-difference schemes",
+  "spatial_discretization": {
+    "scheme": "finite_difference",
+    "Nx": 64,
+    "Ny": 64,
+    "Nz": null,
+    "order": 2,
+    "extra_parameters": {
+      "stencil": "central",
+      "periodic_bc": true
+    }
+  },
+  "time_stepping": {
+    "method": "ADI",
+    "dt": 0.01,
+    "Nt": 50,
+    "t_final": 0.5,
+    "explicit_or_implicit": "implicit",
+    "order": 2,
+    "extra_parameters": {
+      "split_direction": "x then y alternating",
+      "linear_solver": "tridiagonal solvers per direction"
+    }
+  },
+  "_plan_evaluation": {
+    "plan_id": "plan_adi_method",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "ADI is a reasonable multidimensional diffusion strategy.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  "_llm_score": 100,
+  "_llm_score_rationale": "ADI is efficient and unconditionally stable for multidimensional diffusion, with good accuracy and cost for this problem. Fully suitable."
+}

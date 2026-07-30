@@ -1,0 +1,60 @@
+[
+  {
+    "plan_id": "plan_fd_32x32_2nd_order",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "Grid is cheap but may be too coarse for multidimensional accuracy."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "plan_fd_64x64_4th_order",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "No major structural incompatibility was detected by the pre-execution evaluator."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "plan_fem_linear_triangles",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "Grid is cheap but may be too coarse for multidimensional accuracy."
+    ],
+    "issues": [
+      "Grid resolution appears low for a multidimensional PDE."
+    ]
+  },
+  {
+    "plan_id": "plan_fem_quadratic_triangles",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "Grid is cheap but may be too coarse for multidimensional accuracy."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "plan_fem_hp_adaptive",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "Grid size is underspecified, so runtime and memory cost are uncertain."
+    ],
+    "issues": [
+      "Grid spacing cannot be inferred from the plan/domain."
+    ]
+  },
+  {
+    "plan_id": "plan_fd_spectral_chebyshev_64",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "No major structural incompatibility was detected by the pre-execution evaluator."
+    ],
+    "issues": []
+  }
+]

@@ -1,0 +1,44 @@
+{
+  "plan_id": "plan_06_fd_central_implicit_crank_nicolson",
+  "description": "Finite difference second-order central scheme in space with implicit Crank-Nicolson time stepping for unconditional stability",
+  "literature_reference": "LeVeque (2002), finite-volume and upwind ideas for transport.",
+  "spatial_discretization": {
+    "scheme": "finite_difference",
+    "Nx": 80,
+    "Ny": 80,
+    "Nz": null,
+    "order": 2,
+    "extra_parameters": {
+      "central_difference": true,
+      "periodic": true
+    }
+  },
+  "time_stepping": {
+    "method": "Crank-Nicolson",
+    "dt": 0.01,
+    "Nt": 50,
+    "t_final": 0.5,
+    "explicit_or_implicit": "implicit",
+    "order": 2,
+    "extra_parameters": {
+      "linear_solver": "FFT-based Poisson solver",
+      "output_dt": 0.01
+    }
+  },
+  "_plan_evaluation": {
+    "plan_id": "plan_06_fd_central_implicit_crank_nicolson",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  "_llm_score": 95,
+  "_llm_score_rationale": "Second-order central FD with Crank-Nicolson is stable and efficient, but central schemes can be dispersive for advection; implicit time stepping is not needed for non-stiff advection, but plan is fully accepted."
+}

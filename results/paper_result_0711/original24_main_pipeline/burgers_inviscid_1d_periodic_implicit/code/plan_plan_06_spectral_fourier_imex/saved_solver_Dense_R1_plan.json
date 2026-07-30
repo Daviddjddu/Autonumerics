@@ -1,0 +1,46 @@
+{
+  "plan_id": "plan_06_spectral_fourier_imex",
+  "description": "Fourier spectral spatial discretization with IMEX RK time stepping treating nonlinear convection explicitly",
+  "literature_reference": null,
+  "spatial_discretization": {
+    "scheme": "spectral",
+    "Nx": 256,
+    "Ny": null,
+    "Nz": null,
+    "order": null,
+    "extra_parameters": {
+      "basis": "Fourier",
+      "periodic": true,
+      "dealiasing": "2/3-rule"
+    }
+  },
+  "time_stepping": {
+    "method": "IMEX_RK",
+    "dt": 0.001,
+    "Nt": 300,
+    "t_final": 0.3,
+    "explicit_or_implicit": "semi-implicit",
+    "order": 3,
+    "extra_parameters": {
+      "explicit_part": "nonlinear convection",
+      "implicit_part": "none (for inviscid)",
+      "output_dt": 0.01
+    }
+  },
+  "_plan_evaluation": {
+    "plan_id": "plan_06_spectral_fourier_imex",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "Periodic boundary conditions are compatible with spectral discretization.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  "_llm_score": 100,
+  "_llm_score_rationale": "Accepted with perfect scores; IMEX with Fourier spectral is stable and efficient for periodic, smooth transport, though explicit treatment of nonlinearity may limit shock resolution."
+}

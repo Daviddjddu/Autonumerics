@@ -1,0 +1,80 @@
+{
+  "problem_id": "cahn_hilliard_1d_periodic",
+  "problem_catalog": "analytic",
+  "seed": 1,
+  "model_config": {
+    "formulator": "gpt-4.1",
+    "planner": "gpt-4.1-mini",
+    "selector": "gpt-4.1",
+    "coder": "gpt-4.1",
+    "critic": "gpt-4.1",
+    "reasoner": "gpt-4.1"
+  },
+  "output_dir": "corrected_results/original24_quality_rerun_2026-07-11/batch_2026-07-11_10-48-15/run_cahn_hilliard_1d_periodic_2026-07-11_11-02-56",
+  "family": "cahn_hilliard",
+  "dimension": 1,
+  "time_dependent": true,
+  "method_candidates": [
+    "finite_difference",
+    "runge_kutta"
+  ],
+  "num_raw_plans": 10,
+  "num_deduped_plans": 10,
+  "num_dedup_dropped": 0,
+  "num_evaluator_accept": 10,
+  "num_evaluator_accept_with_modification": 0,
+  "num_evaluator_reject": 0,
+  "num_selected_plans": 5,
+  "best_plan_id": "plan_fd_implicit_euler_200",
+  "runnable_solver_scripts": [
+    {
+      "plan_id": "plan_fd_cn_100",
+      "pde_spec_path": "corrected_results/original24_quality_rerun_2026-07-11/batch_2026-07-11_10-48-15/run_cahn_hilliard_1d_periodic_2026-07-11_11-02-56/code/plan_plan_fd_cn_100/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24_quality_rerun_2026-07-11/batch_2026-07-11_10-48-15/run_cahn_hilliard_1d_periodic_2026-07-11_11-02-56/code/plan_plan_fd_cn_100/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24_quality_rerun_2026-07-11/batch_2026-07-11_10-48-15/run_cahn_hilliard_1d_periodic_2026-07-11_11-02-56/code/plan_plan_fd_cn_100/saved_solver_Dense_R1_run.py"
+    },
+    {
+      "plan_id": "plan_fd_implicit_euler_200",
+      "pde_spec_path": "corrected_results/original24_quality_rerun_2026-07-11/batch_2026-07-11_10-48-15/run_cahn_hilliard_1d_periodic_2026-07-11_11-02-56/code/plan_plan_fd_implicit_euler_200/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24_quality_rerun_2026-07-11/batch_2026-07-11_10-48-15/run_cahn_hilliard_1d_periodic_2026-07-11_11-02-56/code/plan_plan_fd_implicit_euler_200/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24_quality_rerun_2026-07-11/batch_2026-07-11_10-48-15/run_cahn_hilliard_1d_periodic_2026-07-11_11-02-56/code/plan_plan_fd_implicit_euler_200/saved_solver_Dense_R1_run.py"
+    },
+    {
+      "plan_id": "plan_fd_adaptive_imex_128",
+      "pde_spec_path": "corrected_results/original24_quality_rerun_2026-07-11/batch_2026-07-11_10-48-15/run_cahn_hilliard_1d_periodic_2026-07-11_11-02-56/code/plan_plan_fd_adaptive_imex_128/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24_quality_rerun_2026-07-11/batch_2026-07-11_10-48-15/run_cahn_hilliard_1d_periodic_2026-07-11_11-02-56/code/plan_plan_fd_adaptive_imex_128/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24_quality_rerun_2026-07-11/batch_2026-07-11_10-48-15/run_cahn_hilliard_1d_periodic_2026-07-11_11-02-56/code/plan_plan_fd_adaptive_imex_128/saved_solver_Dense_R1_run.py"
+    },
+    {
+      "plan_id": "plan_fd_semi_implicit_128",
+      "pde_spec_path": "corrected_results/original24_quality_rerun_2026-07-11/batch_2026-07-11_10-48-15/run_cahn_hilliard_1d_periodic_2026-07-11_11-02-56/code/plan_plan_fd_semi_implicit_128/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24_quality_rerun_2026-07-11/batch_2026-07-11_10-48-15/run_cahn_hilliard_1d_periodic_2026-07-11_11-02-56/code/plan_plan_fd_semi_implicit_128/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24_quality_rerun_2026-07-11/batch_2026-07-11_10-48-15/run_cahn_hilliard_1d_periodic_2026-07-11_11-02-56/code/plan_plan_fd_semi_implicit_128/saved_solver_Dense_R1_run.py"
+    },
+    {
+      "plan_id": "plan_fd_spectral_64",
+      "pde_spec_path": "corrected_results/original24_quality_rerun_2026-07-11/batch_2026-07-11_10-48-15/run_cahn_hilliard_1d_periodic_2026-07-11_11-02-56/code/plan_plan_fd_spectral_64/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24_quality_rerun_2026-07-11/batch_2026-07-11_10-48-15/run_cahn_hilliard_1d_periodic_2026-07-11_11-02-56/code/plan_plan_fd_spectral_64/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24_quality_rerun_2026-07-11/batch_2026-07-11_10-48-15/run_cahn_hilliard_1d_periodic_2026-07-11_11-02-56/code/plan_plan_fd_spectral_64/saved_solver_Dense_R1_run.py"
+    }
+  ],
+  "stage_times_s": {
+    "formulator_s": 2.0408718585968018,
+    "planner_s": 49.71738862991333,
+    "selector_scoring_s": 5.605188846588135,
+    "codegen_execution_s": 72.02008318901062,
+    "final_selection_s": 3.6273610591888428,
+    "final_report_s": 5.530048847198486
+  },
+  "api_cost_totals": {
+    "requests": 11,
+    "input_tokens": 36527,
+    "cached_input_tokens": 10624,
+    "cache_write_tokens": 0,
+    "output_tokens": 14325,
+    "total_tokens": 50852,
+    "estimated_cost_usd": 0.1521884,
+    "unestimated_requests": 0
+  },
+  "api_cost_report_path": "corrected_results/original24_quality_rerun_2026-07-11/batch_2026-07-11_10-48-15/run_cahn_hilliard_1d_periodic_2026-07-11_11-02-56/api_cost_report.json"
+}

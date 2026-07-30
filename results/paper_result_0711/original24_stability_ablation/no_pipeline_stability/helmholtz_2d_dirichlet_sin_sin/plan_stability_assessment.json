@@ -1,0 +1,78 @@
+[
+  {
+    "plan_id": "plan_01_fdm_2nd_order",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "No major structural incompatibility was detected by the pre-execution evaluator."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "plan_02_fem_linear_triangles",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "Grid is cheap but may be too coarse for multidimensional accuracy."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "plan_03_fem_quadratic_triangles",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "Grid is cheap but may be too coarse for multidimensional accuracy."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "plan_04_spectral_chebyshev",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "Grid is cheap but may be too coarse for multidimensional accuracy."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "plan_06_fvm_cell_centered",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "The spatial discretization is compatible with transport/shock-capturing needs."
+    ],
+    "issues": []
+  },
+  {
+    "plan_id": "plan_07_discontinuous_galerkin_p1",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "Grid is cheap but may be too coarse for multidimensional accuracy."
+    ],
+    "issues": [
+      "Resolution may be marginal for sharp gradients, waves, or high-order dynamics."
+    ]
+  },
+  {
+    "plan_id": "plan_09_hp_fem_quadrilateral",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "Grid is cheap but may be too coarse for multidimensional accuracy."
+    ],
+    "issues": [
+      "Grid resolution appears low for a multidimensional PDE."
+    ]
+  },
+  {
+    "plan_id": "plan_10_meshless_rbf_collocation",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "Grid is cheap but may be too coarse for multidimensional accuracy."
+    ],
+    "issues": []
+  }
+]

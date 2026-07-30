@@ -1,0 +1,315 @@
+[
+  {
+    "plan_id": "plan_02_fv_godunov_tvd_rk3",
+    "metrics": {
+      "runtime_s": 13.963138818740845,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 0.1018761293615994,
+      "relative_residual": 0.13149502679742675,
+      "num_attempts": 2,
+      "restarts_used": 0,
+      "restart_round": 1
+    },
+    "plan": {
+      "plan_id": "plan_02_fv_godunov_tvd_rk3",
+      "description": "Second-order finite volume Godunov scheme with TVD Runge-Kutta 3rd order explicit time stepping for sharp resolution and stability.",
+      "literature_reference": "LeVeque (2002), Godunov/TVD finite-volume schemes.",
+      "spatial_discretization": {
+        "scheme": "finite_volume",
+        "Nx": 150,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "reconstruction": "MUSCL",
+          "limiter": "minmod"
+        }
+      },
+      "time_stepping": {
+        "method": "ssp_runge_kutta_3",
+        "dt": 0.003,
+        "Nt": 667,
+        "t_final": 2.0,
+        "explicit_or_implicit": "explicit",
+        "order": 3,
+        "extra_parameters": {
+          "CFL": 0.6,
+          "output_dt": 0.003
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_02_fv_godunov_tvd_rk3",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "The spatial discretization is compatible with transport/shock-capturing needs.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {
+          "transport_cfl_dt_a_over_dx": 0.44999999999999996
+        }
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Second-order Godunov with TVD and third-order SSP Runge-Kutta is highly suitable for advection, offering stability, accuracy, and good resolution of sharp features. Fully accepted by pre-execution evaluation."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_advection_1d_periodic_beta01_data_2026-07-11_00-41-53/code/plan_plan_02_fv_godunov_tvd_rk3/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_advection_1d_periodic_beta01_data_2026-07-11_00-41-53/code/plan_plan_02_fv_godunov_tvd_rk3/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_advection_1d_periodic_beta01_data_2026-07-11_00-41-53/code/plan_plan_02_fv_godunov_tvd_rk3/saved_solver_Dense_R1_run.py"
+    }
+  },
+  {
+    "plan_id": "plan_10_fv_high_order_weno_ssprk3",
+    "metrics": {
+      "runtime_s": 48.95414996147156,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 0.10374880110797562,
+      "relative_residual": 0.133901416098335,
+      "num_attempts": 3,
+      "restarts_used": 0,
+      "restart_round": 1
+    },
+    "plan": {
+      "plan_id": "plan_10_fv_high_order_weno_ssprk3",
+      "description": "High-order finite volume WENO spatial discretization with third-order SSP Runge-Kutta explicit time stepping for very accurate and stable advection solution.",
+      "literature_reference": "LeVeque (2002), Godunov/TVD finite-volume schemes.",
+      "spatial_discretization": {
+        "scheme": "finite_volume",
+        "Nx": 250,
+        "Ny": null,
+        "Nz": null,
+        "order": 5,
+        "extra_parameters": {
+          "reconstruction": "WENO5"
+        }
+      },
+      "time_stepping": {
+        "method": "ssp_runge_kutta_3",
+        "dt": 0.001,
+        "Nt": 2000,
+        "t_final": 2.0,
+        "explicit_or_implicit": "explicit",
+        "order": 3,
+        "extra_parameters": {
+          "CFL": 0.5,
+          "output_dt": 0.001
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_10_fv_high_order_weno_ssprk3",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "The spatial discretization is compatible with transport/shock-capturing needs.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {
+          "transport_cfl_dt_a_over_dx": 0.25
+        }
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "High-order FV WENO with SSPRK3 is state-of-the-art for advection, providing high accuracy, stability, and non-oscillatory solutions. Fully accepted by pre-execution evaluation."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_advection_1d_periodic_beta01_data_2026-07-11_00-41-53/code/plan_plan_10_fv_high_order_weno_ssprk3/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_advection_1d_periodic_beta01_data_2026-07-11_00-41-53/code/plan_plan_10_fv_high_order_weno_ssprk3/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_advection_1d_periodic_beta01_data_2026-07-11_00-41-53/code/plan_plan_10_fv_high_order_weno_ssprk3/saved_solver_Dense_R1_run.py"
+    }
+  },
+  {
+    "plan_id": "plan_04_fv_upwind_implicit_euler",
+    "metrics": {
+      "runtime_s": 14.134930849075317,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 0.0975203990524626,
+      "relative_residual": 0.12600172029952905,
+      "num_attempts": 2,
+      "restarts_used": 0,
+      "restart_round": 1
+    },
+    "plan": {
+      "plan_id": "plan_04_fv_upwind_implicit_euler",
+      "description": "First-order finite volume upwind spatial discretization with implicit Euler time stepping for unconditional stability at larger time steps.",
+      "literature_reference": "LeVeque (2002), finite-volume and upwind ideas for transport.",
+      "spatial_discretization": {
+        "scheme": "finite_volume",
+        "Nx": 100,
+        "Ny": null,
+        "Nz": null,
+        "order": 1,
+        "extra_parameters": {
+          "flux": "upwind"
+        }
+      },
+      "time_stepping": {
+        "method": "implicit_euler",
+        "dt": 0.02,
+        "Nt": 100,
+        "t_final": 2.0,
+        "explicit_or_implicit": "implicit",
+        "order": 1,
+        "extra_parameters": {
+          "output_dt": 0.02,
+          "solver": "direct_linear"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_04_fv_upwind_implicit_euler",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "The spatial discretization is compatible with transport/shock-capturing needs.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 95,
+      "_llm_score_rationale": "Implicit Euler with upwind FV is unconditionally stable and robust, but only first-order accurate in time and space, which limits accuracy for smooth advection. Fully accepted by pre-execution evaluation."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_advection_1d_periodic_beta01_data_2026-07-11_00-41-53/code/plan_plan_04_fv_upwind_implicit_euler/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_advection_1d_periodic_beta01_data_2026-07-11_00-41-53/code/plan_plan_04_fv_upwind_implicit_euler/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_advection_1d_periodic_beta01_data_2026-07-11_00-41-53/code/plan_plan_04_fv_upwind_implicit_euler/saved_solver_Dense_R1_run.py"
+    }
+  },
+  {
+    "plan_id": "plan_05_fem_linear_lagrange_crank_nicolson",
+    "metrics": {
+      "runtime_s": 16.286406993865967,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 0.06174707251882206,
+      "relative_residual": 0.0796926857228727,
+      "num_attempts": 2,
+      "restarts_used": 0,
+      "restart_round": 1
+    },
+    "plan": {
+      "plan_id": "plan_05_fem_linear_lagrange_crank_nicolson",
+      "description": "Linear Lagrange finite element method with Crank-Nicolson implicit time stepping for second-order accuracy in space and time on periodic domain.",
+      "literature_reference": null,
+      "spatial_discretization": {
+        "scheme": "fem",
+        "Nx": 80,
+        "Ny": null,
+        "Nz": null,
+        "order": 1,
+        "extra_parameters": {
+          "element_type": "linear_lagrange",
+          "periodic_bc": true
+        }
+      },
+      "time_stepping": {
+        "method": "crank_nicolson",
+        "dt": 0.01,
+        "Nt": 200,
+        "t_final": 2.0,
+        "explicit_or_implicit": "implicit",
+        "order": 2,
+        "extra_parameters": {
+          "output_dt": 0.01,
+          "solver": "iterative"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_05_fem_linear_lagrange_crank_nicolson",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 95,
+      "_llm_score_rationale": "FEM with Crank-Nicolson is stable and second-order accurate, but linear Lagrange elements may introduce numerical diffusion for advection unless stabilized. Fully accepted by pre-execution evaluation."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_advection_1d_periodic_beta01_data_2026-07-11_00-41-53/code/plan_plan_05_fem_linear_lagrange_crank_nicolson/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_advection_1d_periodic_beta01_data_2026-07-11_00-41-53/code/plan_plan_05_fem_linear_lagrange_crank_nicolson/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_advection_1d_periodic_beta01_data_2026-07-11_00-41-53/code/plan_plan_05_fem_linear_lagrange_crank_nicolson/saved_solver_Dense_R1_run.py"
+    }
+  },
+  {
+    "plan_id": "plan_07_fv_central_flux_rk2",
+    "metrics": {
+      "runtime_s": 15.276194095611572,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 0.10299128295470268,
+      "relative_residual": 0.13292374189495712,
+      "num_attempts": 2,
+      "restarts_used": 0,
+      "restart_round": 1
+    },
+    "plan": {
+      "plan_id": "plan_07_fv_central_flux_rk2",
+      "description": "Second-order finite volume with central flux spatial discretization combined with explicit second-order Runge-Kutta time stepping for moderate accuracy and simplicity.",
+      "literature_reference": null,
+      "spatial_discretization": {
+        "scheme": "finite_volume",
+        "Nx": 120,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "flux": "central"
+        }
+      },
+      "time_stepping": {
+        "method": "runge_kutta_2",
+        "dt": 0.004,
+        "Nt": 500,
+        "t_final": 2.0,
+        "explicit_or_implicit": "explicit",
+        "order": 2,
+        "extra_parameters": {
+          "CFL": 0.5,
+          "output_dt": 0.004
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_07_fv_central_flux_rk2",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "The spatial discretization is compatible with transport/shock-capturing needs.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {
+          "transport_cfl_dt_a_over_dx": 0.48000000000000004
+        }
+      },
+      "_llm_score": 95,
+      "_llm_score_rationale": "Second-order FV with central flux and RK2 is simple and accurate for smooth solutions, but central flux can be less robust for pure advection compared to upwind. Fully accepted by pre-execution evaluation."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_advection_1d_periodic_beta01_data_2026-07-11_00-41-53/code/plan_plan_07_fv_central_flux_rk2/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_advection_1d_periodic_beta01_data_2026-07-11_00-41-53/code/plan_plan_07_fv_central_flux_rk2/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_advection_1d_periodic_beta01_data_2026-07-11_00-41-53/code/plan_plan_07_fv_central_flux_rk2/saved_solver_Dense_R1_run.py"
+    }
+  }
+]

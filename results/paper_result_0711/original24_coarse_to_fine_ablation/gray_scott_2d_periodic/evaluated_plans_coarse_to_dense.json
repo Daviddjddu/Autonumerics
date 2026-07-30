@@ -1,0 +1,380 @@
+[
+  {
+    "plan_id": "plan_fd_cn_100x100",
+    "plan": {
+      "plan_id": "plan_fd_cn_100x100",
+      "description": "Implicit finite difference with Crank-Nicolson time stepping on a 100x100 grid for periodic 2D Gray-Scott system.",
+      "literature_reference": "Strikwerda (2004), Crank-Nicolson time discretization.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 100,
+        "Ny": 100,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "boundary_conditions": "periodic"
+        }
+      },
+      "time_stepping": {
+        "method": "Crank-Nicolson",
+        "dt": 0.01,
+        "Nt": 100,
+        "t_final": 1.0,
+        "explicit_or_implicit": "implicit",
+        "order": 2,
+        "extra_parameters": {
+          "stability": "unconditionally stable for diffusion terms",
+          "notes": "Nonlinear reaction terms treated fully implicitly with Newton solver"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_cn_100x100",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Crank-Nicolson with implicit treatment of nonlinear reaction terms on a 100x100 grid is robust, accurate, and efficient for 2D reaction-diffusion with periodic BCs. Pre-execution evaluation fully accepts this plan."
+    },
+    "branch_name": "coarse_to_dense",
+    "metrics": {
+      "branch_name": "coarse_to_dense",
+      "runtime_s": 38.36476993560791,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 0.0019512659544684847,
+      "relative_residual": 0.0019584460109122403,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 1,
+      "restart_round": 2,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 1,
+    "total_coarse_attempts": 2,
+    "total_dense_attempts": 1,
+    "execution_stage_runtime_s": 38.36476993560791
+  },
+  {
+    "plan_id": "plan_adi_cn_128x128",
+    "plan": {
+      "plan_id": "plan_adi_cn_128x128",
+      "description": "Alternating Direction Implicit (ADI) scheme with Crank-Nicolson splitting on 128x128 grid for efficient 2D diffusion and reaction.",
+      "literature_reference": "Strikwerda (2004), implicit finite-difference schemes.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 128,
+        "Ny": 128,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "boundary_conditions": "periodic"
+        }
+      },
+      "time_stepping": {
+        "method": "ADI Crank-Nicolson",
+        "dt": 0.01,
+        "Nt": 100,
+        "t_final": 1.0,
+        "explicit_or_implicit": "implicit",
+        "order": 2,
+        "extra_parameters": {
+          "notes": "ADI reduces 2D implicit solve to 1D tridiagonal solves per direction"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_adi_cn_128x128",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "ADI Crank-Nicolson is highly efficient for 2D diffusion, and the 128x128 grid provides excellent resolution. Fully accepted by pre-execution evaluation."
+    },
+    "branch_name": "coarse_to_dense",
+    "metrics": {
+      "branch_name": "coarse_to_dense",
+      "runtime_s": 267.94123697280884,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 0.00415199581809181,
+      "relative_residual": 0.004167787894360288,
+      "num_attempts": 2,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 1,
+      "restart_round": 2,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 1,
+    "total_coarse_attempts": 2,
+    "total_dense_attempts": 2,
+    "execution_stage_runtime_s": 267.94123697280884
+  },
+  {
+    "plan_id": "plan_spectral_imex_64x64",
+    "plan": {
+      "plan_id": "plan_spectral_imex_64x64",
+      "description": "Fourier spectral spatial discretization with IMEX Runge-Kutta time stepping on 64x64 grid exploiting periodicity and splitting diffusion and reaction.",
+      "literature_reference": null,
+      "spatial_discretization": {
+        "scheme": "spectral",
+        "Nx": 64,
+        "Ny": 64,
+        "Nz": null,
+        "order": null,
+        "extra_parameters": {
+          "boundary_conditions": "periodic",
+          "basis": "Fourier"
+        }
+      },
+      "time_stepping": {
+        "method": "IMEX Runge-Kutta",
+        "dt": 0.005,
+        "Nt": 200,
+        "t_final": 1.0,
+        "explicit_or_implicit": "semi-implicit",
+        "order": 3,
+        "extra_parameters": {
+          "notes": "Diffusion treated implicitly, nonlinear reaction explicitly for efficiency and stability"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_spectral_imex_64x64",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "Periodic boundary conditions are compatible with spectral discretization.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Spectral IMEX is highly suitable for periodic, smooth problems, balancing stability and efficiency. Pre-execution evaluation fully accepts this plan."
+    },
+    "branch_name": "coarse_to_dense",
+    "metrics": {
+      "branch_name": "coarse_to_dense",
+      "runtime_s": 0.15020394325256348,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 0.0014629925263471466,
+      "relative_residual": 0.005308082725861059,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1,
+    "execution_stage_runtime_s": 0.15020394325256348
+  },
+  {
+    "plan_id": "plan_fem_cn_100x100",
+    "plan": {
+      "plan_id": "plan_fem_cn_100x100",
+      "description": "Second-order finite element method with Crank-Nicolson time stepping on 100x100 mesh for accurate 2D Gray-Scott simulation.",
+      "literature_reference": null,
+      "spatial_discretization": {
+        "scheme": "fem",
+        "Nx": 100,
+        "Ny": 100,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "mesh_type": "triangular",
+          "boundary_conditions": "periodic"
+        }
+      },
+      "time_stepping": {
+        "method": "Crank-Nicolson",
+        "dt": 0.01,
+        "Nt": 100,
+        "t_final": 1.0,
+        "explicit_or_implicit": "implicit",
+        "order": 2,
+        "extra_parameters": {
+          "notes": "Higher order spatial and temporal accuracy"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fem_cn_100x100",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Second-order FEM with Crank-Nicolson on a 100x100 mesh is accurate, stable, and well-suited for this problem. Pre-execution evaluation fully accepts this plan."
+    },
+    "branch_name": "coarse_to_dense",
+    "metrics": {
+      "branch_name": "coarse_to_dense",
+      "runtime_s": 0.29247069358825684,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 0.001274967263121217,
+      "relative_residual": 0.001279648716261919,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1,
+    "execution_stage_runtime_s": 0.29247069358825684
+  },
+  {
+    "plan_id": "plan_fd_semi_implicit_100x100",
+    "plan": {
+      "plan_id": "plan_fd_semi_implicit_100x100",
+      "description": "Finite difference spatial discretization with semi-implicit time stepping treating diffusion implicitly and reaction explicitly on 100x100 grid.",
+      "literature_reference": null,
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 100,
+        "Ny": 100,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "boundary_conditions": "periodic"
+        }
+      },
+      "time_stepping": {
+        "method": "Semi-implicit Euler",
+        "dt": 0.01,
+        "Nt": 100,
+        "t_final": 1.0,
+        "explicit_or_implicit": "semi-implicit",
+        "order": 1,
+        "extra_parameters": {
+          "notes": "Implicit diffusion step for stability, explicit reaction for efficiency"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_semi_implicit_100x100",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 98,
+      "_llm_score_rationale": "Semi-implicit FD is stable and efficient, though first-order time accuracy is slightly less favorable than Crank-Nicolson. Pre-execution evaluation fully accepts this plan."
+    },
+    "branch_name": "coarse_to_dense",
+    "metrics": {
+      "branch_name": "coarse_to_dense",
+      "runtime_s": 0.03368711471557617,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 0.0007501001053864289,
+      "relative_residual": 0.0007602345995497945,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1,
+    "execution_stage_runtime_s": 0.03368711471557617
+  }
+]

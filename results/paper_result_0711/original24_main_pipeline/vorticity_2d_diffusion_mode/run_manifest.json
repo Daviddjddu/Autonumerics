@@ -1,0 +1,80 @@
+{
+  "problem_id": "vorticity_2d_diffusion_mode",
+  "problem_catalog": "original24",
+  "seed": 1,
+  "model_config": {
+    "formulator": "gpt-4.1",
+    "planner": "gpt-4.1-mini",
+    "selector": "gpt-4.1",
+    "coder": "gpt-4.1",
+    "critic": "gpt-4.1",
+    "reasoner": "gpt-4.1"
+  },
+  "output_dir": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_vorticity_2d_diffusion_mode_2026-07-11_00-04-20",
+  "family": "vorticity",
+  "dimension": 2,
+  "time_dependent": true,
+  "method_candidates": [
+    "finite_difference",
+    "runge_kutta"
+  ],
+  "num_raw_plans": 10,
+  "num_deduped_plans": 7,
+  "num_dedup_dropped": 3,
+  "num_evaluator_accept": 4,
+  "num_evaluator_accept_with_modification": 2,
+  "num_evaluator_reject": 1,
+  "num_selected_plans": 5,
+  "best_plan_id": "plan_fd_semiimplicit_100x100",
+  "runnable_solver_scripts": [
+    {
+      "plan_id": "plan_fd_cn_50x50",
+      "pde_spec_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_vorticity_2d_diffusion_mode_2026-07-11_00-04-20/code/plan_plan_fd_cn_50x50/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_vorticity_2d_diffusion_mode_2026-07-11_00-04-20/code/plan_plan_fd_cn_50x50/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_vorticity_2d_diffusion_mode_2026-07-11_00-04-20/code/plan_plan_fd_cn_50x50/saved_solver_Dense_R1_run.py"
+    },
+    {
+      "plan_id": "plan_fd_imex_80x80",
+      "pde_spec_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_vorticity_2d_diffusion_mode_2026-07-11_00-04-20/code/plan_plan_fd_imex_80x80/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_vorticity_2d_diffusion_mode_2026-07-11_00-04-20/code/plan_plan_fd_imex_80x80/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_vorticity_2d_diffusion_mode_2026-07-11_00-04-20/code/plan_plan_fd_imex_80x80/saved_solver_Dense_R1_run.py"
+    },
+    {
+      "plan_id": "plan_fd_semiimplicit_100x100",
+      "pde_spec_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_vorticity_2d_diffusion_mode_2026-07-11_00-04-20/code/plan_plan_fd_semiimplicit_100x100/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_vorticity_2d_diffusion_mode_2026-07-11_00-04-20/code/plan_plan_fd_semiimplicit_100x100/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_vorticity_2d_diffusion_mode_2026-07-11_00-04-20/code/plan_plan_fd_semiimplicit_100x100/saved_solver_Dense_R1_run.py"
+    },
+    {
+      "plan_id": "plan_fd_be_100x100",
+      "pde_spec_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_vorticity_2d_diffusion_mode_2026-07-11_00-04-20/code/plan_plan_fd_be_100x100/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_vorticity_2d_diffusion_mode_2026-07-11_00-04-20/code/plan_plan_fd_be_100x100/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_vorticity_2d_diffusion_mode_2026-07-11_00-04-20/code/plan_plan_fd_be_100x100/saved_solver_Dense_R1_run.py"
+    },
+    {
+      "plan_id": "plan_fd_rk4_64x64",
+      "pde_spec_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_vorticity_2d_diffusion_mode_2026-07-11_00-04-20/code/plan_plan_fd_rk4_64x64/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_vorticity_2d_diffusion_mode_2026-07-11_00-04-20/code/plan_plan_fd_rk4_64x64/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_vorticity_2d_diffusion_mode_2026-07-11_00-04-20/code/plan_plan_fd_rk4_64x64/saved_solver_Dense_R1_run.py"
+    }
+  ],
+  "stage_times_s": {
+    "formulator_s": 3.2587740421295166,
+    "planner_s": 24.166069984436035,
+    "selector_scoring_s": 13.390798091888428,
+    "codegen_execution_s": 191.15227794647217,
+    "final_selection_s": 3.314222812652588,
+    "final_report_s": 3.9970667362213135
+  },
+  "api_cost_totals": {
+    "requests": 12,
+    "input_tokens": 37831,
+    "cached_input_tokens": 10624,
+    "cache_write_tokens": 0,
+    "output_tokens": 14649,
+    "total_tokens": 52480,
+    "estimated_cost_usd": 0.1570668,
+    "unestimated_requests": 0
+  },
+  "api_cost_report_path": "corrected_results/no_leak_rerun_2026-07-10/original24_legacy10/batch_2026-07-10_23-29-14/run_vorticity_2d_diffusion_mode_2026-07-11_00-04-20/api_cost_report.json"
+}

@@ -1,0 +1,52 @@
+[
+  {
+    "plan_id": "plan_01_fem_lagrange_quad4",
+    "score": 82,
+    "rationale": "High-order FEM with Lagrange elements and mixed/penalty approach is accurate and flexible for complex domains, but C1 continuity is only approximated, and implementation is moderately complex. Computational cost is reasonable for degree 4."
+  },
+  {
+    "plan_id": "plan_02_fem_argyris",
+    "score": 91,
+    "rationale": "Argyris elements are classical and optimal for biharmonic problems due to true C1 continuity, yielding high accuracy and strong enforcement of clamped BCs. Implementation is challenging but well-established for this PDE."
+  },
+  {
+    "plan_id": "plan_03_fem_mixed_formulation",
+    "score": 85,
+    "rationale": "Mixed FEM with standard Lagrange elements is practical and widely used for biharmonic problems, offering good accuracy and easier implementation than C1 elements. Slightly less accurate than Argyris but more accessible."
+  },
+  {
+    "plan_id": "plan_04_spectral_fem_chebyshev",
+    "score": 78,
+    "rationale": "Spectral FEM offers very high accuracy per degree of freedom, but mapping to L-shaped domains and weak enforcement of BCs can introduce errors and implementation complexity. Best for smooth solutions and regular domains."
+  },
+  {
+    "plan_id": "plan_05_fdm_fourth_order",
+    "score": 60,
+    "rationale": "Finite difference methods are simple and efficient on regular domains, but handling the L-shaped geometry and clamped BCs via ghost points is error-prone and may reduce accuracy near boundaries."
+  },
+  {
+    "plan_id": "plan_06_isogeometric_analysis",
+    "score": 88,
+    "rationale": "IGA with B-splines provides natural C2 continuity and excellent accuracy for biharmonic problems, especially with complex geometries. Implementation is advanced but increasingly supported in modern PDE software."
+  },
+  {
+    "plan_id": "plan_07_meshless_rbf_collocation",
+    "score": 68,
+    "rationale": "Meshless RBF methods are flexible for complex domains but can be ill-conditioned for large node sets and may struggle with accurate enforcement of clamped BCs. Implementation is moderately complex."
+  },
+  {
+    "plan_id": "plan_08_discontinuous_galerkin",
+    "score": 74,
+    "rationale": "DG methods are flexible and robust for complex domains, but for biharmonic problems they require careful formulation and tuning of penalty parameters. Computational cost is higher than conforming FEM."
+  },
+  {
+    "plan_id": "plan_09_mimetic_finite_difference",
+    "score": 70,
+    "rationale": "Mimetic methods preserve operator properties and handle complex domains, but are less common for biharmonic equations and may be lower order. Implementation is specialized."
+  },
+  {
+    "plan_id": "plan_10_virtual_element_method",
+    "score": 80,
+    "rationale": "VEM is well-suited for polygonal meshes and complex domains, and can handle biharmonic problems without explicit basis functions. Accuracy is good, and implementation is increasingly supported, though less mature than FEM."
+  }
+]

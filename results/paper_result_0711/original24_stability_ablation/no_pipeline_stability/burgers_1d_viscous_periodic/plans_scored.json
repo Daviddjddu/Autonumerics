@@ -1,0 +1,52 @@
+[
+  {
+    "plan_id": "plan_01_fd_explicit_rk4",
+    "score": 80,
+    "rationale": "A standard, robust approach for smooth solutions; explicit RK4 with central differences is accurate and easy to implement, but may require small time steps for stability due to explicit treatment of diffusion and nonlinearity."
+  },
+  {
+    "plan_id": "plan_02_fd_implicit_crank_nicolson",
+    "score": 70,
+    "rationale": "Implicit Crank-Nicolson is stable for stiff problems, but with only 64 points and 2nd-order accuracy, it may underresolve nonlinear features; implementation is straightforward but less accurate than higher-order or spectral methods."
+  },
+  {
+    "plan_id": "plan_03_spectral_dealiased_rk3",
+    "score": 95,
+    "rationale": "Fourier spectral with dealiasing and explicit RK3 is highly accurate for periodic, smooth problems like this; spectral convergence and careful dealiasing make it ideal, though implementation is more advanced."
+  },
+  {
+    "plan_id": "plan_04_fvm_upwind_implicit_euler",
+    "score": 60,
+    "rationale": "Upwind FVM with implicit Euler is robust but only first-order accurate in both space and time, leading to excessive numerical diffusion and poor resolution of nonlinear features."
+  },
+  {
+    "plan_id": "plan_05_discontinuous_galerkin_rk4",
+    "score": 90,
+    "rationale": "DG with high-order polynomials and explicit RK4 is very accurate for convection-diffusion with periodic BCs; well-suited for nonlinear PDEs, though implementation is more complex."
+  },
+  {
+    "plan_id": "plan_06_spectral_element_implicit_bdf2",
+    "score": 85,
+    "rationale": "Spectral element with BDF2 offers high spatial accuracy and good stability, especially for stiff terms; fewer elements but high polynomial degree balances cost and accuracy, though implementation is nontrivial."
+  },
+  {
+    "plan_id": "plan_07_finite_difference_weno_rk3",
+    "score": 88,
+    "rationale": "WENO is excellent for capturing sharp gradients and shocks, though for this smooth initial condition, its advantages are less pronounced; high accuracy and robustness, but computationally more expensive."
+  },
+  {
+    "plan_id": "plan_08_finite_volume_central_scheme_rk2",
+    "score": 75,
+    "rationale": "Central FVM with RK2 is simple and second-order accurate, providing a good balance of accuracy and cost, but less accurate than spectral or high-order DG/WENO schemes."
+  },
+  {
+    "plan_id": "plan_09_pseudo_spectral_exponential_time_differencing",
+    "score": 97,
+    "rationale": "Pseudo-spectral with ETDRK4 is state-of-the-art for periodic, stiff nonlinear PDEs; combines spectral accuracy with excellent time integration for stiff terms, making it nearly optimal for this problem."
+  },
+  {
+    "plan_id": "plan_10_finite_element_crank_nicolson",
+    "score": 72,
+    "rationale": "Finite element with Crank-Nicolson is stable and flexible, but with only first-order elements and moderate grid, spatial accuracy is limited compared to spectral or high-order DG approaches."
+  }
+]

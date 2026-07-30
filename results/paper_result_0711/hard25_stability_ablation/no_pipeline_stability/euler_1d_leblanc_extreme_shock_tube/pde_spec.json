@@ -1,0 +1,114 @@
+{
+  "equation_type": "compressible Euler equations (1D, conservative form)",
+  "governing_equation": "U_t + F(U)_x = 0, where U = [rho, rho*u, E], F(U) = [rho*u, rho*u**2 + p, u*(E + p)], E = rho*(e + 0.5*u**2), p = (gamma-1)*rho*e",
+  "spatial_dimension": 1,
+  "time_dependent": true,
+  "spatial_variables": [
+    "x"
+  ],
+  "time_variable": "t",
+  "t_span": [
+    0.0,
+    0.06
+  ],
+  "final_time": 0.06,
+  "domain": {
+    "bounds": {
+      "x": [
+        0.0,
+        9.0
+      ]
+    },
+    "x_min": 0.0,
+    "x_max": 9.0
+  },
+  "initial_condition": {
+    "rho": "1.0 if x < 3 else 1e-3",
+    "u": "0.0",
+    "e": "0.1 if x < 3 else 1e-7"
+  },
+  "boundary_conditions": {
+    "type": "outflow",
+    "values": {}
+  },
+  "parameters": {
+    "gamma": 1.6666666666666667
+  },
+  "source_terms": {},
+  "analytic_solution_status": "not_provided",
+  "analytic_solution_source_text": null,
+  "analytic_solution": null,
+  "missing_required_information": [],
+  "notes": "Reference solution is the LeBlanc extreme shock-tube benchmark; no analytic or exact solution formula is provided.",
+  "problem_features": [
+    {
+      "name": "spatial_dimension",
+      "value": 1.0,
+      "description": "Number of spatial dimensions"
+    },
+    {
+      "name": "operator_order",
+      "value": 2.0,
+      "description": "Highest stated spatial derivative order"
+    },
+    {
+      "name": "time_dependent",
+      "value": 1.0,
+      "description": "Whether the PDE evolves in time"
+    },
+    {
+      "name": "linear",
+      "value": 0.0,
+      "description": "Whether the PDE is linear"
+    },
+    {
+      "name": "stiff",
+      "value": 0.0,
+      "description": "Whether stiffness is indicated"
+    },
+    {
+      "name": "periodic_bc",
+      "value": 0.0,
+      "description": "Whether periodic boundary conditions are present"
+    },
+    {
+      "name": "analytic_solution_available",
+      "value": 0.0,
+      "description": "Whether an exact or manufactured solution is available"
+    },
+    {
+      "name": "parameter_count",
+      "value": 1.0,
+      "description": "Number of explicit PDE parameters"
+    },
+    {
+      "name": "transport_dominated_hint",
+      "value": 0.0,
+      "description": "Whether transport or conservation structure appears"
+    },
+    {
+      "name": "diffusion_dominated_hint",
+      "value": 0.0,
+      "description": "Whether diffusion or elliptic structure appears"
+    },
+    {
+      "name": "wave_like_hint",
+      "value": 0.0,
+      "description": "Whether oscillatory or wave structure appears"
+    },
+    {
+      "name": "reaction_term_hint",
+      "value": 0.0,
+      "description": "Whether a reaction/source mechanism appears"
+    },
+    {
+      "name": "high_order_operator_hint",
+      "value": 0.0,
+      "description": "Whether higher-order spatial operators are likely"
+    }
+  ],
+  "id": "euler_1d_leblanc_extreme_shock_tube",
+  "family": "euler",
+  "dimension": 1,
+  "description": "Solve the 1D compressible Euler equations in conservative form U_t + F(U)_x = 0\non x in [0,9], t in [0,0.06].\nTake gamma = 5/3 and use outflow boundary conditions.\nUse primitive/internal-energy initial data rho = 1, u = 0, e = 0.1 for x < 3\nand rho = 1e-3, u = 0, e = 1e-7 for x >= 3.\nSet pressure by p = (gamma-1)*rho*e.\nReference solution: LeBlanc extreme shock-tube benchmark."
+}

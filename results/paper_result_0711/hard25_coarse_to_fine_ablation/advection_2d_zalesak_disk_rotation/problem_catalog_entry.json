@@ -1,0 +1,15 @@
+{
+  "id": "advection_2d_zalesak_disk_rotation",
+  "family": "advection",
+  "dimension": 2,
+  "order": 1,
+  "time_dependent": true,
+  "linear": true,
+  "stiff": false,
+  "description": "Solve the 2D linear advection equation phi_t + a(x,y)*phi_x + b(x,y)*phi_y = 0\non [0,1]x[0,1], t in [0,2*pi].\nTake the solid-body rotation field a(x,y) = -(y-0.5) and b(x,y) = x-0.5.\nUse the Zalesak slotted-disk initial condition centered at (0.5,0.75) with\nradius R = 0.15, slot width 0.05, and slot depth 0.25. Let\nr(x,y) = sqrt((x-0.5)^2 + (y-0.75)^2). Let the slot be the rectangle\nabs(x-0.5) <= 0.025 and 0.65 <= y <= 0.90. Define\nphi(x,y,0) = 1 where r(x,y) <= R and the point is not inside the slot, and\nphi(x,y,0) = 0 otherwise.\nUse homogeneous inflow boundary data phi = 0 on inflow portions of the square boundary\nand outflow boundary treatment elsewhere. The slotted disk remains strictly inside the\nunit square during the full rotation, so the exact boundary trace is zero.\nAfter one full rotation, the exact solution equals the initial condition.\nAnalytic solution at t = 2*pi:\nphi(x,y,2*pi) = np.where(\n    (r(x,y) <= R) & ~((np.abs(x-0.5) <= 0.025) & (y >= 0.65) & (y <= 0.90)),\n    1.0,\n    0.0\n).",
+  "targets": [
+    "sharp interface",
+    "computation saving",
+    "detail preservation"
+  ]
+}

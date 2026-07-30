@@ -1,0 +1,212 @@
+[
+  {
+    "problem_id": "kuramoto_sivashinsky_1d_longtime",
+    "plan_id": "plan_01_etdrk4_spectral",
+    "coarse_success": false,
+    "direct_success": false,
+    "coarse_rejected_before_dense": true,
+    "coarse_execution_stage_runtime_s": 0.048532962799072266,
+    "direct_execution_stage_runtime_s": 65.78097105026245,
+    "runtime_delta_s_direct_minus_coarse": 65.73243808746338,
+    "runtime_reduction_percent_vs_direct": 99.92622036126224,
+    "coarse_dense_attempted": false,
+    "direct_dense_attempted": true,
+    "coarse_total_coarse_attempts": 0,
+    "coarse_total_dense_attempts": 0,
+    "direct_total_dense_attempts": 0,
+    "coarse_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": null,
+      "analytic_skipped": null,
+      "residual_note": null
+    },
+    "direct_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": null,
+      "analytic_skipped": null,
+      "residual_note": null
+    },
+    "coarse_primary_quality": {
+      "metric_name": null,
+      "metric_value": null
+    },
+    "direct_primary_quality": {
+      "metric_name": null,
+      "metric_value": null
+    }
+  },
+  {
+    "problem_id": "kuramoto_sivashinsky_1d_longtime",
+    "plan_id": "plan_03_finite_difference_crank_nicolson",
+    "coarse_success": false,
+    "direct_success": true,
+    "coarse_rejected_before_dense": true,
+    "coarse_execution_stage_runtime_s": 0.13770604133605957,
+    "direct_execution_stage_runtime_s": 13.028082847595215,
+    "runtime_delta_s_direct_minus_coarse": 12.890376806259155,
+    "runtime_reduction_percent_vs_direct": 98.94300609731326,
+    "coarse_dense_attempted": false,
+    "direct_dense_attempted": true,
+    "coarse_total_coarse_attempts": 0,
+    "coarse_total_dense_attempts": 0,
+    "direct_total_dense_attempts": 2,
+    "coarse_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": null,
+      "analytic_skipped": null,
+      "residual_note": null
+    },
+    "direct_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 313253760.5181397,
+      "relative_residual": 9182.118929017037,
+      "runtime_s": 13.028082847595215,
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "coarse_primary_quality": {
+      "metric_name": null,
+      "metric_value": null
+    },
+    "direct_primary_quality": {
+      "metric_name": "relative_residual",
+      "metric_value": 9182.118929017037
+    }
+  },
+  {
+    "problem_id": "kuramoto_sivashinsky_1d_longtime",
+    "plan_id": "plan_05_spectral_imex_bdf2",
+    "coarse_success": true,
+    "direct_success": true,
+    "coarse_rejected_before_dense": false,
+    "coarse_execution_stage_runtime_s": 0.15846705436706543,
+    "direct_execution_stage_runtime_s": 0.12494277954101562,
+    "runtime_delta_s_direct_minus_coarse": -0.033524274826049805,
+    "runtime_reduction_percent_vs_direct": -26.831702439471194,
+    "coarse_dense_attempted": true,
+    "direct_dense_attempted": true,
+    "coarse_total_coarse_attempts": 1,
+    "coarse_total_dense_attempts": 1,
+    "direct_total_dense_attempts": 1,
+    "coarse_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 9.53393881342592,
+      "relative_residual": 0.46542712818799065,
+      "runtime_s": 0.15846705436706543,
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "direct_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 9.53393881342592,
+      "relative_residual": 0.46542712818799065,
+      "runtime_s": 0.12494277954101562,
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "coarse_primary_quality": {
+      "metric_name": "relative_residual",
+      "metric_value": 0.46542712818799065
+    },
+    "direct_primary_quality": {
+      "metric_name": "relative_residual",
+      "metric_value": 0.46542712818799065
+    }
+  },
+  {
+    "problem_id": "kuramoto_sivashinsky_1d_longtime",
+    "plan_id": "plan_06_fem_semi_implicit",
+    "coarse_success": true,
+    "direct_success": true,
+    "coarse_rejected_before_dense": false,
+    "coarse_execution_stage_runtime_s": 0.09788179397583008,
+    "direct_execution_stage_runtime_s": 30.143231868743896,
+    "runtime_delta_s_direct_minus_coarse": 30.045350074768066,
+    "runtime_reduction_percent_vs_direct": 99.6752777061131,
+    "coarse_dense_attempted": true,
+    "direct_dense_attempted": true,
+    "coarse_total_coarse_attempts": 1,
+    "coarse_total_dense_attempts": 1,
+    "direct_total_dense_attempts": 1,
+    "coarse_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 0.004960602144131892,
+      "relative_residual": 0.0029918353075426216,
+      "runtime_s": 0.09788179397583008,
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "direct_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 0.004960602144131892,
+      "relative_residual": 0.0029918353075426216,
+      "runtime_s": 30.143231868743896,
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "coarse_primary_quality": {
+      "metric_name": "relative_residual",
+      "metric_value": 0.0029918353075426216
+    },
+    "direct_primary_quality": {
+      "metric_name": "relative_residual",
+      "metric_value": 0.0029918353075426216
+    }
+  },
+  {
+    "problem_id": "kuramoto_sivashinsky_1d_longtime",
+    "plan_id": "plan_08_finite_difference_implicit_euler",
+    "coarse_success": true,
+    "direct_success": true,
+    "coarse_rejected_before_dense": false,
+    "coarse_execution_stage_runtime_s": 37.56118988990784,
+    "direct_execution_stage_runtime_s": 33.774795055389404,
+    "runtime_delta_s_direct_minus_coarse": -3.7863948345184326,
+    "runtime_reduction_percent_vs_direct": -11.210711503382585,
+    "coarse_dense_attempted": true,
+    "direct_dense_attempted": true,
+    "coarse_total_coarse_attempts": 1,
+    "coarse_total_dense_attempts": 1,
+    "direct_total_dense_attempts": 1,
+    "coarse_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 0.0,
+      "relative_residual": 0.0,
+      "runtime_s": 37.56118988990784,
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "direct_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 0.0,
+      "relative_residual": 0.0,
+      "runtime_s": 33.774795055389404,
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "coarse_primary_quality": {
+      "metric_name": "relative_residual",
+      "metric_value": 0.0
+    },
+    "direct_primary_quality": {
+      "metric_name": "relative_residual",
+      "metric_value": 0.0
+    }
+  }
+]

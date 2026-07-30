@@ -1,0 +1,222 @@
+[
+  {
+    "plan_id": "plan_fd_implicit_cn_128",
+    "description": "Implicit finite difference spatial discretization with Crank-Nicolson time stepping on a 128x128 grid for periodic 2D Navier-Stokes",
+    "literature_reference": "Strikwerda (2004), implicit finite-difference schemes and Crank-Nicolson time discretization",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 128,
+      "Ny": 128,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "stencil": "centered 5-point Laplacian",
+        "periodic": true
+      }
+    },
+    "time_stepping": {
+      "method": "Crank-Nicolson",
+      "dt": 0.01,
+      "Nt": 100,
+      "t_final": 1.0,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "solver": "iterative linear solver for implicit step",
+        "output_dt": 0.01
+      }
+    },
+    "_plan_evaluation": {
+      "plan_id": "plan_fd_implicit_cn_128",
+      "verdict": "accept",
+      "total_score": 100.0,
+      "stability_score": 100,
+      "geometry_score": 100,
+      "resolution_score": 100,
+      "cost_score": 100,
+      "red_flags": [],
+      "recommended_changes": [],
+      "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+      "operator_compatibility_score": 100,
+      "stability_proxies": {}
+    },
+    "_llm_score": 100,
+    "_llm_score_rationale": "Implicit Crank-Nicolson with second-order finite differences on a 128x128 grid is highly stable, accurate, and efficient for this diffusion-dominated, periodic Navier–Stokes problem. Pre-execution evaluation confirms full suitability."
+  },
+  {
+    "plan_id": "plan_fem_implicit_cn_128",
+    "description": "Higher resolution finite element method with Crank-Nicolson time stepping on 128x128 mesh for improved accuracy",
+    "literature_reference": "Strikwerda (2004), Crank-Nicolson time discretization",
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 128,
+      "Ny": 128,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "element_type": "quadrilateral",
+        "periodic": true,
+        "mixed_formulation": "velocity-pressure"
+      }
+    },
+    "time_stepping": {
+      "method": "Crank-Nicolson",
+      "dt": 0.005,
+      "Nt": 200,
+      "t_final": 1.0,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "solver": "iterative linear solver",
+        "output_dt": 0.005
+      }
+    },
+    "_plan_evaluation": {
+      "plan_id": "plan_fem_implicit_cn_128",
+      "verdict": "accept",
+      "total_score": 100.0,
+      "stability_score": 100,
+      "geometry_score": 100,
+      "resolution_score": 100,
+      "cost_score": 100,
+      "red_flags": [],
+      "recommended_changes": [],
+      "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+      "operator_compatibility_score": 100,
+      "stability_proxies": {}
+    },
+    "_llm_score": 100,
+    "_llm_score_rationale": "High-resolution FEM with Crank-Nicolson is highly accurate, stable, and suitable for incompressible Navier–Stokes on periodic domains. Fully accepted by pre-execution evaluation."
+  },
+  {
+    "plan_id": "plan_adi_128",
+    "description": "Alternating Direction Implicit (ADI) method with finite difference spatial discretization on 128x128 grid for efficient implicit treatment",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 128,
+      "Ny": 128,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "stencil": "centered 5-point Laplacian",
+        "periodic": true
+      }
+    },
+    "time_stepping": {
+      "method": "ADI",
+      "dt": 0.02,
+      "Nt": 50,
+      "t_final": 1.0,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "output_dt": 0.02
+      }
+    },
+    "_plan_evaluation": {
+      "plan_id": "plan_adi_128",
+      "verdict": "accept",
+      "total_score": 100.0,
+      "stability_score": 100,
+      "geometry_score": 100,
+      "resolution_score": 100,
+      "cost_score": 100,
+      "red_flags": [],
+      "recommended_changes": [],
+      "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+      "operator_compatibility_score": 100,
+      "stability_proxies": {}
+    },
+    "_llm_score": 98,
+    "_llm_score_rationale": "ADI is efficient and stable for parabolic PDEs, and the 128x128 grid offers good resolution. It is well-suited for the problem and fully accepted by pre-execution evaluation."
+  },
+  {
+    "plan_id": "plan_spectral_fourier_64",
+    "description": "Fourier spectral method in space with semi-implicit time stepping (implicit diffusion, explicit advection) on 64x64 grid",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "spectral",
+      "Nx": 64,
+      "Ny": 64,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "basis": "Fourier",
+        "periodic": true,
+        "dealiasing": "2/3 rule"
+      }
+    },
+    "time_stepping": {
+      "method": "IMEX (implicit diffusion, explicit nonlinear advection)",
+      "dt": 0.005,
+      "Nt": 200,
+      "t_final": 1.0,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 2,
+      "extra_parameters": {
+        "output_dt": 0.005
+      }
+    },
+    "_plan_evaluation": {
+      "plan_id": "plan_spectral_fourier_64",
+      "verdict": "accept",
+      "total_score": 100.0,
+      "stability_score": 100,
+      "geometry_score": 100,
+      "resolution_score": 100,
+      "cost_score": 100,
+      "red_flags": [],
+      "recommended_changes": [],
+      "reasoning_summary": "Periodic boundary conditions are compatible with spectral discretization.",
+      "operator_compatibility_score": 100,
+      "stability_proxies": {}
+    },
+    "_llm_score": 97,
+    "_llm_score_rationale": "Fourier spectral methods are optimal for periodic domains, providing high accuracy per degree of freedom. The 64x64 grid is moderate but sufficient for many flows. Fully accepted by pre-execution evaluation."
+  },
+  {
+    "plan_id": "plan_fd_implicit_backward_euler_64",
+    "description": "Low-resolution implicit finite difference with backward Euler time stepping on 64x64 grid for robustness",
+    "literature_reference": "Strikwerda (2004), implicit finite-difference schemes",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 64,
+      "Ny": 64,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "stencil": "centered 5-point Laplacian",
+        "periodic": true
+      }
+    },
+    "time_stepping": {
+      "method": "Backward Euler",
+      "dt": 0.02,
+      "Nt": 50,
+      "t_final": 1.0,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {
+        "solver": "direct or iterative linear solver",
+        "output_dt": 0.02
+      }
+    },
+    "_plan_evaluation": {
+      "plan_id": "plan_fd_implicit_backward_euler_64",
+      "verdict": "accept",
+      "total_score": 100.0,
+      "stability_score": 100,
+      "geometry_score": 100,
+      "resolution_score": 100,
+      "cost_score": 100,
+      "red_flags": [],
+      "recommended_changes": [],
+      "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+      "operator_compatibility_score": 100,
+      "stability_proxies": {}
+    },
+    "_llm_score": 95,
+    "_llm_score_rationale": "Backward Euler is robust and unconditionally stable, but first-order accuracy and lower spatial resolution (64x64) reduce accuracy compared to higher-order, higher-resolution alternatives. Still fully accepted by pre-execution evaluation."
+  }
+]

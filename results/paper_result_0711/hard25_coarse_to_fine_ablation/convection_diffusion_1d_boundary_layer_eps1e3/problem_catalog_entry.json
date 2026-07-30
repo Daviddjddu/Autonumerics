@@ -1,0 +1,10 @@
+{
+  "id": "convection_diffusion_1d_boundary_layer_eps1e3",
+  "family": "convection_diffusion",
+  "dimension": 1,
+  "order": 2,
+  "time_dependent": false,
+  "linear": true,
+  "stiff": true,
+  "description": "Solve the steady 1D convection-diffusion equation -eps*u_xx + u_x = 0 on x in [0,1].\nTake eps = 1e-3.\nUse Dirichlet boundary conditions u(0) = 0 and u(1) = 1.\nAnalytic solution: u(x) = (exp((x-1)/eps) - exp(-1/eps)) / (1 - exp(-1/eps))."
+}

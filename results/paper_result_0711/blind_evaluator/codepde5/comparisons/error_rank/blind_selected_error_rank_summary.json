@@ -1,0 +1,13 @@
+{
+  "definition": "After a Blind Evaluator selection is frozen, map its alias through the private alias map and rank the selected candidate's frozen evaluator metric among only candidates in the same frozen pool with the same numeric metric. Rank 1 is the smallest value; tied values share the smallest applicable rank.",
+  "metric_priority": [
+    "l2_error",
+    "implicit_residual",
+    "residual_l2",
+    "relative_residual"
+  ],
+  "row_count": 5,
+  "status_counts": {
+    "ranked": 5
+  }
+}

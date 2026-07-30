@@ -1,0 +1,42 @@
+[
+  {
+    "plan_id": "plan_fd_rk3_lowres",
+    "score": 100,
+    "rationale": "Pre-execution evaluation fully accepts this plan with perfect scores in all categories. The explicit SSP RK3 with MUSCL limiter is robust for hyperbolic conservation laws and suitable for MHD shock tubes at this resolution."
+  },
+  {
+    "plan_id": "plan_fd_rk4_medres",
+    "score": 100,
+    "rationale": "Accepted with perfect scores by pre-execution evaluation. Medium resolution with WENO5 and RK4 is highly accurate and robust for MHD shocks, balancing efficiency and accuracy well."
+  },
+  {
+    "plan_id": "plan_fd_rk2_lowres_roe",
+    "score": 100,
+    "rationale": "Accepted with perfect scores by pre-execution evaluation. Roe solver with TVD RK2 and van Leer limiter is a standard, robust choice for shock-capturing in MHD, though accuracy is limited by resolution."
+  },
+  {
+    "plan_id": "plan_fd_implicit_euler_lowres",
+    "score": 100,
+    "rationale": "Accepted with perfect scores by pre-execution evaluation. Implicit Euler is stable but only first-order accurate; however, for short time integration and robustness, this is acceptable."
+  },
+  {
+    "plan_id": "plan_fd_crank_nicolson_medres",
+    "score": 100,
+    "rationale": "Accepted with perfect scores by pre-execution evaluation. Crank-Nicolson is stable and second-order accurate, and with medium resolution and MUSCL limiter, it is suitable for the MHD shock tube."
+  },
+  {
+    "plan_id": "plan_fd_rk3_highres_weno",
+    "score": 100,
+    "rationale": "Accepted with perfect scores by pre-execution evaluation. High-resolution WENO7 with SSP RK3 is state-of-the-art for accuracy and shock resolution in MHD, though computational cost is higher."
+  },
+  {
+    "plan_id": "plan_fd_imex_rk_lowres",
+    "score": 100,
+    "rationale": "Accepted with perfect scores by pre-execution evaluation. IMEX RK is robust for problems with mixed stiffness, though for this non-stiff MHD case, it is slightly more complex than needed but still fully suitable."
+  },
+  {
+    "plan_id": "plan_fd_lax_friedrichs_rk2_lowres",
+    "score": 90,
+    "rationale": "Accepted with modification by pre-execution evaluation due to lack of upwind/shock-capturing flux. Lax-Friedrichs is overly diffusive for MHD shocks, so accuracy and robustness are lower than other plans."
+  }
+]

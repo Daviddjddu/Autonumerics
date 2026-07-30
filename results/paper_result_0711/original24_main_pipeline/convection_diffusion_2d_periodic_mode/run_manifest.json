@@ -1,0 +1,81 @@
+{
+  "problem_id": "convection_diffusion_2d_periodic_mode",
+  "problem_catalog": "original24",
+  "seed": 1,
+  "model_config": {
+    "formulator": "gpt-4.1",
+    "planner": "gpt-4.1-mini",
+    "selector": "gpt-4.1",
+    "coder": "gpt-4.1",
+    "critic": "gpt-4.1",
+    "reasoner": "gpt-4.1"
+  },
+  "output_dir": "corrected_results/original24_rerun_5/batch_2026-07-09_10-38-22/run_convection_diffusion_2d_periodic_mode_2026-07-09_10-49-40",
+  "family": "convection_diffusion",
+  "dimension": 2,
+  "time_dependent": true,
+  "method_candidates": [
+    "finite_difference_implicit",
+    "crank_nicolson",
+    "adi"
+  ],
+  "num_raw_plans": 10,
+  "num_deduped_plans": 10,
+  "num_dedup_dropped": 0,
+  "num_evaluator_accept": 6,
+  "num_evaluator_accept_with_modification": 4,
+  "num_evaluator_reject": 0,
+  "num_selected_plans": 5,
+  "best_plan_id": "plan_fd_crank_nicolson",
+  "runnable_solver_scripts": [
+    {
+      "plan_id": "plan_fd_crank_nicolson",
+      "pde_spec_path": "corrected_results/original24_rerun_5/batch_2026-07-09_10-38-22/run_convection_diffusion_2d_periodic_mode_2026-07-09_10-49-40/code/plan_plan_fd_crank_nicolson/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24_rerun_5/batch_2026-07-09_10-38-22/run_convection_diffusion_2d_periodic_mode_2026-07-09_10-49-40/code/plan_plan_fd_crank_nicolson/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24_rerun_5/batch_2026-07-09_10-38-22/run_convection_diffusion_2d_periodic_mode_2026-07-09_10-49-40/code/plan_plan_fd_crank_nicolson/saved_solver_Dense_R1_run.py"
+    },
+    {
+      "plan_id": "plan_adi_method",
+      "pde_spec_path": "corrected_results/original24_rerun_5/batch_2026-07-09_10-38-22/run_convection_diffusion_2d_periodic_mode_2026-07-09_10-49-40/code/plan_plan_adi_method/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24_rerun_5/batch_2026-07-09_10-38-22/run_convection_diffusion_2d_periodic_mode_2026-07-09_10-49-40/code/plan_plan_adi_method/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24_rerun_5/batch_2026-07-09_10-38-22/run_convection_diffusion_2d_periodic_mode_2026-07-09_10-49-40/code/plan_plan_adi_method/saved_solver_Dense_R1_run.py"
+    },
+    {
+      "plan_id": "plan_spectral_fourier_imex",
+      "pde_spec_path": "corrected_results/original24_rerun_5/batch_2026-07-09_10-38-22/run_convection_diffusion_2d_periodic_mode_2026-07-09_10-49-40/code/plan_plan_spectral_fourier_imex/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24_rerun_5/batch_2026-07-09_10-38-22/run_convection_diffusion_2d_periodic_mode_2026-07-09_10-49-40/code/plan_plan_spectral_fourier_imex/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24_rerun_5/batch_2026-07-09_10-38-22/run_convection_diffusion_2d_periodic_mode_2026-07-09_10-49-40/code/plan_plan_spectral_fourier_imex/saved_solver_Dense_R1_run.py"
+    },
+    {
+      "plan_id": "plan_fd_implicit_backward_euler",
+      "pde_spec_path": "corrected_results/original24_rerun_5/batch_2026-07-09_10-38-22/run_convection_diffusion_2d_periodic_mode_2026-07-09_10-49-40/code/plan_plan_fd_implicit_backward_euler/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24_rerun_5/batch_2026-07-09_10-38-22/run_convection_diffusion_2d_periodic_mode_2026-07-09_10-49-40/code/plan_plan_fd_implicit_backward_euler/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24_rerun_5/batch_2026-07-09_10-38-22/run_convection_diffusion_2d_periodic_mode_2026-07-09_10-49-40/code/plan_plan_fd_implicit_backward_euler/saved_solver_Dense_R1_run.py"
+    },
+    {
+      "plan_id": "plan_fem_crank_nicolson",
+      "pde_spec_path": "corrected_results/original24_rerun_5/batch_2026-07-09_10-38-22/run_convection_diffusion_2d_periodic_mode_2026-07-09_10-49-40/code/plan_plan_fem_crank_nicolson/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24_rerun_5/batch_2026-07-09_10-38-22/run_convection_diffusion_2d_periodic_mode_2026-07-09_10-49-40/code/plan_plan_fem_crank_nicolson/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24_rerun_5/batch_2026-07-09_10-38-22/run_convection_diffusion_2d_periodic_mode_2026-07-09_10-49-40/code/plan_plan_fem_crank_nicolson/saved_solver_Dense_R1_run.py"
+    }
+  ],
+  "stage_times_s": {
+    "formulator_s": 4.993358850479126,
+    "planner_s": 42.23496913909912,
+    "selector_scoring_s": 16.580644130706787,
+    "codegen_execution_s": 330.15977692604065,
+    "final_selection_s": 5.031322002410889,
+    "final_report_s": 20.988032817840576
+  },
+  "api_cost_totals": {
+    "requests": 12,
+    "input_tokens": 39668,
+    "cached_input_tokens": 9216,
+    "cache_write_tokens": 0,
+    "output_tokens": 19039,
+    "total_tokens": 58707,
+    "estimated_cost_usd": 0.1999008,
+    "unestimated_requests": 0
+  },
+  "api_cost_report_path": "corrected_results/original24_rerun_5/batch_2026-07-09_10-38-22/run_convection_diffusion_2d_periodic_mode_2026-07-09_10-49-40/api_cost_report.json"
+}

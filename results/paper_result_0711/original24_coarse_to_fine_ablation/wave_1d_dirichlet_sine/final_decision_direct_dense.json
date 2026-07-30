@@ -1,0 +1,26 @@
+{
+  "best_plan_id": "plan_02_fd_4th_order_runge_kutta",
+  "reasoning": "All plans use stable and appropriate discretizations for the 1D wave equation with homogeneous Dirichlet boundary conditions. Plan 02 (4th-order FD + RK4) achieves the lowest L2 error (1.1e-11), which is several orders of magnitude smaller than the next best (plan 01, 1.27e-7), and is also much more accurate than the FEM and spectral plans. While plan 02's runtime (43s) is much higher than the others, the accuracy improvement is dramatic and justifies the cost, especially since analytic error is available and accuracy is prioritized. Plan 01 (leapfrog, 2nd order) is the next best in accuracy and is much faster, but its error is still four orders of magnitude higher. Plans 03, 04, and 05 have much larger errors (10^-6, 1, and ~1, respectively). All plans satisfy stability and boundary condition requirements. Thus, plan 02 is the clear best by the stated principles.",
+  "ranking": [
+    {
+      "plan_id": "plan_02_fd_4th_order_runge_kutta",
+      "rank": 1
+    },
+    {
+      "plan_id": "plan_01_fd_2nd_order_leapfrog",
+      "rank": 2
+    },
+    {
+      "plan_id": "plan_03_fem_linear_elements_central_difference_time",
+      "rank": 3
+    },
+    {
+      "plan_id": "plan_04_fem_quadratic_elements_implicit_midpoint",
+      "rank": 4
+    },
+    {
+      "plan_id": "plan_05_spectral_chebyshev_collocation_runge_kutta",
+      "rank": 5
+    }
+  ]
+}

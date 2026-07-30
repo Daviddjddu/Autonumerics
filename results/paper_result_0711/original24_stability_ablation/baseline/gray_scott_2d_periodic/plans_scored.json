@@ -1,0 +1,52 @@
+[
+  {
+    "plan_id": "plan_fd_cn_100x100",
+    "score": 100,
+    "rationale": "Accepted by pre-execution evaluation with perfect scores; Crank-Nicolson is stable and accurate for diffusion-dominated problems, and the grid is sufficiently resolved."
+  },
+  {
+    "plan_id": "plan_fd_implicit_euler_80x80",
+    "score": 100,
+    "rationale": "Accepted by pre-execution evaluation with perfect scores; backward Euler is robust and unconditionally stable, though only first-order accurate in time."
+  },
+  {
+    "plan_id": "plan_adi_cn_128x128",
+    "score": 100,
+    "rationale": "Accepted by pre-execution evaluation with perfect scores; ADI Crank-Nicolson is efficient and stable for 2D diffusion, and the high grid resolution is well-suited for the problem."
+  },
+  {
+    "plan_id": "plan_spectral_imex_64x64",
+    "score": 100,
+    "rationale": "Accepted by pre-execution evaluation with perfect scores; spectral IMEX methods are highly accurate and efficient for periodic, diffusion-dominated problems."
+  },
+  {
+    "plan_id": "plan_fem_backward_euler_50x50",
+    "score": 100,
+    "rationale": "Accepted by pre-execution evaluation with perfect scores; FEM with backward Euler is robust and stable, though spatial and temporal accuracy are moderate."
+  },
+  {
+    "plan_id": "plan_fem_crank_nicolson_80x80",
+    "score": 100,
+    "rationale": "Accepted by pre-execution evaluation with perfect scores; quadratic FEM and Crank-Nicolson provide high accuracy and stability for this problem."
+  },
+  {
+    "plan_id": "plan_fv_tvd_rk3_100x100",
+    "score": 75,
+    "rationale": "Rejected by pre-execution evaluation due to stability concerns with explicit time stepping for diffusion; explicit RK3 is not suitable for stiff, diffusion-dominated problems."
+  },
+  {
+    "plan_id": "plan_fd_semi_implicit_64x64",
+    "score": 100,
+    "rationale": "Accepted by pre-execution evaluation with perfect scores; semi-implicit treatment is stable and efficient for reaction-diffusion systems."
+  },
+  {
+    "plan_id": "plan_spectral_cn_128x128",
+    "score": 100,
+    "rationale": "Accepted by pre-execution evaluation with perfect scores; spectral Crank-Nicolson is highly accurate and stable for periodic, diffusion-dominated problems."
+  },
+  {
+    "plan_id": "plan_fv_implicit_50x50",
+    "score": 100,
+    "rationale": "Accepted by pre-execution evaluation with perfect scores; implicit FV is robust and stable, though spatial accuracy is lower due to first-order reconstruction."
+  }
+]

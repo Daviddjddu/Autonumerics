@@ -1,0 +1,298 @@
+[
+  {
+    "plan_id": "plan_fd_crank_nicolson_mediumres",
+    "metrics": {
+      "runtime_s": 43.57420897483826,
+      "l2_error": 0.06534110176913469,
+      "max_error": 0.07683492642080347,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 2,
+      "restarts_used": 0,
+      "restart_round": 1
+    },
+    "plan": {
+      "plan_id": "plan_fd_crank_nicolson_mediumres",
+      "description": "Medium-resolution finite difference with Crank-Nicolson time stepping for second-order accuracy in time",
+      "literature_reference": "Strikwerda (2004), Crank-Nicolson time discretization",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 80,
+        "Ny": 80,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "grid_type": "uniform",
+          "boundary_condition": "Dirichlet"
+        }
+      },
+      "time_stepping": {
+        "method": "crank_nicolson",
+        "dt": 0.0025,
+        "Nt": 80,
+        "t_final": 0.2,
+        "explicit_or_implicit": "implicit",
+        "order": 2,
+        "extra_parameters": {}
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_crank_nicolson_mediumres",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Crank-Nicolson is unconditionally stable and second-order accurate in time; medium spatial resolution is well-matched for this problem. No structural issues and good efficiency."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/original24_quality_rerun_2026-07-11/batch_2026-07-11_10-48-15/run_reaction_diffusion_2d_linear_dirichlet_2026-07-11_10-53-06/code/plan_plan_fd_crank_nicolson_mediumres/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24_quality_rerun_2026-07-11/batch_2026-07-11_10-48-15/run_reaction_diffusion_2d_linear_dirichlet_2026-07-11_10-53-06/code/plan_plan_fd_crank_nicolson_mediumres/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24_quality_rerun_2026-07-11/batch_2026-07-11_10-48-15/run_reaction_diffusion_2d_linear_dirichlet_2026-07-11_10-53-06/code/plan_plan_fd_crank_nicolson_mediumres/saved_solver_Dense_R1_run.py"
+    }
+  },
+  {
+    "plan_id": "plan_fd_adi_highres",
+    "metrics": {
+      "runtime_s": 16.453064918518066,
+      "l2_error": 0.4223818532409365,
+      "max_error": 0.3997916192716837,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 2,
+      "restarts_used": 0,
+      "restart_round": 1
+    },
+    "plan": {
+      "plan_id": "plan_fd_adi_highres",
+      "description": "High-resolution finite difference with Alternating Direction Implicit (ADI) scheme for efficient implicit solution",
+      "literature_reference": "Strikwerda (2004), implicit finite-difference schemes",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 120,
+        "Ny": 120,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "grid_type": "uniform",
+          "boundary_condition": "Dirichlet"
+        }
+      },
+      "time_stepping": {
+        "method": "adi",
+        "dt": 0.005,
+        "Nt": 40,
+        "t_final": 0.2,
+        "explicit_or_implicit": "implicit",
+        "order": 2,
+        "extra_parameters": {}
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_adi_highres",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "ADI is a reasonable multidimensional diffusion strategy.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "ADI is highly efficient for multidimensional diffusion, and high spatial resolution ensures accuracy. Stability and suitability are excellent for this PDE."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/original24_quality_rerun_2026-07-11/batch_2026-07-11_10-48-15/run_reaction_diffusion_2d_linear_dirichlet_2026-07-11_10-53-06/code/plan_plan_fd_adi_highres/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24_quality_rerun_2026-07-11/batch_2026-07-11_10-48-15/run_reaction_diffusion_2d_linear_dirichlet_2026-07-11_10-53-06/code/plan_plan_fd_adi_highres/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24_quality_rerun_2026-07-11/batch_2026-07-11_10-48-15/run_reaction_diffusion_2d_linear_dirichlet_2026-07-11_10-53-06/code/plan_plan_fd_adi_highres/saved_solver_Dense_R1_run.py"
+    }
+  },
+  {
+    "plan_id": "plan_fem_crank_nicolson_mediumres",
+    "metrics": {
+      "runtime_s": 31.269418001174927,
+      "l2_error": 0.29491890467789944,
+      "max_error": 0.2798809784353773,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 2,
+      "restarts_used": 0,
+      "restart_round": 1
+    },
+    "plan": {
+      "plan_id": "plan_fem_crank_nicolson_mediumres",
+      "description": "Medium-resolution finite element method with Crank-Nicolson time stepping for spatial flexibility and second-order time accuracy",
+      "literature_reference": null,
+      "spatial_discretization": {
+        "scheme": "fem",
+        "Nx": 50,
+        "Ny": 50,
+        "Nz": null,
+        "order": 1,
+        "extra_parameters": {
+          "element_type": "Lagrange P1",
+          "mesh_type": "triangular",
+          "boundary_condition": "Dirichlet"
+        }
+      },
+      "time_stepping": {
+        "method": "crank_nicolson",
+        "dt": 0.004,
+        "Nt": 50,
+        "t_final": 0.2,
+        "explicit_or_implicit": "implicit",
+        "order": 2,
+        "extra_parameters": {}
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fem_crank_nicolson_mediumres",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "FEM with Crank-Nicolson provides spatial flexibility and second-order time accuracy. Medium mesh resolution is appropriate and method is robust for Dirichlet BCs."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/original24_quality_rerun_2026-07-11/batch_2026-07-11_10-48-15/run_reaction_diffusion_2d_linear_dirichlet_2026-07-11_10-53-06/code/plan_plan_fem_crank_nicolson_mediumres/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24_quality_rerun_2026-07-11/batch_2026-07-11_10-48-15/run_reaction_diffusion_2d_linear_dirichlet_2026-07-11_10-53-06/code/plan_plan_fem_crank_nicolson_mediumres/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24_quality_rerun_2026-07-11/batch_2026-07-11_10-48-15/run_reaction_diffusion_2d_linear_dirichlet_2026-07-11_10-53-06/code/plan_plan_fem_crank_nicolson_mediumres/saved_solver_Dense_R1_run.py"
+    }
+  },
+  {
+    "plan_id": "plan_spectral_chebyshev_crank_nicolson",
+    "metrics": {
+      "runtime_s": 230.708074092865,
+      "l2_error": 0.923796104361451,
+      "max_error": 0.5938141383936373,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 2,
+      "restarts_used": 1,
+      "restart_round": 2
+    },
+    "plan": {
+      "plan_id": "plan_spectral_chebyshev_crank_nicolson",
+      "description": "Spectral method with Chebyshev collocation in space and Crank-Nicolson in time for high accuracy on smooth solution",
+      "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+      "spatial_discretization": {
+        "scheme": "spectral",
+        "Nx": 64,
+        "Ny": 64,
+        "Nz": null,
+        "order": null,
+        "extra_parameters": {
+          "basis": "Chebyshev",
+          "boundary_condition": "Dirichlet"
+        }
+      },
+      "time_stepping": {
+        "method": "crank_nicolson",
+        "dt": 0.001,
+        "Nt": 200,
+        "t_final": 0.2,
+        "explicit_or_implicit": "implicit",
+        "order": 2,
+        "extra_parameters": {}
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_spectral_chebyshev_crank_nicolson",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Spectral Chebyshev methods are highly accurate for smooth problems with Dirichlet BCs; Crank-Nicolson ensures stability and second-order time accuracy. Computational cost is justified by accuracy."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/original24_quality_rerun_2026-07-11/batch_2026-07-11_10-48-15/run_reaction_diffusion_2d_linear_dirichlet_2026-07-11_10-53-06/code/plan_plan_spectral_chebyshev_crank_nicolson/saved_solver_Dense_R2_pde_spec.json",
+      "plan_path": "corrected_results/original24_quality_rerun_2026-07-11/batch_2026-07-11_10-48-15/run_reaction_diffusion_2d_linear_dirichlet_2026-07-11_10-53-06/code/plan_plan_spectral_chebyshev_crank_nicolson/saved_solver_Dense_R2_plan.json",
+      "solver_script_path": "corrected_results/original24_quality_rerun_2026-07-11/batch_2026-07-11_10-48-15/run_reaction_diffusion_2d_linear_dirichlet_2026-07-11_10-53-06/code/plan_plan_spectral_chebyshev_crank_nicolson/saved_solver_Dense_R2_run.py"
+    }
+  },
+  {
+    "plan_id": "plan_finite_volume_roe_implicit",
+    "metrics": {
+      "runtime_s": 33.57510805130005,
+      "l2_error": 0.29354109846880105,
+      "max_error": 0.27859432005315043,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 3,
+      "restarts_used": 0,
+      "restart_round": 1
+    },
+    "plan": {
+      "plan_id": "plan_finite_volume_roe_implicit",
+      "description": "Finite volume discretization with implicit time stepping for robustness on reaction-diffusion",
+      "literature_reference": null,
+      "spatial_discretization": {
+        "scheme": "finite_volume",
+        "Nx": 50,
+        "Ny": 50,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "reconstruction": "central",
+          "boundary_condition": "Dirichlet"
+        }
+      },
+      "time_stepping": {
+        "method": "backward_euler",
+        "dt": 0.005,
+        "Nt": 40,
+        "t_final": 0.2,
+        "explicit_or_implicit": "implicit",
+        "order": 1,
+        "extra_parameters": {}
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_finite_volume_roe_implicit",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Implicit finite volume is robust and accurate for reaction-diffusion; central reconstruction is appropriate for diffusion-dominated problems. No stability or efficiency issues."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/original24_quality_rerun_2026-07-11/batch_2026-07-11_10-48-15/run_reaction_diffusion_2d_linear_dirichlet_2026-07-11_10-53-06/code/plan_plan_finite_volume_roe_implicit/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24_quality_rerun_2026-07-11/batch_2026-07-11_10-48-15/run_reaction_diffusion_2d_linear_dirichlet_2026-07-11_10-53-06/code/plan_plan_finite_volume_roe_implicit/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24_quality_rerun_2026-07-11/batch_2026-07-11_10-48-15/run_reaction_diffusion_2d_linear_dirichlet_2026-07-11_10-53-06/code/plan_plan_finite_volume_roe_implicit/saved_solver_Dense_R1_run.py"
+    }
+  }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "plan_id": "plan_fd_upwind_rk3",
+    "score": 85,
+    "rationale": "First-order upwind with RK3 is robust and stable for advection-dominated problems, but suffers from excessive numerical diffusion, leading to poor resolution of sharp fronts. Efficiency is good, but accuracy is limited."
+  },
+  {
+    "plan_id": "plan_fd_weno5_rk4",
+    "score": 98,
+    "rationale": "WENO5 with RK4 is highly suitable for sharp fronts in nonlinear conservation laws, providing high-order accuracy and excellent shock-capturing with minimal spurious oscillations. Computational cost is higher, but justified by accuracy."
+  },
+  {
+    "plan_id": "plan_fd_lax_friedrichs_euler",
+    "score": 70,
+    "rationale": "Lax-Friedrichs with forward Euler is very robust and simple, but extremely diffusive, leading to significant smearing of the sharp front. Stability is high, but both accuracy and resolution are poor."
+  },
+  {
+    "plan_id": "plan_fd_muscl_rk3",
+    "score": 90,
+    "rationale": "MUSCL with RK3 and minmod limiter offers a good balance of accuracy, stability, and efficiency for sharp fronts, with better resolution than first-order schemes and less cost than WENO5."
+  },
+  {
+    "plan_id": "plan_fv_godunov_rk2",
+    "score": 88,
+    "rationale": "Godunov's method with SSP RK2 is robust and entropy-satisfying, making it well-suited for nonlinear conservation laws. However, as a first-order scheme, it is more diffusive than higher-order alternatives."
+  },
+  {
+    "plan_id": "plan_fv_hllc_rk3",
+    "score": 93,
+    "rationale": "HLLC with RK3 and linear reconstruction provides accurate, non-oscillatory shock capturing with good efficiency. It is well-suited for sharp fronts and balances accuracy and cost effectively."
+  },
+  {
+    "plan_id": "plan_fd_central_rk4",
+    "score": 75,
+    "rationale": "Central differences with RK4 are high-order and efficient for smooth solutions, but are prone to nonphysical oscillations near sharp fronts, making them less suitable for this problem despite high formal accuracy."
+  },
+  {
+    "plan_id": "plan_fd_weno3_rk3",
+    "score": 92,
+    "rationale": "WENO3 with RK3 offers strong shock-capturing and moderate computational cost, providing a good compromise between accuracy and efficiency for sharp fronts, though not as accurate as WENO5."
+  }
+]

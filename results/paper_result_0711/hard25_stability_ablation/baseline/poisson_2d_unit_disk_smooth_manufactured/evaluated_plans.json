@@ -1,0 +1,374 @@
+[
+  {
+    "plan_id": "plan_fem_p2_mesh_adapt",
+    "plan": {
+      "plan_id": "plan_fem_p2_mesh_adapt",
+      "description": "Use quadratic (P2) conforming finite element method on an unstructured mesh adapted to the unit disk geometry.",
+      "literature_reference": "Brenner & Scott (2008), conforming Galerkin finite elements.",
+      "spatial_discretization": {
+        "scheme": "finite_element_galerkin",
+        "Nx": 5000,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "mesh_type": "unstructured triangular",
+          "domain": "unit_disk",
+          "mesh_adaptivity": "geometry-conforming",
+          "basis_functions": "Lagrange P2"
+        }
+      },
+      "time_stepping": {
+        "method": null,
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": null,
+        "order": null,
+        "extra_parameters": {}
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fem_p2_mesh_adapt",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "This plan uses a quadratic FEM with mesh adaptivity conforming to the disk geometry, ensuring high accuracy, stability, and efficiency for the elliptic Poisson problem. Pre-execution evaluation is fully positive."
+    },
+    "metrics": {
+      "runtime_s": 34.004079818725586,
+      "l2_error": 0.0946291981072385,
+      "max_error": 0.037512628238067565,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study_hard25/stability_paired_rerun_last10/ablation_2026-07-10_15-19-16/baseline/run_poisson_2d_unit_disk_smooth_manufactured_2026-07-10_17-25-24/code/plan_plan_fem_p2_mesh_adapt/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 34.14583396911621
+  },
+  {
+    "plan_id": "plan_fem_p3_curvilinear_mesh",
+    "plan": {
+      "plan_id": "plan_fem_p3_curvilinear_mesh",
+      "description": "Use cubic (P3) conforming finite element method on a curvilinear mesh fitted to the unit disk boundary for higher accuracy.",
+      "literature_reference": "Brenner & Scott (2008), conforming Galerkin finite elements.",
+      "spatial_discretization": {
+        "scheme": "finite_element_galerkin",
+        "Nx": 3000,
+        "Ny": null,
+        "Nz": null,
+        "order": 3,
+        "extra_parameters": {
+          "mesh_type": "curvilinear triangular",
+          "domain": "unit_disk",
+          "basis_functions": "Lagrange P3"
+        }
+      },
+      "time_stepping": {
+        "method": null,
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": null,
+        "order": null,
+        "extra_parameters": {}
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fem_p3_curvilinear_mesh",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Cubic FEM on a curvilinear mesh fitted to the disk boundary offers excellent accuracy, stability, and geometric conformity. Pre-execution evaluation is fully positive."
+    },
+    "metrics": {
+      "runtime_s": 38.13534712791443,
+      "l2_error": 0.19352698744840421,
+      "max_error": 0.05625693808018863,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study_hard25/stability_paired_rerun_last10/ablation_2026-07-10_15-19-16/baseline/run_poisson_2d_unit_disk_smooth_manufactured_2026-07-10_17-25-24/code/plan_plan_fem_p3_curvilinear_mesh/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 38.25068688392639
+  },
+  {
+    "plan_id": "plan_fem_hp_adaptive",
+    "plan": {
+      "plan_id": "plan_fem_hp_adaptive",
+      "description": "Use hp-adaptive finite element method with variable polynomial order and mesh refinement near boundary layers on the unit disk.",
+      "literature_reference": "Brenner & Scott (2008), conforming Galerkin finite elements.",
+      "spatial_discretization": {
+        "scheme": "finite_element_galerkin",
+        "Nx": 4000,
+        "Ny": null,
+        "Nz": null,
+        "order": null,
+        "extra_parameters": {
+          "hp_adaptivity": true,
+          "mesh_type": "unstructured triangular",
+          "domain": "unit_disk",
+          "basis_functions": "variable order"
+        }
+      },
+      "time_stepping": {
+        "method": null,
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": null,
+        "order": null,
+        "extra_parameters": {}
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fem_hp_adaptive",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "hp-adaptive FEM provides optimal accuracy and efficiency by refining mesh and polynomial order as needed, making it highly suitable for this problem. Pre-execution evaluation is fully positive."
+    },
+    "metrics": {
+      "runtime_s": 32.722028970718384,
+      "l2_error": 1.898956734979061,
+      "max_error": 0.35697096527922856,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study_hard25/stability_paired_rerun_last10/ablation_2026-07-10_15-19-16/baseline/run_poisson_2d_unit_disk_smooth_manufactured_2026-07-10_17-25-24/code/plan_plan_fem_hp_adaptive/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 32.85013294219971
+  },
+  {
+    "plan_id": "plan_fem_p1_uniform_mesh",
+    "plan": {
+      "plan_id": "plan_fem_p1_uniform_mesh",
+      "description": "Use linear (P1) conforming finite element method on a uniform triangular mesh approximating the unit disk.",
+      "literature_reference": "Brenner & Scott (2008), conforming Galerkin finite elements.",
+      "spatial_discretization": {
+        "scheme": "finite_element_galerkin",
+        "Nx": 2000,
+        "Ny": null,
+        "Nz": null,
+        "order": 1,
+        "extra_parameters": {
+          "mesh_type": "uniform triangular",
+          "domain": "unit_disk",
+          "basis_functions": "Lagrange P1"
+        }
+      },
+      "time_stepping": {
+        "method": null,
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": null,
+        "order": null,
+        "extra_parameters": {}
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fem_p1_uniform_mesh",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 95,
+      "_llm_score_rationale": "Linear FEM on a uniform mesh is robust and stable, but lower-order elements may require finer meshes for comparable accuracy. Pre-execution evaluation is positive, but accuracy is slightly less than higher-order FEM."
+    },
+    "error": "plan worker exited with code -9 without returning a result",
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 39.35266613960266,
+    "coarse_precheck_attempted": false,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": false,
+    "dense_evaluation_passed": false,
+    "last_failed_phase": "plan_worker_failure",
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 0
+  },
+  {
+    "plan_id": "plan_fd_9pt_stencil_cartesian_masked",
+    "plan": {
+      "plan_id": "plan_fd_9pt_stencil_cartesian_masked",
+      "description": "Use fourth-order finite difference 9-point stencil on a Cartesian grid with masking outside the unit disk and Dirichlet boundary conditions on the circular boundary.",
+      "literature_reference": "Strikwerda (2004), finite-difference elliptic discretizations.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 101,
+        "Ny": 101,
+        "Nz": null,
+        "order": 4,
+        "extra_parameters": {
+          "stencil": "9-point Laplacian",
+          "domain": "unit_disk embedded in square [-1,1]^2",
+          "boundary_condition_enforcement": "masking and Dirichlet on circle boundary"
+        }
+      },
+      "time_stepping": {
+        "method": null,
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": null,
+        "order": null,
+        "extra_parameters": {}
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_9pt_stencil_cartesian_masked",
+        "verdict": "accept_with_modification",
+        "total_score": 93.0,
+        "stability_score": 100,
+        "geometry_score": 65,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [
+          "Curved or irregular domain may not be well represented by a plain Cartesian discretization."
+        ],
+        "recommended_changes": [
+          "Use FEM, finite volume on a fitted mesh, immersed boundary, or mapped coordinates."
+        ],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 87,
+      "_llm_score_rationale": "Fourth-order finite difference improves accuracy over the 5-point stencil, but the same geometric limitations apply. Pre-execution evaluation is similar, so the score is slightly higher for increased order."
+    },
+    "metrics": {
+      "runtime_s": 36.057766914367676,
+      "l2_error": 1.012308518187778,
+      "max_error": 0.1938328584521795,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study_hard25/stability_paired_rerun_last10/ablation_2026-07-10_15-19-16/baseline/run_poisson_2d_unit_disk_smooth_manufactured_2026-07-10_17-25-24/code/plan_plan_fd_9pt_stencil_cartesian_masked/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 36.51953196525574
+  }
+]

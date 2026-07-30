@@ -1,0 +1,26 @@
+{
+  "best_plan_id": "plan_09_spectral_fourier_imex_rk",
+  "reasoning": "Plan 09 uses a Fourier spectral method with IMEX Runge-Kutta time stepping, which is highly appropriate for the 1D viscous Burgers equation with periodic boundary conditions and a smooth initial condition. Its residual_l2 (0.00466) and relative_residual (0.00744) are orders of magnitude lower than all other plans, indicating much higher accuracy. The runtime (0.0391 s) is competitive and not significantly slower than the fastest plans. All plans use stable, appropriate discretizations and time steps, but Plan 09 achieves vastly superior accuracy without a prohibitive computational cost. Therefore, it is the clear best choice.",
+  "ranking": [
+    {
+      "plan_id": "plan_09_spectral_fourier_imex_rk",
+      "rank": 1
+    },
+    {
+      "plan_id": "plan_01_fd_crank_nicolson",
+      "rank": 2
+    },
+    {
+      "plan_id": "plan_05_fem_crank_nicolson",
+      "rank": 3
+    },
+    {
+      "plan_id": "plan_08_fd_backward_euler",
+      "rank": 4
+    },
+    {
+      "plan_id": "plan_06_fv_upwind_imex_euler",
+      "rank": 5
+    }
+  ]
+}

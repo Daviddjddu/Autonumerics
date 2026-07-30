@@ -1,0 +1,295 @@
+[
+  {
+    "plan_id": "plan_09_pseudo_spectral_exponential_time_differencing",
+    "plan": {
+      "plan_id": "plan_09_pseudo_spectral_exponential_time_differencing",
+      "description": "Pseudo-spectral method with exponential time differencing 4th order Runge-Kutta (ETDRK4) to efficiently handle stiff viscous term and nonlinear convection.",
+      "literature_reference": "Cox, S. M., & Matthews, P. C. (2002). Exponential time differencing for stiff systems.",
+      "spatial_discretization": {
+        "scheme": "fourier_spectral",
+        "Nx": 128,
+        "Ny": null,
+        "Nz": null,
+        "order": null,
+        "extra_parameters": {
+          "boundary_condition": "periodic"
+        }
+      },
+      "time_stepping": {
+        "method": "ETDRK4",
+        "dt": 0.001,
+        "Nt": 200,
+        "t_final": 0.2,
+        "explicit_or_implicit": "semi-implicit",
+        "order": 4,
+        "extra_parameters": {}
+      },
+      "_llm_score": 97,
+      "_llm_score_rationale": "Pseudo-spectral with ETDRK4 is state-of-the-art for periodic, stiff nonlinear PDEs; combines spectral accuracy with excellent time integration for stiff terms, making it nearly optimal for this problem."
+    },
+    "metrics": {
+      "runtime_s": 16.98870611190796,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 4.524245022095329,
+      "relative_residual": 13.01464145566773,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "final_code_path": "corrected_results/ablation_study/stability/ablation_2026-07-09_02-44-26/no_pipeline_stability/run_burgers_1d_viscous_periodic_2026-07-09_05-33-16/code/plan_plan_09_pseudo_spectral_exponential_time_differencing/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1
+  },
+  {
+    "plan_id": "plan_03_spectral_dealiased_rk3",
+    "plan": {
+      "plan_id": "plan_03_spectral_dealiased_rk3",
+      "description": "Use Fourier spectral method with 3/2-rule dealiasing for spatial discretization and a 3rd-order explicit Runge-Kutta time stepping for high accuracy and spectral convergence.",
+      "literature_reference": "Canuto, C., Hussaini, M. Y., Quarteroni, A., & Zang, T. A. (2006). Spectral Methods: Fundamentals in Single Domains.",
+      "spatial_discretization": {
+        "scheme": "fourier_spectral",
+        "Nx": 128,
+        "Ny": null,
+        "Nz": null,
+        "order": null,
+        "extra_parameters": {
+          "dealiasing": "3/2-rule",
+          "boundary_condition": "periodic"
+        }
+      },
+      "time_stepping": {
+        "method": "RK3",
+        "dt": 0.0005,
+        "Nt": 400,
+        "t_final": 0.2,
+        "explicit_or_implicit": "explicit",
+        "order": 3,
+        "extra_parameters": {}
+      },
+      "_llm_score": 95,
+      "_llm_score_rationale": "Fourier spectral with dealiasing and explicit RK3 is highly accurate for periodic, smooth problems like this; spectral convergence and careful dealiasing make it ideal, though implementation is more advanced."
+    },
+    "metrics": {
+      "runtime_s": 13.952573299407959,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 4.871362549404605e-14,
+      "relative_residual": 7.784969808086754e-14,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "final_code_path": "corrected_results/ablation_study/stability/ablation_2026-07-09_02-44-26/no_pipeline_stability/run_burgers_1d_viscous_periodic_2026-07-09_05-33-16/code/plan_plan_03_spectral_dealiased_rk3/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1
+  },
+  {
+    "plan_id": "plan_05_discontinuous_galerkin_rk4",
+    "plan": {
+      "plan_id": "plan_05_discontinuous_galerkin_rk4",
+      "description": "Discontinuous Galerkin method with polynomial degree 3 for spatial discretization and explicit 4th-order Runge-Kutta time stepping, suitable for nonlinear convection-diffusion with periodic BCs.",
+      "literature_reference": "Cockburn, B., & Shu, C.-W. (2001). Runge–Kutta Discontinuous Galerkin Methods for Convection-Dominated Problems.",
+      "spatial_discretization": {
+        "scheme": "discontinuous_galerkin",
+        "Nx": 40,
+        "Ny": null,
+        "Nz": null,
+        "order": 4,
+        "extra_parameters": {
+          "polynomial_degree": 3,
+          "boundary_condition": "periodic"
+        }
+      },
+      "time_stepping": {
+        "method": "RK4",
+        "dt": 0.0008,
+        "Nt": 250,
+        "t_final": 0.2,
+        "explicit_or_implicit": "explicit",
+        "order": 4,
+        "extra_parameters": {}
+      },
+      "_llm_score": 90,
+      "_llm_score_rationale": "DG with high-order polynomials and explicit RK4 is very accurate for convection-diffusion with periodic BCs; well-suited for nonlinear PDEs, though implementation is more complex."
+    },
+    "metrics": {
+      "runtime_s": 106.51629185676575,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 52.86891890762668,
+      "relative_residual": 69.55576209348264,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "final_code_path": "corrected_results/ablation_study/stability/ablation_2026-07-09_02-44-26/no_pipeline_stability/run_burgers_1d_viscous_periodic_2026-07-09_05-33-16/code/plan_plan_05_discontinuous_galerkin_rk4/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 4,
+    "total_dense_attempts": 1
+  },
+  {
+    "plan_id": "plan_07_finite_difference_weno_rk3",
+    "plan": {
+      "plan_id": "plan_07_finite_difference_weno_rk3",
+      "description": "Use 5th-order WENO finite difference scheme for spatial discretization to capture sharp gradients and 3rd-order explicit Runge-Kutta for time stepping.",
+      "literature_reference": "Jiang, G.-S., & Shu, C.-W. (1996). Efficient implementation of weighted ENO schemes.",
+      "spatial_discretization": {
+        "scheme": "finite_difference_weno",
+        "Nx": 200,
+        "Ny": null,
+        "Nz": null,
+        "order": 5,
+        "extra_parameters": {
+          "boundary_condition": "periodic"
+        }
+      },
+      "time_stepping": {
+        "method": "RK3",
+        "dt": 0.0003,
+        "Nt": 667,
+        "t_final": 0.2,
+        "explicit_or_implicit": "explicit",
+        "order": 3,
+        "extra_parameters": {}
+      },
+      "_llm_score": 88,
+      "_llm_score_rationale": "WENO is excellent for capturing sharp gradients and shocks, though for this smooth initial condition, its advantages are less pronounced; high accuracy and robustness, but computationally more expensive."
+    },
+    "metrics": {
+      "runtime_s": 27.43769907951355,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 1.2294753149510247,
+      "relative_residual": 1.9647952694213562,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "final_code_path": "corrected_results/ablation_study/stability/ablation_2026-07-09_02-44-26/no_pipeline_stability/run_burgers_1d_viscous_periodic_2026-07-09_05-33-16/code/plan_plan_07_finite_difference_weno_rk3/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1
+  },
+  {
+    "plan_id": "plan_06_spectral_element_implicit_bdf2",
+    "plan": {
+      "plan_id": "plan_06_spectral_element_implicit_bdf2",
+      "description": "Spectral element method with polynomial degree 5 for spatial discretization and implicit 2nd-order backward differentiation formula (BDF2) for time stepping to handle stiffness.",
+      "literature_reference": "Patera, A. T. (1984). A spectral element method for fluid dynamics: Laminar flow in a channel expansion.",
+      "spatial_discretization": {
+        "scheme": "spectral_element",
+        "Nx": 20,
+        "Ny": null,
+        "Nz": null,
+        "order": 6,
+        "extra_parameters": {
+          "polynomial_degree": 5,
+          "boundary_condition": "periodic"
+        }
+      },
+      "time_stepping": {
+        "method": "BDF2",
+        "dt": 0.01,
+        "Nt": 20,
+        "t_final": 0.2,
+        "explicit_or_implicit": "implicit",
+        "order": 2,
+        "extra_parameters": {}
+      },
+      "_llm_score": 85,
+      "_llm_score_rationale": "Spectral element with BDF2 offers high spatial accuracy and good stability, especially for stiff terms; fewer elements but high polynomial degree balances cost and accuracy, though implementation is nontrivial."
+    },
+    "metrics": {
+      "runtime_s": 15.338783025741577,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 78.8698971475149,
+      "relative_residual": 97.31904295582416,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "final_code_path": "corrected_results/ablation_study/stability/ablation_2026-07-09_02-44-26/no_pipeline_stability/run_burgers_1d_viscous_periodic_2026-07-09_05-33-16/code/plan_plan_06_spectral_element_implicit_bdf2/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1
+  }
+]

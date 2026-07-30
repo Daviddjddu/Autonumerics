@@ -1,0 +1,52 @@
+[
+  {
+    "plan_id": "plan_01_fv_upwind_lowres",
+    "score": 100,
+    "rationale": "Accepted by pre-execution evaluation with perfect scores; upwind finite volume is robust and stable for advection, though low resolution may limit accuracy for fine features."
+  },
+  {
+    "plan_id": "plan_02_fv_godunov_tvd_mediumres",
+    "score": 100,
+    "rationale": "Accepted with perfect scores; Godunov/TVD with medium resolution and SSPRK3 is highly suitable for advection, balancing stability, accuracy, and efficiency."
+  },
+  {
+    "plan_id": "plan_03_spectral_fourier_highres",
+    "score": 90,
+    "rationale": "Accepted with modification; spectral Fourier is highly accurate for smooth, periodic problems but lacks upwind/shock-capturing, which may affect robustness for transport; high resolution and explicit RK4 are efficient for this smooth case."
+  },
+  {
+    "plan_id": "plan_04_fem_linear_lowres",
+    "score": 85,
+    "rationale": "Accepted with modification; low-res linear FEM with explicit SSPRK3 is stable but may be under-resolved and lacks upwind/shock-capturing, reducing suitability for advection-dominated problems."
+  },
+  {
+    "plan_id": "plan_05_fv_weno_highorder_highres",
+    "score": 100,
+    "rationale": "Accepted with perfect scores; high-order WENO finite volume with high resolution and SSPRK3 is state-of-the-art for advection, offering excellent stability, accuracy, and robustness."
+  },
+  {
+    "plan_id": "plan_06_fd_upwind_mediumres",
+    "score": 90,
+    "rationale": "Accepted with modification; first-order upwind finite difference is stable and efficient but less accurate than higher-order or conservative schemes; pre-execution flagged lack of shock-capturing."
+  },
+  {
+    "plan_id": "plan_07_fd_central_imex_mediumres",
+    "score": 100,
+    "rationale": "Accepted with perfect scores; central finite difference with IMEX time stepping is stable and efficient for this non-stiff advection problem, though artificial diffusion is not strictly necessary."
+  },
+  {
+    "plan_id": "plan_08_fv_godunov_tvd_lowres",
+    "score": 100,
+    "rationale": "Accepted with perfect scores; Godunov/TVD at low resolution is robust and stable for advection, though accuracy may be limited for fine features."
+  },
+  {
+    "plan_id": "plan_09_spectral_fourier_mediumres_ssprk3",
+    "score": 90,
+    "rationale": "Accepted with modification; spectral Fourier is accurate for smooth, periodic advection but lacks upwind/shock-capturing, which may affect robustness for transport."
+  },
+  {
+    "plan_id": "plan_10_fem_discontinuous_galerkin_mediumres",
+    "score": 90,
+    "rationale": "Accepted with modification; DG FEM with upwind flux is robust for advection, but pre-execution flagged lack of explicit shock-capturing; medium resolution is generally sufficient."
+  }
+]

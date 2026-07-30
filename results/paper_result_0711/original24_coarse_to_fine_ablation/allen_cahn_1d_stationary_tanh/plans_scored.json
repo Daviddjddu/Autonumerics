@@ -1,0 +1,32 @@
+[
+  {
+    "plan_id": "plan_fd_cn_100",
+    "score": 100,
+    "rationale": "Crank-Nicolson is a robust, second-order, unconditionally stable implicit method suitable for the Allen–Cahn equation; the plan is fully compatible and efficient for the problem as confirmed by the pre-execution evaluation."
+  },
+  {
+    "plan_id": "plan_fd_be_200",
+    "score": 100,
+    "rationale": "Backward Euler is unconditionally stable and well-suited for stiff reaction-diffusion equations; the increased spatial resolution (Nx=200) further enhances accuracy, and the plan is fully accepted by the pre-execution evaluation."
+  },
+  {
+    "plan_id": "plan_fd_rk4_100",
+    "score": 100,
+    "rationale": "Explicit RK4 is high-order and accurate but requires a very small timestep for stability in diffusion-dominated problems; the plan uses a sufficiently small dt and is fully accepted by the pre-execution evaluation."
+  },
+  {
+    "plan_id": "plan_fd_rk3_150",
+    "score": 100,
+    "rationale": "Explicit SSP RK3 is stable for moderate stiffness with small dt and offers good accuracy; the plan is fully compatible and accepted by the pre-execution evaluation."
+  },
+  {
+    "plan_id": "plan_fd_imex_100",
+    "score": 100,
+    "rationale": "IMEX schemes are well-suited for reaction-diffusion problems, treating stiff diffusion implicitly and reaction explicitly; the plan is fully compatible and accepted by the pre-execution evaluation."
+  },
+  {
+    "plan_id": "plan_fd_imex_150",
+    "score": 100,
+    "rationale": "IMEX RK3 with increased spatial resolution is highly suitable for the Allen–Cahn equation, balancing stability, accuracy, and efficiency; the plan is fully accepted by the pre-execution evaluation."
+  }
+]

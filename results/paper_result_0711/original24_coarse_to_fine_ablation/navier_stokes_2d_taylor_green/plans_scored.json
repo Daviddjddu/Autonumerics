@@ -1,0 +1,52 @@
+[
+  {
+    "plan_id": "plan_fd_implicit_cn_128",
+    "score": 100,
+    "rationale": "Implicit Crank-Nicolson with second-order finite differences on a 128x128 grid is highly stable, accurate, and efficient for this diffusion-dominated, periodic Navier–Stokes problem. Pre-execution evaluation confirms full suitability."
+  },
+  {
+    "plan_id": "plan_fd_implicit_backward_euler_64",
+    "score": 95,
+    "rationale": "Backward Euler is robust and unconditionally stable, but first-order accuracy and lower spatial resolution (64x64) reduce accuracy compared to higher-order, higher-resolution alternatives. Still fully accepted by pre-execution evaluation."
+  },
+  {
+    "plan_id": "plan_adi_128",
+    "score": 98,
+    "rationale": "ADI is efficient and stable for parabolic PDEs, and the 128x128 grid offers good resolution. It is well-suited for the problem and fully accepted by pre-execution evaluation."
+  },
+  {
+    "plan_id": "plan_spectral_fourier_64",
+    "score": 97,
+    "rationale": "Fourier spectral methods are optimal for periodic domains, providing high accuracy per degree of freedom. The 64x64 grid is moderate but sufficient for many flows. Fully accepted by pre-execution evaluation."
+  },
+  {
+    "plan_id": "plan_fem_implicit_64",
+    "score": 94,
+    "rationale": "FEM with implicit time stepping is robust and flexible, but the 64x64 mesh is lower resolution than other accepted plans. Fully accepted by pre-execution evaluation."
+  },
+  {
+    "plan_id": "plan_fem_implicit_cn_128",
+    "score": 100,
+    "rationale": "High-resolution FEM with Crank-Nicolson is highly accurate, stable, and suitable for incompressible Navier–Stokes on periodic domains. Fully accepted by pre-execution evaluation."
+  },
+  {
+    "plan_id": "plan_fv_upwind_explicit_128",
+    "score": 80,
+    "rationale": "Explicit upwind FV is stability-restricted for diffusion-dominated problems, requiring very small time steps. Pre-execution evaluation flags stability and recommends implicit/IMEX alternatives."
+  },
+  {
+    "plan_id": "plan_fv_implicit_explicit_split_64",
+    "score": 92,
+    "rationale": "IMEX FV is stable and efficient for mixed advection-diffusion, but the 64x64 grid is lower resolution. Fully accepted by pre-execution evaluation."
+  },
+  {
+    "plan_id": "plan_spectral_chebyshev_64",
+    "score": 90,
+    "rationale": "Chebyshev spectral methods are less natural for periodic domains than Fourier, but still provide high accuracy. Fully accepted by pre-execution evaluation."
+  },
+  {
+    "plan_id": "plan_fd_explicit_runge_kutta_256",
+    "score": 88,
+    "rationale": "High-resolution explicit RK4 is accurate but extremely expensive and stability-limited for diffusion-dominated problems. Pre-execution evaluation flags high cost and memory usage."
+  }
+]

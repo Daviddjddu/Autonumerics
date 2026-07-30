@@ -1,0 +1,254 @@
+{
+  "abstain": false,
+  "abstention_reason": null,
+  "batch_job_label": "original24_main_agent_batch_gpt41_v2_20260713",
+  "blind_evaluator_version": "0.2.0-sidecar",
+  "candidate_pool_scope": "main",
+  "equivalent_preferred_set": [
+    "candidate_E"
+  ],
+  "evaluator_mode_version": "agent_blind_evaluator_v2",
+  "experiment_label": "original24_main_agent_batch_gpt41_v2_20260713",
+  "global_warnings": [
+    "No candidate provides direct numerical diagnostics or refinement evidence; accuracy cannot be directly verified."
+  ],
+  "input_manifest_hash": "1c410fa02bca69131086c7790ba382819205588344b3e3c66119b823e45bbfb8",
+  "locked": true,
+  "mode": "agent_blind_evaluator",
+  "model": "gpt-4.1",
+  "problem_id": "heat_2d_dirichlet_sin_sin",
+  "prompt_sha256": "918d0d891a98865f8381822ce95d89cfb869bac9a41aaa5059882e22308cbc09",
+  "ranking": [
+    {
+      "candidate_id": "candidate_E",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 1,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Moderate runtime (0.15s) for high-resolution FEM; no retries or restarts; not the fastest but reasonable for method and grid size."
+        ],
+        "implementation_fidelity": [
+          "Code summary and plan indicate correct PDE, BCs, IC, and method; function names and structure match plan; execution metadata shows successful run."
+        ],
+        "method_pde_compatibility": [
+          "Finite element method (FEM) with Crank-Nicolson is well-suited for the 2D heat equation with Dirichlet BCs; plan specifies Lagrange P2 elements and structured mesh, which are compatible."
+        ],
+        "numerical_verification": [
+          "No direct diagnostics, but successful execution with high spatial and temporal resolution, implicit Crank-Nicolson time stepping, and FEM spatial discretization are appropriate for the 2D heat equation; no evidence of instability or failure."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 3,
+        "implementation_fidelity": 16,
+        "method_pde_compatibility": 22,
+        "numerical_verification": 22,
+        "total": 63
+      },
+      "strengths": [
+        "High-resolution FEM with appropriate implicit time stepping",
+        "Strong method-PDE compatibility",
+        "No execution failures"
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "Accuracy cannot be directly verified without diagnostics"
+      ],
+      "weaknesses": [
+        "No direct numerical diagnostics or refinement evidence"
+      ]
+    },
+    {
+      "candidate_id": "candidate_B",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 2,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Fastest runtime (0.018s) among candidates; no retries or restarts."
+        ],
+        "implementation_fidelity": [
+          "Code and plan match on method, BCs, and PDE; function names and structure are consistent; execution was successful."
+        ],
+        "method_pde_compatibility": [
+          "Finite volume with central diffusion flux and Crank-Nicolson is suitable for the 2D heat equation with Dirichlet BCs."
+        ],
+        "numerical_verification": [
+          "No diagnostics, but successful execution with high-resolution finite volume and implicit Crank-Nicolson; no evidence of instability or failure."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 5,
+        "implementation_fidelity": 15,
+        "method_pde_compatibility": 20,
+        "numerical_verification": 20,
+        "total": 60
+      },
+      "strengths": [
+        "Efficient execution",
+        "Appropriate method for problem"
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "Accuracy cannot be directly verified without diagnostics"
+      ],
+      "weaknesses": [
+        "No direct numerical diagnostics or refinement evidence"
+      ]
+    },
+    {
+      "candidate_id": "candidate_A",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 3,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Longest runtime (0.89s) among candidates; no retries or restarts."
+        ],
+        "implementation_fidelity": [
+          "Code and plan match on method, BCs, and PDE; function names and structure are consistent; execution was successful."
+        ],
+        "method_pde_compatibility": [
+          "ADI method is efficient and stable for 2D heat equation with Dirichlet BCs; high spatial resolution."
+        ],
+        "numerical_verification": [
+          "No diagnostics, but successful execution with high-resolution finite difference and ADI (Peaceman-Rachford); no evidence of instability or failure."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 2,
+        "implementation_fidelity": 15,
+        "method_pde_compatibility": 20,
+        "numerical_verification": 20,
+        "total": 57
+      },
+      "strengths": [
+        "High spatial resolution",
+        "Stable and appropriate method"
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "Accuracy cannot be directly verified without diagnostics"
+      ],
+      "weaknesses": [
+        "No direct numerical diagnostics or refinement evidence",
+        "Slower than other candidates"
+      ]
+    },
+    {
+      "candidate_id": "candidate_C",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 4,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Short runtime (0.036s); no retries or restarts."
+        ],
+        "implementation_fidelity": [
+          "Code and plan match on method, BCs, and PDE; function names and structure are consistent; execution was successful."
+        ],
+        "method_pde_compatibility": [
+          "Finite difference with Crank-Nicolson is standard for 2D heat equation with Dirichlet BCs; medium resolution."
+        ],
+        "numerical_verification": [
+          "No diagnostics, but successful execution with medium-resolution finite difference and Crank-Nicolson; no evidence of instability or failure."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 4,
+        "implementation_fidelity": 14,
+        "method_pde_compatibility": 18,
+        "numerical_verification": 18,
+        "total": 54
+      },
+      "strengths": [
+        "Efficient execution",
+        "Standard method for problem"
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "Accuracy cannot be directly verified without diagnostics"
+      ],
+      "weaknesses": [
+        "No direct numerical diagnostics or refinement evidence",
+        "Lower spatial resolution than other candidates"
+      ]
+    },
+    {
+      "candidate_id": "candidate_D",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 5,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Longest runtime (2.96s); no retries or restarts."
+        ],
+        "implementation_fidelity": [
+          "Code and plan match on method, BCs, and PDE; function names and structure are consistent; execution was successful."
+        ],
+        "method_pde_compatibility": [
+          "IMEX scheme is acceptable for heat equation, but explicit handling of initial condition is less standard; medium resolution."
+        ],
+        "numerical_verification": [
+          "No diagnostics, but successful execution with medium-resolution finite difference and IMEX scheme; no evidence of instability or failure."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 1,
+        "implementation_fidelity": 14,
+        "method_pde_compatibility": 17,
+        "numerical_verification": 17,
+        "total": 49
+      },
+      "strengths": [
+        "Standard method for problem"
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "Accuracy cannot be directly verified without diagnostics"
+      ],
+      "weaknesses": [
+        "No direct numerical diagnostics or refinement evidence",
+        "Lower spatial resolution than some candidates",
+        "Least efficient"
+      ]
+    }
+  ],
+  "seed": 20260713,
+  "selected_candidate_id": "candidate_E",
+  "selection_basis": [
+    "All candidates executed successfully with no evidence of instability or hard failures.",
+    "No direct numerical diagnostics or refinement evidence for any candidate; scores are conservative and based on method, plan, and code summary.",
+    "Candidate_E uses high-resolution FEM with Crank-Nicolson, which is highly compatible with the 2D heat equation and Dirichlet BCs.",
+    "Candidate_B and candidate_A are also strong, but candidate_E's method is more robust for general 2D parabolic problems.",
+    "Efficiency is used only as a tie-breaker; candidate_E is not the fastest but is reasonable for FEM.",
+    "No candidate provides verified refinement or direct accuracy evidence; grid resolution is not used as accuracy evidence."
+  ],
+  "temperature": 0.0,
+  "timestamp_utc": "2026-07-13T17:44:09.856234+00:00"
+}

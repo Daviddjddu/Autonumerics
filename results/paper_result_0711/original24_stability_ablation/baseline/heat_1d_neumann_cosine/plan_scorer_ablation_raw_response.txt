@@ -1,0 +1,47 @@
+[
+  {
+    "plan_id": "plan_fd_backward_euler_lowres",
+    "score": 90,
+    "rationale": "Implicit backward Euler is robust and unconditionally stable for diffusion, but the low spatial resolution (Nx=50) limits accuracy. Efficient and suitable for the problem."
+  },
+  {
+    "plan_id": "plan_fd_crank_nicolson_mediumres",
+    "score": 97,
+    "rationale": "Crank-Nicolson is unconditionally stable and second-order accurate in time, with medium spatial resolution (Nx=100) providing good accuracy and efficiency for the 1D heat equation."
+  },
+  {
+    "plan_id": "plan_fem_crank_nicolson",
+    "score": 97,
+    "rationale": "FEM with Crank-Nicolson is highly suitable for Neumann BCs and smooth solutions, offering second-order accuracy and robust stability. Nx=50 is moderate but sufficient for this problem."
+  },
+  {
+    "plan_id": "plan_fem_backward_euler_coarse",
+    "score": 85,
+    "rationale": "Backward Euler is stable, but the coarse mesh (Nx=30, linear elements) and first-order time accuracy limit resolution and accuracy. Still robust and efficient."
+  },
+  {
+    "plan_id": "plan_spectral_chebyshev_crank_nicolson",
+    "score": 100,
+    "rationale": "Spectral Chebyshev collocation with Crank-Nicolson is optimal for smooth solutions and Neumann BCs, providing very high accuracy and stability with moderate computational cost."
+  },
+  {
+    "plan_id": "plan_spectral_fourier_backward_euler",
+    "score": 93,
+    "rationale": "Spectral cosine (Fourier) method is highly accurate for the given initial condition and Neumann BCs. Backward Euler is robust but only first-order in time; overall, very suitable."
+  },
+  {
+    "plan_id": "plan_finite_volume_implicit",
+    "score": 90,
+    "rationale": "Finite volume with backward Euler is robust and conservative, but only first-order in time. Nx=100 gives good spatial accuracy; suitable for diffusion-dominated problems."
+  },
+  {
+    "plan_id": "plan_finite_volume_crank_nicolson",
+    "score": 98,
+    "rationale": "Finite volume with Crank-Nicolson is stable, second-order accurate, and conservative. High spatial resolution (Nx=150) ensures excellent accuracy for the heat equation."
+  },
+  {
+    "plan_id": "plan_fdm_explicit_euler_stable",
+    "score": 80,
+    "rationale": "Explicit Euler is only conditionally stable for diffusion, requiring a very small dt and many time steps, making it inefficient. Accuracy is acceptable but at high computational cost."
+  }
+]

@@ -1,0 +1,26 @@
+{
+  "best_plan_id": "plan_08_finite_difference_implicit_euler",
+  "reasoning": "Plan 01 (ETDRK4 spectral) failed due to numerical instability and must be discarded. Plan 03 (finite difference Crank-Nicolson) has extremely large residuals (residual_l2 ~3e8, relative_residual ~9e3), indicating a likely instability or severe inaccuracy, so it must also be discarded. Plan 05 (spectral IMEX BDF2) is stable and extremely fast (runtime 0.12s), with moderate residuals (residual_l2 ~9.5, relative_residual ~0.47). Plan 06 (FEM semi-implicit) is stable and accurate (residual_l2 ~0.005, relative_residual ~0.003), but is much slower (runtime 30s). Plan 08 (finite difference implicit Euler) is stable, with perfect residuals (residual_l2 = 0.0, relative_residual = 0.0), though it is also slow (runtime 33.8s). Since analytic error is not available, residuals are the best accuracy metric. Plan 08 achieves the lowest possible residuals, indicating the most accurate solution, and its runtime is comparable to Plan 06. Thus, Plan 08 is the best choice, with Plan 06 as the next most accurate, and Plan 05 as the fastest but less accurate option.",
+  "ranking": [
+    {
+      "plan_id": "plan_08_finite_difference_implicit_euler",
+      "rank": 1
+    },
+    {
+      "plan_id": "plan_06_fem_semi_implicit",
+      "rank": 2
+    },
+    {
+      "plan_id": "plan_05_spectral_imex_bdf2",
+      "rank": 3
+    },
+    {
+      "plan_id": "plan_03_finite_difference_crank_nicolson",
+      "rank": 4
+    },
+    {
+      "plan_id": "plan_01_etdrk4_spectral",
+      "rank": 5
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+[
+  {
+    "plan_id": "plan_01_finite_difference_central",
+    "score": 40,
+    "rationale": "Central differences are known to produce spurious oscillations for convection-dominated problems (small eps), leading to poor accuracy near boundary layers. Implementation is simple and cost is low, but the method is not suitable for this regime."
+  },
+  {
+    "plan_id": "plan_02_finite_difference_upwind",
+    "score": 70,
+    "rationale": "First-order upwind stabilizes the solution and avoids oscillations, making it suitable for convection dominance, but introduces significant numerical diffusion, reducing accuracy in boundary layer resolution. Implementation is straightforward and cost is low."
+  },
+  {
+    "plan_id": "plan_03_finite_element_linear",
+    "score": 55,
+    "rationale": "Standard linear finite elements without stabilization will suffer from oscillations in convection-dominated regimes. Implementation is clear and cost is moderate, but accuracy is limited unless mesh is highly refined."
+  },
+  {
+    "plan_id": "plan_04_finite_element_quadratic",
+    "score": 60,
+    "rationale": "Quadratic elements improve accuracy over linear, but without stabilization, oscillations may still occur in the boundary layer. Fewer elements reduce cost, but capturing sharp gradients remains challenging."
+  },
+  {
+    "plan_id": "plan_05_finite_volume_upwind",
+    "score": 72,
+    "rationale": "Upwind finite volume is robust for convection-dominated problems, avoids oscillations, and is widely used in practice. However, it is only first-order accurate and may smear the boundary layer. Implementation is clear and cost is reasonable."
+  },
+  {
+    "plan_id": "plan_06_spectral_chebyshev_collocation",
+    "score": 85,
+    "rationale": "Spectral collocation with Chebyshev points is highly accurate for smooth solutions and can resolve sharp boundary layers with relatively few points. Implementation is more complex, but overall suitability and accuracy are excellent for this 1D steady problem."
+  },
+  {
+    "plan_id": "plan_07_discontinuous_galerkin_linear",
+    "score": 78,
+    "rationale": "DG with upwind flux is well-suited for convection-dominated problems, offering stability and good boundary layer resolution. Implementation is more involved, but accuracy and robustness are high."
+  },
+  {
+    "plan_id": "plan_08_finite_difference_scharfetter_gummel",
+    "score": 95,
+    "rationale": "The Scharfetter-Gummel scheme is specifically designed for convection-diffusion problems with small diffusion, providing excellent accuracy and stability in boundary layers. Implementation is slightly more complex than standard FD, but overall suitability is outstanding."
+  },
+  {
+    "plan_id": "plan_09_finite_element_streamline_upwind_petrov_galerkin",
+    "score": 90,
+    "rationale": "SUPG stabilization effectively suppresses oscillations in convection-dominated regimes, allowing accurate boundary layer resolution with linear elements. Implementation is more complex than standard FE, but accuracy and suitability are excellent."
+  },
+  {
+    "plan_id": "plan_10_finite_volume_central_difference",
+    "score": 35,
+    "rationale": "Central differencing in finite volume for convection-dominated problems leads to oscillations and instability, making it unsuitable for small eps. Implementation is simple, but accuracy and robustness are poor."
+  }
+]

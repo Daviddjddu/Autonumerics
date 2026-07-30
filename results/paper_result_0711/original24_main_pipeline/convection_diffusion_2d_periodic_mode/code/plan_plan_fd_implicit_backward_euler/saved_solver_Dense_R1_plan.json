@@ -1,0 +1,43 @@
+{
+  "plan_id": "plan_fd_implicit_backward_euler",
+  "description": "Implicit backward Euler with 2nd-order central finite differences on a coarse grid",
+  "literature_reference": "Strikwerda (2004), implicit finite-difference schemes",
+  "spatial_discretization": {
+    "scheme": "finite_difference",
+    "Nx": 32,
+    "Ny": 32,
+    "Nz": null,
+    "order": 2,
+    "extra_parameters": {
+      "stencil": "central",
+      "periodic_bc": true
+    }
+  },
+  "time_stepping": {
+    "method": "backward_euler",
+    "dt": 0.01,
+    "Nt": 50,
+    "t_final": 0.5,
+    "explicit_or_implicit": "implicit",
+    "order": 1,
+    "extra_parameters": {
+      "linear_solver": "direct or iterative for periodic Laplacian"
+    }
+  },
+  "_plan_evaluation": {
+    "plan_id": "plan_fd_implicit_backward_euler",
+    "verdict": "accept",
+    "total_score": 98.8,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 92,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "Grid is cheap but may be too coarse for multidimensional accuracy.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  "_llm_score": 98,
+  "_llm_score_rationale": "Implicit backward Euler is unconditionally stable and robust for diffusion-dominated problems, though first-order accuracy in time and a coarse grid slightly limit resolution. Still highly suitable."
+}

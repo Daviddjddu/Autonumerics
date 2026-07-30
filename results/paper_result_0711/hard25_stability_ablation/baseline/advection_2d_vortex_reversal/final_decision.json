@@ -1,0 +1,26 @@
+{
+  "best_plan_id": "plan_08_fv_godunov_tvd_imex",
+  "reasoning": "Among the evaluated plans, only 'plan_01_fv_upwind_lowres' and 'plan_08_fv_godunov_tvd_imex' completed successfully and provide error metrics. Both are stable and appropriate for the 2D linear advection problem with periodic boundaries. 'plan_08_fv_godunov_tvd_imex' uses a higher-order spatial discretization (second-order Godunov with TVD limiter and van Leer limiter) and a finer grid (Nx=100, Ny=100) compared to the first-order upwind scheme on a coarse grid in 'plan_01_fv_upwind_lowres'. 'plan_08_fv_godunov_tvd_imex' achieves significantly lower L2 error (0.812 vs 0.962) and max error (0.793 vs 0.951) while also running faster (22.0s vs 31.6s). The other plans either failed to complete within the time budget or did not provide metrics. Therefore, 'plan_08_fv_godunov_tvd_imex' is the best available plan, balancing accuracy and efficiency.",
+  "ranking": [
+    {
+      "plan_id": "plan_08_fv_godunov_tvd_imex",
+      "rank": 1
+    },
+    {
+      "plan_id": "plan_01_fv_upwind_lowres",
+      "rank": 2
+    },
+    {
+      "plan_id": "plan_07_fv_upwind_implicit_euler",
+      "rank": 3
+    },
+    {
+      "plan_id": "plan_02_fv_godunov_tvd_mediumres",
+      "rank": 4
+    },
+    {
+      "plan_id": "plan_03_fv_weno_highres",
+      "rank": 5
+    }
+  ]
+}

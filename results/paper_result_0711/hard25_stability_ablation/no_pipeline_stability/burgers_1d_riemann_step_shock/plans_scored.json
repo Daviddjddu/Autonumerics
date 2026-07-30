@@ -1,0 +1,52 @@
+[
+  {
+    "plan_id": "plan_1_fvm_godunov_first_order",
+    "score": 80,
+    "rationale": "Godunov's method is robust and captures shocks correctly, but being first-order, it is more diffusive and less accurate than higher-order schemes. Computational cost and implementation are straightforward."
+  },
+  {
+    "plan_id": "plan_2_fvm_rusanov_second_order",
+    "score": 89,
+    "rationale": "Second-order FVM with MUSCL and minmod limiter balances accuracy and stability for shocks. Rusanov flux is robust and the higher resolution (400 cells) improves accuracy, though cost is higher than first-order."
+  },
+  {
+    "plan_id": "plan_3_fvm_hllc_second_order",
+    "score": 91,
+    "rationale": "HLLC flux with MUSCL-van Leer and RK4 time stepping offers high accuracy for shocks and smooth regions, with reasonable computational cost and clear implementation. Good balance of accuracy and efficiency."
+  },
+  {
+    "plan_id": "plan_4_fdm_upwind_first_order",
+    "score": 70,
+    "rationale": "First-order upwind FDM is simple and robust but highly diffusive for shocks, leading to poor accuracy compared to modern FVM or WENO schemes. Implementation is easy and cost is low."
+  },
+  {
+    "plan_id": "plan_5_fdm_weno5_explicit_rk3",
+    "score": 95,
+    "rationale": "WENO5 is state-of-the-art for shock capturing with minimal oscillations and high accuracy. RK3 is well-suited for explicit time integration. Computational cost is higher but justified by accuracy."
+  },
+  {
+    "plan_id": "plan_6_fdm_weno5_implicit_euler",
+    "score": 77,
+    "rationale": "WENO5 is highly accurate spatially, but implicit Euler is only first-order in time and can smear shocks. Implicit time stepping is more complex to implement and may not be necessary for this explicit-friendly problem."
+  },
+  {
+    "plan_id": "plan_7_spectral_vanishing_viscosity_rk4",
+    "score": 75,
+    "rationale": "Spectral methods are highly accurate for smooth solutions, but shocks require careful stabilization (vanishing viscosity). Outflow BCs are awkward for Fourier methods, reducing suitability for this problem."
+  },
+  {
+    "plan_id": "",
+    "score": 87,
+    "rationale": "DG P1 with local Lax-Friedrichs flux is robust and second-order accurate, offering good shock capturing with moderate computational cost. Implementation is more complex than FVM but manageable."
+  },
+  {
+    "plan_id": "",
+    "score": 92,
+    "rationale": "DG P2 increases spatial accuracy and can capture shocks sharply with fewer elements. Computational cost is higher than P1 but justified by improved accuracy for this problem."
+  },
+  {
+    "plan_id": "plan_10_fvm_kurganov_tadmor_central_scheme",
+    "score": 90,
+    "rationale": "Kurganov-Tadmor central schemes are non-oscillatory, second-order, and avoid Riemann solvers, making them efficient and accurate for shocks. Implementation is clear and cost is moderate."
+  }
+]

@@ -1,0 +1,8 @@
+plan_id,status,evaluator_verdict,evaluator_total_score,evaluator_stability_score,evaluator_geometry_score,evaluator_resolution_score,evaluator_cost_score,stability_score,stability_label,runtime_s,l2_error,residual_l2,relative_residual,num_attempts,restarts_used,error
+plan_fem_quadratic_highres,success,accept,100.0,100,100,100,100,100.0,low_risk,21.002901077270508,1.1448257716675392e-05,,,2,0,
+plan_fd_crank_nicolson_mediumres,success,accept,100.0,100,100,100,100,100.0,low_risk,13.760629892349243,1.649998528807601e-05,,,2,0,
+plan_spectral_fourier_highres,failed,accept,100.0,100,100,100,100,100.0,low_risk,,,,,,,"Solver failed after 3 attempts in Dense_R2.
+Failure: Stability Error: Numerical instability detected during solver execution: overflow encountered in divide; overflow encountered in divide; overflow encountered in multiply
+Hint: Reduce time step (dt) or check CFL."
+plan_spectral_chebyshev_mediumres,success,accept,100.0,100,100,100,100,100.0,low_risk,15.196122169494629,0.000485566895549048,,,2,0,
+plan_imex_spectral_mediumres,success,accept,100.0,100,100,100,100,100.0,low_risk,15.56370210647583,1.6716972171057944e-05,,,2,0,

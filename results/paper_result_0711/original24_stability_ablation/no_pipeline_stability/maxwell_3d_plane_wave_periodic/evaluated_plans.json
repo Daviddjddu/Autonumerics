@@ -1,0 +1,324 @@
+[
+  {
+    "plan_id": "plan_01_spectral_rk4",
+    "plan": {
+      "plan_id": "plan_01_spectral_rk4",
+      "description": "Use a Fourier spectral method in space with periodic boundary conditions and classical explicit 4th-order Runge-Kutta time stepping. Suitable for smooth periodic solutions and high accuracy.",
+      "literature_reference": "Canuto et al., Spectral Methods in Fluid Dynamics, 1988",
+      "spatial_discretization": {
+        "scheme": "Fourier spectral",
+        "Nx": 64,
+        "Ny": 64,
+        "Nz": 64,
+        "order": null,
+        "extra_parameters": {
+          "dealising": "2/3 rule"
+        }
+      },
+      "time_stepping": {
+        "method": "RK4",
+        "dt": 0.01,
+        "Nt": 100,
+        "t_final": 1.0,
+        "explicit_or_implicit": "explicit",
+        "order": 4,
+        "extra_parameters": {}
+      },
+      "_llm_score": 98,
+      "_llm_score_rationale": "Fourier spectral methods are ideal for smooth, periodic Maxwell problems, offering high accuracy and efficiency. RK4 is a robust, well-understood time integrator. Implementation is standard and computational cost is reasonable for the grid size."
+    },
+    "metrics": {
+      "runtime_s": 41.62596392631531,
+      "l2_error": 8.333362976961462e-11,
+      "max_error": 1.1784582126060035e-10,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "analytic_error_note": null,
+      "explicit_l2_required": true,
+      "quality_metric_valid": true,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/original24_maxwell_ns_ablation_rerun_2026-07-11/ablation_2026-07-11_19-06-55/no_pipeline_stability/run_maxwell_3d_plane_wave_periodic_2026-07-11_19-09-44/code/plan_plan_01_spectral_rk4/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 41.84440994262695
+  },
+  {
+    "plan_id": "plan_10_spectral_deferred_correction",
+    "plan": {
+      "plan_id": "plan_10_spectral_deferred_correction",
+      "description": "Use a Fourier spectral spatial discretization with periodic BCs combined with a spectral deferred correction (SDC) time stepping method to achieve high-order accuracy in time.",
+      "literature_reference": "Dutt, Greengard, and Rokhlin, BIT 2000",
+      "spatial_discretization": {
+        "scheme": "Fourier spectral",
+        "Nx": 48,
+        "Ny": 48,
+        "Nz": 48,
+        "order": null,
+        "extra_parameters": {
+          "dealising": "2/3 rule"
+        }
+      },
+      "time_stepping": {
+        "method": "Spectral Deferred Correction",
+        "dt": 0.01,
+        "Nt": 100,
+        "t_final": 1.0,
+        "explicit_or_implicit": "explicit",
+        "order": 4,
+        "extra_parameters": {
+          "correction_iterations": 3
+        }
+      },
+      "_llm_score": 95,
+      "_llm_score_rationale": "Fourier spectral with SDC time stepping provides very high accuracy in both space and time for smooth, periodic problems. Implementation is more complex than standard RK4, but the method is highly suitable for this PDE."
+    },
+    "metrics": {
+      "runtime_s": 21.51426887512207,
+      "l2_error": 8.333328397590487e-11,
+      "max_error": 1.176696372605803e-10,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "analytic_error_note": null,
+      "explicit_l2_required": true,
+      "quality_metric_valid": true,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/original24_maxwell_ns_ablation_rerun_2026-07-11/ablation_2026-07-11_19-06-55/no_pipeline_stability/run_maxwell_3d_plane_wave_periodic_2026-07-11_19-09-44/code/plan_plan_10_spectral_deferred_correction/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 21.729457139968872
+  },
+  {
+    "plan_id": "plan_07_finite_difference_spectral-like_4th_rk4",
+    "plan": {
+      "plan_id": "plan_07_finite_difference_spectral-like_4th_rk4",
+      "description": "Use a 4th-order central finite difference scheme with periodic BCs to approximate spatial derivatives, combined with explicit 4th-order Runge-Kutta time stepping for high accuracy.",
+      "literature_reference": "Strikwerda, Finite Difference Schemes and Partial Differential Equations, 2004",
+      "spatial_discretization": {
+        "scheme": "finite difference central",
+        "Nx": 80,
+        "Ny": 80,
+        "Nz": 80,
+        "order": 4,
+        "extra_parameters": {}
+      },
+      "time_stepping": {
+        "method": "RK4",
+        "dt": 0.00625,
+        "Nt": 160,
+        "t_final": 1.0,
+        "explicit_or_implicit": "explicit",
+        "order": 4,
+        "extra_parameters": {}
+      },
+      "_llm_score": 90,
+      "_llm_score_rationale": "Fourth-order finite differences with periodic BCs are efficient and accurate for smooth problems, approaching spectral accuracy with a sufficiently fine grid. RK4 is a strong choice for time integration."
+    },
+    "metrics": {
+      "runtime_s": 26.46588897705078,
+      "l2_error": 1.6829412848203817,
+      "max_error": 2.3800383896702586,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "analytic_error_note": null,
+      "explicit_l2_required": true,
+      "quality_metric_valid": true,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/original24_maxwell_ns_ablation_rerun_2026-07-11/ablation_2026-07-11_19-06-55/no_pipeline_stability/run_maxwell_3d_plane_wave_periodic_2026-07-11_19-09-44/code/plan_plan_07_finite_difference_spectral-like_4th_rk4/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 26.683761835098267
+  },
+  {
+    "plan_id": "plan_06_spectral_element_p4_bdf2",
+    "plan": {
+      "plan_id": "plan_06_spectral_element_p4_bdf2",
+      "description": "Employ a spectral element method with polynomial degree 4 for spatial discretization on a structured hexahedral mesh, combined with a 2nd-order backward differentiation formula (BDF2) implicit time stepping scheme.",
+      "literature_reference": "Patera, Spectral Element Methods, 1984",
+      "spatial_discretization": {
+        "scheme": "spectral element",
+        "Nx": 16,
+        "Ny": 16,
+        "Nz": 16,
+        "order": 4,
+        "extra_parameters": {
+          "element_shape": "hexahedral"
+        }
+      },
+      "time_stepping": {
+        "method": "BDF2",
+        "dt": 0.02,
+        "Nt": 50,
+        "t_final": 1.0,
+        "explicit_or_implicit": "implicit",
+        "order": 2,
+        "extra_parameters": {
+          "linear_solver": "direct"
+        }
+      },
+      "_llm_score": 87,
+      "_llm_score_rationale": "Spectral element methods combine high-order accuracy with geometric flexibility. BDF2 is stable and implicit, allowing larger time steps, but implementation and computational cost are higher than pure spectral methods."
+    },
+    "metrics": {
+      "runtime_s": 13.427603244781494,
+      "l2_error": 0.016688025115663117,
+      "max_error": 0.022531433772245733,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "analytic_error_note": null,
+      "explicit_l2_required": true,
+      "quality_metric_valid": true,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/original24_maxwell_ns_ablation_rerun_2026-07-11/ablation_2026-07-11_19-06-55/no_pipeline_stability/run_maxwell_3d_plane_wave_periodic_2026-07-11_19-09-44/code/plan_plan_06_spectral_element_p4_bdf2/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 13.703819990158081
+  },
+  {
+    "plan_id": "plan_03_finite_volume_weno5_rk4",
+    "plan": {
+      "plan_id": "plan_03_finite_volume_weno5_rk4",
+      "description": "Apply a 5th-order WENO finite volume scheme for spatial discretization to capture possible sharp gradients, combined with explicit 4th-order Runge-Kutta time stepping. Periodic BCs handled naturally by domain wrapping.",
+      "literature_reference": "Jiang and Shu, JCP 1996",
+      "spatial_discretization": {
+        "scheme": "finite volume WENO",
+        "Nx": 64,
+        "Ny": 64,
+        "Nz": 64,
+        "order": 5,
+        "extra_parameters": {
+          "reconstruction": "WENO5"
+        }
+      },
+      "time_stepping": {
+        "method": "RK4",
+        "dt": 0.008,
+        "Nt": 125,
+        "t_final": 1.0,
+        "explicit_or_implicit": "explicit",
+        "order": 4,
+        "extra_parameters": {}
+      },
+      "_llm_score": 85,
+      "_llm_score_rationale": "WENO5 is robust and high-order, but overkill for smooth periodic solutions and more computationally expensive than spectral methods. RK4 is a good choice, but implementation is more complex than spectral or standard finite difference."
+    },
+    "metrics": {
+      "runtime_s": 15.115757942199707,
+      "l2_error": 0.0016056068257736145,
+      "max_error": 0.0022703252652528363,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "analytic_error_note": null,
+      "explicit_l2_required": true,
+      "quality_metric_valid": true,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/original24_maxwell_ns_ablation_rerun_2026-07-11/ablation_2026-07-11_19-06-55/no_pipeline_stability/run_maxwell_3d_plane_wave_periodic_2026-07-11_19-09-44/code/plan_plan_03_finite_volume_weno5_rk4/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 15.350372791290283
+  }
+]

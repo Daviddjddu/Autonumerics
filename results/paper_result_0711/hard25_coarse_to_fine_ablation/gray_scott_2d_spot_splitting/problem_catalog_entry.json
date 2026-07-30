@@ -1,0 +1,15 @@
+{
+  "id": "gray_scott_2d_spot_splitting",
+  "family": "gray_scott",
+  "dimension": 2,
+  "order": 2,
+  "time_dependent": true,
+  "linear": false,
+  "stiff": true,
+  "description": "Solve the 2D Gray-Scott system on [0,1]x[0,1], t in [0,4000].\nUse periodic boundary conditions.\nTake u_t = D_u*Delta u - u*v^2 + F*(1-u) and\nv_t = D_v*Delta v + u*v^2 - (F+k)*v with\nD_u = 2e-5, D_v = 1e-5, F = 0.04, and k = 0.06.\nInitial condition: u = 1 and v = 0 everywhere except in the square\n|x-0.5| <= 0.05, |y-0.5| <= 0.05, where u = 0.5 and v = 0.25.\nNo analytic solution is assumed.",
+  "targets": [
+    "long-time simulation",
+    "snapshot decimation",
+    "stiff multiscale dynamics"
+  ]
+}

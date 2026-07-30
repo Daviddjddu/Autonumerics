@@ -1,0 +1,42 @@
+[
+  {
+    "plan_id": "plan_01_fv_upwind_rungekutta",
+    "score": 100.0,
+    "rationale": "Accepted by pre-execution evaluation with perfect scores; robust, efficient, and suitable for MHD with periodic BCs and moderate resolution."
+  },
+  {
+    "plan_id": "plan_02_fv_godunov_tvd_rungekutta",
+    "score": 97.3,
+    "rationale": "Accepted with modification; high stability and accuracy for shocks, but cost is higher due to finer grid and storage concerns."
+  },
+  {
+    "plan_id": "plan_03_fv_upwind_ssprk_lowres",
+    "score": 100.0,
+    "rationale": "Accepted with perfect scores; low-resolution, but efficient and stable for exploratory runs, matching the evaluator's assessment."
+  },
+  {
+    "plan_id": "plan_04_fv_godunov_tvd_highorder",
+    "score": 94.75,
+    "rationale": "Accepted with modification; very high accuracy and stability, but penalized for high computational and memory cost."
+  },
+  {
+    "plan_id": "plan_05_fv_upwind_imex",
+    "score": 100.0,
+    "rationale": "Accepted with perfect scores; IMEX is robust for mild stiffness, and the plan is efficient and compatible with the problem."
+  },
+  {
+    "plan_id": "plan_06_spectral_fourier_explicit",
+    "score": 100.0,
+    "rationale": "Accepted with perfect scores; spectral method is highly accurate and efficient for periodic, smooth problems like Orszag-Tang."
+  },
+  {
+    "plan_id": "plan_07_fem_galerkin_implicit",
+    "score": 100.0,
+    "rationale": "Accepted with perfect scores; implicit FEM is stable and robust, though lower-order and less common for MHD, but no structural issues detected."
+  },
+  {
+    "plan_id": "plan_08_fv_godunov_tvd_ssprk_lowres",
+    "score": 100.0,
+    "rationale": "Accepted with perfect scores; efficient, robust, and suitable for shock capturing at low resolution, matching the evaluator's assessment."
+  }
+]

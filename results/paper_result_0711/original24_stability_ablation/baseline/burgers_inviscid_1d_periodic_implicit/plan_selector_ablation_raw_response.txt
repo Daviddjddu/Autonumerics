@@ -1,0 +1,11 @@
+{
+  "best_plan_id": "plan_08_fv_godunov_tvd_implicit_crank_nicolson",
+  "reasoning": "All plans use appropriate discretizations and boundary conditions for the 1D inviscid Burgers equation with periodic BCs. No plan violates stability or accuracy principles. Since no analytic solution is available, the primary metric is residual_l2 and relative_residual. Plan_08 (Godunov/TVD, Crank-Nicolson) achieves the lowest residual_l2 (0.00130) and relative_residual (0.00074), significantly outperforming all others in accuracy. While its runtime (25.69s) is higher than some alternatives, the accuracy gain is substantial and justifies the moderate increase in computational cost. Plan_10 (FEM, backward Euler) is next best in accuracy (residual_l2 0.00201), with lower runtime, but not enough to outweigh the accuracy advantage of Plan_08. Plan_01 and Plan_07 are less accurate, and Plan_02 is both slow and much less accurate. Therefore, Plan_08 is the best choice.",
+  "ranking": [
+    {"plan_id": "plan_08_fv_godunov_tvd_implicit_crank_nicolson", "rank": 1},
+    {"plan_id": "plan_10_fem_continuous_galerkin_implicit", "rank": 2},
+    {"plan_id": "plan_01_fv_upwind_explicit", "rank": 3},
+    {"plan_id": "plan_07_fv_upwind_implicit_euler", "rank": 4},
+    {"plan_id": "plan_02_fv_godunov_tvd_explicit", "rank": 5}
+  ]
+}

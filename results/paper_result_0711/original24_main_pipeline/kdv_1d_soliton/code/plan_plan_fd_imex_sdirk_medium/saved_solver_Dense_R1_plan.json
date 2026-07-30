@@ -1,0 +1,52 @@
+{
+  "plan_id": "plan_fd_imex_sdirk_medium",
+  "description": "Medium-resolution finite difference with IMEX SDIRK method for stiff linear dispersive term and explicit RK for nonlinear term",
+  "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+  "spatial_discretization": {
+    "scheme": "finite_difference",
+    "Nx": 256,
+    "Ny": null,
+    "Nz": null,
+    "order": 4,
+    "extra_parameters": {
+      "derivative_approximations": {
+        "u_x": "fourth_order_central",
+        "u_xxx": "fourth_order_central"
+      },
+      "domain": [
+        -20.0,
+        20.0
+      ],
+      "boundary_conditions": "periodic"
+    }
+  },
+  "time_stepping": {
+    "method": "IMEX-SDIRK",
+    "dt": 0.002,
+    "Nt": 500,
+    "t_final": 1.0,
+    "explicit_or_implicit": "semi-implicit",
+    "order": 3,
+    "extra_parameters": {
+      "implicit_part": "SDIRK for u_xxx",
+      "explicit_part": "RK for nonlinear 6*u*u_x",
+      "output_dt": 0.001
+    }
+  },
+  "_plan_evaluation": {
+    "plan_id": "plan_fd_imex_sdirk_medium",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  "_llm_score": 100,
+  "_llm_score_rationale": "IMEX SDIRK efficiently and robustly treats the stiff linear dispersive term, while explicit RK handles the nonlinear term. This plan is stable, accurate, and computationally efficient for the KdV equation."
+}

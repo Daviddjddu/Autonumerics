@@ -1,0 +1,58 @@
+[
+  {
+    "plan_id": "plan_10_finite_volume_tvd_runge_kutta",
+    "description": "Finite volume discretization with TVD Runge-Kutta explicit time stepping for nonlinear convection and central differencing for diffusion",
+    "literature_reference": "LeVeque (2002), finite volume methods for nonlinear PDEs",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 256,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "domain": [
+          0.0,
+          100.53096491487338
+        ],
+        "periodic": true,
+        "flux_limiter": "minmod"
+      }
+    },
+    "time_stepping": {
+      "method": "TVD RK3",
+      "dt": 0.01,
+      "Nt": 10000,
+      "t_final": 100.0,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "stability": "small dt for stability due to explicit scheme",
+        "notes": "Robust nonlinear convection handling"
+      }
+    },
+    "_plan_evaluation": {
+      "plan_id": "plan_10_finite_volume_tvd_runge_kutta",
+      "verdict": "reject",
+      "total_score": 79.7,
+      "stability_score": 42,
+      "geometry_score": 100,
+      "resolution_score": 100,
+      "cost_score": 100,
+      "red_flags": [
+        "Explicit time stepping for diffusion-like dynamics is stability-restrictive.",
+        "Explicit stepping for a high-order operator is vulnerable to severe timestep restrictions."
+      ],
+      "recommended_changes": [
+        "Use implicit, Crank-Nicolson, ADI, IMEX, or reduce dt substantially.",
+        "Use semi-implicit, IMEX, ETD, or spectral implicit treatment."
+      ],
+      "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+      "operator_compatibility_score": 100,
+      "stability_proxies": {
+        "diffusion_ratio_dt_k_d_over_dx2": 0.06484555753109618
+      }
+    },
+    "_llm_score": 80,
+    "_llm_score_rationale": "Explicit TVD Runge-Kutta with finite volume is robust for nonlinear convection but is penalized for poor stability and efficiency on stiff, high-order KS equations."
+  }
+]

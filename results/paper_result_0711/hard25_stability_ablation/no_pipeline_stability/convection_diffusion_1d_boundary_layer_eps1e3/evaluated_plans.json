@@ -1,0 +1,296 @@
+[
+  {
+    "plan_id": "plan_08_finite_difference_scharfetter_gummel",
+    "plan": {
+      "plan_id": "plan_08_finite_difference_scharfetter_gummel",
+      "description": "Employ the Scharfetter-Gummel scheme, a finite difference method tailored for convection-diffusion problems with small diffusion, on a uniform grid with 100 points to accurately capture boundary layers.",
+      "literature_reference": "Scharfetter, D. L., & Gummel, H. K. (1969). Large-signal analysis of a silicon Read diode oscillator.",
+      "spatial_discretization": {
+        "scheme": "finite_difference_scharfetter_gummel",
+        "Nx": 100,
+        "Ny": null,
+        "Nz": null,
+        "order": 1,
+        "extra_parameters": {
+          "grid_type": "uniform"
+        }
+      },
+      "time_stepping": {
+        "method": null,
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": null,
+        "order": null,
+        "extra_parameters": {}
+      },
+      "_llm_score": 95,
+      "_llm_score_rationale": "The Scharfetter-Gummel scheme is specifically designed for convection-diffusion problems with small diffusion, providing excellent accuracy and stability in boundary layers. Implementation is slightly more complex than standard FD, but overall suitability is outstanding."
+    },
+    "metrics": {
+      "runtime_s": 36.56309199333191,
+      "l2_error": 6.999999993915621,
+      "max_error": 1.0,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study_hard25/stability/ablation_2026-07-09_23-20-50/no_pipeline_stability/run_convection_diffusion_1d_boundary_layer_eps1e3_2026-07-09_23-32-09/code/plan_plan_08_finite_difference_scharfetter_gummel/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 3,
+    "total_dense_attempts": 1
+  },
+  {
+    "plan_id": "plan_09_finite_element_streamline_upwind_petrov_galerkin",
+    "plan": {
+      "plan_id": "plan_09_finite_element_streamline_upwind_petrov_galerkin",
+      "description": "Use linear finite elements with Streamline Upwind Petrov-Galerkin (SUPG) stabilization on a uniform mesh with 100 elements to handle convection dominance and reduce spurious oscillations.",
+      "literature_reference": "Brooks, A. N., & Hughes, T. J. R. (1982). Streamline Upwind/Petrov-Galerkin formulations for convection dominated flows with particular emphasis on the incompressible Navier-Stokes equations.",
+      "spatial_discretization": {
+        "scheme": "finite_element_SUPG",
+        "Nx": 100,
+        "Ny": null,
+        "Nz": null,
+        "order": 1,
+        "extra_parameters": {
+          "element_type": "linear",
+          "mesh_type": "uniform",
+          "stabilization": "SUPG"
+        }
+      },
+      "time_stepping": {
+        "method": null,
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": null,
+        "order": null,
+        "extra_parameters": {}
+      },
+      "_llm_score": 90,
+      "_llm_score_rationale": "SUPG stabilization effectively suppresses oscillations in convection-dominated regimes, allowing accurate boundary layer resolution with linear elements. Implementation is more complex than standard FE, but accuracy and suitability are excellent."
+    },
+    "metrics": {
+      "runtime_s": 11.265767812728882,
+      "l2_error": 0.09040875672248035,
+      "max_error": 0.0900408545479886,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study_hard25/stability/ablation_2026-07-09_23-20-50/no_pipeline_stability/run_convection_diffusion_1d_boundary_layer_eps1e3_2026-07-09_23-32-09/code/plan_plan_09_finite_element_streamline_upwind_petrov_galerkin/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1
+  },
+  {
+    "plan_id": "plan_06_spectral_chebyshev_collocation",
+    "plan": {
+      "plan_id": "plan_06_spectral_chebyshev_collocation",
+      "description": "Apply spectral collocation method using Chebyshev points with 40 points to resolve boundary layer accurately. Solve steady problem by forming and solving the spectral differentiation matrix system.",
+      "literature_reference": "Trefethen, L. N. (2000). Spectral Methods in MATLAB.",
+      "spatial_discretization": {
+        "scheme": "spectral_chebyshev",
+        "Nx": 40,
+        "Ny": null,
+        "Nz": null,
+        "order": null,
+        "extra_parameters": {
+          "collocation_points": "Chebyshev"
+        }
+      },
+      "time_stepping": {
+        "method": null,
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": null,
+        "order": null,
+        "extra_parameters": {}
+      },
+      "_llm_score": 85,
+      "_llm_score_rationale": "Spectral collocation with Chebyshev points is highly accurate for smooth solutions and can resolve sharp boundary layers with relatively few points. Implementation is more complex, but overall suitability and accuracy are excellent for this 1D steady problem."
+    },
+    "metrics": {
+      "runtime_s": 11.364461183547974,
+      "l2_error": 1.5217563521492892,
+      "max_error": 1.0,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study_hard25/stability/ablation_2026-07-09_23-20-50/no_pipeline_stability/run_convection_diffusion_1d_boundary_layer_eps1e3_2026-07-09_23-32-09/code/plan_plan_06_spectral_chebyshev_collocation/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1
+  },
+  {
+    "plan_id": "plan_07_discontinuous_galerkin_linear",
+    "plan": {
+      "plan_id": "plan_07_discontinuous_galerkin_linear",
+      "description": "Use a linear order Discontinuous Galerkin method with upwind numerical flux on a uniform mesh with 50 elements to handle convection dominance and sharp boundary layer.",
+      "literature_reference": "Cockburn, B., & Shu, C.-W. (2001). Runge–Kutta Discontinuous Galerkin Methods for Convection-Dominated Problems.",
+      "spatial_discretization": {
+        "scheme": "discontinuous_galerkin",
+        "Nx": 50,
+        "Ny": null,
+        "Nz": null,
+        "order": 1,
+        "extra_parameters": {
+          "numerical_flux": "upwind",
+          "mesh_type": "uniform"
+        }
+      },
+      "time_stepping": {
+        "method": null,
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": null,
+        "order": null,
+        "extra_parameters": {}
+      },
+      "_llm_score": 78,
+      "_llm_score_rationale": "DG with upwind flux is well-suited for convection-dominated problems, offering stability and good boundary layer resolution. Implementation is more involved, but accuracy and robustness are high."
+    },
+    "metrics": {
+      "runtime_s": 25.601238012313843,
+      "l2_error": 39.93889440532686,
+      "max_error": 28.23829874566293,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study_hard25/stability/ablation_2026-07-09_23-20-50/no_pipeline_stability/run_convection_diffusion_1d_boundary_layer_eps1e3_2026-07-09_23-32-09/code/plan_plan_07_discontinuous_galerkin_linear/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1
+  },
+  {
+    "plan_id": "plan_05_finite_volume_upwind",
+    "plan": {
+      "plan_id": "plan_05_finite_volume_upwind",
+      "description": "Use a first-order finite volume method with upwind flux for the convection term and central difference for diffusion on a uniform grid with 100 cells. Solve steady system directly.",
+      "literature_reference": "Eymard, R., Gallouët, T., & Herbin, R. (2000). Finite Volume Methods.",
+      "spatial_discretization": {
+        "scheme": "finite_volume_upwind",
+        "Nx": 100,
+        "Ny": null,
+        "Nz": null,
+        "order": 1,
+        "extra_parameters": {
+          "grid_type": "uniform",
+          "flux_type": "upwind"
+        }
+      },
+      "time_stepping": {
+        "method": null,
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": null,
+        "order": null,
+        "extra_parameters": {}
+      },
+      "_llm_score": 72,
+      "_llm_score_rationale": "Upwind finite volume is robust for convection-dominated problems, avoids oscillations, and is widely used in practice. However, it is only first-order accurate and may smear the boundary layer. Implementation is clear and cost is reasonable."
+    },
+    "metrics": {
+      "runtime_s": 11.566177129745483,
+      "l2_error": 0.1105880564733573,
+      "max_error": 0.10991895151119759,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study_hard25/stability/ablation_2026-07-09_23-20-50/no_pipeline_stability/run_convection_diffusion_1d_boundary_layer_eps1e3_2026-07-09_23-32-09/code/plan_plan_05_finite_volume_upwind/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1
+  }
+]

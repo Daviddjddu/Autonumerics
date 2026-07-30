@@ -1,0 +1,80 @@
+{
+  "problem_id": "allen_cahn_1d_stationary_tanh",
+  "problem_catalog": "original24",
+  "seed": 1,
+  "model_config": {
+    "formulator": "gpt-4.1",
+    "planner": "gpt-4.1-mini",
+    "selector": "gpt-4.1",
+    "coder": "gpt-4.1",
+    "critic": "gpt-4.1",
+    "reasoner": "gpt-4.1"
+  },
+  "output_dir": "corrected_results/original24/batch_2026-07-08_21-30-33/run_allen_cahn_1d_stationary_tanh_2026-07-08_21-33-59",
+  "family": "allen_cahn",
+  "dimension": 1,
+  "time_dependent": true,
+  "method_candidates": [
+    "finite_difference",
+    "runge_kutta"
+  ],
+  "num_raw_plans": 10,
+  "num_deduped_plans": 9,
+  "num_dedup_dropped": 1,
+  "num_evaluator_accept": 9,
+  "num_evaluator_accept_with_modification": 0,
+  "num_evaluator_reject": 0,
+  "num_selected_plans": 5,
+  "best_plan_id": "plan_fd_backward_diffusion_explicit_reaction",
+  "runnable_solver_scripts": [
+    {
+      "plan_id": "plan_fd_cn_implicit",
+      "pde_spec_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_allen_cahn_1d_stationary_tanh_2026-07-08_21-33-59/code/plan_plan_fd_cn_implicit/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_allen_cahn_1d_stationary_tanh_2026-07-08_21-33-59/code/plan_plan_fd_cn_implicit/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_allen_cahn_1d_stationary_tanh_2026-07-08_21-33-59/code/plan_plan_fd_cn_implicit/saved_solver_Dense_R1_run.py"
+    },
+    {
+      "plan_id": "plan_fd_imex_rk3",
+      "pde_spec_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_allen_cahn_1d_stationary_tanh_2026-07-08_21-33-59/code/plan_plan_fd_imex_rk3/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_allen_cahn_1d_stationary_tanh_2026-07-08_21-33-59/code/plan_plan_fd_imex_rk3/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_allen_cahn_1d_stationary_tanh_2026-07-08_21-33-59/code/plan_plan_fd_imex_rk3/saved_solver_Dense_R1_run.py"
+    },
+    {
+      "plan_id": "plan_fd_semi_implicit_rk2",
+      "pde_spec_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_allen_cahn_1d_stationary_tanh_2026-07-08_21-33-59/code/plan_plan_fd_semi_implicit_rk2/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_allen_cahn_1d_stationary_tanh_2026-07-08_21-33-59/code/plan_plan_fd_semi_implicit_rk2/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_allen_cahn_1d_stationary_tanh_2026-07-08_21-33-59/code/plan_plan_fd_semi_implicit_rk2/saved_solver_Dense_R1_run.py"
+    },
+    {
+      "plan_id": "plan_fd_imex_euler",
+      "pde_spec_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_allen_cahn_1d_stationary_tanh_2026-07-08_21-33-59/code/plan_plan_fd_imex_euler/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_allen_cahn_1d_stationary_tanh_2026-07-08_21-33-59/code/plan_plan_fd_imex_euler/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_allen_cahn_1d_stationary_tanh_2026-07-08_21-33-59/code/plan_plan_fd_imex_euler/saved_solver_Dense_R1_run.py"
+    },
+    {
+      "plan_id": "plan_fd_backward_diffusion_explicit_reaction",
+      "pde_spec_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_allen_cahn_1d_stationary_tanh_2026-07-08_21-33-59/code/plan_plan_fd_backward_diffusion_explicit_reaction/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_allen_cahn_1d_stationary_tanh_2026-07-08_21-33-59/code/plan_plan_fd_backward_diffusion_explicit_reaction/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_allen_cahn_1d_stationary_tanh_2026-07-08_21-33-59/code/plan_plan_fd_backward_diffusion_explicit_reaction/saved_solver_Dense_R1_run.py"
+    }
+  ],
+  "stage_times_s": {
+    "formulator_s": 3.3706040382385254,
+    "planner_s": 35.63278293609619,
+    "selector_scoring_s": 6.854718208312988,
+    "codegen_execution_s": 101.73876476287842,
+    "final_selection_s": 2.6945960521698,
+    "final_report_s": 6.157018184661865
+  },
+  "api_cost_totals": {
+    "requests": 10,
+    "input_tokens": 29539,
+    "cached_input_tokens": 12288,
+    "cache_write_tokens": 0,
+    "output_tokens": 15589,
+    "total_tokens": 45128,
+    "estimated_cost_usd": 0.1491372,
+    "unestimated_requests": 0
+  },
+  "api_cost_report_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_allen_cahn_1d_stationary_tanh_2026-07-08_21-33-59/api_cost_report.json"
+}

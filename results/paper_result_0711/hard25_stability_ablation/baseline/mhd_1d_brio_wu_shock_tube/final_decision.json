@@ -1,0 +1,26 @@
+{
+  "best_plan_id": "fd_rk4_lf_flux",
+  "reasoning": "All other plans (fd_rk4_weno5_hlld, fd_rk3_weno5, fd_rk3_eno3_hllc, fd_rk3_muscl_hll) failed to complete within the 120 second runtime limit and thus provide no error or residual metrics. The only plan that completed successfully is fd_rk4_lf_flux, which produced a solution with zero residual error (residual_l2 = 0.0, relative_residual = 0.0) and a reasonable runtime (69 seconds). While higher-order WENO/ENO schemes with HLLD/HLLC fluxes would typically be preferred for MHD shock tube problems due to better shock resolution, they are not viable here due to excessive runtime. The fd_rk4_lf_flux plan uses a stable, explicit fourth-order Runge-Kutta method with a conservative CFL (0.5), and Lax-Friedrichs flux splitting, which is robust for hyperbolic conservation laws. No analytic solution is available, so residual error is the best available metric. No stability or boundary condition violations are present. Therefore, fd_rk4_lf_flux is the only admissible and best plan.",
+  "ranking": [
+    {
+      "plan_id": "fd_rk4_lf_flux",
+      "rank": 1
+    },
+    {
+      "plan_id": "fd_rk4_weno5_hlld",
+      "rank": 2
+    },
+    {
+      "plan_id": "fd_rk3_weno5",
+      "rank": 3
+    },
+    {
+      "plan_id": "fd_rk3_eno3_hllc",
+      "rank": 4
+    },
+    {
+      "plan_id": "fd_rk3_muscl_hll",
+      "rank": 5
+    }
+  ]
+}

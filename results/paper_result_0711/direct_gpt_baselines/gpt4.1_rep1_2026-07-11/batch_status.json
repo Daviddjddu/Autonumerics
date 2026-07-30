@@ -1,0 +1,40 @@
+{
+  "id": "batch_6a525bf564e081909161a10cc8719ad7",
+  "object": "batch",
+  "endpoint": "/v1/chat/completions",
+  "model": "gpt-4.1-2025-04-14",
+  "errors": null,
+  "input_file_id": "file-EowcKLTpMLi3ovJg9NJpsM",
+  "completion_window": "24h",
+  "status": "completed",
+  "output_file_id": "file-B6mL2BWMabpmDb394PkSKf",
+  "error_file_id": null,
+  "created_at": 1783782389,
+  "in_progress_at": 1783782450,
+  "expires_at": 1783868789,
+  "finalizing_at": 1783782535,
+  "completed_at": 1783782537,
+  "failed_at": null,
+  "expired_at": null,
+  "cancelling_at": null,
+  "cancelled_at": null,
+  "request_counts": {
+    "total": 24,
+    "completed": 24,
+    "failed": 0
+  },
+  "usage": {
+    "input_tokens": 26877,
+    "output_tokens": 23077,
+    "total_tokens": 49954,
+    "input_tokens_details": {
+      "cached_tokens": 0
+    },
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "metadata": {
+    "experiment": "direct_gpt_4_1_original24_single_call"
+  }
+}

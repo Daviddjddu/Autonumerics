@@ -1,0 +1,26 @@
+{
+  "best_plan_id": "plan_04_spectral_fourier_imex_128",
+  "reasoning": "All plans use appropriate boundary conditions and stable time stepping for the viscous Burgers equation with periodic BCs. Among them, plan_04_spectral_fourier_imex_128 achieves the lowest residual_l2 (0.0091) and relative_residual (0.0146), indicating the highest accuracy. Its runtime (19.60s) is also competitive, being faster than the next most accurate plan (plan_01_fd_cn_100, residual_l2=0.0584, runtime=21.45s). The spectral Fourier IMEX method is well-suited for periodic problems and efficiently handles the convection-diffusion structure of Burgers' equation. Other plans have significantly higher residuals or, in the case of plan_05_fem_crank_nicolson_50 and plan_10_fv_central_diffusion_upwind_convection_imex_128, much worse accuracy. Therefore, plan_04_spectral_fourier_imex_128 is the best choice, with plan_01_fd_cn_100 as the next best due to its reasonable accuracy and stability.",
+  "ranking": [
+    {
+      "plan_id": "plan_04_spectral_fourier_imex_128",
+      "rank": 1
+    },
+    {
+      "plan_id": "plan_01_fd_cn_100",
+      "rank": 2
+    },
+    {
+      "plan_id": "plan_08_fem_backward_euler_100",
+      "rank": 3
+    },
+    {
+      "plan_id": "plan_05_fem_crank_nicolson_50",
+      "rank": 4
+    },
+    {
+      "plan_id": "plan_10_fv_central_diffusion_upwind_convection_imex_128",
+      "rank": 5
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "best_plan_id": "plan_06_spectral_fourier_imex",
+  "reasoning": "All plans use appropriate discretizations and time-stepping for the 1D inviscid Burgers equation with periodic BCs. Plan_06_spectral_fourier_imex achieves the lowest residual_l2 (1.05e-10) and relative_residual (5.95e-11), which are orders of magnitude better than all other plans, indicating much higher accuracy. Its runtime (21.28s) is reasonable and not excessive compared to other accurate plans. Plan_04_fem_cg_implicit_midpoint is the next most accurate (residual_l2 = 7.3e-4), but is several orders of magnitude less accurate than plan_06, with only a modest runtime advantage. Plans_01 and _03 are less accurate (residual_l2 ~ 1e-2), and plan_02 is numerically unstable (residual_l2 ~ 1e16, relative_residual = 1.0), so it is discarded. Therefore, plan_06 is the clear best choice for balancing accuracy and efficiency.",
+  "ranking": [
+    {
+      "plan_id": "plan_06_spectral_fourier_imex",
+      "rank": 1
+    },
+    {
+      "plan_id": "plan_04_fem_cg_implicit_midpoint",
+      "rank": 2
+    },
+    {
+      "plan_id": "plan_01_fv_upwind_explicit",
+      "rank": 3
+    },
+    {
+      "plan_id": "plan_03_fv_lax_friedrichs_explicit",
+      "rank": 4
+    },
+    {
+      "plan_id": "plan_02_fv_godunov_tvd_explicit",
+      "rank": 5
+    }
+  ]
+}

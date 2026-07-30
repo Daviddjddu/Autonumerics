@@ -1,0 +1,273 @@
+[
+  {
+    "plan_id": "plan_02_spectral_fourier_explicit_runge_kutta",
+    "plan": {
+      "plan_id": "plan_02_spectral_fourier_explicit_runge_kutta",
+      "description": "Apply a spectral method using Fourier basis functions in both spatial directions to exploit periodic boundary conditions. Use a pseudospectral approach with 64x64 modes. Time integration is done with a classical explicit fourth-order Runge-Kutta method with a small time step to maintain stability.",
+      "literature_reference": "Canuto, C., Hussaini, M. Y., Quarteroni, A., & Zang, T. A. (2006). Spectral Methods: Fundamentals in Single Domains. Springer.",
+      "spatial_discretization": {
+        "scheme": "spectral Fourier",
+        "Nx": 64,
+        "Ny": 64,
+        "Nz": null,
+        "order": null,
+        "extra_parameters": {
+          "basis": "Fourier",
+          "periodic": true
+        }
+      },
+      "time_stepping": {
+        "method": "RK4",
+        "dt": 0.002,
+        "Nt": null,
+        "t_final": 8.0,
+        "explicit_or_implicit": "explicit",
+        "order": 4,
+        "extra_parameters": {}
+      },
+      "_llm_score": 95,
+      "_llm_score_rationale": "Spectral Fourier methods are ideal for smooth solutions and periodic domains, offering very high accuracy and efficiency. The explicit RK4 time stepping is standard and well-suited for this problem."
+    },
+    "metrics": {
+      "runtime_s": 16.685124158859253,
+      "l2_error": 1.0897253889356112e-05,
+      "max_error": 1.7006871539959172e-05,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study_hard25/stability_paired_rerun_18_test3/ablation_2026-07-10_12-31-32/no_pipeline_stability/run_advection_2d_vortex_reversal_2026-07-10_12-40-00/code/plan_plan_02_spectral_fourier_explicit_runge_kutta/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 16.870689153671265
+  },
+  {
+    "plan_id": "plan_09_discontinuous_galerkin_modal_lax_wendroff",
+    "plan": {
+      "plan_id": "plan_09_discontinuous_galerkin_modal_lax_wendroff",
+      "description": "Use a modal discontinuous Galerkin method with polynomial degree 2 on a 60x60 mesh. Time integration is performed with the explicit Lax-Wendroff method of second order to achieve good accuracy with moderate computational cost.",
+      "literature_reference": "Qiu, J., & Shu, C.-W. (2005). Runge–Kutta discontinuous Galerkin method using WENO limiters. SIAM Journal on Scientific Computing, 26(3), 907–929.",
+      "spatial_discretization": {
+        "scheme": "discontinuous Galerkin modal",
+        "Nx": 60,
+        "Ny": 60,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "numerical_flux": "Lax-Wendroff",
+          "mesh_type": "uniform Cartesian"
+        }
+      },
+      "time_stepping": {
+        "method": "Lax-Wendroff",
+        "dt": 0.01,
+        "Nt": null,
+        "t_final": 8.0,
+        "explicit_or_implicit": "explicit",
+        "order": 2,
+        "extra_parameters": {}
+      },
+      "_llm_score": 83,
+      "_llm_score_rationale": "DG with polynomial degree 2 and explicit Lax-Wendroff is accurate and well-suited for advection with moderate computational cost. This plan balances accuracy, cost, and robustness."
+    },
+    "metrics": {
+      "runtime_s": 14.90218210220337,
+      "l2_error": 0.9292532882067307,
+      "max_error": 0.8179433326164604,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study_hard25/stability_paired_rerun_18_test3/ablation_2026-07-10_12-31-32/no_pipeline_stability/run_advection_2d_vortex_reversal_2026-07-10_12-40-00/code/plan_plan_09_discontinuous_galerkin_modal_lax_wendroff/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 15.0157949924469
+  },
+  {
+    "plan_id": "plan_10_finite_volume_kurganov_tadmor_rk3",
+    "plan": {
+      "plan_id": "plan_10_finite_volume_kurganov_tadmor_rk3",
+      "description": "Apply the central-upwind finite volume scheme of Kurganov and Tadmor on a 90x90 grid for spatial discretization. Time integration uses a third-order SSP Runge-Kutta explicit method to balance accuracy and stability.",
+      "literature_reference": "Kurganov, A., & Tadmor, E. (2000). New high-resolution central schemes for nonlinear conservation laws and convection–diffusion equations. Journal of Computational Physics, 160(1), 241–282.",
+      "spatial_discretization": {
+        "scheme": "finite volume central-upwind",
+        "Nx": 90,
+        "Ny": 90,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "mesh_type": "uniform Cartesian"
+        }
+      },
+      "time_stepping": {
+        "method": "SSP-RK3",
+        "dt": 0.005,
+        "Nt": null,
+        "t_final": 8.0,
+        "explicit_or_implicit": "explicit",
+        "order": 3,
+        "extra_parameters": {}
+      },
+      "_llm_score": 82,
+      "_llm_score_rationale": "Kurganov-Tadmor central-upwind is a robust, high-resolution scheme for advection. The 90x90 grid and third-order time stepping provide a good balance of accuracy and efficiency."
+    },
+    "error": "plan run exceeded 120 seconds",
+    "plan_timed_out": true,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 120.0,
+    "coarse_precheck_attempted": false,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": false,
+    "dense_evaluation_passed": false,
+    "last_failed_phase": "plan_timeout",
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 0
+  },
+  {
+    "plan_id": "plan_05_finite_volume_muscl_hancock_rk2",
+    "plan": {
+      "plan_id": "plan_05_finite_volume_muscl_hancock_rk2",
+      "description": "Use a finite volume method with MUSCL-Hancock reconstruction (second-order spatial accuracy) on a 100x100 grid. Time stepping is a second-order explicit Runge-Kutta method (Heun's method) with CFL-based time step.",
+      "literature_reference": "Van Leer, B. (1979). Towards the ultimate conservative difference scheme. V. A second-order sequel to Godunov's method. Journal of Computational Physics, 32(1), 101–136.",
+      "spatial_discretization": {
+        "scheme": "finite volume MUSCL-Hancock",
+        "Nx": 100,
+        "Ny": 100,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "limiter": "van Leer",
+          "mesh_type": "uniform Cartesian"
+        }
+      },
+      "time_stepping": {
+        "method": "RK2 Heun",
+        "dt": 0.006,
+        "Nt": null,
+        "t_final": 8.0,
+        "explicit_or_implicit": "explicit",
+        "order": 2,
+        "extra_parameters": {}
+      },
+      "_llm_score": 80,
+      "_llm_score_rationale": "MUSCL-Hancock is a solid second-order method, balancing accuracy and computational cost. It is less accurate than spectral or WENO but more robust than first-order upwind, and implementation is straightforward."
+    },
+    "error": "plan run exceeded 120 seconds",
+    "plan_timed_out": true,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 120.0,
+    "coarse_precheck_attempted": false,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": false,
+    "dense_evaluation_passed": false,
+    "last_failed_phase": "plan_timeout",
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 0
+  },
+  {
+    "plan_id": "plan_06_spectral_element_method_radau_ii_a_implicit",
+    "plan": {
+      "plan_id": "plan_06_spectral_element_method_radau_ii_a_implicit",
+      "description": "Apply a spectral element method with polynomial degree 4 on a 16x16 element mesh. Use Radau IIA implicit Runge-Kutta method of order 3 for time integration to handle stiffness and allow larger time steps.",
+      "literature_reference": "Deville, M. O., Fischer, P. F., & Mund, E. H. (2002). High-Order Methods for Incompressible Fluid Flow. Cambridge University Press.",
+      "spatial_discretization": {
+        "scheme": "spectral element",
+        "Nx": 16,
+        "Ny": 16,
+        "Nz": null,
+        "order": 4,
+        "extra_parameters": {
+          "element_type": "quadrilateral",
+          "mesh_type": "structured"
+        }
+      },
+      "time_stepping": {
+        "method": "Radau IIA implicit RK",
+        "dt": 0.1,
+        "Nt": null,
+        "t_final": 8.0,
+        "explicit_or_implicit": "implicit",
+        "order": 3,
+        "extra_parameters": {}
+      },
+      "_llm_score": 78,
+      "_llm_score_rationale": "Spectral element methods offer high spatial accuracy, but the implicit Radau IIA time stepping is more complex and may be overkill for a linear advection problem, increasing implementation and computational cost."
+    },
+    "metrics": {
+      "runtime_s": 58.987722873687744,
+      "l2_error": 5.0361612554837935e+147,
+      "max_error": 7.516096064770156e+147,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study_hard25/stability_paired_rerun_18_test3/ablation_2026-07-10_12-31-32/no_pipeline_stability/run_advection_2d_vortex_reversal_2026-07-10_12-40-00/code/plan_plan_06_spectral_element_method_radau_ii_a_implicit/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 2,
+    "total_dense_attempts": 1,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 59.12505483627319
+  }
+]

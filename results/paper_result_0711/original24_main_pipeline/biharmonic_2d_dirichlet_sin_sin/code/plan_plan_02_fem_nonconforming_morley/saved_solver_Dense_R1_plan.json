@@ -1,0 +1,46 @@
+{
+  "plan_id": "plan_02_fem_nonconforming_morley",
+  "description": "Nonconforming Morley finite element method for biharmonic equation with simply supported boundary conditions",
+  "literature_reference": null,
+  "spatial_discretization": {
+    "scheme": "finite_element_galerkin",
+    "Nx": 30,
+    "Ny": 30,
+    "Nz": null,
+    "order": 2,
+    "extra_parameters": {
+      "element_type": "Morley",
+      "mesh_type": "triangular",
+      "boundary_conditions": "Navier (u=0, Laplacian u=0)"
+    }
+  },
+  "time_stepping": {
+    "method": null,
+    "dt": null,
+    "Nt": null,
+    "t_final": null,
+    "explicit_or_implicit": null,
+    "order": null,
+    "extra_parameters": {}
+  },
+  "_plan_evaluation": {
+    "plan_id": "plan_02_fem_nonconforming_morley",
+    "verdict": "accept_with_modification",
+    "total_score": 95.2,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 82,
+    "cost_score": 92,
+    "red_flags": [
+      "Resolution may be marginal for sharp gradients, waves, or high-order dynamics."
+    ],
+    "recommended_changes": [
+      "Increase resolution or use adaptive/shock-capturing discretization."
+    ],
+    "reasoning_summary": "Grid is cheap but may be too coarse for multidimensional accuracy.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  "_llm_score": 95,
+  "_llm_score_rationale": "The Morley nonconforming FEM is a standard, stable, and efficient approach for biharmonic problems with Navier BCs. Like plan 01, resolution may be marginal, but method suitability and robustness are high."
+}

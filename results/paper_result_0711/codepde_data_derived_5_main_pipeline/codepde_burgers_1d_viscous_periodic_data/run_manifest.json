@@ -1,0 +1,75 @@
+{
+  "problem_id": "codepde_burgers_1d_viscous_periodic_data",
+  "problem_catalog": "data_derived_5",
+  "seed": 1,
+  "model_config": {
+    "formulator": "gpt-4.1",
+    "planner": "gpt-4.1-mini",
+    "selector": "gpt-4.1",
+    "coder": "gpt-4.1",
+    "critic": "gpt-4.1",
+    "reasoner": "gpt-4.1"
+  },
+  "output_dir": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_burgers_1d_viscous_periodic_data_2026-07-11_00-44-33",
+  "family": "burgers",
+  "dimension": 1,
+  "time_dependent": true,
+  "method_candidates": [
+    "finite_volume_upwind",
+    "finite_volume_godunov_tvd",
+    "explicit_ssprk"
+  ],
+  "num_raw_plans": 10,
+  "num_deduped_plans": 9,
+  "num_dedup_dropped": 1,
+  "num_evaluator_accept": 4,
+  "num_evaluator_accept_with_modification": 0,
+  "num_evaluator_reject": 5,
+  "num_selected_plans": 4,
+  "best_plan_id": "plan_07_fem_quadratic_lagrange_crank_nicolson",
+  "runnable_solver_scripts": [
+    {
+      "plan_id": "plan_03_finite_difference_crank_nicolson",
+      "pde_spec_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_burgers_1d_viscous_periodic_data_2026-07-11_00-44-33/code/plan_plan_03_finite_difference_crank_nicolson/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_burgers_1d_viscous_periodic_data_2026-07-11_00-44-33/code/plan_plan_03_finite_difference_crank_nicolson/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_burgers_1d_viscous_periodic_data_2026-07-11_00-44-33/code/plan_plan_03_finite_difference_crank_nicolson/saved_solver_Dense_R1_run.py"
+    },
+    {
+      "plan_id": "plan_05_spectral_fourier_imex",
+      "pde_spec_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_burgers_1d_viscous_periodic_data_2026-07-11_00-44-33/code/plan_plan_05_spectral_fourier_imex/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_burgers_1d_viscous_periodic_data_2026-07-11_00-44-33/code/plan_plan_05_spectral_fourier_imex/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_burgers_1d_viscous_periodic_data_2026-07-11_00-44-33/code/plan_plan_05_spectral_fourier_imex/saved_solver_Dense_R1_run.py"
+    },
+    {
+      "plan_id": "plan_06_fem_linear_lagrange_backward_euler",
+      "pde_spec_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_burgers_1d_viscous_periodic_data_2026-07-11_00-44-33/code/plan_plan_06_fem_linear_lagrange_backward_euler/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_burgers_1d_viscous_periodic_data_2026-07-11_00-44-33/code/plan_plan_06_fem_linear_lagrange_backward_euler/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_burgers_1d_viscous_periodic_data_2026-07-11_00-44-33/code/plan_plan_06_fem_linear_lagrange_backward_euler/saved_solver_Dense_R1_run.py"
+    },
+    {
+      "plan_id": "plan_07_fem_quadratic_lagrange_crank_nicolson",
+      "pde_spec_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_burgers_1d_viscous_periodic_data_2026-07-11_00-44-33/code/plan_plan_07_fem_quadratic_lagrange_crank_nicolson/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_burgers_1d_viscous_periodic_data_2026-07-11_00-44-33/code/plan_plan_07_fem_quadratic_lagrange_crank_nicolson/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_burgers_1d_viscous_periodic_data_2026-07-11_00-44-33/code/plan_plan_07_fem_quadratic_lagrange_crank_nicolson/saved_solver_Dense_R1_run.py"
+    }
+  ],
+  "stage_times_s": {
+    "formulator_s": 3.763695001602173,
+    "planner_s": 22.392273902893066,
+    "selector_scoring_s": 10.278537273406982,
+    "codegen_execution_s": 85.72052597999573,
+    "final_selection_s": 2.77880597114563,
+    "final_report_s": 4.478708982467651
+  },
+  "api_cost_totals": {
+    "requests": 9,
+    "input_tokens": 36884,
+    "cached_input_tokens": 8832,
+    "cache_write_tokens": 0,
+    "output_tokens": 12283,
+    "total_tokens": 49167,
+    "estimated_cost_usd": 0.1379456,
+    "unestimated_requests": 0
+  },
+  "api_cost_report_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_burgers_1d_viscous_periodic_data_2026-07-11_00-44-33/api_cost_report.json"
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "plan_id": "plan_fd_weno5_rk3",
+    "score": 100,
+    "rationale": "High-order WENO5 with SSP RK3 is state-of-the-art for 1D Euler shock-entropy problems, offering excellent stability, accuracy, and robustness for shocks and smooth features. Pre-execution evaluation is fully positive."
+  },
+  {
+    "plan_id": "plan_fv_muscl_rk2",
+    "score": 95,
+    "rationale": "MUSCL with TVD RK2 is robust and efficient for shocks, though lower order than WENO5. Pre-execution evaluation is fully positive, but accuracy is somewhat less for fine-scale features."
+  },
+  {
+    "plan_id": "plan_fd_lf_rk4",
+    "score": 80,
+    "rationale": "Central differences with Lax-Friedrichs flux and RK4 are less robust for shocks; pre-execution evaluation flags lack of upwinding/shock-capturing, recommending higher-order or limiter-based methods. Acceptable but suboptimal for this problem."
+  },
+  {
+    "plan_id": "plan_fv_eno3_rk3",
+    "score": 97,
+    "rationale": "ENO3 with SSP RK3 is highly suitable for shock-entropy problems, balancing accuracy and robustness. Pre-execution evaluation is fully positive."
+  },
+  {
+    "plan_id": "plan_fd_upwind_rk2",
+    "score": 85,
+    "rationale": "First-order upwind is robust but overly diffusive, limiting accuracy for smooth features. Pre-execution evaluation is positive, but accuracy is lower than higher-order schemes."
+  },
+  {
+    "plan_id": "plan_fd_central_rk3",
+    "score": 88,
+    "rationale": "Central differences with artificial viscosity and SSP RK3 are stable but may smear shocks compared to WENO/ENO. Pre-execution evaluation is positive, but accuracy and shock resolution are somewhat limited."
+  },
+  {
+    "plan_id": "plan_fv_rusanov_rk4",
+    "score": 90,
+    "rationale": "Second-order FV with Rusanov flux and RK4 is robust and stable, but piecewise constant reconstruction is more diffusive than MUSCL or WENO. Pre-execution evaluation is positive, but accuracy is moderate."
+  },
+  {
+    "plan_id": "plan_fd_weno3_rk4",
+    "score": 93,
+    "rationale": "WENO3 with RK4 is accurate and robust for shocks, though not as high-order as WENO5. Pre-execution evaluation is fully positive."
+  }
+]

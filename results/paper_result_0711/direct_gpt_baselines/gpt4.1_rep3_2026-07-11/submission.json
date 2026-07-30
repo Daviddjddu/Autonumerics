@@ -1,0 +1,53 @@
+{
+  "uploaded_file": {
+    "object": "file",
+    "id": "file-4yY1TXTdEu16Sm51uPBt2k",
+    "purpose": "batch",
+    "filename": "requests.jsonl",
+    "bytes": 106595,
+    "created_at": 1783786480,
+    "expires_at": 1786378480,
+    "status": "processed",
+    "status_details": null
+  },
+  "batch": {
+    "id": "batch_6a526bf13e8481909f9f46cf8d87cb9b",
+    "object": "batch",
+    "endpoint": "/v1/chat/completions",
+    "model": null,
+    "errors": null,
+    "input_file_id": "file-4yY1TXTdEu16Sm51uPBt2k",
+    "completion_window": "24h",
+    "status": "validating",
+    "output_file_id": null,
+    "error_file_id": null,
+    "created_at": 1783786481,
+    "in_progress_at": null,
+    "expires_at": 1783872881,
+    "finalizing_at": null,
+    "completed_at": null,
+    "failed_at": null,
+    "expired_at": null,
+    "cancelling_at": null,
+    "cancelled_at": null,
+    "request_counts": {
+      "total": 0,
+      "completed": 0,
+      "failed": 0
+    },
+    "usage": {
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "total_tokens": 0,
+      "input_tokens_details": {
+        "cached_tokens": 0
+      },
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "metadata": {
+      "experiment": "direct_gpt_4_1_original24_single_call"
+    }
+  }
+}

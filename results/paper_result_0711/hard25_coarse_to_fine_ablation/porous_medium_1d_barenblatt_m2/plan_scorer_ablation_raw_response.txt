@@ -1,0 +1,37 @@
+[
+  {
+    "plan_id": "plan_fd_cn_100",
+    "score": 97,
+    "rationale": "Crank-Nicolson is unconditionally stable and second-order accurate, well-suited for nonlinear diffusion. Medium spatial resolution (Nx=100) is adequate, and implicitness ensures robustness. Nonlinear iteration is required but standard. Efficiency is good."
+  },
+  {
+    "plan_id": "plan_fd_be_200",
+    "score": 98,
+    "rationale": "Backward Euler is robust and unconditionally stable for nonlinear diffusion. High spatial resolution (Nx=200) improves accuracy, though time stepping is only first order. Computational cost is higher but justified by accuracy gain."
+  },
+  {
+    "plan_id": "plan_fd_rk4_50",
+    "score": 85,
+    "rationale": "Explicit RK4 is high order in time but requires a very small dt for stability due to nonlinear diffusion, making it inefficient. Low spatial resolution (Nx=50) limits accuracy. Acceptable but not optimal for this problem."
+  },
+  {
+    "plan_id": "plan_fd_imex_100",
+    "score": 93,
+    "rationale": "IMEX Euler offers stability for stiff diffusion while treating nonlinear terms explicitly. Medium resolution and first-order time accuracy are reasonable, but higher-order IMEX would be preferable. Efficient and robust for moderate accuracy needs."
+  },
+  {
+    "plan_id": "plan_fd_cn_50_high_order",
+    "score": 90,
+    "rationale": "Fourth-order spatial accuracy compensates for low resolution (Nx=50), and Crank-Nicolson ensures stability. However, coarse grid may still limit solution quality for sharp Barenblatt fronts. Efficient but less accurate than higher-resolution plans."
+  },
+  {
+    "plan_id": "plan_fd_rk3_150",
+    "score": 88,
+    "rationale": "Explicit RK3 SSP is stable for moderate dt, and medium-high resolution (Nx=150) improves accuracy. However, explicitness still limits efficiency for nonlinear diffusion, and stability constraints may require small dt."
+  },
+  {
+    "plan_id": "plan_fd_imex_rk2_100",
+    "score": 95,
+    "rationale": "IMEX RK2 balances stability and second-order accuracy for nonlinear diffusion. Medium resolution is adequate, and semi-implicitness improves efficiency over fully explicit methods. Well-suited for this problem."
+  }
+]

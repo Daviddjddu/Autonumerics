@@ -1,0 +1,385 @@
+[
+  {
+    "plan_id": "plan_spectral_chebyshev_crank_nicolson",
+    "plan": {
+      "plan_id": "plan_spectral_chebyshev_crank_nicolson",
+      "description": "Chebyshev spectral spatial discretization with Crank-Nicolson time stepping for high accuracy on smooth solution with Neumann BCs.",
+      "literature_reference": "Trefethen (2000) for spectral methods; Strikwerda (2004) for Crank-Nicolson.",
+      "spatial_discretization": {
+        "scheme": "spectral",
+        "Nx": 64,
+        "Ny": null,
+        "Nz": null,
+        "order": null,
+        "extra_parameters": {
+          "basis": "Chebyshev polynomials",
+          "boundary_condition": "homogeneous Neumann enforced via tau method"
+        }
+      },
+      "time_stepping": {
+        "method": "crank_nicolson",
+        "dt": 0.001,
+        "Nt": 200,
+        "t_final": 0.2,
+        "explicit_or_implicit": "implicit",
+        "order": 2,
+        "extra_parameters": {
+          "notes": "High accuracy spectral in space with stable time stepping"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_spectral_chebyshev_crank_nicolson",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Spectral Chebyshev with Crank-Nicolson is ideal for smooth solutions and Neumann BCs, providing very high accuracy and unconditional stability with moderate computational cost."
+    },
+    "branch_name": "direct_dense",
+    "metrics": {
+      "branch_name": "direct_dense",
+      "runtime_s": 0.010548830032348633,
+      "l2_error": 1.602645303508405e-08,
+      "max_error": 1.3157888112402816e-08,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "coarse_precheck_attempted": false,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 1,
+    "execution_stage_runtime_s": 0.010548830032348633
+  },
+  {
+    "plan_id": "plan_fd_implicit_midpoint_highres",
+    "plan": {
+      "plan_id": "plan_fd_implicit_midpoint_highres",
+      "description": "High-resolution finite difference with implicit midpoint method for second-order time accuracy and stability.",
+      "literature_reference": null,
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 200,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "boundary_condition": "homogeneous Neumann",
+          "grid_spacing_uniform": true
+        }
+      },
+      "time_stepping": {
+        "method": "implicit_midpoint",
+        "dt": 0.001,
+        "Nt": 200,
+        "t_final": 0.2,
+        "explicit_or_implicit": "implicit",
+        "order": 2,
+        "extra_parameters": {
+          "stability": "unconditionally stable, symplectic",
+          "notes": "suitable for linear diffusion"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_implicit_midpoint_highres",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 98,
+      "_llm_score_rationale": "Implicit midpoint is unconditionally stable and second-order accurate. High spatial and temporal resolution yields excellent accuracy, though computational cost is higher."
+    },
+    "branch_name": "direct_dense",
+    "metrics": {
+      "branch_name": "direct_dense",
+      "runtime_s": 0.15160608291625977,
+      "l2_error": 4.083557752406423e-06,
+      "max_error": 3.352064819384104e-06,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "coarse_precheck_attempted": false,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 1,
+    "execution_stage_runtime_s": 0.15160608291625977
+  },
+  {
+    "plan_id": "plan_fd_crank_nicolson_mediumres",
+    "plan": {
+      "plan_id": "plan_fd_crank_nicolson_mediumres",
+      "description": "Medium-resolution finite difference with Crank-Nicolson time stepping for second-order accuracy in time and space.",
+      "literature_reference": "Strikwerda (2004), Crank-Nicolson time discretization.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 100,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "boundary_condition": "homogeneous Neumann",
+          "grid_spacing_uniform": true
+        }
+      },
+      "time_stepping": {
+        "method": "crank_nicolson",
+        "dt": 0.002,
+        "Nt": 100,
+        "t_final": 0.2,
+        "explicit_or_implicit": "implicit",
+        "order": 2,
+        "extra_parameters": {
+          "stability": "unconditionally stable and second-order accurate",
+          "notes": "dt chosen for temporal accuracy"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_crank_nicolson_mediumres",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 97,
+      "_llm_score_rationale": "Crank-Nicolson is unconditionally stable and second-order accurate in time and space. Medium resolution provides a good balance of accuracy and efficiency for this smooth problem."
+    },
+    "branch_name": "direct_dense",
+    "metrics": {
+      "branch_name": "direct_dense",
+      "runtime_s": 0.015491008758544922,
+      "l2_error": 1.649998528807601e-05,
+      "max_error": 1.3544321763925282e-05,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "coarse_precheck_attempted": false,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 1,
+    "execution_stage_runtime_s": 0.015491008758544922
+  },
+  {
+    "plan_id": "plan_fem_linear_crank_nicolson",
+    "plan": {
+      "plan_id": "plan_fem_linear_crank_nicolson",
+      "description": "Linear finite element spatial discretization with Crank-Nicolson time stepping for smooth solution and Neumann BCs.",
+      "literature_reference": "Brenner & Scott (2008); Strikwerda (2004) for Crank-Nicolson.",
+      "spatial_discretization": {
+        "scheme": "fem",
+        "Nx": 80,
+        "Ny": null,
+        "Nz": null,
+        "order": 1,
+        "extra_parameters": {
+          "boundary_condition": "homogeneous Neumann",
+          "mesh_type": "uniform 1D mesh"
+        }
+      },
+      "time_stepping": {
+        "method": "crank_nicolson",
+        "dt": 0.0025,
+        "Nt": 80,
+        "t_final": 0.2,
+        "explicit_or_implicit": "implicit",
+        "order": 2,
+        "extra_parameters": {
+          "notes": "FEM handles Neumann BC naturally"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fem_linear_crank_nicolson",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 97,
+      "_llm_score_rationale": "Linear FEM with Crank-Nicolson is well-suited for Neumann BCs and smooth solutions, offering second-order accuracy and stability. Slightly lower spatial resolution than the highest FD plan but still highly suitable."
+    },
+    "branch_name": "direct_dense",
+    "metrics": {
+      "branch_name": "direct_dense",
+      "runtime_s": 0.005895853042602539,
+      "l2_error": 0.5457557744985819,
+      "max_error": 0.7761068633164897,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "coarse_precheck_attempted": false,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 1,
+    "execution_stage_runtime_s": 0.005895853042602539
+  },
+  {
+    "plan_id": "plan_finite_volume_crank_nicolson_highres",
+    "plan": {
+      "plan_id": "plan_finite_volume_crank_nicolson_highres",
+      "description": "High-resolution finite volume with Crank-Nicolson time stepping for improved accuracy and conservation.",
+      "literature_reference": "Strikwerda (2004) for Crank-Nicolson.",
+      "spatial_discretization": {
+        "scheme": "finite_volume",
+        "Nx": 100,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "boundary_condition": "homogeneous Neumann",
+          "grid_spacing_uniform": true,
+          "flux_form": "diffusive flux"
+        }
+      },
+      "time_stepping": {
+        "method": "crank_nicolson",
+        "dt": 0.002,
+        "Nt": 100,
+        "t_final": 0.2,
+        "explicit_or_implicit": "implicit",
+        "order": 2,
+        "extra_parameters": {
+          "notes": "Balanced accuracy and stability with conservation"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_finite_volume_crank_nicolson_highres",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 97,
+      "_llm_score_rationale": "High-resolution finite volume with Crank-Nicolson provides second-order accuracy and conservation, well-suited for diffusion with Neumann BCs. Efficient and accurate."
+    },
+    "branch_name": "direct_dense",
+    "metrics": {
+      "branch_name": "direct_dense",
+      "runtime_s": 0.006293058395385742,
+      "l2_error": 1.649998528807601e-05,
+      "max_error": 1.3544321763925282e-05,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "coarse_precheck_attempted": false,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 1,
+    "execution_stage_runtime_s": 0.006293058395385742
+  }
+]

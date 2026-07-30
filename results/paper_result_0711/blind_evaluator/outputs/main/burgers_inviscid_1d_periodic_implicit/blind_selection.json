@@ -1,0 +1,254 @@
+{
+  "abstain": false,
+  "abstention_reason": null,
+  "batch_job_label": "original24_main_agent_batch_gpt41_v2_20260713",
+  "blind_evaluator_version": "0.2.0-sidecar",
+  "candidate_pool_scope": "main",
+  "equivalent_preferred_set": [
+    "candidate_D"
+  ],
+  "evaluator_mode_version": "agent_blind_evaluator_v2",
+  "experiment_label": "original24_main_agent_batch_gpt41_v2_20260713",
+  "global_warnings": [
+    "No candidate provides direct solution, BC/IC error, or refinement diagnostics; accuracy and convergence cannot be directly verified."
+  ],
+  "input_manifest_hash": "9f6b9335422e813241a581d6ab35d2e5e94bca435c286cc3d23f0dc5b6e42cf2",
+  "locked": true,
+  "mode": "agent_blind_evaluator",
+  "model": "gpt-4.1",
+  "problem_id": "burgers_inviscid_1d_periodic_implicit",
+  "prompt_sha256": "918d0d891a98865f8381822ce95d89cfb869bac9a41aaa5059882e22308cbc09",
+  "ranking": [
+    {
+      "candidate_id": "candidate_D",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 1,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Solver runtime is moderate (0.044s), not the fastest but within reasonable bounds for a second-order TVD scheme."
+        ],
+        "implementation_fidelity": [
+          "Plan and code summary show correct PDE, domain, BCs, and method; functions for flux, limiter, and periodicity are present; execution succeeded."
+        ],
+        "method_pde_compatibility": [
+          "Godunov finite volume with TVD limiter is highly suitable for 1D inviscid Burgers with shocks and periodic BCs; plan and code match problem requirements."
+        ],
+        "numerical_verification": [
+          "No direct diagnostics, but plan and code indicate a shock-capturing Godunov scheme with TVD limiter and SSPRK3, which is robust for inviscid Burgers and likely to maintain stability and monotonicity for shocks; execution succeeded."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 2,
+        "implementation_fidelity": 16,
+        "method_pde_compatibility": 22,
+        "numerical_verification": 22,
+        "total": 62
+      },
+      "strengths": [
+        "Shock-capturing Godunov/TVD method appropriate for inviscid Burgers",
+        "SSPRK3 time stepping for stability",
+        "Implementation matches plan and problem specification"
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "No solution or BC/IC error output; accuracy cannot be directly verified"
+      ],
+      "weaknesses": [
+        "No direct numerical diagnostics or refinement evidence",
+        "Moderate computational cost"
+      ]
+    },
+    {
+      "candidate_id": "candidate_A",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 2,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Solver runtime is highest (0.049s), likely due to spectral transforms."
+        ],
+        "implementation_fidelity": [
+          "Plan and code summary indicate correct PDE, domain, and method; spectral derivative and RK3 step functions present; execution succeeded."
+        ],
+        "method_pde_compatibility": [
+          "Spectral methods are suitable for smooth periodic problems, but inviscid Burgers develops shocks, which can cause Gibbs phenomena; plan uses dealiasing but no explicit shock handling."
+        ],
+        "numerical_verification": [
+          "No diagnostics, but spectral method with dealiasing and IMEX RK is robust for smooth solutions; may struggle with shocks but plan matches inviscid Burgers with periodic BCs; execution succeeded."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 1,
+        "implementation_fidelity": 16,
+        "method_pde_compatibility": 18,
+        "numerical_verification": 18,
+        "total": 53
+      },
+      "strengths": [
+        "High-order spectral method with dealiasing",
+        "IMEX RK time stepping for stability"
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "No solution or BC/IC error output; accuracy cannot be directly verified"
+      ],
+      "weaknesses": [
+        "Spectral methods can struggle with shocks (Gibbs phenomenon)",
+        "No direct diagnostics or refinement evidence",
+        "Highest computational cost"
+      ]
+    },
+    {
+      "candidate_id": "candidate_E",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 3,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Solver runtime is low (0.0032s), efficient for an implicit FEM scheme."
+        ],
+        "implementation_fidelity": [
+          "Plan and code summary indicate correct PDE, domain, and method; periodic mesh and Newton solver functions present; execution succeeded."
+        ],
+        "method_pde_compatibility": [
+          "FEM with implicit midpoint is stable, but continuous Galerkin may not capture shocks as well as FV Godunov; periodic BCs and nonlinear solver are appropriate."
+        ],
+        "numerical_verification": [
+          "No diagnostics, but implicit midpoint FEM is stable for nonlinear convection; periodic mesh and Newton solver are appropriate; execution succeeded."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 3,
+        "implementation_fidelity": 15,
+        "method_pde_compatibility": 16,
+        "numerical_verification": 16,
+        "total": 50
+      },
+      "strengths": [
+        "Implicit midpoint for stability",
+        "FEM with periodic mesh and Newton solver"
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "No solution or BC/IC error output; accuracy cannot be directly verified"
+      ],
+      "weaknesses": [
+        "Continuous FEM may not capture shocks as well as FV Godunov",
+        "No direct diagnostics or refinement evidence"
+      ]
+    },
+    {
+      "candidate_id": "candidate_B",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 4,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Solver runtime is low (0.0065s), efficient for explicit FV."
+        ],
+        "implementation_fidelity": [
+          "Plan and code summary indicate correct PDE, domain, and method; upwind flux and SSPRK3 present; execution succeeded."
+        ],
+        "method_pde_compatibility": [
+          "Upwind FV is robust for shocks but only first-order accurate; periodic BCs and explicit time stepping are appropriate."
+        ],
+        "numerical_verification": [
+          "No diagnostics, but upwind FV with SSPRK3 is robust for monotonicity and stability; first-order accuracy; execution succeeded."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 4,
+        "implementation_fidelity": 15,
+        "method_pde_compatibility": 15,
+        "numerical_verification": 15,
+        "total": 49
+      },
+      "strengths": [
+        "Robust upwind FV with SSPRK3",
+        "Efficient explicit scheme"
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "No solution or BC/IC error output; accuracy cannot be directly verified"
+      ],
+      "weaknesses": [
+        "Only first-order accuracy",
+        "No direct diagnostics or refinement evidence"
+      ]
+    },
+    {
+      "candidate_id": "candidate_C",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 5,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Solver runtime is lowest (0.0016s), very efficient for explicit FV."
+        ],
+        "implementation_fidelity": [
+          "Plan and code summary indicate correct PDE, domain, and method; Lax-Friedrichs flux and forward Euler present; execution succeeded."
+        ],
+        "method_pde_compatibility": [
+          "Lax-Friedrichs is robust for shocks but very diffusive; periodic BCs and explicit time stepping are appropriate."
+        ],
+        "numerical_verification": [
+          "No diagnostics, but Lax-Friedrichs FV is robust and monotone but highly diffusive; first-order accuracy; execution succeeded."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 5,
+        "implementation_fidelity": 14,
+        "method_pde_compatibility": 13,
+        "numerical_verification": 13,
+        "total": 45
+      },
+      "strengths": [
+        "Robust monotone FV baseline",
+        "Very efficient"
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "No solution or BC/IC error output; accuracy cannot be directly verified"
+      ],
+      "weaknesses": [
+        "Highly diffusive, only first-order accuracy",
+        "No direct diagnostics or refinement evidence"
+      ]
+    }
+  ],
+  "seed": 20260713,
+  "selected_candidate_id": "candidate_D",
+  "selection_basis": [
+    "Candidate_D uses a second-order Godunov/TVD finite volume scheme with SSPRK3, which is highly suitable for inviscid Burgers with shocks and periodic BCs.",
+    "All candidates lack direct numerical diagnostics or refinement evidence, so selection is based on method suitability, implementation fidelity, and execution success.",
+    "Candidate_D's method is most robust for shock capturing and monotonicity, with strong evidence of correct implementation and reasonable efficiency."
+  ],
+  "temperature": 0.0,
+  "timestamp_utc": "2026-07-13T17:44:09.853996+00:00"
+}

@@ -1,0 +1,229 @@
+[
+  {
+    "plan_id": "plan_fd_rk3_128",
+    "description": "2D finite difference with 3rd-order TVD Runge-Kutta explicit time stepping on a 128x128 grid for ideal MHD with periodic BCs",
+    "literature_reference": "Strikwerda (2004), standard Runge-Kutta time integration for nonstiff semi-discrete systems",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 128,
+      "Ny": 128,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "stencil": "central difference for spatial derivatives",
+        "conservative_form": true,
+        "periodic_bc": true
+      }
+    },
+    "time_stepping": {
+      "method": "TVD Runge-Kutta 3rd order",
+      "dt": 0.001,
+      "Nt": 500,
+      "t_final": 0.5,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "cfl_number": 0.3,
+        "output_dt": 0.001
+      }
+    },
+    "_plan_evaluation": {
+      "plan_id": "plan_fd_rk3_128",
+      "verdict": "accept",
+      "total_score": 100.0,
+      "stability_score": 100,
+      "geometry_score": 100,
+      "resolution_score": 100,
+      "cost_score": 100,
+      "red_flags": [],
+      "recommended_changes": [],
+      "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+      "operator_compatibility_score": 100,
+      "stability_proxies": {}
+    },
+    "_llm_score": 100,
+    "_llm_score_rationale": "Accepted by pre-execution evaluation with perfect scores in all categories; explicit TVD RK3 is robust for nonstiff MHD with periodic BCs and moderate grid resolution."
+  },
+  {
+    "plan_id": "plan_fd_implicit_euler_64",
+    "description": "2D finite difference with backward Euler implicit time stepping on 64x64 grid for stable integration of ideal MHD with periodic BCs",
+    "literature_reference": "Strikwerda (2004), implicit finite difference schemes for stability",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 64,
+      "Ny": 64,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "stencil": "central difference",
+        "conservative_form": true,
+        "periodic_bc": true
+      }
+    },
+    "time_stepping": {
+      "method": "backward Euler",
+      "dt": 0.01,
+      "Nt": 50,
+      "t_final": 0.5,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {
+        "linear_solver": "GMRES with preconditioning",
+        "output_dt": 0.01
+      }
+    },
+    "_plan_evaluation": {
+      "plan_id": "plan_fd_implicit_euler_64",
+      "verdict": "accept",
+      "total_score": 100.0,
+      "stability_score": 100,
+      "geometry_score": 100,
+      "resolution_score": 100,
+      "cost_score": 100,
+      "red_flags": [],
+      "recommended_changes": [],
+      "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+      "operator_compatibility_score": 100,
+      "stability_proxies": {}
+    },
+    "_llm_score": 100,
+    "_llm_score_rationale": "Accepted with perfect scores; implicit Euler is unconditionally stable and robust, though only first-order accurate, but this is offset by stability and efficiency at coarse resolution."
+  },
+  {
+    "plan_id": "plan_fd_imex_rk_128",
+    "description": "2D finite difference with IMEX Runge-Kutta scheme: explicit for nonlinear fluxes, implicit for linear stiff terms on 128x128 grid",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 128,
+      "Ny": 128,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "stencil": "central difference",
+        "conservative_form": true,
+        "periodic_bc": true
+      }
+    },
+    "time_stepping": {
+      "method": "IMEX Runge-Kutta 2nd order",
+      "dt": 0.002,
+      "Nt": 250,
+      "t_final": 0.5,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 2,
+      "extra_parameters": {
+        "cfl_number": 0.3,
+        "output_dt": 0.002
+      }
+    },
+    "_plan_evaluation": {
+      "plan_id": "plan_fd_imex_rk_128",
+      "verdict": "accept",
+      "total_score": 100.0,
+      "stability_score": 100,
+      "geometry_score": 100,
+      "resolution_score": 100,
+      "cost_score": 100,
+      "red_flags": [],
+      "recommended_changes": [],
+      "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+      "operator_compatibility_score": 100,
+      "stability_proxies": {}
+    },
+    "_llm_score": 100,
+    "_llm_score_rationale": "Accepted with perfect scores; IMEX RK is well-suited for mixed stiff/nonstiff terms in MHD, providing a good balance of stability and accuracy."
+  },
+  {
+    "plan_id": "plan_fv_rusanov_128_rk3",
+    "description": "2D finite volume with Rusanov flux and 3rd-order TVD Runge-Kutta explicit time stepping on 128x128 grid for ideal MHD",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 128,
+      "Ny": 128,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "flux": "Rusanov (local Lax-Friedrichs)",
+        "reconstruction": "piecewise constant",
+        "periodic_bc": true
+      }
+    },
+    "time_stepping": {
+      "method": "TVD Runge-Kutta 3rd order",
+      "dt": 0.0008,
+      "Nt": 625,
+      "t_final": 0.5,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "cfl_number": 0.2,
+        "output_dt": 0.0008
+      }
+    },
+    "_plan_evaluation": {
+      "plan_id": "plan_fv_rusanov_128_rk3",
+      "verdict": "accept",
+      "total_score": 100.0,
+      "stability_score": 100,
+      "geometry_score": 100,
+      "resolution_score": 100,
+      "cost_score": 100,
+      "red_flags": [],
+      "recommended_changes": [],
+      "reasoning_summary": "The spatial discretization is compatible with transport/shock-capturing needs.",
+      "operator_compatibility_score": 100,
+      "stability_proxies": {
+        "transport_cfl_dt_a_over_dx": 0.1024
+      }
+    },
+    "_llm_score": 100,
+    "_llm_score_rationale": "Accepted with perfect scores; finite volume with Rusanov flux and TVD RK3 is robust for shock-capturing and transport-dominated MHD, as confirmed by evaluation."
+  },
+  {
+    "plan_id": "plan_fv_weno5_rk3_128",
+    "description": "2D finite volume with 5th-order WENO reconstruction and 3rd-order TVD Runge-Kutta explicit time stepping on 128x128 grid",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 128,
+      "Ny": 128,
+      "Nz": null,
+      "order": 5,
+      "extra_parameters": {
+        "reconstruction": "WENO5",
+        "flux": "HLLD approximate Riemann solver",
+        "periodic_bc": true
+      }
+    },
+    "time_stepping": {
+      "method": "TVD Runge-Kutta 3rd order",
+      "dt": 0.0005,
+      "Nt": 1000,
+      "t_final": 0.5,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "cfl_number": 0.25,
+        "output_dt": 0.0005
+      }
+    },
+    "_plan_evaluation": {
+      "plan_id": "plan_fv_weno5_rk3_128",
+      "verdict": "accept",
+      "total_score": 100.0,
+      "stability_score": 100,
+      "geometry_score": 100,
+      "resolution_score": 100,
+      "cost_score": 100,
+      "red_flags": [],
+      "recommended_changes": [],
+      "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+      "operator_compatibility_score": 100,
+      "stability_proxies": {}
+    },
+    "_llm_score": 100,
+    "_llm_score_rationale": "Accepted with perfect scores; WENO5 with TVD RK3 is highly accurate and robust for MHD, especially for resolving discontinuities and complex wave structures."
+  }
+]

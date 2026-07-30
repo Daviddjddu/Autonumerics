@@ -1,0 +1,45 @@
+{
+  "plan_id": "plan_fd_backward_diffusion_explicit_reaction",
+  "description": "Operator splitting: implicit backward Euler for diffusion, explicit RK2 for reaction, medium grid",
+  "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+  "spatial_discretization": {
+    "scheme": "finite_difference",
+    "Nx": 100,
+    "Ny": null,
+    "Nz": null,
+    "order": 2,
+    "extra_parameters": {
+      "grid_spacing": 0.02
+    }
+  },
+  "time_stepping": {
+    "method": "Operator Splitting",
+    "dt": 0.005,
+    "Nt": 100,
+    "t_final": 0.5,
+    "explicit_or_implicit": "mixed",
+    "order": 2,
+    "extra_parameters": {
+      "splitting": {
+        "diffusion": "Backward Euler implicit",
+        "reaction": "RK2 explicit"
+      }
+    }
+  },
+  "_plan_evaluation": {
+    "plan_id": "plan_fd_backward_diffusion_explicit_reaction",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  "_llm_score": 97,
+  "_llm_score_rationale": "Operator splitting with implicit diffusion and explicit reaction is robust and efficient for Allen–Cahn; second-order accuracy is good. Evaluation is fully positive."
+}

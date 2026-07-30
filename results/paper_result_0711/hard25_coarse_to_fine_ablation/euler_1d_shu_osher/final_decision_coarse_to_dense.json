@@ -1,0 +1,26 @@
+{
+  "best_plan_id": "plan_fv_rusanov_rk4",
+  "reasoning": "Among the successful runs, plan_fv_rusanov_rk4 achieves the lowest residual_l2 (276.49) and relative_residual (2.51), indicating the most accurate solution among the candidates. Its runtime (0.21s) is also very fast. All stability and boundary condition requirements are met (explicit RK4 with small dt, outflow BCs). Plan_fd_weno5_rk3 and plan_fd_weno3_rk4 have much higher residuals (524.21 and 1e12, respectively) and are slower. Plan_fv_muscl_rk2 is fast but less accurate (residual_l2 = 384.37, relative_residual = 3.48). Plan_fv_eno3_rk3 failed to run and is disqualified. Therefore, plan_fv_rusanov_rk4 offers the best balance of accuracy and efficiency.",
+  "ranking": [
+    {
+      "plan_id": "plan_fv_rusanov_rk4",
+      "rank": 1
+    },
+    {
+      "plan_id": "plan_fv_muscl_rk2",
+      "rank": 2
+    },
+    {
+      "plan_id": "plan_fd_weno5_rk3",
+      "rank": 3
+    },
+    {
+      "plan_id": "plan_fd_weno3_rk4",
+      "rank": 4
+    },
+    {
+      "plan_id": "plan_fv_eno3_rk3",
+      "rank": 5
+    }
+  ]
+}

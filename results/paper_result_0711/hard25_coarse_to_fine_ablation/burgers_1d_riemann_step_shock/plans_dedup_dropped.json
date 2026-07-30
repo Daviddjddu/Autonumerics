@@ -1,0 +1,24 @@
+[
+  {
+    "plan_id": "plan_09_fv_godunov_tvd_rk2_coarse",
+    "duplicate_of": "plan_02_fv_second_order_godunov_muscl_rk2",
+    "signature": [
+      "finite_volume",
+      2,
+      "ssp_runge_kutta_2",
+      "explicit",
+      2
+    ]
+  },
+  {
+    "plan_id": "plan_10_fv_first_order_upwind_ssprk3_high_res",
+    "duplicate_of": "plan_06_fv_first_order_upwind_runge_kutta_3",
+    "signature": [
+      "finite_volume",
+      1,
+      "ssp_runge_kutta_3",
+      "explicit",
+      3
+    ]
+  }
+]

@@ -1,0 +1,47 @@
+{
+  "plan_id": "plan_02_fv_godunov_tvd_explicit",
+  "description": "Explicit second-order finite volume Godunov scheme with TVD limiter and SSPRK time stepping for shock capturing",
+  "literature_reference": "LeVeque (2002), Godunov/TVD finite-volume schemes.",
+  "spatial_discretization": {
+    "scheme": "finite_volume",
+    "Nx": 300,
+    "Ny": null,
+    "Nz": null,
+    "order": 2,
+    "extra_parameters": {
+      "flux_type": "godunov",
+      "limiter": "minmod",
+      "reconstruction": "linear"
+    }
+  },
+  "time_stepping": {
+    "method": "SSP-RK3",
+    "dt": 0.0005,
+    "Nt": 600,
+    "t_final": 0.3,
+    "explicit_or_implicit": "explicit",
+    "order": 3,
+    "extra_parameters": {
+      "CFL": 0.4,
+      "output_dt": 0.01
+    }
+  },
+  "_plan_evaluation": {
+    "plan_id": "plan_02_fv_godunov_tvd_explicit",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "The spatial discretization is compatible with transport/shock-capturing needs.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {
+      "transport_cfl_dt_a_over_dx": 0.023873241463784303
+    }
+  },
+  "_llm_score": 100,
+  "_llm_score_rationale": "Accepted with perfect scores; Godunov/TVD with limiter and SSPRK is highly suitable for shock capturing and stability in transport-dominated problems."
+}

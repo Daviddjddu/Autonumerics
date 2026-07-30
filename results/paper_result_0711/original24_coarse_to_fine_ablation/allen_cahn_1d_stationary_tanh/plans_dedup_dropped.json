@@ -1,0 +1,46 @@
+[
+  {
+    "plan_id": "plan_fd_cn_50",
+    "duplicate_of": "plan_fd_cn_100",
+    "signature": [
+      "finite_difference",
+      2,
+      "Crank-Nicolson",
+      "implicit",
+      2
+    ]
+  },
+  {
+    "plan_id": "plan_fd_rk4_200",
+    "duplicate_of": "plan_fd_rk4_100",
+    "signature": [
+      "finite_difference",
+      2,
+      "RK4",
+      "explicit",
+      4
+    ]
+  },
+  {
+    "plan_id": "plan_fd_be_100",
+    "duplicate_of": "plan_fd_be_200",
+    "signature": [
+      "finite_difference",
+      2,
+      "Backward Euler",
+      "implicit",
+      1
+    ]
+  },
+  {
+    "plan_id": "plan_fd_cn_150",
+    "duplicate_of": "plan_fd_cn_100",
+    "signature": [
+      "finite_difference",
+      2,
+      "Crank-Nicolson",
+      "implicit",
+      2
+    ]
+  }
+]

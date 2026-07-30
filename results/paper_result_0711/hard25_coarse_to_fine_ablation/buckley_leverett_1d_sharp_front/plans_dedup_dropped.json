@@ -1,0 +1,24 @@
+[
+  {
+    "plan_id": "plan_fd_upwind_euler",
+    "duplicate_of": "plan_fd_lax_friedrichs_euler",
+    "signature": [
+      "finite_difference",
+      1,
+      "Forward Euler",
+      "explicit",
+      1
+    ]
+  },
+  {
+    "plan_id": "plan_fv_rusanov_rk2",
+    "duplicate_of": "plan_fv_godunov_rk2",
+    "signature": [
+      "finite_volume",
+      1,
+      "SSP RK2",
+      "explicit",
+      2
+    ]
+  }
+]

@@ -1,0 +1,244 @@
+[
+  {
+    "plan_id": "plan_1_fv_rusanov_rk3",
+    "description": "Use a finite volume method with a Rusanov (local Lax-Friedrichs) flux for spatial discretization on a uniform 200x200 grid. Time integration with a strong stability preserving third-order Runge-Kutta (SSP RK3) explicit scheme, suitable for hyperbolic conservation laws with shocks and discontinuities. Periodic boundary conditions are naturally handled.",
+    "literature_reference": "Toro, E. F. (2009). Riemann Solvers and Numerical Methods for Fluid Dynamics. Springer.",
+    "spatial_discretization": {
+      "scheme": "finite volume",
+      "Nx": 200,
+      "Ny": 200,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "flux": "Rusanov"
+      }
+    },
+    "time_stepping": {
+      "method": "SSP RK3",
+      "dt": 0.0005,
+      "Nt": null,
+      "t_final": 0.5,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_2_fv_hllc_rk4",
+    "description": "Finite volume method with HLLC approximate Riemann solver for better resolution of contact discontinuities on a 256x256 grid. Time stepping with classical explicit fourth-order Runge-Kutta (RK4) method. Suitable for ideal MHD with shocks and complex wave interactions.",
+    "literature_reference": "Miyoshi, T., & Kusano, K. (2005). A multi-state HLL approximate Riemann solver for ideal magnetohydrodynamics. Journal of Computational Physics, 208(1), 315-344.",
+    "spatial_discretization": {
+      "scheme": "finite volume",
+      "Nx": 256,
+      "Ny": 256,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "flux": "HLLC"
+      }
+    },
+    "time_stepping": {
+      "method": "RK4",
+      "dt": 0.0003,
+      "Nt": null,
+      "t_final": 0.5,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_3_fd_weno5_rk3",
+    "description": "Fifth-order finite difference WENO scheme for spatial discretization on a 300x300 uniform grid to capture sharp gradients with high accuracy. Time integration with explicit SSP RK3 method. Periodic boundaries handled via ghost cells.",
+    "literature_reference": "Jiang, G.-S., & Shu, C.-W. (1996). Efficient implementation of weighted ENO schemes. Journal of Computational Physics, 126(1), 202-228.",
+    "spatial_discretization": {
+      "scheme": "finite difference",
+      "Nx": 300,
+      "Ny": 300,
+      "Nz": null,
+      "order": 5,
+      "extra_parameters": {
+        "reconstruction": "WENO5"
+      }
+    },
+    "time_stepping": {
+      "method": "SSP RK3",
+      "dt": 0.0002,
+      "Nt": null,
+      "t_final": 0.5,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_4_spectral_dealiasing_rk4",
+    "description": "Pseudo-spectral method with Fourier basis exploiting periodic boundary conditions on a 256x256 grid. Dealiasing performed with 2/3 rule. Time integration with explicit classical RK4. Suitable for smooth parts of the solution and capturing turbulence features.",
+    "literature_reference": "Canuto, C., Hussaini, M. Y., Quarteroni, A., & Zang, T. A. (2006). Spectral Methods: Fundamentals in Single Domains. Springer.",
+    "spatial_discretization": {
+      "scheme": "pseudo-spectral",
+      "Nx": 256,
+      "Ny": 256,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "dealiasing": "2/3 rule"
+      }
+    },
+    "time_stepping": {
+      "method": "RK4",
+      "dt": 0.0001,
+      "Nt": null,
+      "t_final": 0.5,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_5_dg_p3_rk3",
+    "description": "Discontinuous Galerkin method with polynomial degree 3 (fourth-order accuracy) on a 100x100 structured mesh. Uses local Lax-Friedrichs flux for numerical flux. Time stepping with explicit SSP RK3. Well-suited for conservation laws with complex wave structures and periodic boundaries.",
+    "literature_reference": "Cockburn, B., & Shu, C.-W. (1998). The Runge–Kutta Discontinuous Galerkin method for conservation laws V: multidimensional systems. Journal of Computational Physics, 141(2), 199-224.",
+    "spatial_discretization": {
+      "scheme": "discontinuous Galerkin",
+      "Nx": 100,
+      "Ny": 100,
+      "Nz": null,
+      "order": 4,
+      "extra_parameters": {
+        "flux": "local Lax-Friedrichs",
+        "polynomial_degree": 3
+      }
+    },
+    "time_stepping": {
+      "method": "SSP RK3",
+      "dt": 0.0007,
+      "Nt": null,
+      "t_final": 0.5,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_6_fv_hll_rk2",
+    "description": "Finite volume method with HLL approximate Riemann solver on a 128x128 grid. Time integration with explicit second-order TVD Runge-Kutta (Heun's method). A lower order but robust scheme for ideal MHD with periodic boundaries.",
+    "literature_reference": "Harten, A., Lax, P. D., & van Leer, B. (1983). On upstream differencing and Godunov-type schemes for hyperbolic conservation laws. SIAM Review, 25(1), 35-61.",
+    "spatial_discretization": {
+      "scheme": "finite volume",
+      "Nx": 128,
+      "Ny": 128,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "flux": "HLL"
+      }
+    },
+    "time_stepping": {
+      "method": "TVD RK2",
+      "dt": 0.0008,
+      "Nt": null,
+      "t_final": 0.5,
+      "explicit_or_implicit": "explicit",
+      "order": 2,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_7_fd_central_diff_crank_nicolson",
+    "description": "Second-order finite difference central differencing for spatial derivatives on a 200x200 grid. Time integration with implicit Crank-Nicolson scheme to allow larger time steps and improved stability. Periodic boundary conditions implemented via ghost points.",
+    "literature_reference": "LeVeque, R. J. (2002). Finite Volume Methods for Hyperbolic Problems. Cambridge University Press.",
+    "spatial_discretization": {
+      "scheme": "finite difference",
+      "Nx": 200,
+      "Ny": 200,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "differencing": "central"
+      }
+    },
+    "time_stepping": {
+      "method": "Crank-Nicolson",
+      "dt": 0.001,
+      "Nt": null,
+      "t_final": 0.5,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_8_fv_roe_rk3",
+    "description": "Finite volume method with Roe approximate Riemann solver on a 192x192 grid to capture wave structures accurately. Time integration with explicit SSP RK3 method. Roe solver provides sharper resolution of discontinuities than Rusanov.",
+    "literature_reference": "Roe, P. L. (1981). Approximate Riemann solvers, parameter vectors, and difference schemes. Journal of Computational Physics, 43(2), 357-372.",
+    "spatial_discretization": {
+      "scheme": "finite volume",
+      "Nx": 192,
+      "Ny": 192,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "flux": "Roe"
+      }
+    },
+    "time_stepping": {
+      "method": "SSP RK3",
+      "dt": 0.0004,
+      "Nt": null,
+      "t_final": 0.5,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_9_dg_p2_implicit_euler",
+    "description": "Discontinuous Galerkin method with polynomial degree 2 (third-order accuracy) on a 120x120 mesh. Time integration with implicit backward Euler method to allow larger time steps and improved stability for stiff MHD terms. Local Lax-Friedrichs flux used for numerical flux.",
+    "literature_reference": "Giraldo, F. X., & Restelli, M. (2008). A study of spectral element and discontinuous Galerkin methods for the Navier–Stokes equations in nonhydrostatic mesoscale atmospheric modeling: Equation sets and test cases. Journal of Computational Physics, 227(8), 3849-3877.",
+    "spatial_discretization": {
+      "scheme": "discontinuous Galerkin",
+      "Nx": 120,
+      "Ny": 120,
+      "Nz": null,
+      "order": 3,
+      "extra_parameters": {
+        "flux": "local Lax-Friedrichs",
+        "polynomial_degree": 2
+      }
+    },
+    "time_stepping": {
+      "method": "backward Euler",
+      "dt": 0.005,
+      "Nt": null,
+      "t_final": 0.5,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_10_fv_central_flux_rk3",
+    "description": "Finite volume method using central flux (Lax-Friedrichs stabilization) on a 150x150 grid. Time stepping with explicit SSP RK3 method. Central flux is simpler but more diffusive, useful as a baseline for ideal MHD with periodic boundaries.",
+    "literature_reference": "LeVeque, R. J. (2002). Finite Volume Methods for Hyperbolic Problems. Cambridge University Press.",
+    "spatial_discretization": {
+      "scheme": "finite volume",
+      "Nx": 150,
+      "Ny": 150,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "flux": "central"
+      }
+    },
+    "time_stepping": {
+      "method": "SSP RK3",
+      "dt": 0.0006,
+      "Nt": null,
+      "t_final": 0.5,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {}
+    }
+  }
+]

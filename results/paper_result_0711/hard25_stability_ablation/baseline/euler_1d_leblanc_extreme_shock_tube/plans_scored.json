@@ -1,0 +1,37 @@
+[
+  {
+    "plan_id": "plan_fd_rk3_tvd_200",
+    "score": 90,
+    "rationale": "Acceptable but flagged for lacking a clearly upwind/conservative/shock-capturing discretization, which is important for the extreme shock and contact discontinuities in the LeBlanc problem. Stability and efficiency are reasonable, but accuracy and robustness could be improved with a more advanced flux."
+  },
+  {
+    "plan_id": "plan_fd_weno5_rk4_400",
+    "score": 100,
+    "rationale": "High-order WENO5 with fine resolution and 4th-order time stepping is highly suitable for extreme shocks and discontinuities, offering excellent stability, accuracy, and robustness for the Euler equations in this regime."
+  },
+  {
+    "plan_id": "plan_fd_lax_friedrichs_rk2_100",
+    "score": 90,
+    "rationale": "While stable and efficient, the low-order Lax-Friedrichs flux is overly diffusive for strong shocks and under-resolves discontinuities, as flagged by the evaluator. Acceptable but not optimal for this benchmark."
+  },
+  {
+    "plan_id": "plan_fd_muscl_rk3_300",
+    "score": 100,
+    "rationale": "MUSCL with minmod limiter and TVD RK3 is a robust, well-established shock-capturing scheme, providing good accuracy and stability for the LeBlanc problem at moderate computational cost."
+  },
+  {
+    "plan_id": "plan_fd_weno3_rk3_300",
+    "score": 100,
+    "rationale": "WENO3 with TVD RK3 is a strong, robust choice for shock-dominated flows, balancing accuracy, stability, and efficiency for this problem."
+  },
+  {
+    "plan_id": "plan_fd_lax_wendroff_rk2_150",
+    "score": 100,
+    "rationale": "Lax-Wendroff with RK2 is a classical, stable scheme for hyperbolic conservation laws; while it may introduce some oscillations near shocks, the evaluator found no major issues and the resolution is reasonable."
+  },
+  {
+    "plan_id": "plan_fd_central_diff_rk4_300",
+    "score": 100,
+    "rationale": "Central differences with added artificial viscosity and high-order time integration can be effective for shock problems if viscosity is tuned; the evaluator found no structural issues, so this plan is suitable."
+  }
+]

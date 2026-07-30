@@ -1,0 +1,43 @@
+{
+  "plan_id": "plan_fd_crank_nicolson",
+  "description": "Crank-Nicolson scheme with 2nd-order central finite differences on a medium grid",
+  "literature_reference": "Strikwerda (2004), Crank-Nicolson time discretization",
+  "spatial_discretization": {
+    "scheme": "finite_difference",
+    "Nx": 64,
+    "Ny": 64,
+    "Nz": null,
+    "order": 2,
+    "extra_parameters": {
+      "stencil": "central",
+      "periodic_bc": true
+    }
+  },
+  "time_stepping": {
+    "method": "crank_nicolson",
+    "dt": 0.005,
+    "Nt": 100,
+    "t_final": 0.5,
+    "explicit_or_implicit": "implicit",
+    "order": 2,
+    "extra_parameters": {
+      "linear_solver": "efficient solver for periodic elliptic operator"
+    }
+  },
+  "_plan_evaluation": {
+    "plan_id": "plan_fd_crank_nicolson",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  "_llm_score": 100,
+  "_llm_score_rationale": "Crank-Nicolson with central differences is stable, second-order accurate, and efficient for this PDE with periodic BCs. No major weaknesses; fully suitable."
+}

@@ -1,0 +1,52 @@
+[
+  {
+    "plan_id": "plan_01_fv_first_order_upwind_rk3",
+    "score": 97,
+    "rationale": "Accepted with minor modification; robust and stable, but first-order accuracy limits resolution of shocks and contact discontinuities. Computational cost is moderate; suitable for baseline or reference runs."
+  },
+  {
+    "plan_id": "plan_02_fv_second_order_godunov_tvd_rk3",
+    "score": 95,
+    "rationale": "Accepted with modification; second-order Godunov with TVD limiter and explicit RK3 is highly robust and accurate for shocks, but storage of all time snapshots is discouraged. Computational cost is higher but justified for improved accuracy."
+  },
+  {
+    "plan_id": "plan_03_fv_high_order_weno5_rk4",
+    "score": 95,
+    "rationale": "Accepted with modification; WENO5 with RK4 provides high accuracy and excellent shock resolution, but cost is significant and time-history storage should be limited. Suitable for detailed studies."
+  },
+  {
+    "plan_id": "plan_04_fv_second_order_godunov_tvd_implicit_euler",
+    "score": 100,
+    "rationale": "Fully accepted; implicit time stepping ensures unconditional stability, and second-order Godunov with TVD limiter is robust for shocks. Lower spatial resolution is offset by stability and efficiency."
+  },
+  {
+    "plan_id": "plan_05_fv_second_order_godunov_tvd_imex_rk",
+    "score": 97,
+    "rationale": "Accepted with minor modification; IMEX RK is robust and efficient for problems with potential stiffness, though not strictly necessary here. Second-order Godunov with TVD limiter is well-suited for shocks."
+  },
+  {
+    "plan_id": "plan_06_fv_low_order_upwind_rk2",
+    "score": 100,
+    "rationale": "Fully accepted; very stable and efficient, though low order may limit accuracy for fine shock features. Appropriate for baseline or fast exploratory runs."
+  },
+  {
+    "plan_id": "plan_07_fv_third_order_weno_rk3",
+    "score": 95,
+    "rationale": "Accepted with modification; WENO3 with RK3 is accurate and robust for shock capturing, but cost is higher and time-history storage should be limited."
+  },
+  {
+    "plan_id": "plan_08_fv_second_order_godunov_tvd_rk4",
+    "score": 95,
+    "rationale": "Accepted with modification; second-order Godunov with TVD limiter and RK4 is robust and accurate, but cost is high and time-history storage should be limited."
+  },
+  {
+    "plan_id": "plan_09_fv_low_order_upwind_forward_euler",
+    "score": 94,
+    "rationale": "Accepted with modification; very stable and efficient, but low order and low resolution may miss sharp features. Suitable for coarse baseline runs only."
+  },
+  {
+    "plan_id": "plan_10_fv_high_order_weno5_ssprk3",
+    "score": 95,
+    "rationale": "Accepted with modification; WENO5 with SSP RK3 is highly accurate and robust for shocks, but computational cost is high and time-history storage should be limited."
+  }
+]

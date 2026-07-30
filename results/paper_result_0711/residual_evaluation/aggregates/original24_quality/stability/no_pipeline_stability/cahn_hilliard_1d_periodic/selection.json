@@ -1,0 +1,69 @@
+{
+  "condition": "no_pipeline_stability",
+  "corrected_best_metric": 0.004978133411551323,
+  "corrected_best_plan_id": "plan_04_finite_difference_Crank_Nicolson",
+  "corrected_quality_pass": true,
+  "frozen_candidate_file": "./results/paper_result_0711/original24_stability_ablation/no_pipeline_stability/cahn_hilliard_1d_periodic/evaluated_plans.json",
+  "frozen_candidate_file_sha256": "c250b66edb56d12868addeb0ffc417d99382a6d3ff21c1f52f9136512fb8ca52",
+  "frozen_decision_file": "./results/paper_result_0711/original24_stability_ablation/no_pipeline_stability/cahn_hilliard_1d_periodic/final_decision.json",
+  "frozen_decision_file_sha256": "ea50bce8c7f828cd84c7e0536fc447ef0c90c6b0a5ee508042e385b63de11283",
+  "metric_name": "independent_term_balanced_relative_residual",
+  "normalization_epsilon": 1e-12,
+  "original_best_plan_id": "plan_03_finite_difference_implicit_euler",
+  "problem_id": "cahn_hilliard_1d_periodic",
+  "quality_threshold": 0.01,
+  "ranking": [
+    {
+      "old_solver_reported_relative_residual": 0.3965243448124636,
+      "plan_id": "plan_04_finite_difference_Crank_Nicolson",
+      "quality_pass_at_1e-2": true,
+      "rank": 1,
+      "runtime_s": 52.82603693008423,
+      "source_code_path": "./results/paper_result_0711/original24_stability_ablation/no_pipeline_stability/cahn_hilliard_1d_periodic/code/plan_plan_04_finite_difference_Crank_Nicolson/code_Dense_R1_final.py",
+      "source_code_sha256": "e1e9ceafd7a1d194227577c89d0e42b9237aece3df29d09930b5f981264b6e99",
+      "term_balanced_relative_residual": 0.004978133411551323
+    },
+    {
+      "old_solver_reported_relative_residual": 1.3423657797637285e-10,
+      "plan_id": "plan_03_finite_difference_implicit_euler",
+      "quality_pass_at_1e-2": true,
+      "rank": 2,
+      "runtime_s": 46.88014316558838,
+      "source_code_path": "./results/paper_result_0711/original24_stability_ablation/no_pipeline_stability/cahn_hilliard_1d_periodic/code/plan_plan_03_finite_difference_implicit_euler/code_Dense_R1_final.py",
+      "source_code_sha256": "b59295f74a43abc798b6a3834badb6830864f0f5e92e59416358cab0f22215b9",
+      "term_balanced_relative_residual": 0.009707720446619958
+    },
+    {
+      "old_solver_reported_relative_residual": 57886.700582336736,
+      "plan_id": "plan_02_spectral_ETD_RK4",
+      "quality_pass_at_1e-2": false,
+      "rank": 3,
+      "runtime_s": 123.47168588638306,
+      "source_code_path": "./results/paper_result_0711/original24_stability_ablation/no_pipeline_stability/cahn_hilliard_1d_periodic/code/plan_plan_02_spectral_ETD_RK4/code_Dense_R1_final.py",
+      "source_code_sha256": "544dd5a45ffc970b45d4c4f8154738f2247856f1dcec1472973e9d882acd0e4f",
+      "term_balanced_relative_residual": 0.9695621161157595
+    },
+    {
+      "old_solver_reported_relative_residual": 42.00555050302034,
+      "plan_id": "plan_07_pseudospectral_ETD_RK2",
+      "quality_pass_at_1e-2": false,
+      "rank": 4,
+      "runtime_s": 109.05932092666626,
+      "source_code_path": "./results/paper_result_0711/original24_stability_ablation/no_pipeline_stability/cahn_hilliard_1d_periodic/code/plan_plan_07_pseudospectral_ETD_RK2/code_Dense_R1_final.py",
+      "source_code_sha256": "c38205b337c5ef7123ed6b76844a5d6e54a839c6cd224ac113263d28c23fe791",
+      "term_balanced_relative_residual": 0.9764422727471102
+    },
+    {
+      "old_solver_reported_relative_residual": 18606.564016603967,
+      "plan_id": "plan_10_spectral_deferred_correction",
+      "quality_pass_at_1e-2": false,
+      "rank": 5,
+      "runtime_s": 63.09849691390991,
+      "source_code_path": "./results/paper_result_0711/original24_stability_ablation/no_pipeline_stability/cahn_hilliard_1d_periodic/code/plan_plan_10_spectral_deferred_correction/code_Dense_R1_final.py",
+      "source_code_sha256": "343aab1a7ef32e4f1d98a0b6571a1b8ac98aadb85374d9cbde69384a04c3ffb5",
+      "term_balanced_relative_residual": 0.99933830931657
+    }
+  ],
+  "selection_changed": true,
+  "selection_rule": "minimum evaluator-owned term-balanced relative residual; frozen runtime then plan_id break exact ties"
+}

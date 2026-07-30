@@ -1,0 +1,52 @@
+[
+  {
+    "plan_id": "plan_01_fd_cn_implicit",
+    "score": 100,
+    "rationale": "Implicit Crank-Nicolson with finite differences is robust and accurate for stiff, high-order PDEs like Cahn-Hilliard; pre-execution evaluation confirms full suitability."
+  },
+  {
+    "plan_id": "plan_02_fd_backward_euler",
+    "score": 100,
+    "rationale": "Backward Euler is unconditionally stable and robust for stiff PDEs, though only first-order accurate in time; pre-execution evaluation is fully positive."
+  },
+  {
+    "plan_id": "plan_03_fd_semi_implicit_rk",
+    "score": 100,
+    "rationale": "IMEX Runge-Kutta with semi-implicit treatment is well-suited for stiff nonlinear PDEs, balancing stability and efficiency; pre-execution evaluation is fully positive."
+  },
+  {
+    "plan_id": "plan_04_fd_explicit_rk4",
+    "score": 87,
+    "rationale": "Explicit RK4 is high-order but suffers from severe timestep restrictions for stiff, high-order PDEs, making it less efficient and robust; pre-execution evaluation recommends implicit/semi-implicit alternatives."
+  },
+  {
+    "plan_id": "plan_05_fd_spectral_spatial_imex",
+    "score": 100,
+    "rationale": "Fourier spectral with IMEX time stepping leverages periodic BCs for spectral accuracy and stability, making it highly suitable; pre-execution evaluation is fully positive."
+  },
+  {
+    "plan_id": "plan_06_fd_spectral_cn",
+    "score": 100,
+    "rationale": "Spectral Crank-Nicolson is robust, accurate, and efficient for periodic, stiff, high-order PDEs; pre-execution evaluation is fully positive."
+  },
+  {
+    "plan_id": "plan_07_fd_low_order_explicit",
+    "score": 85,
+    "rationale": "Explicit Euler is simple but extremely inefficient and unstable for stiff, high-order PDEs, requiring tiny timesteps; pre-execution evaluation recommends implicit/semi-implicit alternatives."
+  },
+  {
+    "plan_id": "plan_08_fd_fem_implicit",
+    "score": 100,
+    "rationale": "FEM with implicit time stepping is robust and accurate for stiff PDEs, and periodic BCs are handled; pre-execution evaluation is fully positive."
+  },
+  {
+    "plan_id": "plan_09_fd_fem_cn",
+    "score": 100,
+    "rationale": "FEM with Crank-Nicolson provides second-order accuracy and stability for stiff PDEs; pre-execution evaluation is fully positive."
+  },
+  {
+    "plan_id": "plan_10_fd_spectral_explicit_rk3",
+    "score": 90,
+    "rationale": "Spectral explicit RK3 is accurate for smooth solutions but suffers from severe timestep restrictions for stiff, high-order PDEs; pre-execution evaluation recommends semi-implicit alternatives."
+  }
+]

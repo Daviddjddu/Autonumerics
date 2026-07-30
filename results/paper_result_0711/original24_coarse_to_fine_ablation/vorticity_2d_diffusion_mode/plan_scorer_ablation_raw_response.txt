@@ -1,0 +1,47 @@
+[
+  {
+    "plan_id": "plan_fd_cn_50x50",
+    "score": 100,
+    "rationale": "Crank-Nicolson is unconditionally stable and second-order accurate for diffusion; 50x50 grid is reasonable for 2D. Pre-execution evaluation is fully positive."
+  },
+  {
+    "plan_id": "plan_fd_be_100x100",
+    "score": 100,
+    "rationale": "Backward Euler is unconditionally stable, and the 100x100 grid gives high resolution. Pre-execution evaluation is fully positive."
+  },
+  {
+    "plan_id": "plan_fd_rk4_64x64",
+    "score": 89,
+    "rationale": "Explicit RK4 is stability-restricted for diffusion, requiring a small dt; flagged as such in evaluation. Otherwise, accuracy and resolution are good."
+  },
+  {
+    "plan_id": "plan_fd_rk3_32x32",
+    "score": 88,
+    "rationale": "Explicit RK3 is stability-limited for diffusion and uses a coarse grid, as noted in evaluation. Efficiency is high but at the cost of accuracy."
+  },
+  {
+    "plan_id": "plan_fd_imex_64x64",
+    "score": 100,
+    "rationale": "IMEX scheme is well-suited for diffusion, offering stability and efficiency. Pre-execution evaluation is fully positive."
+  },
+  {
+    "plan_id": "plan_spectral_rk4_64x64",
+    "score": 89,
+    "rationale": "Spectral spatial discretization is highly accurate for periodic problems, but explicit RK4 is stability-limited for diffusion, as flagged in evaluation."
+  },
+  {
+    "plan_id": "plan_spectral_cn_128x128",
+    "score": 100,
+    "rationale": "Spectral-Crank-Nicolson combines high spatial accuracy and unconditional stability; 128x128 grid ensures excellent resolution. Pre-execution evaluation is fully positive."
+  },
+  {
+    "plan_id": "plan_fem_cn_50x50",
+    "score": 100,
+    "rationale": "FEM with Crank-Nicolson is stable and accurate for diffusion; 50x50 mesh is adequate. Pre-execution evaluation is fully positive."
+  },
+  {
+    "plan_id": "plan_fem_be_100x100",
+    "score": 100,
+    "rationale": "FEM with Backward Euler is unconditionally stable; 100x100 mesh provides high resolution. Pre-execution evaluation is fully positive."
+  }
+]

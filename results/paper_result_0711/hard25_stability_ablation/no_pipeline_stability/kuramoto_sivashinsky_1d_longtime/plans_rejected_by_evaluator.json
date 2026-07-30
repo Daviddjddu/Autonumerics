@@ -1,0 +1,29 @@
+[
+  {
+    "plan_id": "plan_04_finite_volume_upwind_RK3",
+    "description": "Finite volume method with 1st order upwind scheme for nonlinear convection term and central differences for diffusion terms on 512 cells. Time integration with strong stability preserving Runge-Kutta 3rd order (SSP-RK3) explicit method.",
+    "literature_reference": "Gottlieb and Shu, SIAM Review, 1998",
+    "spatial_discretization": {
+      "scheme": "finite volume",
+      "Nx": 512,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "boundary_conditions": "periodic",
+        "flux_splitting": "upwind"
+      }
+    },
+    "time_stepping": {
+      "method": "SSP-RK3",
+      "dt": 0.005,
+      "Nt": 20000,
+      "t_final": 100.0,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {}
+    },
+    "_llm_score": 65,
+    "_llm_score_rationale": "Finite volume with first-order upwind is robust but too dissipative for the KS equation, which is sensitive to numerical diffusion. Accuracy will be poor for capturing fine-scale dynamics, though implementation is clear."
+  }
+]

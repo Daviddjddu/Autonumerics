@@ -1,0 +1,8 @@
+{
+  "best_plan_id": "plan_fd_cn_100x100",
+  "reasoning": "Among the evaluated plans, 'plan_fd_cn_100x100' achieves the lowest L2 error (0.00484) and max error (0.00297) with a reasonable runtime (0.56s). All other plans are either catastrophically inaccurate (e.g., 'plan_adi_cn_128x128' with L2 error ~1e13, 'plan_spectral_fourier_128x128_cn' with infinite error), or have much higher errors (e.g., 'plan_fd_imex_64x64' L2 error 0.279, 'plan_fem_crank_nicolson_50x50' L2 error 1.53). All plans use appropriate periodic BCs and stable implicit or semi-implicit time stepping. The best plan balances accuracy and efficiency, and does not violate any stability or consistency principles.",
+  "ranking": [
+    {"plan_id": "plan_fd_cn_100x100", "rank": 1},
+    {"plan_id": "plan_fd_imex_64x64", "rank": 2}
+  ]
+}

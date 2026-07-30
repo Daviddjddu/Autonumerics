@@ -1,0 +1,82 @@
+{
+  "records": [
+    {
+      "problem_id": "euler_1d_sod_shock_tube",
+      "classification": "paired_condition_failure",
+      "paired_delta_included": true,
+      "source_file": "corrected_results/ablation_study_hard25/stability_paired_rerun_next5/ablation_2026-07-10_13-20-27/ablation_results.json",
+      "baseline_status": "success",
+      "no_pipeline_stability_status": "failed",
+      "no_pipeline_stability_error": "problem/condition run exceeded 600 seconds"
+    },
+    {
+      "problem_id": "porous_medium_1d_barenblatt_m2",
+      "classification": "paired_condition_failure",
+      "paired_delta_included": true,
+      "source_file": "corrected_results/ablation_study_hard25/stability_porous_medium_retest/ablation_2026-07-10_17-55-10/ablation_results.json",
+      "baseline_status": "failed",
+      "baseline_error": "problem/condition run exceeded 600 seconds",
+      "no_pipeline_stability_status": "success"
+    },
+    {
+      "problem_id": "buckley_leverett_1d_sharp_front",
+      "classification": "paired_condition_failure",
+      "paired_delta_included": true,
+      "source_file": "corrected_results/ablation_study_hard25/stability_paired_rerun_next5/ablation_2026-07-10_13-20-27/ablation_results.json",
+      "baseline_status": "failed",
+      "baseline_error": "problem/condition run exceeded 600 seconds",
+      "no_pipeline_stability_status": "success"
+    },
+    {
+      "problem_id": "fisher_kpp_1d_stiff_front",
+      "classification": "paired_condition_failure",
+      "paired_delta_included": true,
+      "source_file": "corrected_results/ablation_study_hard25/stability_paired_rerun_last10/ablation_2026-07-10_15-19-16/ablation_results.json",
+      "baseline_status": "failed",
+      "baseline_error": "problem/condition run exceeded 600 seconds",
+      "no_pipeline_stability_status": "success"
+    },
+    {
+      "problem_id": "helmholtz_2d_annulus_high_frequency",
+      "classification": "paired_metric_invalid",
+      "paired_delta_included": false,
+      "source_file": "corrected_results/ablation_study_hard25/stability/ablation_2026-07-09_23-20-50/ablation_results.json",
+      "baseline_status": "success",
+      "no_pipeline_stability_status": "success"
+    },
+    {
+      "problem_id": "stefan_1d_one_phase_similarity",
+      "classification": "paired_metric_invalid",
+      "paired_delta_included": false,
+      "source_file": "corrected_results/ablation_study_hard25/stability/ablation_2026-07-09_23-20-50/ablation_results.json",
+      "baseline_status": "success",
+      "no_pipeline_stability_status": "success"
+    },
+    {
+      "problem_id": "burgers_1d_riemann_step_shock",
+      "classification": "paired_condition_failure",
+      "paired_delta_included": true,
+      "source_dir": "hard25_stability_ablation/{baseline,no_pipeline_stability}/burgers_1d_riemann_step_shock",
+      "baseline_successful_candidates": 1,
+      "no_pipeline_stability_successful_candidates": 0
+    },
+    {
+      "problem_id": "mhd_1d_brio_wu_shock_tube",
+      "classification": "paired_condition_failure",
+      "paired_delta_included": true,
+      "source_dir": "hard25_stability_ablation/{baseline,no_pipeline_stability}/mhd_1d_brio_wu_shock_tube",
+      "baseline_successful_candidates": 1,
+      "no_pipeline_stability_successful_candidates": 0,
+      "no_pipeline_stability_plan_timeouts": 5
+    },
+    {
+      "problem_id": "mhd_2d_orszag_tang_vortex",
+      "classification": "paired_condition_failure",
+      "paired_delta_included": true,
+      "source_dir": "hard25_stability_ablation/{baseline,no_pipeline_stability}/mhd_2d_orszag_tang_vortex",
+      "baseline_successful_candidates": 1,
+      "no_pipeline_stability_successful_candidates": 0,
+      "no_pipeline_stability_plan_timeouts": 5
+    }
+  ]
+}

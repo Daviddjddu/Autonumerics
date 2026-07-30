@@ -1,0 +1,52 @@
+{
+  "plan_id": "plan_fd_highorder_5d",
+  "description": "Higher-order finite difference discretization using fourth-order central differences on a finer 5D grid for improved accuracy.",
+  "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+  "spatial_discretization": {
+    "scheme": "finite_difference",
+    "Nx": 32,
+    "Ny": 32,
+    "Nz": null,
+    "order": 4,
+    "extra_parameters": {
+      "dimensions": 5,
+      "grid_shape": [
+        32,
+        32,
+        32,
+        32,
+        32
+      ],
+      "boundary_conditions": "homogeneous Dirichlet"
+    }
+  },
+  "time_stepping": {
+    "method": null,
+    "dt": null,
+    "Nt": null,
+    "t_final": null,
+    "explicit_or_implicit": null,
+    "order": null,
+    "extra_parameters": {}
+  },
+  "_plan_evaluation": {
+    "plan_id": "plan_fd_highorder_5d",
+    "verdict": "accept_with_modification",
+    "total_score": 94.8,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 80,
+    "cost_score": 92,
+    "red_flags": [
+      "Grid spacing cannot be inferred from the plan/domain."
+    ],
+    "recommended_changes": [
+      "Specify Nx/Ny/Nz and domain bounds so stability proxies can be checked."
+    ],
+    "reasoning_summary": "Grid is cheap but may be too coarse for multidimensional accuracy.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  "_llm_score": 95,
+  "_llm_score_rationale": "Higher-order finite differences and a finer grid improve accuracy while retaining stability and efficiency. Well-suited for the problem, though further grid specification is recommended."
+}

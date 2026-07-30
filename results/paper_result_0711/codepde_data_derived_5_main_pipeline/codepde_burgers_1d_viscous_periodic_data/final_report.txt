@@ -1,0 +1,16 @@
+Final Selection Summary:
+Plan 07 (Finite Element Method with quadratic Lagrange elements and Crank-Nicolson time stepping) was selected due to its exceptionally low residual errors (relative and absolute residuals both ~1e-14), indicating highly accurate satisfaction of the PDE. The runtime (18.91s) is among the fastest, with no stability or boundary condition violations. The use of quadratic elements and Crank-Nicolson time integration is particularly well-suited for the periodic, viscous Burgers equation, balancing accuracy and efficiency.
+
+Observed Numerical Results:
+- Relative Residual: 1.59 × 10⁻¹⁴
+- Absolute Residual: 1.23 × 10⁻¹⁴
+- Relative L2 Error: Not available (analytic solution unknown)
+- Runtime: 18.91 seconds
+- Number of Attempts: 2
+- Restarts Used: 0
+
+RAG-Grounded Theoretical Analysis:
+The selected plan employs a finite element method (FEM) with quadratic Lagrange basis functions, providing high spatial accuracy for the 1D, time-dependent, nonlinear Burgers equation with periodic boundary conditions. The Crank-Nicolson time integrator, an implicit second-order accurate scheme, is particularly effective for parabolic and mixed transport-diffusion problems, as present here. The retrieved method context (LeVeque, 2002) emphasizes the importance of conservative and accurate discretizations for transport-dominated PDEs; while the reference anchors focus on finite-volume and upwind schemes, the FEM approach with quadratic elements achieves similar goals of accuracy and stability for smooth solutions, especially under periodicity and moderate nonlinearity. The extremely low residuals confirm that the numerical solution nearly exactly satisfies the discretized PDE operator, which is the primary metric when the analytic solution is unavailable. The plan’s structure is well-matched to the problem’s mixed transport-diffusion character and periodic domain, ensuring both operator compatibility and numerical robustness.
+
+Stability Assessment:
+The pre-execution stability evaluation classified Plan 07 as “low risk” (stability score: 100), with no structural incompatibilities or red flags. The implicit Crank-Nicolson scheme is unconditionally stable for linear parabolic problems and remains robust for the moderate nonlinearity and periodicity of the viscous Burgers equation. The quadratic FEM discretization further enhances stability and accuracy by providing higher-order spatial resolution without introducing instability. The observed runtime is consistent with the implicit solver structure and does not indicate any stability-induced slowdowns or solver restarts. Overall, Plan 07 was assessed as low-risk and performed accordingly in practice.

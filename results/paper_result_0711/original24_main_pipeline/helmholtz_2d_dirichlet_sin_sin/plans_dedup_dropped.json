@@ -1,0 +1,57 @@
+[
+  {
+    "plan_id": "plan_fem_linear_quadrilateral_64x64",
+    "duplicate_of": "plan_fem_linear_triangles_100x100",
+    "signature": [
+      "finite_element_galerkin",
+      1,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "plan_id": "plan_fd_2nd_order_nonuniform_80x80",
+    "duplicate_of": "plan_fd_2nd_order_uniform_50x50",
+    "signature": [
+      "finite_difference",
+      2,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "plan_id": "plan_fem_cg_p2_unstructured_approx_5000_elements",
+    "duplicate_of": "plan_fem_quadratic_triangles_50x50",
+    "signature": [
+      "finite_element_galerkin",
+      2,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "plan_id": "plan_fd_2nd_order_coarse_25x25",
+    "duplicate_of": "plan_fd_2nd_order_uniform_50x50",
+    "signature": [
+      "finite_difference",
+      2,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "plan_id": "plan_fem_linear_triangles_coarse_30x30",
+    "duplicate_of": "plan_fem_linear_triangles_100x100",
+    "signature": [
+      "finite_element_galerkin",
+      1,
+      null,
+      null,
+      null
+    ]
+  }
+]

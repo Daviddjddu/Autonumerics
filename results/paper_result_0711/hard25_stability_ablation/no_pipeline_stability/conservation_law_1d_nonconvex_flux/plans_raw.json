@@ -1,0 +1,271 @@
+[
+  {
+    "plan_id": "plan_1_fvm_godunov",
+    "description": "Use a first-order finite volume method with Godunov flux based on exact Riemann solver for the nonconvex flux. Spatial discretization with 200 uniform cells. Explicit forward Euler time stepping with CFL-based dt for stability, final time 0.4.",
+    "literature_reference": "LeVeque, R. J. (2002). Finite Volume Methods for Hyperbolic Problems. Cambridge University Press.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 200,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "flux_function": "Godunov exact Riemann solver for f(u)=u^2*(1-u)^2",
+        "mesh_type": "uniform"
+      }
+    },
+    "time_stepping": {
+      "method": "forward_euler",
+      "dt": 0.001,
+      "Nt": null,
+      "t_final": 0.4,
+      "explicit_or_implicit": "explicit",
+      "order": 1,
+      "extra_parameters": {
+        "CFL": 0.9
+      }
+    }
+  },
+  {
+    "plan_id": "plan_2_fvm_lax_friedrichs",
+    "description": "Apply first-order finite volume method with Lax-Friedrichs flux splitting for the nonconvex flux. Use 400 uniform cells for higher resolution. Explicit forward Euler time stepping with CFL condition, final time 0.4.",
+    "literature_reference": "Lax, P. D. (1954). Weak solutions of nonlinear hyperbolic equations and their numerical computation. Communications on Pure and Applied Mathematics.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 400,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "flux_function": "Lax-Friedrichs flux splitting",
+        "mesh_type": "uniform"
+      }
+    },
+    "time_stepping": {
+      "method": "forward_euler",
+      "dt": 0.0005,
+      "Nt": null,
+      "t_final": 0.4,
+      "explicit_or_implicit": "explicit",
+      "order": 1,
+      "extra_parameters": {
+        "CFL": 0.8
+      }
+    }
+  },
+  {
+    "plan_id": "plan_3_fvm_muscl_runge_kutta2",
+    "description": "Use second-order MUSCL finite volume method with minmod slope limiter for spatial reconstruction. Time integration with second-order strong stability preserving Runge-Kutta (SSP RK2). 200 uniform cells, final time 0.4.",
+    "literature_reference": "van Leer, B. (1979). Towards the ultimate conservative difference scheme. V. A second-order sequel to Godunov's method. Journal of Computational Physics.",
+    "spatial_discretization": {
+      "scheme": "finite_volume_MUSCL",
+      "Nx": 200,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "slope_limiter": "minmod",
+        "mesh_type": "uniform"
+      }
+    },
+    "time_stepping": {
+      "method": "ssp_runge_kutta_2",
+      "dt": 0.001,
+      "Nt": null,
+      "t_final": 0.4,
+      "explicit_or_implicit": "explicit",
+      "order": 2,
+      "extra_parameters": {
+        "CFL": 0.9
+      }
+    }
+  },
+  {
+    "plan_id": "plan_4_fvm_weno5_runge_kutta3",
+    "description": "Apply fifth-order WENO finite volume scheme for spatial discretization to capture sharp gradients and nonconvex flux features. Time stepping with third-order SSP Runge-Kutta. Use 300 uniform cells, final time 0.4.",
+    "literature_reference": "Jiang, G.-S., & Shu, C.-W. (1996). Efficient implementation of weighted ENO schemes. Journal of Computational Physics.",
+    "spatial_discretization": {
+      "scheme": "finite_volume_WENO5",
+      "Nx": 300,
+      "Ny": null,
+      "Nz": null,
+      "order": 5,
+      "extra_parameters": {
+        "mesh_type": "uniform"
+      }
+    },
+    "time_stepping": {
+      "method": "ssp_runge_kutta_3",
+      "dt": 0.0005,
+      "Nt": null,
+      "t_final": 0.4,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL": 0.6
+      }
+    }
+  },
+  {
+    "plan_id": "plan_5_discontinuous_galerkin_p2_runge_kutta3",
+    "description": "Use a third-order (polynomial degree 2) discontinuous Galerkin method for spatial discretization with local Lax-Friedrichs numerical flux. Time integration with third-order SSP Runge-Kutta. 100 elements, final time 0.4.",
+    "literature_reference": "Cockburn, B., & Shu, C.-W. (1998). The Runge–Kutta Discontinuous Galerkin Method for Conservation Laws V: Multidimensional Systems. Journal of Computational Physics.",
+    "spatial_discretization": {
+      "scheme": "discontinuous_galerkin",
+      "Nx": 100,
+      "Ny": null,
+      "Nz": null,
+      "order": 3,
+      "extra_parameters": {
+        "numerical_flux": "local Lax-Friedrichs",
+        "polynomial_degree": 2,
+        "mesh_type": "uniform"
+      }
+    },
+    "time_stepping": {
+      "method": "ssp_runge_kutta_3",
+      "dt": 0.001,
+      "Nt": null,
+      "t_final": 0.4,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL": 0.8
+      }
+    }
+  },
+  {
+    "plan_id": "plan_6_discontinuous_galerkin_p3_runge_kutta4",
+    "description": "Fourth-order discontinuous Galerkin method (polynomial degree 3) with local Lax-Friedrichs flux. Time stepping with classical fourth-order explicit Runge-Kutta. 80 elements, final time 0.4.",
+    "literature_reference": "Hesthaven, J. S., & Warburton, T. (2008). Nodal Discontinuous Galerkin Methods: Algorithms, Analysis, and Applications. Springer.",
+    "spatial_discretization": {
+      "scheme": "discontinuous_galerkin",
+      "Nx": 80,
+      "Ny": null,
+      "Nz": null,
+      "order": 4,
+      "extra_parameters": {
+        "numerical_flux": "local Lax-Friedrichs",
+        "polynomial_degree": 3,
+        "mesh_type": "uniform"
+      }
+    },
+    "time_stepping": {
+      "method": "runge_kutta_4",
+      "dt": 0.0008,
+      "Nt": null,
+      "t_final": 0.4,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {
+        "CFL": 0.7
+      }
+    }
+  },
+  {
+    "plan_id": "plan_7_finite_difference_upwind_first_order",
+    "description": "First-order upwind finite difference scheme for spatial discretization with explicit forward Euler time stepping. Use 500 uniform grid points for resolution. Final time 0.4.",
+    "literature_reference": "LeVeque, R. J. (1992). Numerical Methods for Conservation Laws. Birkhäuser.",
+    "spatial_discretization": {
+      "scheme": "finite_difference_upwind",
+      "Nx": 500,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "mesh_type": "uniform"
+      }
+    },
+    "time_stepping": {
+      "method": "forward_euler",
+      "dt": 0.0002,
+      "Nt": null,
+      "t_final": 0.4,
+      "explicit_or_implicit": "explicit",
+      "order": 1,
+      "extra_parameters": {
+        "CFL": 0.9
+      }
+    }
+  },
+  {
+    "plan_id": "plan_8_finite_difference_weno5_runge_kutta3",
+    "description": "Fifth-order WENO finite difference scheme for spatial discretization combined with third-order SSP Runge-Kutta time stepping. Use 300 uniform points, final time 0.4.",
+    "literature_reference": "Shu, C.-W. (1998). Essentially Non-Oscillatory and Weighted Essentially Non-Oscillatory Schemes for Hyperbolic Conservation Laws. NASA/CR-97-206253.",
+    "spatial_discretization": {
+      "scheme": "finite_difference_WENO5",
+      "Nx": 300,
+      "Ny": null,
+      "Nz": null,
+      "order": 5,
+      "extra_parameters": {
+        "mesh_type": "uniform"
+      }
+    },
+    "time_stepping": {
+      "method": "ssp_runge_kutta_3",
+      "dt": 0.0005,
+      "Nt": null,
+      "t_final": 0.4,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL": 0.6
+      }
+    }
+  },
+  {
+    "plan_id": "plan_9_fvm_hllc_flux_runge_kutta3",
+    "description": "Finite volume method with HLLC approximate Riemann solver flux for the nonconvex flux. Use 250 uniform cells and third-order SSP Runge-Kutta time stepping. Final time 0.4.",
+    "literature_reference": "Toro, E. F. (2009). Riemann Solvers and Numerical Methods for Fluid Dynamics. Springer.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 250,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "flux_function": "HLLC approximate Riemann solver",
+        "mesh_type": "uniform"
+      }
+    },
+    "time_stepping": {
+      "method": "ssp_runge_kutta_3",
+      "dt": 0.0007,
+      "Nt": null,
+      "t_final": 0.4,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL": 0.7
+      }
+    }
+  },
+  {
+    "plan_id": "plan_10_fvm_kurg_petrov_galerkin",
+    "description": "Use the Kurganov-Tadmor central scheme (a non-oscillatory central scheme) for spatial discretization with second-order accuracy. Time stepping with second-order SSP Runge-Kutta. 200 uniform cells, final time 0.4.",
+    "literature_reference": "Kurganov, A., & Tadmor, E. (2000). New high-resolution central schemes for nonlinear conservation laws and convection–diffusion equations. Journal of Computational Physics.",
+    "spatial_discretization": {
+      "scheme": "finite_volume_central_scheme",
+      "Nx": 200,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "scheme_name": "Kurganov-Tadmor",
+        "mesh_type": "uniform"
+      }
+    },
+    "time_stepping": {
+      "method": "ssp_runge_kutta_2",
+      "dt": 0.001,
+      "Nt": null,
+      "t_final": 0.4,
+      "explicit_or_implicit": "explicit",
+      "order": 2,
+      "extra_parameters": {
+        "CFL": 0.9
+      }
+    }
+  }
+]

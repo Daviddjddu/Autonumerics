@@ -1,0 +1,26 @@
+{
+  "best_plan_id": "plan_fd_imex_64x64",
+  "reasoning": "Among the evaluated plans, plan_fd_imex_64x64 achieves the lowest l2_error (0.00222) and max_error (0.00146) with a very fast runtime (0.056s). It uses a stable IMEX scheme appropriate for convection-diffusion with periodic BCs, and the time step is reasonable for the explicit convection component. All other plans are either much less accurate (plan_adi_cn_128x128, plan_fem_crank_nicolson_50x50), or, in the case of plan_spectral_fourier_128x128_cn, numerically unstable (l2_error = Infinity). Plan_fd_cn_100x100 is accurate (l2_error = 0.00484) but less so than plan_fd_imex_64x64 and is also slower. Thus, plan_fd_imex_64x64 best balances accuracy, efficiency, and stability.",
+  "ranking": [
+    {
+      "plan_id": "plan_fd_imex_64x64",
+      "rank": 1
+    },
+    {
+      "plan_id": "plan_fd_cn_100x100",
+      "rank": 2
+    },
+    {
+      "plan_id": "plan_adi_cn_128x128",
+      "rank": 3
+    },
+    {
+      "plan_id": "plan_fem_crank_nicolson_50x50",
+      "rank": 4
+    },
+    {
+      "plan_id": "plan_spectral_fourier_128x128_cn",
+      "rank": 5
+    }
+  ]
+}

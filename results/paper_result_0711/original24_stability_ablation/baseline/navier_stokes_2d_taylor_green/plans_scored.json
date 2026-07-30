@@ -1,0 +1,52 @@
+[
+  {
+    "plan_id": "plan_fd_implicit_cn_128",
+    "score": 100,
+    "rationale": "Implicit Crank-Nicolson with 2nd-order FD on a 128x128 grid is robust, accurate, and efficient for diffusion-dominated incompressible Navier–Stokes with periodic BCs; pre-execution evaluation is fully positive."
+  },
+  {
+    "plan_id": "plan_fd_implicit_backward_euler_64",
+    "score": 90,
+    "rationale": "Backward Euler is robust but only first-order accurate in time and uses a lower 64x64 resolution; suitable for stability but less accurate than higher-order, higher-resolution plans."
+  },
+  {
+    "plan_id": "plan_adi_128",
+    "score": 98,
+    "rationale": "ADI is efficient and stable for multidimensional diffusion, and 128x128 grid gives good resolution; slightly less general than full implicit CN but still highly suitable per evaluation."
+  },
+  {
+    "plan_id": "plan_spectral_pseudo_256",
+    "score": 97,
+    "rationale": "Spectral Fourier with IMEX on 256x256 grid is highly accurate and efficient for periodic, smooth problems, but high cost and storage requirements slightly reduce the score despite excellent stability and accuracy."
+  },
+  {
+    "plan_id": "plan_fem_implicit_64",
+    "score": 90,
+    "rationale": "Low-order FEM with backward Euler is robust but limited by first-order time accuracy and 64x64 mesh; suitable for stability but less accurate than higher-order/higher-resolution alternatives."
+  },
+  {
+    "plan_id": "plan_fem_cn_128",
+    "score": 100,
+    "rationale": "Second-order FEM with Crank-Nicolson on 128x128 mesh is robust, accurate, and efficient for this PDE; pre-execution evaluation is fully positive."
+  },
+  {
+    "plan_id": "plan_fv_explicit_runge_kutta_128",
+    "score": 85,
+    "rationale": "Explicit RK3 is stable only with very small dt for diffusion-dominated problems, making it computationally expensive; accuracy is good but efficiency is penalized."
+  },
+  {
+    "plan_id": "plan_fv_implicit_adi_64",
+    "score": 90,
+    "rationale": "Implicit ADI with FV on 64x64 grid is stable and efficient for diffusion, but lower resolution limits accuracy compared to higher-resolution plans."
+  },
+  {
+    "plan_id": "plan_pseudo_spectral_imex_128",
+    "score": 98,
+    "rationale": "Pseudo-spectral IMEX on 128x128 grid is highly accurate and efficient for periodic, smooth problems; pre-execution evaluation is fully positive."
+  },
+  {
+    "plan_id": "plan_fem_semi_implicit_cn_64",
+    "score": 92,
+    "rationale": "Semi-implicit FEM with CN on 64x64 mesh is robust and accurate for moderate resolutions, but lower grid resolution limits its accuracy compared to higher-resolution plans."
+  }
+]

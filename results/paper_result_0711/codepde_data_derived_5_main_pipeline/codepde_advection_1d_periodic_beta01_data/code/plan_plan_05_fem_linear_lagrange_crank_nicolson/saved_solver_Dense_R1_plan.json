@@ -1,0 +1,44 @@
+{
+  "plan_id": "plan_05_fem_linear_lagrange_crank_nicolson",
+  "description": "Linear Lagrange finite element method with Crank-Nicolson implicit time stepping for second-order accuracy in space and time on periodic domain.",
+  "literature_reference": null,
+  "spatial_discretization": {
+    "scheme": "fem",
+    "Nx": 80,
+    "Ny": null,
+    "Nz": null,
+    "order": 1,
+    "extra_parameters": {
+      "element_type": "linear_lagrange",
+      "periodic_bc": true
+    }
+  },
+  "time_stepping": {
+    "method": "crank_nicolson",
+    "dt": 0.01,
+    "Nt": 200,
+    "t_final": 2.0,
+    "explicit_or_implicit": "implicit",
+    "order": 2,
+    "extra_parameters": {
+      "output_dt": 0.01,
+      "solver": "iterative"
+    }
+  },
+  "_plan_evaluation": {
+    "plan_id": "plan_05_fem_linear_lagrange_crank_nicolson",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  "_llm_score": 95,
+  "_llm_score_rationale": "FEM with Crank-Nicolson is stable and second-order accurate, but linear Lagrange elements may introduce numerical diffusion for advection unless stabilized. Fully accepted by pre-execution evaluation."
+}

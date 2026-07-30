@@ -1,0 +1,43 @@
+{
+  "plan_id": "plan_fd_rk4_128",
+  "description": "Finite difference spatial discretization with 4th-order Runge-Kutta explicit time stepping on a fine grid",
+  "literature_reference": "Strikwerda (2004), standard Runge-Kutta time integration for nonstiff semi-discrete systems.",
+  "spatial_discretization": {
+    "scheme": "finite_difference",
+    "Nx": 128,
+    "Ny": null,
+    "Nz": null,
+    "order": 2,
+    "extra_parameters": {
+      "boundary_conditions": "periodic",
+      "derivative_approximation": "central_difference"
+    }
+  },
+  "time_stepping": {
+    "method": "RK4",
+    "dt": 0.01,
+    "Nt": 200,
+    "t_final": 2.0,
+    "explicit_or_implicit": "explicit",
+    "order": 4,
+    "extra_parameters": {
+      "output_dt": 0.01
+    }
+  },
+  "_plan_evaluation": {
+    "plan_id": "plan_fd_rk4_128",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  "_llm_score": 100,
+  "_llm_score_rationale": "Accepted without red flags; high-order explicit RK4 is stable and accurate for this nonstiff, linear, periodic, wave-like PDE on a fine grid."
+}

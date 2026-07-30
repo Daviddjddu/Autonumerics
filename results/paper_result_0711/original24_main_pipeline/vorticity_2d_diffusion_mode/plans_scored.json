@@ -1,0 +1,37 @@
+[
+  {
+    "plan_id": "plan_fd_cn_50x50",
+    "score": 100,
+    "rationale": "Crank-Nicolson is unconditionally stable and second-order accurate for diffusion problems; the 50x50 grid is adequate for the smooth initial condition and periodic BCs. Pre-execution evaluation is fully positive."
+  },
+  {
+    "plan_id": "plan_fd_be_100x100",
+    "score": 98,
+    "rationale": "Backward Euler is unconditionally stable but only first-order accurate in time; the 100x100 grid provides high spatial resolution. Pre-execution evaluation is fully positive, but lower time accuracy than CN."
+  },
+  {
+    "plan_id": "plan_fd_rk4_64x64",
+    "score": 89,
+    "rationale": "Explicit RK4 is accurate but requires a very small time step for stability in diffusion problems, making it computationally expensive. Pre-execution evaluation flags stability and recommends implicit methods."
+  },
+  {
+    "plan_id": "plan_fd_imex_80x80",
+    "score": 100,
+    "rationale": "IMEX Euler is well-suited for diffusion-dominated problems, providing stability with reasonable efficiency. The 80x80 grid is sufficient, and pre-execution evaluation is fully positive."
+  },
+  {
+    "plan_id": "plan_fd_rk3_50x50",
+    "score": 89,
+    "rationale": "Explicit RK3 is more stable than lower-order explicit methods but still limited by the parabolic CFL condition, making it less efficient for diffusion. Pre-execution evaluation flags stability and recommends implicit methods."
+  },
+  {
+    "plan_id": "plan_fd_semiimplicit_100x100",
+    "score": 100,
+    "rationale": "Semi-implicit Crank-Nicolson/explicit Euler splitting is robust and efficient for pure diffusion. The 100x100 grid ensures high spatial accuracy. Pre-execution evaluation is fully positive."
+  },
+  {
+    "plan_id": "plan_fd_rk2_80x80",
+    "score": 75,
+    "rationale": "Explicit RK2 is not well-suited for diffusion due to severe time step restrictions, as flagged by the pre-execution evaluation, which recommends implicit or semi-implicit alternatives."
+  }
+]

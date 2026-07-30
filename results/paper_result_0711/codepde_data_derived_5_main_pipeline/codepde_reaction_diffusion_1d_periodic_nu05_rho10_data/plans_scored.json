@@ -1,0 +1,52 @@
+[
+  {
+    "plan_id": "plan_fd_cn_1024",
+    "score": 100,
+    "rationale": "Crank-Nicolson with finite differences at high resolution is unconditionally stable for diffusion, second-order accurate, and fully compatible with periodic BCs and the problem's structure. Pre-execution evaluation is fully positive."
+  },
+  {
+    "plan_id": "plan_fd_backward_euler_512",
+    "score": 95,
+    "rationale": "Backward Euler is unconditionally stable and robust, but only first-order accurate in time. Medium spatial resolution is acceptable but not optimal. Pre-execution evaluation is fully positive."
+  },
+  {
+    "plan_id": "plan_spectral_imex_1024",
+    "score": 100,
+    "rationale": "Spectral IMEX is highly suitable for periodic, diffusion-reaction problems, offering high spatial accuracy and stable time integration. Pre-execution evaluation is fully positive."
+  },
+  {
+    "plan_id": "plan_fem_cn_256",
+    "score": 90,
+    "rationale": "FEM with Crank-Nicolson is robust and accurate, but the moderate spatial resolution (Nx=256) is lower than other accepted plans. Pre-execution evaluation is fully positive."
+  },
+  {
+    "plan_id": "plan_fv_rk3_1024",
+    "score": 75,
+    "rationale": "Explicit RK3 is not well-suited for diffusion-dominated problems due to severe stability restrictions, despite high resolution. Pre-execution evaluation flags stability issues and recommends implicit or IMEX methods."
+  },
+  {
+    "plan_id": "plan_fd_semiimplicit_1024",
+    "score": 98,
+    "rationale": "Semi-implicit splitting (implicit for diffusion, explicit for reaction) is efficient and stable for this problem. High spatial resolution is a plus. Pre-execution evaluation is fully positive."
+  },
+  {
+    "plan_id": "plan_spectral_explicit_rk4_512",
+    "score": 75,
+    "rationale": "Explicit RK4, even with spectral accuracy, is stability-limited for diffusion problems. Pre-execution evaluation flags stability and recommends implicit or IMEX methods."
+  },
+  {
+    "plan_id": "plan_fem_backward_euler_128",
+    "score": 85,
+    "rationale": "Backward Euler FEM is robust but only first-order in time and uses low spatial resolution (Nx=128), limiting accuracy. Pre-execution evaluation is fully positive."
+  },
+  {
+    "plan_id": "plan_fd_explicit_euler_1024",
+    "score": 75,
+    "rationale": "Explicit Euler is highly stability-restricted for diffusion, requiring very small time steps and high computational cost. Pre-execution evaluation flags stability issues."
+  },
+  {
+    "plan_id": "plan_fv_cn_512",
+    "score": 93,
+    "rationale": "Crank-Nicolson with finite volume is robust and second-order accurate, but the spatial resolution (Nx=512) is moderate compared to the highest-resolution plans. Pre-execution evaluation is fully positive."
+  }
+]

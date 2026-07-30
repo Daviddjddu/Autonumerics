@@ -1,0 +1,31 @@
+{
+  "absolute_residual_l2": 0.3027253497314274,
+  "candidate_returned_residual_used": false,
+  "condition": "baseline",
+  "current_solver_execution_seconds": 0.03412350000871811,
+  "delta_t": 0.00020000000000000573,
+  "expected_final_time": 0.2,
+  "experiment": "original24_stability",
+  "formula": "||sum_j T_j(u_h) - f||_L2 / (sum_j ||T_j(u_h)||_L2 + ||f||_L2 + eps)",
+  "new_metric_name": "independent_term_balanced_relative_residual",
+  "normalization_denominator": 0.4974508360950855,
+  "normalization_epsilon": 1e-12,
+  "observed_final_time": 0.2,
+  "observed_previous_time": 0.1998,
+  "old_solver_reported_relative_residual": 5.0342378748453775,
+  "plan_id": "plan_05_fem_crank_nicolson_50",
+  "previous_solver_execution_seconds": 0.03426499999477528,
+  "previous_time": 0.1998,
+  "problem_id": "burgers_1d_viscous_periodic",
+  "source_code_path": "./results/paper_result_0711/original24_stability_ablation/baseline/burgers_1d_viscous_periodic/code/plan_plan_05_fem_crank_nicolson_50/code_Dense_R1_final.py",
+  "source_code_sha256": "476db465a3945c0bc44755216272c1a862e3c5c82cd07d2894be670e67d3d1e6",
+  "spatial_derivative_method": "evaluator-owned centered second-order periodic differences",
+  "status": "success",
+  "temporal_derivative_method": "independent two-replay backward difference",
+  "term_balanced_relative_residual": 0.6085533036948455,
+  "term_l2_norms": {
+    "minus_nu_u_xx": 0.3426832265359772,
+    "u_t": 0.13891015933780643,
+    "u_times_u_x": 0.015857450220301876
+  }
+}

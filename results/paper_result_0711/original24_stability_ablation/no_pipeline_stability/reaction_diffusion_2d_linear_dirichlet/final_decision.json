@@ -1,0 +1,26 @@
+{
+  "best_plan_id": "FD_implicit_CrankNicolson",
+  "reasoning": "All top three plans (FEM_quadratic_Lagrange_CrankNicolson, Spectral_Fourier_Exponential_Integrator, FD_implicit_CrankNicolson) achieve nearly identical and smallest L2 errors (~0.0654), which is the most important criterion since an analytic solution is available. Among these, FD_implicit_CrankNicolson is the fastest (20.44s), slightly outperforming FEM_quadratic_Lagrange_CrankNicolson (22.57s) and significantly faster than Spectral_Fourier_Exponential_Integrator (30.30s), while maintaining essentially the same accuracy. The other two plans have much higher errors and are not competitive. Therefore, FD_implicit_CrankNicolson offers the best balance of accuracy and efficiency.",
+  "ranking": [
+    {
+      "plan_id": "FD_implicit_CrankNicolson",
+      "rank": 1
+    },
+    {
+      "plan_id": "FEM_quadratic_Lagrange_CrankNicolson",
+      "rank": 2
+    },
+    {
+      "plan_id": "Spectral_Fourier_Exponential_Integrator",
+      "rank": 3
+    },
+    {
+      "plan_id": "Spectral_Chebyshev_backward_Euler",
+      "rank": 4
+    },
+    {
+      "plan_id": "FEM_linear_Lagrange_backward_Euler",
+      "rank": 5
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "equation_type": "Laplace",
+  "governing_equation": "u_xx + u_yy = 0",
+  "spatial_dimension": 2,
+  "time_dependent": false,
+  "spatial_variables": [
+    "x",
+    "y"
+  ],
+  "time_variable": null,
+  "t_span": null,
+  "final_time": null,
+  "domain": {
+    "bounds": {
+      "x": [
+        0.0,
+        1.0
+      ],
+      "y": [
+        0.0,
+        1.0
+      ]
+    },
+    "x_min": 0.0,
+    "x_max": 1.0,
+    "y_min": 0.0,
+    "y_max": 1.0
+  },
+  "initial_condition": null,
+  "boundary_conditions": {
+    "type": "Dirichlet",
+    "values": {
+      "u(x,0)": "0",
+      "u(x,1)": "np.sin(np.pi*x)",
+      "u(0,y)": "0",
+      "u(1,y)": "0"
+    }
+  },
+  "parameters": {},
+  "source_terms": {},
+  "analytic_solution_status": "provided",
+  "analytic_solution_source_text": "Analytic solution: sinh(pi*y)*sin(pi*x)/sinh(pi).",
+  "analytic_solution": {
+    "type": "explicit",
+    "expression": "np.sinh(np.pi*y)*np.sin(np.pi*x)/np.sinh(np.pi)",
+    "space_variables": [
+      "x",
+      "y"
+    ]
+  },
+  "missing_required_information": [],
+  "notes": null,
+  "problem_features": [
+    {
+      "name": "spatial_dimension",
+      "value": 2.0,
+      "description": "Number of spatial dimensions"
+    },
+    {
+      "name": "operator_order",
+      "value": 2.0,
+      "description": "Highest stated spatial derivative order"
+    },
+    {
+      "name": "time_dependent",
+      "value": 0.0,
+      "description": "Whether the PDE evolves in time"
+    },
+    {
+      "name": "linear",
+      "value": 0.0,
+      "description": "Whether the PDE is linear"
+    },
+    {
+      "name": "stiff",
+      "value": 0.0,
+      "description": "Whether stiffness is indicated"
+    },
+    {
+      "name": "periodic_bc",
+      "value": 0.0,
+      "description": "Whether periodic boundary conditions are present"
+    },
+    {
+      "name": "analytic_solution_available",
+      "value": 1.0,
+      "description": "Whether an exact or manufactured solution is available"
+    },
+    {
+      "name": "parameter_count",
+      "value": 0.0,
+      "description": "Number of explicit PDE parameters"
+    },
+    {
+      "name": "transport_dominated_hint",
+      "value": 0.0,
+      "description": "Whether transport or conservation structure appears"
+    },
+    {
+      "name": "diffusion_dominated_hint",
+      "value": 1.0,
+      "description": "Whether diffusion or elliptic structure appears"
+    },
+    {
+      "name": "wave_like_hint",
+      "value": 0.0,
+      "description": "Whether oscillatory or wave structure appears"
+    },
+    {
+      "name": "reaction_term_hint",
+      "value": 0.0,
+      "description": "Whether a reaction/source mechanism appears"
+    },
+    {
+      "name": "high_order_operator_hint",
+      "value": 0.0,
+      "description": "Whether higher-order spatial operators are likely"
+    }
+  ],
+  "id": "laplace_2d_dirichlet_harmonic",
+  "family": "laplace",
+  "dimension": 2,
+  "description": "Solve the 2D Laplace equation \u0394u = 0 on [0,1]x[0,1] with Dirichlet BC given by the exact solution.\nLet exact harmonic solution be u(x,y)=sinh(np.pi*y)*np.sin(np.pi*x) / sinh(np.pi).\nSet boundary values u(x,0)=0, u(x,1)=np.sin(np.pi*x), u(0,y)=0, u(1,y)=0.\nAnalytic solution: sinh(np.pi*y)*np.sin(np.pi*x)/sinh(np.pi)."
+}

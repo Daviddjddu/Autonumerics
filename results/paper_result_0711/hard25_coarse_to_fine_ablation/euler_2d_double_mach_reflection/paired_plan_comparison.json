@@ -1,0 +1,212 @@
+[
+  {
+    "problem_id": "euler_2d_double_mach_reflection",
+    "plan_id": "plan_04_fv_godunov_hllc_tvd_muscl_implicit_euler",
+    "coarse_success": false,
+    "direct_success": false,
+    "coarse_rejected_before_dense": true,
+    "coarse_execution_stage_runtime_s": 0.008667945861816406,
+    "direct_execution_stage_runtime_s": 96.0,
+    "runtime_delta_s_direct_minus_coarse": 95.99133205413818,
+    "runtime_reduction_percent_vs_direct": 99.99097088972728,
+    "coarse_dense_attempted": false,
+    "direct_dense_attempted": null,
+    "coarse_total_coarse_attempts": 0,
+    "coarse_total_dense_attempts": 0,
+    "direct_total_dense_attempts": 0,
+    "coarse_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": null,
+      "analytic_skipped": null,
+      "residual_note": null
+    },
+    "direct_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": null,
+      "analytic_skipped": null,
+      "residual_note": null
+    },
+    "coarse_primary_quality": {
+      "metric_name": null,
+      "metric_value": null
+    },
+    "direct_primary_quality": {
+      "metric_name": null,
+      "metric_value": null
+    }
+  },
+  {
+    "problem_id": "euler_2d_double_mach_reflection",
+    "plan_id": "plan_05_fv_upwind_rusanov_imex_ssprk",
+    "coarse_success": false,
+    "direct_success": false,
+    "coarse_rejected_before_dense": true,
+    "coarse_execution_stage_runtime_s": 0.011543750762939453,
+    "direct_execution_stage_runtime_s": 96.0,
+    "runtime_delta_s_direct_minus_coarse": 95.98845624923706,
+    "runtime_reduction_percent_vs_direct": 99.98797525962193,
+    "coarse_dense_attempted": false,
+    "direct_dense_attempted": null,
+    "coarse_total_coarse_attempts": 0,
+    "coarse_total_dense_attempts": 0,
+    "direct_total_dense_attempts": 0,
+    "coarse_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": null,
+      "analytic_skipped": null,
+      "residual_note": null
+    },
+    "direct_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": null,
+      "analytic_skipped": null,
+      "residual_note": null
+    },
+    "coarse_primary_quality": {
+      "metric_name": null,
+      "metric_value": null
+    },
+    "direct_primary_quality": {
+      "metric_name": null,
+      "metric_value": null
+    }
+  },
+  {
+    "problem_id": "euler_2d_double_mach_reflection",
+    "plan_id": "plan_09_fv_godunov_hllc_tvd_muscl_ssprk_adaptive",
+    "coarse_success": false,
+    "direct_success": false,
+    "coarse_rejected_before_dense": true,
+    "coarse_execution_stage_runtime_s": 0.013609886169433594,
+    "direct_execution_stage_runtime_s": 96.0,
+    "runtime_delta_s_direct_minus_coarse": 95.98639011383057,
+    "runtime_reduction_percent_vs_direct": 99.98582303524017,
+    "coarse_dense_attempted": false,
+    "direct_dense_attempted": null,
+    "coarse_total_coarse_attempts": 0,
+    "coarse_total_dense_attempts": 0,
+    "direct_total_dense_attempts": 0,
+    "coarse_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": null,
+      "analytic_skipped": null,
+      "residual_note": null
+    },
+    "direct_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": null,
+      "analytic_skipped": null,
+      "residual_note": null
+    },
+    "coarse_primary_quality": {
+      "metric_name": null,
+      "metric_value": null
+    },
+    "direct_primary_quality": {
+      "metric_name": null,
+      "metric_value": null
+    }
+  },
+  {
+    "problem_id": "euler_2d_double_mach_reflection",
+    "plan_id": "plan_10_fv_godunov_hllc_tvd_muscl_ssprk_loworder",
+    "coarse_success": false,
+    "direct_success": false,
+    "coarse_rejected_before_dense": true,
+    "coarse_execution_stage_runtime_s": 5.2932798862457275,
+    "direct_execution_stage_runtime_s": 96.0,
+    "runtime_delta_s_direct_minus_coarse": 90.70672011375427,
+    "runtime_reduction_percent_vs_direct": 94.4861667851607,
+    "coarse_dense_attempted": false,
+    "direct_dense_attempted": null,
+    "coarse_total_coarse_attempts": 0,
+    "coarse_total_dense_attempts": 0,
+    "direct_total_dense_attempts": 0,
+    "coarse_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": null,
+      "analytic_skipped": null,
+      "residual_note": null
+    },
+    "direct_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": null,
+      "analytic_skipped": null,
+      "residual_note": null
+    },
+    "coarse_primary_quality": {
+      "metric_name": null,
+      "metric_value": null
+    },
+    "direct_primary_quality": {
+      "metric_name": null,
+      "metric_value": null
+    }
+  },
+  {
+    "problem_id": "euler_2d_double_mach_reflection",
+    "plan_id": "plan_01_fv_upwind_rusanov",
+    "coarse_success": false,
+    "direct_success": false,
+    "coarse_rejected_before_dense": true,
+    "coarse_execution_stage_runtime_s": 8.11024522781372,
+    "direct_execution_stage_runtime_s": 96.0,
+    "runtime_delta_s_direct_minus_coarse": 87.88975477218628,
+    "runtime_reduction_percent_vs_direct": 91.55182788769405,
+    "coarse_dense_attempted": false,
+    "direct_dense_attempted": null,
+    "coarse_total_coarse_attempts": 0,
+    "coarse_total_dense_attempts": 0,
+    "direct_total_dense_attempts": 0,
+    "coarse_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": null,
+      "analytic_skipped": null,
+      "residual_note": null
+    },
+    "direct_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": null,
+      "analytic_skipped": null,
+      "residual_note": null
+    },
+    "coarse_primary_quality": {
+      "metric_name": null,
+      "metric_value": null
+    },
+    "direct_primary_quality": {
+      "metric_name": null,
+      "metric_value": null
+    }
+  }
+]

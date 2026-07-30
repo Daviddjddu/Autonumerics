@@ -1,0 +1,46 @@
+[
+  {
+    "plan_id": "fd_2nd_order_uniform_100x100",
+    "duplicate_of": "fd_2nd_order_uniform_50x50",
+    "signature": [
+      "finite_difference",
+      2,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "plan_id": "fem_linear_quadrilateral_50x50",
+    "duplicate_of": "fem_linear_triangles_2000_elements",
+    "signature": [
+      "finite_element_galerkin",
+      1,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "plan_id": "fem_quadratic_quadrilateral_50x50",
+    "duplicate_of": "fem_quadratic_triangles_2000_elements",
+    "signature": [
+      "finite_element_galerkin",
+      2,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "plan_id": "fd_9_point_laplacian_70x70",
+    "duplicate_of": "fd_2nd_order_uniform_50x50",
+    "signature": [
+      "finite_difference",
+      2,
+      null,
+      null,
+      null
+    ]
+  }
+]

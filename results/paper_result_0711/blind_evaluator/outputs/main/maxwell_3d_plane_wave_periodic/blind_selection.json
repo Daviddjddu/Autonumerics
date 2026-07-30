@@ -1,0 +1,240 @@
+{
+  "abstain": false,
+  "abstention_reason": null,
+  "batch_job_label": "original24_main_agent_batch_gpt41_v2_20260713",
+  "blind_evaluator_version": "0.2.0-sidecar",
+  "candidate_pool_scope": "main",
+  "equivalent_preferred_set": [
+    "candidate_B"
+  ],
+  "evaluator_mode_version": "agent_blind_evaluator_v2",
+  "experiment_label": "original24_main_agent_batch_gpt41_v2_20260713",
+  "global_warnings": [
+    "No candidates provide numerical diagnostics, solution arrays, or refinement evidence; accuracy and stability cannot be directly verified."
+  ],
+  "input_manifest_hash": "39f4c917558034738282c9c8a380a5c165a894f585739427e4f5f12ae50f2748",
+  "locked": true,
+  "mode": "agent_blind_evaluator",
+  "model": "gpt-4.1",
+  "problem_id": "maxwell_3d_plane_wave_periodic",
+  "prompt_sha256": "918d0d891a98865f8381822ce95d89cfb869bac9a41aaa5059882e22308cbc09",
+  "ranking": [
+    {
+      "candidate_id": "candidate_B",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary"
+      ],
+      "relative_rank": 1,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "No solver replay timing available; code is relatively large but no evidence of inefficiency or excessive resource use."
+        ],
+        "implementation_fidelity": [
+          "Code summary and plan indicate correct implementation of spectral discretization, periodic BCs, and time stepping; functions for divergence-free projection and residual computation are present, supporting fidelity."
+        ],
+        "method_pde_compatibility": [
+          "Fourier spectral method with explicit RK4 is highly compatible with 3D periodic Maxwell equations; plan and code summary confirm correct method for problem type."
+        ],
+        "numerical_verification": [
+          "No numerical diagnostics or refinement evidence available; plan and code summary indicate use of a spectral method with explicit RK4, which is generally stable and accurate for periodic Maxwell equations, but no direct evidence of solution quality or stability is provided."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 2,
+        "implementation_fidelity": 16,
+        "method_pde_compatibility": 23,
+        "numerical_verification": 18,
+        "total": 59
+      },
+      "strengths": [
+        "Highly compatible method for periodic Maxwell equations",
+        "Code summary supports correct implementation of key PDE features"
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "No solution or error diagnostics provided; accuracy cannot be directly verified"
+      ],
+      "weaknesses": [
+        "No direct numerical diagnostics or refinement evidence",
+        "Solver replay timing not available"
+      ]
+    },
+    {
+      "candidate_id": "candidate_A",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "solver_replay_timing"
+      ],
+      "relative_rank": 2,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Solver replay timing available (0.32s), indicating reasonable efficiency for the problem size."
+        ],
+        "implementation_fidelity": [
+          "Code summary and plan indicate correct implementation of spectral element discretization and periodic BCs; functions for curl/divergence and initial field parsing are present."
+        ],
+        "method_pde_compatibility": [
+          "Spectral element method with explicit RK4 is compatible with periodic Maxwell equations; plan and code summary confirm correct method."
+        ],
+        "numerical_verification": [
+          "No numerical diagnostics or refinement evidence; plan and code summary indicate spectral element method with explicit RK4, which is suitable for periodic Maxwell equations, but no direct evidence of solution quality or stability."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 3,
+        "implementation_fidelity": 15,
+        "method_pde_compatibility": 21,
+        "numerical_verification": 16,
+        "total": 55
+      },
+      "strengths": [
+        "Appropriate method for periodic Maxwell equations",
+        "Solver replay timing available"
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "No solution or error diagnostics provided; accuracy cannot be directly verified"
+      ],
+      "weaknesses": [
+        "No direct numerical diagnostics or refinement evidence",
+        "Slightly less direct evidence of divergence-free projection compared to candidate_B"
+      ]
+    },
+    {
+      "candidate_id": "candidate_E",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "solver_replay_timing"
+      ],
+      "relative_rank": 3,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Solver replay timing available (0.91s), indicating moderate efficiency for the problem size."
+        ],
+        "implementation_fidelity": [
+          "Code summary and plan indicate correct implementation of finite difference discretization and periodic BCs; functions for curl/divergence and initial condition parsing are present."
+        ],
+        "method_pde_compatibility": [
+          "Finite difference with explicit RK2 is less ideal for periodic Maxwell equations compared to spectral methods, but is still compatible; plan and code summary confirm correct implementation."
+        ],
+        "numerical_verification": [
+          "No numerical diagnostics or refinement evidence; plan and code summary indicate finite difference method with explicit RK2, which is less accurate for Maxwell equations but can be stable for moderate resolutions; no direct evidence of solution quality."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 2,
+        "implementation_fidelity": 13,
+        "method_pde_compatibility": 16,
+        "numerical_verification": 13,
+        "total": 44
+      },
+      "strengths": [
+        "Standard method for PDEs with periodic BCs",
+        "Solver replay timing available"
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "No solution or error diagnostics provided; accuracy cannot be directly verified"
+      ],
+      "weaknesses": [
+        "No direct numerical diagnostics or refinement evidence",
+        "Lower-order method less suited for Maxwell equations"
+      ]
+    },
+    {
+      "candidate_id": "candidate_D",
+      "evidence_strength": "none",
+      "evidence_used": [
+        "execution_log_summary"
+      ],
+      "relative_rank": 4,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Execution failure; no timing or resource data."
+        ],
+        "implementation_fidelity": [
+          "Execution failure; no code or plan available."
+        ],
+        "method_pde_compatibility": [
+          "Execution failure; no evidence of method or compatibility."
+        ],
+        "numerical_verification": [
+          "Execution failure; no output or diagnostics available."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 0,
+        "implementation_fidelity": 0,
+        "method_pde_compatibility": 0,
+        "numerical_verification": 0,
+        "total": 0
+      },
+      "strengths": [],
+      "validity": "rejected",
+      "warnings": [
+        "Candidate failed to execute"
+      ],
+      "weaknesses": [
+        "Execution failure; no evidence of successful run"
+      ]
+    },
+    {
+      "candidate_id": "candidate_C",
+      "evidence_strength": "none",
+      "evidence_used": [
+        "execution_log_summary"
+      ],
+      "relative_rank": 4,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Execution failure; no timing or resource data."
+        ],
+        "implementation_fidelity": [
+          "Execution failure; no code or plan available."
+        ],
+        "method_pde_compatibility": [
+          "Execution failure; no evidence of method or compatibility."
+        ],
+        "numerical_verification": [
+          "Execution failure; no output or diagnostics available."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 0,
+        "implementation_fidelity": 0,
+        "method_pde_compatibility": 0,
+        "numerical_verification": 0,
+        "total": 0
+      },
+      "strengths": [],
+      "validity": "rejected",
+      "warnings": [
+        "Candidate failed to execute"
+      ],
+      "weaknesses": [
+        "Execution failure; no evidence of successful run"
+      ]
+    }
+  ],
+  "seed": 20260713,
+  "selected_candidate_id": "candidate_B",
+  "selection_basis": [
+    "Candidate_B uses a highly compatible Fourier spectral method with explicit RK4 for periodic Maxwell equations, supported by code summary and plan.",
+    "Candidate_A is also compatible and efficient, but lacks evidence of divergence-free projection and has slightly less method-specific support.",
+    "Candidate_E is accepted but uses a lower-order finite difference method, less ideal for this problem.",
+    "Candidates_D and C are rejected due to execution failure."
+  ],
+  "temperature": 0.0,
+  "timestamp_utc": "2026-07-13T17:44:09.857686+00:00"
+}

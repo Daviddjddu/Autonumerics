@@ -1,0 +1,68 @@
+{
+  "problem_id": "maxwell_3d_plane_wave_periodic",
+  "problem_catalog": "analytic",
+  "seed": 1,
+  "model_config": {
+    "formulator": "gpt-4.1",
+    "planner": "gpt-4.1-mini",
+    "selector": "gpt-4.1",
+    "coder": "gpt-4.1",
+    "critic": "gpt-4.1",
+    "reasoner": "gpt-4.1"
+  },
+  "output_dir": "corrected_results/analytic_evaluator_fix_rerun_2026-07-11/batch_2026-07-11_13-13-40/run_maxwell_3d_plane_wave_periodic_2026-07-11_13-16-04",
+  "family": "maxwell",
+  "dimension": 3,
+  "time_dependent": true,
+  "method_candidates": [
+    "finite_difference",
+    "runge_kutta"
+  ],
+  "num_raw_plans": 10,
+  "num_deduped_plans": 10,
+  "num_dedup_dropped": 0,
+  "num_evaluator_accept": 4,
+  "num_evaluator_accept_with_modification": 6,
+  "num_evaluator_reject": 0,
+  "num_selected_plans": 5,
+  "best_plan_id": "plan_01_fd_rk4_spectral_spatial",
+  "runnable_solver_scripts": [
+    {
+      "plan_id": "plan_07_fd_spectral_element_rk4",
+      "pde_spec_path": "corrected_results/analytic_evaluator_fix_rerun_2026-07-11/batch_2026-07-11_13-13-40/run_maxwell_3d_plane_wave_periodic_2026-07-11_13-16-04/code/plan_plan_07_fd_spectral_element_rk4/saved_solver_Dense_R2_pde_spec.json",
+      "plan_path": "corrected_results/analytic_evaluator_fix_rerun_2026-07-11/batch_2026-07-11_13-13-40/run_maxwell_3d_plane_wave_periodic_2026-07-11_13-16-04/code/plan_plan_07_fd_spectral_element_rk4/saved_solver_Dense_R2_plan.json",
+      "solver_script_path": "corrected_results/analytic_evaluator_fix_rerun_2026-07-11/batch_2026-07-11_13-13-40/run_maxwell_3d_plane_wave_periodic_2026-07-11_13-16-04/code/plan_plan_07_fd_spectral_element_rk4/saved_solver_Dense_R2_run.py"
+    },
+    {
+      "plan_id": "plan_10_fd_central_diff_rk2_medium_res",
+      "pde_spec_path": "corrected_results/analytic_evaluator_fix_rerun_2026-07-11/batch_2026-07-11_13-13-40/run_maxwell_3d_plane_wave_periodic_2026-07-11_13-16-04/code/plan_plan_10_fd_central_diff_rk2_medium_res/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/analytic_evaluator_fix_rerun_2026-07-11/batch_2026-07-11_13-13-40/run_maxwell_3d_plane_wave_periodic_2026-07-11_13-16-04/code/plan_plan_10_fd_central_diff_rk2_medium_res/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/analytic_evaluator_fix_rerun_2026-07-11/batch_2026-07-11_13-13-40/run_maxwell_3d_plane_wave_periodic_2026-07-11_13-16-04/code/plan_plan_10_fd_central_diff_rk2_medium_res/saved_solver_Dense_R1_run.py"
+    },
+    {
+      "plan_id": "plan_01_fd_rk4_spectral_spatial",
+      "pde_spec_path": "corrected_results/analytic_evaluator_fix_rerun_2026-07-11/batch_2026-07-11_13-13-40/run_maxwell_3d_plane_wave_periodic_2026-07-11_13-16-04/code/plan_plan_01_fd_rk4_spectral_spatial/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/analytic_evaluator_fix_rerun_2026-07-11/batch_2026-07-11_13-13-40/run_maxwell_3d_plane_wave_periodic_2026-07-11_13-16-04/code/plan_plan_01_fd_rk4_spectral_spatial/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/analytic_evaluator_fix_rerun_2026-07-11/batch_2026-07-11_13-13-40/run_maxwell_3d_plane_wave_periodic_2026-07-11_13-16-04/code/plan_plan_01_fd_rk4_spectral_spatial/saved_solver_Dense_R1_run.py"
+    }
+  ],
+  "stage_times_s": {
+    "formulator_s": 7.489619970321655,
+    "planner_s": 34.22689199447632,
+    "selector_scoring_s": 7.353564023971558,
+    "codegen_execution_s": 555.3617689609528,
+    "final_selection_s": 2.9198248386383057,
+    "final_report_s": 3.955615997314453
+  },
+  "api_cost_totals": {
+    "requests": 34,
+    "input_tokens": 147435,
+    "cached_input_tokens": 37888,
+    "cache_write_tokens": 0,
+    "output_tokens": 90551,
+    "total_tokens": 237986,
+    "estimated_cost_usd": 0.942374,
+    "unestimated_requests": 0
+  },
+  "api_cost_report_path": "corrected_results/analytic_evaluator_fix_rerun_2026-07-11/batch_2026-07-11_13-13-40/run_maxwell_3d_plane_wave_periodic_2026-07-11_13-16-04/api_cost_report.json"
+}

@@ -1,0 +1,258 @@
+[
+  {
+    "plan_id": "FD_explicit_Euler",
+    "description": "Use a second-order central finite difference scheme in space with 50x50 grid points and explicit forward Euler time stepping with a small time step for stability.",
+    "literature_reference": "Smith, G. D. (1985). Numerical Solution of Partial Differential Equations: Finite Difference Methods.",
+    "spatial_discretization": {
+      "scheme": "finite_difference_central",
+      "Nx": 50,
+      "Ny": 50,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_conditions": "homogeneous Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": "forward_euler",
+      "dt": 0.0001,
+      "Nt": 2000,
+      "t_final": 0.2,
+      "explicit_or_implicit": "explicit",
+      "order": 1,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "FD_implicit_CrankNicolson",
+    "description": "Use second-order central finite differences in space with 40x40 grid and Crank-Nicolson implicit time stepping for unconditional stability and second-order accuracy in time.",
+    "literature_reference": "Crank, J., & Nicolson, P. (1996). A practical method for numerical evaluation of solutions of partial differential equations of the heat-conduction type.",
+    "spatial_discretization": {
+      "scheme": "finite_difference_central",
+      "Nx": 40,
+      "Ny": 40,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_conditions": "homogeneous Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": "Crank-Nicolson",
+      "dt": 0.005,
+      "Nt": 40,
+      "t_final": 0.2,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "linear_solver": "direct"
+      }
+    }
+  },
+  {
+    "plan_id": "FEM_linear_Lagrange_backward_Euler",
+    "description": "Use linear Lagrange finite elements on a uniform triangular mesh with approximately 1000 elements and backward Euler implicit time stepping for robustness.",
+    "literature_reference": "Thomée, V. (2006). Galerkin Finite Element Methods for Parabolic Problems.",
+    "spatial_discretization": {
+      "scheme": "finite_element_Lagrange_linear",
+      "Nx": 32,
+      "Ny": 32,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "mesh_type": "uniform triangular",
+        "boundary_conditions": "homogeneous Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": "backward_euler",
+      "dt": 0.01,
+      "Nt": 20,
+      "t_final": 0.2,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {
+        "linear_solver": "iterative"
+      }
+    }
+  },
+  {
+    "plan_id": "FEM_quadratic_Lagrange_CrankNicolson",
+    "description": "Use quadratic Lagrange finite elements on a refined triangular mesh (~2000 elements) with Crank-Nicolson time stepping for higher spatial and temporal accuracy.",
+    "literature_reference": "Quarteroni, A., & Valli, A. (2008). Numerical Approximation of Partial Differential Equations.",
+    "spatial_discretization": {
+      "scheme": "finite_element_Lagrange_quadratic",
+      "Nx": 45,
+      "Ny": 45,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "mesh_type": "uniform triangular",
+        "boundary_conditions": "homogeneous Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": "Crank-Nicolson",
+      "dt": 0.005,
+      "Nt": 40,
+      "t_final": 0.2,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "linear_solver": "direct"
+      }
+    }
+  },
+  {
+    "plan_id": "Spectral_Chebyshev_backward_Euler",
+    "description": "Use Chebyshev spectral collocation in space with 32x32 points and backward Euler implicit time stepping for stiff reaction-diffusion problem.",
+    "literature_reference": "Trefethen, L. N. (2000). Spectral Methods in MATLAB.",
+    "spatial_discretization": {
+      "scheme": "spectral_Chebyshev",
+      "Nx": 32,
+      "Ny": 32,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "boundary_conditions": "homogeneous Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": "backward_euler",
+      "dt": 0.002,
+      "Nt": 100,
+      "t_final": 0.2,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "Spectral_Fourier_Exponential_Integrator",
+    "description": "Use Fourier spectral method in space with 64x64 points (periodic extension) and exponential time differencing RK4 to handle stiffness efficiently.",
+    "literature_reference": "Cox, S. M., & Matthews, P. C. (2002). Exponential time differencing for stiff systems.",
+    "spatial_discretization": {
+      "scheme": "spectral_Fourier",
+      "Nx": 64,
+      "Ny": 64,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "boundary_conditions": "homogeneous Dirichlet enforced via extension"
+      }
+    },
+    "time_stepping": {
+      "method": "ETD_RK4",
+      "dt": 0.001,
+      "Nt": 200,
+      "t_final": 0.2,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "FiniteVolume_upwind_RK3",
+    "description": "Use finite volume method with 50x50 cells and third-order strong stability preserving Runge-Kutta explicit time stepping.",
+    "literature_reference": "Shu, C.-W. (1988). Total-variation-diminishing time discretizations.",
+    "spatial_discretization": {
+      "scheme": "finite_volume_central",
+      "Nx": 50,
+      "Ny": 50,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_conditions": "homogeneous Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": "SSP_RK3",
+      "dt": 0.0005,
+      "Nt": 400,
+      "t_final": 0.2,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "DiscontinuousGalerkin_P1_backward_Euler",
+    "description": "Use piecewise linear Discontinuous Galerkin method on triangular mesh with backward Euler implicit time stepping for stability and local conservation.",
+    "literature_reference": "Cockburn, B., & Shu, C.-W. (2001). Runge–Kutta Discontinuous Galerkin methods for convection-dominated problems.",
+    "spatial_discretization": {
+      "scheme": "discontinuous_galerkin_P1",
+      "Nx": 30,
+      "Ny": 30,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "mesh_type": "triangular",
+        "boundary_conditions": "homogeneous Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": "backward_euler",
+      "dt": 0.01,
+      "Nt": 20,
+      "t_final": 0.2,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {
+        "linear_solver": "iterative"
+      }
+    }
+  },
+  {
+    "plan_id": "DiscontinuousGalerkin_P2_SSP_RK3",
+    "description": "Use piecewise quadratic Discontinuous Galerkin method on triangular mesh with explicit third-order SSP Runge-Kutta time stepping for higher accuracy.",
+    "literature_reference": "Hesthaven, J. S., & Warburton, T. (2008). Nodal Discontinuous Galerkin Methods.",
+    "spatial_discretization": {
+      "scheme": "discontinuous_galerkin_P2",
+      "Nx": 25,
+      "Ny": 25,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "mesh_type": "triangular",
+        "boundary_conditions": "homogeneous Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": "SSP_RK3",
+      "dt": 0.0008,
+      "Nt": 250,
+      "t_final": 0.2,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "Meshless_RBF_collocation_backward_Euler",
+    "description": "Use meshless radial basis function collocation method with 900 centers and backward Euler implicit time stepping for flexibility in spatial discretization.",
+    "literature_reference": "Fasshauer, G. E. (2007). Meshfree Approximation Methods with MATLAB.",
+    "spatial_discretization": {
+      "scheme": "meshless_RBF_collocation",
+      "Nx": 30,
+      "Ny": 30,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "RBF_type": "Gaussian",
+        "shape_parameter": 1.0,
+        "boundary_conditions": "homogeneous Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": "backward_euler",
+      "dt": 0.01,
+      "Nt": 20,
+      "t_final": 0.2,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {
+        "linear_solver": "direct"
+      }
+    }
+  }
+]

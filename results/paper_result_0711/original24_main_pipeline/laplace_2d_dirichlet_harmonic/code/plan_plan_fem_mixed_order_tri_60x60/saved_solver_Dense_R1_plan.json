@@ -1,0 +1,45 @@
+{
+  "plan_id": "plan_fem_mixed_order_tri_60x60",
+  "description": "Mixed-order finite element method with quadratic velocity and linear pressure analog for Laplace problem on triangular mesh",
+  "literature_reference": "Brenner & Scott (2008), conforming Galerkin finite elements",
+  "spatial_discretization": {
+    "scheme": "fem",
+    "Nx": 60,
+    "Ny": 60,
+    "Nz": null,
+    "order": null,
+    "extra_parameters": {
+      "element_type": "triangular",
+      "mesh_type": "unstructured",
+      "mixed_order": {
+        "primary_variable": 2,
+        "secondary_variable": 1
+      }
+    }
+  },
+  "time_stepping": {
+    "method": null,
+    "dt": null,
+    "Nt": null,
+    "t_final": null,
+    "explicit_or_implicit": null,
+    "order": null,
+    "extra_parameters": {}
+  },
+  "_plan_evaluation": {
+    "plan_id": "plan_fem_mixed_order_tri_60x60",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  "_llm_score": 100,
+  "_llm_score_rationale": "Mixed-order FEM is robust and accurate for Laplace-type problems, and pre-execution evaluation found no issues."
+}

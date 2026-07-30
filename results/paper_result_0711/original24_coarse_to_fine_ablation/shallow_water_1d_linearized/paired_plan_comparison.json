@@ -1,0 +1,242 @@
+[
+  {
+    "problem_id": "shallow_water_1d_linearized",
+    "plan_id": "plan_fd_rk4_medium",
+    "coarse_success": true,
+    "direct_success": true,
+    "coarse_rejected_before_dense": false,
+    "coarse_execution_stage_runtime_s": 0.09802699089050293,
+    "direct_execution_stage_runtime_s": 0.051696062088012695,
+    "runtime_delta_s_direct_minus_coarse": -0.046330928802490234,
+    "runtime_reduction_percent_vs_direct": -89.62177568498679,
+    "coarse_dense_attempted": true,
+    "direct_dense_attempted": true,
+    "coarse_total_coarse_attempts": 1,
+    "coarse_total_dense_attempts": 1,
+    "direct_total_dense_attempts": 1,
+    "coarse_metrics": {
+      "l2_error": 8.45884136045951e-07,
+      "max_error": 3.520120074873567e-07,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 0.09802699089050293,
+      "analytic_skipped": false,
+      "analytic_error_note": null,
+      "explicit_l2_required": true,
+      "quality_metric_valid": true,
+      "residual_note": ""
+    },
+    "direct_metrics": {
+      "l2_error": 8.45884136045951e-07,
+      "max_error": 3.520120074873567e-07,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 0.051696062088012695,
+      "analytic_skipped": false,
+      "analytic_error_note": null,
+      "explicit_l2_required": true,
+      "quality_metric_valid": true,
+      "residual_note": ""
+    },
+    "coarse_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 8.45884136045951e-07
+    },
+    "direct_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 8.45884136045951e-07
+    }
+  },
+  {
+    "problem_id": "shallow_water_1d_linearized",
+    "plan_id": "plan_fd_central_crank_nicolson_high",
+    "coarse_success": true,
+    "direct_success": true,
+    "coarse_rejected_before_dense": false,
+    "coarse_execution_stage_runtime_s": 0.09083223342895508,
+    "direct_execution_stage_runtime_s": 0.08588171005249023,
+    "runtime_delta_s_direct_minus_coarse": -0.004950523376464844,
+    "runtime_reduction_percent_vs_direct": -5.764351191236321,
+    "coarse_dense_attempted": true,
+    "direct_dense_attempted": true,
+    "coarse_total_coarse_attempts": 1,
+    "coarse_total_dense_attempts": 1,
+    "direct_total_dense_attempts": 1,
+    "coarse_metrics": {
+      "l2_error": 0.001348745951558749,
+      "max_error": 0.0005612763610480243,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 0.09083223342895508,
+      "analytic_skipped": false,
+      "analytic_error_note": null,
+      "explicit_l2_required": true,
+      "quality_metric_valid": true,
+      "residual_note": ""
+    },
+    "direct_metrics": {
+      "l2_error": 0.001348745951558749,
+      "max_error": 0.0005612763610480243,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 0.08588171005249023,
+      "analytic_skipped": false,
+      "analytic_error_note": null,
+      "explicit_l2_required": true,
+      "quality_metric_valid": true,
+      "residual_note": ""
+    },
+    "coarse_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 0.001348745951558749
+    },
+    "direct_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 0.001348745951558749
+    }
+  },
+  {
+    "problem_id": "shallow_water_1d_linearized",
+    "plan_id": "plan_fd_spectral_rk4_high",
+    "coarse_success": true,
+    "direct_success": true,
+    "coarse_rejected_before_dense": false,
+    "coarse_execution_stage_runtime_s": 0.10975193977355957,
+    "direct_execution_stage_runtime_s": 14.855751991271973,
+    "runtime_delta_s_direct_minus_coarse": 14.746000051498413,
+    "runtime_reduction_percent_vs_direct": 99.26121585875934,
+    "coarse_dense_attempted": true,
+    "direct_dense_attempted": true,
+    "coarse_total_coarse_attempts": 1,
+    "coarse_total_dense_attempts": 1,
+    "direct_total_dense_attempts": 1,
+    "coarse_metrics": {
+      "l2_error": 2.2803376952703156e-11,
+      "max_error": 9.488465568807669e-12,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 0.10975193977355957,
+      "analytic_skipped": false,
+      "analytic_error_note": null,
+      "explicit_l2_required": true,
+      "quality_metric_valid": true,
+      "residual_note": ""
+    },
+    "direct_metrics": {
+      "l2_error": 2.2803376952703156e-11,
+      "max_error": 9.488465568807669e-12,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 14.855751991271973,
+      "analytic_skipped": false,
+      "analytic_error_note": null,
+      "explicit_l2_required": true,
+      "quality_metric_valid": true,
+      "residual_note": ""
+    },
+    "coarse_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 2.2803376952703156e-11
+    },
+    "direct_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 2.2803376952703156e-11
+    }
+  },
+  {
+    "problem_id": "shallow_water_1d_linearized",
+    "plan_id": "plan_fd_central_rk2_medium",
+    "coarse_success": true,
+    "direct_success": true,
+    "coarse_rejected_before_dense": false,
+    "coarse_execution_stage_runtime_s": 0.01394510269165039,
+    "direct_execution_stage_runtime_s": 0.007628202438354492,
+    "runtime_delta_s_direct_minus_coarse": -0.0063169002532958984,
+    "runtime_reduction_percent_vs_direct": -82.80981403344272,
+    "coarse_dense_attempted": true,
+    "direct_dense_attempted": true,
+    "coarse_total_coarse_attempts": 1,
+    "coarse_total_dense_attempts": 1,
+    "direct_total_dense_attempts": 1,
+    "coarse_metrics": {
+      "l2_error": 0.0007698016214285898,
+      "max_error": 0.0006999980656813842,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 0.01394510269165039,
+      "analytic_skipped": false,
+      "analytic_error_note": null,
+      "explicit_l2_required": true,
+      "quality_metric_valid": true,
+      "residual_note": ""
+    },
+    "direct_metrics": {
+      "l2_error": 0.0007698016214285898,
+      "max_error": 0.0006999980656813842,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 0.007628202438354492,
+      "analytic_skipped": false,
+      "analytic_error_note": null,
+      "explicit_l2_required": true,
+      "quality_metric_valid": true,
+      "residual_note": ""
+    },
+    "coarse_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 0.0007698016214285898
+    },
+    "direct_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 0.0007698016214285898
+    }
+  },
+  {
+    "problem_id": "shallow_water_1d_linearized",
+    "plan_id": "plan_fd_central_imex_rk4_medium",
+    "coarse_success": true,
+    "direct_success": true,
+    "coarse_rejected_before_dense": false,
+    "coarse_execution_stage_runtime_s": 0.014336109161376953,
+    "direct_execution_stage_runtime_s": 0.007397890090942383,
+    "runtime_delta_s_direct_minus_coarse": -0.00693821907043457,
+    "runtime_reduction_percent_vs_direct": -93.78645782977215,
+    "coarse_dense_attempted": true,
+    "direct_dense_attempted": true,
+    "coarse_total_coarse_attempts": 1,
+    "coarse_total_dense_attempts": 1,
+    "direct_total_dense_attempts": 1,
+    "coarse_metrics": {
+      "l2_error": 0.001755119901580522,
+      "max_error": 0.00073038759480476,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 0.014336109161376953,
+      "analytic_skipped": false,
+      "analytic_error_note": null,
+      "explicit_l2_required": true,
+      "quality_metric_valid": true,
+      "residual_note": ""
+    },
+    "direct_metrics": {
+      "l2_error": 0.001755119901580522,
+      "max_error": 0.00073038759480476,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 0.007397890090942383,
+      "analytic_skipped": false,
+      "analytic_error_note": null,
+      "explicit_l2_required": true,
+      "quality_metric_valid": true,
+      "residual_note": ""
+    },
+    "coarse_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 0.001755119901580522
+    },
+    "direct_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 0.001755119901580522
+    }
+  }
+]

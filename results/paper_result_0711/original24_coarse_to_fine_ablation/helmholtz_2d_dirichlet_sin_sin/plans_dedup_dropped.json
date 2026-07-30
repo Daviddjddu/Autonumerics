@@ -1,0 +1,57 @@
+[
+  {
+    "plan_id": "FD_2ndOrder_100x100_multigrid",
+    "duplicate_of": "FD_2ndOrder_50x50",
+    "signature": [
+      "finite_difference",
+      2,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "plan_id": "FEM_P1_60x60_triangles_multigrid",
+    "duplicate_of": "FEM_P1_20x20_triangles",
+    "signature": [
+      "finite_element_galerkin",
+      1,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "plan_id": "FD_2ndOrder_30x30_direct",
+    "duplicate_of": "FD_2ndOrder_50x50",
+    "signature": [
+      "finite_difference",
+      2,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "plan_id": "FD_2ndOrder_80x80_iterative",
+    "duplicate_of": "FD_2ndOrder_50x50",
+    "signature": [
+      "finite_difference",
+      2,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "plan_id": "FEM_P1_100x100_triangles_iterative",
+    "duplicate_of": "FEM_P1_20x20_triangles",
+    "signature": [
+      "finite_element_galerkin",
+      1,
+      null,
+      null,
+      null
+    ]
+  }
+]

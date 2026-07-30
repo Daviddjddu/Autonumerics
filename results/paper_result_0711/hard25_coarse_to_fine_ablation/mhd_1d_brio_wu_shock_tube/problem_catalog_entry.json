@@ -1,0 +1,15 @@
+{
+  "id": "mhd_1d_brio_wu_shock_tube",
+  "family": "mhd",
+  "dimension": 1,
+  "order": 1,
+  "time_dependent": true,
+  "linear": false,
+  "stiff": false,
+  "description": "Solve the 1D ideal MHD equations on x in [0,1], t in [0,0.1].\nTake gamma = 2 and constant B_x = 0.75.\nUse left state rho = 1, u = 0, v = 0, w = 0, p = 1, B_y = 1, B_z = 0 for x < 0.5\nand right state rho = 0.125, u = 0, v = 0, w = 0, p = 0.1, B_y = -1, B_z = 0\nfor x >= 0.5.\nUse outflow boundary conditions.\nReference solution: Brio-Wu MHD shock-tube benchmark.",
+  "targets": [
+    "multi-field hyperbolic system",
+    "stability awareness",
+    "positivity"
+  ]
+}

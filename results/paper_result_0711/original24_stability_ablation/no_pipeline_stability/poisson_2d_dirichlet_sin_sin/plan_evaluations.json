@@ -1,0 +1,144 @@
+[
+  {
+    "plan_id": "plan_01_fd_5pt_50x50",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  {
+    "plan_id": "plan_02_fd_9pt_100x100",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  {
+    "plan_id": "plan_03_fem_linear_triangles_2000_elements",
+    "verdict": "accept_with_modification",
+    "total_score": 85.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 55,
+    "cost_score": 60,
+    "red_flags": [
+      "Grid spacing cannot be inferred from the plan/domain."
+    ],
+    "recommended_changes": [
+      "Specify Nx/Ny/Nz and domain bounds so stability proxies can be checked."
+    ],
+    "reasoning_summary": "Grid size is underspecified, so runtime and memory cost are uncertain.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  {
+    "plan_id": "plan_04_fem_quadratic_triangles_5000_elements",
+    "verdict": "accept_with_modification",
+    "total_score": 85.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 55,
+    "cost_score": 60,
+    "red_flags": [
+      "Grid spacing cannot be inferred from the plan/domain."
+    ],
+    "recommended_changes": [
+      "Specify Nx/Ny/Nz and domain bounds so stability proxies can be checked."
+    ],
+    "reasoning_summary": "Grid size is underspecified, so runtime and memory cost are uncertain.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  {
+    "plan_id": "plan_05_spectral_chebyshev_64x64",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  {
+    "plan_id": "plan_06_spectral_fourier_dirichlet_64x64",
+    "verdict": "accept_with_modification",
+    "total_score": 94.0,
+    "stability_score": 100,
+    "geometry_score": 70,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [
+      "Fourier-style spectral basis is usually incompatible with non-periodic Dirichlet boundaries."
+    ],
+    "recommended_changes": [
+      "Use finite differences, FEM, Chebyshev/sine basis, or boundary-adapted spectral methods."
+    ],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  {
+    "plan_id": "plan_08_fvm_cell_centered_100x100",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  {
+    "plan_id": "plan_09_meshless_rbf_collocation_100_points",
+    "verdict": "accept",
+    "total_score": 98.8,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 92,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "Grid is cheap but may be too coarse for multidimensional accuracy.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  {
+    "plan_id": "plan_10_discontinuous_galerkin_p2_400_elements",
+    "verdict": "accept_with_modification",
+    "total_score": 85.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 55,
+    "cost_score": 60,
+    "red_flags": [
+      "Grid spacing cannot be inferred from the plan/domain."
+    ],
+    "recommended_changes": [
+      "Specify Nx/Ny/Nz and domain bounds so stability proxies can be checked."
+    ],
+    "reasoning_summary": "Grid size is underspecified, so runtime and memory cost are uncertain.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  }
+]

@@ -1,0 +1,212 @@
+[
+  {
+    "problem_id": "wave_1d_dirichlet_sine",
+    "plan_id": "plan_01_fd_2nd_order_leapfrog",
+    "coarse_success": true,
+    "direct_success": true,
+    "coarse_rejected_before_dense": false,
+    "coarse_execution_stage_runtime_s": 0.009479761123657227,
+    "direct_execution_stage_runtime_s": 0.006381034851074219,
+    "runtime_delta_s_direct_minus_coarse": -0.003098726272583008,
+    "runtime_reduction_percent_vs_direct": -48.56150052309072,
+    "coarse_dense_attempted": true,
+    "direct_dense_attempted": true,
+    "coarse_total_coarse_attempts": 1,
+    "coarse_total_dense_attempts": 1,
+    "direct_total_dense_attempts": 1,
+    "coarse_metrics": {
+      "l2_error": 1.270940157484102e-07,
+      "max_error": 1.2707801866351787e-07,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 0.009479761123657227,
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "direct_metrics": {
+      "l2_error": 1.270940157484102e-07,
+      "max_error": 1.2707801866351787e-07,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 0.006381034851074219,
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "coarse_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 1.270940157484102e-07
+    },
+    "direct_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 1.270940157484102e-07
+    }
+  },
+  {
+    "problem_id": "wave_1d_dirichlet_sine",
+    "plan_id": "plan_02_fd_4th_order_runge_kutta",
+    "coarse_success": true,
+    "direct_success": true,
+    "coarse_rejected_before_dense": false,
+    "coarse_execution_stage_runtime_s": 0.1885371208190918,
+    "direct_execution_stage_runtime_s": 42.95271825790405,
+    "runtime_delta_s_direct_minus_coarse": 42.76418113708496,
+    "runtime_reduction_percent_vs_direct": 99.56105893068968,
+    "coarse_dense_attempted": true,
+    "direct_dense_attempted": true,
+    "coarse_total_coarse_attempts": 1,
+    "coarse_total_dense_attempts": 1,
+    "direct_total_dense_attempts": 1,
+    "coarse_metrics": {
+      "l2_error": 1.1054732250378748e-11,
+      "max_error": 5.272309325232705e-11,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 0.1885371208190918,
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "direct_metrics": {
+      "l2_error": 1.1054732250378748e-11,
+      "max_error": 5.272309325232705e-11,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 42.95271825790405,
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "coarse_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 1.1054732250378748e-11
+    },
+    "direct_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 1.1054732250378748e-11
+    }
+  },
+  {
+    "problem_id": "wave_1d_dirichlet_sine",
+    "plan_id": "plan_03_fem_linear_elements_central_difference_time",
+    "coarse_success": true,
+    "direct_success": true,
+    "coarse_rejected_before_dense": false,
+    "coarse_execution_stage_runtime_s": 0.0047397613525390625,
+    "direct_execution_stage_runtime_s": 0.0023419857025146484,
+    "runtime_delta_s_direct_minus_coarse": -0.002397775650024414,
+    "runtime_reduction_percent_vs_direct": -102.38216430825614,
+    "coarse_dense_attempted": true,
+    "direct_dense_attempted": true,
+    "coarse_total_coarse_attempts": 1,
+    "coarse_total_dense_attempts": 1,
+    "direct_total_dense_attempts": 1,
+    "coarse_metrics": {
+      "l2_error": 2.09009961300746e-06,
+      "max_error": 2.0890257541594792e-06,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 0.0047397613525390625,
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "direct_metrics": {
+      "l2_error": 2.09009961300746e-06,
+      "max_error": 2.0890257541594792e-06,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 0.0023419857025146484,
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "coarse_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 2.09009961300746e-06
+    },
+    "direct_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 2.09009961300746e-06
+    }
+  },
+  {
+    "problem_id": "wave_1d_dirichlet_sine",
+    "plan_id": "plan_04_fem_quadratic_elements_implicit_midpoint",
+    "coarse_success": true,
+    "direct_success": true,
+    "coarse_rejected_before_dense": false,
+    "coarse_execution_stage_runtime_s": 0.007637977600097656,
+    "direct_execution_stage_runtime_s": 0.004415035247802734,
+    "runtime_delta_s_direct_minus_coarse": -0.003222942352294922,
+    "runtime_reduction_percent_vs_direct": -72.9992439788314,
+    "coarse_dense_attempted": true,
+    "direct_dense_attempted": true,
+    "coarse_total_coarse_attempts": 1,
+    "coarse_total_dense_attempts": 1,
+    "direct_total_dense_attempts": 1,
+    "coarse_metrics": {
+      "l2_error": 1.0869504453469756,
+      "max_error": 1.086068926549922,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 0.007637977600097656,
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "direct_metrics": {
+      "l2_error": 1.0869504453469756,
+      "max_error": 1.086068926549922,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 0.004415035247802734,
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "coarse_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 1.0869504453469756
+    },
+    "direct_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 1.0869504453469756
+    }
+  },
+  {
+    "problem_id": "wave_1d_dirichlet_sine",
+    "plan_id": "plan_05_spectral_chebyshev_collocation_runge_kutta",
+    "coarse_success": true,
+    "direct_success": true,
+    "coarse_rejected_before_dense": false,
+    "coarse_execution_stage_runtime_s": 0.12168192863464355,
+    "direct_execution_stage_runtime_s": 0.06723308563232422,
+    "runtime_delta_s_direct_minus_coarse": -0.054448843002319336,
+    "runtime_reduction_percent_vs_direct": -80.98519127930892,
+    "coarse_dense_attempted": true,
+    "direct_dense_attempted": true,
+    "coarse_total_coarse_attempts": 1,
+    "coarse_total_dense_attempts": 1,
+    "direct_total_dense_attempts": 1,
+    "coarse_metrics": {
+      "l2_error": 0.9999999999999943,
+      "max_error": 0.9992333045025371,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 0.12168192863464355,
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "direct_metrics": {
+      "l2_error": 0.9999999999999943,
+      "max_error": 0.9992333045025371,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 0.06723308563232422,
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "coarse_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 0.9999999999999943
+    },
+    "direct_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 0.9999999999999943
+    }
+  }
+]

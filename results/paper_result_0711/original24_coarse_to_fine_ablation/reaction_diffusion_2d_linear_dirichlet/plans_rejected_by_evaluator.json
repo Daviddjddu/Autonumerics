@@ -1,0 +1,53 @@
+[
+  {
+    "plan_id": "plan_fd_explicit_runge_kutta_lowres",
+    "description": "Low-resolution finite difference with explicit 4th-order Runge-Kutta time stepping for non-stiff exploratory simulation.",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 50,
+      "Ny": 50,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_type": "uniform",
+        "boundary_condition": "homogeneous_dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": "rk4",
+      "dt": 0.0005,
+      "Nt": 400,
+      "t_final": 0.2,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {
+        "cfl_condition": "dt chosen to satisfy stability for diffusion"
+      }
+    },
+    "_plan_evaluation": {
+      "plan_id": "plan_fd_explicit_runge_kutta_lowres",
+      "verdict": "reject",
+      "total_score": 74.8,
+      "stability_score": 28,
+      "geometry_score": 100,
+      "resolution_score": 100,
+      "cost_score": 100,
+      "red_flags": [
+        "Explicit time stepping for diffusion-like dynamics is stability-restrictive.",
+        "Explicit diffusion proxy exceeds a conservative parabolic stability scale."
+      ],
+      "recommended_changes": [
+        "Use implicit, Crank-Nicolson, ADI, IMEX, or reduce dt substantially.",
+        "Reduce dt, use implicit/ADI/Crank-Nicolson, or use IMEX splitting."
+      ],
+      "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+      "operator_compatibility_score": 100,
+      "stability_proxies": {
+        "diffusion_ratio_dt_k_d_over_dx2": 2.5
+      }
+    },
+    "_llm_score": 75,
+    "_llm_score_rationale": "Explicit RK4 is not suitable for diffusion-dominated problems due to severe stability restrictions; pre-execution evaluation recommends implicit or semi-implicit alternatives."
+  }
+]

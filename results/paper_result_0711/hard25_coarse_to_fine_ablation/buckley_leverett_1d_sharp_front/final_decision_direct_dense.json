@@ -1,0 +1,26 @@
+{
+  "best_plan_id": "plan_fv_hllc_rk3",
+  "reasoning": "Two plans (plan_fd_weno5_rk4 and plan_fv_godunov_rk2) failed due to numerical instability and are disqualified. Of the remaining stable plans, plan_fv_hllc_rk3 achieves the lowest residual_l2 (0.0) and relative_residual (0.0), indicating a highly accurate solution. It also has the fastest runtime (0.0726 s), outperforming plan_fd_weno3_rk3 (residual_l2 = 3.05, runtime = 0.39 s) and plan_fd_muscl_rk3 (residual_l2 = 17.29, runtime = 2.50 s) by a significant margin in both accuracy and efficiency. All plans use appropriate explicit time stepping and shock-capturing spatial discretizations for the Buckley-Leverett equation with sharp fronts. Therefore, plan_fv_hllc_rk3 is the clear best choice.",
+  "ranking": [
+    {
+      "plan_id": "plan_fv_hllc_rk3",
+      "rank": 1
+    },
+    {
+      "plan_id": "plan_fd_weno3_rk3",
+      "rank": 2
+    },
+    {
+      "plan_id": "plan_fd_muscl_rk3",
+      "rank": 3
+    },
+    {
+      "plan_id": "plan_fd_weno5_rk4",
+      "rank": 4
+    },
+    {
+      "plan_id": "plan_fv_godunov_rk2",
+      "rank": 5
+    }
+  ]
+}

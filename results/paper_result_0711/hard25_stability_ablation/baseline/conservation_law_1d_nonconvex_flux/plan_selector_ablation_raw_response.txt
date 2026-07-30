@@ -1,0 +1,11 @@
+{
+  "best_plan_id": "plan_06_fv_upwind_second_order_rk2",
+  "reasoning": "All plans use appropriate explicit finite volume methods with time steps consistent with CFL stability for nonlinear conservation laws. Plan_03 (WENO5) is much slower and has much higher residual error, so it is ruled out. Plan_01 (first-order upwind) is robust but only first-order accurate and is expected to be overly diffusive; its residual is extremely small, but this is likely due to the method's excessive smoothing, not true accuracy. Among the remaining second-order plans, plan_06 achieves the lowest residual (both absolute and relative), indicating the most accurate solution among comparable methods. Its runtime is reasonable and similar to other second-order methods. Plan_02 and plan_05 have higher residuals. Therefore, plan_06 offers the best balance of accuracy and efficiency.",
+  "ranking": [
+    {"plan_id": "plan_06_fv_upwind_second_order_rk2", "rank": 1},
+    {"plan_id": "plan_05_fv_godunov_tvd_rk4", "rank": 2},
+    {"plan_id": "plan_02_fv_godunov_tvd_muscl_rk3", "rank": 3},
+    {"plan_id": "plan_01_fv_upwind_first_order", "rank": 4},
+    {"plan_id": "plan_03_fv_weno5_rk3", "rank": 5}
+  ]
+}

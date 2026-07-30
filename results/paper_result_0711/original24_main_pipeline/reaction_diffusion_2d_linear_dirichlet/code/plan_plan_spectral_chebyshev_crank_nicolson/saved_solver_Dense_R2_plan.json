@@ -1,0 +1,41 @@
+{
+  "plan_id": "plan_spectral_chebyshev_crank_nicolson",
+  "description": "Spectral method with Chebyshev collocation in space and Crank-Nicolson in time for high accuracy on smooth solution",
+  "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+  "spatial_discretization": {
+    "scheme": "spectral",
+    "Nx": 64,
+    "Ny": 64,
+    "Nz": null,
+    "order": null,
+    "extra_parameters": {
+      "basis": "Chebyshev",
+      "boundary_condition": "Dirichlet"
+    }
+  },
+  "time_stepping": {
+    "method": "crank_nicolson",
+    "dt": 0.001,
+    "Nt": 200,
+    "t_final": 0.2,
+    "explicit_or_implicit": "implicit",
+    "order": 2,
+    "extra_parameters": {}
+  },
+  "_plan_evaluation": {
+    "plan_id": "plan_spectral_chebyshev_crank_nicolson",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  "_llm_score": 100,
+  "_llm_score_rationale": "Spectral Chebyshev methods are highly accurate for smooth problems with Dirichlet BCs; Crank-Nicolson ensures stability and second-order time accuracy. Computational cost is justified by accuracy."
+}

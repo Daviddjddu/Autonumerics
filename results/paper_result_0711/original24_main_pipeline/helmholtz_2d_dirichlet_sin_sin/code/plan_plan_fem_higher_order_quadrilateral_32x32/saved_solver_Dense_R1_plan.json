@@ -1,0 +1,42 @@
+{
+  "plan_id": "plan_fem_higher_order_quadrilateral_32x32",
+  "description": "Cubic (third-order) Lagrange finite element method on a 32x32 structured quadrilateral mesh for high accuracy solution of the Helmholtz equation.",
+  "literature_reference": "Brenner & Scott (2008), conforming Galerkin finite elements.",
+  "spatial_discretization": {
+    "scheme": "finite_element_galerkin",
+    "Nx": 32,
+    "Ny": 32,
+    "Nz": null,
+    "order": 3,
+    "extra_parameters": {
+      "element_type": "quadrilateral",
+      "mesh_type": "structured",
+      "boundary_conditions": "homogeneous Dirichlet"
+    }
+  },
+  "time_stepping": {
+    "method": null,
+    "dt": null,
+    "Nt": null,
+    "t_final": null,
+    "explicit_or_implicit": null,
+    "order": null,
+    "extra_parameters": {}
+  },
+  "_plan_evaluation": {
+    "plan_id": "plan_fem_higher_order_quadrilateral_32x32",
+    "verdict": "accept",
+    "total_score": 98.8,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 92,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "Grid is cheap but may be too coarse for multidimensional accuracy.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  "_llm_score": 98,
+  "_llm_score_rationale": "Accepted by pre-execution evaluation with a slight deduction for cost and possible under-resolution due to the coarser 32x32 grid, despite high-order accuracy."
+}

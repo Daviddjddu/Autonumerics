@@ -1,0 +1,262 @@
+[
+  {
+    "plan_id": "plan_fem_linear_lagrange_50x50",
+    "description": "Solve the steady 2D Darcy flow using linear Lagrange finite elements on a 50x50 triangular mesh with Dirichlet zero boundary conditions.",
+    "literature_reference": "Brenner, S. C. & Scott, L. R. (2008). The Mathematical Theory of Finite Element Methods.",
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 50,
+      "Ny": 50,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "element_type": "triangular",
+        "basis_functions": "linear Lagrange",
+        "mesh_type": "unstructured"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_fem_quadratic_lagrange_30x30",
+    "description": "Use quadratic Lagrange finite elements on a 30x30 triangular mesh for higher spatial accuracy in the steady Darcy problem with Dirichlet zero boundary.",
+    "literature_reference": "Brenner, S. C. & Scott, L. R. (2008). The Mathematical Theory of Finite Element Methods.",
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 30,
+      "Ny": 30,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "element_type": "triangular",
+        "basis_functions": "quadratic Lagrange",
+        "mesh_type": "unstructured"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_fd_5pt_stencil_100x100",
+    "description": "Apply a second-order 5-point finite difference stencil on a uniform 100x100 grid with Dirichlet zero boundary conditions for the steady Darcy equation.",
+    "literature_reference": "Strikwerda, J. C. (2004). Finite Difference Schemes and Partial Differential Equations.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 100,
+      "Ny": 100,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "stencil": "5-point Laplacian",
+        "grid_type": "uniform Cartesian"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_fd_9pt_stencil_50x50",
+    "description": "Use a higher-order 9-point finite difference stencil on a 50x50 uniform grid to improve accuracy for the steady Darcy problem with Dirichlet zero boundary.",
+    "literature_reference": "Strikwerda, J. C. (2004). Finite Difference Schemes and Partial Differential Equations.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 50,
+      "Ny": 50,
+      "Nz": null,
+      "order": 4,
+      "extra_parameters": {
+        "stencil": "9-point Laplacian",
+        "grid_type": "uniform Cartesian"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_fem_mixed_method_40x40",
+    "description": "Employ a mixed finite element method (e.g., Raviart-Thomas elements) on a 40x40 mesh to directly approximate flux and pressure for the steady Darcy flow with Dirichlet zero boundary.",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 40,
+      "Ny": 40,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "element_type": "triangular",
+        "basis_functions": "Raviart-Thomas",
+        "mesh_type": "unstructured",
+        "mixed_method": true
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_fd_cell_centered_fvm_80x80",
+    "description": "Use a finite volume method with cell-centered control volumes on an 80x80 uniform grid, discretizing the divergence form with Dirichlet zero boundary conditions.",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 80,
+      "Ny": 80,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_type": "uniform Cartesian",
+        "flux_approximation": "central differences",
+        "conservative_form": true
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_spectral_chebyshev_64x64",
+    "description": "Apply a Chebyshev spectral collocation method on a 64x64 grid for high-accuracy steady solution of the Darcy equation with Dirichlet zero boundary conditions.",
+    "literature_reference": "Trefethen, L. N. (2000). Spectral Methods in MATLAB.",
+    "spatial_discretization": {
+      "scheme": "spectral",
+      "Nx": 64,
+      "Ny": 64,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "basis": "Chebyshev polynomials",
+        "collocation_points": "Gauss-Lobatto"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_fem_discontinuous_galerkin_40x40",
+    "description": "Use a discontinuous Galerkin finite element method with piecewise linear polynomials on a 40x40 triangular mesh for steady Darcy flow with Dirichlet zero boundary.",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 40,
+      "Ny": 40,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "element_type": "triangular",
+        "basis_functions": "discontinuous linear",
+        "mesh_type": "unstructured",
+        "dg_method": true
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_fd_multigrid_128x128",
+    "description": "Solve the steady Darcy equation using a second-order finite difference discretization on a 128x128 uniform grid combined with a geometric multigrid solver for efficient convergence.",
+    "literature_reference": "Strikwerda, J. C. (2004). Finite Difference Schemes and Partial Differential Equations.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 128,
+      "Ny": 128,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "stencil": "5-point Laplacian",
+        "grid_type": "uniform Cartesian",
+        "solver": "geometric multigrid"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_fem_hp_adaptive_60x60",
+    "description": "Use hp-adaptive finite element method with linear and quadratic elements on a 60x60 mesh to adaptively resolve coefficient variations in steady Darcy flow with Dirichlet zero boundary.",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 60,
+      "Ny": 60,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "element_type": "triangular",
+        "basis_functions": "hp-adaptive",
+        "mesh_type": "unstructured",
+        "adaptivity": "hp-refinement"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  }
+]

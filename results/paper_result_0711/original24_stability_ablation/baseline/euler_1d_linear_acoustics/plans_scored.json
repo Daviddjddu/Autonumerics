@@ -1,0 +1,52 @@
+[
+  {
+    "plan_id": "plan_fd_1_explicit_rk4",
+    "score": 100,
+    "rationale": "This plan uses a standard, stable, and accurate explicit RK4 scheme with 2nd order central differences, and the pre-execution evaluation found no issues. It is efficient and well-suited for the smooth, periodic, linear acoustics problem."
+  },
+  {
+    "plan_id": "plan_fd_2_upwind_euler_forward",
+    "score": 90,
+    "rationale": "While robust and stable, the first-order upwind and forward Euler scheme is overly diffusive for a smooth wave problem, sacrificing accuracy for stability. Pre-execution evaluation found no structural issues."
+  },
+  {
+    "plan_id": "plan_fd_3_crank_nicolson_coupled_system",
+    "score": 98,
+    "rationale": "Crank-Nicolson is unconditionally stable and second-order accurate, but implicitness adds computational cost that is not strictly necessary for this non-stiff, linear, smooth problem. Pre-execution evaluation is fully positive."
+  },
+  {
+    "plan_id": "plan_fd_4_ssp_rk3_with_4th_order_central_fd",
+    "score": 90,
+    "rationale": "High-order accuracy is a strength, but the lack of an upwind or conservative discretization for a wave equation is a minor concern, as flagged in the evaluation. Otherwise, efficient and accurate for smooth solutions."
+  },
+  {
+    "plan_id": "plan_fd_5_implicit_euler_low_order",
+    "score": 85,
+    "rationale": "Backward Euler is robust and unconditionally stable, but only first-order accurate in time, leading to excessive numerical damping for wave problems. Pre-execution evaluation is positive, but accuracy is limited."
+  },
+  {
+    "plan_id": "plan_fd_6_lax_wendroff_second_order",
+    "score": 90,
+    "rationale": "Lax-Wendroff is second-order and suitable for linear waves, but the evaluation flags lack of a conservative/upwind approach. It is efficient and accurate for smooth solutions, but may introduce dispersive errors."
+  },
+  {
+    "plan_id": "plan_fd_7_runge_kutta_3rd_order_with_2nd_order_fd",
+    "score": 98,
+    "rationale": "A balanced, standard approach with good accuracy and efficiency for smooth periodic problems. Pre-execution evaluation is fully positive."
+  },
+  {
+    "plan_id": "plan_fd_8_fourth_order_compact_fd_with_rk4",
+    "score": 100,
+    "rationale": "High-order compact finite differences with RK4 are highly accurate and efficient for smooth periodic problems, as in this case. Pre-execution evaluation is fully positive."
+  },
+  {
+    "plan_id": "plan_fd_9_imex_rk_for_linear_acoustics",
+    "score": 97,
+    "rationale": "IMEX is robust and stable, but for a fully linear, non-stiff problem, the semi-implicit complexity is unnecessary. Still, accuracy and stability are excellent, and evaluation is positive."
+  },
+  {
+    "plan_id": "plan_fd_10_spectral_fourier_with_rk4",
+    "score": 100,
+    "rationale": "Spectral Fourier with RK4 is optimal for smooth, periodic, linear problems, offering spectral accuracy and efficiency. Pre-execution evaluation is fully positive."
+  }
+]

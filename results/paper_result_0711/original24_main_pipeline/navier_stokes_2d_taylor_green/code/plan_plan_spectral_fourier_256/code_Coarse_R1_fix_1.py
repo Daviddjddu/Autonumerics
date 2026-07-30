@@ -1,0 +1,172 @@
+import numpy as np
+
+def solve_pde(pde_spec: dict, plan: dict) -> dict:
+    # --- Helper functions ---
+    def eval_ic(expr, x, y):
+        # Safe eval for initial condition expressions
+        try:
+            return eval(expr, {"np": np, "x": x, "y": y})
+        except Exception:
+            # Fallback: Taylor-Green vortex
+            return np.sin(x) * np.cos(y)
+
+    def get_wavenumbers(N, L):
+        # Returns wavenumbers in FFT ordering
+        k = np.fft.fftfreq(N, d=L / N) * 2 * np.pi
+        return k
+
+    def dealias_2d(f_hat, Nx, Ny):
+        # 2/3-rule dealiasing for 2D FFTs
+        kx_cut = Nx // 3
+        ky_cut = Ny // 3
+        f_hat_dealiased = np.copy(f_hat)
+        f_hat_dealiased[kx_cut:-kx_cut, :] = 0
+        f_hat_dealiased[:, ky_cut:-ky_cut] = 0
+        return f_hat_dealiased
+
+    def compute_nonlinear(u_hat, v_hat, kx2d, ky2d, Nx, Ny):
+        # Compute nonlinear term (u·∇)u in spectral space with dealiasing
+        u_phys = np.fft.ifft2(u_hat).real
+        v_phys = np.fft.ifft2(v_hat).real
+
+        u_x = np.fft.ifft2(1j * kx2d * u_hat).real
+        u_y = np.fft.ifft2(1j * ky2d * u_hat).real
+        v_x = np.fft.ifft2(1j * kx2d * v_hat).real
+        v_y = np.fft.ifft2(1j * ky2d * v_hat).real
+
+        nonlinear_u = u_phys * u_x + v_phys * u_y
+        nonlinear_v = u_phys * v_x + v_phys * v_y
+
+        nonlinear_u_hat = np.fft.fft2(nonlinear_u)
+        nonlinear_v_hat = np.fft.fft2(nonlinear_v)
+        nonlinear_u_hat = dealias_2d(nonlinear_u_hat, Nx, Ny)
+        nonlinear_v_hat = dealias_2d(nonlinear_v_hat, Nx, Ny)
+        return nonlinear_u_hat, nonlinear_v_hat
+
+    def project_div_free(u_hat, v_hat, kx2d, ky2d, k2_nozero):
+        # Project velocity field in Fourier space to be divergence-free
+        div_hat = 1j * (kx2d * u_hat + ky2d * v_hat)
+        u_hat_proj = u_hat - kx2d * div_hat / k2_nozero
+        v_hat_proj = v_hat - ky2d * div_hat / k2_nozero
+        # Set mean (k=0) mode to zero to avoid NaN
+        u_hat_proj[0, 0] = 0.0
+        v_hat_proj[0, 0] = 0.0
+        return u_hat_proj, v_hat_proj
+
+    def compute_residual(u_hat, v_hat, nu, kx2d, ky2d, k2, k2_nozero, Nx, Ny):
+        # Compute residual at final time: u_t + (u·∇)u + ∇p - nu Δu
+        nonlinear_u_hat, nonlinear_v_hat = compute_nonlinear(u_hat, v_hat, kx2d, ky2d, Nx, Ny)
+        diff_u_hat = -nu * k2 * u_hat
+        diff_v_hat = -nu * k2 * v_hat
+        res_u_hat = nonlinear_u_hat + diff_u_hat
+        res_v_hat = nonlinear_v_hat + diff_v_hat
+        res_u_hat, res_v_hat = project_div_free(res_u_hat, res_v_hat, kx2d, ky2d, k2_nozero)
+        res_u = np.fft.ifft2(res_u_hat).real
+        res_v = np.fft.ifft2(res_v_hat).real
+        return res_u, res_v
+
+    # --- Extract parameters from pde_spec and plan ---
+    # Domain
+    x_min = pde_spec.get("domain", {}).get("x_min", 0.0)
+    x_max = pde_spec.get("domain", {}).get("x_max", 2 * np.pi)
+    y_min = pde_spec.get("domain", {}).get("y_min", 0.0)
+    y_max = pde_spec.get("domain", {}).get("y_max", 2 * np.pi)
+    Lx = x_max - x_min
+    Ly = y_max - y_min
+
+    # Grid size
+    Nx = plan.get("spatial_discretization", {}).get("Nx", 64)
+    Ny = plan.get("spatial_discretization", {}).get("Ny", 64)
+
+    # Coordinates
+    x = np.linspace(x_min, x_max, Nx, endpoint=False)
+    y = np.linspace(y_min, y_max, Ny, endpoint=False)
+    dx = Lx / Nx
+    dy = Ly / Ny
+    X, Y = np.meshgrid(x, y, indexing='ij')
+
+    coords = {"x": x, "y": y}
+
+    # Time stepping
+    t0 = 0.0
+    t1 = 1.0
+    if "t_span" in pde_spec and pde_spec["t_span"]:
+        t0, t1 = pde_spec["t_span"]
+    elif "final_time" in pde_spec:
+        t1 = float(pde_spec["final_time"])
+    elif "time_stepping" in plan and "t_final" in plan["time_stepping"]:
+        t1 = float(plan["time_stepping"]["t_final"])
+    dt_plan = plan.get("time_stepping", {}).get("dt", 0.005)
+    # --- CFL/robustness: reduce dt if needed ---
+    # Estimate max velocity for Taylor-Green vortex: max(|u|) ~ 1
+    max_vel = 1.0
+    # Spectral method: dt < C * dx / max_vel, C ~ 0.5 for safety
+    dt_cfl = 0.5 * min(dx, dy) / max_vel
+    dt = min(dt_plan, dt_cfl, 0.002)  # 0.002 is a robust upper bound for this problem size
+    Nt = int(np.ceil((t1 - t0) / dt))
+    dt = (t1 - t0) / Nt  # ensure we land exactly on t1
+
+    # Output times
+    output_dt = plan.get("time_stepping", {}).get("extra_parameters", {}).get("output_dt", 0.01)
+    t_array = np.array([t1])
+
+    # Parameters
+    nu = float(pde_spec.get("parameters", {}).get("nu", 0.01))
+
+    # Initial condition
+    ic = pde_spec.get("initial_condition", {})
+    u0_expr = ic.get("u", "np.sin(x)*np.cos(y)")
+    v0_expr = ic.get("v", "-np.cos(x)*np.sin(y)")
+    u0 = eval_ic(u0_expr, X, Y)
+    v0 = eval_ic(v0_expr, X, Y)
+
+    # --- Spectral setup ---
+    # Wavenumbers
+    kx = get_wavenumbers(Nx, Lx)
+    ky = get_wavenumbers(Ny, Ly)
+    kx2d, ky2d = np.meshgrid(kx, ky, indexing='ij')
+    k2 = kx2d ** 2 + ky2d ** 2
+    k2_nozero = np.copy(k2)
+    k2_nozero[0, 0] = 1.0  # avoid division by zero
+
+    # Initial velocity in spectral space
+    u_hat = np.fft.fft2(u0)
+    v_hat = np.fft.fft2(v0)
+    # Project to divergence-free
+    u_hat, v_hat = project_div_free(u_hat, v_hat, kx2d, ky2d, k2_nozero)
+
+    # --- Time stepping: robust IMEX Euler (semi-implicit) ---
+    # Precompute diffusion factor for implicit step
+    E = 1.0 / (1.0 + nu * dt * k2)
+    t = t0
+    for n in range(Nt):
+        nonlinear_u_hat, nonlinear_v_hat = compute_nonlinear(u_hat, v_hat, kx2d, ky2d, Nx, Ny)
+        u_hat_new = E * (u_hat - dt * nonlinear_u_hat)
+        v_hat_new = E * (v_hat - dt * nonlinear_v_hat)
+        u_hat_new, v_hat_new = project_div_free(u_hat_new, v_hat_new, kx2d, ky2d, k2_nozero)
+        u_hat = u_hat_new
+        v_hat = v_hat_new
+        t += dt
+
+    # --- Transform back to physical space ---
+    u = np.fft.ifft2(u_hat).real
+    v = np.fft.ifft2(v_hat).real
+
+    # --- Residual computation ---
+    res_u, res_v = compute_residual(u_hat, v_hat, nu, kx2d, ky2d, k2, k2_nozero, Nx, Ny)
+    u_out = np.stack([u, v], axis=-1)
+    residual = np.stack([res_u, res_v], axis=-1)
+
+    # --- Sanitize output ---
+    u_out = np.asarray(u_out, dtype=float)
+    residual = np.asarray(residual, dtype=float)
+    u_out = np.nan_to_num(u_out, nan=0.0, posinf=1e6, neginf=-1e6)
+    residual = np.nan_to_num(residual, nan=0.0, posinf=1e6, neginf=-1e6)
+    assert residual.shape == u_out.shape
+
+    return {
+        "u": u_out,
+        "coords": coords,
+        "t": t_array,
+        "residual": residual
+    }

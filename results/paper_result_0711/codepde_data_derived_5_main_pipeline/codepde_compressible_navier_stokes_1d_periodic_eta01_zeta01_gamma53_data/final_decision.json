@@ -1,0 +1,26 @@
+{
+  "best_plan_id": "plan_03_fd_implicit_crank_nicolson",
+  "reasoning": "All plans use appropriate methods for a 1D viscous compressible Navier-Stokes problem with periodic BCs. No plan violates stability or boundary condition requirements. Among the plans, plan_03_fd_implicit_crank_nicolson achieves the lowest residual_l2 (2.87) and relative_residual (0.0234), indicating significantly higher accuracy than the others. Its runtime (60.05s) is moderate and acceptable given its accuracy. The next best in accuracy is plan_08_fv_imex_scheme (residual_l2 20.58, relative_residual 0.164), but it is much slower (389.34s) and less accurate. Other plans have much higher residuals. Therefore, plan_03 is the best balance of accuracy and efficiency.",
+  "ranking": [
+    {
+      "plan_id": "plan_03_fd_implicit_crank_nicolson",
+      "rank": 1
+    },
+    {
+      "plan_id": "plan_08_fv_imex_scheme",
+      "rank": 2
+    },
+    {
+      "plan_id": "plan_06_fem_implicit_crank_nicolson",
+      "rank": 3
+    },
+    {
+      "plan_id": "plan_09_fd_semi_implicit_crank_nicolson",
+      "rank": 4
+    },
+    {
+      "plan_id": "plan_04_fd_implicit_backward_euler",
+      "rank": 5
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "problem_id": "schrodinger_1d_free_periodic_mode",
+  "condition_name": "no_pipeline_stability",
+  "include_planner_stability": false,
+  "include_selector_stability": false,
+  "shared_pde_spec": true,
+  "shared_planner_output": true,
+  "shared_formulation_runtime_s": 2.8417959213256836,
+  "use_coarse_grid": true,
+  "evaluation_mode": "full",
+  "method_candidates": [
+    "fourier_spectral",
+    "pseudospectral",
+    "leapfrog_or_centered_time",
+    "runge_kutta"
+  ],
+  "num_raw_generated_plans": 10,
+  "num_generated_plans": 10,
+  "num_low_risk_generated_plans": 10,
+  "num_evaluator_accept": 10,
+  "num_evaluator_accept_with_modification": 0,
+  "num_evaluator_reject": 0,
+  "mean_plan_evaluator_score": 100.0,
+  "num_selected_plans": 5,
+  "num_selected_plans_for_stability": 5,
+  "num_successful_candidate_plans": 5,
+  "num_first_try_stable_candidates": 4,
+  "num_restart_recovered_candidates": 0,
+  "stability_rate": 0.96,
+  "execution_stability_rate": 1.0,
+  "first_try_stability_rate": 0.8,
+  "restart_penalized_stability_rate": 0.96,
+  "selected_5_stability_rate": 0.96,
+  "execution_stability_breakdown": [
+    {
+      "execution_stability_label": "stable",
+      "execution_stability_score": 1.0,
+      "first_try_stable": true,
+      "needed_restart": false,
+      "attempt_budget": 6,
+      "estimated_attempts_used": 1
+    },
+    {
+      "execution_stability_label": "stable",
+      "execution_stability_score": 1.0,
+      "first_try_stable": true,
+      "needed_restart": false,
+      "attempt_budget": 6,
+      "estimated_attempts_used": 1
+    },
+    {
+      "execution_stability_label": "stable",
+      "execution_stability_score": 1.0,
+      "first_try_stable": true,
+      "needed_restart": false,
+      "attempt_budget": 6,
+      "estimated_attempts_used": 1
+    },
+    {
+      "execution_stability_label": "stable",
+      "execution_stability_score": 1.0,
+      "first_try_stable": true,
+      "needed_restart": false,
+      "attempt_budget": 6,
+      "estimated_attempts_used": 1
+    },
+    {
+      "execution_stability_label": "fragile",
+      "execution_stability_score": 0.8,
+      "first_try_stable": false,
+      "needed_restart": false,
+      "attempt_budget": 6,
+      "estimated_attempts_used": 2
+    }
+  ],
+  "num_dense_evaluations": 5,
+  "num_coarse_rejected": 0,
+  "dense_eval_avoidance_rate": 0.0,
+  "coarse_to_dense_success_rate": 1.0,
+  "mean_total_coarse_attempts": 1.0,
+  "mean_total_dense_attempts": 1.2,
+  "mean_generated_plan_stability": 100.0,
+  "mean_selected_plan_stability": 100.0,
+  "low_risk_generated_plan_rate": 1.0,
+  "top_ranked_plan_stability": {
+    "plan_id": "plan_03_Spectral_ETDRK4",
+    "stability_score": 100.0,
+    "stability_label": "low_risk",
+    "strengths": [
+      "Periodic boundary conditions are compatible with spectral discretization."
+    ],
+    "issues": []
+  },
+  "best_plan_id": "plan_04_Spectral_SplitStep",
+  "best_metrics": {
+    "runtime_s": 12.769738912582397,
+    "l2_error": 1.5036788321277391e-15,
+    "max_error": 2.0053283331865004e-15,
+    "residual_l2": null,
+    "relative_residual": null,
+    "num_attempts": 1,
+    "dense_attempt_budget": 6,
+    "dense_attempts_per_round": 3,
+    "max_restart_rounds": 2,
+    "dense_retries": 2,
+    "restarts_used": 0,
+    "restart_round": 1,
+    "used_coarse_grid": true,
+    "evaluation_mode": "full",
+    "evaluation_level": "dense",
+    "analytic_skipped": false,
+    "residual_note": ""
+  },
+  "total_problem_runtime_s": 87.77977395057678,
+  "out_dir": "corrected_results/ablation_study/stability/ablation_2026-07-09_02-44-26/no_pipeline_stability/run_schrodinger_1d_free_periodic_mode_2026-07-09_04-54-42"
+}

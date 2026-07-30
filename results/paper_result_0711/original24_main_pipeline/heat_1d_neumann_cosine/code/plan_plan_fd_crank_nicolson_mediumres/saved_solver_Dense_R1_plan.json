@@ -1,0 +1,40 @@
+{
+  "plan_id": "plan_fd_crank_nicolson_mediumres",
+  "description": "Medium-resolution finite difference with Crank-Nicolson time stepping for second-order accuracy",
+  "literature_reference": "Strikwerda (2004), Crank-Nicolson time discretization",
+  "spatial_discretization": {
+    "scheme": "finite_difference",
+    "Nx": 100,
+    "Ny": null,
+    "Nz": null,
+    "order": 2,
+    "extra_parameters": {
+      "boundary_conditions": "homogeneous Neumann"
+    }
+  },
+  "time_stepping": {
+    "method": "crank_nicolson",
+    "dt": 0.002,
+    "Nt": 100,
+    "t_final": 0.2,
+    "explicit_or_implicit": "implicit",
+    "order": 2,
+    "extra_parameters": {}
+  },
+  "_plan_evaluation": {
+    "plan_id": "plan_fd_crank_nicolson_mediumres",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  "_llm_score": 98,
+  "_llm_score_rationale": "Crank-Nicolson is unconditionally stable and second-order accurate in time, and the medium spatial resolution (Nx=100) is appropriate for this problem, making this plan both efficient and highly accurate."
+}

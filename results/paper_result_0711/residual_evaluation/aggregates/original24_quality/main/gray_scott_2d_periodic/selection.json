@@ -1,0 +1,59 @@
+{
+  "condition": null,
+  "corrected_best_metric": 0.0004048021506569752,
+  "corrected_best_plan_id": "plan_fem_crank_nicolson_50x50",
+  "corrected_quality_pass": true,
+  "frozen_candidate_file": "./results/paper_result_0711/original24_main_pipeline/gray_scott_2d_periodic/evaluated_plans.json",
+  "frozen_candidate_file_sha256": "62524c3020b207a0243683569155cac6b7e215d920118e775d814b937a29cba0",
+  "frozen_decision_file": "./results/paper_result_0711/original24_main_pipeline/gray_scott_2d_periodic/final_decision.json",
+  "frozen_decision_file_sha256": "54d40947e6316602d2be0b72bed8fff27da36b489ff7995b9950c458fca6b96a",
+  "metric_name": "independent_term_balanced_relative_residual",
+  "normalization_epsilon": 1e-12,
+  "original_best_plan_id": "plan_spectral_fourier_64x64",
+  "problem_id": "gray_scott_2d_periodic",
+  "quality_threshold": 0.01,
+  "ranking": [
+    {
+      "old_solver_reported_relative_residual": 0.13459235048171345,
+      "plan_id": "plan_fem_crank_nicolson_50x50",
+      "quality_pass_at_1e-2": true,
+      "rank": 1,
+      "runtime_s": 64.72647309303284,
+      "source_code_path": "./results/paper_result_0711/original24_main_pipeline/gray_scott_2d_periodic/code/plan_plan_fem_crank_nicolson_50x50/saved_solver_Dense_R1_run.py",
+      "source_code_sha256": "a7b61186ed8675c587c6943155837afd31820b6d9c846359c4b00d14bf70aed2",
+      "term_balanced_relative_residual": 0.0004048021506569752
+    },
+    {
+      "old_solver_reported_relative_residual": 0.005834557083052714,
+      "plan_id": "plan_adi_100x100",
+      "quality_pass_at_1e-2": false,
+      "rank": 2,
+      "runtime_s": 60.208078145980835,
+      "source_code_path": "./results/paper_result_0711/original24_main_pipeline/gray_scott_2d_periodic/code/plan_plan_adi_100x100/saved_solver_Dense_R1_run.py",
+      "source_code_sha256": "ef1ba4a4021418160aadd0d8c426d7f7e4d0a0a1227187f9ebf1f3236317d0da",
+      "term_balanced_relative_residual": 0.10961733913646787
+    },
+    {
+      "old_solver_reported_relative_residual": 0.0037339560534895254,
+      "plan_id": "plan_fd_cn_100x100",
+      "quality_pass_at_1e-2": false,
+      "rank": 3,
+      "runtime_s": 43.374714851379395,
+      "source_code_path": "./results/paper_result_0711/original24_main_pipeline/gray_scott_2d_periodic/code/plan_plan_fd_cn_100x100/saved_solver_Dense_R1_run.py",
+      "source_code_sha256": "808e8eb89e077d0f6c1272cdabb5f25348dad56616758d36a5f3e30a01278077",
+      "term_balanced_relative_residual": 0.11072522784059571
+    },
+    {
+      "old_solver_reported_relative_residual": 1.1961888873364707e-05,
+      "plan_id": "plan_spectral_fourier_64x64",
+      "quality_pass_at_1e-2": false,
+      "rank": 4,
+      "runtime_s": 77.41949510574341,
+      "source_code_path": "./results/paper_result_0711/original24_main_pipeline/gray_scott_2d_periodic/code/plan_plan_spectral_fourier_64x64/saved_solver_Dense_R1_run.py",
+      "source_code_sha256": "651a881a1d17cd472bd579f961b1f25b551b06380d1e68847c2f6f32020b5220",
+      "term_balanced_relative_residual": 0.12227007761425271
+    }
+  ],
+  "selection_changed": true,
+  "selection_rule": "minimum evaluator-owned term-balanced relative residual; frozen runtime then plan_id break exact ties"
+}

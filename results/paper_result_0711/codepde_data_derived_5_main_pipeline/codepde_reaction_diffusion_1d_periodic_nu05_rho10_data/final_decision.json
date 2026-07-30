@@ -1,0 +1,26 @@
+{
+  "best_plan_id": "plan_spectral_imex_1024",
+  "reasoning": "Among the successful runs, all plans use appropriate periodic boundary conditions and stable time stepping for this diffusion–reaction problem. The spectral IMEX plan (plan_spectral_imex_1024) achieves the lowest residual_l2 (0.000457) and relative_residual (0.000625), significantly outperforming the others in accuracy, while its runtime (23.01s) is comparable to the next best plan (plan_fd_semiimplicit_1024, 23.44s). The finite difference semi-implicit plan is less accurate (residual_l2 = 0.000908), and the lower-resolution implicit/Crank-Nicolson plans have much higher errors. The failed plan (plan_fd_cn_1024) is disqualified. Therefore, plan_spectral_imex_1024 offers the best balance of accuracy and efficiency.",
+  "ranking": [
+    {
+      "plan_id": "plan_spectral_imex_1024",
+      "rank": 1
+    },
+    {
+      "plan_id": "plan_fd_semiimplicit_1024",
+      "rank": 2
+    },
+    {
+      "plan_id": "plan_fv_cn_512",
+      "rank": 3
+    },
+    {
+      "plan_id": "plan_fd_backward_euler_512",
+      "rank": 4
+    },
+    {
+      "plan_id": "plan_fd_cn_1024",
+      "rank": 5
+    }
+  ]
+}

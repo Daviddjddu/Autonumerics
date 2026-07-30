@@ -1,0 +1,244 @@
+{
+  "abstain": false,
+  "abstention_reason": null,
+  "batch_job_label": "original24_main_agent_batch_gpt41_v2_20260713",
+  "blind_evaluator_version": "0.2.0-sidecar",
+  "candidate_pool_scope": "main",
+  "equivalent_preferred_set": [
+    "candidate_C"
+  ],
+  "evaluator_mode_version": "agent_blind_evaluator_v2",
+  "experiment_label": "original24_main_agent_batch_gpt41_v2_20260713",
+  "global_warnings": [
+    "No candidate provides solution arrays, error diagnostics, or refinement evidence; all numerical verification scores are limited by lack of direct output validation."
+  ],
+  "input_manifest_hash": "2653eff6c69ff21a4fe4d5475230a45ecfac5a0883015f98747998dea36e0a93",
+  "locked": true,
+  "mode": "agent_blind_evaluator",
+  "model": "gpt-4.1",
+  "problem_id": "heat_1d_neumann_cosine",
+  "prompt_sha256": "918d0d891a98865f8381822ce95d89cfb869bac9a41aaa5059882e22308cbc09",
+  "ranking": [
+    {
+      "candidate_id": "candidate_C",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 1,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Solver-only runtime is low (0.011s); no retries or restarts."
+        ],
+        "implementation_fidelity": [
+          "Plan, code summary, and execution metadata indicate correct PDE, BCs, and method; no evidence of mismatch."
+        ],
+        "method_pde_compatibility": [
+          "Quadratic FEM with Crank-Nicolson is suitable for 1D heat equation with Neumann BCs; high spatial and temporal order."
+        ],
+        "numerical_verification": [
+          "No solution or error diagnostics available; successful execution and plausible method/parameter match only."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 3,
+        "implementation_fidelity": 16,
+        "method_pde_compatibility": 20,
+        "numerical_verification": 18,
+        "total": 57
+      },
+      "strengths": [
+        "High-order spatial and temporal discretization",
+        "Appropriate method for problem type",
+        "Successful execution"
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "No direct evidence of solution quality or BC/IC satisfaction"
+      ],
+      "weaknesses": [
+        "No numerical diagnostics or refinement evidence"
+      ]
+    },
+    {
+      "candidate_id": "candidate_D",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 2,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Solver-only runtime is very low (0.0012s); no retries or restarts."
+        ],
+        "implementation_fidelity": [
+          "Plan, code summary, and execution metadata indicate correct PDE, BCs, and method; no evidence of mismatch."
+        ],
+        "method_pde_compatibility": [
+          "Chebyshev spectral method with IMEX BDF2 is suitable for 1D heat equation with Neumann BCs; method is appropriate."
+        ],
+        "numerical_verification": [
+          "No solution or error diagnostics; successful execution and plausible method/parameter match only."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 4,
+        "implementation_fidelity": 15,
+        "method_pde_compatibility": 19,
+        "numerical_verification": 16,
+        "total": 54
+      },
+      "strengths": [
+        "Spectral method with appropriate time stepping",
+        "Successful execution"
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "No direct evidence of solution quality or BC/IC satisfaction"
+      ],
+      "weaknesses": [
+        "No numerical diagnostics or refinement evidence"
+      ]
+    },
+    {
+      "candidate_id": "candidate_E",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 3,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Solver-only runtime is very low (0.0011s); no retries or restarts."
+        ],
+        "implementation_fidelity": [
+          "Plan, code summary, and execution metadata indicate correct PDE, BCs, and method; no evidence of mismatch."
+        ],
+        "method_pde_compatibility": [
+          "Chebyshev spectral method with backward Euler is suitable for 1D heat equation with Neumann BCs; method is appropriate but lower temporal order."
+        ],
+        "numerical_verification": [
+          "No solution or error diagnostics; successful execution and plausible method/parameter match only."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 4,
+        "implementation_fidelity": 15,
+        "method_pde_compatibility": 18,
+        "numerical_verification": 15,
+        "total": 52
+      },
+      "strengths": [
+        "Spectral method appropriate for problem",
+        "Successful execution"
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "No direct evidence of solution quality or BC/IC satisfaction"
+      ],
+      "weaknesses": [
+        "Lower temporal order than other candidates",
+        "No numerical diagnostics or refinement evidence"
+      ]
+    },
+    {
+      "candidate_id": "candidate_B",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 4,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Solver-only runtime is low (0.0087s); no retries or restarts."
+        ],
+        "implementation_fidelity": [
+          "Plan, code summary, and execution metadata indicate correct PDE, BCs, and method; no evidence of mismatch."
+        ],
+        "method_pde_compatibility": [
+          "Finite difference Crank-Nicolson is suitable for 1D heat equation with Neumann BCs; method is standard but lower spatial resolution."
+        ],
+        "numerical_verification": [
+          "No solution or error diagnostics; successful execution and plausible method/parameter match only."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 3,
+        "implementation_fidelity": 15,
+        "method_pde_compatibility": 17,
+        "numerical_verification": 14,
+        "total": 49
+      },
+      "strengths": [
+        "Standard method for problem type",
+        "Successful execution"
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "No direct evidence of solution quality or BC/IC satisfaction"
+      ],
+      "weaknesses": [
+        "Lower spatial resolution than some candidates",
+        "No numerical diagnostics or refinement evidence"
+      ]
+    },
+    {
+      "candidate_id": "candidate_A",
+      "evidence_strength": "strong",
+      "evidence_used": [
+        "execution_log_summary"
+      ],
+      "relative_rank": 5,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "No execution; not applicable."
+        ],
+        "implementation_fidelity": [
+          "No code or output; cannot verify implementation."
+        ],
+        "method_pde_compatibility": [
+          "No evidence of correct method or parameters due to failure."
+        ],
+        "numerical_verification": [
+          "Execution failed with nonfinite/overflow; no output produced."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 0,
+        "implementation_fidelity": 0,
+        "method_pde_compatibility": 0,
+        "numerical_verification": 0,
+        "total": 0
+      },
+      "strengths": [],
+      "validity": "rejected",
+      "warnings": [
+        "Candidate is rejected due to execution failure"
+      ],
+      "weaknesses": [
+        "Execution failed; no output or diagnostics"
+      ]
+    }
+  ],
+  "seed": 20260713,
+  "selected_candidate_id": "candidate_C",
+  "selection_basis": [
+    "All accepted candidates lack numerical diagnostics; selection is based on method suitability, implementation fidelity, and successful execution.",
+    "Candidate_C uses a high-order FEM with Crank-Nicolson, which is highly compatible with the problem and offers the best balance of method and implementation evidence among accepted candidates."
+  ],
+  "temperature": 0.0,
+  "timestamp_utc": "2026-07-13T17:44:09.855924+00:00"
+}

@@ -1,0 +1,44 @@
+{
+  "plan_id": "plan_fd_adi_128",
+  "description": "Finite difference spatial discretization with 128x128 grid and Alternating Direction Implicit (ADI) time stepping for efficient implicit treatment of diffusion.",
+  "literature_reference": "Strikwerda (2004), implicit finite-difference schemes.",
+  "spatial_discretization": {
+    "scheme": "finite_difference",
+    "Nx": 128,
+    "Ny": 128,
+    "Nz": null,
+    "order": 2,
+    "extra_parameters": {
+      "staggered_grid": true,
+      "periodic_bc": true
+    }
+  },
+  "time_stepping": {
+    "method": "ADI",
+    "dt": 0.01,
+    "Nt": 100,
+    "t_final": 1.0,
+    "explicit_or_implicit": "implicit",
+    "order": 2,
+    "extra_parameters": {
+      "pressure_projection": true,
+      "output_dt": 0.01
+    }
+  },
+  "_plan_evaluation": {
+    "plan_id": "plan_fd_adi_128",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "ADI is a reasonable multidimensional diffusion strategy.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  "_llm_score": 98,
+  "_llm_score_rationale": "ADI is efficient and stable for multidimensional diffusion, and the 128x128 grid is adequate. Second-order accuracy in time is a plus. Pre-execution evaluation is fully positive."
+}

@@ -1,0 +1,213 @@
+[
+  {
+    "plan_id": "plan_01_fem_p1_uniform",
+    "description": "Low-order conforming Galerkin finite element method with linear (P1) elements on an unstructured mesh refined near the reentrant corner",
+    "literature_reference": "Brenner & Scott (2008), conforming Galerkin finite elements.",
+    "spatial_discretization": {
+      "scheme": "finite_element_galerkin",
+      "Nx": 5000,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "mesh_type": "unstructured triangular mesh",
+        "mesh_refinement": "graded refinement near reentrant corner to resolve singularity",
+        "domain_description": "L-shaped domain with hole [0,1]x[-1,0] removed"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    },
+    "_plan_evaluation": {
+      "plan_id": "plan_01_fem_p1_uniform",
+      "verdict": "accept",
+      "total_score": 100.0,
+      "stability_score": 100,
+      "geometry_score": 100,
+      "resolution_score": 100,
+      "cost_score": 100,
+      "red_flags": [],
+      "recommended_changes": [],
+      "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+      "operator_compatibility_score": 100,
+      "stability_proxies": {}
+    },
+    "_llm_score": 100,
+    "_llm_score_rationale": "Conforming P1 FEM with mesh refinement near the singularity is robust, stable, and well-suited for the L-shaped domain. Pre-execution evaluation found no issues."
+  },
+  {
+    "plan_id": "plan_02_fem_p2_adaptive",
+    "description": "Higher-order conforming Galerkin FEM with quadratic (P2) elements and adaptive mesh refinement near the singularity",
+    "literature_reference": "Brenner & Scott (2008), conforming Galerkin finite elements.",
+    "spatial_discretization": {
+      "scheme": "finite_element_galerkin",
+      "Nx": 2000,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "mesh_type": "unstructured triangular mesh",
+        "mesh_refinement": "adaptive refinement driven by a posteriori error estimator near reentrant corner",
+        "domain_description": "L-shaped domain with hole [0,1]x[-1,0] removed"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    },
+    "_plan_evaluation": {
+      "plan_id": "plan_02_fem_p2_adaptive",
+      "verdict": "accept",
+      "total_score": 100.0,
+      "stability_score": 100,
+      "geometry_score": 100,
+      "resolution_score": 100,
+      "cost_score": 100,
+      "red_flags": [],
+      "recommended_changes": [],
+      "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+      "operator_compatibility_score": 100,
+      "stability_proxies": {}
+    },
+    "_llm_score": 100,
+    "_llm_score_rationale": "Quadratic FEM with adaptive refinement is highly suitable for resolving the reentrant singularity, offering higher accuracy and efficiency. Pre-execution evaluation is fully positive."
+  },
+  {
+    "plan_id": "plan_04_fd_5pt_uniform",
+    "description": "Second-order finite difference method on a uniform Cartesian grid with 5-point Laplacian stencil and Dirichlet boundary conditions",
+    "literature_reference": "Strikwerda (2004), finite-difference elliptic discretizations.",
+    "spatial_discretization": {
+      "scheme": "finite_difference_poisson",
+      "Nx": 128,
+      "Ny": 128,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_type": "uniform Cartesian grid",
+        "domain_masking": "exclude points inside removed rectangular region",
+        "boundary_condition_type": "Dirichlet from exact singular solution"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    },
+    "_plan_evaluation": {
+      "plan_id": "plan_04_fd_5pt_uniform",
+      "verdict": "accept",
+      "total_score": 100.0,
+      "stability_score": 100,
+      "geometry_score": 100,
+      "resolution_score": 100,
+      "cost_score": 100,
+      "red_flags": [],
+      "recommended_changes": [],
+      "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+      "operator_compatibility_score": 100,
+      "stability_proxies": {}
+    },
+    "_llm_score": 100,
+    "_llm_score_rationale": "The classical 5-point finite difference method is stable and efficient for Laplace problems, and domain masking handles the geometry. Pre-execution evaluation is fully positive."
+  },
+  {
+    "plan_id": "plan_05_fd_9pt_compact",
+    "description": "Fourth-order compact finite difference scheme with 9-point stencil on uniform grid to improve accuracy near singularity",
+    "literature_reference": "Strikwerda (2004), finite-difference elliptic discretizations.",
+    "spatial_discretization": {
+      "scheme": "finite_difference_poisson",
+      "Nx": 256,
+      "Ny": 256,
+      "Nz": null,
+      "order": 4,
+      "extra_parameters": {
+        "grid_type": "uniform Cartesian grid",
+        "stencil": "9-point compact Laplacian",
+        "domain_masking": "exclude points inside removed rectangular region",
+        "boundary_condition_type": "Dirichlet from exact singular solution"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    },
+    "_plan_evaluation": {
+      "plan_id": "plan_05_fd_9pt_compact",
+      "verdict": "accept",
+      "total_score": 100.0,
+      "stability_score": 100,
+      "geometry_score": 100,
+      "resolution_score": 100,
+      "cost_score": 100,
+      "red_flags": [],
+      "recommended_changes": [],
+      "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+      "operator_compatibility_score": 100,
+      "stability_proxies": {}
+    },
+    "_llm_score": 100,
+    "_llm_score_rationale": "Fourth-order compact finite difference improves accuracy, and the plan is stable and efficient for this elliptic problem. Pre-execution evaluation is fully positive."
+  },
+  {
+    "plan_id": "plan_08_fem_hp_refinement",
+    "description": "hp-FEM combining mesh refinement and polynomial degree elevation to resolve singularity efficiently",
+    "literature_reference": "Brenner & Scott (2008), conforming Galerkin finite elements.",
+    "spatial_discretization": {
+      "scheme": "finite_element_galerkin",
+      "Nx": 1500,
+      "Ny": null,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "mesh_type": "unstructured triangular mesh",
+        "hp_strategy": "local h-refinement near corner and p-refinement elsewhere",
+        "domain_description": "L-shaped domain with hole [0,1]x[-1,0] removed"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    },
+    "_plan_evaluation": {
+      "plan_id": "plan_08_fem_hp_refinement",
+      "verdict": "accept",
+      "total_score": 98.8,
+      "stability_score": 100,
+      "geometry_score": 100,
+      "resolution_score": 100,
+      "cost_score": 92,
+      "red_flags": [],
+      "recommended_changes": [],
+      "reasoning_summary": "Grid is cheap but may be too coarse for multidimensional accuracy.",
+      "operator_compatibility_score": 100,
+      "stability_proxies": {}
+    },
+    "_llm_score": 98,
+    "_llm_score_rationale": "hp-FEM is theoretically optimal for singularities, but the pre-execution evaluation notes possible under-resolution due to coarse grid, slightly reducing efficiency. Still highly suitable."
+  }
+]

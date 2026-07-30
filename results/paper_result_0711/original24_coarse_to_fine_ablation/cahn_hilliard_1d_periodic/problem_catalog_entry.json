@@ -1,0 +1,33 @@
+{
+  "id": "cahn_hilliard_1d_periodic",
+  "family": "cahn_hilliard",
+  "dimension": 1,
+  "order": 4,
+  "time_dependent": true,
+  "linear": false,
+  "stiff": true,
+  "parameters": {
+    "eps": 0.01
+  },
+  "domain": {
+    "x": [
+      0.0,
+      1.0
+    ]
+  },
+  "t_span": [
+    0.0,
+    0.1
+  ],
+  "boundary_conditions": {
+    "type": "periodic"
+  },
+  "analytic_solution": null,
+  "initial_condition": {
+    "expression": "0.1 * cos(2*pi*x)",
+    "space_variables": [
+      "x"
+    ]
+  },
+  "description": "Solve the 1D Cahn–Hilliard equation on x∈[0,1], t∈[0,0.1], with periodic BCs:\n    u_t = −( eps^2 u_xxxx + (u^3 − u)_xx ).\n    Take eps=0.01 and initial condition u(x,0)=0.1 cos(2πx).\n    No analytic solution is provided; evaluate solutions via discrete residual and/or mass conservation."
+}

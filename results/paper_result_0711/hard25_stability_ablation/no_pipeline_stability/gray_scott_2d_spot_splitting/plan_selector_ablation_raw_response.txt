@@ -1,0 +1,9 @@
+{
+  "best_plan_id": "plan_06_fem_crank_nicolson",
+  "reasoning": "Among the successfully executed plans, plan_06_fem_crank_nicolson achieves the lowest residual_l2 (5.12e-5) and relative_residual (9.31e-5), outperforming plan_04_spectral_etdrk4 (residual_l2 = 5.63e-5, relative_residual = 1.04e-4) and plan_09_fdm_implicit_runge_kutta (residual_l2 = 8.58e-3, relative_residual = 1.53e-2) by a significant margin in accuracy. Its runtime (20.10s) is also the fastest among the successful runs. Since there is no analytic solution, residual errors are the primary metric, and plan_06_fem_crank_nicolson provides both the highest accuracy and best efficiency.",
+  "ranking": [
+    {"plan_id": "plan_06_fem_crank_nicolson", "rank": 1},
+    {"plan_id": "plan_04_spectral_etdrk4", "rank": 2},
+    {"plan_id": "plan_09_fdm_implicit_runge_kutta", "rank": 3}
+  ]
+}

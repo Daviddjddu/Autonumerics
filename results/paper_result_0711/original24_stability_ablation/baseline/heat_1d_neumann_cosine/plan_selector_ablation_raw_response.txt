@@ -1,0 +1,11 @@
+{
+  "best_plan_id": "plan_finite_volume_crank_nicolson",
+  "reasoning": "Among all evaluated plans, 'plan_finite_volume_crank_nicolson' achieves the lowest L2 error (6.91e-6) and max error (5.67e-6), indicating the highest accuracy. Its runtime (13.42s) is also competitive, being faster than most other accurate plans. All plans use stable implicit time-stepping (Crank-Nicolson or backward Euler) and appropriate Neumann boundary conditions. The 'plan_fd_crank_nicolson_mediumres' is also accurate (L2 error 1.50e-5) but less so than the finite volume plan, and is slower. The 'plan_fem_crank_nicolson' is less accurate (L2 error 6.72e-5). Both spectral plans have extremely large errors, indicating a likely implementation or compatibility issue (e.g., with Chebyshev collocation or cosine transform for this problem), so they are ruled out. Therefore, the finite volume Crank-Nicolson plan is the best, balancing highest accuracy and good efficiency.",
+  "ranking": [
+    {"plan_id": "plan_finite_volume_crank_nicolson", "rank": 1},
+    {"plan_id": "plan_fd_crank_nicolson_mediumres", "rank": 2},
+    {"plan_id": "plan_fem_crank_nicolson", "rank": 3},
+    {"plan_id": "plan_spectral_fourier_backward_euler", "rank": 4},
+    {"plan_id": "plan_spectral_chebyshev_crank_nicolson", "rank": 5}
+  ]
+}

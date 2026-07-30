@@ -1,0 +1,52 @@
+[
+  {
+    "plan_id": "plan_1_fvm_runge_kutta_3",
+    "score": 85,
+    "rationale": "This plan uses a robust finite volume method with MUSCL and HLLC, which is well-suited for strong shocks and contact discontinuities. The grid is sufficiently fine for the double Mach reflection problem, and the method is standard and clear to implement. However, it is only second-order accurate in space."
+  },
+  {
+    "plan_id": "plan_2_fvm_weno5_runge_kutta_4",
+    "score": 92,
+    "rationale": "Fifth-order WENO with Roe and fourth-order Runge-Kutta provides high accuracy and excellent shock-capturing. The grid is slightly coarser, but the high-order scheme compensates. This plan balances accuracy, cost, and clarity very well for this benchmark."
+  },
+  {
+    "plan_id": "plan_3_fvm_muscl_hll_implicit_euler",
+    "score": 68,
+    "rationale": "Implicit Euler allows larger time steps but is only first-order accurate in time, which is a drawback for this highly dynamic, shock-dominated problem. The grid is also relatively coarse, and HLL is more diffusive than HLLC or Roe."
+  },
+  {
+    "plan_id": "plan_4_dg_p3_runge_kutta_3",
+    "score": 87,
+    "rationale": "DG with degree 3 polynomials and explicit third-order Runge-Kutta is highly accurate and suitable for complex shock interactions. The grid is coarse, but the high order compensates. Implementation is more complex but standard for this problem."
+  },
+  {
+    "plan_id": "plan_5_fd_weno5_runge_kutta_3",
+    "score": 90,
+    "rationale": "Fifth-order WENO finite difference with a fine grid is highly accurate for shocks and discontinuities. The method is efficient and widely used for this class of problems, though boundary conditions may be more challenging than in FVM."
+  },
+  {
+    "plan_id": "plan_6_fvm_muscl_hllc_runge_kutta_2",
+    "score": 83,
+    "rationale": "Very fine grid and robust FVM with HLLC and MUSCL, but only second-order in both space and time. This will be accurate due to the resolution, but computational cost is high for the order of accuracy."
+  },
+  {
+    "plan_id": "plan_7_spectral_difference_p2_runge_kutta_4",
+    "score": 78,
+    "rationale": "Spectral difference methods can be highly accurate, but the grid is quite coarse and polynomial degree is moderate. Implementation is more complex, and Roe flux may have issues with strong shocks without entropy fixes."
+  },
+  {
+    "plan_id": "plan_8_fvm_roe_weno3_runge_kutta_3",
+    "score": 80,
+    "rationale": "Third-order WENO with Roe is a solid choice, but lower order than WENO5 and grid is less fine than the best plans. Still, it balances accuracy and cost reasonably well."
+  },
+  {
+    "plan_id": "plan_9_fvm_muscl_hll_implicit_crank_nicolson",
+    "score": 72,
+    "rationale": "Crank-Nicolson is second-order and implicit, allowing larger time steps, but HLL is more diffusive and the grid is coarse. Implicit methods are less common for this type of hyperbolic problem due to complexity and potential for spurious oscillations."
+  },
+  {
+    "plan_id": "plan_10_dg_p2_lax_friedrichs_runge_kutta_4",
+    "score": 83,
+    "rationale": "DG with degree 2 and fourth-order Runge-Kutta is accurate and robust, though global Lax-Friedrichs flux is more diffusive than local variants. The grid is reasonable, and the method is well-suited for this benchmark."
+  }
+]

@@ -1,0 +1,43 @@
+{
+  "plan_id": "plan_fd_imex_80x80",
+  "description": "Finite difference with second-order central differences in space and IMEX time stepping (implicit diffusion, explicit zero advection) on an 80x80 grid",
+  "literature_reference": null,
+  "spatial_discretization": {
+    "scheme": "finite_difference",
+    "Nx": 80,
+    "Ny": 80,
+    "Nz": null,
+    "order": 2,
+    "extra_parameters": {
+      "stencil": "central_5_point_laplacian",
+      "boundary_conditions": "periodic"
+    }
+  },
+  "time_stepping": {
+    "method": "IMEX Euler",
+    "dt": 0.005,
+    "Nt": 100,
+    "t_final": 0.5,
+    "explicit_or_implicit": "semi-implicit",
+    "order": 1,
+    "extra_parameters": {
+      "notes": "Implicit treatment of diffusion for stability, explicit for other terms (none here)"
+    }
+  },
+  "_plan_evaluation": {
+    "plan_id": "plan_fd_imex_80x80",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  "_llm_score": 100,
+  "_llm_score_rationale": "IMEX Euler is well-suited for diffusion-dominated problems, providing stability with reasonable efficiency. The 80x80 grid is sufficient, and pre-execution evaluation is fully positive."
+}

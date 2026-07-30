@@ -1,0 +1,50 @@
+{
+  "plan_id": "plan_spectral_imex_cn",
+  "description": "Fourier spectral discretization with IMEX Crank-Nicolson for linear term and explicit RK for nonlinear term",
+  "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+  "spatial_discretization": {
+    "scheme": "spectral",
+    "Nx": 256,
+    "Ny": null,
+    "Nz": null,
+    "order": null,
+    "extra_parameters": {
+      "basis": "Fourier",
+      "domain": [
+        -20.0,
+        20.0
+      ],
+      "boundary_conditions": "periodic",
+      "dealiasing": "2/3 rule"
+    }
+  },
+  "time_stepping": {
+    "method": "IMEX",
+    "dt": 0.001,
+    "Nt": 1000,
+    "t_final": 1.0,
+    "explicit_or_implicit": "semi-implicit",
+    "order": 2,
+    "extra_parameters": {
+      "implicit_part": "Crank-Nicolson for u_xxx",
+      "explicit_part": "RK2 for nonlinear 6*u*u_x",
+      "output_dt": 0.001
+    }
+  },
+  "_plan_evaluation": {
+    "plan_id": "plan_spectral_imex_cn",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "Periodic boundary conditions are compatible with spectral discretization.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  "_llm_score": 100,
+  "_llm_score_rationale": "Fourier spectral method with IMEX Crank-Nicolson is highly suitable for the periodic KdV equation, combining spectral accuracy with robust stability for the stiff linear term. This plan is efficient, accurate, and well-matched to the problem."
+}

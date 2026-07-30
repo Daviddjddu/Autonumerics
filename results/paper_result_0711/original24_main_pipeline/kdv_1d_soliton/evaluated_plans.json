@@ -1,0 +1,356 @@
+[
+  {
+    "plan_id": "plan_fd_imex_cn_lowres",
+    "metrics": {
+      "runtime_s": 19.272217988967896,
+      "l2_error": 4.864186360075671,
+      "max_error": 1.0000582112436687,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 2,
+      "restarts_used": 0,
+      "restart_round": 1
+    },
+    "plan": {
+      "plan_id": "plan_fd_imex_cn_lowres",
+      "description": "Low-resolution finite difference with IMEX Crank-Nicolson for linear dispersive term and explicit RK for nonlinear term",
+      "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 128,
+        "Ny": null,
+        "Nz": null,
+        "order": 4,
+        "extra_parameters": {
+          "derivative_approximations": {
+            "u_x": "fourth_order_central",
+            "u_xxx": "fourth_order_central"
+          },
+          "domain": [
+            -20.0,
+            20.0
+          ],
+          "boundary_conditions": "periodic"
+        }
+      },
+      "time_stepping": {
+        "method": "IMEX",
+        "dt": 0.005,
+        "Nt": 200,
+        "t_final": 1.0,
+        "explicit_or_implicit": "semi-implicit",
+        "order": 2,
+        "extra_parameters": {
+          "implicit_part": "Crank-Nicolson for u_xxx",
+          "explicit_part": "RK2 for nonlinear 6*u*u_x",
+          "output_dt": 0.005
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_imex_cn_lowres",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "IMEX Crank-Nicolson treats the stiff linear dispersive term implicitly, ensuring stability, while explicit RK handles the nonlinear term efficiently. Although spatial resolution is lower, the plan is robust, efficient, and well-suited for the KdV equation."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/kdv_main_rerun_2026-07-11/run_kdv_1d_soliton_2026-07-11_17-56-51/code/plan_plan_fd_imex_cn_lowres/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/kdv_main_rerun_2026-07-11/run_kdv_1d_soliton_2026-07-11_17-56-51/code/plan_plan_fd_imex_cn_lowres/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/kdv_main_rerun_2026-07-11/run_kdv_1d_soliton_2026-07-11_17-56-51/code/plan_plan_fd_imex_cn_lowres/saved_solver_Dense_R1_run.py"
+    }
+  },
+  {
+    "plan_id": "plan_spectral_imex_cn",
+    "metrics": {
+      "runtime_s": 12.969252824783325,
+      "l2_error": 0.530276951965484,
+      "max_error": 0.22511890668231327,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 2,
+      "restarts_used": 0,
+      "restart_round": 1
+    },
+    "plan": {
+      "plan_id": "plan_spectral_imex_cn",
+      "description": "Fourier spectral discretization with IMEX Crank-Nicolson for linear term and explicit RK for nonlinear term",
+      "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+      "spatial_discretization": {
+        "scheme": "spectral",
+        "Nx": 256,
+        "Ny": null,
+        "Nz": null,
+        "order": null,
+        "extra_parameters": {
+          "basis": "Fourier",
+          "domain": [
+            -20.0,
+            20.0
+          ],
+          "boundary_conditions": "periodic",
+          "dealiasing": "2/3 rule"
+        }
+      },
+      "time_stepping": {
+        "method": "IMEX",
+        "dt": 0.001,
+        "Nt": 1000,
+        "t_final": 1.0,
+        "explicit_or_implicit": "semi-implicit",
+        "order": 2,
+        "extra_parameters": {
+          "implicit_part": "Crank-Nicolson for u_xxx",
+          "explicit_part": "RK2 for nonlinear 6*u*u_x",
+          "output_dt": 0.001
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_spectral_imex_cn",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "Periodic boundary conditions are compatible with spectral discretization.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Fourier spectral method with IMEX Crank-Nicolson is highly suitable for the periodic KdV equation, combining spectral accuracy with robust stability for the stiff linear term. This plan is efficient, accurate, and well-matched to the problem."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/kdv_main_rerun_2026-07-11/run_kdv_1d_soliton_2026-07-11_17-56-51/code/plan_plan_spectral_imex_cn/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/kdv_main_rerun_2026-07-11/run_kdv_1d_soliton_2026-07-11_17-56-51/code/plan_plan_spectral_imex_cn/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/kdv_main_rerun_2026-07-11/run_kdv_1d_soliton_2026-07-11_17-56-51/code/plan_plan_spectral_imex_cn/saved_solver_Dense_R1_run.py"
+    }
+  },
+  {
+    "plan_id": "plan_fd_imex_sdirk_medium",
+    "metrics": {
+      "runtime_s": 17.003737211227417,
+      "l2_error": 5.064442621085325,
+      "max_error": 0.999615560288909,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 2,
+      "restarts_used": 0,
+      "restart_round": 1
+    },
+    "plan": {
+      "plan_id": "plan_fd_imex_sdirk_medium",
+      "description": "Medium-resolution finite difference with IMEX SDIRK method for stiff linear dispersive term and explicit RK for nonlinear term",
+      "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 256,
+        "Ny": null,
+        "Nz": null,
+        "order": 4,
+        "extra_parameters": {
+          "derivative_approximations": {
+            "u_x": "fourth_order_central",
+            "u_xxx": "fourth_order_central"
+          },
+          "domain": [
+            -20.0,
+            20.0
+          ],
+          "boundary_conditions": "periodic"
+        }
+      },
+      "time_stepping": {
+        "method": "IMEX-SDIRK",
+        "dt": 0.002,
+        "Nt": 500,
+        "t_final": 1.0,
+        "explicit_or_implicit": "semi-implicit",
+        "order": 3,
+        "extra_parameters": {
+          "implicit_part": "SDIRK for u_xxx",
+          "explicit_part": "RK for nonlinear 6*u*u_x",
+          "output_dt": 0.001
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_imex_sdirk_medium",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "IMEX SDIRK efficiently and robustly treats the stiff linear dispersive term, while explicit RK handles the nonlinear term. This plan is stable, accurate, and computationally efficient for the KdV equation."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/kdv_main_rerun_2026-07-11/run_kdv_1d_soliton_2026-07-11_17-56-51/code/plan_plan_fd_imex_sdirk_medium/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/kdv_main_rerun_2026-07-11/run_kdv_1d_soliton_2026-07-11_17-56-51/code/plan_plan_fd_imex_sdirk_medium/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/kdv_main_rerun_2026-07-11/run_kdv_1d_soliton_2026-07-11_17-56-51/code/plan_plan_fd_imex_sdirk_medium/saved_solver_Dense_R1_run.py"
+    }
+  },
+  {
+    "plan_id": "plan_fd_rk4_medium",
+    "metrics": {
+      "runtime_s": 14.149530172348022,
+      "l2_error": 2.7722717298022797e-05,
+      "max_error": 1.2969635079185249e-05,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 2,
+      "restarts_used": 0,
+      "restart_round": 1
+    },
+    "plan": {
+      "plan_id": "plan_fd_rk4_medium",
+      "description": "Medium-resolution finite difference with classical explicit RK4 time stepping",
+      "literature_reference": "Strikwerda (2004), standard Runge-Kutta time integration for nonstiff semi-discrete systems.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 256,
+        "Ny": null,
+        "Nz": null,
+        "order": 4,
+        "extra_parameters": {
+          "derivative_approximations": {
+            "u_x": "fourth_order_central",
+            "u_xxx": "fourth_order_central"
+          },
+          "domain": [
+            -20.0,
+            20.0
+          ],
+          "boundary_conditions": "periodic"
+        }
+      },
+      "time_stepping": {
+        "method": "RK4",
+        "dt": 0.001,
+        "Nt": 1000,
+        "t_final": 1.0,
+        "explicit_or_implicit": "explicit",
+        "order": 4,
+        "extra_parameters": {
+          "cfl_condition": "dt chosen to satisfy stability for nonlinear advection and dispersive terms",
+          "output_dt": 0.001
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_rk4_medium",
+        "verdict": "accept_with_modification",
+        "total_score": 90.2,
+        "stability_score": 72,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [
+          "Explicit stepping for a high-order operator is vulnerable to severe timestep restrictions."
+        ],
+        "recommended_changes": [
+          "Use semi-implicit, IMEX, ETD, or spectral implicit treatment."
+        ],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 90,
+      "_llm_score_rationale": "Explicit RK4 with high-order finite differences is accurate and efficient for nonstiff problems, but the explicit treatment of the third derivative imposes severe timestep restrictions for stability. Acceptable, but a semi-implicit or spectral method would be preferable."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/kdv_main_rerun_2026-07-11/run_kdv_1d_soliton_2026-07-11_17-56-51/code/plan_plan_fd_rk4_medium/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/kdv_main_rerun_2026-07-11/run_kdv_1d_soliton_2026-07-11_17-56-51/code/plan_plan_fd_rk4_medium/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/kdv_main_rerun_2026-07-11/run_kdv_1d_soliton_2026-07-11_17-56-51/code/plan_plan_fd_rk4_medium/saved_solver_Dense_R1_run.py"
+    }
+  },
+  {
+    "plan_id": "plan_fd_rk3_highres",
+    "metrics": {
+      "runtime_s": 73.35276579856873,
+      "l2_error": 77.46332360004934,
+      "max_error": 10.499969483663595,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 5,
+      "restarts_used": 0,
+      "restart_round": 1
+    },
+    "plan": {
+      "plan_id": "plan_fd_rk3_highres",
+      "description": "High-resolution finite difference with third-order strong stability preserving Runge-Kutta (SSP-RK3)",
+      "literature_reference": "Strikwerda (2004), SSP-RK3 for nonlinear dispersive PDEs.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 512,
+        "Ny": null,
+        "Nz": null,
+        "order": 6,
+        "extra_parameters": {
+          "derivative_approximations": {
+            "u_x": "sixth_order_central",
+            "u_xxx": "sixth_order_central"
+          },
+          "domain": [
+            -20.0,
+            20.0
+          ],
+          "boundary_conditions": "periodic"
+        }
+      },
+      "time_stepping": {
+        "method": "SSP-RK3",
+        "dt": 0.0005,
+        "Nt": 2000,
+        "t_final": 1.0,
+        "explicit_or_implicit": "explicit",
+        "order": 3,
+        "extra_parameters": {
+          "cfl_condition": "dt chosen for nonlinear stability with high-order spatial discretization",
+          "output_dt": 0.001
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_rk3_highres",
+        "verdict": "accept_with_modification",
+        "total_score": 90.2,
+        "stability_score": 72,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [
+          "Explicit stepping for a high-order operator is vulnerable to severe timestep restrictions."
+        ],
+        "recommended_changes": [
+          "Use semi-implicit, IMEX, ETD, or spectral implicit treatment."
+        ],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 90,
+      "_llm_score_rationale": "High spatial resolution and SSP-RK3 provide good accuracy and stability for nonlinear dispersive PDEs, but explicit stepping for the third derivative is still vulnerable to timestep restrictions. Acceptable, but could be improved with an IMEX or spectral approach."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/kdv_main_rerun_2026-07-11/run_kdv_1d_soliton_2026-07-11_17-56-51/code/plan_plan_fd_rk3_highres/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/kdv_main_rerun_2026-07-11/run_kdv_1d_soliton_2026-07-11_17-56-51/code/plan_plan_fd_rk3_highres/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/kdv_main_rerun_2026-07-11/run_kdv_1d_soliton_2026-07-11_17-56-51/code/plan_plan_fd_rk3_highres/saved_solver_Dense_R1_run.py"
+    }
+  }
+]

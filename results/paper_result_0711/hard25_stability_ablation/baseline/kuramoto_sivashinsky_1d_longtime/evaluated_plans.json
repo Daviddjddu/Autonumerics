@@ -1,0 +1,358 @@
+[
+  {
+    "plan_id": "plan_01_etdrk4_spectral",
+    "plan": {
+      "plan_id": "plan_01_etdrk4_spectral",
+      "description": "Fourier spectral spatial discretization with ETDRK4 exponential time differencing for stiff nonlinear KS equation",
+      "literature_reference": "Trefethen (2000), spectral methods in MATLAB; ETDRK4 method for KS equation",
+      "spatial_discretization": {
+        "scheme": "fourier_spectral",
+        "Nx": 512,
+        "Ny": null,
+        "Nz": null,
+        "order": null,
+        "extra_parameters": {
+          "domain": [
+            0.0,
+            100.53096491487338
+          ],
+          "periodic": true
+        }
+      },
+      "time_stepping": {
+        "method": "ETDRK4",
+        "dt": 0.25,
+        "Nt": 400,
+        "t_final": 100.0,
+        "explicit_or_implicit": "semi-implicit",
+        "order": 4,
+        "extra_parameters": {
+          "stability": "ETDRK4 handles stiffness from 4th order derivative",
+          "notes": "dt chosen for stability and accuracy balancing long-time integration"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_01_etdrk4_spectral",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "Periodic boundary conditions are compatible with spectral discretization.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "ETDRK4 with Fourier spectral discretization is a gold-standard method for the stiff, periodic Kuramoto-Sivashinsky equation, offering excellent stability, high accuracy, and efficiency for long-time integration."
+    },
+    "error": "plan run exceeded 120 seconds",
+    "plan_timed_out": true,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 120.0,
+    "coarse_precheck_attempted": false,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": false,
+    "dense_evaluation_passed": false,
+    "last_failed_phase": "plan_timeout",
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 0
+  },
+  {
+    "plan_id": "plan_03_finite_difference_implicit_crank_nicolson",
+    "plan": {
+      "plan_id": "plan_03_finite_difference_implicit_crank_nicolson",
+      "description": "Second-order finite difference spatial discretization with implicit Crank-Nicolson time stepping",
+      "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 512,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "domain": [
+            0.0,
+            100.53096491487338
+          ],
+          "periodic": true,
+          "operators": [
+            "second_derivative",
+            "fourth_derivative"
+          ]
+        }
+      },
+      "time_stepping": {
+        "method": "Crank-Nicolson",
+        "dt": 0.5,
+        "Nt": 200,
+        "t_final": 100.0,
+        "explicit_or_implicit": "implicit",
+        "order": 2,
+        "extra_parameters": {
+          "notes": "Implicit method allows larger dt overcoming stiffness"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_03_finite_difference_implicit_crank_nicolson",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Implicit Crank-Nicolson with second-order finite differences is robust and stable for stiff, high-order PDEs, though less accurate than spectral methods for smooth periodic problems."
+    },
+    "metrics": {
+      "runtime_s": 49.440372943878174,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 101535865857802.06,
+      "relative_residual": 237544.84824560158,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "final_code_path": "corrected_results/ablation_study_hard25/stability_paired_rerun_last10/ablation_2026-07-10_15-19-16/baseline/run_kuramoto_sivashinsky_1d_longtime_2026-07-10_16-03-35/code/plan_plan_03_finite_difference_implicit_crank_nicolson/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 3,
+    "total_dense_attempts": 1,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 49.59559226036072
+  },
+  {
+    "plan_id": "plan_04_finite_volume_upwind_semi_implicit",
+    "plan": {
+      "plan_id": "plan_04_finite_volume_upwind_semi_implicit",
+      "description": "Finite volume discretization with upwind for nonlinear convection and semi-implicit treatment of linear terms",
+      "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+      "spatial_discretization": {
+        "scheme": "finite_volume",
+        "Nx": 256,
+        "Ny": null,
+        "Nz": null,
+        "order": 1,
+        "extra_parameters": {
+          "domain": [
+            0.0,
+            100.53096491487338
+          ],
+          "periodic": true,
+          "flux_treatment": "upwind for nonlinear term"
+        }
+      },
+      "time_stepping": {
+        "method": "IMEX RK2",
+        "dt": 0.1,
+        "Nt": 1000,
+        "t_final": 100.0,
+        "explicit_or_implicit": "semi-implicit",
+        "order": 2,
+        "extra_parameters": {
+          "notes": "Explicit for nonlinear convection, implicit for stiff linear terms"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_04_finite_volume_upwind_semi_implicit",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Semi-implicit IMEX with upwind finite volume is stable and robust for nonlinear convection and stiff linear terms, providing a good balance of stability and efficiency."
+    },
+    "error": "plan run exceeded 120 seconds",
+    "plan_timed_out": true,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 120.0,
+    "coarse_precheck_attempted": false,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": false,
+    "dense_evaluation_passed": false,
+    "last_failed_phase": "plan_timeout",
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 0
+  },
+  {
+    "plan_id": "plan_05_spectral_dealiasing_imex_bdf2",
+    "plan": {
+      "plan_id": "plan_05_spectral_dealiasing_imex_bdf2",
+      "description": "Fourier spectral with 2/3 dealiasing and IMEX BDF2 time stepping for stiff KS equation",
+      "literature_reference": "Trefethen (2000), spectral methods; IMEX BDF2 for stiff PDEs",
+      "spatial_discretization": {
+        "scheme": "fourier_spectral",
+        "Nx": 384,
+        "Ny": null,
+        "Nz": null,
+        "order": null,
+        "extra_parameters": {
+          "domain": [
+            0.0,
+            100.53096491487338
+          ],
+          "periodic": true,
+          "dealiasing": "2/3-rule"
+        }
+      },
+      "time_stepping": {
+        "method": "IMEX BDF2",
+        "dt": 0.2,
+        "Nt": 500,
+        "t_final": 100.0,
+        "explicit_or_implicit": "semi-implicit",
+        "order": 2,
+        "extra_parameters": {
+          "notes": "Implicit linear terms, explicit nonlinear terms"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_05_spectral_dealiasing_imex_bdf2",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "Periodic boundary conditions are compatible with spectral discretization.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "IMEX BDF2 with Fourier spectral and dealiasing is highly suitable for stiff, periodic KS equations, combining stability, accuracy, and computational efficiency."
+    },
+    "error": "plan run exceeded 120 seconds",
+    "plan_timed_out": true,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 120.0,
+    "coarse_precheck_attempted": false,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": false,
+    "dense_evaluation_passed": false,
+    "last_failed_phase": "plan_timeout",
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 0
+  },
+  {
+    "plan_id": "plan_06_fem_galerkin_implicit",
+    "plan": {
+      "plan_id": "plan_06_fem_galerkin_implicit",
+      "description": "1D periodic finite element method with Galerkin discretization and implicit backward Euler time stepping",
+      "literature_reference": "Brenner & Scott (2008), finite element methods",
+      "spatial_discretization": {
+        "scheme": "fem",
+        "Nx": 128,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "domain": [
+            0.0,
+            100.53096491487338
+          ],
+          "periodic": true,
+          "element_type": "Lagrange quadratic"
+        }
+      },
+      "time_stepping": {
+        "method": "Backward Euler",
+        "dt": 1.0,
+        "Nt": 100,
+        "t_final": 100.0,
+        "explicit_or_implicit": "implicit",
+        "order": 1,
+        "extra_parameters": {
+          "notes": "Robust implicit method for stiff problem"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_06_fem_galerkin_implicit",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Implicit FEM Galerkin is robust and stable for stiff problems, though typically less efficient than spectral methods for smooth periodic solutions."
+    },
+    "metrics": {
+      "runtime_s": 12.618376970291138,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 1.638676920149865e+101,
+      "relative_residual": 6.044479724087888e+100,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "final_code_path": "corrected_results/ablation_study_hard25/stability_paired_rerun_last10/ablation_2026-07-10_15-19-16/baseline/run_kuramoto_sivashinsky_1d_longtime_2026-07-10_16-03-35/code/plan_plan_06_fem_galerkin_implicit/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 12.78227710723877
+  }
+]

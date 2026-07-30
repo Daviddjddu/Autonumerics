@@ -1,0 +1,26 @@
+{
+  "best_plan_id": "plan_fd_backward_diffusion_explicit_reaction",
+  "reasoning": "All plans use appropriate implicit or semi-implicit time-stepping for the stiff Allen–Cahn equation and employ suitable finite difference spatial discretization. No plan violates stability or boundary condition requirements. Among all, 'plan_fd_backward_diffusion_explicit_reaction' achieves dramatically lower L2 error (0.00081) and max error (0.00366) compared to the others (next best L2 error is 0.1068), with a runtime (20.64s) comparable to the rest. Since an analytic solution is available, accuracy (L2 error) is the primary criterion, and this plan is orders of magnitude more accurate without significant runtime penalty.",
+  "ranking": [
+    {
+      "plan_id": "plan_fd_backward_diffusion_explicit_reaction",
+      "rank": 1
+    },
+    {
+      "plan_id": "plan_fd_imex_euler",
+      "rank": 2
+    },
+    {
+      "plan_id": "plan_fd_imex_rk3",
+      "rank": 3
+    },
+    {
+      "plan_id": "plan_fd_semi_implicit_rk2",
+      "rank": 4
+    },
+    {
+      "plan_id": "plan_fd_cn_implicit",
+      "rank": 5
+    }
+  ]
+}

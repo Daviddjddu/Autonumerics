@@ -1,0 +1,47 @@
+{
+  "plan_id": "plan_10_fv_high_order_tvd_runge_kutta",
+  "description": "Finite volume third-order TVD Runge-Kutta with piecewise linear reconstruction and minmod limiter for balanced accuracy and robustness",
+  "literature_reference": "LeVeque (2002), Godunov/TVD finite-volume schemes.",
+  "spatial_discretization": {
+    "scheme": "finite_volume",
+    "Nx": 100,
+    "Ny": 100,
+    "Nz": null,
+    "order": 2,
+    "extra_parameters": {
+      "reconstruction": "piecewise linear",
+      "limiter": "minmod",
+      "flux": "linear advection"
+    }
+  },
+  "time_stepping": {
+    "method": "TVD RK3",
+    "dt": 0.002,
+    "Nt": 250,
+    "t_final": 0.5,
+    "explicit_or_implicit": "explicit",
+    "order": 3,
+    "extra_parameters": {
+      "CFL": 0.5,
+      "output_dt": 0.005
+    }
+  },
+  "_plan_evaluation": {
+    "plan_id": "plan_10_fv_high_order_tvd_runge_kutta",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "The spatial discretization is compatible with transport/shock-capturing needs.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {
+      "transport_cfl_dt_a_over_dx": 0.05999999999999999
+    }
+  },
+  "_llm_score": 100,
+  "_llm_score_rationale": "High-order TVD FV with RK3 and minmod limiter is well-suited for advection, balancing accuracy, stability, and efficiency; fully accepted by pre-execution evaluation."
+}

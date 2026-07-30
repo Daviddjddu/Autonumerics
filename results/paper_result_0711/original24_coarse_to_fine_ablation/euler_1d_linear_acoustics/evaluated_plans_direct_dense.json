@@ -1,0 +1,364 @@
+[
+  {
+    "plan_id": "plan_fd_10_spectral_etdrk4",
+    "plan": {
+      "plan_id": "plan_fd_10_spectral_etdrk4",
+      "description": "Fourier spectral spatial discretization with exponential time differencing RK4 (ETDRK4) for efficient and accurate integration of linear wave system.",
+      "literature_reference": null,
+      "spatial_discretization": {
+        "scheme": "spectral",
+        "Nx": 128,
+        "Ny": null,
+        "Nz": null,
+        "order": null,
+        "extra_parameters": {
+          "basis": "Fourier",
+          "boundary_condition": "periodic"
+        }
+      },
+      "time_stepping": {
+        "method": "ETDRK4",
+        "dt": 0.01,
+        "Nt": 200,
+        "t_final": 2.0,
+        "explicit_or_implicit": "explicit",
+        "order": 4,
+        "extra_parameters": {
+          "CFL_condition": "dt chosen for stability and accuracy with spectral differentiation"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_10_spectral_etdrk4",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "Periodic boundary conditions are compatible with spectral discretization.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Spectral ETDRK4 is highly efficient and accurate for linear periodic wave systems, exploiting the problem structure for optimal performance."
+    },
+    "branch_name": "direct_dense",
+    "metrics": {
+      "branch_name": "direct_dense",
+      "runtime_s": 0.005092144012451172,
+      "l2_error": 600478741742.131,
+      "max_error": 562963953375.3994,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "coarse_precheck_attempted": false,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 1,
+    "execution_stage_runtime_s": 0.005092144012451172
+  },
+  {
+    "plan_id": "plan_fd_5_spectral_rk4",
+    "plan": {
+      "plan_id": "plan_fd_5_spectral_rk4",
+      "description": "Fourier spectral spatial discretization with 4th-order explicit Runge-Kutta time stepping exploiting periodic BCs and smooth initial data.",
+      "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+      "spatial_discretization": {
+        "scheme": "spectral",
+        "Nx": 128,
+        "Ny": null,
+        "Nz": null,
+        "order": null,
+        "extra_parameters": {
+          "basis": "Fourier",
+          "boundary_condition": "periodic"
+        }
+      },
+      "time_stepping": {
+        "method": "RK4",
+        "dt": 0.01,
+        "Nt": 200,
+        "t_final": 2.0,
+        "explicit_or_implicit": "explicit",
+        "order": 4,
+        "extra_parameters": {
+          "CFL_condition": "dt chosen for stability with spectral differentiation and wave speed c=1"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_5_spectral_rk4",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "Periodic boundary conditions are compatible with spectral discretization.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 99,
+      "_llm_score_rationale": "Fourier spectral methods are optimal for smooth, periodic problems like this; combined with RK4, this plan offers near-best accuracy and efficiency for the given PDE."
+    },
+    "branch_name": "direct_dense",
+    "metrics": {
+      "branch_name": "direct_dense",
+      "runtime_s": 0.02311396598815918,
+      "l2_error": 1.2286164919248697,
+      "max_error": 1.8174995651463197,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "coarse_precheck_attempted": false,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 1,
+    "execution_stage_runtime_s": 0.02311396598815918
+  },
+  {
+    "plan_id": "plan_fd_3_highorder_rk4",
+    "plan": {
+      "plan_id": "plan_fd_3_highorder_rk4",
+      "description": "High-order 4th-order finite difference spatial discretization with 4th-order explicit Runge-Kutta time stepping for improved accuracy.",
+      "literature_reference": "Strikwerda (2004), standard Runge-Kutta time integration for nonstiff semi-discrete systems.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 256,
+        "Ny": null,
+        "Nz": null,
+        "order": 4,
+        "extra_parameters": {
+          "stencil": "centered",
+          "boundary_condition": "periodic"
+        }
+      },
+      "time_stepping": {
+        "method": "RK4",
+        "dt": 0.005,
+        "Nt": 400,
+        "t_final": 2.0,
+        "explicit_or_implicit": "explicit",
+        "order": 4,
+        "extra_parameters": {
+          "CFL_condition": "dt chosen conservatively for stability with wave speed c=1"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_3_highorder_rk4",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 96,
+      "_llm_score_rationale": "High-order spatial discretization and RK4 time stepping provide excellent accuracy for smooth periodic solutions, at increased computational cost. Well-suited for this problem."
+    },
+    "branch_name": "direct_dense",
+    "metrics": {
+      "branch_name": "direct_dense",
+      "runtime_s": 32.33869528770447,
+      "l2_error": 1.8185948637212555,
+      "max_error": 1.8185948637222813,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 3,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "coarse_precheck_attempted": false,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 3,
+    "execution_stage_runtime_s": 32.33869528770447
+  },
+  {
+    "plan_id": "plan_fd_1_explicit_rk4",
+    "plan": {
+      "plan_id": "plan_fd_1_explicit_rk4",
+      "description": "Finite difference spatial discretization with 4th-order explicit Runge-Kutta time stepping, moderate resolution.",
+      "literature_reference": "Strikwerda (2004), standard Runge-Kutta time integration for nonstiff semi-discrete systems.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 128,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "stencil": "centered",
+          "boundary_condition": "periodic"
+        }
+      },
+      "time_stepping": {
+        "method": "RK4",
+        "dt": 0.01,
+        "Nt": 200,
+        "t_final": 2.0,
+        "explicit_or_implicit": "explicit",
+        "order": 4,
+        "extra_parameters": {
+          "CFL_condition": "dt chosen to satisfy CFL <= 0.5 for wave speed c=1"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_1_explicit_rk4",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 92,
+      "_llm_score_rationale": "Standard 2nd-order centered finite difference with RK4 is stable and accurate for this nonstiff linear wave problem, with moderate resolution and cost. Not optimal for smooth periodic data, but robust and widely used."
+    },
+    "branch_name": "direct_dense",
+    "metrics": {
+      "branch_name": "direct_dense",
+      "runtime_s": 0.013565778732299805,
+      "l2_error": 1.2286819814387673,
+      "max_error": 1.8178334767831228,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "coarse_precheck_attempted": false,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 1,
+    "execution_stage_runtime_s": 0.013565778732299805
+  },
+  {
+    "plan_id": "plan_fd_6_finite_volume_rk3",
+    "plan": {
+      "plan_id": "plan_fd_6_finite_volume_rk3",
+      "description": "Finite volume discretization with 2nd-order MUSCL reconstruction and 3rd-order explicit Runge-Kutta time stepping for conservation and robustness.",
+      "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+      "spatial_discretization": {
+        "scheme": "finite_volume",
+        "Nx": 128,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "reconstruction": "MUSCL",
+          "boundary_condition": "periodic"
+        }
+      },
+      "time_stepping": {
+        "method": "RK3",
+        "dt": 0.01,
+        "Nt": 200,
+        "t_final": 2.0,
+        "explicit_or_implicit": "explicit",
+        "order": 3,
+        "extra_parameters": {
+          "CFL_condition": "dt chosen to satisfy CFL <= 0.5 for wave speed c=1"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_6_finite_volume_rk3",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 90,
+      "_llm_score_rationale": "Finite volume with MUSCL is robust and conservative, but less accurate than spectral or high-order FD for smooth periodic data. Still a solid, stable choice."
+    },
+    "branch_name": "direct_dense",
+    "error": "Solver failed after 3 attempts in Dense_R2.\nFailure: Shape/Index Error: Solver execution failed with runtime error: too many indices for array: array is 0-dimensional, but 1 were indexed\nHint: Rebuild coarse-grid array sizes and boundary indexing carefully.",
+    "coarse_precheck_attempted": false,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": false,
+    "last_failed_phase": "dense",
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 2,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 0,
+    "execution_stage_runtime_s": 77.72288179397583
+  }
+]

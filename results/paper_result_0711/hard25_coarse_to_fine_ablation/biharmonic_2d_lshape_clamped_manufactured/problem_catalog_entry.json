@@ -1,0 +1,15 @@
+{
+  "id": "biharmonic_2d_lshape_clamped_manufactured",
+  "family": "biharmonic",
+  "dimension": 2,
+  "order": 4,
+  "time_dependent": false,
+  "linear": true,
+  "stiff": false,
+  "description": "Solve the 2D biharmonic equation Delta^2 u = f on the L-shaped domain\nOmega = (-1,1)^2 minus ([0,1] x [-1,0]).\nUse clamped boundary conditions u = 0 and du/dn = 0 on the entire boundary.\nLet the manufactured exact solution be\nu(x,y) = x^2*y^2*(x^2-1)^2*(y^2-1)^2 restricted to Omega.\nThis polynomial satisfies u = 0 and du/dn = 0 on the outer square boundary and\non the re-entrant L-shape edges x = 0, -1 <= y <= 0 and y = 0, 0 <= x <= 1.\nUse the forcing\nf(x,y) = (360*x^2-48)*y^2*(y^2-1)^2\n       + 2*(30*x^4-24*x^2+2)*(30*y^4-24*y^2+2)\n       + (360*y^2-48)*x^2*(x^2-1)^2,\nwhich is Delta^2 u for this manufactured solution.\nAnalytic solution: x^2*y^2*(x^2-1)^2*(y^2-1)^2.",
+  "targets": [
+    "higher order",
+    "irregular domain",
+    "plan robustness"
+  ]
+}

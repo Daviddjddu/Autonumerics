@@ -1,0 +1,245 @@
+[
+  {
+    "plan_id": "plan_01_fd_explicit",
+    "description": "Use a second-order central finite difference scheme for spatial discretization with 128x128 grid points and explicit RK4 time stepping with a small time step to ensure stability for the reaction-diffusion system with periodic boundary conditions.",
+    "literature_reference": "Gray and Scott (1984), standard reaction-diffusion numerical methods",
+    "spatial_discretization": {
+      "scheme": "finite_difference_central",
+      "Nx": 128,
+      "Ny": 128,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "RK4",
+      "dt": 0.0001,
+      "Nt": 10000,
+      "t_final": 1.0,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_02_fd_implicit_euler",
+    "description": "Apply second-order central finite differences on a 64x64 grid with fully implicit backward Euler time stepping to handle stiffness from diffusion terms, using periodic boundary conditions.",
+    "literature_reference": "Hundsdorfer and Verwer (2003), Numerical Solution of Time-Dependent Advection-Diffusion-Reaction Equations",
+    "spatial_discretization": {
+      "scheme": "finite_difference_central",
+      "Nx": 64,
+      "Ny": 64,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "Backward Euler",
+      "dt": 0.001,
+      "Nt": 1000,
+      "t_final": 1.0,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_03_fd_crank_nicolson",
+    "description": "Use second-order central finite differences on a 100x100 grid combined with Crank-Nicolson semi-implicit time stepping for better accuracy and stability, with periodic boundary conditions.",
+    "literature_reference": "Crank and Nicolson (1947), A practical method for numerical evaluation of solutions of partial differential equations of the heat-conduction type",
+    "spatial_discretization": {
+      "scheme": "finite_difference_central",
+      "Nx": 100,
+      "Ny": 100,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "Crank-Nicolson",
+      "dt": 0.0005,
+      "Nt": 2000,
+      "t_final": 1.0,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_04_spectral_explicit",
+    "description": "Employ Fourier spectral method in space with 128x128 modes exploiting periodic boundary conditions, combined with explicit exponential time differencing Runge-Kutta 4 (ETDRK4) for efficient handling of stiff linear diffusion and nonlinear reaction terms.",
+    "literature_reference": "Cox and Matthews (2002), Exponential time differencing for stiff systems",
+    "spatial_discretization": {
+      "scheme": "fourier_spectral",
+      "Nx": 128,
+      "Ny": 128,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "ETDRK4",
+      "dt": 0.001,
+      "Nt": 1000,
+      "t_final": 1.0,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_05_spectral_implicit",
+    "description": "Use Fourier spectral spatial discretization with 64x64 modes and implicit-explicit (IMEX) time stepping where diffusion terms are treated implicitly and nonlinear reaction terms explicitly, suitable for stiff reaction-diffusion systems with periodic BCs.",
+    "literature_reference": "Ascher, Ruuth, and Spiteri (1997), Implicit-explicit Runge-Kutta methods for time-dependent partial differential equations",
+    "spatial_discretization": {
+      "scheme": "fourier_spectral",
+      "Nx": 64,
+      "Ny": 64,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "IMEX RK",
+      "dt": 0.005,
+      "Nt": 200,
+      "t_final": 1.0,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 3,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_06_fem_crank_nicolson",
+    "description": "Discretize the domain using continuous piecewise linear finite elements on a uniform triangular mesh with approximately 2000 elements, and apply Crank-Nicolson time stepping with periodic boundary conditions enforced via mesh identification.",
+    "literature_reference": "Quarteroni and Valli (1994), Numerical Approximation of Partial Differential Equations",
+    "spatial_discretization": {
+      "scheme": "finite_element_linear",
+      "Nx": 45,
+      "Ny": 45,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "mesh_type": "triangular",
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "Crank-Nicolson",
+      "dt": 0.001,
+      "Nt": 1000,
+      "t_final": 1.0,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_07_fem_backward_euler",
+    "description": "Use linear finite elements on a structured triangular mesh with 50x50 nodes and backward Euler implicit time stepping for robustness in stiff reaction-diffusion system with periodic boundary conditions.",
+    "literature_reference": "Thomee (2006), Galerkin Finite Element Methods for Parabolic Problems",
+    "spatial_discretization": {
+      "scheme": "finite_element_linear",
+      "Nx": 50,
+      "Ny": 50,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "mesh_type": "triangular",
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "Backward Euler",
+      "dt": 0.002,
+      "Nt": 500,
+      "t_final": 1.0,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_08_fdm_splitting",
+    "description": "Apply operator splitting with second-order central finite differences on a 128x128 grid: treat diffusion implicitly with Crank-Nicolson and reaction explicitly with RK4, leveraging periodic boundary conditions.",
+    "literature_reference": "Marchuk (1990), Splitting and alternating direction methods",
+    "spatial_discretization": {
+      "scheme": "finite_difference_central",
+      "Nx": 128,
+      "Ny": 128,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "Strang splitting (Crank-Nicolson + RK4)",
+      "dt": 0.0005,
+      "Nt": 2000,
+      "t_final": 1.0,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 2,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_09_discontinuous_galerkin",
+    "description": "Use a discontinuous Galerkin method with polynomial degree 2 on a uniform triangular mesh with about 1000 elements, combined with an explicit strong stability preserving Runge-Kutta (SSP-RK3) time integrator and periodic boundary conditions.",
+    "literature_reference": "Cockburn and Shu (1998), The Runge-Kutta Discontinuous Galerkin method for conservation laws V: multidimensional systems",
+    "spatial_discretization": {
+      "scheme": "discontinuous_galerkin",
+      "Nx": 32,
+      "Ny": 32,
+      "Nz": null,
+      "order": 3,
+      "extra_parameters": {
+        "mesh_type": "triangular",
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "SSP-RK3",
+      "dt": 0.0001,
+      "Nt": 10000,
+      "t_final": 1.0,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_10_chebyshev_spectral",
+    "description": "Employ Chebyshev spectral collocation method on a 64x64 grid with periodic extension and implicit-explicit (IMEX) time stepping treating diffusion implicitly and reaction explicitly, suitable for smooth solutions and periodic BCs.",
+    "literature_reference": "Trefethen (2000), Spectral Methods in MATLAB",
+    "spatial_discretization": {
+      "scheme": "chebyshev_spectral",
+      "Nx": 64,
+      "Ny": 64,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "boundary_conditions": "periodic_extension"
+      }
+    },
+    "time_stepping": {
+      "method": "IMEX RK",
+      "dt": 0.001,
+      "Nt": 1000,
+      "t_final": 1.0,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 3,
+      "extra_parameters": {}
+    }
+  }
+]

@@ -1,0 +1,250 @@
+[
+  {
+    "plan_id": "plan_fd_explicit_central_100",
+    "description": "Use second-order central finite differences in space with 100 grid points and explicit leapfrog time stepping for the 1D wave equation with Dirichlet BCs.",
+    "literature_reference": "Strikwerda, J. C. (2004). Finite Difference Schemes and Partial Differential Equations. SIAM.",
+    "spatial_discretization": {
+      "scheme": "finite_difference_central",
+      "Nx": 100,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_conditions": "Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": "leapfrog",
+      "dt": 0.005,
+      "Nt": 1000,
+      "t_final": 5.0,
+      "explicit_or_implicit": "explicit",
+      "order": 2,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_fd_implicit_crank_nicolson_50",
+    "description": "Use second-order central finite differences in space with 50 grid points and Crank-Nicolson implicit time stepping for stable integration of the wave equation.",
+    "literature_reference": "Ascher, U. M., & Petzold, L. R. (1998). Computer Methods for Ordinary Differential Equations and Differential-Algebraic Equations. SIAM.",
+    "spatial_discretization": {
+      "scheme": "finite_difference_central",
+      "Nx": 50,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_conditions": "Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": "Crank-Nicolson",
+      "dt": 0.01,
+      "Nt": 500,
+      "t_final": 5.0,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_fem_linear_50_elements_newmark",
+    "description": "Use linear finite elements with 50 elements and Newmark-beta implicit time integration for the 1D wave equation with Dirichlet BCs.",
+    "literature_reference": "Hughes, T. J. R. (2000). The Finite Element Method: Linear Static and Dynamic Finite Element Analysis. Dover Publications.",
+    "spatial_discretization": {
+      "scheme": "finite_element_linear",
+      "Nx": 50,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "boundary_conditions": "Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": "Newmark-beta",
+      "dt": 0.02,
+      "Nt": 250,
+      "t_final": 5.0,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "beta": 0.25,
+        "gamma": 0.5
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fem_quadratic_100_elements_generalized_alpha",
+    "description": "Use quadratic finite elements with 100 elements and generalized-alpha method for time integration to provide numerical dissipation control.",
+    "literature_reference": "Chung, J., & Hulbert, G. M. (1993). A time integration algorithm for structural dynamics with improved numerical dissipation: The generalized-alpha method. Journal of Applied Mechanics.",
+    "spatial_discretization": {
+      "scheme": "finite_element_quadratic",
+      "Nx": 100,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_conditions": "Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": "generalized-alpha",
+      "dt": 0.01,
+      "Nt": 500,
+      "t_final": 5.0,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "rho_inf": 0.8
+      }
+    }
+  },
+  {
+    "plan_id": "plan_spectral_chebyshev_64_runge_kutta4",
+    "description": "Use spectral collocation with Chebyshev points (64 points) in space and classical explicit 4th-order Runge-Kutta for time stepping.",
+    "literature_reference": "Trefethen, L. N. (2000). Spectral Methods in MATLAB. SIAM.",
+    "spatial_discretization": {
+      "scheme": "spectral_chebyshev",
+      "Nx": 64,
+      "Ny": null,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "boundary_conditions": "Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": "RK4",
+      "dt": 0.001,
+      "Nt": 5000,
+      "t_final": 5.0,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_spectral_fourier_128_leapfrog",
+    "description": "Use Fourier spectral method with 128 modes and leapfrog explicit time stepping, applying Dirichlet BCs via penalty or tau method.",
+    "literature_reference": "Boyd, J. P. (2001). Chebyshev and Fourier Spectral Methods. Dover Publications.",
+    "spatial_discretization": {
+      "scheme": "spectral_fourier",
+      "Nx": 128,
+      "Ny": null,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "boundary_conditions": "Dirichlet (enforced via penalty)"
+      }
+    },
+    "time_stepping": {
+      "method": "leapfrog",
+      "dt": 0.002,
+      "Nt": 2500,
+      "t_final": 5.0,
+      "explicit_or_implicit": "explicit",
+      "order": 2,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_fdm_high_order_8th_explicit_runge_kutta",
+    "description": "Use 8th-order finite difference scheme in space with 80 grid points and explicit classical 4th-order Runge-Kutta time stepping.",
+    "literature_reference": "Fornberg, B. (1996). A Practical Guide to Pseudospectral Methods. Cambridge University Press.",
+    "spatial_discretization": {
+      "scheme": "finite_difference_central",
+      "Nx": 80,
+      "Ny": null,
+      "Nz": null,
+      "order": 8,
+      "extra_parameters": {
+        "boundary_conditions": "Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": "RK4",
+      "dt": 0.001,
+      "Nt": 5000,
+      "t_final": 5.0,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_fdm_compact_6th_order_implicit_midpoint",
+    "description": "Use 6th-order compact finite difference scheme in space with 60 points and implicit midpoint time stepping for better stability.",
+    "literature_reference": "Lele, S. K. (1992). Compact finite difference schemes with spectral-like resolution. Journal of Computational Physics.",
+    "spatial_discretization": {
+      "scheme": "finite_difference_compact",
+      "Nx": 60,
+      "Ny": null,
+      "Nz": null,
+      "order": 6,
+      "extra_parameters": {
+        "boundary_conditions": "Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": "implicit_midpoint",
+      "dt": 0.01,
+      "Nt": 500,
+      "t_final": 5.0,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_discontinuous_galerkin_p2_runge_kutta3",
+    "description": "Use discontinuous Galerkin method with polynomial degree 2 and explicit strong stability preserving Runge-Kutta 3rd order time stepping.",
+    "literature_reference": "Cockburn, B., & Shu, C.-W. (2001). Runge-Kutta Discontinuous Galerkin Methods for Convection-Dominated Problems. Journal of Scientific Computing.",
+    "spatial_discretization": {
+      "scheme": "discontinuous_galerkin",
+      "Nx": 40,
+      "Ny": null,
+      "Nz": null,
+      "order": 3,
+      "extra_parameters": {
+        "boundary_conditions": "Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": "SSP_RK3",
+      "dt": 0.005,
+      "Nt": 1000,
+      "t_final": 5.0,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_fdm_spectral_element_p3_newmark",
+    "description": "Use spectral element method with polynomial degree 3 and 20 elements combined with Newmark-beta implicit time integration.",
+    "literature_reference": "Patera, A. T. (1984). A spectral element method for fluid dynamics: Laminar flow in a channel expansion. Journal of Computational Physics.",
+    "spatial_discretization": {
+      "scheme": "spectral_element",
+      "Nx": 20,
+      "Ny": null,
+      "Nz": null,
+      "order": 3,
+      "extra_parameters": {
+        "boundary_conditions": "Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": "Newmark-beta",
+      "dt": 0.02,
+      "Nt": 250,
+      "t_final": 5.0,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "beta": 0.25,
+        "gamma": 0.5
+      }
+    }
+  }
+]

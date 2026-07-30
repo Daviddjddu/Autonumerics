@@ -1,0 +1,126 @@
+{
+  "equation_type": "heat",
+  "governing_equation": "u_t = alpha*(u_xx + u_yy)",
+  "spatial_dimension": 2,
+  "time_dependent": true,
+  "spatial_variables": [
+    "x",
+    "y"
+  ],
+  "time_variable": "t",
+  "t_span": [
+    0.0,
+    0.1
+  ],
+  "final_time": 0.1,
+  "domain": {
+    "bounds": {
+      "x": [
+        0.0,
+        1.0
+      ],
+      "y": [
+        0.0,
+        1.0
+      ]
+    },
+    "x_min": 0.0,
+    "x_max": 1.0,
+    "y_min": 0.0,
+    "y_max": 1.0
+  },
+  "initial_condition": "np.sin(np.pi*x)*np.sin(np.pi*y)",
+  "boundary_conditions": {
+    "type": "dirichlet",
+    "values": {
+      "u": 0.0
+    }
+  },
+  "parameters": {
+    "alpha": 0.1
+  },
+  "source_terms": {},
+  "analytic_solution_status": "provided",
+  "analytic_solution_source_text": "Analytic solution: exp(-0.1*pi^2*2*t)*sin(pi*x)*sin(pi*y).",
+  "analytic_solution": {
+    "type": "explicit",
+    "expression": "np.exp(-0.1*np.pi**2*2*t)*np.sin(np.pi*x)*np.sin(np.pi*y)",
+    "space_variables": [
+      "x",
+      "y"
+    ]
+  },
+  "missing_required_information": [],
+  "notes": null,
+  "problem_features": [
+    {
+      "name": "spatial_dimension",
+      "value": 2.0,
+      "description": "Number of spatial dimensions"
+    },
+    {
+      "name": "operator_order",
+      "value": 2.0,
+      "description": "Highest stated spatial derivative order"
+    },
+    {
+      "name": "time_dependent",
+      "value": 1.0,
+      "description": "Whether the PDE evolves in time"
+    },
+    {
+      "name": "linear",
+      "value": 0.0,
+      "description": "Whether the PDE is linear"
+    },
+    {
+      "name": "stiff",
+      "value": 0.0,
+      "description": "Whether stiffness is indicated"
+    },
+    {
+      "name": "periodic_bc",
+      "value": 0.0,
+      "description": "Whether periodic boundary conditions are present"
+    },
+    {
+      "name": "analytic_solution_available",
+      "value": 1.0,
+      "description": "Whether an exact or manufactured solution is available"
+    },
+    {
+      "name": "parameter_count",
+      "value": 1.0,
+      "description": "Number of explicit PDE parameters"
+    },
+    {
+      "name": "transport_dominated_hint",
+      "value": 0.0,
+      "description": "Whether transport or conservation structure appears"
+    },
+    {
+      "name": "diffusion_dominated_hint",
+      "value": 1.0,
+      "description": "Whether diffusion or elliptic structure appears"
+    },
+    {
+      "name": "wave_like_hint",
+      "value": 0.0,
+      "description": "Whether oscillatory or wave structure appears"
+    },
+    {
+      "name": "reaction_term_hint",
+      "value": 0.0,
+      "description": "Whether a reaction/source mechanism appears"
+    },
+    {
+      "name": "high_order_operator_hint",
+      "value": 0.0,
+      "description": "Whether higher-order spatial operators are likely"
+    }
+  ],
+  "id": "heat_2d_dirichlet_sin_sin",
+  "family": "heat",
+  "dimension": 2,
+  "description": "Solve the 2D heat equation u_t = alpha*(u_xx + u_yy) on (x,y) in [0,1]x[0,1], t in [0,0.1].\nTake alpha = 0.1. Homogeneous Dirichlet boundary conditions u=0 on the boundary.\nInitial condition u(x,y,0)=np.sin(np.pi*x)*np.sin(np.pi*y).\nAnalytic solution: np.exp(-0.1*np.pi**2*2*t)*np.sin(np.pi*x)*np.sin(np.pi*y)."
+}

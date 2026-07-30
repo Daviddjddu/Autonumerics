@@ -1,0 +1,212 @@
+[
+  {
+    "problem_id": "biharmonic_2d_lshape_clamped_manufactured",
+    "plan_id": "plan_fd_biharmonic_2d_loworder",
+    "coarse_success": true,
+    "direct_success": false,
+    "coarse_rejected_before_dense": false,
+    "coarse_execution_stage_runtime_s": 5.754703998565674,
+    "direct_execution_stage_runtime_s": 96.0,
+    "runtime_delta_s_direct_minus_coarse": 90.24529600143433,
+    "runtime_reduction_percent_vs_direct": 94.00551666816075,
+    "coarse_dense_attempted": true,
+    "direct_dense_attempted": null,
+    "coarse_total_coarse_attempts": 1,
+    "coarse_total_dense_attempts": 1,
+    "direct_total_dense_attempts": 0,
+    "coarse_metrics": {
+      "l2_error": 0.528666212552517,
+      "max_error": 0.02186439298595438,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 5.754703998565674,
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "direct_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": null,
+      "analytic_skipped": null,
+      "residual_note": null
+    },
+    "coarse_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 0.528666212552517
+    },
+    "direct_primary_quality": {
+      "metric_name": null,
+      "metric_value": null
+    }
+  },
+  {
+    "problem_id": "biharmonic_2d_lshape_clamped_manufactured",
+    "plan_id": "plan_fem_biharmonic_2d_highorder",
+    "coarse_success": true,
+    "direct_success": false,
+    "coarse_rejected_before_dense": false,
+    "coarse_execution_stage_runtime_s": 95.1823422908783,
+    "direct_execution_stage_runtime_s": 96.0,
+    "runtime_delta_s_direct_minus_coarse": 0.8176577091217041,
+    "runtime_reduction_percent_vs_direct": 0.8517267803351084,
+    "coarse_dense_attempted": true,
+    "direct_dense_attempted": null,
+    "coarse_total_coarse_attempts": 1,
+    "coarse_total_dense_attempts": 1,
+    "direct_total_dense_attempts": 0,
+    "coarse_metrics": {
+      "l2_error": 4.623684634407064,
+      "max_error": 0.11482632422470347,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 95.1823422908783,
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "direct_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": null,
+      "analytic_skipped": null,
+      "residual_note": null
+    },
+    "coarse_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 4.623684634407064
+    },
+    "direct_primary_quality": {
+      "metric_name": null,
+      "metric_value": null
+    }
+  },
+  {
+    "problem_id": "biharmonic_2d_lshape_clamped_manufactured",
+    "plan_id": "plan_fem_mixed_formulation",
+    "coarse_success": true,
+    "direct_success": false,
+    "coarse_rejected_before_dense": false,
+    "coarse_execution_stage_runtime_s": 1.6442601680755615,
+    "direct_execution_stage_runtime_s": 96.0,
+    "runtime_delta_s_direct_minus_coarse": 94.35573983192444,
+    "runtime_reduction_percent_vs_direct": 98.28722899158795,
+    "coarse_dense_attempted": true,
+    "direct_dense_attempted": null,
+    "coarse_total_coarse_attempts": 1,
+    "coarse_total_dense_attempts": 1,
+    "direct_total_dense_attempts": 0,
+    "coarse_metrics": {
+      "l2_error": 2.7611430099786083,
+      "max_error": 0.04442607277481331,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 1.6442601680755615,
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "direct_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": null,
+      "analytic_skipped": null,
+      "residual_note": null
+    },
+    "coarse_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 2.7611430099786083
+    },
+    "direct_primary_quality": {
+      "metric_name": null,
+      "metric_value": null
+    }
+  },
+  {
+    "problem_id": "biharmonic_2d_lshape_clamped_manufactured",
+    "plan_id": "plan_fvm_biharmonic_2d",
+    "coarse_success": true,
+    "direct_success": false,
+    "coarse_rejected_before_dense": false,
+    "coarse_execution_stage_runtime_s": 2.4480230808258057,
+    "direct_execution_stage_runtime_s": 96.0,
+    "runtime_delta_s_direct_minus_coarse": 93.5519769191742,
+    "runtime_reduction_percent_vs_direct": 97.44997595747311,
+    "coarse_dense_attempted": true,
+    "direct_dense_attempted": null,
+    "coarse_total_coarse_attempts": 1,
+    "coarse_total_dense_attempts": 1,
+    "direct_total_dense_attempts": 0,
+    "coarse_metrics": {
+      "l2_error": 4.94752891395025,
+      "max_error": 0.12206716352048644,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 2.4480230808258057,
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "direct_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": null,
+      "analytic_skipped": null,
+      "residual_note": null
+    },
+    "coarse_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 4.94752891395025
+    },
+    "direct_primary_quality": {
+      "metric_name": null,
+      "metric_value": null
+    }
+  },
+  {
+    "problem_id": "biharmonic_2d_lshape_clamped_manufactured",
+    "plan_id": "plan_spectral_fem_biharmonic",
+    "coarse_success": false,
+    "direct_success": false,
+    "coarse_rejected_before_dense": false,
+    "coarse_execution_stage_runtime_s": 61.3667688369751,
+    "direct_execution_stage_runtime_s": 96.0,
+    "runtime_delta_s_direct_minus_coarse": 34.6332311630249,
+    "runtime_reduction_percent_vs_direct": 36.076282461484276,
+    "coarse_dense_attempted": true,
+    "direct_dense_attempted": null,
+    "coarse_total_coarse_attempts": 1,
+    "coarse_total_dense_attempts": 0,
+    "direct_total_dense_attempts": 0,
+    "coarse_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": null,
+      "analytic_skipped": null,
+      "residual_note": null
+    },
+    "direct_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": null,
+      "analytic_skipped": null,
+      "residual_note": null
+    },
+    "coarse_primary_quality": {
+      "metric_name": null,
+      "metric_value": null
+    },
+    "direct_primary_quality": {
+      "metric_name": null,
+      "metric_value": null
+    }
+  }
+]

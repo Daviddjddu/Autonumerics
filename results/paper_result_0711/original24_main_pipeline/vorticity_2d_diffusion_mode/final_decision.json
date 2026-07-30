@@ -1,0 +1,26 @@
+{
+  "best_plan_id": "plan_fd_semiimplicit_100x100",
+  "reasoning": "Both plan_fd_semiimplicit_100x100 and plan_fd_cn_50x50 achieve extremely low L2 error (~2.56e-4), which is orders of magnitude better than the other plans. However, plan_fd_semiimplicit_100x100 achieves this accuracy with a much faster runtime (15.86s vs 32.87s), likely due to the larger grid and efficient splitting. All plans use appropriate stable methods and periodic BCs. The IMEX and BE plans are much less accurate, and the explicit RK4 plan, while stable and accurate, is not as accurate as the top two and is slower than the best plan. Therefore, plan_fd_semiimplicit_100x100 is the best choice, balancing accuracy and efficiency.",
+  "ranking": [
+    {
+      "plan_id": "plan_fd_semiimplicit_100x100",
+      "rank": 1
+    },
+    {
+      "plan_id": "plan_fd_cn_50x50",
+      "rank": 2
+    },
+    {
+      "plan_id": "plan_fd_rk4_64x64",
+      "rank": 3
+    },
+    {
+      "plan_id": "plan_fd_imex_80x80",
+      "rank": 4
+    },
+    {
+      "plan_id": "plan_fd_be_100x100",
+      "rank": 5
+    }
+  ]
+}

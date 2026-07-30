@@ -1,0 +1,252 @@
+{
+  "abstain": false,
+  "abstention_reason": null,
+  "batch_job_label": "original24_main_agent_batch_gpt41_v2_20260713",
+  "blind_evaluator_version": "0.2.0-sidecar",
+  "candidate_pool_scope": "main",
+  "equivalent_preferred_set": [
+    "candidate_C"
+  ],
+  "evaluator_mode_version": "agent_blind_evaluator_v2",
+  "experiment_label": "original24_main_agent_batch_gpt41_v2_20260713",
+  "global_warnings": [
+    "No candidate provides direct solution, BC/IC error, or refinement diagnostics; accuracy is inferred only from method and execution success."
+  ],
+  "input_manifest_hash": "3af65ac0c7acc16bde9e4e8bcf163f1aa63378854b755a3729d6df14ca601fc3",
+  "locked": true,
+  "mode": "agent_blind_evaluator",
+  "model": "gpt-4.1",
+  "problem_id": "allen_cahn_1d_stationary_tanh",
+  "prompt_sha256": "918d0d891a98865f8381822ce95d89cfb869bac9a41aaa5059882e22308cbc09",
+  "ranking": [
+    {
+      "candidate_id": "candidate_C",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 1,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Solver-only runtime is moderate (0.035s) for a fine grid (Nx=150, Nt=200); no retries or restarts."
+        ],
+        "implementation_fidelity": [
+          "Code summary and plan match the Allen-Cahn equation, correct domain, BC/IC, and method; no evidence of missing terms or parameter mismatch."
+        ],
+        "method_pde_compatibility": [
+          "IMEX RK3 is well-suited for stiff reaction-diffusion equations like Allen-Cahn; implicit treatment of diffusion and explicit reaction is appropriate."
+        ],
+        "numerical_verification": [
+          "No direct diagnostics, but plan and code summary indicate a stable, appropriate IMEX RK3 scheme for stiff Allen-Cahn; successful execution with no failure or instability reported."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 3,
+        "implementation_fidelity": 17,
+        "method_pde_compatibility": 22,
+        "numerical_verification": 18,
+        "total": 60
+      },
+      "strengths": [
+        "High-order time integration (RK3 IMEX)",
+        "Appropriate implicit/explicit splitting for Allen-Cahn",
+        "No execution failures"
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "No solution or BC/IC error output; accuracy not directly verified"
+      ],
+      "weaknesses": [
+        "No direct numerical diagnostics or refinement evidence"
+      ]
+    },
+    {
+      "candidate_id": "candidate_D",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 2,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Solver runtime is low (0.024s) for moderate grid (Nx=100, Nt=100); no retries or restarts."
+        ],
+        "implementation_fidelity": [
+          "Plan and code summary match the problem specification and method."
+        ],
+        "method_pde_compatibility": [
+          "Crank-Nicolson is a standard, robust method for parabolic PDEs like Allen-Cahn; implicitness helps with stiffness."
+        ],
+        "numerical_verification": [
+          "No diagnostics, but Crank-Nicolson is stable and appropriate for this PDE; successful execution with no instability."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 4,
+        "implementation_fidelity": 17,
+        "method_pde_compatibility": 20,
+        "numerical_verification": 16,
+        "total": 57
+      },
+      "strengths": [
+        "Stable, implicit Crank-Nicolson scheme",
+        "No execution failures"
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "No solution or BC/IC error output; accuracy not directly verified"
+      ],
+      "weaknesses": [
+        "No direct numerical diagnostics or refinement evidence",
+        "Lower time integration order than candidate_C"
+      ]
+    },
+    {
+      "candidate_id": "candidate_E",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 3,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Solver runtime is low (0.011s) for moderate grid (Nx=100, Nt=100); no retries or restarts."
+        ],
+        "implementation_fidelity": [
+          "Plan and code summary match the problem and method."
+        ],
+        "method_pde_compatibility": [
+          "Semi-implicit RK2 is reasonable for Allen-Cahn; implicit diffusion and explicit reaction are appropriate."
+        ],
+        "numerical_verification": [
+          "No diagnostics, but semi-implicit RK2 is stable for this problem; successful execution."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 4,
+        "implementation_fidelity": 17,
+        "method_pde_compatibility": 19,
+        "numerical_verification": 15,
+        "total": 55
+      },
+      "strengths": [
+        "Appropriate semi-implicit scheme",
+        "No execution failures"
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "No solution or BC/IC error output; accuracy not directly verified"
+      ],
+      "weaknesses": [
+        "No direct numerical diagnostics or refinement evidence",
+        "Lower time integration order than candidate_C"
+      ]
+    },
+    {
+      "candidate_id": "candidate_B",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 4,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Solver runtime is low (0.010s) for moderate grid (Nx=100, Nt=100); no retries or restarts."
+        ],
+        "implementation_fidelity": [
+          "Plan and code summary match the problem and method."
+        ],
+        "method_pde_compatibility": [
+          "IMEX Euler is a basic, but valid, approach for Allen-Cahn; implicit diffusion and explicit reaction are appropriate."
+        ],
+        "numerical_verification": [
+          "No diagnostics, but IMEX Euler is stable for small dt; successful execution."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 4,
+        "implementation_fidelity": 17,
+        "method_pde_compatibility": 18,
+        "numerical_verification": 13,
+        "total": 52
+      },
+      "strengths": [
+        "Appropriate IMEX splitting",
+        "No execution failures"
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "No solution or BC/IC error output; accuracy not directly verified"
+      ],
+      "weaknesses": [
+        "First-order time integration",
+        "No direct numerical diagnostics or refinement evidence"
+      ]
+    },
+    {
+      "candidate_id": "candidate_A",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 4,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Solver runtime is very low (0.0012s) for moderate grid (Nx=100, Nt=100); no retries or restarts."
+        ],
+        "implementation_fidelity": [
+          "Plan and code summary match the problem and method."
+        ],
+        "method_pde_compatibility": [
+          "Operator splitting is valid for Allen-Cahn; implicit diffusion and explicit reaction are appropriate."
+        ],
+        "numerical_verification": [
+          "No diagnostics, but operator splitting with implicit diffusion and explicit RK2 reaction is reasonable; successful execution."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 5,
+        "implementation_fidelity": 17,
+        "method_pde_compatibility": 18,
+        "numerical_verification": 13,
+        "total": 53
+      },
+      "strengths": [
+        "Efficient operator splitting",
+        "No execution failures"
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "No solution or BC/IC error output; accuracy not directly verified"
+      ],
+      "weaknesses": [
+        "No direct numerical diagnostics or refinement evidence",
+        "Splitting error may be higher than fully coupled schemes"
+      ]
+    }
+  ],
+  "seed": 20260713,
+  "selected_candidate_id": "candidate_C",
+  "selection_basis": [
+    "Candidate_C uses a higher-order IMEX RK3 scheme, which is more accurate and robust for stiff Allen-Cahn equations than the lower-order or splitting methods used by others.",
+    "All candidates lack direct numerical diagnostics, but all executed successfully with appropriate methods and no evidence of instability or failure.",
+    "Candidate_C's method is best matched to the problem's stiffness and nonlinearity, and its implementation is consistent with the specification."
+  ],
+  "temperature": 0.0,
+  "timestamp_utc": "2026-07-13T17:44:09.853122+00:00"
+}

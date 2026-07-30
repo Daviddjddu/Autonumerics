@@ -1,0 +1,26 @@
+{
+  "best_plan_id": "plan_spectral_chebyshev_crank_nicolson",
+  "reasoning": "Among all plans, 'plan_spectral_chebyshev_crank_nicolson' achieves the lowest L2 error (0.0661) and max error (0.0768), indicating the highest accuracy. Although its runtime (89.48s) is higher than others, the accuracy gain is significant and justifies the extra cost. All plans use appropriate implicit time-stepping (Crank-Nicolson or ADI) and enforce correct homogeneous Dirichlet boundary conditions. However, 'plan_fd_adi_highres' and 'plan_fd_crank_nicolson_mediumres' exhibit catastrophic errors (L2 error > 1e12), indicating instability or implementation failure, so they are discarded. 'plan_finite_volume_crank_nicolson' is fastest (13.43s) and reasonably accurate (L2 error 0.117), but is less accurate than the spectral plan. 'plan_fem_crank_nicolson_mediumres' is slower and less accurate than the spectral plan. Therefore, the spectral Chebyshev Crank-Nicolson plan is the best choice, with finite volume as a strong runner-up for efficiency.",
+  "ranking": [
+    {
+      "plan_id": "plan_spectral_chebyshev_crank_nicolson",
+      "rank": 1
+    },
+    {
+      "plan_id": "plan_finite_volume_crank_nicolson",
+      "rank": 2
+    },
+    {
+      "plan_id": "plan_fd_adi_highres",
+      "rank": 3
+    },
+    {
+      "plan_id": "plan_fd_crank_nicolson_mediumres",
+      "rank": 4
+    },
+    {
+      "plan_id": "plan_fem_crank_nicolson_mediumres",
+      "rank": 5
+    }
+  ]
+}

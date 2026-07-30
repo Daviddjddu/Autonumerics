@@ -1,0 +1,42 @@
+[
+  {
+    "plan_id": "plan_fd_cn_50x50",
+    "score": 98,
+    "rationale": "Crank-Nicolson is unconditionally stable for diffusion and second-order accurate in time, making it robust and efficient for this PDE. The 50x50 grid is moderate but may limit spatial accuracy compared to higher-resolution plans."
+  },
+  {
+    "plan_id": "plan_fd_backward_euler_100x100",
+    "score": 97,
+    "rationale": "Backward Euler is robust and unconditionally stable but only first-order accurate in time. The 100x100 grid provides high spatial resolution, but the lower temporal accuracy slightly reduces the overall score."
+  },
+  {
+    "plan_id": "plan_fd_explicit_rk4_80x80",
+    "score": 93,
+    "rationale": "RK4 is high-order accurate in time, but explicit methods for diffusion require very small time steps for stability, making this plan computationally expensive. The 80x80 grid is reasonable for accuracy."
+  },
+  {
+    "plan_id": "plan_fd_semi_implicit_60x60",
+    "score": 95,
+    "rationale": "IMEX schemes efficiently handle diffusion implicitly and drift explicitly, balancing stability and cost. The 60x60 grid is moderate, and the method is well-suited for this PDE."
+  },
+  {
+    "plan_id": "plan_fd_explicit_rk3_lowres_40x40",
+    "score": 85,
+    "rationale": "Low spatial resolution (40x40) limits accuracy for a 2D PDE. Explicit RK3 is stable with small dt but less efficient and less accurate than higher-resolution or implicit plans."
+  },
+  {
+    "plan_id": "plan_fd_cn_adaptive_70x70",
+    "score": 90,
+    "rationale": "Crank-Nicolson with adaptive time stepping is promising for balancing accuracy and efficiency, but the missing dt specification introduces uncertainty in stability and implementation."
+  },
+  {
+    "plan_id": "plan_fd_semi_implicit_rk2_90x90",
+    "score": 97,
+    "rationale": "IMEX RK2 is well-suited for this problem, offering good stability and efficiency. The 90x90 grid provides high spatial resolution, and the method is robust for mixed drift-diffusion."
+  },
+  {
+    "plan_id": "plan_fd_explicit_euler_50x50",
+    "score": 80,
+    "rationale": "Explicit Euler is simple but requires extremely small time steps for stability with diffusion, making it inefficient. The 50x50 grid is moderate, but the method is not optimal for this PDE."
+  }
+]

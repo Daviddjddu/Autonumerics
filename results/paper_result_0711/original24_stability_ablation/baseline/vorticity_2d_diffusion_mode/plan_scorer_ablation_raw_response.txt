@@ -1,0 +1,32 @@
+[
+  {
+    "plan_id": "plan_fd_cn_50x50",
+    "score": 100,
+    "rationale": "Crank-Nicolson is unconditionally stable and second-order accurate for diffusion; the plan is accepted with perfect scores in all evaluation categories and is well-suited for this periodic, diffusion-dominated PDE."
+  },
+  {
+    "plan_id": "plan_fd_fe_100x100",
+    "score": 100,
+    "rationale": "Backward Euler is unconditionally stable and robust for diffusion; the high spatial resolution offsets the lower (first) order in time, and the plan is accepted with perfect scores in all evaluation categories."
+  },
+  {
+    "plan_id": "plan_fd_rk4_64x64",
+    "score": 89,
+    "rationale": "Explicit RK4 is accurate but stability-restrictive for diffusion; the plan is accepted with modification due to explicit time stepping, as reflected in the lower stability score and red flags."
+  },
+  {
+    "plan_id": "plan_fd_imex_80x80",
+    "score": 100,
+    "rationale": "IMEX RK is well-suited for diffusion, offering stability and efficiency; the plan is accepted with perfect scores and no red flags, making it highly suitable."
+  },
+  {
+    "plan_id": "plan_fd_rk3_128x128",
+    "score": 80,
+    "rationale": "Despite high spatial resolution, explicit RK3 is stability-limited for diffusion and computationally expensive; the plan is accepted with modification and has the lowest stability and cost scores."
+  },
+  {
+    "plan_id": "plan_fd_rk2_50x50",
+    "score": 89,
+    "rationale": "Explicit RK2 is stability-restrictive for diffusion; the plan is accepted with modification, with stability concerns and recommendations for implicit or semi-implicit alternatives."
+  }
+]

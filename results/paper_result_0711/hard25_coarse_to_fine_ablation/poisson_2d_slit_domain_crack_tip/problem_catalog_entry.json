@@ -1,0 +1,15 @@
+{
+  "id": "poisson_2d_slit_domain_crack_tip",
+  "family": "poisson",
+  "dimension": 2,
+  "order": 2,
+  "time_dependent": false,
+  "linear": true,
+  "stiff": false,
+  "description": "Solve the 2D Poisson equation -Delta u = 0 on the slit domain\nOmega = { (x,y) : -1 < x < 1, -1 < y < 1 } \\ { (x,0) : 0 <= x < 1 }.\nThe removed line segment is an internal boundary slit, with crack tip at (0,0).\nUse Dirichlet boundary conditions on the outer square boundary and on both sides\nof the slit, with boundary values given by the exact singular solution.\nLet the exact solution be u(r,theta) = r^(1/2)*sin(theta/2). Use polar\ncoordinates centered at the crack tip:\nr = sqrt(x^2 + y^2), theta = atan2(y,x), with the branch cut along the positive\nx-axis slit. For numerical evaluation, take theta in [0,2*pi) by replacing\nnegative atan2 values with theta + 2*pi; thus the upper side of the slit has\ntheta = 0 and the lower side has theta = 2*pi.\nAnalytic solution: r^(1/2)*sin(theta/2).",
+  "targets": [
+    "irregular domain",
+    "singularity",
+    "geometry awareness"
+  ]
+}

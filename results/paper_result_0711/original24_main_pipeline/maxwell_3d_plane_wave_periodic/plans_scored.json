@@ -1,0 +1,52 @@
+[
+  {
+    "plan_id": "plan_01_fd_rk4_spectral_spatial",
+    "score": 97,
+    "rationale": "Fourier spectral methods are highly accurate and efficient for periodic, smooth problems like this. Explicit RK4 is stable for the chosen dt, but memory/cost is moderately high. Pre-execution evaluation is strong; only minor storage caution."
+  },
+  {
+    "plan_id": "plan_02_fd_central_diff_rk3",
+    "score": 97,
+    "rationale": "Second-order central differences with explicit RK3 are standard and robust for wave equations with periodic BCs. Good accuracy and efficiency; pre-execution evaluation is strong with only minor storage caution."
+  },
+  {
+    "plan_id": "plan_03_fd_upwind_runge_kutta_2nd_order",
+    "score": 97,
+    "rationale": "Upwind schemes are more dissipative but robust; here, the problem is not advection-dominated, so upwind is not optimal but still acceptable. Pre-execution evaluation is strong; only minor storage caution."
+  },
+  {
+    "plan_id": "plan_04_fd_central_diff_imex_euler",
+    "score": 100,
+    "rationale": "IMEX Euler with explicit curl and implicit divergence cleaning is robust and efficient for Maxwell with periodic BCs. Pre-execution evaluation is perfect; no red flags."
+  },
+  {
+    "plan_id": "plan_05_fem_crank_nicolson",
+    "score": 95,
+    "rationale": "Crank-Nicolson is stable and accurate, but the low spatial resolution is a concern for 3D waves. Pre-execution evaluation is strong but recommends higher resolution."
+  },
+  {
+    "plan_id": "plan_06_fem_backward_euler",
+    "score": 95,
+    "rationale": "Backward Euler is robust but only first-order accurate in time, and spatial resolution is low. Pre-execution evaluation is strong but recommends higher resolution."
+  },
+  {
+    "plan_id": "plan_07_fd_spectral_element_rk4",
+    "score": 100,
+    "rationale": "Spectral element methods with explicit RK4 are highly accurate and efficient for periodic, smooth problems. Pre-execution evaluation is perfect; no red flags."
+  },
+  {
+    "plan_id": "plan_08_fd_central_diff_rk4_high_res",
+    "score": 88,
+    "rationale": "Very high spatial resolution yields excellent accuracy but at substantial computational cost. Pre-execution evaluation notes heavy memory/runtime burden."
+  },
+  {
+    "plan_id": "plan_09_fd_upwind_rk3_low_res",
+    "score": 100,
+    "rationale": "Low-res upwind with RK3 is efficient and robust, though less accurate. Pre-execution evaluation is perfect; no red flags."
+  },
+  {
+    "plan_id": "plan_10_fd_central_diff_rk2_medium_res",
+    "score": 100,
+    "rationale": "Medium-res central difference with RK2 is a balanced, efficient, and robust choice. Pre-execution evaluation is perfect; no red flags."
+  }
+]

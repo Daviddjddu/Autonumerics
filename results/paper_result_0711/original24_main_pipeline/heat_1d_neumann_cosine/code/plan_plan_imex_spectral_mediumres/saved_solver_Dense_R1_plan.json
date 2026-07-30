@@ -1,0 +1,44 @@
+{
+  "plan_id": "plan_imex_spectral_mediumres",
+  "description": "Medium-resolution Chebyshev spectral method with IMEX time stepping (implicit diffusion, explicit zero reaction)",
+  "literature_reference": null,
+  "spatial_discretization": {
+    "scheme": "spectral",
+    "Nx": 64,
+    "Ny": null,
+    "Nz": null,
+    "order": null,
+    "extra_parameters": {
+      "basis": "Chebyshev",
+      "boundary_conditions": "homogeneous Neumann"
+    }
+  },
+  "time_stepping": {
+    "method": "imex_bdf2",
+    "dt": 0.005,
+    "Nt": 40,
+    "t_final": 0.2,
+    "explicit_or_implicit": "semi-implicit",
+    "order": 2,
+    "extra_parameters": {
+      "implicit_part": "diffusion",
+      "explicit_part": "none"
+    }
+  },
+  "_plan_evaluation": {
+    "plan_id": "plan_imex_spectral_mediumres",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  "_llm_score": 97,
+  "_llm_score_rationale": "IMEX with Chebyshev spectral discretization is highly stable and accurate for diffusion-dominated problems, and the medium resolution is efficient for smooth solutions with Neumann BCs."
+}

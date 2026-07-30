@@ -1,0 +1,30 @@
+{
+  "absolute_residual_l2": 0.006135986494227469,
+  "candidate_returned_residual_used": false,
+  "condition": null,
+  "current_solver_execution_seconds": 0.0032115829963004217,
+  "delta_t": 0.02,
+  "expected_final_time": 2.0,
+  "experiment": "codepde5_main",
+  "formula": "||sum_j T_j(u_h) - f||_L2 / (sum_j ||T_j(u_h)||_L2 + ||f||_L2 + eps)",
+  "new_metric_name": "independent_term_balanced_relative_residual",
+  "normalization_denominator": 0.09752911261367841,
+  "normalization_epsilon": 1e-12,
+  "observed_final_time": 2.0,
+  "observed_previous_time": 1.98,
+  "old_solver_reported_relative_residual": 0.12600172029952905,
+  "plan_id": "plan_04_fv_upwind_implicit_euler",
+  "previous_solver_execution_seconds": 0.00303054200776387,
+  "previous_time": 1.98,
+  "problem_id": "codepde_advection_1d_periodic_beta01_data",
+  "source_code_path": "./results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_advection_1d_periodic_beta01_data/code/plan_plan_04_fv_upwind_implicit_euler/saved_solver_Dense_R1_run.py",
+  "source_code_sha256": "8e5e648ecfc2038b68125d362d0c591ca09fae06dfaeba60306e72ea1493d522",
+  "spatial_derivative_method": "evaluator-owned centered second-order periodic differences",
+  "status": "success",
+  "temporal_derivative_method": "independent two-replay backward difference",
+  "term_balanced_relative_residual": 0.06291440914194169,
+  "term_l2_norms": {
+    "beta_u_x": 0.048571535323943496,
+    "u_t": 0.04895757728873492
+  }
+}

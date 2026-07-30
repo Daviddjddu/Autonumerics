@@ -1,0 +1,52 @@
+[
+  {
+    "plan_id": "plan_01_fdm_explicit",
+    "score": 65,
+    "rationale": "Explicit finite difference with forward Euler is simple and clear, but requires a very small time step for stability, making it computationally expensive for modest accuracy. Suitable for demonstration but not optimal for efficiency."
+  },
+  {
+    "plan_id": "plan_02_fdm_crank_nicolson",
+    "score": 85,
+    "rationale": "Crank-Nicolson is unconditionally stable, second-order accurate in both space and time, and uses a fine grid. It is efficient and robust for this linear parabolic PDE with Neumann BCs."
+  },
+  {
+    "plan_id": "plan_03_fem_linear",
+    "score": 75,
+    "rationale": "Linear FEM with backward Euler is robust and handles Neumann BCs naturally, but backward Euler is only first-order in time. The method is accurate and efficient, though not as high-order as some alternatives."
+  },
+  {
+    "plan_id": "plan_04_fem_quadratic",
+    "score": 90,
+    "rationale": "Quadratic FEM with trapezoidal time stepping offers high spatial and temporal accuracy, efficiently handles Neumann BCs, and is well-suited for smooth solutions like this problem. Slightly more complex to implement but highly suitable."
+  },
+  {
+    "plan_id": "plan_05_spectral_chebyshev",
+    "score": 92,
+    "rationale": "Chebyshev spectral collocation is extremely accurate for smooth problems and efficiently enforces Neumann BCs. Backward Euler is robust, though only first-order in time; overall, this is a highly accurate and efficient plan."
+  },
+  {
+    "plan_id": "plan_06_spectral_fourier",
+    "score": 93,
+    "rationale": "Fourier spectral methods are optimal for smooth problems and even extension handles Neumann BCs well. BDF2 is a high-order, stable implicit method, making this plan both highly accurate and efficient."
+  },
+  {
+    "plan_id": "plan_07_fdm_implicit_euler_coarse",
+    "score": 55,
+    "rationale": "Coarse grid and large time steps make this plan fast but low in accuracy. Suitable for quick, rough approximations but not for precise results."
+  },
+  {
+    "plan_id": "plan_08_fdm_runge_kutta4",
+    "score": 70,
+    "rationale": "Explicit RK4 is high-order in time and uses a fine grid, but requires a very small time step for stability, making it computationally expensive for parabolic PDEs. Accurate but inefficient."
+  },
+  {
+    "plan_id": "plan_09_fdm_adaptive_bdf",
+    "score": 88,
+    "rationale": "Adaptive variable-order BDF is robust, efficient, and accurate, especially for stiff problems. The adaptive time stepping optimizes computational cost while maintaining accuracy, though implementation is more complex."
+  },
+  {
+    "plan_id": "plan_10_discontinuous_galerkin",
+    "score": 68,
+    "rationale": "DG methods are flexible and can handle Neumann BCs, but for this smooth, linear parabolic problem, they are more complex than needed and may be less efficient than continuous or spectral methods."
+  }
+]

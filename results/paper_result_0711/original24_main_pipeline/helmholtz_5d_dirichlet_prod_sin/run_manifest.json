@@ -1,0 +1,80 @@
+{
+  "problem_id": "helmholtz_5d_dirichlet_prod_sin",
+  "problem_catalog": "original24",
+  "seed": 1,
+  "model_config": {
+    "formulator": "gpt-4.1",
+    "planner": "gpt-4.1-mini",
+    "selector": "gpt-4.1",
+    "coder": "gpt-4.1",
+    "critic": "gpt-4.1",
+    "reasoner": "gpt-4.1"
+  },
+  "output_dir": "corrected_results/no_leak_rerun_2026-07-11/original24_helmholtz5d_laplace2d_clean/batch_2026-07-11_10-19-06/run_helmholtz_5d_dirichlet_prod_sin_2026-07-11_10-19-06",
+  "family": "helmholtz",
+  "dimension": 5,
+  "time_dependent": false,
+  "method_candidates": [
+    "finite_difference",
+    "finite_element_galerkin"
+  ],
+  "num_raw_plans": 10,
+  "num_deduped_plans": 6,
+  "num_dedup_dropped": 4,
+  "num_evaluator_accept": 0,
+  "num_evaluator_accept_with_modification": 6,
+  "num_evaluator_reject": 0,
+  "num_selected_plans": 5,
+  "best_plan_id": "plan_fd_loworder_5d",
+  "runnable_solver_scripts": [
+    {
+      "plan_id": "plan_fd_highorder_5d",
+      "pde_spec_path": "corrected_results/no_leak_rerun_2026-07-11/original24_helmholtz5d_laplace2d_clean/batch_2026-07-11_10-19-06/run_helmholtz_5d_dirichlet_prod_sin_2026-07-11_10-19-06/code/plan_plan_fd_highorder_5d/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/no_leak_rerun_2026-07-11/original24_helmholtz5d_laplace2d_clean/batch_2026-07-11_10-19-06/run_helmholtz_5d_dirichlet_prod_sin_2026-07-11_10-19-06/code/plan_plan_fd_highorder_5d/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/no_leak_rerun_2026-07-11/original24_helmholtz5d_laplace2d_clean/batch_2026-07-11_10-19-06/run_helmholtz_5d_dirichlet_prod_sin_2026-07-11_10-19-06/code/plan_plan_fd_highorder_5d/saved_solver_Dense_R1_run.py"
+    },
+    {
+      "plan_id": "plan_fd_spectral_5d",
+      "pde_spec_path": "corrected_results/no_leak_rerun_2026-07-11/original24_helmholtz5d_laplace2d_clean/batch_2026-07-11_10-19-06/run_helmholtz_5d_dirichlet_prod_sin_2026-07-11_10-19-06/code/plan_plan_fd_spectral_5d/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/no_leak_rerun_2026-07-11/original24_helmholtz5d_laplace2d_clean/batch_2026-07-11_10-19-06/run_helmholtz_5d_dirichlet_prod_sin_2026-07-11_10-19-06/code/plan_plan_fd_spectral_5d/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/no_leak_rerun_2026-07-11/original24_helmholtz5d_laplace2d_clean/batch_2026-07-11_10-19-06/run_helmholtz_5d_dirichlet_prod_sin_2026-07-11_10-19-06/code/plan_plan_fd_spectral_5d/saved_solver_Dense_R1_run.py"
+    },
+    {
+      "plan_id": "plan_fd_loworder_5d",
+      "pde_spec_path": "corrected_results/no_leak_rerun_2026-07-11/original24_helmholtz5d_laplace2d_clean/batch_2026-07-11_10-19-06/run_helmholtz_5d_dirichlet_prod_sin_2026-07-11_10-19-06/code/plan_plan_fd_loworder_5d/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/no_leak_rerun_2026-07-11/original24_helmholtz5d_laplace2d_clean/batch_2026-07-11_10-19-06/run_helmholtz_5d_dirichlet_prod_sin_2026-07-11_10-19-06/code/plan_plan_fd_loworder_5d/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/no_leak_rerun_2026-07-11/original24_helmholtz5d_laplace2d_clean/batch_2026-07-11_10-19-06/run_helmholtz_5d_dirichlet_prod_sin_2026-07-11_10-19-06/code/plan_plan_fd_loworder_5d/saved_solver_Dense_R1_run.py"
+    },
+    {
+      "plan_id": "plan_fem_linear_5d",
+      "pde_spec_path": "corrected_results/no_leak_rerun_2026-07-11/original24_helmholtz5d_laplace2d_clean/batch_2026-07-11_10-19-06/run_helmholtz_5d_dirichlet_prod_sin_2026-07-11_10-19-06/code/plan_plan_fem_linear_5d/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/no_leak_rerun_2026-07-11/original24_helmholtz5d_laplace2d_clean/batch_2026-07-11_10-19-06/run_helmholtz_5d_dirichlet_prod_sin_2026-07-11_10-19-06/code/plan_plan_fem_linear_5d/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/no_leak_rerun_2026-07-11/original24_helmholtz5d_laplace2d_clean/batch_2026-07-11_10-19-06/run_helmholtz_5d_dirichlet_prod_sin_2026-07-11_10-19-06/code/plan_plan_fem_linear_5d/saved_solver_Dense_R1_run.py"
+    },
+    {
+      "plan_id": "plan_fem_quadratic_5d",
+      "pde_spec_path": "corrected_results/no_leak_rerun_2026-07-11/original24_helmholtz5d_laplace2d_clean/batch_2026-07-11_10-19-06/run_helmholtz_5d_dirichlet_prod_sin_2026-07-11_10-19-06/code/plan_plan_fem_quadratic_5d/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/no_leak_rerun_2026-07-11/original24_helmholtz5d_laplace2d_clean/batch_2026-07-11_10-19-06/run_helmholtz_5d_dirichlet_prod_sin_2026-07-11_10-19-06/code/plan_plan_fem_quadratic_5d/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/no_leak_rerun_2026-07-11/original24_helmholtz5d_laplace2d_clean/batch_2026-07-11_10-19-06/run_helmholtz_5d_dirichlet_prod_sin_2026-07-11_10-19-06/code/plan_plan_fem_quadratic_5d/saved_solver_Dense_R1_run.py"
+    }
+  ],
+  "stage_times_s": {
+    "formulator_s": 3.829908847808838,
+    "planner_s": 45.37906789779663,
+    "selector_scoring_s": 3.1609461307525635,
+    "codegen_execution_s": 327.47213220596313,
+    "final_selection_s": 2.1344966888427734,
+    "final_report_s": 4.302336931228638
+  },
+  "api_cost_totals": {
+    "requests": 17,
+    "input_tokens": 63308,
+    "cached_input_tokens": 10752,
+    "cache_write_tokens": 0,
+    "output_tokens": 27641,
+    "total_tokens": 90949,
+    "estimated_cost_usd": 0.3120304,
+    "unestimated_requests": 0
+  },
+  "api_cost_report_path": "corrected_results/no_leak_rerun_2026-07-11/original24_helmholtz5d_laplace2d_clean/batch_2026-07-11_10-19-06/run_helmholtz_5d_dirichlet_prod_sin_2026-07-11_10-19-06/api_cost_report.json"
+}

@@ -1,0 +1,26 @@
+{
+  "best_plan_id": "plan_fd_muscl_hancock_rk4",
+  "reasoning": "All plans use admissible discretizations and time steps for the 1D Euler shock tube problem, with no violations of stability or boundary condition requirements. Analytic L2 error is not available, so we prioritize residual errors. 'plan_fd_central_diff_rk4' and 'plan_fd_rusanov_fv_implicit_euler' report zero residuals, but central differences are known to be inappropriate for extreme shocks without specialized filtering, and implicit Euler is not standard for hyperbolic conservation laws due to excessive dissipation and possible nonphysical solutions. Among the explicit shock-capturing methods, 'plan_fd_muscl_hancock_rk4' achieves the lowest residual_l2 (0.5927) and relative_residual (0.343), significantly outperforming the other explicit plans, albeit at a higher runtime (0.90s vs 0.22s for Rusanov FV Euler). This accuracy gain justifies the moderate runtime increase. Therefore, 'plan_fd_muscl_hancock_rk4' is the best plan.",
+  "ranking": [
+    {
+      "plan_id": "plan_fd_muscl_hancock_rk4",
+      "rank": 1
+    },
+    {
+      "plan_id": "plan_fd_lax_friedrichs_rk2",
+      "rank": 2
+    },
+    {
+      "plan_id": "plan_fd_rusanov_fv_euler_forward",
+      "rank": 3
+    },
+    {
+      "plan_id": "plan_fd_central_diff_rk4",
+      "rank": 4
+    },
+    {
+      "plan_id": "plan_fd_rusanov_fv_implicit_euler",
+      "rank": 5
+    }
+  ]
+}

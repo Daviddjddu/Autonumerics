@@ -1,0 +1,253 @@
+[
+  {
+    "plan_id": "plan_01_fem_unstructured",
+    "description": "Use a finite element method with unstructured triangular mesh refined near the crack tip to capture the singularity accurately. Employ linear Lagrange elements (P1) with mesh grading towards the slit tip.",
+    "literature_reference": "Babuska & Guo, \"The h-p version of the finite element method for domains with curved boundaries and singularities\", SIAM J. Numer. Anal., 1992",
+    "spatial_discretization": {
+      "scheme": "Finite Element Method (FEM)",
+      "Nx": 5000,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "mesh_type": "unstructured triangular",
+        "mesh_refinement": "graded mesh near crack tip",
+        "element_type": "Lagrange P1"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_02_fem_higher_order",
+    "description": "Apply a higher-order finite element method (quadratic Lagrange elements, P2) on an unstructured mesh with local refinement near the slit to better resolve the singularity and improve accuracy.",
+    "literature_reference": "Szabo & Babuska, \"Finite Element Analysis\", Wiley, 1991",
+    "spatial_discretization": {
+      "scheme": "Finite Element Method (FEM)",
+      "Nx": 3000,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "mesh_type": "unstructured triangular",
+        "mesh_refinement": "local refinement near slit",
+        "element_type": "Lagrange P2"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_03_fem_singularity_enriched",
+    "description": "Use an extended finite element method (XFEM) to enrich the approximation space with singular functions capturing the crack tip behavior, avoiding mesh conformity to the slit.",
+    "literature_reference": "Belytschko et al., \"Elastic crack growth in finite elements with minimal remeshing\", Int. J. Numer. Meth. Eng., 1999",
+    "spatial_discretization": {
+      "scheme": "Extended Finite Element Method (XFEM)",
+      "Nx": 2000,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "enrichment_functions": "singular crack tip functions",
+        "mesh_type": "structured or unstructured"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_04_fdm_body_fitted",
+    "description": "Apply a finite difference method on a body-fitted curvilinear grid that conforms to the slit geometry, using second-order central differences and grid clustering near the crack tip.",
+    "literature_reference": "LeVeque, \"Finite Difference Methods for Ordinary and Partial Differential Equations\", SIAM, 2007",
+    "spatial_discretization": {
+      "scheme": "Finite Difference Method (FDM)",
+      "Nx": 400,
+      "Ny": 400,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_type": "body-fitted curvilinear",
+        "grid_clustering": "near crack tip"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_05_fdm_embedded_interface",
+    "description": "Use a finite difference method on a uniform Cartesian grid with an embedded interface method (e.g., immersed interface method) to handle the slit internal boundary and enforce Dirichlet conditions on both sides.",
+    "literature_reference": "LeVeque & Li, \"The immersed interface method for elliptic equations with discontinuous coefficients and singular sources\", SIAM J. Numer. Anal., 1994",
+    "spatial_discretization": {
+      "scheme": "Finite Difference Method (FDM) with Immersed Interface",
+      "Nx": 500,
+      "Ny": 500,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_type": "uniform Cartesian",
+        "interface_method": "immersed interface method"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_06_spectral_element",
+    "description": "Employ a spectral element method with high-order polynomial basis functions on quadrilateral elements, using mesh refinement near the crack tip to resolve the singularity.",
+    "literature_reference": "Patera, \"A spectral element method for fluid dynamics: laminar flow in a channel expansion\", J. Comput. Phys., 1984",
+    "spatial_discretization": {
+      "scheme": "Spectral Element Method",
+      "Nx": 100,
+      "Ny": null,
+      "Nz": null,
+      "order": 8,
+      "extra_parameters": {
+        "element_type": "quadrilateral",
+        "mesh_refinement": "graded near crack tip"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_07_boundary_element_method",
+    "description": "Use a boundary element method (BEM) exploiting the Laplace equation's fundamental solution, discretizing only the outer boundary and the slit sides with refined panels near the crack tip.",
+    "literature_reference": "Brebbia, Telles & Wrobel, \"Boundary Element Techniques\", Springer, 1984",
+    "spatial_discretization": {
+      "scheme": "Boundary Element Method (BEM)",
+      "Nx": 600,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "boundary_discretization": "panels with refinement near crack tip"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_08_meshless_rbf",
+    "description": "Apply a meshless radial basis function (RBF) collocation method with multiquadric basis functions, placing more nodes near the crack tip to capture the singularity.",
+    "literature_reference": "Fasshauer, \"Meshfree Approximation Methods with MATLAB\", World Scientific, 2007",
+    "spatial_discretization": {
+      "scheme": "Meshless RBF Collocation",
+      "Nx": 2000,
+      "Ny": null,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "basis_function": "multiquadric",
+        "node_distribution": "clustered near crack tip"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_09_fvm_body_fitted",
+    "description": "Use a finite volume method on a body-fitted structured grid with local refinement near the slit, employing second-order accurate flux approximations and enforcing Dirichlet conditions strongly.",
+    "literature_reference": "Eymard, Gallouet & Herbin, \"Finite Volume Methods\", Handbook of Numerical Analysis, 2000",
+    "spatial_discretization": {
+      "scheme": "Finite Volume Method (FVM)",
+      "Nx": 300,
+      "Ny": 300,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_type": "body-fitted structured",
+        "refinement": "near crack tip"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_10_singular_function_boundary_integral",
+    "description": "Implement a boundary integral method enhanced with singular function expansions at the crack tip to accurately represent the solution behavior, discretizing only boundaries with adaptive panel refinement.",
+    "literature_reference": "Kress, \"Linear Integral Equations\", Springer, 1999",
+    "spatial_discretization": {
+      "scheme": "Singular Function Boundary Integral Method",
+      "Nx": 800,
+      "Ny": null,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "panel_refinement": "adaptive near crack tip",
+        "singular_expansions": true
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  }
+]

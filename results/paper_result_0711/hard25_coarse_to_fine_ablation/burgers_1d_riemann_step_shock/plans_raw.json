@@ -1,0 +1,285 @@
+[
+  {
+    "plan_id": "plan_01_fv_first_order_upwind_euler",
+    "description": "First-order finite volume upwind scheme with explicit forward Euler time stepping for robustness and simplicity.",
+    "literature_reference": "LeVeque (2002), finite-volume and upwind ideas for transport.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 200,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "flux_type": "upwind",
+        "reconstruction": "piecewise_constant"
+      }
+    },
+    "time_stepping": {
+      "method": "forward_euler",
+      "dt": 0.0025,
+      "Nt": 240,
+      "t_final": 0.6,
+      "explicit_or_implicit": "explicit",
+      "order": 1,
+      "extra_parameters": {
+        "cfl": 0.9,
+        "output_dt": 0.01
+      }
+    }
+  },
+  {
+    "plan_id": "plan_02_fv_second_order_godunov_muscl_rk2",
+    "description": "Second-order finite volume Godunov scheme with MUSCL reconstruction and explicit SSPRK(2) time stepping for shock capturing and improved accuracy.",
+    "literature_reference": "LeVeque (2002), Godunov/TVD finite-volume schemes.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 400,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "flux_type": "godunov",
+        "reconstruction": "MUSCL",
+        "limiter": "minmod"
+      }
+    },
+    "time_stepping": {
+      "method": "ssp_runge_kutta_2",
+      "dt": 0.00125,
+      "Nt": 480,
+      "t_final": 0.6,
+      "explicit_or_implicit": "explicit",
+      "order": 2,
+      "extra_parameters": {
+        "cfl": 0.9,
+        "output_dt": 0.01
+      }
+    }
+  },
+  {
+    "plan_id": "plan_03_fv_high_order_weno_rk3",
+    "description": "High-order finite volume WENO-5 reconstruction with explicit SSPRK(3) time stepping for high accuracy and non-oscillatory shock resolution.",
+    "literature_reference": "LeVeque (2002), Godunov/TVD finite-volume schemes.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 600,
+      "Ny": null,
+      "Nz": null,
+      "order": 5,
+      "extra_parameters": {
+        "flux_type": "godunov",
+        "reconstruction": "WENO5"
+      }
+    },
+    "time_stepping": {
+      "method": "ssp_runge_kutta_3",
+      "dt": 0.0008,
+      "Nt": 750,
+      "t_final": 0.6,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "cfl": 0.6,
+        "output_dt": 0.01
+      }
+    }
+  },
+  {
+    "plan_id": "plan_04_fd_lax_friedrichs_first_order_explicit",
+    "description": "First-order finite difference Lax-Friedrichs scheme with explicit Euler time stepping as a robust baseline for shock capturing.",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 200,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "flux_splitting": "lax_friedrichs"
+      }
+    },
+    "time_stepping": {
+      "method": "forward_euler",
+      "dt": 0.0025,
+      "Nt": 240,
+      "t_final": 0.6,
+      "explicit_or_implicit": "explicit",
+      "order": 1,
+      "extra_parameters": {
+        "cfl": 0.9,
+        "output_dt": 0.01
+      }
+    }
+  },
+  {
+    "plan_id": "plan_05_fv_godunov_tvd_rk3_medium_res",
+    "description": "Medium-resolution finite volume Godunov scheme with TVD limiter and SSPRK(3) time stepping for balance of accuracy and cost.",
+    "literature_reference": "LeVeque (2002), Godunov/TVD finite-volume schemes.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 300,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "flux_type": "godunov",
+        "limiter": "van_leer",
+        "reconstruction": "MUSCL"
+      }
+    },
+    "time_stepping": {
+      "method": "ssp_runge_kutta_3",
+      "dt": 0.0017,
+      "Nt": 353,
+      "t_final": 0.6,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "cfl": 0.9,
+        "output_dt": 0.01
+      }
+    }
+  },
+  {
+    "plan_id": "plan_06_fv_first_order_upwind_runge_kutta_3",
+    "description": "First-order finite volume upwind scheme combined with third-order SSPRK time stepping for improved temporal accuracy.",
+    "literature_reference": "LeVeque (2002), finite-volume and upwind ideas for transport.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 200,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "flux_type": "upwind",
+        "reconstruction": "piecewise_constant"
+      }
+    },
+    "time_stepping": {
+      "method": "ssp_runge_kutta_3",
+      "dt": 0.0025,
+      "Nt": 240,
+      "t_final": 0.6,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "cfl": 0.9,
+        "output_dt": 0.01
+      }
+    }
+  },
+  {
+    "plan_id": "plan_07_fv_second_order_godunov_tvd_rk4",
+    "description": "Second-order finite volume Godunov scheme with TVD limiter and classical fourth-order Runge-Kutta time stepping for high temporal accuracy.",
+    "literature_reference": "LeVeque (2002), Godunov/TVD finite-volume schemes.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 400,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "flux_type": "godunov",
+        "limiter": "superbee",
+        "reconstruction": "MUSCL"
+      }
+    },
+    "time_stepping": {
+      "method": "runge_kutta_4",
+      "dt": 0.00125,
+      "Nt": 480,
+      "t_final": 0.6,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {
+        "cfl": 0.9,
+        "output_dt": 0.01
+      }
+    }
+  },
+  {
+    "plan_id": "plan_08_fv_weno3_rk3_low_res",
+    "description": "Third-order finite volume WENO reconstruction with SSPRK(3) time stepping at low resolution for moderate accuracy and efficiency.",
+    "literature_reference": "LeVeque (2002), Godunov/TVD finite-volume schemes.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 300,
+      "Ny": null,
+      "Nz": null,
+      "order": 3,
+      "extra_parameters": {
+        "flux_type": "godunov",
+        "reconstruction": "WENO3"
+      }
+    },
+    "time_stepping": {
+      "method": "ssp_runge_kutta_3",
+      "dt": 0.0017,
+      "Nt": 353,
+      "t_final": 0.6,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "cfl": 0.9,
+        "output_dt": 0.01
+      }
+    }
+  },
+  {
+    "plan_id": "plan_09_fv_godunov_tvd_rk2_coarse",
+    "description": "Coarse grid finite volume Godunov scheme with TVD limiter and SSPRK(2) time stepping for fast approximate solution.",
+    "literature_reference": "LeVeque (2002), Godunov/TVD finite-volume schemes.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 150,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "flux_type": "godunov",
+        "limiter": "minmod",
+        "reconstruction": "MUSCL"
+      }
+    },
+    "time_stepping": {
+      "method": "ssp_runge_kutta_2",
+      "dt": 0.0033,
+      "Nt": 182,
+      "t_final": 0.6,
+      "explicit_or_implicit": "explicit",
+      "order": 2,
+      "extra_parameters": {
+        "cfl": 0.9,
+        "output_dt": 0.01
+      }
+    }
+  },
+  {
+    "plan_id": "plan_10_fv_first_order_upwind_ssprk3_high_res",
+    "description": "High-resolution first-order finite volume upwind scheme with SSPRK(3) time stepping for stable and accurate shock capturing.",
+    "literature_reference": "LeVeque (2002), finite-volume and upwind ideas for transport.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 500,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "flux_type": "upwind",
+        "reconstruction": "piecewise_constant"
+      }
+    },
+    "time_stepping": {
+      "method": "ssp_runge_kutta_3",
+      "dt": 0.001,
+      "Nt": 600,
+      "t_final": 0.6,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "cfl": 0.9,
+        "output_dt": 0.01
+      }
+    }
+  }
+]

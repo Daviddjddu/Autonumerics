@@ -1,0 +1,63 @@
+{
+  "candidate_returned_residual_used": false,
+  "complete_system_field_coverage": true,
+  "condition": null,
+  "current_solver_execution_seconds": 0.07823354199354071,
+  "delta_t": 0.01,
+  "description_gamma": 1.6666666666666667,
+  "equation_metrics": {
+    "energy": {
+      "absolute_residual_l2": 964.7313608493592,
+      "normalization_denominator": 3168.5752910819156,
+      "normalization_epsilon": 1e-12,
+      "term_balanced_relative_residual": 0.3044684983704301,
+      "term_l2_norms": {
+        "energy_flux_x": 1635.5029734263082,
+        "total_energy_t": 1533.0723176556062
+      }
+    },
+    "mass": {
+      "absolute_residual_l2": 46.69058543978393,
+      "normalization_denominator": 162.85266199958465,
+      "normalization_epsilon": 1e-12,
+      "term_balanced_relative_residual": 0.2867044656592903,
+      "term_l2_norms": {
+        "rho_t": 79.75331425534284,
+        "rho_v_x": 83.09934774424082
+      }
+    },
+    "momentum": {
+      "absolute_residual_l2": 181.8372134895887,
+      "normalization_denominator": 528.3960430293205,
+      "normalization_epsilon": 1e-12,
+      "term_balanced_relative_residual": 0.3441305359652336,
+      "term_l2_norms": {
+        "minus_viscous_v_xx": 36.31671236473043,
+        "p_x": 178.57428716053633,
+        "rho_v_t": 261.86030640621186,
+        "rho_v_v_x": 51.64473709784085
+      }
+    }
+  },
+  "expected_final_time": 1.0,
+  "experiment": "codepde5_main",
+  "formula": "||sum_j T_j(u_h) - f||_L2 / (sum_j ||T_j(u_h)||_L2 + ||f||_L2 + eps)",
+  "frozen_gamma": 1.6666666666666667,
+  "new_metric_name": "independent_term_balanced_relative_residual",
+  "normalization_epsilon": 1e-12,
+  "observed_final_time": 1.0,
+  "observed_previous_time": 0.99,
+  "old_solver_reported_relative_residual": 13.809256164882527,
+  "plan_id": "plan_06_fem_implicit_backward_euler",
+  "previous_solver_execution_seconds": 0.07783241699507926,
+  "previous_time": 0.99,
+  "problem_id": "codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data",
+  "source_code_path": "./results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data/code/plan_plan_06_fem_implicit_backward_euler/saved_solver_Dense_R1_run.py",
+  "source_code_sha256": "115407b3ec94ea8b5599964903cb26e68c141d8eaba47997629605575f1eb61b",
+  "spatial_derivative_method": "evaluator-owned centered second-order periodic differences",
+  "spec_parameter_consistency_note": null,
+  "spec_parameter_consistency_valid": true,
+  "status": "success",
+  "temporal_derivative_method": "independent two-replay backward difference",
+  "term_balanced_relative_residual": 0.3126906580592832
+}

@@ -1,0 +1,52 @@
+[
+  {
+    "plan_id": "plan_01_FD_CN",
+    "score": 75,
+    "rationale": "Crank-Nicolson with finite differences is stable and second-order accurate, but not optimal for periodic, smooth problems like the free Schrödinger equation. Implementation is straightforward and cost is moderate."
+  },
+  {
+    "plan_id": "plan_02_FD_RK4",
+    "score": 78,
+    "rationale": "Explicit RK4 with fine spatial grid gives high accuracy, but explicit methods for Schrödinger can be limited by stability and require small time steps. Computational cost is higher, but implementation is clear."
+  },
+  {
+    "plan_id": "plan_03_Spectral_ETDRK4",
+    "score": 97,
+    "rationale": "Fourier spectral with ETDRK4 is highly accurate and efficient for linear periodic Schrödinger equations. The method is well-suited, computationally efficient, and implementation is clear for this problem."
+  },
+  {
+    "plan_id": "plan_04_Spectral_SplitStep",
+    "score": 95,
+    "rationale": "Split-step Fourier (Strang splitting) is a gold standard for linear Schrödinger with periodic BCs. High accuracy, efficiency, and clarity, especially with 256 modes. Slightly lower than ETDRK4 due to lower time accuracy."
+  },
+  {
+    "plan_id": "plan_05_FEM_CrankNicolson",
+    "score": 65,
+    "rationale": "FEM with Crank-Nicolson is robust but overkill for smooth, periodic problems where spectral methods excel. Lower spatial resolution and more complex implementation reduce suitability."
+  },
+  {
+    "plan_id": "plan_06_FEM_BackwardEuler",
+    "score": 55,
+    "rationale": "Backward Euler is only first-order accurate in time and the FEM grid is coarse. This plan is robust but not accurate or efficient for this smooth, periodic, linear PDE."
+  },
+  {
+    "plan_id": "plan_07_FD_SpectralDeferredCorrection",
+    "score": 80,
+    "rationale": "SDC with finite differences is high-order and accurate, but more complex to implement and less efficient than spectral methods for this problem. Still a strong choice for accuracy."
+  },
+  {
+    "plan_id": "plan_08_FD_IMEX",
+    "score": 70,
+    "rationale": "IMEX schemes are more useful for stiff or mixed-type problems. For linear, periodic Schrödinger, this is adequate but not optimal in terms of accuracy or efficiency."
+  },
+  {
+    "plan_id": "plan_09_Spectral_Leapfrog",
+    "score": 85,
+    "rationale": "Spectral Leapfrog is efficient and accurate for this problem, though less stable than ETDRK4 or split-step. Implementation is simple and cost is low."
+  },
+  {
+    "plan_id": "plan_10_FD_RK3",
+    "score": 60,
+    "rationale": "Third-order explicit RK with low spatial resolution is less accurate and efficient than other options. Implementation is simple, but not optimal for this PDE."
+  }
+]

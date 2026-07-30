@@ -1,0 +1,26 @@
+{
+  "best_plan_id": "plan_fd_rk4_medium",
+  "reasoning": "All plans use appropriate boundary conditions (periodic), domain, and discretization for the 1D KdV equation. No plan violates stability or accuracy principles; explicit RK4 is used with a sufficiently small dt (0.001) for the dispersive KdV equation, as noted in the plan's CFL condition. Among all plans, 'plan_fd_rk4_medium' achieves by far the lowest L2 error (0.0037) and max error (0.0020), orders of magnitude better than the others, while maintaining a reasonable runtime (0.138s). The next best in accuracy is 'plan_fd_cn_implicit_loworder' (L2 error 0.538), but its error is much higher. The implicit and IMEX plans are much less accurate (L2 errors ~5). Thus, 'plan_fd_rk4_medium' is the clear winner, balancing accuracy and efficiency, and is consistent with the retrieved context (Strikwerda, RK4 for nonstiff semi-discrete systems).",
+  "ranking": [
+    {
+      "plan_id": "plan_fd_rk4_medium",
+      "rank": 1
+    },
+    {
+      "plan_id": "plan_fd_cn_implicit_loworder",
+      "rank": 2
+    },
+    {
+      "plan_id": "plan_fd_adi_implicit_medium",
+      "rank": 3
+    },
+    {
+      "plan_id": "plan_fd_imex_rk4_medium",
+      "rank": 4
+    },
+    {
+      "plan_id": "plan_fd_cn_implicit_highres",
+      "rank": 5
+    }
+  ]
+}

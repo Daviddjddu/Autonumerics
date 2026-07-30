@@ -1,0 +1,26 @@
+{
+  "best_plan_id": "plan_03_fv_godunov_tvd_highres",
+  "reasoning": "All plans exceeded the runtime threshold (480 seconds), so none produced error or residual metrics. However, among the plans, plan_03_fv_godunov_tvd_highres uses the highest spatial and temporal resolution (Nx=200, Ny=200, dt=0.00125, third-order TVD Runge-Kutta), which is most likely to provide the most accurate solution for this transport-dominated, periodic, smooth-advection problem. All plans use appropriate boundary conditions and stable, well-established methods for linear advection. In the absence of runtime or error metrics, the plan with the highest formal accuracy and resolution is preferred, as long as it does not violate stability or consistency principles. Plan_03 meets these criteria and is thus ranked first.",
+  "ranking": [
+    {
+      "plan_id": "plan_03_fv_godunov_tvd_highres",
+      "rank": 1
+    },
+    {
+      "plan_id": "plan_02_fv_godunov_tvd_mediumres",
+      "rank": 2
+    },
+    {
+      "plan_id": "plan_01_fv_upwind_lowres",
+      "rank": 3
+    },
+    {
+      "plan_id": "plan_07_fv_upwind_implicit_euler",
+      "rank": 4
+    },
+    {
+      "plan_id": "plan_08_fv_godunov_tvd_imex",
+      "rank": 5
+    }
+  ]
+}

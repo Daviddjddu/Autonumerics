@@ -1,0 +1,42 @@
+{
+  "plan_id": "plan_fem_crank_nicolson_highres",
+  "description": "High-resolution finite element method with Crank-Nicolson time stepping for improved temporal accuracy.",
+  "literature_reference": "Brenner & Scott (2008); Strikwerda (2004).",
+  "spatial_discretization": {
+    "scheme": "fem",
+    "Nx": 80,
+    "Ny": 80,
+    "Nz": null,
+    "order": 2,
+    "extra_parameters": {
+      "element_type": "Lagrange P2",
+      "mesh_type": "structured",
+      "boundary_conditions": "homogeneous_dirichlet"
+    }
+  },
+  "time_stepping": {
+    "method": "crank_nicolson",
+    "dt": 0.00125,
+    "Nt": 80,
+    "t_final": 0.1,
+    "explicit_or_implicit": "implicit",
+    "order": 2,
+    "extra_parameters": {}
+  },
+  "_plan_evaluation": {
+    "plan_id": "plan_fem_crank_nicolson_highres",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  "_llm_score": 100,
+  "_llm_score_rationale": "High-resolution FEM with Crank-Nicolson offers excellent accuracy, stability, and flexibility for the 2D heat equation. No significant drawbacks."
+}

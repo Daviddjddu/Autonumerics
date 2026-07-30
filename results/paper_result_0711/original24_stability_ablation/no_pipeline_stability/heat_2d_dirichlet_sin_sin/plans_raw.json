@@ -1,0 +1,235 @@
+[
+  {
+    "plan_id": "plan_fd_explicit_euler",
+    "description": "Use a second-order central finite difference scheme in space with Nx=50, Ny=50 grid points. Time integration with explicit forward Euler method with stable time step based on CFL condition. Suitable for simple implementation and explicit time stepping.",
+    "literature_reference": "Strikwerda, J. C. (2004). Finite Difference Schemes and Partial Differential Equations.",
+    "spatial_discretization": {
+      "scheme": "finite_difference_central",
+      "Nx": 50,
+      "Ny": 50,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {}
+    },
+    "time_stepping": {
+      "method": "forward_euler",
+      "dt": 0.0001,
+      "Nt": 1000,
+      "t_final": 0.1,
+      "explicit_or_implicit": "explicit",
+      "order": 1,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_fd_crank_nicolson",
+    "description": "Second-order central finite difference in space with Nx=50, Ny=50. Time integration using Crank-Nicolson implicit method, unconditionally stable and second-order accurate in time, allowing larger time steps.",
+    "literature_reference": "Crank, J., & Nicolson, P. (1996). A practical method for numerical evaluation of solutions of partial differential equations of the heat-conduction type.",
+    "spatial_discretization": {
+      "scheme": "finite_difference_central",
+      "Nx": 50,
+      "Ny": 50,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {}
+    },
+    "time_stepping": {
+      "method": "crank_nicolson",
+      "dt": 0.005,
+      "Nt": 20,
+      "t_final": 0.1,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_fem_linear_lagrange_backward_euler",
+    "description": "Use linear Lagrange finite elements on a uniform triangular mesh with approximately 1000 elements (about Nx=32, Ny=32). Time integration with backward Euler implicit method for stability and robustness.",
+    "literature_reference": "Thomee, V. (2006). Galerkin Finite Element Methods for Parabolic Problems.",
+    "spatial_discretization": {
+      "scheme": "finite_element_linear_lagrange",
+      "Nx": 32,
+      "Ny": 32,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "mesh_type": "triangular_uniform"
+      }
+    },
+    "time_stepping": {
+      "method": "backward_euler",
+      "dt": 0.01,
+      "Nt": 10,
+      "t_final": 0.1,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_fem_quadratic_lagrange_bdf2",
+    "description": "Quadratic Lagrange finite elements on a triangular mesh with Nx=20, Ny=20 (fewer nodes due to higher order). Time integration with second-order backward differentiation formula (BDF2) implicit method for improved accuracy.",
+    "literature_reference": "Hairer, E., Nørsett, S. P., & Wanner, G. (1993). Solving Ordinary Differential Equations II.",
+    "spatial_discretization": {
+      "scheme": "finite_element_quadratic_lagrange",
+      "Nx": 20,
+      "Ny": 20,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "mesh_type": "triangular_uniform"
+      }
+    },
+    "time_stepping": {
+      "method": "bdf2",
+      "dt": 0.01,
+      "Nt": 10,
+      "t_final": 0.1,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_spectral_chebyshev_backward_euler",
+    "description": "Use spectral collocation method with Chebyshev points in both x and y directions with Nx=40, Ny=40. Time integration with backward Euler implicit method for stability with stiff problems.",
+    "literature_reference": "Trefethen, L. N. (2000). Spectral Methods in MATLAB.",
+    "spatial_discretization": {
+      "scheme": "spectral_chebyshev_collocation",
+      "Nx": 40,
+      "Ny": 40,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {}
+    },
+    "time_stepping": {
+      "method": "backward_euler",
+      "dt": 0.005,
+      "Nt": 20,
+      "t_final": 0.1,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_spectral_fourier_explicit_runge_kutta4",
+    "description": "Use Fourier spectral method in both x and y directions with Nx=64, Ny=64 grid points (assuming periodic extension for demonstration). Time integration with explicit classical Runge-Kutta 4 method with small dt for stability.",
+    "literature_reference": "Canuto, C., Hussaini, M. Y., Quarteroni, A., & Zang, T. A. (2006). Spectral Methods: Fundamentals in Single Domains.",
+    "spatial_discretization": {
+      "scheme": "spectral_fourier",
+      "Nx": 64,
+      "Ny": 64,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "periodic_extension": true
+      }
+    },
+    "time_stepping": {
+      "method": "runge_kutta_4",
+      "dt": 5e-05,
+      "Nt": 2000,
+      "t_final": 0.1,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_fdm_adi_crank_nicolson",
+    "description": "Use finite difference method with Nx=50, Ny=50 and Alternating Direction Implicit (ADI) scheme based on Crank-Nicolson for efficient implicit time stepping in 2D heat equation.",
+    "literature_reference": "Douglas, J., & Rachford, H. H. (1956). On the numerical solution of heat conduction problems in two and three space variables.",
+    "spatial_discretization": {
+      "scheme": "finite_difference_central",
+      "Nx": 50,
+      "Ny": 50,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {}
+    },
+    "time_stepping": {
+      "method": "adi_crank_nicolson",
+      "dt": 0.005,
+      "Nt": 20,
+      "t_final": 0.1,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_fvm_upwind_backward_euler",
+    "description": "Use finite volume method on a uniform grid Nx=40, Ny=40 with upwind fluxes for diffusion terms approximated by central differences. Time stepping with backward Euler implicit method for stability.",
+    "literature_reference": "Eymard, R., Gallouët, T., & Herbin, R. (2000). The finite volume method.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 40,
+      "Ny": 40,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "flux_type": "upwind"
+      }
+    },
+    "time_stepping": {
+      "method": "backward_euler",
+      "dt": 0.01,
+      "Nt": 10,
+      "t_final": 0.1,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_meshless_rbf_collocation_runge_kutta4",
+    "description": "Use meshless radial basis function (RBF) collocation method with 1000 scattered points in the domain. Time integration with explicit classical Runge-Kutta 4 method with small dt for stability.",
+    "literature_reference": "Fasshauer, G. E. (2007). Meshfree Approximation Methods with MATLAB.",
+    "spatial_discretization": {
+      "scheme": "meshless_rbf_collocation",
+      "Nx": 1000,
+      "Ny": null,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "rbf_type": "gaussian",
+        "shape_parameter": 1.0
+      }
+    },
+    "time_stepping": {
+      "method": "runge_kutta_4",
+      "dt": 0.0001,
+      "Nt": 1000,
+      "t_final": 0.1,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_discontinuous_galerkin_p1_backward_euler",
+    "description": "Use discontinuous Galerkin method with piecewise linear polynomials (P1) on a triangular mesh with Nx=30, Ny=30 elements. Time integration with backward Euler implicit method for stability and handling diffusion.",
+    "literature_reference": "Cockburn, B., & Shu, C.-W. (2001). Runge–Kutta Discontinuous Galerkin Methods for Convection-Dominated Problems.",
+    "spatial_discretization": {
+      "scheme": "discontinuous_galerkin_p1",
+      "Nx": 30,
+      "Ny": 30,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "mesh_type": "triangular_uniform"
+      }
+    },
+    "time_stepping": {
+      "method": "backward_euler",
+      "dt": 0.01,
+      "Nt": 10,
+      "t_final": 0.1,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {}
+    }
+  }
+]

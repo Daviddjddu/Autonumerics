@@ -1,0 +1,364 @@
+[
+  {
+    "plan_id": "plan_fem_biharmonic_2d_lshape",
+    "plan": {
+      "plan_id": "plan_fem_biharmonic_2d_lshape",
+      "description": "Conforming finite element method using Argyris elements for biharmonic equation on L-shaped domain with clamped boundary conditions",
+      "literature_reference": "Brenner, S. C. & Scott, L. R. (2008). The Mathematical Theory of Finite Element Methods.",
+      "spatial_discretization": {
+        "scheme": "fem",
+        "Nx": 200,
+        "Ny": 200,
+        "Nz": null,
+        "order": 5,
+        "extra_parameters": {
+          "element_type": "Argyris",
+          "mesh_type": "unstructured",
+          "domain_shape": "L-shaped",
+          "boundary_conditions": "clamped (u=0, du/dn=0)"
+        }
+      },
+      "time_stepping": {
+        "method": null,
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": null,
+        "order": null,
+        "extra_parameters": {}
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fem_biharmonic_2d_lshape",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 98,
+      "_llm_score_rationale": "Accepted and literature-backed; Argyris FEM is highly suitable for biharmonic problems with clamped BCs on complex domains, offering high accuracy and stability, though computational cost is significant."
+    },
+    "metrics": {
+      "runtime_s": 74.13966178894043,
+      "l2_error": 0.9724561621631996,
+      "max_error": 0.021945314592205275,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study_hard25/stability_formulator_retest/ablation_2026-07-10_13-08-01/baseline/run_biharmonic_2d_lshape_clamped_manufactured_2026-07-10_13-09-10/code/plan_plan_fem_biharmonic_2d_lshape/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 2,
+    "total_dense_attempts": 1,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 74.29001116752625
+  },
+  {
+    "plan_id": "plan_fem_c0_ipdg_biharmonic",
+    "plan": {
+      "plan_id": "plan_fem_c0_ipdg_biharmonic",
+      "description": "C0 interior penalty discontinuous Galerkin FEM with quadratic elements for biharmonic problem on L-shaped domain",
+      "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+      "spatial_discretization": {
+        "scheme": "fem",
+        "Nx": 150,
+        "Ny": 150,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "method_variant": "C0 interior penalty DG",
+          "mesh_type": "unstructured",
+          "penalty_parameter": 10.0,
+          "boundary_conditions": "clamped"
+        }
+      },
+      "time_stepping": {
+        "method": null,
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": null,
+        "order": null,
+        "extra_parameters": {}
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fem_c0_ipdg_biharmonic",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 94,
+      "_llm_score_rationale": "Accepted; C0 interior penalty DG FEM is robust for biharmonic problems and handles clamped BCs well, with good accuracy and flexibility on unstructured meshes, though slightly less accurate than Argyris for the same resolution."
+    },
+    "error": "plan run exceeded 120 seconds",
+    "plan_timed_out": true,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 120.0,
+    "coarse_precheck_attempted": false,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": false,
+    "dense_evaluation_passed": false,
+    "last_failed_phase": "plan_timeout",
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 0
+  },
+  {
+    "plan_id": "plan_spectral_fem_biharmonic_smooth",
+    "plan": {
+      "plan_id": "plan_spectral_fem_biharmonic_smooth",
+      "description": "Spectral element method with high-order polynomials on quadrilateral mesh adapted to L-shaped domain for biharmonic equation",
+      "literature_reference": "Trefethen, L. N. (2000). Spectral Methods in MATLAB.",
+      "spatial_discretization": {
+        "scheme": "spectral",
+        "Nx": 64,
+        "Ny": 64,
+        "Nz": null,
+        "order": 8,
+        "extra_parameters": {
+          "element_type": "spectral_element",
+          "mesh_type": "structured_quadrilateral",
+          "domain_shape": "L-shaped",
+          "boundary_conditions": "clamped"
+        }
+      },
+      "time_stepping": {
+        "method": null,
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": null,
+        "order": null,
+        "extra_parameters": {}
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_spectral_fem_biharmonic_smooth",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 92,
+      "_llm_score_rationale": "Accepted; spectral element methods provide very high accuracy for smooth solutions, but the L-shaped domain may introduce singularities at the re-entrant corner, potentially reducing convergence rate and stability."
+    },
+    "metrics": {
+      "runtime_s": 22.48130774497986,
+      "l2_error": 0.5174738393575387,
+      "max_error": 0.021908553008221705,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study_hard25/stability_formulator_retest/ablation_2026-07-10_13-08-01/baseline/run_biharmonic_2d_lshape_clamped_manufactured_2026-07-10_13-09-10/code/plan_plan_spectral_fem_biharmonic_smooth/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 22.612158060073853
+  },
+  {
+    "plan_id": "plan_fem_imex_biharmonic",
+    "plan": {
+      "plan_id": "plan_fem_imex_biharmonic",
+      "description": "Semi-implicit IMEX finite element method treating lower-order terms explicitly and biharmonic operator implicitly on L-shaped domain",
+      "literature_reference": "Ascher, Ruuth, and Wetton (1995), IMEX time stepping.",
+      "spatial_discretization": {
+        "scheme": "fem",
+        "Nx": 120,
+        "Ny": 120,
+        "Nz": null,
+        "order": 3,
+        "extra_parameters": {
+          "mesh_type": "unstructured",
+          "boundary_conditions": "clamped"
+        }
+      },
+      "time_stepping": {
+        "method": "IMEX",
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": "semi-implicit",
+        "order": 2,
+        "extra_parameters": {
+          "explicit_terms": "lower order/source terms",
+          "implicit_terms": "biharmonic operator"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fem_imex_biharmonic",
+        "verdict": "accept_with_modification",
+        "total_score": 96.5,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [
+          "Steady problem includes unnecessary time stepping."
+        ],
+        "recommended_changes": [
+          "Use a steady linear/nonlinear solve instead of pseudo-time stepping unless justified."
+        ],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 65,
+        "stability_proxies": {}
+      },
+      "_llm_score": 88,
+      "_llm_score_rationale": "Accepted with modification; IMEX FEM is stable and accurate, but time-stepping is unnecessary for this steady problem, making it less efficient than direct steady-state solvers."
+    },
+    "error": "plan run exceeded 120 seconds",
+    "plan_timed_out": true,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 120.0,
+    "coarse_precheck_attempted": false,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": false,
+    "dense_evaluation_passed": false,
+    "last_failed_phase": "plan_timeout",
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 0
+  },
+  {
+    "plan_id": "plan_fem_semi_implicit_biharmonic",
+    "plan": {
+      "plan_id": "plan_fem_semi_implicit_biharmonic",
+      "description": "Semi-implicit finite element method with backward Euler for biharmonic operator and explicit forcing on L-shaped domain",
+      "literature_reference": "Hundsdorfer and Verwer (2003), semi-implicit splitting methods.",
+      "spatial_discretization": {
+        "scheme": "fem",
+        "Nx": 100,
+        "Ny": 100,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "mesh_type": "unstructured",
+          "boundary_conditions": "clamped"
+        }
+      },
+      "time_stepping": {
+        "method": "backward_euler",
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": "semi-implicit",
+        "order": 1,
+        "extra_parameters": {
+          "explicit_terms": "forcing",
+          "implicit_terms": "biharmonic operator"
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fem_semi_implicit_biharmonic",
+        "verdict": "accept_with_modification",
+        "total_score": 96.5,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [
+          "Steady problem includes unnecessary time stepping."
+        ],
+        "recommended_changes": [
+          "Use a steady linear/nonlinear solve instead of pseudo-time stepping unless justified."
+        ],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 65,
+        "stability_proxies": {}
+      },
+      "_llm_score": 86,
+      "_llm_score_rationale": "Accepted with modification; semi-implicit FEM is robust, but the use of time-stepping for a steady problem is inefficient, reducing overall suitability."
+    },
+    "metrics": {
+      "runtime_s": 52.10732889175415,
+      "l2_error": 8.134766029164822e+17,
+      "max_error": 1.7832633825765325e+17,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study_hard25/stability_formulator_retest/ablation_2026-07-10_13-08-01/baseline/run_biharmonic_2d_lshape_clamped_manufactured_2026-07-10_13-09-10/code/plan_plan_fem_semi_implicit_biharmonic/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 2,
+    "total_dense_attempts": 1,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 52.22930979728699
+  }
+]

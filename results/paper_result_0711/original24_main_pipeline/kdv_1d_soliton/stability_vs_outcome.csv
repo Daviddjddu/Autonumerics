@@ -1,0 +1,6 @@
+plan_id,status,evaluator_verdict,evaluator_total_score,evaluator_stability_score,evaluator_geometry_score,evaluator_resolution_score,evaluator_cost_score,stability_score,stability_label,runtime_s,l2_error,residual_l2,relative_residual,num_attempts,restarts_used,error
+plan_fd_imex_cn_lowres,success,accept,100.0,100,100,100,100,100.0,low_risk,19.272217988967896,4.864186360075671,,,2,0,
+plan_spectral_imex_cn,success,accept,100.0,100,100,100,100,100.0,low_risk,12.969252824783325,0.530276951965484,,,2,0,
+plan_fd_imex_sdirk_medium,success,accept,100.0,100,100,100,100,100.0,low_risk,17.003737211227417,5.064442621085325,,,2,0,
+plan_fd_rk4_medium,success,accept_with_modification,90.2,72,100,100,100,72.0,moderate_risk,14.149530172348022,2.7722717298022797e-05,,,2,0,
+plan_fd_rk3_highres,success,accept_with_modification,90.2,72,100,100,100,72.0,moderate_risk,73.35276579856873,77.46332360004934,,,5,0,

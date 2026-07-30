@@ -1,0 +1,264 @@
+[
+  {
+    "plan_id": "plan_fd_cn_100x100",
+    "description": "Finite difference spatial discretization with Crank-Nicolson implicit time stepping on a 100x100 grid for stable long-time integration.",
+    "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 100,
+      "Ny": 100,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "Crank-Nicolson",
+      "dt": 1.0,
+      "Nt": 4000,
+      "t_final": 4000.0,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "stability": "unconditionally stable for diffusion",
+        "notes": "Implicit treatment allows large dt for long time integration"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_rk4_200x200",
+    "description": "High-resolution finite difference with explicit classical RK4 time stepping on 200x200 grid, small dt for stability.",
+    "literature_reference": "Strikwerda (2004), standard Runge-Kutta time integration for nonstiff semi-discrete systems.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 200,
+      "Ny": 200,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "RK4",
+      "dt": 0.1,
+      "Nt": 40000,
+      "t_final": 4000.0,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {
+        "stability": "dt chosen to satisfy CFL for diffusion",
+        "notes": "Explicit method requires small dt for stability"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_semiimplicit_128x128",
+    "description": "Finite difference 128x128 grid with semi-implicit IMEX time stepping: implicit diffusion, explicit reaction.",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 128,
+      "Ny": 128,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "IMEX Euler",
+      "dt": 5.0,
+      "Nt": 800,
+      "t_final": 4000.0,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 1,
+      "extra_parameters": {
+        "notes": "Implicit diffusion step allows larger dt; explicit reaction step stable for chosen dt"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_backward_euler_64x64",
+    "description": "Low-resolution finite difference with fully implicit backward Euler time stepping on 64x64 grid for robustness.",
+    "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 64,
+      "Ny": 64,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "Backward Euler",
+      "dt": 10.0,
+      "Nt": 400,
+      "t_final": 4000.0,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {
+        "notes": "Stable but low order, suitable for stiff reaction-diffusion"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_rk3_150x150",
+    "description": "Finite difference 150x150 grid with explicit third-order Runge-Kutta time stepping, moderate dt for stability.",
+    "literature_reference": "Strikwerda (2004), standard Runge-Kutta time integration for nonstiff semi-discrete systems.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 150,
+      "Ny": 150,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "RK3 SSP",
+      "dt": 0.5,
+      "Nt": 8000,
+      "t_final": 4000.0,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "notes": "Strong stability preserving RK3 for better nonlinear stability"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_cn_256x256",
+    "description": "High-resolution finite difference with Crank-Nicolson implicit time stepping on 256x256 grid for accurate spatial resolution.",
+    "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 256,
+      "Ny": 256,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "Crank-Nicolson",
+      "dt": 2.0,
+      "Nt": 2000,
+      "t_final": 4000.0,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "notes": "Balanced accuracy and stability for long-time integration"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_imex_rk2_100x100",
+    "description": "Finite difference 100x100 grid with IMEX RK2 time stepping: implicit diffusion, explicit reaction terms.",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 100,
+      "Ny": 100,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "IMEX RK2",
+      "dt": 2.0,
+      "Nt": 2000,
+      "t_final": 4000.0,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 2,
+      "extra_parameters": {
+        "notes": "Second-order IMEX scheme balances stability and accuracy"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_rk2_80x80",
+    "description": "Coarse finite difference grid 80x80 with explicit RK2 time stepping, small dt for stability.",
+    "literature_reference": "Strikwerda (2004), standard Runge-Kutta time integration for nonstiff semi-discrete systems.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 80,
+      "Ny": 80,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "RK2",
+      "dt": 0.2,
+      "Nt": 20000,
+      "t_final": 4000.0,
+      "explicit_or_implicit": "explicit",
+      "order": 2,
+      "extra_parameters": {
+        "notes": "Lower order explicit method with stable dt"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_backward_euler_128x128",
+    "description": "Medium resolution finite difference 128x128 grid with fully implicit backward Euler for stiff reaction-diffusion.",
+    "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 128,
+      "Ny": 128,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "Backward Euler",
+      "dt": 8.0,
+      "Nt": 500,
+      "t_final": 4000.0,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {
+        "notes": "Robust implicit scheme for stiff reaction terms"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_imex_rk3_150x150",
+    "description": "Finite difference 150x150 grid with third-order IMEX Runge-Kutta: implicit diffusion, explicit nonlinear reaction.",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 150,
+      "Ny": 150,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "IMEX RK3",
+      "dt": 3.0,
+      "Nt": 1333,
+      "t_final": 4000.0,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 3,
+      "extra_parameters": {
+        "notes": "Higher order IMEX scheme for improved accuracy and stability"
+      }
+    }
+  }
+]

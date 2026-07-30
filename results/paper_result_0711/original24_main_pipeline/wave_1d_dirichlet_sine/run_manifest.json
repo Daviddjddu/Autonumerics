@@ -1,0 +1,80 @@
+{
+  "problem_id": "wave_1d_dirichlet_sine",
+  "problem_catalog": "original24",
+  "seed": 1,
+  "model_config": {
+    "formulator": "gpt-4.1",
+    "planner": "gpt-4.1-mini",
+    "selector": "gpt-4.1",
+    "coder": "gpt-4.1",
+    "critic": "gpt-4.1",
+    "reasoner": "gpt-4.1"
+  },
+  "output_dir": "corrected_results/original24/batch_2026-07-08_21-30-33/run_wave_1d_dirichlet_sine_2026-07-08_21-55-47",
+  "family": "wave",
+  "dimension": 1,
+  "time_dependent": true,
+  "method_candidates": [
+    "leapfrog_or_centered_time",
+    "runge_kutta"
+  ],
+  "num_raw_plans": 10,
+  "num_deduped_plans": 9,
+  "num_dedup_dropped": 1,
+  "num_evaluator_accept": 9,
+  "num_evaluator_accept_with_modification": 0,
+  "num_evaluator_reject": 0,
+  "num_selected_plans": 5,
+  "best_plan_id": "plan_spectral_chebyshev_runge_kutta",
+  "runnable_solver_scripts": [
+    {
+      "plan_id": "plan_fd_2ndorder_leapfrog",
+      "pde_spec_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_wave_1d_dirichlet_sine_2026-07-08_21-55-47/code/plan_plan_fd_2ndorder_leapfrog/saved_solver_Dense_R2_pde_spec.json",
+      "plan_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_wave_1d_dirichlet_sine_2026-07-08_21-55-47/code/plan_plan_fd_2ndorder_leapfrog/saved_solver_Dense_R2_plan.json",
+      "solver_script_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_wave_1d_dirichlet_sine_2026-07-08_21-55-47/code/plan_plan_fd_2ndorder_leapfrog/saved_solver_Dense_R2_run.py"
+    },
+    {
+      "plan_id": "plan_fd_4thorder_runge_kutta",
+      "pde_spec_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_wave_1d_dirichlet_sine_2026-07-08_21-55-47/code/plan_plan_fd_4thorder_runge_kutta/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_wave_1d_dirichlet_sine_2026-07-08_21-55-47/code/plan_plan_fd_4thorder_runge_kutta/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_wave_1d_dirichlet_sine_2026-07-08_21-55-47/code/plan_plan_fd_4thorder_runge_kutta/saved_solver_Dense_R1_run.py"
+    },
+    {
+      "plan_id": "plan_fem_linear_crank_nicolson",
+      "pde_spec_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_wave_1d_dirichlet_sine_2026-07-08_21-55-47/code/plan_plan_fem_linear_crank_nicolson/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_wave_1d_dirichlet_sine_2026-07-08_21-55-47/code/plan_plan_fem_linear_crank_nicolson/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_wave_1d_dirichlet_sine_2026-07-08_21-55-47/code/plan_plan_fem_linear_crank_nicolson/saved_solver_Dense_R1_run.py"
+    },
+    {
+      "plan_id": "plan_fem_quadratic_implicit_midpoint",
+      "pde_spec_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_wave_1d_dirichlet_sine_2026-07-08_21-55-47/code/plan_plan_fem_quadratic_implicit_midpoint/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_wave_1d_dirichlet_sine_2026-07-08_21-55-47/code/plan_plan_fem_quadratic_implicit_midpoint/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_wave_1d_dirichlet_sine_2026-07-08_21-55-47/code/plan_plan_fem_quadratic_implicit_midpoint/saved_solver_Dense_R1_run.py"
+    },
+    {
+      "plan_id": "plan_spectral_chebyshev_runge_kutta",
+      "pde_spec_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_wave_1d_dirichlet_sine_2026-07-08_21-55-47/code/plan_plan_spectral_chebyshev_runge_kutta/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_wave_1d_dirichlet_sine_2026-07-08_21-55-47/code/plan_plan_spectral_chebyshev_runge_kutta/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_wave_1d_dirichlet_sine_2026-07-08_21-55-47/code/plan_plan_spectral_chebyshev_runge_kutta/saved_solver_Dense_R1_run.py"
+    }
+  ],
+  "stage_times_s": {
+    "formulator_s": 1.9799470901489258,
+    "planner_s": 38.63828706741333,
+    "selector_scoring_s": 22.335680961608887,
+    "codegen_execution_s": 222.31545329093933,
+    "final_selection_s": 4.355139970779419,
+    "final_report_s": 5.263810873031616
+  },
+  "api_cost_totals": {
+    "requests": 15,
+    "input_tokens": 46344,
+    "cached_input_tokens": 21504,
+    "cache_write_tokens": 0,
+    "output_tokens": 23986,
+    "total_tokens": 70330,
+    "estimated_cost_usd": 0.23484,
+    "unestimated_requests": 0
+  },
+  "api_cost_report_path": "corrected_results/original24/batch_2026-07-08_21-30-33/run_wave_1d_dirichlet_sine_2026-07-08_21-55-47/api_cost_report.json"
+}

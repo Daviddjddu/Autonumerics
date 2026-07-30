@@ -1,0 +1,81 @@
+{
+  "problem_id": "navier_stokes_2d_taylor_green",
+  "problem_catalog": "original24",
+  "seed": 1,
+  "model_config": {
+    "formulator": "gpt-4.1",
+    "planner": "gpt-4.1-mini",
+    "selector": "gpt-4.1",
+    "coder": "gpt-4.1",
+    "critic": "gpt-4.1",
+    "reasoner": "gpt-4.1"
+  },
+  "output_dir": "corrected_results/original24_rerun_reaction_biharmonic_ns/batch_2026-07-09_11-58-23/run_navier_stokes_2d_taylor_green_2026-07-09_12-26-23",
+  "family": "navier_stokes",
+  "dimension": 2,
+  "time_dependent": true,
+  "method_candidates": [
+    "finite_difference_implicit",
+    "crank_nicolson",
+    "adi"
+  ],
+  "num_raw_plans": 10,
+  "num_deduped_plans": 10,
+  "num_dedup_dropped": 0,
+  "num_evaluator_accept": 9,
+  "num_evaluator_accept_with_modification": 1,
+  "num_evaluator_reject": 0,
+  "num_selected_plans": 5,
+  "best_plan_id": "plan_spectral_fourier_256",
+  "runnable_solver_scripts": [
+    {
+      "plan_id": "plan_fd_cn_128",
+      "pde_spec_path": "corrected_results/original24_rerun_reaction_biharmonic_ns/batch_2026-07-09_11-58-23/run_navier_stokes_2d_taylor_green_2026-07-09_12-26-23/code/plan_plan_fd_cn_128/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24_rerun_reaction_biharmonic_ns/batch_2026-07-09_11-58-23/run_navier_stokes_2d_taylor_green_2026-07-09_12-26-23/code/plan_plan_fd_cn_128/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24_rerun_reaction_biharmonic_ns/batch_2026-07-09_11-58-23/run_navier_stokes_2d_taylor_green_2026-07-09_12-26-23/code/plan_plan_fd_cn_128/saved_solver_Dense_R1_run.py"
+    },
+    {
+      "plan_id": "plan_spectral_fourier_256",
+      "pde_spec_path": "corrected_results/original24_rerun_reaction_biharmonic_ns/batch_2026-07-09_11-58-23/run_navier_stokes_2d_taylor_green_2026-07-09_12-26-23/code/plan_plan_spectral_fourier_256/saved_solver_Dense_R2_pde_spec.json",
+      "plan_path": "corrected_results/original24_rerun_reaction_biharmonic_ns/batch_2026-07-09_11-58-23/run_navier_stokes_2d_taylor_green_2026-07-09_12-26-23/code/plan_plan_spectral_fourier_256/saved_solver_Dense_R2_plan.json",
+      "solver_script_path": "corrected_results/original24_rerun_reaction_biharmonic_ns/batch_2026-07-09_11-58-23/run_navier_stokes_2d_taylor_green_2026-07-09_12-26-23/code/plan_plan_spectral_fourier_256/saved_solver_Dense_R2_run.py"
+    },
+    {
+      "plan_id": "plan_fd_adi_128",
+      "pde_spec_path": "corrected_results/original24_rerun_reaction_biharmonic_ns/batch_2026-07-09_11-58-23/run_navier_stokes_2d_taylor_green_2026-07-09_12-26-23/code/plan_plan_fd_adi_128/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24_rerun_reaction_biharmonic_ns/batch_2026-07-09_11-58-23/run_navier_stokes_2d_taylor_green_2026-07-09_12-26-23/code/plan_plan_fd_adi_128/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24_rerun_reaction_biharmonic_ns/batch_2026-07-09_11-58-23/run_navier_stokes_2d_taylor_green_2026-07-09_12-26-23/code/plan_plan_fd_adi_128/saved_solver_Dense_R1_run.py"
+    },
+    {
+      "plan_id": "plan_fem_stabilized_128",
+      "pde_spec_path": "corrected_results/original24_rerun_reaction_biharmonic_ns/batch_2026-07-09_11-58-23/run_navier_stokes_2d_taylor_green_2026-07-09_12-26-23/code/plan_plan_fem_stabilized_128/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24_rerun_reaction_biharmonic_ns/batch_2026-07-09_11-58-23/run_navier_stokes_2d_taylor_green_2026-07-09_12-26-23/code/plan_plan_fem_stabilized_128/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24_rerun_reaction_biharmonic_ns/batch_2026-07-09_11-58-23/run_navier_stokes_2d_taylor_green_2026-07-09_12-26-23/code/plan_plan_fem_stabilized_128/saved_solver_Dense_R1_run.py"
+    },
+    {
+      "plan_id": "plan_fem_taylor_ho_64",
+      "pde_spec_path": "corrected_results/original24_rerun_reaction_biharmonic_ns/batch_2026-07-09_11-58-23/run_navier_stokes_2d_taylor_green_2026-07-09_12-26-23/code/plan_plan_fem_taylor_ho_64/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/original24_rerun_reaction_biharmonic_ns/batch_2026-07-09_11-58-23/run_navier_stokes_2d_taylor_green_2026-07-09_12-26-23/code/plan_plan_fem_taylor_ho_64/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/original24_rerun_reaction_biharmonic_ns/batch_2026-07-09_11-58-23/run_navier_stokes_2d_taylor_green_2026-07-09_12-26-23/code/plan_plan_fem_taylor_ho_64/saved_solver_Dense_R1_run.py"
+    }
+  ],
+  "stage_times_s": {
+    "formulator_s": 4.999000072479248,
+    "planner_s": 31.767140865325928,
+    "selector_scoring_s": 20.970500230789185,
+    "codegen_execution_s": 592.0667502880096,
+    "final_selection_s": 7.8950018882751465,
+    "final_report_s": 11.46854305267334
+  },
+  "api_cost_totals": {
+    "requests": 16,
+    "input_tokens": 55768,
+    "cached_input_tokens": 16512,
+    "cache_write_tokens": 0,
+    "output_tokens": 31791,
+    "total_tokens": 87559,
+    "estimated_cost_usd": 0.3227008,
+    "unestimated_requests": 0
+  },
+  "api_cost_report_path": "corrected_results/original24_rerun_reaction_biharmonic_ns/batch_2026-07-09_11-58-23/run_navier_stokes_2d_taylor_green_2026-07-09_12-26-23/api_cost_report.json"
+}

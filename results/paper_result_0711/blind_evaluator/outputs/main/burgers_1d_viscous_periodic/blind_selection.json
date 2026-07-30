@@ -1,0 +1,255 @@
+{
+  "abstain": false,
+  "abstention_reason": null,
+  "batch_job_label": "original24_main_agent_batch_gpt41_v2_20260713",
+  "blind_evaluator_version": "0.2.0-sidecar",
+  "candidate_pool_scope": "main",
+  "equivalent_preferred_set": [
+    "candidate_E"
+  ],
+  "evaluator_mode_version": "agent_blind_evaluator_v2",
+  "experiment_label": "original24_main_agent_batch_gpt41_v2_20260713",
+  "global_warnings": [
+    "No candidate provides direct solution, error, or refinement diagnostics; accuracy and stability are inferred from method and implementation evidence only."
+  ],
+  "input_manifest_hash": "f20924f5918c8e33222c7f3f26bf0f8546d765c4fd9ec1efb368bf4b33c08600",
+  "locked": true,
+  "mode": "agent_blind_evaluator",
+  "model": "gpt-4.1",
+  "problem_id": "burgers_1d_viscous_periodic",
+  "prompt_sha256": "918d0d891a98865f8381822ce95d89cfb869bac9a41aaa5059882e22308cbc09",
+  "ranking": [
+    {
+      "candidate_id": "candidate_E",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 1,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Solver runtime is moderate (0.04s), not the fastest but reasonable for the method and grid size."
+        ],
+        "implementation_fidelity": [
+          "Code summary and plan match: Godunov flux, TVD limiter, implicit diffusion, periodic BCs, correct time interval and discretization; no evidence of missing terms or wrong parameters."
+        ],
+        "method_pde_compatibility": [
+          "Finite volume Godunov with TVD limiter is well-suited for nonlinear hyperbolic terms; implicit treatment of diffusion is appropriate for moderate viscosity; IMEX RK2 is a strong choice for mixed-type PDEs."
+        ],
+        "numerical_verification": [
+          "No direct diagnostics, but plan and code summary indicate a robust IMEX RK2 scheme with TVD limiter and Godunov flux for nonlinear convection, which is appropriate for Burgers' equation and helps control oscillations and enforce stability."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 3,
+        "implementation_fidelity": 17,
+        "method_pde_compatibility": 23,
+        "numerical_verification": 22,
+        "total": 65
+      },
+      "strengths": [
+        "Method is robust for nonlinear convection-diffusion.",
+        "IMEX RK2 and TVD limiter help with stability and accuracy.",
+        "Plan and code summary are consistent and appropriate."
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "No solution or error diagnostics available; accuracy cannot be directly confirmed."
+      ],
+      "weaknesses": [
+        "No direct numerical diagnostics or refinement evidence.",
+        "Slightly higher runtime than some alternatives."
+      ]
+    },
+    {
+      "candidate_id": "candidate_D",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 2,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Solver runtime is low (0.015s), indicating good efficiency for the grid size and method."
+        ],
+        "implementation_fidelity": [
+          "Plan and code summary match: correct scheme, time step, and BCs; no evidence of missing or incorrect terms."
+        ],
+        "method_pde_compatibility": [
+          "Crank-Nicolson is suitable for parabolic/hyperbolic PDEs with moderate nonlinearity; central differences are appropriate for smooth solutions and periodic BCs."
+        ],
+        "numerical_verification": [
+          "No diagnostics, but Crank-Nicolson with central differences is a standard, stable, and accurate method for viscous Burgers' equation; periodic BCs handled as per plan."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 4,
+        "implementation_fidelity": 17,
+        "method_pde_compatibility": 20,
+        "numerical_verification": 20,
+        "total": 61
+      },
+      "strengths": [
+        "Crank-Nicolson is stable and accurate for this problem.",
+        "Efficient execution."
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "No solution or error diagnostics available; accuracy cannot be directly confirmed."
+      ],
+      "weaknesses": [
+        "No direct diagnostics or refinement evidence.",
+        "Central differences may be less robust for strong shocks."
+      ]
+    },
+    {
+      "candidate_id": "candidate_C",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 3,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Solver runtime is low (0.02s), efficient for the grid size and method."
+        ],
+        "implementation_fidelity": [
+          "Plan and code summary match: correct method, BCs, and time interval."
+        ],
+        "method_pde_compatibility": [
+          "FEM with linear elements is suitable for periodic 1D Burgers; IMEX RK2 is appropriate for mixed-type PDEs."
+        ],
+        "numerical_verification": [
+          "No diagnostics, but IMEX RK2 with FEM is a reasonable approach for Burgers' equation; explicit convection and implicit diffusion are appropriate."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 4,
+        "implementation_fidelity": 16,
+        "method_pde_compatibility": 19,
+        "numerical_verification": 18,
+        "total": 57
+      },
+      "strengths": [
+        "IMEX RK2 is appropriate for this PDE.",
+        "Efficient execution."
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "No solution or error diagnostics available; accuracy cannot be directly confirmed."
+      ],
+      "weaknesses": [
+        "No direct diagnostics or refinement evidence.",
+        "Linear FEM may be less accurate for sharp gradients."
+      ]
+    },
+    {
+      "candidate_id": "candidate_B",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 4,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Solver runtime is very low (0.005s), most efficient among candidates."
+        ],
+        "implementation_fidelity": [
+          "Plan and code summary match: correct method, BCs, and time interval."
+        ],
+        "method_pde_compatibility": [
+          "FEM with linear elements is less ideal for nonlinear convection; method is robust for diffusion but may be less accurate for Burgers' equation at this resolution."
+        ],
+        "numerical_verification": [
+          "No diagnostics, but Crank-Nicolson with linear FEM is a standard approach for diffusion-dominated problems; lower grid resolution may limit accuracy for nonlinear convection."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 5,
+        "implementation_fidelity": 15,
+        "method_pde_compatibility": 17,
+        "numerical_verification": 16,
+        "total": 53
+      },
+      "strengths": [
+        "Very efficient execution.",
+        "Standard method for diffusion."
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "No solution or error diagnostics available; accuracy cannot be directly confirmed."
+      ],
+      "weaknesses": [
+        "Lower grid resolution (Nx=50) may limit accuracy for nonlinear convection.",
+        "No direct diagnostics or refinement evidence."
+      ]
+    },
+    {
+      "candidate_id": "candidate_A",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 5,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Solver runtime is high (0.48s), much slower than other candidates."
+        ],
+        "implementation_fidelity": [
+          "Plan and code summary match: correct method, BCs, and time interval."
+        ],
+        "method_pde_compatibility": [
+          "Backward Euler is robust for stiff problems, but first-order accuracy and low Nt may limit solution quality for Burgers' equation."
+        ],
+        "numerical_verification": [
+          "No diagnostics, but backward Euler with central differences is robust for stability; only 20 time steps may limit temporal accuracy."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 1,
+        "implementation_fidelity": 15,
+        "method_pde_compatibility": 16,
+        "numerical_verification": 15,
+        "total": 47
+      },
+      "strengths": [
+        "Unconditionally stable method.",
+        "High spatial resolution."
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "No solution or error diagnostics available; accuracy cannot be directly confirmed."
+      ],
+      "weaknesses": [
+        "Low temporal resolution (Nt=20) may limit accuracy.",
+        "Much slower than other candidates.",
+        "No direct diagnostics or refinement evidence."
+      ]
+    }
+  ],
+  "seed": 20260713,
+  "selected_candidate_id": "candidate_E",
+  "selection_basis": [
+    "Candidate_E uses a robust finite volume Godunov scheme with TVD limiter and IMEX RK2, which is well-suited for nonlinear convection-diffusion (Burgers) with periodic BCs.",
+    "All candidates lack direct numerical diagnostics, so selection is based on method suitability, implementation fidelity, and available execution evidence.",
+    "Candidate_E's method is most compatible with the nonlinear and potentially shock-forming nature of Burgers' equation, and the plan/code summary are consistent.",
+    "Efficiency is used only as a tie-breaker; candidate_E is not the fastest but is reasonably efficient."
+  ],
+  "temperature": 0.0,
+  "timestamp_utc": "2026-07-13T17:44:09.853634+00:00"
+}

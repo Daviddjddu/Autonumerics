@@ -1,0 +1,47 @@
+[
+  {
+    "plan_id": "plan_01_fd_upwind_explicit",
+    "score": 90,
+    "rationale": "First-order upwind with explicit Euler is robust and efficient for advection, but only first-order accurate and less suitable for resolving fine features. Pre-execution evaluation recommends higher-order or TVD/WENO/Godunov methods for improved accuracy."
+  },
+  {
+    "plan_id": "plan_02_fv_godunov_tvd_rk3",
+    "score": 100,
+    "rationale": "Second-order Godunov with TVD and third-order SSP Runge-Kutta is highly suitable for advection, offering stability, accuracy, and good resolution of sharp features. Fully accepted by pre-execution evaluation."
+  },
+  {
+    "plan_id": "plan_03_spectral_fourier_rk4",
+    "score": 90,
+    "rationale": "Spectral Fourier with RK4 is highly accurate for smooth, periodic problems, but lacks upwind/conservative properties for transport. Pre-execution evaluation suggests using a conservative/upwind method for robustness."
+  },
+  {
+    "plan_id": "plan_04_fv_upwind_implicit_euler",
+    "score": 95,
+    "rationale": "Implicit Euler with upwind FV is unconditionally stable and robust, but only first-order accurate in time and space, which limits accuracy for smooth advection. Fully accepted by pre-execution evaluation."
+  },
+  {
+    "plan_id": "plan_05_fem_linear_lagrange_crank_nicolson",
+    "score": 95,
+    "rationale": "FEM with Crank-Nicolson is stable and second-order accurate, but linear Lagrange elements may introduce numerical diffusion for advection unless stabilized. Fully accepted by pre-execution evaluation."
+  },
+  {
+    "plan_id": "plan_06_fd_weno5_ssprk3",
+    "score": 90,
+    "rationale": "WENO5 with SSPRK3 is highly accurate and non-oscillatory, but pre-execution evaluation notes lack of explicit conservative/upwind structure. Still, it is robust and widely used for advection."
+  },
+  {
+    "plan_id": "plan_07_fv_central_flux_rk2",
+    "score": 95,
+    "rationale": "Second-order FV with central flux and RK2 is simple and accurate for smooth solutions, but central flux can be less robust for pure advection compared to upwind. Fully accepted by pre-execution evaluation."
+  },
+  {
+    "plan_id": "plan_09_fv_upwind_imex_rk",
+    "score": 95,
+    "rationale": "IMEX RK is not strictly needed for non-stiff advection, but the upwind FV discretization is robust and stable. Fully accepted by pre-execution evaluation."
+  },
+  {
+    "plan_id": "plan_10_fv_high_order_weno_ssprk3",
+    "score": 100,
+    "rationale": "High-order FV WENO with SSPRK3 is state-of-the-art for advection, providing high accuracy, stability, and non-oscillatory solutions. Fully accepted by pre-execution evaluation."
+  }
+]

@@ -1,0 +1,53 @@
+{
+  "id": "gray_scott_2d_periodic",
+  "family": "reaction_diffusion_system",
+  "dimension": 2,
+  "order": 2,
+  "time_dependent": true,
+  "linear": false,
+  "stiff": true,
+  "parameters": {
+    "D_u": 2e-05,
+    "D_v": 1e-05,
+    "F": 0.04,
+    "k": 0.06
+  },
+  "domain": {
+    "x": [
+      0.0,
+      1.0
+    ],
+    "y": [
+      0.0,
+      1.0
+    ]
+  },
+  "t_span": [
+    0.0,
+    1.0
+  ],
+  "boundary_conditions": {
+    "type": "periodic"
+  },
+  "analytic_solution": {},
+  "initial_condition": {
+    "type": "piecewise_patch",
+    "background": {
+      "u": 1.0,
+      "v": 0.0
+    },
+    "patch": {
+      "u": 0.5,
+      "v": 0.25
+    },
+    "patch_region": {
+      "shape": "square",
+      "center": [
+        0.5,
+        0.5
+      ],
+      "half_width": 0.05
+    }
+  },
+  "description": "Solve the 2D Gray–Scott reaction–diffusion system on [0,1]×[0,1], t∈[0,1], with periodic BCs:\n    u_t = D_u (u_xx + u_yy) − u v^2 + F(1−u),\n    v_t = D_v (v_xx + v_yy) + u v^2 − (F+k) v.\n    Take D_u=2e−5, D_v=1e−5, F=0.04, k=0.06.\n    Initialize (u,v)=(1,0) everywhere except on a square patch centered at (0.5,0.5) with half-width 0.05 where (u,v)=(0.5,0.25).\n    No analytic solution is provided; evaluate solutions via discrete residual and/or conserved/diagnostic quantities."
+}

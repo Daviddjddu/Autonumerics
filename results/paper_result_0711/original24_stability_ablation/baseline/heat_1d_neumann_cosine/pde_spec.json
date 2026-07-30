@@ -1,0 +1,119 @@
+{
+  "equation_type": "heat",
+  "governing_equation": "u_t = alpha*u_xx",
+  "spatial_dimension": 1,
+  "time_dependent": true,
+  "spatial_variables": [
+    "x"
+  ],
+  "time_variable": "t",
+  "t_span": [
+    0.0,
+    0.2
+  ],
+  "final_time": 0.2,
+  "domain": {
+    "bounds": {
+      "x": [
+        0.0,
+        1.0
+      ]
+    },
+    "x_min": 0.0,
+    "x_max": 1.0
+  },
+  "initial_condition": "np.cos(np.pi*x)",
+  "boundary_conditions": {
+    "type": "Neumann",
+    "values": {
+      "x=0": "u_x=0",
+      "x=1": "u_x=0"
+    }
+  },
+  "parameters": {
+    "alpha": 0.1
+  },
+  "source_terms": {},
+  "analytic_solution_status": "provided",
+  "analytic_solution_source_text": "Analytic solution:\n    u(x,t) = exp(-alpha*pi^2*t) * cos(pi*x) = exp(-0.1*pi^2*t) * cos(pi*x).",
+  "analytic_solution": {
+    "type": "explicit",
+    "expression": "np.exp(-0.1*np.pi**2*t) * np.cos(np.pi*x)",
+    "space_variables": [
+      "x"
+    ]
+  },
+  "missing_required_information": [],
+  "notes": null,
+  "problem_features": [
+    {
+      "name": "spatial_dimension",
+      "value": 1.0,
+      "description": "Number of spatial dimensions"
+    },
+    {
+      "name": "operator_order",
+      "value": 2.0,
+      "description": "Highest stated spatial derivative order"
+    },
+    {
+      "name": "time_dependent",
+      "value": 1.0,
+      "description": "Whether the PDE evolves in time"
+    },
+    {
+      "name": "linear",
+      "value": 0.0,
+      "description": "Whether the PDE is linear"
+    },
+    {
+      "name": "stiff",
+      "value": 0.0,
+      "description": "Whether stiffness is indicated"
+    },
+    {
+      "name": "periodic_bc",
+      "value": 0.0,
+      "description": "Whether periodic boundary conditions are present"
+    },
+    {
+      "name": "analytic_solution_available",
+      "value": 1.0,
+      "description": "Whether an exact or manufactured solution is available"
+    },
+    {
+      "name": "parameter_count",
+      "value": 1.0,
+      "description": "Number of explicit PDE parameters"
+    },
+    {
+      "name": "transport_dominated_hint",
+      "value": 0.0,
+      "description": "Whether transport or conservation structure appears"
+    },
+    {
+      "name": "diffusion_dominated_hint",
+      "value": 1.0,
+      "description": "Whether diffusion or elliptic structure appears"
+    },
+    {
+      "name": "wave_like_hint",
+      "value": 0.0,
+      "description": "Whether oscillatory or wave structure appears"
+    },
+    {
+      "name": "reaction_term_hint",
+      "value": 0.0,
+      "description": "Whether a reaction/source mechanism appears"
+    },
+    {
+      "name": "high_order_operator_hint",
+      "value": 0.0,
+      "description": "Whether higher-order spatial operators are likely"
+    }
+  ],
+  "id": "heat_1d_neumann_cosine",
+  "family": "heat",
+  "dimension": 1,
+  "description": "Solve the 1D heat equation u_t = alpha*u_xx on x in [0,1], t in [0,0.2].\n    Take alpha = 0.1.\n    Boundary conditions: homogeneous Neumann, u_x(0,t)=0 and u_x(1,t)=0.\n    Initial condition:\n    u(x,0) = np.cos(np.pi*x).\n    Analytic solution:\n    u(x,t) = np.exp(-alpha*np.pi**2*t) * np.cos(np.pi*x) = np.exp(-0.1*np.pi**2*t) * np.cos(np.pi*x)."
+}

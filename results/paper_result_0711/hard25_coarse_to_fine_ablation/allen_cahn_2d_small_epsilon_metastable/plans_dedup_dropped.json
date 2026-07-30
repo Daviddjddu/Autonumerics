@@ -1,0 +1,35 @@
+[
+  {
+    "plan_id": "plan_fd_cn_128x128",
+    "duplicate_of": "plan_fd_cn_64x64",
+    "signature": [
+      "finite_difference",
+      2,
+      "Crank-Nicolson",
+      "implicit",
+      2
+    ]
+  },
+  {
+    "plan_id": "plan_fd_backward_euler_64x64",
+    "duplicate_of": "plan_fd_backward_euler_32x32",
+    "signature": [
+      "finite_difference",
+      2,
+      "Backward Euler",
+      "implicit",
+      1
+    ]
+  },
+  {
+    "plan_id": "plan_fd_cn_96x96",
+    "duplicate_of": "plan_fd_cn_64x64",
+    "signature": [
+      "finite_difference",
+      2,
+      "Crank-Nicolson",
+      "implicit",
+      2
+    ]
+  }
+]

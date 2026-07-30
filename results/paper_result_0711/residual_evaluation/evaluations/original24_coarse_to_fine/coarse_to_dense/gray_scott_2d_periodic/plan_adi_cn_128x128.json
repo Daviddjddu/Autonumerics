@@ -1,0 +1,51 @@
+{
+  "candidate_returned_residual_used": false,
+  "complete_system_field_coverage": true,
+  "condition": "coarse_to_dense",
+  "current_solver_execution_seconds": 0.11032070899091195,
+  "delta_t": 0.0050000000000000044,
+  "equation_metrics": {
+    "u_equation": {
+      "absolute_residual_l2": 0.0012753207918124148,
+      "normalization_denominator": 0.01458916371406513,
+      "normalization_epsilon": 1e-12,
+      "term_balanced_relative_residual": 0.08741562003193526,
+      "term_l2_norms": {
+        "minus_Du_laplacian_u": 0.004589207367194818,
+        "minus_feed_one_minus_u": 0.0019432759113411381,
+        "u_t": 0.004889003401551862,
+        "u_v2": 0.0031676770329773112
+      }
+    },
+    "v_equation": {
+      "absolute_residual_l2": 0.0008265426136881832,
+      "normalization_denominator": 0.009524279580478408,
+      "normalization_epsilon": 1e-12,
+      "term_balanced_relative_residual": 0.08678269119507154,
+      "term_l2_norms": {
+        "feed_plus_kill_times_v": 0.0024940796838270217,
+        "minus_Dv_laplacian_v": 0.001741443486055912,
+        "minus_u_v2": 0.0031676770329773112,
+        "v_t": 0.0021210793766181634
+      }
+    }
+  },
+  "expected_final_time": 1.0,
+  "experiment": "original24_coarse_to_fine",
+  "formula": "||sum_j T_j(u_h) - f||_L2 / (sum_j ||T_j(u_h)||_L2 + ||f||_L2 + eps)",
+  "new_metric_name": "independent_term_balanced_relative_residual",
+  "normalization_epsilon": 1e-12,
+  "observed_final_time": 1.0,
+  "observed_previous_time": 0.995,
+  "old_solver_reported_relative_residual": 0.004167787894360288,
+  "plan_id": "plan_adi_cn_128x128",
+  "previous_solver_execution_seconds": 0.11237529100617394,
+  "previous_time": 0.995,
+  "problem_id": "gray_scott_2d_periodic",
+  "source_code_path": "./results/paper_result_0711/original24_coarse_to_fine_ablation/gray_scott_2d_periodic/code/plan_plan_adi_cn_128x128/coarse_to_dense/code_coarse_to_dense_R2_final.py",
+  "source_code_sha256": "4055f0900aab4ce91405dbc8ed5516bd1aa470a9a7dc5bfa81ec1e5051e931cd",
+  "spatial_derivative_method": "evaluator-owned centered second-order periodic differences",
+  "status": "success",
+  "temporal_derivative_method": "independent two-replay backward difference",
+  "term_balanced_relative_residual": 0.08709973052951091
+}

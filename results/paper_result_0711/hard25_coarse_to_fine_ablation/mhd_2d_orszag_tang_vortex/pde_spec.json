@@ -1,0 +1,124 @@
+{
+  "equation_type": "ideal MHD (magnetohydrodynamics) equations",
+  "governing_equation": "Conservative form: \n1. rho_t + (rho*u)_x + (rho*v)_y = 0\n2. (rho*u)_t + [(rho*u**2 + p + 0.5*(B_x**2 + B_y**2) - B_x**2)]_x + [(rho*u*v - B_x*B_y)]_y = 0\n3. (rho*v)_t + [(rho*u*v - B_x*B_y)]_x + [(rho*v**2 + p + 0.5*(B_x**2 + B_y**2) - B_y**2)]_y = 0\n4. (B_x)_t + [0]_x + [u*B_y - v*B_x]_y = 0\n5. (B_y)_t + [v*B_x - u*B_y]_x + [0]_y = 0\n6. E_t + [(E + p + 0.5*(B_x**2 + B_y**2))*u - (u*B_x + v*B_y)*B_x]_x + [(E + p + 0.5*(B_x**2 + B_y**2))*v - (u*B_x + v*B_y)*B_y]_y = 0\nwhere E = p/(gamma-1) + 0.5*rho*(u**2 + v**2) + 0.5*(B_x**2 + B_y**2)",
+  "spatial_dimension": 2,
+  "time_dependent": true,
+  "spatial_variables": [
+    "x",
+    "y"
+  ],
+  "time_variable": "t",
+  "t_span": [
+    0.0,
+    0.5
+  ],
+  "final_time": 0.5,
+  "domain": {
+    "bounds": {
+      "x": [
+        0.0,
+        1.0
+      ],
+      "y": [
+        0.0,
+        1.0
+      ]
+    },
+    "x_min": 0.0,
+    "x_max": 1.0,
+    "y_min": 0.0,
+    "y_max": 1.0
+  },
+  "initial_condition": {
+    "rho": "25/(36*np.pi)",
+    "p": "5/(12*np.pi)",
+    "u": "-np.sin(2*np.pi*y)",
+    "v": "np.sin(2*np.pi*x)",
+    "B_x": "-np.sin(2*np.pi*y)",
+    "B_y": "np.sin(4*np.pi*x)"
+  },
+  "boundary_conditions": {
+    "type": "periodic",
+    "values": {}
+  },
+  "parameters": {
+    "gamma": 5.0
+  },
+  "source_terms": {},
+  "analytic_solution_status": "not_provided",
+  "analytic_solution_source_text": null,
+  "analytic_solution": null,
+  "missing_required_information": [],
+  "notes": "Reference solution is the Orszag-Tang vortex benchmark; no analytic or manufactured solution is provided.",
+  "problem_features": [
+    {
+      "name": "spatial_dimension",
+      "value": 2.0,
+      "description": "Number of spatial dimensions"
+    },
+    {
+      "name": "operator_order",
+      "value": 2.0,
+      "description": "Highest stated spatial derivative order"
+    },
+    {
+      "name": "time_dependent",
+      "value": 1.0,
+      "description": "Whether the PDE evolves in time"
+    },
+    {
+      "name": "linear",
+      "value": 0.0,
+      "description": "Whether the PDE is linear"
+    },
+    {
+      "name": "stiff",
+      "value": 0.0,
+      "description": "Whether stiffness is indicated"
+    },
+    {
+      "name": "periodic_bc",
+      "value": 1.0,
+      "description": "Whether periodic boundary conditions are present"
+    },
+    {
+      "name": "analytic_solution_available",
+      "value": 0.0,
+      "description": "Whether an exact or manufactured solution is available"
+    },
+    {
+      "name": "parameter_count",
+      "value": 1.0,
+      "description": "Number of explicit PDE parameters"
+    },
+    {
+      "name": "transport_dominated_hint",
+      "value": 0.0,
+      "description": "Whether transport or conservation structure appears"
+    },
+    {
+      "name": "diffusion_dominated_hint",
+      "value": 0.0,
+      "description": "Whether diffusion or elliptic structure appears"
+    },
+    {
+      "name": "wave_like_hint",
+      "value": 0.0,
+      "description": "Whether oscillatory or wave structure appears"
+    },
+    {
+      "name": "reaction_term_hint",
+      "value": 0.0,
+      "description": "Whether a reaction/source mechanism appears"
+    },
+    {
+      "name": "high_order_operator_hint",
+      "value": 0.0,
+      "description": "Whether higher-order spatial operators are likely"
+    }
+  ],
+  "id": "mhd_2d_orszag_tang_vortex",
+  "family": "mhd",
+  "dimension": 2,
+  "description": "Solve the 2D ideal MHD equations on [0,1]x[0,1], t in [0,0.5].\nTake gamma = 5/3 and use periodic boundary conditions.\nInitial condition: rho = 25/(36*np.pi), p = 5/(12*np.pi), u(x,y,0) = -np.sin(2*np.pi*y),\nv(x,y,0) = np.sin(2*np.pi*x), B_x(x,y,0) = -np.sin(2*np.pi*y), and\nB_y(x,y,0) = np.sin(4*np.pi*x).\nReference solution: Orszag-Tang vortex benchmark."
+}

@@ -1,0 +1,352 @@
+[
+  {
+    "plan_id": "plan_01_fv_upwind_lowres",
+    "plan": {
+      "plan_id": "plan_01_fv_upwind_lowres",
+      "description": "Low-resolution finite volume upwind scheme with first-order accuracy and explicit Euler time stepping",
+      "literature_reference": "LeVeque (2002), finite-volume and upwind ideas for transport.",
+      "spatial_discretization": {
+        "scheme": "finite_volume",
+        "Nx": 50,
+        "Ny": 50,
+        "Nz": null,
+        "order": 1,
+        "extra_parameters": {
+          "flux_type": "upwind",
+          "grid_type": "uniform",
+          "boundary_conditions": "periodic"
+        }
+      },
+      "time_stepping": {
+        "method": "explicit_euler",
+        "dt": 0.005,
+        "Nt": 1600,
+        "t_final": 8.0,
+        "explicit_or_implicit": "explicit",
+        "order": 1,
+        "extra_parameters": {
+          "CFL_estimate": 0.8,
+          "output_dt": 0.1
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_01_fv_upwind_lowres",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "The spatial discretization is compatible with transport/shock-capturing needs.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {
+          "transport_cfl_dt_a_over_dx": 0.25
+        }
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Accepted with perfect pre-execution scores; upwind finite volume is robust and stable for advection, and the plan is efficient, though low resolution may limit accuracy."
+    },
+    "branch_name": "coarse_to_dense",
+    "metrics": {
+      "branch_name": "coarse_to_dense",
+      "runtime_s": 0.37631893157958984,
+      "l2_error": 0.9617286433877157,
+      "max_error": 0.9506739836157528,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1,
+    "execution_stage_runtime_s": 0.37631893157958984
+  },
+  {
+    "plan_id": "plan_07_fv_upwind_implicit_euler",
+    "plan": {
+      "plan_id": "plan_07_fv_upwind_implicit_euler",
+      "description": "Finite volume first-order upwind spatial discretization with implicit Euler time stepping for larger stable time steps",
+      "literature_reference": null,
+      "spatial_discretization": {
+        "scheme": "finite_volume",
+        "Nx": 100,
+        "Ny": 100,
+        "Nz": null,
+        "order": 1,
+        "extra_parameters": {
+          "flux_type": "upwind",
+          "grid_type": "uniform",
+          "boundary_conditions": "periodic"
+        }
+      },
+      "time_stepping": {
+        "method": "implicit_euler",
+        "dt": 0.02,
+        "Nt": 400,
+        "t_final": 8.0,
+        "explicit_or_implicit": "implicit",
+        "order": 1,
+        "extra_parameters": {
+          "solver": "linear_system_direct",
+          "output_dt": 0.1
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_07_fv_upwind_implicit_euler",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "The spatial discretization is compatible with transport/shock-capturing needs.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Accepted with perfect scores; implicit upwind finite volume is robust and stable for advection, allows larger time steps, and is efficient for this problem."
+    },
+    "branch_name": "coarse_to_dense",
+    "metrics": {
+      "branch_name": "coarse_to_dense",
+      "runtime_s": 2.019469738006592,
+      "l2_error": 1.4524583120571585e+85,
+      "max_error": 2.2258930677924415e+85,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1,
+    "execution_stage_runtime_s": 2.019469738006592
+  },
+  {
+    "plan_id": "plan_08_fv_godunov_tvd_imex",
+    "plan": {
+      "plan_id": "plan_08_fv_godunov_tvd_imex",
+      "description": "Finite volume Godunov scheme with IMEX Runge-Kutta time stepping treating advection explicitly and stabilizing terms implicitly",
+      "literature_reference": "LeVeque (2002), Godunov/TVD finite-volume schemes.",
+      "spatial_discretization": {
+        "scheme": "finite_volume",
+        "Nx": 100,
+        "Ny": 100,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "flux_type": "Godunov",
+          "limiter": "superbee",
+          "grid_type": "uniform",
+          "boundary_conditions": "periodic"
+        }
+      },
+      "time_stepping": {
+        "method": "imex_runge_kutta",
+        "dt": 0.005,
+        "Nt": 1600,
+        "t_final": 8.0,
+        "explicit_or_implicit": "semi-implicit",
+        "order": 2,
+        "extra_parameters": {
+          "explicit_part": "advection",
+          "implicit_part": "stabilization",
+          "output_dt": 0.1
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_08_fv_godunov_tvd_imex",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "The spatial discretization is compatible with transport/shock-capturing needs.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Accepted with perfect scores; Godunov/TVD with IMEX time stepping is highly suitable for advection, balancing stability, accuracy, and efficiency."
+    },
+    "branch_name": "coarse_to_dense",
+    "error": "Solver failed after 1 attempts in Coarse_R2.\nFailure: Stability Error: Numerical instability detected during solver execution: divide by zero encountered in divide; invalid value encountered in divide; divide by zero encountered in divide\nHint: Reduce time step (dt) or check CFL.",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": false,
+    "last_failed_phase": "coarse",
+    "coarse_failure_rounds": 1,
+    "dense_failure_rounds": 1,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 0,
+    "execution_stage_runtime_s": 35.81634187698364
+  },
+  {
+    "plan_id": "plan_02_fv_godunov_tvd_mediumres",
+    "plan": {
+      "plan_id": "plan_02_fv_godunov_tvd_mediumres",
+      "description": "Medium-resolution finite volume Godunov scheme with second-order TVD Runge-Kutta time stepping",
+      "literature_reference": "LeVeque (2002), Godunov/TVD finite-volume schemes.",
+      "spatial_discretization": {
+        "scheme": "finite_volume",
+        "Nx": 100,
+        "Ny": 100,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "flux_type": "Godunov",
+          "limiter": "minmod",
+          "grid_type": "uniform",
+          "boundary_conditions": "periodic"
+        }
+      },
+      "time_stepping": {
+        "method": "ssp_runge_kutta_2",
+        "dt": 0.0025,
+        "Nt": 3200,
+        "t_final": 8.0,
+        "explicit_or_implicit": "explicit",
+        "order": 2,
+        "extra_parameters": {
+          "CFL_estimate": 0.8,
+          "output_dt": 0.1
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_02_fv_godunov_tvd_mediumres",
+        "verdict": "accept_with_modification",
+        "total_score": 97.3,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 82,
+        "red_flags": [],
+        "recommended_changes": [
+          "Time-history storage may be expensive; consider saving only diagnostics/final state."
+        ],
+        "reasoning_summary": "Time-history storage may be expensive; consider saving only diagnostics/final state. The spatial discretization is compatible with transport/shock-capturing needs.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {
+          "transport_cfl_dt_a_over_dx": 0.25
+        }
+      },
+      "_llm_score": 97,
+      "_llm_score_rationale": "Accepted with minor modification; Godunov/TVD is highly suitable for advection, offering good accuracy and stability, but medium resolution and storage cost slightly reduce efficiency."
+    },
+    "branch_name": "coarse_to_dense",
+    "error": "Solver failed after 3 attempts in Dense_R2.\nFailure: Stability Error: Numerical instability detected during solver execution: underflow encountered in multiply; underflow encountered in multiply; underflow encountered in divide\nHint: Reduce time step (dt) or check CFL.",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": false,
+    "last_failed_phase": "dense",
+    "coarse_failure_rounds": 1,
+    "dense_failure_rounds": 1,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 0,
+    "execution_stage_runtime_s": 52.13314509391785
+  },
+  {
+    "plan_id": "plan_03_fv_godunov_tvd_highres",
+    "plan": {
+      "plan_id": "plan_03_fv_godunov_tvd_highres",
+      "description": "High-resolution finite volume Godunov scheme with third-order TVD Runge-Kutta time stepping",
+      "literature_reference": "LeVeque (2002), Godunov/TVD finite-volume schemes.",
+      "spatial_discretization": {
+        "scheme": "finite_volume",
+        "Nx": 200,
+        "Ny": 200,
+        "Nz": null,
+        "order": 3,
+        "extra_parameters": {
+          "flux_type": "Godunov",
+          "limiter": "van_leer",
+          "grid_type": "uniform",
+          "boundary_conditions": "periodic"
+        }
+      },
+      "time_stepping": {
+        "method": "ssp_runge_kutta_3",
+        "dt": 0.00125,
+        "Nt": 6400,
+        "t_final": 8.0,
+        "explicit_or_implicit": "explicit",
+        "order": 3,
+        "extra_parameters": {
+          "CFL_estimate": 0.8,
+          "output_dt": 0.1
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_03_fv_godunov_tvd_highres",
+        "verdict": "accept_with_modification",
+        "total_score": 94.75,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 65,
+        "red_flags": [],
+        "recommended_changes": [
+          "Storing all time snapshots may be memory-heavy; prefer sparse snapshot storage."
+        ],
+        "reasoning_summary": "Storing all time snapshots may be memory-heavy; prefer sparse snapshot storage. The spatial discretization is compatible with transport/shock-capturing needs.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {
+          "transport_cfl_dt_a_over_dx": 0.25
+        }
+      },
+      "_llm_score": 95,
+      "_llm_score_rationale": "Accepted with modification; high-resolution Godunov/TVD is excellent for accuracy and stability, but high computational and storage cost reduces efficiency."
+    },
+    "branch_name": "coarse_to_dense",
+    "error": "Solver failed after 1 attempts in Coarse_R2.\nFailure: Shape/Index Error: Solver execution failed with runtime error: operands could not be broadcast together with shapes (51,) (51,50) \nHint: Rebuild coarse-grid array sizes and boundary indexing carefully.",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": false,
+    "last_failed_phase": "coarse",
+    "coarse_failure_rounds": 1,
+    "dense_failure_rounds": 1,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 0,
+    "execution_stage_runtime_s": 215.97653007507324
+  }
+]

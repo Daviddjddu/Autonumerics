@@ -1,0 +1,262 @@
+[
+  {
+    "plan_id": "plan_01_fem_triangular_mesh",
+    "description": "Conforming linear finite element method on an unstructured triangular mesh resolving the slit geometry",
+    "literature_reference": "Brenner & Scott (2008), conforming Galerkin finite elements.",
+    "spatial_discretization": {
+      "scheme": "finite_element_galerkin",
+      "Nx": 100,
+      "Ny": 100,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "mesh_type": "unstructured triangular",
+        "mesh_refinement": "graded near crack tip",
+        "domain_handling": "explicit slit boundary representation"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_02_fem_quadratic_elements",
+    "description": "Higher-order quadratic finite elements on an unstructured mesh with local refinement near the crack tip",
+    "literature_reference": "Brenner & Scott (2008), conforming Galerkin finite elements.",
+    "spatial_discretization": {
+      "scheme": "finite_element_galerkin",
+      "Nx": 60,
+      "Ny": 60,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "mesh_type": "unstructured triangular",
+        "mesh_refinement": "adaptive near crack tip",
+        "domain_handling": "explicit slit boundary representation"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_03_fd_uniform_grid_2nd_order",
+    "description": "Second-order finite difference method on a uniform Cartesian grid with ghost points to enforce Dirichlet conditions on slit boundaries",
+    "literature_reference": "Strikwerda (2004), finite-difference elliptic discretizations.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 200,
+      "Ny": 200,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_type": "uniform Cartesian",
+        "boundary_treatment": "ghost points for slit and outer boundaries",
+        "domain_handling": "slit represented by internal boundary conditions"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_04_fd_nonuniform_grid_refined_near_crack",
+    "description": "Second-order finite difference on a nonuniform Cartesian grid with mesh refinement near the crack tip to capture singularity",
+    "literature_reference": "Strikwerda (2004), finite-difference elliptic discretizations.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 150,
+      "Ny": 150,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_type": "nonuniform Cartesian",
+        "grid_stretching": "refined near (0,0) crack tip",
+        "boundary_treatment": "ghost points for slit and outer boundaries"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_05_fem_mixed_order_elements",
+    "description": "Mixed finite element method using linear elements globally and enriched singular functions near the crack tip",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "finite_element_galerkin",
+      "Nx": 80,
+      "Ny": 80,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "mesh_type": "unstructured triangular",
+        "enrichment": "singular function enrichment near crack tip",
+        "domain_handling": "explicit slit boundary"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_06_fd_fourth_order_scheme",
+    "description": "Fourth-order finite difference scheme on uniform grid with ghost points for slit and outer boundaries",
+    "literature_reference": "Strikwerda (2004), finite-difference elliptic discretizations.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 150,
+      "Ny": 150,
+      "Nz": null,
+      "order": 4,
+      "extra_parameters": {
+        "grid_type": "uniform Cartesian",
+        "boundary_treatment": "ghost points",
+        "domain_handling": "internal slit boundary"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_07_fem_discontinuous_galerkin",
+    "description": "Discontinuous Galerkin finite element method with piecewise linear polynomials on triangular mesh resolving slit",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "finite_element_galerkin",
+      "Nx": 90,
+      "Ny": 90,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "method_variant": "discontinuous Galerkin",
+        "mesh_type": "unstructured triangular",
+        "domain_handling": "explicit slit boundary"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_08_fem_hp_adaptive",
+    "description": "hp-adaptive finite element method with local mesh refinement and polynomial order elevation near crack tip",
+    "literature_reference": "Brenner & Scott (2008), conforming Galerkin finite elements.",
+    "spatial_discretization": {
+      "scheme": "finite_element_galerkin",
+      "Nx": 70,
+      "Ny": 70,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "mesh_type": "unstructured triangular",
+        "adaptivity": "hp-adaptive refinement near crack tip",
+        "domain_handling": "explicit slit boundary"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_09_fd_mimetic_finite_difference",
+    "description": "Mimetic finite difference method on uniform Cartesian grid preserving discrete divergence and gradient operators with slit boundary conditions",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 180,
+      "Ny": 180,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_type": "uniform Cartesian",
+        "method_variant": "mimetic finite difference",
+        "boundary_treatment": "ghost points for slit and outer boundaries"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_10_fem_nonconforming_elements",
+    "description": "Nonconforming finite element method (e.g., Crouzeix-Raviart) on triangular mesh with explicit slit boundary treatment",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "finite_element_galerkin",
+      "Nx": 100,
+      "Ny": 100,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "mesh_type": "unstructured triangular",
+        "element_type": "nonconforming Crouzeix-Raviart",
+        "domain_handling": "explicit slit boundary"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  }
+]

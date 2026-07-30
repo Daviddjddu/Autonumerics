@@ -1,0 +1,381 @@
+[
+  {
+    "plan_id": "plan_fd_cn_100",
+    "plan": {
+      "plan_id": "plan_fd_cn_100",
+      "description": "Finite difference spatial discretization with 4th-order central differences and implicit Crank-Nicolson time stepping for stability on stiff 4th order PDE with periodic BCs.",
+      "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 100,
+        "Ny": null,
+        "Nz": null,
+        "order": 4,
+        "extra_parameters": {
+          "stencil": "central",
+          "periodic": true
+        }
+      },
+      "time_stepping": {
+        "method": "Crank-Nicolson",
+        "dt": 0.001,
+        "Nt": 100,
+        "t_final": 0.1,
+        "explicit_or_implicit": "implicit",
+        "order": 2,
+        "extra_parameters": {
+          "linear_solver": "direct or iterative",
+          "notes": "Unconditionally stable for linear terms; suitable for stiff 4th order PDE."
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_cn_100",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Crank-Nicolson with 4th-order finite differences is stable and accurate for stiff 4th-order PDEs with periodic BCs; pre-execution evaluation is fully positive."
+    },
+    "metrics": {
+      "runtime_s": 45.30485200881958,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 0.10589643803373575,
+      "relative_residual": 78.4724819096582,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "final_code_path": "corrected_results/ablation_study/stability_rerun/ablation_2026-07-09_13-51-01/baseline/run_cahn_hilliard_1d_periodic_2026-07-09_13-52-04/code/plan_plan_fd_cn_100/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1
+  },
+  {
+    "plan_id": "plan_fd_semi_implicit_200",
+    "plan": {
+      "plan_id": "plan_fd_semi_implicit_200",
+      "description": "Semi-implicit finite difference scheme: treat linear 4th order terms implicitly and nonlinear terms explicitly with 2nd order backward differentiation formula (BDF2) time stepping.",
+      "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 200,
+        "Ny": null,
+        "Nz": null,
+        "order": 4,
+        "extra_parameters": {
+          "stencil": "central",
+          "periodic": true
+        }
+      },
+      "time_stepping": {
+        "method": "BDF2 semi-implicit",
+        "dt": 0.0005,
+        "Nt": 200,
+        "t_final": 0.1,
+        "explicit_or_implicit": "semi-implicit",
+        "order": 2,
+        "extra_parameters": {
+          "linear_terms": "implicit",
+          "nonlinear_terms": "explicit",
+          "notes": "Balances stability and efficiency for stiff nonlinear PDE."
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_semi_implicit_200",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Semi-implicit BDF2 is well-suited for stiff nonlinear PDEs; high spatial resolution and positive pre-execution evaluation support a top score."
+    },
+    "metrics": {
+      "runtime_s": 26.942853927612305,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 16335.853824391845,
+      "relative_residual": 31470.94434228635,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "final_code_path": "corrected_results/ablation_study/stability_rerun/ablation_2026-07-09_13-51-01/baseline/run_cahn_hilliard_1d_periodic_2026-07-09_13-52-04/code/plan_plan_fd_semi_implicit_200/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1
+  },
+  {
+    "plan_id": "plan_fd_imex_rk_256",
+    "plan": {
+      "plan_id": "plan_fd_imex_rk_256",
+      "description": "Finite difference 4th order spatial discretization with IMEX Runge-Kutta time stepping: implicit for linear stiff terms, explicit for nonlinear terms.",
+      "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 256,
+        "Ny": null,
+        "Nz": null,
+        "order": 4,
+        "extra_parameters": {
+          "stencil": "central",
+          "periodic": true
+        }
+      },
+      "time_stepping": {
+        "method": "IMEX RK",
+        "dt": 0.001,
+        "Nt": 100,
+        "t_final": 0.1,
+        "explicit_or_implicit": "semi-implicit",
+        "order": 3,
+        "extra_parameters": {
+          "notes": "Efficient for stiff nonlinear PDEs; balances stability and accuracy."
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_imex_rk_256",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "IMEX RK with 4th-order finite differences is efficient and stable for stiff nonlinear PDEs; pre-execution evaluation is fully positive."
+    },
+    "metrics": {
+      "runtime_s": 58.542447090148926,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 0.05335980201790051,
+      "relative_residual": 39.63414897987688,
+      "num_attempts": 2,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "final_code_path": "corrected_results/ablation_study/stability_rerun/ablation_2026-07-09_13-51-01/baseline/run_cahn_hilliard_1d_periodic_2026-07-09_13-52-04/code/plan_plan_fd_imex_rk_256/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 2
+  },
+  {
+    "plan_id": "plan_fd_spectral_collocation_128",
+    "plan": {
+      "plan_id": "plan_fd_spectral_collocation_128",
+      "description": "Fourier spectral collocation in space with 128 modes and semi-implicit time stepping treating linear terms implicitly and nonlinear terms explicitly.",
+      "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+      "spatial_discretization": {
+        "scheme": "spectral",
+        "Nx": 128,
+        "Ny": null,
+        "Nz": null,
+        "order": null,
+        "extra_parameters": {
+          "basis": "Fourier",
+          "periodic": true
+        }
+      },
+      "time_stepping": {
+        "method": "Semi-implicit Euler",
+        "dt": 0.001,
+        "Nt": 100,
+        "t_final": 0.1,
+        "explicit_or_implicit": "semi-implicit",
+        "order": 1,
+        "extra_parameters": {
+          "notes": "Spectral accuracy in space; semi-implicit to handle stiffness."
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_spectral_collocation_128",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "Periodic boundary conditions are compatible with spectral discretization.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Fourier spectral collocation is ideal for periodic problems, offering spectral accuracy; semi-implicit time stepping handles stiffness well and pre-execution evaluation is positive."
+    },
+    "metrics": {
+      "runtime_s": 25.99588894844055,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 1.24296765468063,
+      "relative_residual": 998.3871062025798,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "final_code_path": "corrected_results/ablation_study/stability_rerun/ablation_2026-07-09_13-51-01/baseline/run_cahn_hilliard_1d_periodic_2026-07-09_13-52-04/code/plan_plan_fd_spectral_collocation_128/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1
+  },
+  {
+    "plan_id": "plan_fd_adaptive_imex_512",
+    "plan": {
+      "plan_id": "plan_fd_adaptive_imex_512",
+      "description": "High resolution finite difference 4th order central differences with adaptive IMEX Runge-Kutta time stepping for efficient stiff nonlinear PDE integration.",
+      "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 512,
+        "Ny": null,
+        "Nz": null,
+        "order": 4,
+        "extra_parameters": {
+          "stencil": "central",
+          "periodic": true
+        }
+      },
+      "time_stepping": {
+        "method": "Adaptive IMEX RK",
+        "dt": 0.001,
+        "Nt": 100,
+        "t_final": 0.1,
+        "explicit_or_implicit": "semi-implicit",
+        "order": 3,
+        "extra_parameters": {
+          "adaptive_time_stepping": true,
+          "notes": "Adaptive time stepping to optimize stability and efficiency for stiff nonlinear PDE."
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_adaptive_imex_512",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "High-resolution 4th-order FD with adaptive IMEX RK is highly accurate, stable, and efficient for stiff nonlinear PDEs; pre-execution evaluation is fully positive."
+    },
+    "metrics": {
+      "runtime_s": 51.18752098083496,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 0.10687954506773838,
+      "relative_residual": 79.26832042073987,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "final_code_path": "corrected_results/ablation_study/stability_rerun/ablation_2026-07-09_13-51-01/baseline/run_cahn_hilliard_1d_periodic_2026-07-09_13-52-04/code/plan_plan_fd_adaptive_imex_512/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1
+  }
+]

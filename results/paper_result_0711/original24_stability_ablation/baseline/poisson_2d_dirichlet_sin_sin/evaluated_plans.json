@@ -1,0 +1,374 @@
+[
+  {
+    "plan_id": "plan_fd_64x64_4th_order",
+    "plan": {
+      "plan_id": "plan_fd_64x64_4th_order",
+      "description": "Fourth-order accurate finite difference scheme on a 64x64 grid using a 9-point stencil for the Laplacian with homogeneous Dirichlet BCs.",
+      "literature_reference": "Strikwerda (2004), finite-difference elliptic discretizations.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 64,
+        "Ny": 64,
+        "Nz": null,
+        "order": 4,
+        "extra_parameters": {
+          "stencil": "9-point Laplacian",
+          "boundary_condition": "homogeneous Dirichlet"
+        }
+      },
+      "time_stepping": {
+        "method": null,
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": null,
+        "order": null,
+        "extra_parameters": {}
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_64x64_4th_order",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "High-order accuracy with a sufficiently fine grid; stable, efficient, and well-suited for the problem with no structural issues."
+    },
+    "metrics": {
+      "runtime_s": 21.157323837280273,
+      "l2_error": 1.516673449185388e-07,
+      "max_error": 1.1616095374478164e-07,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study/stability/ablation_2026-07-09_02-44-26/baseline/run_poisson_2d_dirichlet_sin_sin_2026-07-09_04-42-06/code/plan_plan_fd_64x64_4th_order/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1
+  },
+  {
+    "plan_id": "plan_fd_spectral_chebyshev_64",
+    "plan": {
+      "plan_id": "plan_fd_spectral_chebyshev_64",
+      "description": "Spectral collocation method using Chebyshev points with 64 points per dimension for high-accuracy solution of the 2D Poisson equation with homogeneous Dirichlet BCs.",
+      "literature_reference": null,
+      "spatial_discretization": {
+        "scheme": "spectral",
+        "Nx": 64,
+        "Ny": 64,
+        "Nz": null,
+        "order": null,
+        "extra_parameters": {
+          "basis": "Chebyshev polynomials",
+          "collocation_type": "spectral collocation",
+          "boundary_condition": "homogeneous Dirichlet"
+        }
+      },
+      "time_stepping": {
+        "method": null,
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": null,
+        "order": null,
+        "extra_parameters": {}
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_spectral_chebyshev_64",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Spectral collocation with Chebyshev points is highly accurate and efficient for smooth problems like this, with no stability or suitability issues."
+    },
+    "metrics": {
+      "runtime_s": 14.661064863204956,
+      "l2_error": 4.5035002906452046e-14,
+      "max_error": 4.141131881851834e-14,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study/stability/ablation_2026-07-09_02-44-26/baseline/run_poisson_2d_dirichlet_sin_sin_2026-07-09_04-42-06/code/plan_plan_fd_spectral_chebyshev_64/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1
+  },
+  {
+    "plan_id": "plan_fd_32x32_2nd_order",
+    "plan": {
+      "plan_id": "plan_fd_32x32_2nd_order",
+      "description": "Second-order central finite difference discretization on a 32x32 grid with direct sparse solver for the 2D Poisson equation with Dirichlet BCs.",
+      "literature_reference": "Strikwerda (2004), finite-difference elliptic discretizations.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 32,
+        "Ny": 32,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "stencil": "5-point Laplacian",
+          "boundary_condition": "homogeneous Dirichlet"
+        }
+      },
+      "time_stepping": {
+        "method": null,
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": null,
+        "order": null,
+        "extra_parameters": {}
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fd_32x32_2nd_order",
+        "verdict": "accept",
+        "total_score": 98.8,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 92,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "Grid is cheap but may be too coarse for multidimensional accuracy.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 99,
+      "_llm_score_rationale": "Stable, robust, and efficient for the 2D Poisson problem, but the 32x32 grid may be marginal for high-accuracy requirements in two dimensions."
+    },
+    "metrics": {
+      "runtime_s": 13.388389110565186,
+      "l2_error": 0.0008562846495126091,
+      "max_error": 0.0008540879897045439,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study/stability/ablation_2026-07-09_02-44-26/baseline/run_poisson_2d_dirichlet_sin_sin_2026-07-09_04-42-06/code/plan_plan_fd_32x32_2nd_order/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1
+  },
+  {
+    "plan_id": "plan_fem_quadratic_triangles",
+    "plan": {
+      "plan_id": "plan_fem_quadratic_triangles",
+      "description": "Galerkin finite element method with quadratic triangular elements on a refined mesh with homogeneous Dirichlet BCs for higher accuracy.",
+      "literature_reference": "Brenner & Scott (2008), conforming Galerkin finite elements.",
+      "spatial_discretization": {
+        "scheme": "fem",
+        "Nx": 40,
+        "Ny": 40,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "element_type": "quadratic triangles",
+          "mesh_type": "uniform structured",
+          "boundary_condition": "homogeneous Dirichlet"
+        }
+      },
+      "time_stepping": {
+        "method": null,
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": null,
+        "order": null,
+        "extra_parameters": {}
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fem_quadratic_triangles",
+        "verdict": "accept",
+        "total_score": 98.8,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 92,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "Grid is cheap but may be too coarse for multidimensional accuracy.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 99,
+      "_llm_score_rationale": "Quadratic elements and a refined mesh provide high accuracy and stability, making this a strong and efficient choice for the problem."
+    },
+    "metrics": {
+      "runtime_s": 21.02931785583496,
+      "l2_error": 0.0005409164675413251,
+      "max_error": 0.0005400394548293885,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study/stability/ablation_2026-07-09_02-44-26/baseline/run_poisson_2d_dirichlet_sin_sin_2026-07-09_04-42-06/code/plan_plan_fem_quadratic_triangles/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1
+  },
+  {
+    "plan_id": "plan_fem_linear_triangles",
+    "plan": {
+      "plan_id": "plan_fem_linear_triangles",
+      "description": "Galerkin finite element method with linear triangular elements on a uniform mesh with homogeneous Dirichlet BCs.",
+      "literature_reference": "Brenner & Scott (2008), conforming Galerkin finite elements.",
+      "spatial_discretization": {
+        "scheme": "fem",
+        "Nx": 20,
+        "Ny": 20,
+        "Nz": null,
+        "order": 1,
+        "extra_parameters": {
+          "element_type": "linear triangles",
+          "mesh_type": "uniform structured",
+          "boundary_condition": "homogeneous Dirichlet"
+        }
+      },
+      "time_stepping": {
+        "method": null,
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": null,
+        "order": null,
+        "extra_parameters": {}
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_fem_linear_triangles",
+        "verdict": "accept_with_modification",
+        "total_score": 93.8,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 75,
+        "cost_score": 92,
+        "red_flags": [
+          "Grid resolution appears low for a multidimensional PDE."
+        ],
+        "recommended_changes": [
+          "Increase spatial resolution or justify the coarse grid with convergence checks."
+        ],
+        "reasoning_summary": "Grid is cheap but may be too coarse for multidimensional accuracy.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 94,
+      "_llm_score_rationale": "Stable and robust, but the low mesh resolution may limit accuracy; recommended to increase mesh density for multidimensional problems."
+    },
+    "metrics": {
+      "runtime_s": 38.54239201545715,
+      "l2_error": 2.002281419805804,
+      "max_error": 1.9886271654162297,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study/stability/ablation_2026-07-09_02-44-26/baseline/run_poisson_2d_dirichlet_sin_sin_2026-07-09_04-42-06/code/plan_plan_fem_linear_triangles/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 2,
+    "total_dense_attempts": 1
+  }
+]

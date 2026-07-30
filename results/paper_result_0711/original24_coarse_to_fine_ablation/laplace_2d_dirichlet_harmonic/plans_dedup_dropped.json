@@ -1,0 +1,68 @@
+[
+  {
+    "plan_id": "plan_fd_100x100_dirichlet",
+    "duplicate_of": "plan_fd_50x50_dirichlet",
+    "signature": [
+      "finite_difference",
+      2,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "plan_id": "plan_fem_linear_quadrilaterals",
+    "duplicate_of": "plan_fem_linear_triangles",
+    "signature": [
+      "fem",
+      1,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "plan_id": "plan_fem_quadratic_quadrilaterals",
+    "duplicate_of": "plan_fem_quadratic_triangles",
+    "signature": [
+      "fem",
+      2,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "plan_id": "plan_fd_25x25_coarse_grid",
+    "duplicate_of": "plan_fd_50x50_dirichlet",
+    "signature": [
+      "finite_difference",
+      2,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "plan_id": "plan_fem_cg_p1_adaptive_mesh",
+    "duplicate_of": "plan_fem_linear_triangles",
+    "signature": [
+      "fem",
+      1,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "plan_id": "plan_fem_mixed_formulation_p1",
+    "duplicate_of": "plan_fem_linear_triangles",
+    "signature": [
+      "fem",
+      1,
+      null,
+      null,
+      null
+    ]
+  }
+]

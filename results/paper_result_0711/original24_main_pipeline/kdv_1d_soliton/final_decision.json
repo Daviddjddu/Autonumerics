@@ -1,0 +1,26 @@
+{
+  "best_plan_id": "plan_fd_rk4_medium",
+  "reasoning": "All plans use appropriate discretizations and time-stepping for the KdV equation with periodic BCs. No plan violates stability or boundary condition requirements. Among all, plan_fd_rk4_medium achieves the lowest L2 error (2.77e-5) and max error (1.30e-5), which are orders of magnitude better than the others. Its runtime (14.15s) is reasonable and only slightly higher than the next most accurate plan (plan_spectral_imex_cn, 12.97s), but its accuracy is vastly superior. The spectral IMEX plan is much less accurate (L2 error 0.53). The other IMEX and explicit plans are both less accurate and not faster. Therefore, plan_fd_rk4_medium provides the best balance of accuracy and efficiency.",
+  "ranking": [
+    {
+      "plan_id": "plan_fd_rk4_medium",
+      "rank": 1
+    },
+    {
+      "plan_id": "plan_spectral_imex_cn",
+      "rank": 2
+    },
+    {
+      "plan_id": "plan_fd_imex_sdirk_medium",
+      "rank": 3
+    },
+    {
+      "plan_id": "plan_fd_imex_cn_lowres",
+      "rank": 4
+    },
+    {
+      "plan_id": "plan_fd_rk3_highres",
+      "rank": 5
+    }
+  ]
+}

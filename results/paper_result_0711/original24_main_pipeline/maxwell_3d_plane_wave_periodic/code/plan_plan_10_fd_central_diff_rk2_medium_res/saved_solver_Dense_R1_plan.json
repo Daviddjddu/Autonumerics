@@ -1,0 +1,43 @@
+{
+  "plan_id": "plan_10_fd_central_diff_rk2_medium_res",
+  "description": "Medium-resolution finite difference 2nd-order central differences with explicit RK2 time stepping for balanced accuracy and efficiency.",
+  "literature_reference": "Strikwerda, J. C. (2004). Finite Difference Schemes and Partial Differential Equations.",
+  "spatial_discretization": {
+    "scheme": "finite_difference",
+    "Nx": 48,
+    "Ny": 48,
+    "Nz": 48,
+    "order": 2,
+    "extra_parameters": {
+      "stencil": "central",
+      "periodic": true
+    }
+  },
+  "time_stepping": {
+    "method": "RK2",
+    "dt": 0.007,
+    "Nt": 143,
+    "t_final": 1.0,
+    "explicit_or_implicit": "explicit",
+    "order": 2,
+    "extra_parameters": {
+      "CFL_condition": "dt chosen for stability with RK2 and central differences"
+    }
+  },
+  "_plan_evaluation": {
+    "plan_id": "plan_10_fd_central_diff_rk2_medium_res",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  "_llm_score": 100,
+  "_llm_score_rationale": "Medium-res central difference with RK2 is a balanced, efficient, and robust choice. Pre-execution evaluation is perfect; no red flags."
+}

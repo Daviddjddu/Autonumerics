@@ -1,0 +1,5 @@
+plan_id,status,evaluator_verdict,evaluator_total_score,evaluator_stability_score,evaluator_geometry_score,evaluator_resolution_score,evaluator_cost_score,stability_score,stability_label,runtime_s,l2_error,residual_l2,relative_residual,num_attempts,restarts_used,error
+plan_03_finite_difference_crank_nicolson,success,accept,100.0,100,100,100,100,100.0,low_risk,25.6995267868042,,0.0014000803813625966,0.0018095563457232264,2,0,
+plan_05_spectral_fourier_imex,success,accept,100.0,100,100,100,100,100.0,low_risk,18.18636393547058,,0.0008311696232737547,0.0010742589906962692,2,0,
+plan_06_fem_linear_lagrange_backward_euler,success,accept,100.0,100,100,100,100,100.0,low_risk,22.922508001327515,,0.004793598908283615,0.0004369469543468066,2,0,
+plan_07_fem_quadratic_lagrange_crank_nicolson,success,accept,100.0,100,100,100,100,100.0,low_risk,18.91125798225403,,1.2280258556043607e-14,1.5871778704148857e-14,2,0,

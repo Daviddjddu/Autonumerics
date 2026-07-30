@@ -1,0 +1,252 @@
+{
+  "abstain": false,
+  "abstention_reason": null,
+  "batch_job_label": "original24_main_agent_batch_gpt41_v2_20260713",
+  "blind_evaluator_version": "0.2.0-sidecar",
+  "candidate_pool_scope": "main",
+  "equivalent_preferred_set": [
+    "candidate_B"
+  ],
+  "evaluator_mode_version": "agent_blind_evaluator_v2",
+  "experiment_label": "original24_main_agent_batch_gpt41_v2_20260713",
+  "global_warnings": [
+    "No candidate provides direct numerical diagnostics or refinement evidence; accuracy cannot be directly verified."
+  ],
+  "input_manifest_hash": "173ca45cb80909f6230823f32ac592f94180f96079b34123cd40cad9e1a1694f",
+  "locked": true,
+  "mode": "agent_blind_evaluator",
+  "model": "gpt-4.1",
+  "problem_id": "kdv_1d_soliton",
+  "prompt_sha256": "918d0d891a98865f8381822ce95d89cfb869bac9a41aaa5059882e22308cbc09",
+  "ranking": [
+    {
+      "candidate_id": "candidate_B",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 1,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Solver-only runtime is low (0.03s) for moderate grid and time steps; no retries or restarts."
+        ],
+        "implementation_fidelity": [
+          "Plan and code summary indicate correct PDE, domain, BCs, and method; no evidence of missing terms or parameter errors; execution metadata shows successful run."
+        ],
+        "method_pde_compatibility": [
+          "Fourier spectral method with IMEX time stepping is highly compatible with periodic KdV; dealiasing addresses nonlinear aliasing; plan and code summary confirm correct structure."
+        ],
+        "numerical_verification": [
+          "No direct diagnostics, but spectral IMEX method with dealiasing is well-suited for periodic KdV; plan and code summary indicate appropriate handling of nonlinear and dispersive terms; execution success supports basic stability."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 4,
+        "implementation_fidelity": 17,
+        "method_pde_compatibility": 23,
+        "numerical_verification": 22,
+        "total": 66
+      },
+      "strengths": [
+        "Spectral method with dealiasing is highly suitable for periodic KdV.",
+        "IMEX time stepping addresses stiffness.",
+        "Efficient execution."
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "Accuracy cannot be directly verified without diagnostics."
+      ],
+      "weaknesses": [
+        "No direct numerical diagnostics or refinement evidence."
+      ]
+    },
+    {
+      "candidate_id": "candidate_C",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 2,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Solver runtime is moderate (0.14s) for grid and time steps; no retries or restarts."
+        ],
+        "implementation_fidelity": [
+          "Plan and code summary indicate correct PDE, domain, BCs, and method; execution metadata shows successful run."
+        ],
+        "method_pde_compatibility": [
+          "Fourth-order finite difference and IMEX-SDIRK are suitable for periodic KdV; plan and code summary confirm correct structure."
+        ],
+        "numerical_verification": [
+          "No diagnostics, but IMEX-SDIRK with fourth-order finite difference is appropriate for KdV; plan and code summary indicate correct handling of terms; execution success supports stability."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 3,
+        "implementation_fidelity": 17,
+        "method_pde_compatibility": 21,
+        "numerical_verification": 20,
+        "total": 61
+      },
+      "strengths": [
+        "IMEX-SDIRK is robust for stiff dispersive PDEs.",
+        "Appropriate spatial and temporal discretization."
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "Accuracy cannot be directly verified without diagnostics."
+      ],
+      "weaknesses": [
+        "No direct numerical diagnostics or refinement evidence.",
+        "Finite difference less accurate than spectral for smooth periodic KdV."
+      ]
+    },
+    {
+      "candidate_id": "candidate_A",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 3,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Solver runtime is higher (0.21s) for grid and time steps; no retries or restarts."
+        ],
+        "implementation_fidelity": [
+          "Plan and code summary indicate correct PDE, domain, BCs, and method; execution metadata shows successful run."
+        ],
+        "method_pde_compatibility": [
+          "Fourth-order finite difference and explicit RK4 are compatible for moderate dt; less robust for stiff dispersive terms than IMEX."
+        ],
+        "numerical_verification": [
+          "No diagnostics, but explicit RK4 with fourth-order finite difference is standard for non-stiff KdV; plan and code summary indicate correct structure; execution success supports stability."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 2,
+        "implementation_fidelity": 17,
+        "method_pde_compatibility": 19,
+        "numerical_verification": 18,
+        "total": 56
+      },
+      "strengths": [
+        "Standard explicit RK4 method for KdV.",
+        "Appropriate spatial discretization."
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "Accuracy cannot be directly verified without diagnostics."
+      ],
+      "weaknesses": [
+        "Explicit RK4 less robust for stiff dispersive terms.",
+        "No direct diagnostics or refinement evidence."
+      ]
+    },
+    {
+      "candidate_id": "candidate_D",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 4,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Solver runtime is very low (0.019s); efficient for low resolution."
+        ],
+        "implementation_fidelity": [
+          "Plan and code summary indicate correct PDE, domain, BCs, and method; execution metadata shows successful run."
+        ],
+        "method_pde_compatibility": [
+          "Fourth-order finite difference and IMEX Crank-Nicolson are compatible, but low spatial resolution (Nx=128) may limit accuracy for soliton propagation."
+        ],
+        "numerical_verification": [
+          "No diagnostics, but IMEX Crank-Nicolson with low-resolution finite difference is plausible for KdV; plan and code summary indicate correct structure; execution success supports stability."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 5,
+        "implementation_fidelity": 16,
+        "method_pde_compatibility": 17,
+        "numerical_verification": 15,
+        "total": 53
+      },
+      "strengths": [
+        "IMEX Crank-Nicolson is stable for dispersive terms.",
+        "Very efficient execution."
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "Accuracy cannot be directly verified without diagnostics."
+      ],
+      "weaknesses": [
+        "Low spatial resolution may limit accuracy.",
+        "No direct diagnostics or refinement evidence."
+      ]
+    },
+    {
+      "candidate_id": "candidate_E",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 5,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Solver runtime is very high (26s) for grid and time steps; much less efficient than others."
+        ],
+        "implementation_fidelity": [
+          "Plan and code summary indicate correct PDE, domain, BCs, and method; execution metadata shows successful run."
+        ],
+        "method_pde_compatibility": [
+          "Sixth-order finite difference and SSP-RK3 are suitable for smooth periodic KdV; high spatial and temporal resolution."
+        ],
+        "numerical_verification": [
+          "No diagnostics, but high-order finite difference and SSP-RK3 are appropriate for KdV; plan and code summary indicate correct structure; execution success supports stability."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 1,
+        "implementation_fidelity": 17,
+        "method_pde_compatibility": 20,
+        "numerical_verification": 17,
+        "total": 55
+      },
+      "strengths": [
+        "High-order spatial discretization.",
+        "SSP-RK3 is robust for nonlinear PDEs."
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "Accuracy cannot be directly verified without diagnostics."
+      ],
+      "weaknesses": [
+        "Very high computational cost.",
+        "No direct diagnostics or refinement evidence."
+      ]
+    }
+  ],
+  "seed": 20260713,
+  "selected_candidate_id": "candidate_B",
+  "selection_basis": [
+    "Candidate_B uses a spectral IMEX method with dealiasing, which is highly compatible with periodic KdV and expected to be more accurate and robust for smooth soliton propagation than finite difference approaches.",
+    "All candidates lack direct numerical diagnostics or refinement evidence, so selection is based on method suitability, implementation fidelity, and execution success.",
+    "Candidate_B is efficient and methodologically superior for this problem class."
+  ],
+  "temperature": 0.0,
+  "timestamp_utc": "2026-07-13T17:44:09.857110+00:00"
+}

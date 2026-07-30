@@ -1,0 +1,28 @@
+{
+  "condition": "no_pipeline_stability",
+  "excluded_candidate_frozen_metrics": {
+    "analytic_skipped": true,
+    "dense_attempt_budget": 6,
+    "dense_attempts_per_round": 3,
+    "dense_retries": 2,
+    "evaluation_level": "dense",
+    "evaluation_mode": "full",
+    "l2_error": null,
+    "max_error": null,
+    "max_restart_rounds": 2,
+    "num_attempts": 1,
+    "relative_residual": 1.9693930776734485,
+    "residual_l2": 1.1662848800872527,
+    "residual_note": "computed from residual array",
+    "restart_round": 1,
+    "restarts_used": 0,
+    "runtime_s": 11.543449878692627,
+    "used_coarse_grid": true
+  },
+  "excluded_candidate_id": "plan_09_fdm_adaptive_bdf",
+  "problem_id": "heat_1d_neumann_cosine",
+  "reason": "An explicit analytic solution is available, but this candidate fell back to an ordinary solver-reported residual. The residual is not metric-eligible under the corrected policy.",
+  "selected_plan_id": "plan_02_fdm_crank_nicolson",
+  "selected_plan_uses_relative_l2": true,
+  "selection_affected": false
+}

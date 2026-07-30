@@ -1,0 +1,277 @@
+[
+  {
+    "plan_id": "plan_1_fvm_runge_kutta_3",
+    "description": "Use a finite volume method with a second-order MUSCL reconstruction and HLLC Riemann solver for spatial discretization. Time integration with a strong stability preserving third-order Runge-Kutta explicit scheme. Grid resolution Nx=400, Ny=100 to capture shock structures accurately.",
+    "literature_reference": "Toro, E. F. (2009). Riemann Solvers and Numerical Methods for Fluid Dynamics. Springer.",
+    "spatial_discretization": {
+      "scheme": "Finite Volume Method with MUSCL reconstruction and HLLC Riemann solver",
+      "Nx": 400,
+      "Ny": 100,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "reconstruction": "MUSCL",
+        "riemann_solver": "HLLC",
+        "limiter": "van Leer"
+      }
+    },
+    "time_stepping": {
+      "method": "SSP Runge-Kutta 3rd order",
+      "dt": 0.0005,
+      "Nt": null,
+      "t_final": 0.2,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL": 0.5
+      }
+    }
+  },
+  {
+    "plan_id": "plan_2_fvm_weno5_runge_kutta_4",
+    "description": "Finite volume method with fifth-order WENO spatial reconstruction and Roe approximate Riemann solver. Time integration with classical explicit fourth-order Runge-Kutta method. Grid resolution Nx=300, Ny=75 to balance accuracy and computational cost.",
+    "literature_reference": "Jiang, G.-S., & Shu, C.-W. (1996). Efficient implementation of weighted ENO schemes. Journal of Computational Physics.",
+    "spatial_discretization": {
+      "scheme": "Finite Volume Method with WENO5 reconstruction and Roe Riemann solver",
+      "Nx": 300,
+      "Ny": 75,
+      "Nz": null,
+      "order": 5,
+      "extra_parameters": {
+        "reconstruction": "WENO5",
+        "riemann_solver": "Roe"
+      }
+    },
+    "time_stepping": {
+      "method": "Classical Runge-Kutta 4th order",
+      "dt": 0.0001,
+      "Nt": null,
+      "t_final": 0.2,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {
+        "CFL": 0.4
+      }
+    }
+  },
+  {
+    "plan_id": "plan_3_fvm_muscl_hll_implicit_euler",
+    "description": "Finite volume method with MUSCL reconstruction and HLL Riemann solver for spatial discretization. Use implicit backward Euler time stepping to allow larger time steps. Grid resolution Nx=200, Ny=50 for moderate accuracy.",
+    "literature_reference": "LeVeque, R. J. (2002). Finite Volume Methods for Hyperbolic Problems. Cambridge University Press.",
+    "spatial_discretization": {
+      "scheme": "Finite Volume Method with MUSCL reconstruction and HLL Riemann solver",
+      "Nx": 200,
+      "Ny": 50,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "reconstruction": "MUSCL",
+        "riemann_solver": "HLL",
+        "limiter": "minmod"
+      }
+    },
+    "time_stepping": {
+      "method": "Backward Euler (implicit)",
+      "dt": 0.001,
+      "Nt": null,
+      "t_final": 0.2,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {
+        "nonlinear_solver": "Newton-Raphson",
+        "linear_solver": "GMRES"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_4_dg_p3_runge_kutta_3",
+    "description": "Discontinuous Galerkin method with polynomial degree 3 (fourth-order accuracy) for spatial discretization. Use local Lax-Friedrichs flux. Time integration with SSP Runge-Kutta third-order explicit scheme. Grid Nx=100, Ny=25 to keep computational cost manageable.",
+    "literature_reference": "Cockburn, B., & Shu, C.-W. (2001). Runge-Kutta Discontinuous Galerkin methods for convection-dominated problems. Journal of Scientific Computing.",
+    "spatial_discretization": {
+      "scheme": "Discontinuous Galerkin method with local Lax-Friedrichs flux",
+      "Nx": 100,
+      "Ny": 25,
+      "Nz": null,
+      "order": 4,
+      "extra_parameters": {
+        "polynomial_degree": 3,
+        "flux": "local Lax-Friedrichs"
+      }
+    },
+    "time_stepping": {
+      "method": "SSP Runge-Kutta 3rd order",
+      "dt": 0.0001,
+      "Nt": null,
+      "t_final": 0.2,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL": 0.25
+      }
+    }
+  },
+  {
+    "plan_id": "plan_5_fd_weno5_runge_kutta_3",
+    "description": "Finite difference method with fifth-order WENO spatial discretization and local Lax-Friedrichs flux splitting. Time integration with SSP Runge-Kutta third-order explicit scheme. Grid Nx=400, Ny=100 for high resolution of shocks.",
+    "literature_reference": "Shu, C.-W. (1998). Essentially Non-Oscillatory and Weighted Essentially Non-Oscillatory Schemes for Hyperbolic Conservation Laws. NASA/CR-97-206253.",
+    "spatial_discretization": {
+      "scheme": "Finite Difference WENO5 with local Lax-Friedrichs flux splitting",
+      "Nx": 400,
+      "Ny": 100,
+      "Nz": null,
+      "order": 5,
+      "extra_parameters": {
+        "flux_splitting": "local Lax-Friedrichs"
+      }
+    },
+    "time_stepping": {
+      "method": "SSP Runge-Kutta 3rd order",
+      "dt": 5e-05,
+      "Nt": null,
+      "t_final": 0.2,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL": 0.3
+      }
+    }
+  },
+  {
+    "plan_id": "plan_6_fvm_muscl_hllc_runge_kutta_2",
+    "description": "Finite volume method with MUSCL reconstruction and HLLC Riemann solver. Use second-order explicit Runge-Kutta (Heun's method) for time integration. Grid Nx=500, Ny=125 for very fine resolution of shock interactions.",
+    "literature_reference": "Toro, E. F. (2009). Riemann Solvers and Numerical Methods for Fluid Dynamics. Springer.",
+    "spatial_discretization": {
+      "scheme": "Finite Volume Method with MUSCL reconstruction and HLLC Riemann solver",
+      "Nx": 500,
+      "Ny": 125,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "reconstruction": "MUSCL",
+        "riemann_solver": "HLLC",
+        "limiter": "MC limiter"
+      }
+    },
+    "time_stepping": {
+      "method": "Explicit Runge-Kutta 2nd order (Heun's method)",
+      "dt": 0.0002,
+      "Nt": null,
+      "t_final": 0.2,
+      "explicit_or_implicit": "explicit",
+      "order": 2,
+      "extra_parameters": {
+        "CFL": 0.5
+      }
+    }
+  },
+  {
+    "plan_id": "plan_7_spectral_difference_p2_runge_kutta_4",
+    "description": "Spectral difference method with polynomial degree 2 for spatial discretization. Use Roe flux for numerical fluxes. Time integration with classical explicit fourth-order Runge-Kutta. Grid Nx=80, Ny=20 to balance accuracy and computational cost.",
+    "literature_reference": "Liu, Y., Vinokur, M., & Wang, Z. J. (2006). Spectral difference method for unstructured grids I: Basic formulation. Journal of Computational Physics.",
+    "spatial_discretization": {
+      "scheme": "Spectral Difference method with Roe flux",
+      "Nx": 80,
+      "Ny": 20,
+      "Nz": null,
+      "order": 3,
+      "extra_parameters": {
+        "polynomial_degree": 2,
+        "flux": "Roe"
+      }
+    },
+    "time_stepping": {
+      "method": "Classical Runge-Kutta 4th order",
+      "dt": 0.0001,
+      "Nt": null,
+      "t_final": 0.2,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {
+        "CFL": 0.3
+      }
+    }
+  },
+  {
+    "plan_id": "plan_8_fvm_roe_weno3_runge_kutta_3",
+    "description": "Finite volume method with third-order WENO reconstruction and Roe approximate Riemann solver. Time integration with SSP Runge-Kutta third-order explicit scheme. Grid Nx=350, Ny=90 for good shock capturing.",
+    "literature_reference": "Shu, C.-W. (1997). Essentially Non-Oscillatory and Weighted Essentially Non-Oscillatory Schemes for Hyperbolic Conservation Laws. NASA/CR-97-206253.",
+    "spatial_discretization": {
+      "scheme": "Finite Volume Method with WENO3 reconstruction and Roe Riemann solver",
+      "Nx": 350,
+      "Ny": 90,
+      "Nz": null,
+      "order": 3,
+      "extra_parameters": {
+        "reconstruction": "WENO3",
+        "riemann_solver": "Roe"
+      }
+    },
+    "time_stepping": {
+      "method": "SSP Runge-Kutta 3rd order",
+      "dt": 8e-05,
+      "Nt": null,
+      "t_final": 0.2,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL": 0.4
+      }
+    }
+  },
+  {
+    "plan_id": "plan_9_fvm_muscl_hll_implicit_crank_nicolson",
+    "description": "Finite volume method with MUSCL reconstruction and HLL Riemann solver. Use implicit Crank-Nicolson time stepping to achieve second-order accuracy in time and allow larger time steps. Grid Nx=150, Ny=40 for moderate resolution.",
+    "literature_reference": "LeVeque, R. J. (2002). Finite Volume Methods for Hyperbolic Problems. Cambridge University Press.",
+    "spatial_discretization": {
+      "scheme": "Finite Volume Method with MUSCL reconstruction and HLL Riemann solver",
+      "Nx": 150,
+      "Ny": 40,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "reconstruction": "MUSCL",
+        "riemann_solver": "HLL",
+        "limiter": "van Albada"
+      }
+    },
+    "time_stepping": {
+      "method": "Crank-Nicolson (implicit)",
+      "dt": 0.0005,
+      "Nt": null,
+      "t_final": 0.2,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "nonlinear_solver": "Newton-Krylov",
+        "linear_solver": "BiCGSTAB"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_10_dg_p2_lax_friedrichs_runge_kutta_4",
+    "description": "Discontinuous Galerkin method with polynomial degree 2 (third-order accuracy) and global Lax-Friedrichs flux. Time integration with classical explicit fourth-order Runge-Kutta. Grid Nx=120, Ny=30 for balanced accuracy and cost.",
+    "literature_reference": "Cockburn, B., & Shu, C.-W. (2001). Runge-Kutta Discontinuous Galerkin methods for convection-dominated problems. Journal of Scientific Computing.",
+    "spatial_discretization": {
+      "scheme": "Discontinuous Galerkin method with global Lax-Friedrichs flux",
+      "Nx": 120,
+      "Ny": 30,
+      "Nz": null,
+      "order": 3,
+      "extra_parameters": {
+        "polynomial_degree": 2,
+        "flux": "global Lax-Friedrichs"
+      }
+    },
+    "time_stepping": {
+      "method": "Classical Runge-Kutta 4th order",
+      "dt": 8e-05,
+      "Nt": null,
+      "t_final": 0.2,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {
+        "CFL": 0.2
+      }
+    }
+  }
+]

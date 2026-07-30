@@ -1,0 +1,6 @@
+plan_id,status,evaluator_verdict,evaluator_total_score,evaluator_stability_score,evaluator_geometry_score,evaluator_resolution_score,evaluator_cost_score,stability_score,stability_label,runtime_s,l2_error,residual_l2,relative_residual,num_attempts,restarts_used,error
+fd_2nd_order_uniform_50x50,success,accept,100.0,100,100,100,100,100.0,low_risk,24.38848114013672,0.00034262228387231736,,,3,0,
+fd_4th_order_uniform_50x50,success,accept,100.0,100,100,100,100,100.0,low_risk,13.051514148712158,0.0006852914928135814,,,2,0,
+finite_volume_cell_centered_50x50,success,accept,100.0,100,100,100,100,100.0,low_risk,17.633805990219116,0.0477287684470093,,,2,0,
+spectral_chebyshev_32x32,success,accept,98.8,100,100,100,92,100.0,low_risk,17.476200103759766,2.328528911017935e-15,,,2,0,
+fem_linear_triangular_mesh_10000_elements,success,accept_with_modification,85.0,100,100,55,60,100.0,low_risk,35.62733697891235,8.225076220942087e-05,,,2,0,

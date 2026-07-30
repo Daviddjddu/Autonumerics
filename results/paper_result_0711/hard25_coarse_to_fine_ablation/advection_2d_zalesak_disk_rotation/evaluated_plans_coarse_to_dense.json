@@ -1,0 +1,396 @@
+[
+  {
+    "plan_id": "plan_01_fv_upwind_lowres",
+    "plan": {
+      "plan_id": "plan_01_fv_upwind_lowres",
+      "description": "Low-resolution finite volume upwind scheme with first-order spatial accuracy and explicit Euler time stepping",
+      "literature_reference": "LeVeque (2002), finite-volume and upwind ideas for transport.",
+      "spatial_discretization": {
+        "scheme": "finite_volume",
+        "Nx": 64,
+        "Ny": 64,
+        "Nz": null,
+        "order": 1,
+        "extra_parameters": {
+          "flux_type": "upwind",
+          "reconstruction": "piecewise_constant"
+        }
+      },
+      "time_stepping": {
+        "method": "explicit_euler",
+        "dt": 0.005,
+        "Nt": 1257,
+        "t_final": 6.283185307179586,
+        "explicit_or_implicit": "explicit",
+        "order": 1,
+        "extra_parameters": {
+          "CFL": 0.5,
+          "output_dt": 0.01
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_01_fv_upwind_lowres",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "The spatial discretization is compatible with transport/shock-capturing needs.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {
+          "transport_cfl_dt_a_over_dx": 0.32
+        }
+      },
+      "_llm_score": 100.0,
+      "_llm_score_rationale": "Accepted by pre-execution evaluation with perfect scores for stability, geometry, resolution, and cost. The upwind finite volume method is robust and appropriate for advection-dominated problems."
+    },
+    "branch_name": "coarse_to_dense",
+    "metrics": {
+      "branch_name": "coarse_to_dense",
+      "runtime_s": 2.007737874984741,
+      "l2_error": 0.7641065440692878,
+      "max_error": 0.8191627797877118,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "analytic_error_note": null,
+      "explicit_l2_required": true,
+      "quality_metric_valid": true,
+      "residual_note": ""
+    },
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1,
+    "execution_stage_runtime_s": 2.007737874984741
+  },
+  {
+    "plan_id": "plan_07_fem_linear_upwind",
+    "plan": {
+      "plan_id": "plan_07_fem_linear_upwind",
+      "description": "Linear finite element method with streamline upwind Petrov-Galerkin (SUPG) stabilization and implicit-explicit (IMEX) time stepping",
+      "literature_reference": null,
+      "spatial_discretization": {
+        "scheme": "fem",
+        "Nx": 64,
+        "Ny": 64,
+        "Nz": null,
+        "order": 1,
+        "extra_parameters": {
+          "stabilization": "SUPG",
+          "mesh_type": "structured_quad"
+        }
+      },
+      "time_stepping": {
+        "method": "imex_bdf2",
+        "dt": 0.01,
+        "Nt": 628,
+        "t_final": 6.283185307179586,
+        "explicit_or_implicit": "semi-implicit",
+        "order": 2,
+        "extra_parameters": {
+          "output_dt": 0.01
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_07_fem_linear_upwind",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100.0,
+      "_llm_score_rationale": "Accepted with perfect scores; SUPG-stabilized FEM is robust for advection, and the IMEX time stepping is efficient and stable for this problem."
+    },
+    "branch_name": "coarse_to_dense",
+    "metrics": {
+      "branch_name": "coarse_to_dense",
+      "runtime_s": 0.04278993606567383,
+      "l2_error": 0.7659886816967688,
+      "max_error": 0.8205948018424815,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "analytic_error_note": null,
+      "explicit_l2_required": true,
+      "quality_metric_valid": true,
+      "residual_note": ""
+    },
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1,
+    "execution_stage_runtime_s": 0.04278993606567383
+  },
+  {
+    "plan_id": "plan_02_fv_godunov_tvd_moderate",
+    "plan": {
+      "plan_id": "plan_02_fv_godunov_tvd_moderate",
+      "description": "Moderate-resolution finite volume Godunov scheme with TVD limiter and third-order SSPRK time stepping",
+      "literature_reference": "LeVeque (2002), Godunov/TVD finite-volume schemes.",
+      "spatial_discretization": {
+        "scheme": "finite_volume",
+        "Nx": 128,
+        "Ny": 128,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "flux_type": "godunov",
+          "limiter": "minmod",
+          "reconstruction": "piecewise_linear"
+        }
+      },
+      "time_stepping": {
+        "method": "ssp_runge_kutta_3",
+        "dt": 0.0025,
+        "Nt": 2513,
+        "t_final": 6.283185307179586,
+        "explicit_or_implicit": "explicit",
+        "order": 3,
+        "extra_parameters": {
+          "CFL": 0.5,
+          "output_dt": 0.01
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_02_fv_godunov_tvd_moderate",
+        "verdict": "accept_with_modification",
+        "total_score": 97.3,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 82,
+        "red_flags": [],
+        "recommended_changes": [
+          "Time-history storage may be expensive; consider saving only diagnostics/final state."
+        ],
+        "reasoning_summary": "Time-history storage may be expensive; consider saving only diagnostics/final state. The spatial discretization is compatible with transport/shock-capturing needs.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {
+          "transport_cfl_dt_a_over_dx": 0.32
+        }
+      },
+      "_llm_score": 97.3,
+      "_llm_score_rationale": "Accepted with minor modification; high marks for stability and resolution, with a small cost penalty for time-history storage. Godunov/TVD schemes are highly suitable for sharp interface advection."
+    },
+    "branch_name": "coarse_to_dense",
+    "metrics": {
+      "branch_name": "coarse_to_dense",
+      "runtime_s": 73.42444491386414,
+      "l2_error": 0.6667602181635476,
+      "max_error": 0.7566278358259748,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 2,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 1,
+      "restart_round": 2,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "analytic_error_note": null,
+      "explicit_l2_required": true,
+      "quality_metric_valid": true,
+      "residual_note": ""
+    },
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 1,
+    "total_coarse_attempts": 2,
+    "total_dense_attempts": 2,
+    "execution_stage_runtime_s": 73.42444491386414
+  },
+  {
+    "plan_id": "plan_09_fv_central_scheme_lax_friedrichs",
+    "plan": {
+      "plan_id": "plan_09_fv_central_scheme_lax_friedrichs",
+      "description": "Finite volume central scheme with Lax-Friedrichs flux splitting and second-order Runge-Kutta time stepping",
+      "literature_reference": null,
+      "spatial_discretization": {
+        "scheme": "finite_volume",
+        "Nx": 128,
+        "Ny": 128,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "flux_type": "central",
+          "flux_splitting": "lax_friedrichs",
+          "reconstruction": "piecewise_linear"
+        }
+      },
+      "time_stepping": {
+        "method": "rk2",
+        "dt": 0.002,
+        "Nt": 3142,
+        "t_final": 6.283185307179586,
+        "explicit_or_implicit": "explicit",
+        "order": 2,
+        "extra_parameters": {
+          "CFL": 0.5,
+          "output_dt": 0.01
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_09_fv_central_scheme_lax_friedrichs",
+        "verdict": "accept_with_modification",
+        "total_score": 97.3,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 82,
+        "red_flags": [],
+        "recommended_changes": [
+          "Time-history storage may be expensive; consider saving only diagnostics/final state."
+        ],
+        "reasoning_summary": "Time-history storage may be expensive; consider saving only diagnostics/final state. The spatial discretization is compatible with transport/shock-capturing needs.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {
+          "transport_cfl_dt_a_over_dx": 0.256
+        }
+      },
+      "_llm_score": 97.3,
+      "_llm_score_rationale": "Accepted with modification; high stability and resolution, with a minor cost penalty for storage. Central schemes with Lax-Friedrichs flux are suitable for advection but may be slightly more diffusive than upwind/TVD."
+    },
+    "branch_name": "coarse_to_dense",
+    "metrics": {
+      "branch_name": "coarse_to_dense",
+      "runtime_s": 45.25494194030762,
+      "l2_error": Infinity,
+      "max_error": 3.599402599667802e+220,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 1,
+      "restart_round": 2,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "analytic_error_note": null,
+      "explicit_l2_required": true,
+      "quality_metric_valid": true,
+      "residual_note": ""
+    },
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 1,
+    "total_coarse_attempts": 2,
+    "total_dense_attempts": 1,
+    "execution_stage_runtime_s": 45.25494194030762
+  },
+  {
+    "plan_id": "plan_03_fv_weno_highres",
+    "plan": {
+      "plan_id": "plan_03_fv_weno_highres",
+      "description": "High-resolution finite volume WENO5 scheme with third-order SSPRK time stepping for sharp interface capturing",
+      "literature_reference": null,
+      "spatial_discretization": {
+        "scheme": "finite_volume",
+        "Nx": 256,
+        "Ny": 256,
+        "Nz": null,
+        "order": 5,
+        "extra_parameters": {
+          "flux_type": "upwind",
+          "reconstruction": "WENO5"
+        }
+      },
+      "time_stepping": {
+        "method": "ssp_runge_kutta_3",
+        "dt": 0.00125,
+        "Nt": 5027,
+        "t_final": 6.283185307179586,
+        "explicit_or_implicit": "explicit",
+        "order": 3,
+        "extra_parameters": {
+          "CFL": 0.5,
+          "output_dt": 0.01
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_03_fv_weno_highres",
+        "verdict": "accept_with_modification",
+        "total_score": 94.75,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 65,
+        "red_flags": [],
+        "recommended_changes": [
+          "Storing all time snapshots may be memory-heavy; prefer sparse snapshot storage."
+        ],
+        "reasoning_summary": "Storing all time snapshots may be memory-heavy; prefer sparse snapshot storage. The spatial discretization is compatible with transport/shock-capturing needs.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {
+          "transport_cfl_dt_a_over_dx": 0.32
+        }
+      },
+      "_llm_score": 94.75,
+      "_llm_score_rationale": "Accepted with modification; excellent stability and resolution, but cost is penalized due to high memory/storage requirements. WENO is ideal for capturing sharp features in advection."
+    },
+    "branch_name": "coarse_to_dense",
+    "error": "Solver failed after 1 attempts in Coarse_R2.\nFailure: Traceback (most recent call last):\n  File \"./runner_single_prob.py\", line 1135, in run_generated_solver\n    result = env[\"solve_pde\"](solver_pde_spec, plan)\n  File \"<string>\", line 257, in solve_pde\n  File \"<string>\", line 181, in rhs\n  File \"<string>\", line 143, in compute_fluxes\n  File \"./runner_single_prob.py\", line 1062, in _timeout_handler\n    raise SolverTimeoutError(\"Solver execution timed out (exceeded 120 seconds).\")\nrunner_single_prob.SolverTimeoutError: Solver execution timed out (exceeded 120 seconds).\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"./runner_single_prob.py\", line 1237, in run_with_critic\n    result = run_generated_solver(code, pde_spec, plan)\n  File \"./runner_single_prob.py\", line 1137, in run_generated_solver\n    raise RuntimeError(f\"Solver execution failed with runtime error: {e}\") from e\nRuntimeError: Solver execution failed with runtime error: Solver execution timed out (exceeded 120 seconds).\n",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": false,
+    "dense_evaluation_passed": false,
+    "last_failed_phase": "coarse",
+    "coarse_failure_rounds": 2,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 0,
+    "execution_stage_runtime_s": 120.01022624969482
+  }
+]

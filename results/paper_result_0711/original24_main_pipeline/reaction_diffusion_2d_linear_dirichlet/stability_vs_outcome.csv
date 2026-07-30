@@ -1,0 +1,6 @@
+plan_id,status,evaluator_verdict,evaluator_total_score,evaluator_stability_score,evaluator_geometry_score,evaluator_resolution_score,evaluator_cost_score,stability_score,stability_label,runtime_s,l2_error,residual_l2,relative_residual,num_attempts,restarts_used,error
+plan_fd_crank_nicolson_mediumres,success,accept,100.0,100,100,100,100,100.0,low_risk,43.57420897483826,0.06534110176913469,,,2,0,
+plan_fd_adi_highres,success,accept,100.0,100,100,100,100,100.0,low_risk,16.453064918518066,0.4223818532409365,,,2,0,
+plan_fem_crank_nicolson_mediumres,success,accept,100.0,100,100,100,100,100.0,low_risk,31.269418001174927,0.29491890467789944,,,2,0,
+plan_spectral_chebyshev_crank_nicolson,success,accept,100.0,100,100,100,100,100.0,low_risk,230.708074092865,0.923796104361451,,,2,1,
+plan_finite_volume_roe_implicit,success,accept,100.0,100,100,100,100,100.0,low_risk,33.57510805130005,0.29354109846880105,,,3,0,

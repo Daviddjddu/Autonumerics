@@ -1,0 +1,26 @@
+{
+  "best_plan_id": "plan_fd_lax_wendroff_256",
+  "reasoning": "All plans use appropriate explicit or implicit time-stepping methods with compatible spatial discretizations and periodic boundary conditions, suitable for the linear acoustics system. No plan violates stability or accuracy principles. Among the plans, 'plan_fd_lax_wendroff_256' achieves the lowest L2 error (0.000195) and max error (0.000178), which are orders of magnitude smaller than the errors of other plans. Although its runtime (73.07s) is higher than some alternatives, the significant gain in accuracy justifies the moderate increase in computational cost. The next best plan, 'plan_fd_rk2_128', has a higher L2 error (0.000798) with a slightly faster runtime (48.94s), but the accuracy improvement of 'plan_fd_lax_wendroff_256' outweighs the runtime difference. The higher-order RK3 and RK4 plans have much larger errors, making them less suitable. The implicit Crank-Nicolson plan is both less accurate and not necessary for this non-stiff, wave-like problem.",
+  "ranking": [
+    {
+      "plan_id": "plan_fd_lax_wendroff_256",
+      "rank": 1
+    },
+    {
+      "plan_id": "plan_fd_rk2_128",
+      "rank": 2
+    },
+    {
+      "plan_id": "plan_fd_crank_nicolson_64",
+      "rank": 3
+    },
+    {
+      "plan_id": "plan_fd_rk3_512",
+      "rank": 4
+    },
+    {
+      "plan_id": "plan_fd_rk4_256",
+      "rank": 5
+    }
+  ]
+}

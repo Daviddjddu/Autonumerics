@@ -1,0 +1,265 @@
+[
+  {
+    "plan_id": "plan_fd_rk4_medium",
+    "description": "Medium-resolution finite difference with classical explicit RK4 time stepping for 1D linearized shallow water with periodic BCs.",
+    "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 128,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "derivative_approximation": "central_difference"
+      }
+    },
+    "time_stepping": {
+      "method": "RK4",
+      "dt": 0.01,
+      "Nt": 200,
+      "t_final": 2.0,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {
+        "CFL_condition": "dt chosen to satisfy CFL ~ 0.5"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_upwind_euler_low",
+    "description": "Low-resolution first-order upwind finite difference with explicit forward Euler time stepping for robustness.",
+    "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 64,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "derivative_approximation": "upwind"
+      }
+    },
+    "time_stepping": {
+      "method": "Forward Euler",
+      "dt": 0.005,
+      "Nt": 400,
+      "t_final": 2.0,
+      "explicit_or_implicit": "explicit",
+      "order": 1,
+      "extra_parameters": {
+        "CFL_condition": "dt small for stability with upwind scheme"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_central_cranknicolson_high",
+    "description": "High-resolution second-order central finite difference with implicit Crank-Nicolson time stepping for stability and accuracy.",
+    "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 256,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "derivative_approximation": "central_difference"
+      }
+    },
+    "time_stepping": {
+      "method": "Crank-Nicolson",
+      "dt": 0.05,
+      "Nt": 40,
+      "t_final": 2.0,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "solver": "linear system solver for implicit step"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_weno_rk3_medium",
+    "description": "Medium-resolution finite difference with 3rd order WENO spatial discretization and explicit SSP RK3 time stepping for non-oscillatory solutions.",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 128,
+      "Ny": null,
+      "Nz": null,
+      "order": 5,
+      "extra_parameters": {
+        "derivative_approximation": "WENO5"
+      }
+    },
+    "time_stepping": {
+      "method": "SSP RK3",
+      "dt": 0.005,
+      "Nt": 400,
+      "t_final": 2.0,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL_condition": "dt chosen for stability with WENO"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_spectral_rk4_high",
+    "description": "High-resolution Fourier spectral spatial discretization with explicit RK4 time stepping exploiting periodic BCs.",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "spectral",
+      "Nx": 256,
+      "Ny": null,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "basis": "Fourier",
+        "periodic": true
+      }
+    },
+    "time_stepping": {
+      "method": "RK4",
+      "dt": 0.01,
+      "Nt": 200,
+      "t_final": 2.0,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {
+        "aliasing_treatment": "2/3 rule"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_fv_upwind_rk2_medium",
+    "description": "Medium-resolution finite volume with first-order upwind flux and explicit RK2 time stepping for conservative formulation.",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 128,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "flux_type": "upwind"
+      }
+    },
+    "time_stepping": {
+      "method": "Heun's RK2",
+      "dt": 0.008,
+      "Nt": 250,
+      "t_final": 2.0,
+      "explicit_or_implicit": "explicit",
+      "order": 2,
+      "extra_parameters": {
+        "CFL_condition": "dt chosen for stability"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_fem_cranknicolson_low",
+    "description": "Low-resolution finite element method with linear elements and implicit Crank-Nicolson time stepping for stability.",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 64,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "element_type": "linear",
+        "periodic_bc": true
+      }
+    },
+    "time_stepping": {
+      "method": "Crank-Nicolson",
+      "dt": 0.05,
+      "Nt": 40,
+      "t_final": 2.0,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "solver": "direct linear solver"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_fd2_rk3_high",
+    "description": "High-resolution second-order central finite difference with explicit SSP RK3 time stepping for accuracy and stability.",
+    "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 256,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "derivative_approximation": "central_difference"
+      }
+    },
+    "time_stepping": {
+      "method": "SSP RK3",
+      "dt": 0.008,
+      "Nt": 250,
+      "t_final": 2.0,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL_condition": "dt chosen for stability"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_fd4_rk4_medium",
+    "description": "Medium-resolution fourth-order central finite difference with explicit RK4 time stepping for higher spatial accuracy.",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 128,
+      "Ny": null,
+      "Nz": null,
+      "order": 4,
+      "extra_parameters": {
+        "derivative_approximation": "central_difference_4th_order"
+      }
+    },
+    "time_stepping": {
+      "method": "RK4",
+      "dt": 0.006,
+      "Nt": 333,
+      "t_final": 2.0,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {
+        "CFL_condition": "dt chosen for stability with 4th order FD"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_fd2_imex_euler_medium",
+    "description": "Medium-resolution second-order central finite difference with IMEX Euler time stepping treating linear terms implicitly for stability.",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 128,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "derivative_approximation": "central_difference"
+      }
+    },
+    "time_stepping": {
+      "method": "IMEX Euler",
+      "dt": 0.02,
+      "Nt": 100,
+      "t_final": 2.0,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 1,
+      "extra_parameters": {
+        "implicit_terms": "linear terms",
+        "explicit_terms": "nonlinear terms (none here)"
+      }
+    }
+  }
+]

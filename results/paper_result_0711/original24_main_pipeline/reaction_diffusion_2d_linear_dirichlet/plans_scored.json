@@ -1,0 +1,52 @@
+[
+  {
+    "plan_id": "plan_fd_backward_euler_lowres",
+    "score": 98,
+    "rationale": "Implicit backward Euler is robust and stable for diffusion-reaction, but low spatial resolution may limit accuracy for smooth solutions in 2D. Efficiency is high due to coarse grid."
+  },
+  {
+    "plan_id": "plan_fd_crank_nicolson_mediumres",
+    "score": 100,
+    "rationale": "Crank-Nicolson is unconditionally stable and second-order accurate in time; medium spatial resolution is well-matched for this problem. No structural issues and good efficiency."
+  },
+  {
+    "plan_id": "plan_fd_adi_highres",
+    "score": 100,
+    "rationale": "ADI is highly efficient for multidimensional diffusion, and high spatial resolution ensures accuracy. Stability and suitability are excellent for this PDE."
+  },
+  {
+    "plan_id": "plan_fem_crank_nicolson_mediumres",
+    "score": 100,
+    "rationale": "FEM with Crank-Nicolson provides spatial flexibility and second-order time accuracy. Medium mesh resolution is appropriate and method is robust for Dirichlet BCs."
+  },
+  {
+    "plan_id": "plan_fem_backward_euler_coarser",
+    "score": 98,
+    "rationale": "Backward Euler is stable, but the coarser mesh may limit spatial accuracy for smooth solutions. Efficiency is high, but some accuracy is sacrificed."
+  },
+  {
+    "plan_id": "plan_spectral_chebyshev_crank_nicolson",
+    "score": 100,
+    "rationale": "Spectral Chebyshev methods are highly accurate for smooth problems with Dirichlet BCs; Crank-Nicolson ensures stability and second-order time accuracy. Computational cost is justified by accuracy."
+  },
+  {
+    "plan_id": "plan_finite_volume_roe_implicit",
+    "score": 100,
+    "rationale": "Implicit finite volume is robust and accurate for reaction-diffusion; central reconstruction is appropriate for diffusion-dominated problems. No stability or efficiency issues."
+  },
+  {
+    "plan_id": "plan_finite_volume_roe_explicit_runge_kutta",
+    "score": 75,
+    "rationale": "Explicit RK4 is not suitable for diffusion-dominated PDEs due to severe time step restrictions; stability is poor despite high accuracy and efficiency otherwise."
+  },
+  {
+    "plan_id": "plan_imex_fd_crank_nicolson_explicit_reaction",
+    "score": 100,
+    "rationale": "IMEX splitting is well-suited for reaction-diffusion: implicit for stiff diffusion, explicit for reaction. Good stability, accuracy, and efficiency for this problem."
+  },
+  {
+    "plan_id": "plan_fem_backward_euler_high_order_mesh",
+    "score": 98,
+    "rationale": "High-order FEM (P2) with backward Euler is robust and accurate, but mesh resolution is moderate. Stability is excellent; efficiency is good for the chosen order."
+  }
+]

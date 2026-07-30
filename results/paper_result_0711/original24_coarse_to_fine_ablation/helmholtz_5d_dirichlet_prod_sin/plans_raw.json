@@ -1,0 +1,346 @@
+[
+  {
+    "plan_id": "FD_5D_lowres_direct",
+    "description": "Low-resolution 5D finite difference discretization with second-order central differences and direct sparse solver",
+    "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 10,
+      "Ny": 10,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "dimensions": 5,
+        "grid_shape": [
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "boundary_condition": "homogeneous Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "FD_5D_medres_iterative",
+    "description": "Medium-resolution 5D finite difference with second-order central differences and iterative Krylov solver with preconditioning",
+    "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 20,
+      "Ny": 20,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "dimensions": 5,
+        "grid_shape": [
+          20,
+          20,
+          20,
+          20,
+          20
+        ],
+        "boundary_condition": "homogeneous Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {
+        "linear_solver": "preconditioned conjugate gradient"
+      }
+    }
+  },
+  {
+    "plan_id": "FEM_5D_loworder_linear",
+    "description": "Low-order conforming Galerkin finite element method with linear basis functions on a structured 5D mesh",
+    "literature_reference": "Brenner & Scott (2008), conforming Galerkin finite elements.",
+    "spatial_discretization": {
+      "scheme": "finite_element_galerkin",
+      "Nx": 8,
+      "Ny": 8,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "dimensions": 5,
+        "grid_shape": [
+          8,
+          8,
+          8,
+          8,
+          8
+        ],
+        "element_type": "simplex or hypercube",
+        "boundary_condition": "homogeneous Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {
+        "linear_solver": "direct sparse"
+      }
+    }
+  },
+  {
+    "plan_id": "FEM_5D_higherorder_quadratic",
+    "description": "Higher-order conforming Galerkin FEM with quadratic basis functions for improved accuracy in 5D",
+    "literature_reference": "Brenner & Scott (2008), conforming Galerkin finite elements.",
+    "spatial_discretization": {
+      "scheme": "finite_element_galerkin",
+      "Nx": 6,
+      "Ny": 6,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "dimensions": 5,
+        "grid_shape": [
+          6,
+          6,
+          6,
+          6,
+          6
+        ],
+        "element_type": "simplex or hypercube",
+        "boundary_condition": "homogeneous Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {
+        "linear_solver": "iterative with multigrid preconditioning"
+      }
+    }
+  },
+  {
+    "plan_id": "FD_5D_highorder_compact",
+    "description": "High-order compact finite difference scheme (4th order) on a medium grid for 5D Helmholtz",
+    "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 16,
+      "Ny": 16,
+      "Nz": null,
+      "order": 4,
+      "extra_parameters": {
+        "dimensions": 5,
+        "grid_shape": [
+          16,
+          16,
+          16,
+          16,
+          16
+        ],
+        "boundary_condition": "homogeneous Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {
+        "linear_solver": "preconditioned GMRES"
+      }
+    }
+  },
+  {
+    "plan_id": "FEM_5D_loworder_tensorproduct",
+    "description": "Low-order FEM using tensor-product linear elements exploiting product structure of domain",
+    "literature_reference": "Brenner & Scott (2008), conforming Galerkin finite elements.",
+    "spatial_discretization": {
+      "scheme": "finite_element_galerkin",
+      "Nx": 10,
+      "Ny": 10,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "dimensions": 5,
+        "grid_shape": [
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "element_type": "tensor-product hypercube",
+        "boundary_condition": "homogeneous Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {
+        "linear_solver": "algebraic multigrid"
+      }
+    }
+  },
+  {
+    "plan_id": "FD_5D_spectral_finite_difference",
+    "description": "Spectral-like finite difference method using high-order central differences combined with sparse direct solver",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 24,
+      "Ny": 24,
+      "Nz": null,
+      "order": 6,
+      "extra_parameters": {
+        "dimensions": 5,
+        "grid_shape": [
+          24,
+          24,
+          24,
+          24,
+          24
+        ],
+        "boundary_condition": "homogeneous Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {
+        "linear_solver": "direct sparse"
+      }
+    }
+  },
+  {
+    "plan_id": "FEM_5D_mixed_order",
+    "description": "Mixed-order FEM with linear basis for solution and quadratic basis for test functions to improve stability",
+    "literature_reference": "Brenner & Scott (2008), conforming Galerkin finite elements.",
+    "spatial_discretization": {
+      "scheme": "finite_element_galerkin",
+      "Nx": 8,
+      "Ny": 8,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "test_function_order": 2,
+        "dimensions": 5,
+        "grid_shape": [
+          8,
+          8,
+          8,
+          8,
+          8
+        ],
+        "element_type": "simplex or hypercube",
+        "boundary_condition": "homogeneous Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {
+        "linear_solver": "iterative Krylov with block preconditioning"
+      }
+    }
+  },
+  {
+    "plan_id": "FD_5D_loworder_multigrid",
+    "description": "Low-order finite difference with geometric multigrid solver for efficient solution of 5D Helmholtz",
+    "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 12,
+      "Ny": 12,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "dimensions": 5,
+        "grid_shape": [
+          12,
+          12,
+          12,
+          12,
+          12
+        ],
+        "boundary_condition": "homogeneous Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {
+        "linear_solver": "geometric multigrid"
+      }
+    }
+  },
+  {
+    "plan_id": "FEM_5D_adaptive_mesh",
+    "description": "Adaptive mesh refinement FEM with linear elements focusing resolution near boundary layers or solution features",
+    "literature_reference": "Brenner & Scott (2008), conforming Galerkin finite elements.",
+    "spatial_discretization": {
+      "scheme": "finite_element_galerkin",
+      "Nx": 10,
+      "Ny": 10,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "dimensions": 5,
+        "grid_shape": [
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "adaptive_refinement": true,
+        "boundary_condition": "homogeneous Dirichlet"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {
+        "linear_solver": "iterative with adaptive AMG preconditioning"
+      }
+    }
+  }
+]

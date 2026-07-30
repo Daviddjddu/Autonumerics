@@ -1,0 +1,11 @@
+{
+  "best_plan_id": "plan_07_spectral_element_p4_rk4",
+  "reasoning": "All plans were evaluated using the analytic solution, so the primary metric is the relative L2 error. Plan_07_spectral_element_p4_rk4 has the smallest L2 error (2.31e-10), outperforming all others, including plan_02_spectral_fourier_rk4 (5.64e-10), which is also highly accurate but slightly less so. Both have similar runtimes (~21s for plan_02 and ~21s for plan_07), with plan_07 being marginally faster. The other plans have much larger errors (plan_03: 5.64e-7, plan_01: 1.49e-3, plan_04: 0.21), making them clearly less accurate. Therefore, plan_07 is the best choice, offering the highest accuracy with efficient runtime.",
+  "ranking": [
+    {"plan_id": "plan_07_spectral_element_p4_rk4", "rank": 1},
+    {"plan_id": "plan_02_spectral_fourier_rk4", "rank": 2},
+    {"plan_id": "plan_03_finite_volume_weno5_rk3", "rank": 3},
+    {"plan_id": "plan_01_fd_upwind_rk3", "rank": 4},
+    {"plan_id": "plan_04_discontinuous_galerkin_p2_rk3", "rank": 5}
+  ]
+}

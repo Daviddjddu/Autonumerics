@@ -1,0 +1,285 @@
+[
+  {
+    "plan_id": "plan_01_fd_cn_100",
+    "description": "Finite difference with 2nd-order central differences in space and Crank-Nicolson implicit time stepping for stability and moderate accuracy.",
+    "literature_reference": "Strikwerda, J. C. (2004). Finite Difference Schemes and Partial Differential Equations.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 100,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_conditions": "periodic",
+        "derivative_approximations": "central_difference"
+      }
+    },
+    "time_stepping": {
+      "method": "Crank-Nicolson",
+      "dt": 0.001,
+      "Nt": 200,
+      "t_final": 0.2,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "stability": "unconditionally stable for diffusion, stable for convection-diffusion with moderate CFL",
+        "notes": "Implicit treatment of diffusion and trapezoidal rule for convection"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_02_fv_upwind_rk3_200",
+    "description": "Finite volume with first-order upwind flux for convection and explicit 3rd-order SSP Runge-Kutta time stepping, moderate resolution.",
+    "literature_reference": "LeVeque, R. J. (2002). Finite Volume Methods for Hyperbolic Problems.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 200,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "flux_type": "upwind",
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "SSP RK3",
+      "dt": 0.0005,
+      "Nt": 400,
+      "t_final": 0.2,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL": 0.4,
+        "notes": "Explicit scheme with small dt for stability due to convection"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_03_fv_godunov_tvd_rk3_400",
+    "description": "Finite volume with second-order MUSCL reconstruction and TVD limiter, Godunov flux, and explicit SSP RK3 time stepping at higher resolution.",
+    "literature_reference": "LeVeque, R. J. (2002). Finite Volume Methods for Hyperbolic Problems.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 400,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "flux_type": "Godunov",
+        "reconstruction": "MUSCL",
+        "limiter": "TVD (minmod)",
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "SSP RK3",
+      "dt": 0.00025,
+      "Nt": 800,
+      "t_final": 0.2,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL": 0.4,
+        "notes": "Higher resolution and second-order spatial accuracy with TVD limiter for shock capturing"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_04_spectral_fourier_imex_128",
+    "description": "Fourier spectral method in space with IMEX time stepping: implicit diffusion and explicit convection, moderate resolution.",
+    "literature_reference": "Trefethen, L. N. (2000). Spectral Methods in MATLAB.",
+    "spatial_discretization": {
+      "scheme": "spectral",
+      "Nx": 128,
+      "Ny": null,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "basis": "Fourier",
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "IMEX RK",
+      "dt": 0.001,
+      "Nt": 200,
+      "t_final": 0.2,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 3,
+      "extra_parameters": {
+        "implicit_part": "diffusion",
+        "explicit_part": "convection",
+        "notes": "Allows larger dt than fully explicit schemes"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_05_fem_crank_nicolson_50",
+    "description": "Finite element method with linear elements and Crank-Nicolson time stepping, low spatial resolution for robustness.",
+    "literature_reference": "Brenner, S. C. & Scott, L. R. (2008). The Mathematical Theory of Finite Element Methods.",
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 50,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "element_type": "linear Lagrange",
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "Crank-Nicolson",
+      "dt": 0.002,
+      "Nt": 100,
+      "t_final": 0.2,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "notes": "Stable implicit scheme suitable for diffusion-dominated problems"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_06_fv_weno5_rk3_256",
+    "description": "Finite volume with 5th-order WENO reconstruction for convection and explicit SSP RK3 time stepping, high accuracy and resolution.",
+    "literature_reference": "LeVeque, R. J. (2002). Finite Volume Methods for Hyperbolic Problems.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 256,
+      "Ny": null,
+      "Nz": null,
+      "order": 5,
+      "extra_parameters": {
+        "flux_type": "Lax-Friedrichs",
+        "reconstruction": "WENO5",
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "SSP RK3",
+      "dt": 0.0003,
+      "Nt": 667,
+      "t_final": 0.2,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL": 0.4,
+        "notes": "High-order accurate scheme for smooth and sharp features"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_07_fd_upwind_euler_100",
+    "description": "Finite difference with first-order upwind scheme for convection and explicit forward Euler time stepping, low order and stable with small dt.",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 100,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "boundary_conditions": "periodic",
+        "derivative_approximations": "upwind"
+      }
+    },
+    "time_stepping": {
+      "method": "Forward Euler",
+      "dt": 0.0001,
+      "Nt": 2000,
+      "t_final": 0.2,
+      "explicit_or_implicit": "explicit",
+      "order": 1,
+      "extra_parameters": {
+        "CFL": 0.3,
+        "notes": "Very small dt required for stability with explicit Euler and upwind"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_08_fem_backward_euler_100",
+    "description": "Finite element method with linear elements and backward Euler implicit time stepping for robust stability at moderate resolution.",
+    "literature_reference": "Brenner, S. C. & Scott, L. R. (2008). The Mathematical Theory of Finite Element Methods.",
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 100,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "element_type": "linear Lagrange",
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "Backward Euler",
+      "dt": 0.005,
+      "Nt": 40,
+      "t_final": 0.2,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {
+        "notes": "Unconditionally stable implicit method, good for stiff diffusion"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_09_spectral_fourier_explicit_rk4_64",
+    "description": "Fourier spectral method with explicit classical 4th-order Runge-Kutta time stepping, low resolution for exploratory runs.",
+    "literature_reference": "Trefethen, L. N. (2000). Spectral Methods in MATLAB.",
+    "spatial_discretization": {
+      "scheme": "spectral",
+      "Nx": 64,
+      "Ny": null,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "basis": "Fourier",
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "RK4",
+      "dt": 0.0005,
+      "Nt": 400,
+      "t_final": 0.2,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {
+        "notes": "Explicit scheme with small dt due to convection and diffusion"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_10_fv_central_diffusion_upwind_convection_imex_128",
+    "description": "Finite volume with central difference for diffusion and upwind for convection combined in an IMEX time stepping scheme, moderate resolution.",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 128,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "convection_flux": "upwind",
+        "diffusion_flux": "central_difference",
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "IMEX RK",
+      "dt": 0.001,
+      "Nt": 200,
+      "t_final": 0.2,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 2,
+      "extra_parameters": {
+        "implicit_part": "diffusion",
+        "explicit_part": "convection",
+        "notes": "Stable and efficient for convection-diffusion problems"
+      }
+    }
+  }
+]

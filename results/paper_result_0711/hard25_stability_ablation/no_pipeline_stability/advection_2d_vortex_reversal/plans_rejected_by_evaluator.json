@@ -1,0 +1,28 @@
+[
+  {
+    "plan_id": "plan_10_finite_volume_kurganov_tadmor_rk3",
+    "description": "Apply the central-upwind finite volume scheme of Kurganov and Tadmor on a 90x90 grid for spatial discretization. Time integration uses a third-order SSP Runge-Kutta explicit method to balance accuracy and stability.",
+    "literature_reference": "Kurganov, A., & Tadmor, E. (2000). New high-resolution central schemes for nonlinear conservation laws and convection–diffusion equations. Journal of Computational Physics, 160(1), 241–282.",
+    "spatial_discretization": {
+      "scheme": "finite volume central-upwind",
+      "Nx": 90,
+      "Ny": 90,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "mesh_type": "uniform Cartesian"
+      }
+    },
+    "time_stepping": {
+      "method": "SSP-RK3",
+      "dt": 0.005,
+      "Nt": null,
+      "t_final": 8.0,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {}
+    },
+    "_llm_score": 82,
+    "_llm_score_rationale": "Kurganov-Tadmor central-upwind is a robust, high-resolution scheme for advection. The 90x90 grid and third-order time stepping provide a good balance of accuracy and efficiency."
+  }
+]

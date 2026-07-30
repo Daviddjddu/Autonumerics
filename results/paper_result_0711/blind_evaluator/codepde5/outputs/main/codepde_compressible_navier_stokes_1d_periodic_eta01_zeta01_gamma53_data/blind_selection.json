@@ -1,0 +1,257 @@
+{
+  "abstain": false,
+  "abstention_reason": null,
+  "blind_evaluator_version": "0.2.0-sidecar",
+  "candidate_pool_scope": "main",
+  "equivalent_preferred_set": [
+    "candidate_E"
+  ],
+  "evaluator_mode_version": "agent_blind_evaluator_v3",
+  "experiment_label": "codepde5_main_agent_local_gpt41_v3_20260713",
+  "global_warnings": [
+    "No candidate provided solution arrays, error diagnostics, or refinement evidence; accuracy and convergence cannot be confirmed."
+  ],
+  "input_manifest_hash": "e442eba941eef42784a757f80bf2b0f4e769531c7c5d6fa033047cd9d3052744",
+  "locked": true,
+  "mode": "agent_blind_evaluator",
+  "model": "gpt-4.1",
+  "problem_id": "codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data",
+  "prompt_sha256": "10b76247e84251d1cfc865b81f5aa1305240902a2f80b1e309167e7726267936",
+  "ranking": [
+    {
+      "candidate_id": "candidate_E",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 1,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Solver runtime not available; cannot assess efficiency."
+        ],
+        "implementation_fidelity": [
+          "Plan and code summary indicate correct PDE, domain, periodic BCs, and method; no evidence of major mismatch."
+        ],
+        "method_pde_compatibility": [
+          "Finite volume with MUSCL and van Leer limiter is well-suited for compressible Navier\u2013Stokes with shocks and interfaces; IMEX time stepping is appropriate for stiff viscous terms."
+        ],
+        "numerical_verification": [
+          "Execution succeeded with no failure or instability reported; no diagnostics or refinement evidence available, so score is conservative."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 0,
+        "implementation_fidelity": 17,
+        "method_pde_compatibility": 23,
+        "numerical_verification": 25,
+        "total": 65
+      },
+      "strengths": [
+        "Appropriate method for compressible viscous flow with shocks",
+        "IMEX time stepping for stiff terms",
+        "High spatial resolution"
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "No solution or error diagnostics available; accuracy cannot be confirmed"
+      ],
+      "weaknesses": [
+        "No numerical diagnostics or refinement evidence",
+        "One restart used"
+      ]
+    },
+    {
+      "candidate_id": "candidate_C",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata",
+        "solver_replay_timing"
+      ],
+      "relative_rank": 2,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Solver runtime is highest among candidates (1.54s); moderate efficiency."
+        ],
+        "implementation_fidelity": [
+          "Plan and code summary match PDE, domain, and BCs; method and terms appear consistent."
+        ],
+        "method_pde_compatibility": [
+          "Semi-implicit Crank-Nicolson is suitable for viscous compressible flow; finite difference is standard for 1D periodic problems."
+        ],
+        "numerical_verification": [
+          "Execution succeeded with no failure or instability reported; no diagnostics or refinement evidence available, so score is conservative."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 2,
+        "implementation_fidelity": 17,
+        "method_pde_compatibility": 20,
+        "numerical_verification": 23,
+        "total": 62
+      },
+      "strengths": [
+        "Semi-implicit method for stiff terms",
+        "Appropriate for periodic 1D compressible Navier\u2013Stokes"
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "No solution or error diagnostics available; accuracy cannot be confirmed"
+      ],
+      "weaknesses": [
+        "No numerical diagnostics or refinement evidence",
+        "Longest runtime"
+      ]
+    },
+    {
+      "candidate_id": "candidate_B",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata",
+        "solver_replay_timing"
+      ],
+      "relative_rank": 3,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Solver runtime is low (0.72s); relatively efficient."
+        ],
+        "implementation_fidelity": [
+          "Plan and code summary match PDE, domain, and BCs; method and terms appear consistent."
+        ],
+        "method_pde_compatibility": [
+          "Crank-Nicolson with finite difference is standard for parabolic PDEs; less robust for strong shocks but suitable for viscous flows."
+        ],
+        "numerical_verification": [
+          "Execution succeeded with no failure or instability reported; no diagnostics or refinement evidence available, so score is conservative."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 4,
+        "implementation_fidelity": 17,
+        "method_pde_compatibility": 18,
+        "numerical_verification": 22,
+        "total": 61
+      },
+      "strengths": [
+        "Efficient implicit method for viscous terms",
+        "Standard approach for periodic 1D viscous flows"
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "No solution or error diagnostics available; accuracy cannot be confirmed"
+      ],
+      "weaknesses": [
+        "No numerical diagnostics or refinement evidence",
+        "Finite difference may be less robust for strong shocks"
+      ]
+    },
+    {
+      "candidate_id": "candidate_A",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata",
+        "solver_replay_timing"
+      ],
+      "relative_rank": 3,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Solver runtime is lowest (0.08s); most efficient."
+        ],
+        "implementation_fidelity": [
+          "Plan and code summary match PDE, domain, and BCs; method and terms appear consistent."
+        ],
+        "method_pde_compatibility": [
+          "FEM with linear elements is valid for viscous compressible flow, but less common for shock-capturing in 1D compressible Navier\u2013Stokes."
+        ],
+        "numerical_verification": [
+          "Execution succeeded with no failure or instability reported; no diagnostics or refinement evidence available, so score is conservative."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 5,
+        "implementation_fidelity": 17,
+        "method_pde_compatibility": 17,
+        "numerical_verification": 22,
+        "total": 61
+      },
+      "strengths": [
+        "Efficient implicit method",
+        "FEM is robust for smooth viscous flows"
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "No solution or error diagnostics available; accuracy cannot be confirmed"
+      ],
+      "weaknesses": [
+        "No numerical diagnostics or refinement evidence",
+        "FEM with linear elements less robust for shocks"
+      ]
+    },
+    {
+      "candidate_id": "candidate_D",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata",
+        "solver_replay_timing"
+      ],
+      "relative_rank": 4,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Solver runtime is moderate (0.85s)."
+        ],
+        "implementation_fidelity": [
+          "Plan and code summary match PDE, domain, and BCs; method and terms appear consistent."
+        ],
+        "method_pde_compatibility": [
+          "Backward Euler is robust for stiff viscous terms but only first-order accurate; finite difference is standard for 1D periodic problems."
+        ],
+        "numerical_verification": [
+          "Execution succeeded with no failure or instability reported; no diagnostics or refinement evidence available, so score is conservative."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 3,
+        "implementation_fidelity": 17,
+        "method_pde_compatibility": 17,
+        "numerical_verification": 21,
+        "total": 58
+      },
+      "strengths": [
+        "Robust implicit method for stiff terms"
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "No solution or error diagnostics available; accuracy cannot be confirmed"
+      ],
+      "weaknesses": [
+        "No numerical diagnostics or refinement evidence",
+        "First-order time accuracy"
+      ]
+    }
+  ],
+  "seed": 20260713,
+  "selected_candidate_id": "candidate_E",
+  "selection_basis": [
+    "All candidates executed successfully with no evidence of instability or hard failure.",
+    "No candidate provided numerical diagnostics or refinement evidence; all scores are conservative.",
+    "Candidate E uses a finite volume method with shock-capturing and IMEX time stepping, which is most compatible with the compressible Navier\u2013Stokes PDE and expected solution features.",
+    "Other candidates use standard methods but are less robust for shocks or interfaces.",
+    "Efficiency is not a primary differentiator due to lack of accuracy evidence."
+  ],
+  "temperature": 0.0,
+  "timestamp_utc": "2026-07-13T20:03:15.911378+00:00"
+}

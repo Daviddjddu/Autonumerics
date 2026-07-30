@@ -1,0 +1,57 @@
+[
+  {
+    "plan_id": "plan_03_fem_p1_uniform_mesh_with_singularity_enrichment",
+    "duplicate_of": "plan_01_fem_p1_uniform_mesh",
+    "signature": [
+      "finite_element_galerkin",
+      1,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "plan_id": "plan_06_fem_p1_mesh_with_corner_singularity_mesh_grading",
+    "duplicate_of": "plan_01_fem_p1_uniform_mesh",
+    "signature": [
+      "finite_element_galerkin",
+      1,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "plan_id": "plan_08_fd_fictitious_domain_method",
+    "duplicate_of": "plan_04_fd_5pt_laplacian_uniform_grid",
+    "signature": [
+      "finite_difference",
+      2,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "plan_id": "plan_09_fem_mixed_formulation_p1",
+    "duplicate_of": "plan_01_fem_p1_uniform_mesh",
+    "signature": [
+      "finite_element_galerkin",
+      1,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "plan_id": "plan_10_fd_nonuniform_grid_with_local_refinement",
+    "duplicate_of": "plan_04_fd_5pt_laplacian_uniform_grid",
+    "signature": [
+      "finite_difference",
+      2,
+      null,
+      null,
+      null
+    ]
+  }
+]

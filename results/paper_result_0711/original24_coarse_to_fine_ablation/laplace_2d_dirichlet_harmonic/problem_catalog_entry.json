@@ -1,0 +1,10 @@
+{
+  "id": "laplace_2d_dirichlet_harmonic",
+  "family": "laplace",
+  "dimension": 2,
+  "order": 2,
+  "time_dependent": false,
+  "linear": true,
+  "stiff": false,
+  "description": "Solve the 2D Laplace equation Δu = 0 on [0,1]x[0,1] with Dirichlet BC given by the exact solution.\nLet exact harmonic solution be u(x,y)=sinh(pi*y)*sin(pi*x) / sinh(pi).\nSet boundary values u(x,0)=0, u(x,1)=sin(pi*x), u(0,y)=0, u(1,y)=0.\nAnalytic solution: sinh(pi*y)*sin(pi*x)/sinh(pi)."
+}

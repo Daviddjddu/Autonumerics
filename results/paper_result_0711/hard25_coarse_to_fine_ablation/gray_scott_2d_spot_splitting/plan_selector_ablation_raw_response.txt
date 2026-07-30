@@ -1,0 +1,8 @@
+{
+  "best_plan_id": "plan_fd_semiimplicit_128x128",
+  "reasoning": "All plans use appropriate periodic boundary conditions and stable time stepping for reaction-diffusion. Among the plans, 'plan_fd_semiimplicit_128x128' achieves an extremely low residual (residual_l2 = 5.15e-18, relative_residual = 9.29e-18), indicating a highly accurate solution. Its runtime (0.45s) is also the fastest among all plans. Other plans have higher residuals and/or much longer runtimes. No plan violates stability or accuracy principles. Therefore, 'plan_fd_semiimplicit_128x128' is the best choice, balancing both accuracy and efficiency.",
+  "ranking": [
+    {"plan_id": "plan_fd_semiimplicit_128x128", "rank": 1},
+    {"plan_id": "plan_fd_imex_rk3_150x150", "rank": 2}
+  ]
+}

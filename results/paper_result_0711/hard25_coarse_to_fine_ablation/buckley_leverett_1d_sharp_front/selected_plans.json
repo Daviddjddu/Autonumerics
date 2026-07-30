@@ -1,0 +1,226 @@
+[
+  {
+    "plan_id": "plan_fd_weno5_rk4",
+    "description": "Fifth-order WENO finite difference spatial discretization with classical fourth-order explicit Runge-Kutta time stepping for high-resolution shock capturing.",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 400,
+      "Ny": null,
+      "Nz": null,
+      "order": 5,
+      "extra_parameters": {
+        "reconstruction": "WENO5",
+        "flux_function": "fractional flow f(S) = S^2 / (S^2 + M*(1-S)^2)"
+      }
+    },
+    "time_stepping": {
+      "method": "RK4",
+      "dt": 0.00125,
+      "Nt": 400,
+      "t_final": 0.5,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {
+        "CFL": 0.6,
+        "output_dt": 0.005
+      }
+    },
+    "_plan_evaluation": {
+      "plan_id": "plan_fd_weno5_rk4",
+      "verdict": "accept",
+      "total_score": 100.0,
+      "stability_score": 100,
+      "geometry_score": 100,
+      "resolution_score": 100,
+      "cost_score": 100,
+      "red_flags": [],
+      "recommended_changes": [],
+      "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+      "operator_compatibility_score": 100,
+      "stability_proxies": {}
+    },
+    "_llm_score": 98,
+    "_llm_score_rationale": "WENO5 with RK4 is highly suitable for sharp fronts in nonlinear conservation laws, providing high-order accuracy and excellent shock-capturing with minimal spurious oscillations. Computational cost is higher, but justified by accuracy."
+  },
+  {
+    "plan_id": "plan_fv_hllc_rk3",
+    "description": "Second-order finite volume scheme with HLLC approximate Riemann solver and third-order Runge-Kutta time stepping for sharp front resolution.",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 250,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "flux_solver": "HLLC",
+        "reconstruction": "linear with minmod limiter",
+        "flux_function": "fractional flow f(S) = S^2 / (S^2 + M*(1-S)^2)"
+      }
+    },
+    "time_stepping": {
+      "method": "RK3",
+      "dt": 0.002,
+      "Nt": 250,
+      "t_final": 0.5,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL": 0.85,
+        "output_dt": 0.005
+      }
+    },
+    "_plan_evaluation": {
+      "plan_id": "plan_fv_hllc_rk3",
+      "verdict": "accept",
+      "total_score": 100.0,
+      "stability_score": 100,
+      "geometry_score": 100,
+      "resolution_score": 100,
+      "cost_score": 100,
+      "red_flags": [],
+      "recommended_changes": [],
+      "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+      "operator_compatibility_score": 100,
+      "stability_proxies": {}
+    },
+    "_llm_score": 93,
+    "_llm_score_rationale": "HLLC with RK3 and linear reconstruction provides accurate, non-oscillatory shock capturing with good efficiency. It is well-suited for sharp fronts and balances accuracy and cost effectively."
+  },
+  {
+    "plan_id": "plan_fd_weno3_rk3",
+    "description": "Third-order WENO finite difference spatial discretization with third-order Runge-Kutta time stepping for moderate accuracy and shock capturing.",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 300,
+      "Ny": null,
+      "Nz": null,
+      "order": 3,
+      "extra_parameters": {
+        "reconstruction": "WENO3",
+        "flux_function": "fractional flow f(S) = S^2 / (S^2 + M*(1-S)^2)"
+      }
+    },
+    "time_stepping": {
+      "method": "RK3",
+      "dt": 0.002,
+      "Nt": 250,
+      "t_final": 0.5,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL": 0.85,
+        "output_dt": 0.005
+      }
+    },
+    "_plan_evaluation": {
+      "plan_id": "plan_fd_weno3_rk3",
+      "verdict": "accept",
+      "total_score": 100.0,
+      "stability_score": 100,
+      "geometry_score": 100,
+      "resolution_score": 100,
+      "cost_score": 100,
+      "red_flags": [],
+      "recommended_changes": [],
+      "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+      "operator_compatibility_score": 100,
+      "stability_proxies": {}
+    },
+    "_llm_score": 92,
+    "_llm_score_rationale": "WENO3 with RK3 offers strong shock-capturing and moderate computational cost, providing a good compromise between accuracy and efficiency for sharp fronts, though not as accurate as WENO5."
+  },
+  {
+    "plan_id": "plan_fd_muscl_rk3",
+    "description": "Second-order MUSCL finite difference scheme with slope limiting and third-order Runge-Kutta time stepping for non-oscillatory sharp front resolution.",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 300,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "reconstruction": "MUSCL",
+        "slope_limiter": "minmod",
+        "flux_function": "fractional flow f(S) = S^2 / (S^2 + M*(1-S)^2)"
+      }
+    },
+    "time_stepping": {
+      "method": "RK3",
+      "dt": 0.002,
+      "Nt": 250,
+      "t_final": 0.5,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL": 0.9,
+        "output_dt": 0.005
+      }
+    },
+    "_plan_evaluation": {
+      "plan_id": "plan_fd_muscl_rk3",
+      "verdict": "accept",
+      "total_score": 100.0,
+      "stability_score": 100,
+      "geometry_score": 100,
+      "resolution_score": 100,
+      "cost_score": 100,
+      "red_flags": [],
+      "recommended_changes": [],
+      "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+      "operator_compatibility_score": 100,
+      "stability_proxies": {}
+    },
+    "_llm_score": 90,
+    "_llm_score_rationale": "MUSCL with RK3 and minmod limiter offers a good balance of accuracy, stability, and efficiency for sharp fronts, with better resolution than first-order schemes and less cost than WENO5."
+  },
+  {
+    "plan_id": "plan_fv_godunov_rk2",
+    "description": "First-order finite volume Godunov scheme with second-order strong stability preserving Runge-Kutta time stepping for entropy-satisfying shock capturing.",
+    "literature_reference": "LeVeque (2002), Finite Volume Methods for Hyperbolic Problems (cited indirectly).",
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 150,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "flux_solver": "Godunov",
+        "flux_function": "fractional flow f(S) = S^2 / (S^2 + M*(1-S)^2)"
+      }
+    },
+    "time_stepping": {
+      "method": "SSP RK2",
+      "dt": 0.0033,
+      "Nt": 152,
+      "t_final": 0.5,
+      "explicit_or_implicit": "explicit",
+      "order": 2,
+      "extra_parameters": {
+        "CFL": 0.9,
+        "output_dt": 0.005
+      }
+    },
+    "_plan_evaluation": {
+      "plan_id": "plan_fv_godunov_rk2",
+      "verdict": "accept",
+      "total_score": 100.0,
+      "stability_score": 100,
+      "geometry_score": 100,
+      "resolution_score": 100,
+      "cost_score": 100,
+      "red_flags": [],
+      "recommended_changes": [],
+      "reasoning_summary": "The spatial discretization is compatible with transport/shock-capturing needs.",
+      "operator_compatibility_score": 100,
+      "stability_proxies": {
+        "transport_cfl_dt_a_over_dx": 0.49499999999999994
+      }
+    },
+    "_llm_score": 88,
+    "_llm_score_rationale": "Godunov's method with SSP RK2 is robust and entropy-satisfying, making it well-suited for nonlinear conservation laws. However, as a first-order scheme, it is more diffusive than higher-order alternatives."
+  }
+]

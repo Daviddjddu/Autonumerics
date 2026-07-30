@@ -1,0 +1,310 @@
+[
+  {
+    "plan_id": "plan_01_fdm_explicit_euler",
+    "description": "Use a finite difference method (central differences) for spatial discretization with 100x100 grid points and explicit Euler time stepping. Suitable for the parabolic PDE with Dirichlet boundary conditions on a square domain.",
+    "literature_reference": "Strikwerda, J. C. (2004). Finite Difference Schemes and Partial Differential Equations.",
+    "spatial_discretization": {
+      "scheme": "finite_difference_central",
+      "Nx": 100,
+      "Ny": 100,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "domain": [
+          -6.0,
+          6.0,
+          -6.0,
+          6.0
+        ]
+      }
+    },
+    "time_stepping": {
+      "method": "explicit_euler",
+      "dt": 0.0001,
+      "Nt": 10000,
+      "t_final": 1.0,
+      "explicit_or_implicit": "explicit",
+      "order": 1,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_02_fdm_crank_nicolson",
+    "description": "Finite difference method with central differences in space (100x100) and Crank-Nicolson implicit time stepping for stability and second-order accuracy in time.",
+    "literature_reference": "Crank, J., & Nicolson, P. (1996). A practical method for numerical evaluation of solutions of partial differential equations of the heat-conduction type.",
+    "spatial_discretization": {
+      "scheme": "finite_difference_central",
+      "Nx": 100,
+      "Ny": 100,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "domain": [
+          -6.0,
+          6.0,
+          -6.0,
+          6.0
+        ]
+      }
+    },
+    "time_stepping": {
+      "method": "crank_nicolson",
+      "dt": 0.01,
+      "Nt": 100,
+      "t_final": 1.0,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "linear_solver": "bicgstab"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_03_fem_linear_triangles_backward_euler",
+    "description": "Use linear finite elements on an unstructured triangular mesh (approx. 5000 elements) with backward Euler implicit time stepping for robustness and handling Dirichlet boundary conditions naturally.",
+    "literature_reference": "Quarteroni, A., & Valli, A. (2008). Numerical Approximation of Partial Differential Equations.",
+    "spatial_discretization": {
+      "scheme": "finite_element_linear_triangles",
+      "Nx": 70,
+      "Ny": 70,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "mesh_type": "unstructured_triangular",
+        "domain": [
+          -6.0,
+          6.0,
+          -6.0,
+          6.0
+        ]
+      }
+    },
+    "time_stepping": {
+      "method": "backward_euler",
+      "dt": 0.01,
+      "Nt": 100,
+      "t_final": 1.0,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {
+        "linear_solver": "gmres"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_04_spectral_chebyshev_backward_euler",
+    "description": "Spectral method using Chebyshev collocation points in both x and y directions (64x64) with backward Euler time stepping for high spatial accuracy on the bounded domain.",
+    "literature_reference": "Trefethen, L. N. (2000). Spectral Methods in MATLAB.",
+    "spatial_discretization": {
+      "scheme": "spectral_chebyshev",
+      "Nx": 64,
+      "Ny": 64,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "domain": [
+          -6.0,
+          6.0,
+          -6.0,
+          6.0
+        ]
+      }
+    },
+    "time_stepping": {
+      "method": "backward_euler",
+      "dt": 0.005,
+      "Nt": 200,
+      "t_final": 1.0,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_05_spectral_fourier_rk4",
+    "description": "Fourier spectral method with periodic extension approximation (128x128) and classical explicit Runge-Kutta 4th order time stepping. Approximate Dirichlet BCs by domain truncation and smooth extension.",
+    "literature_reference": "Canuto, C., Hussaini, M. Y., Quarteroni, A., & Zang, T. A. (2006). Spectral Methods: Fundamentals in Single Domains.",
+    "spatial_discretization": {
+      "scheme": "spectral_fourier",
+      "Nx": 128,
+      "Ny": 128,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "domain": [
+          -6.0,
+          6.0,
+          -6.0,
+          6.0
+        ],
+        "periodic_extension": true
+      }
+    },
+    "time_stepping": {
+      "method": "runge_kutta_4",
+      "dt": 0.0005,
+      "Nt": 2000,
+      "t_final": 1.0,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_06_discontinuous_galerkin_p2_ssp_rk3",
+    "description": "Discontinuous Galerkin method with polynomial degree 2 on a structured quadrilateral mesh (50x50) combined with strong stability preserving Runge-Kutta 3rd order explicit time stepping for convection-diffusion problems.",
+    "literature_reference": "Cockburn, B., & Shu, C.-W. (2001). Runge-Kutta Discontinuous Galerkin Methods for Convection-Dominated Problems.",
+    "spatial_discretization": {
+      "scheme": "discontinuous_galerkin",
+      "Nx": 50,
+      "Ny": 50,
+      "Nz": null,
+      "order": 3,
+      "extra_parameters": {
+        "element_type": "quadrilateral",
+        "domain": [
+          -6.0,
+          6.0,
+          -6.0,
+          6.0
+        ]
+      }
+    },
+    "time_stepping": {
+      "method": "ssp_runge_kutta_3",
+      "dt": 0.0002,
+      "Nt": 5000,
+      "t_final": 1.0,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_07_fem_quadratic_triangles_crank_nicolson",
+    "description": "Finite element method with quadratic basis functions on triangular mesh (~3000 elements) and Crank-Nicolson time stepping for second-order accuracy in time and space.",
+    "literature_reference": "Ern, A., & Guermond, J.-L. (2004). Theory and Practice of Finite Elements.",
+    "spatial_discretization": {
+      "scheme": "finite_element_quadratic_triangles",
+      "Nx": 55,
+      "Ny": 55,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "mesh_type": "unstructured_triangular",
+        "domain": [
+          -6.0,
+          6.0,
+          -6.0,
+          6.0
+        ]
+      }
+    },
+    "time_stepping": {
+      "method": "crank_nicolson",
+      "dt": 0.01,
+      "Nt": 100,
+      "t_final": 1.0,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "linear_solver": "cg"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_08_fdm_upwind_implicit_euler",
+    "description": "Finite difference method with central differences for diffusion and first-order upwind scheme for convection terms on a 120x120 grid, combined with implicit Euler time stepping for stability.",
+    "literature_reference": "LeVeque, R. J. (2007). Finite Difference Methods for Ordinary and Partial Differential Equations.",
+    "spatial_discretization": {
+      "scheme": "finite_difference_central_diffusion_upwind_convection",
+      "Nx": 120,
+      "Ny": 120,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "domain": [
+          -6.0,
+          6.0,
+          -6.0,
+          6.0
+        ]
+      }
+    },
+    "time_stepping": {
+      "method": "implicit_euler",
+      "dt": 0.005,
+      "Nt": 200,
+      "t_final": 1.0,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {
+        "linear_solver": "lu_decomposition"
+      }
+    }
+  },
+  {
+    "plan_id": "plan_09_meshless_rbf_collocation_rk4",
+    "description": "Meshless radial basis function (RBF) collocation method with Gaussian RBFs on scattered nodes (~2500 points) combined with explicit 4th order Runge-Kutta time stepping for flexibility in complex geometries.",
+    "literature_reference": "Fasshauer, G. E. (2007). Meshfree Approximation Methods with MATLAB.",
+    "spatial_discretization": {
+      "scheme": "rbf_collocation_gaussian",
+      "Nx": 50,
+      "Ny": 50,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "shape_parameter": 1.0,
+        "domain": [
+          -6.0,
+          6.0,
+          -6.0,
+          6.0
+        ]
+      }
+    },
+    "time_stepping": {
+      "method": "runge_kutta_4",
+      "dt": 0.0005,
+      "Nt": 2000,
+      "t_final": 1.0,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_10_operator_splitting_fdm",
+    "description": "Operator splitting approach: treat diffusion with implicit backward Euler finite difference (80x80 grid) and convection with explicit upwind finite difference, alternating each substep to handle stiff terms efficiently.",
+    "literature_reference": "Marchuk, G. I. (1990). Splitting and alternating direction methods.",
+    "spatial_discretization": {
+      "scheme": "finite_difference_central_diffusion_upwind_convection",
+      "Nx": 80,
+      "Ny": 80,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "domain": [
+          -6.0,
+          6.0,
+          -6.0,
+          6.0
+        ]
+      }
+    },
+    "time_stepping": {
+      "method": "operator_splitting",
+      "dt": 0.001,
+      "Nt": 1000,
+      "t_final": 1.0,
+      "explicit_or_implicit": "mixed",
+      "order": null,
+      "extra_parameters": {
+        "splitting_sequence": [
+          "implicit_diffusion",
+          "explicit_convection"
+        ]
+      }
+    }
+  }
+]

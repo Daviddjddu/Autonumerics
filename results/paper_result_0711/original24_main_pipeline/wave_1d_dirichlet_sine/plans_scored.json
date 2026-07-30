@@ -1,0 +1,47 @@
+[
+  {
+    "plan_id": "plan_fd_2ndorder_leapfrog",
+    "score": 100,
+    "rationale": "Leapfrog with second-order finite differences is a classical, efficient, and stable method for the 1D wave equation under the given CFL. The plan is fully compatible and accepted by the pre-execution evaluation."
+  },
+  {
+    "plan_id": "plan_fd_4thorder_runge_kutta",
+    "score": 100,
+    "rationale": "Fourth-order finite difference with RK4 provides high accuracy for smooth solutions and is efficient for nonstiff wave problems. The plan is accepted and well-suited for this PDE."
+  },
+  {
+    "plan_id": "plan_fem_linear_crank_nicolson",
+    "score": 100,
+    "rationale": "Linear FEM with Crank-Nicolson is unconditionally stable and robust for the wave equation, with moderate accuracy and efficiency. The plan is accepted and methodologically sound."
+  },
+  {
+    "plan_id": "plan_fem_quadratic_implicit_midpoint",
+    "score": 100,
+    "rationale": "Quadratic FEM with implicit midpoint is symplectic and accurate for wave propagation, preserving energy and stability. The plan is accepted and highly suitable."
+  },
+  {
+    "plan_id": "plan_spectral_chebyshev_runge_kutta",
+    "score": 100,
+    "rationale": "Chebyshev spectral with RK4 is highly accurate for smooth solutions like the sine initial condition, and the plan is accepted with no structural issues."
+  },
+  {
+    "plan_id": "plan_finite_volume_upwind_lax_wendroff",
+    "score": 100,
+    "rationale": "Finite volume with Lax-Wendroff is appropriate for hyperbolic problems and compatible with the wave equation; the plan is accepted and robust."
+  },
+  {
+    "plan_id": "plan_fd_2ndorder_implicit_newmark_beta",
+    "score": 100,
+    "rationale": "Second-order finite difference with implicit Newmark-beta is unconditionally stable and accurate for wave equations. The plan is accepted and suitable."
+  },
+  {
+    "plan_id": "plan_fem_linear_explicit_runge_kutta",
+    "score": 100,
+    "rationale": "Linear FEM with explicit RK4 is efficient and accurate for nonstiff wave equations. The plan is accepted and appropriate."
+  },
+  {
+    "plan_id": "plan_spectral_legendre_implicit_midpoint",
+    "score": 100,
+    "rationale": "Legendre spectral with implicit midpoint is symplectic and highly accurate for smooth solutions, with unconditional stability. The plan is accepted and well-matched to the problem."
+  }
+]

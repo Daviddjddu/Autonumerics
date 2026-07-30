@@ -1,0 +1,212 @@
+[
+  {
+    "problem_id": "porous_medium_1d_barenblatt_m2",
+    "plan_id": "plan_fd_be_200",
+    "coarse_success": false,
+    "direct_success": false,
+    "coarse_rejected_before_dense": true,
+    "coarse_execution_stage_runtime_s": 0.16814422607421875,
+    "direct_execution_stage_runtime_s": 45.906182289123535,
+    "runtime_delta_s_direct_minus_coarse": 45.738038063049316,
+    "runtime_reduction_percent_vs_direct": 99.63372204420044,
+    "coarse_dense_attempted": false,
+    "direct_dense_attempted": true,
+    "coarse_total_coarse_attempts": 0,
+    "coarse_total_dense_attempts": 0,
+    "direct_total_dense_attempts": 0,
+    "coarse_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": null,
+      "analytic_skipped": null,
+      "residual_note": null
+    },
+    "direct_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": null,
+      "analytic_skipped": null,
+      "residual_note": null
+    },
+    "coarse_primary_quality": {
+      "metric_name": null,
+      "metric_value": null
+    },
+    "direct_primary_quality": {
+      "metric_name": null,
+      "metric_value": null
+    }
+  },
+  {
+    "problem_id": "porous_medium_1d_barenblatt_m2",
+    "plan_id": "plan_fd_cn_100",
+    "coarse_success": false,
+    "direct_success": false,
+    "coarse_rejected_before_dense": false,
+    "coarse_execution_stage_runtime_s": 23.985363960266113,
+    "direct_execution_stage_runtime_s": 47.77674174308777,
+    "runtime_delta_s_direct_minus_coarse": 23.791377782821655,
+    "runtime_reduction_percent_vs_direct": 49.796986807422336,
+    "coarse_dense_attempted": true,
+    "direct_dense_attempted": true,
+    "coarse_total_coarse_attempts": 1,
+    "coarse_total_dense_attempts": 0,
+    "direct_total_dense_attempts": 0,
+    "coarse_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": null,
+      "analytic_skipped": null,
+      "residual_note": null
+    },
+    "direct_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": null,
+      "analytic_skipped": null,
+      "residual_note": null
+    },
+    "coarse_primary_quality": {
+      "metric_name": null,
+      "metric_value": null
+    },
+    "direct_primary_quality": {
+      "metric_name": null,
+      "metric_value": null
+    }
+  },
+  {
+    "problem_id": "porous_medium_1d_barenblatt_m2",
+    "plan_id": "plan_fd_imex_rk2_100",
+    "coarse_success": false,
+    "direct_success": true,
+    "coarse_rejected_before_dense": true,
+    "coarse_execution_stage_runtime_s": 0.004288911819458008,
+    "direct_execution_stage_runtime_s": 68.53124499320984,
+    "runtime_delta_s_direct_minus_coarse": 68.52695608139038,
+    "runtime_reduction_percent_vs_direct": 99.99374166948246,
+    "coarse_dense_attempted": false,
+    "direct_dense_attempted": true,
+    "coarse_total_coarse_attempts": 0,
+    "coarse_total_dense_attempts": 0,
+    "direct_total_dense_attempts": 3,
+    "coarse_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": null,
+      "analytic_skipped": null,
+      "residual_note": null
+    },
+    "direct_metrics": {
+      "l2_error": 346250549.78535396,
+      "max_error": 195917930.4215378,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 68.53124499320984,
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "coarse_primary_quality": {
+      "metric_name": null,
+      "metric_value": null
+    },
+    "direct_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 346250549.78535396
+    }
+  },
+  {
+    "problem_id": "porous_medium_1d_barenblatt_m2",
+    "plan_id": "plan_fd_imex_100",
+    "coarse_success": true,
+    "direct_success": false,
+    "coarse_rejected_before_dense": false,
+    "coarse_execution_stage_runtime_s": 25.535429000854492,
+    "direct_execution_stage_runtime_s": 44.07362627983093,
+    "runtime_delta_s_direct_minus_coarse": 18.53819727897644,
+    "runtime_reduction_percent_vs_direct": 42.06188336143316,
+    "coarse_dense_attempted": true,
+    "direct_dense_attempted": true,
+    "coarse_total_coarse_attempts": 1,
+    "coarse_total_dense_attempts": 3,
+    "direct_total_dense_attempts": 0,
+    "coarse_metrics": {
+      "l2_error": 0.399914116423407,
+      "max_error": 0.17794502062825304,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 25.535429000854492,
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "direct_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": null,
+      "analytic_skipped": null,
+      "residual_note": null
+    },
+    "coarse_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 0.399914116423407
+    },
+    "direct_primary_quality": {
+      "metric_name": null,
+      "metric_value": null
+    }
+  },
+  {
+    "problem_id": "porous_medium_1d_barenblatt_m2",
+    "plan_id": "plan_fd_cn_50_high_order",
+    "coarse_success": true,
+    "direct_success": true,
+    "coarse_rejected_before_dense": false,
+    "coarse_execution_stage_runtime_s": 27.398970127105713,
+    "direct_execution_stage_runtime_s": 13.796971082687378,
+    "runtime_delta_s_direct_minus_coarse": -13.601999044418335,
+    "runtime_reduction_percent_vs_direct": -98.58684897503556,
+    "coarse_dense_attempted": true,
+    "direct_dense_attempted": true,
+    "coarse_total_coarse_attempts": 1,
+    "coarse_total_dense_attempts": 3,
+    "direct_total_dense_attempts": 2,
+    "coarse_metrics": {
+      "l2_error": 0.003166654012567307,
+      "max_error": 0.0027036661376562895,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 27.398970127105713,
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "direct_metrics": {
+      "l2_error": 0.003130152299740328,
+      "max_error": 0.0030694935209002842,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 13.796971082687378,
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "coarse_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 0.003166654012567307
+    },
+    "direct_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 0.003130152299740328
+    }
+  }
+]

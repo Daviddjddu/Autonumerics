@@ -1,0 +1,28 @@
+[
+  {
+    "plan_id": "plan_01_fd_explicit_rk4",
+    "description": "Use a 4th-order explicit Runge-Kutta time stepping with a 2nd-order central finite difference spatial discretization on a uniform grid with periodic boundaries.",
+    "literature_reference": "LeVeque, R. J. (2007). Finite Difference Methods for Ordinary and Partial Differential Equations.",
+    "spatial_discretization": {
+      "scheme": "finite_difference_central",
+      "Nx": 128,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_condition": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "RK4",
+      "dt": 0.001,
+      "Nt": 200,
+      "t_final": 0.2,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {}
+    },
+    "_llm_score": 80,
+    "_llm_score_rationale": "A standard, robust approach for smooth solutions; explicit RK4 with central differences is accurate and easy to implement, but may require small time steps for stability due to explicit treatment of diffusion and nonlinearity."
+  }
+]

@@ -1,0 +1,47 @@
+[
+  {
+    "plan_id": "plan_fd_rk3_weno5",
+    "score": 100,
+    "rationale": "High-order WENO5 with RK3 is highly robust for shocks, provides excellent accuracy and stability for the Euler shock tube, and is efficient given the explicit time stepping and moderate grid size. Pre-execution evaluation is fully positive."
+  },
+  {
+    "plan_id": "plan_fv_hllc_rk2",
+    "score": 100,
+    "rationale": "Second-order MUSCL-HLLC with TVD RK2 is a standard, robust, and efficient shock-capturing scheme for Euler equations. Pre-execution evaluation is fully positive."
+  },
+  {
+    "plan_id": "plan_fd_lf_rk4",
+    "score": 90,
+    "rationale": "While fourth-order RK and Lax-Friedrichs are stable, the lack of upwinding or shock-capturing leads to excessive diffusion near discontinuities. Pre-execution evaluation recommends using a more shock-robust method."
+  },
+  {
+    "plan_id": "plan_fv_godunov_euler",
+    "score": 85,
+    "rationale": "First-order Godunov is robust and stable for shocks but suffers from significant numerical diffusion, reducing accuracy. Pre-execution evaluation is positive, but accuracy is limited."
+  },
+  {
+    "plan_id": "plan_fd_weno3_rk3",
+    "score": 97,
+    "rationale": "WENO3 with RK3 is robust and accurate for shocks, though less accurate than WENO5. Pre-execution evaluation is fully positive."
+  },
+  {
+    "plan_id": "plan_fv_roe_rk3",
+    "score": 98,
+    "rationale": "Second-order MUSCL with Roe and RK3 is a highly robust and accurate method for shock-dominated flows. Pre-execution evaluation is fully positive."
+  },
+  {
+    "plan_id": "plan_fd_central_rk2",
+    "score": 80,
+    "rationale": "Central differences with artificial viscosity can be stable but are less accurate and less robust for sharp shocks compared to upwind or shock-capturing schemes. Pre-execution evaluation is positive, but method is suboptimal for shocks."
+  },
+  {
+    "plan_id": "plan_fd_upwind_rk2",
+    "score": 75,
+    "rationale": "First-order upwind is stable but highly diffusive and low accuracy for shock capturing. Pre-execution evaluation is positive, but accuracy is limited."
+  },
+  {
+    "plan_id": "plan_fv_muscl_rk4",
+    "score": 99,
+    "rationale": "Third-order MUSCL with van Albada limiter, HLLC, and RK4 is highly accurate, robust, and efficient for shock tube problems. Pre-execution evaluation is fully positive."
+  }
+]

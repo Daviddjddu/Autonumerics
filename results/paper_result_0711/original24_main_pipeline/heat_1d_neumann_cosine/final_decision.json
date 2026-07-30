@@ -1,0 +1,26 @@
+{
+  "best_plan_id": "plan_fem_quadratic_highres",
+  "reasoning": "Among the admissible plans, 'plan_fem_quadratic_highres' achieves the smallest L2 error (1.14e-5) and max error (9.40e-6), outperforming all others in accuracy. Although its runtime (21.0s) is higher than the next-best plans, the accuracy gain is significant and justifies the moderate increase in computational cost. All plans use appropriate implicit or semi-implicit time stepping for the diffusion equation and respect the Neumann boundary conditions. The failed spectral Fourier plan is discarded due to instability. The IMEX spectral and FD Crank-Nicolson plans are both accurate and efficient, but their errors are slightly higher than the FEM plan. The Chebyshev backward Euler plan is much less accurate. Thus, the FEM quadratic high-resolution plan is the best balance of accuracy and efficiency for this problem.",
+  "ranking": [
+    {
+      "plan_id": "plan_fem_quadratic_highres",
+      "rank": 1
+    },
+    {
+      "plan_id": "plan_imex_spectral_mediumres",
+      "rank": 2
+    },
+    {
+      "plan_id": "plan_fd_crank_nicolson_mediumres",
+      "rank": 3
+    },
+    {
+      "plan_id": "plan_spectral_chebyshev_mediumres",
+      "rank": 4
+    },
+    {
+      "plan_id": "plan_spectral_fourier_highres",
+      "rank": 5
+    }
+  ]
+}

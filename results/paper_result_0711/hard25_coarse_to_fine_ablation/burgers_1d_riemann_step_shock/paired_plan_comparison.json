@@ -1,0 +1,212 @@
+[
+  {
+    "problem_id": "burgers_1d_riemann_step_shock",
+    "plan_id": "plan_01_fv_first_order_upwind_euler",
+    "coarse_success": false,
+    "direct_success": false,
+    "coarse_rejected_before_dense": true,
+    "coarse_execution_stage_runtime_s": 0.009979963302612305,
+    "direct_execution_stage_runtime_s": 38.81994414329529,
+    "runtime_delta_s_direct_minus_coarse": 38.809964179992676,
+    "runtime_reduction_percent_vs_direct": 99.97429165980823,
+    "coarse_dense_attempted": false,
+    "direct_dense_attempted": true,
+    "coarse_total_coarse_attempts": 0,
+    "coarse_total_dense_attempts": 0,
+    "direct_total_dense_attempts": 0,
+    "coarse_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": null,
+      "analytic_skipped": null,
+      "residual_note": null
+    },
+    "direct_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": null,
+      "analytic_skipped": null,
+      "residual_note": null
+    },
+    "coarse_primary_quality": {
+      "metric_name": null,
+      "metric_value": null
+    },
+    "direct_primary_quality": {
+      "metric_name": null,
+      "metric_value": null
+    }
+  },
+  {
+    "problem_id": "burgers_1d_riemann_step_shock",
+    "plan_id": "plan_02_fv_second_order_godunov_muscl_rk2",
+    "coarse_success": false,
+    "direct_success": false,
+    "coarse_rejected_before_dense": true,
+    "coarse_execution_stage_runtime_s": 0.018192052841186523,
+    "direct_execution_stage_runtime_s": 50.109476804733276,
+    "runtime_delta_s_direct_minus_coarse": 50.09128475189209,
+    "runtime_reduction_percent_vs_direct": 99.96369538458349,
+    "coarse_dense_attempted": false,
+    "direct_dense_attempted": true,
+    "coarse_total_coarse_attempts": 0,
+    "coarse_total_dense_attempts": 0,
+    "direct_total_dense_attempts": 0,
+    "coarse_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": null,
+      "analytic_skipped": null,
+      "residual_note": null
+    },
+    "direct_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": null,
+      "analytic_skipped": null,
+      "residual_note": null
+    },
+    "coarse_primary_quality": {
+      "metric_name": null,
+      "metric_value": null
+    },
+    "direct_primary_quality": {
+      "metric_name": null,
+      "metric_value": null
+    }
+  },
+  {
+    "problem_id": "burgers_1d_riemann_step_shock",
+    "plan_id": "plan_03_fv_high_order_weno_rk3",
+    "coarse_success": false,
+    "direct_success": false,
+    "coarse_rejected_before_dense": true,
+    "coarse_execution_stage_runtime_s": 0.003976106643676758,
+    "direct_execution_stage_runtime_s": 55.21545600891113,
+    "runtime_delta_s_direct_minus_coarse": 55.211479902267456,
+    "runtime_reduction_percent_vs_direct": 99.9927989245565,
+    "coarse_dense_attempted": false,
+    "direct_dense_attempted": true,
+    "coarse_total_coarse_attempts": 0,
+    "coarse_total_dense_attempts": 0,
+    "direct_total_dense_attempts": 0,
+    "coarse_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": null,
+      "analytic_skipped": null,
+      "residual_note": null
+    },
+    "direct_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": null,
+      "analytic_skipped": null,
+      "residual_note": null
+    },
+    "coarse_primary_quality": {
+      "metric_name": null,
+      "metric_value": null
+    },
+    "direct_primary_quality": {
+      "metric_name": null,
+      "metric_value": null
+    }
+  },
+  {
+    "problem_id": "burgers_1d_riemann_step_shock",
+    "plan_id": "plan_05_fv_godunov_tvd_rk3_medium_res",
+    "coarse_success": false,
+    "direct_success": true,
+    "coarse_rejected_before_dense": true,
+    "coarse_execution_stage_runtime_s": 0.07359433174133301,
+    "direct_execution_stage_runtime_s": 9.913969039916992,
+    "runtime_delta_s_direct_minus_coarse": 9.84037470817566,
+    "runtime_reduction_percent_vs_direct": 99.25767034933217,
+    "coarse_dense_attempted": false,
+    "direct_dense_attempted": true,
+    "coarse_total_coarse_attempts": 0,
+    "coarse_total_dense_attempts": 0,
+    "direct_total_dense_attempts": 2,
+    "coarse_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": null,
+      "analytic_skipped": null,
+      "residual_note": null
+    },
+    "direct_metrics": {
+      "l2_error": 6.104530990059105e+37,
+      "max_error": 6.027741379939997e+38,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 9.913969039916992,
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "coarse_primary_quality": {
+      "metric_name": null,
+      "metric_value": null
+    },
+    "direct_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 6.104530990059105e+37
+    }
+  },
+  {
+    "problem_id": "burgers_1d_riemann_step_shock",
+    "plan_id": "plan_06_fv_first_order_upwind_runge_kutta_3",
+    "coarse_success": true,
+    "direct_success": true,
+    "coarse_rejected_before_dense": false,
+    "coarse_execution_stage_runtime_s": 0.036313772201538086,
+    "direct_execution_stage_runtime_s": 15.81499695777893,
+    "runtime_delta_s_direct_minus_coarse": 15.778683185577393,
+    "runtime_reduction_percent_vs_direct": 99.77038394443903,
+    "coarse_dense_attempted": true,
+    "direct_dense_attempted": true,
+    "coarse_total_coarse_attempts": 1,
+    "coarse_total_dense_attempts": 1,
+    "direct_total_dense_attempts": 1,
+    "coarse_metrics": {
+      "l2_error": 2.6746674847228253,
+      "max_error": 29.999999999999833,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 0.036313772201538086,
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "direct_metrics": {
+      "l2_error": 2.6746674847228253,
+      "max_error": 29.999999999999833,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 15.81499695777893,
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "coarse_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 2.6746674847228253
+    },
+    "direct_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 2.6746674847228253
+    }
+  }
+]

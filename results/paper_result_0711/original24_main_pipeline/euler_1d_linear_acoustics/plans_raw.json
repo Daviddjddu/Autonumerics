@@ -1,0 +1,280 @@
+[
+  {
+    "plan_id": "plan_fd_rk4_256",
+    "description": "Fourth-order finite difference spatial discretization with classical explicit RK4 time stepping on a fine grid",
+    "literature_reference": "Strikwerda (2004), standard Runge-Kutta time integration for nonstiff semi-discrete systems.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 256,
+      "Ny": null,
+      "Nz": null,
+      "order": 4,
+      "extra_parameters": {
+        "boundary_condition": "periodic",
+        "derivative_approximation": "central_difference"
+      }
+    },
+    "time_stepping": {
+      "method": "RK4",
+      "dt": 0.005,
+      "Nt": 400,
+      "t_final": 2.0,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {
+        "cfl_condition": "dt <= dx / c",
+        "output_dt": 0.005
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_upwind_euler_128",
+    "description": "Second-order finite difference with upwind spatial discretization and explicit forward Euler time stepping on medium grid",
+    "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 128,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_condition": "periodic",
+        "derivative_approximation": "upwind"
+      }
+    },
+    "time_stepping": {
+      "method": "forward_euler",
+      "dt": 0.002,
+      "Nt": 1000,
+      "t_final": 2.0,
+      "explicit_or_implicit": "explicit",
+      "order": 1,
+      "extra_parameters": {
+        "cfl_condition": "dt <= dx / c",
+        "output_dt": 0.002
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_crank_nicolson_64",
+    "description": "Second-order finite difference spatial discretization with implicit Crank-Nicolson time stepping on coarse grid",
+    "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 64,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_condition": "periodic",
+        "derivative_approximation": "central_difference"
+      }
+    },
+    "time_stepping": {
+      "method": "Crank-Nicolson",
+      "dt": 0.02,
+      "Nt": 100,
+      "t_final": 2.0,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "output_dt": 0.02
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_rk3_512",
+    "description": "High-resolution fourth-order finite difference with third-order strong stability preserving RK3 explicit time stepping",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 512,
+      "Ny": null,
+      "Nz": null,
+      "order": 4,
+      "extra_parameters": {
+        "boundary_condition": "periodic",
+        "derivative_approximation": "central_difference"
+      }
+    },
+    "time_stepping": {
+      "method": "SSP-RK3",
+      "dt": 0.0025,
+      "Nt": 800,
+      "t_final": 2.0,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "cfl_condition": "dt <= dx / c",
+        "output_dt": 0.0025
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_rk2_128",
+    "description": "Second-order central finite difference with explicit second-order RK2 (Heun's method) time stepping",
+    "literature_reference": "Strikwerda (2004), standard Runge-Kutta time integration for nonstiff semi-discrete systems.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 128,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_condition": "periodic",
+        "derivative_approximation": "central_difference"
+      }
+    },
+    "time_stepping": {
+      "method": "RK2",
+      "dt": 0.004,
+      "Nt": 500,
+      "t_final": 2.0,
+      "explicit_or_implicit": "explicit",
+      "order": 2,
+      "extra_parameters": {
+        "cfl_condition": "dt <= dx / c",
+        "output_dt": 0.004
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_lax_wendroff_256",
+    "description": "Second-order finite difference with Lax-Wendroff explicit time stepping for wave propagation",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 256,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_condition": "periodic",
+        "derivative_approximation": "central_difference"
+      }
+    },
+    "time_stepping": {
+      "method": "Lax-Wendroff",
+      "dt": 0.004,
+      "Nt": 500,
+      "t_final": 2.0,
+      "explicit_or_implicit": "explicit",
+      "order": 2,
+      "extra_parameters": {
+        "cfl_condition": "dt <= dx / c",
+        "output_dt": 0.004
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_backward_euler_64",
+    "description": "Second-order finite difference spatial discretization with fully implicit backward Euler time stepping on coarse grid",
+    "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 64,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_condition": "periodic",
+        "derivative_approximation": "central_difference"
+      }
+    },
+    "time_stepping": {
+      "method": "backward_euler",
+      "dt": 0.05,
+      "Nt": 40,
+      "t_final": 2.0,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {
+        "output_dt": 0.05
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_rk4_64",
+    "description": "Fourth-order finite difference with classical RK4 explicit time stepping on coarse grid for fast prototyping",
+    "literature_reference": "Strikwerda (2004), standard Runge-Kutta time integration for nonstiff semi-discrete systems.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 64,
+      "Ny": null,
+      "Nz": null,
+      "order": 4,
+      "extra_parameters": {
+        "boundary_condition": "periodic",
+        "derivative_approximation": "central_difference"
+      }
+    },
+    "time_stepping": {
+      "method": "RK4",
+      "dt": 0.01,
+      "Nt": 200,
+      "t_final": 2.0,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {
+        "cfl_condition": "dt <= dx / c",
+        "output_dt": 0.01
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_rk3_128",
+    "description": "Fourth-order finite difference with third-order SSP RK3 explicit time stepping on medium grid",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 128,
+      "Ny": null,
+      "Nz": null,
+      "order": 4,
+      "extra_parameters": {
+        "boundary_condition": "periodic",
+        "derivative_approximation": "central_difference"
+      }
+    },
+    "time_stepping": {
+      "method": "SSP-RK3",
+      "dt": 0.003,
+      "Nt": 667,
+      "t_final": 2.0,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "cfl_condition": "dt <= dx / c",
+        "output_dt": 0.003
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_rk2_upwind_256",
+    "description": "Second-order finite difference with upwind spatial discretization and explicit RK2 time stepping on fine grid",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 256,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_condition": "periodic",
+        "derivative_approximation": "upwind"
+      }
+    },
+    "time_stepping": {
+      "method": "RK2",
+      "dt": 0.002,
+      "Nt": 1000,
+      "t_final": 2.0,
+      "explicit_or_implicit": "explicit",
+      "order": 2,
+      "extra_parameters": {
+        "cfl_condition": "dt <= dx / c",
+        "output_dt": 0.002
+      }
+    }
+  }
+]

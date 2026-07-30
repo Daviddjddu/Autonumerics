@@ -1,0 +1,44 @@
+{
+  "plan_id": "plan_spectral_chebyshev_runge_kutta",
+  "description": "Chebyshev spectral spatial discretization with classical RK4 explicit time stepping for high accuracy on smooth solution.",
+  "literature_reference": "Trefethen (2000) spectral methods principles referenced implicitly.",
+  "spatial_discretization": {
+    "scheme": "spectral",
+    "Nx": 64,
+    "Ny": null,
+    "Nz": null,
+    "order": null,
+    "extra_parameters": {
+      "basis": "Chebyshev",
+      "boundary_conditions": "homogeneous Dirichlet"
+    }
+  },
+  "time_stepping": {
+    "method": "RK4",
+    "dt": 0.001,
+    "Nt": 5000,
+    "t_final": 5.0,
+    "explicit_or_implicit": "explicit",
+    "order": 4,
+    "extra_parameters": {
+      "cfl": 0.5,
+      "output_dt": 0.01
+    }
+  },
+  "_plan_evaluation": {
+    "plan_id": "plan_spectral_chebyshev_runge_kutta",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  "_llm_score": 100,
+  "_llm_score_rationale": "Chebyshev spectral with RK4 is highly accurate for smooth solutions like the sine initial condition, and the plan is accepted with no structural issues."
+}

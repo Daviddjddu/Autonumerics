@@ -1,0 +1,27 @@
+[
+  {
+    "plan_id": "plan_fd_central_100",
+    "score": 90,
+    "rationale": "While the pre-execution evaluation accepts this plan, central differencing is known to be unstable or inaccurate for convection-dominated problems with small diffusion (eps=1e-3) unless the grid is extremely fine. It may produce spurious oscillations near the boundary layer, so it is less robust than upwind or stabilized FEM approaches."
+  },
+  {
+    "plan_id": "plan_fd_upwind_100",
+    "score": 95,
+    "rationale": "Upwind differencing is more robust for convection-dominated problems and will suppress nonphysical oscillations, though it is only first-order accurate and can introduce numerical diffusion. Given the strong convection, this is a stable and efficient choice, but accuracy is somewhat limited."
+  },
+  {
+    "plan_id": "plan_fem_linear_50",
+    "score": 88,
+    "rationale": "Standard Galerkin FEM with linear elements can suffer from nonphysical oscillations in convection-dominated regimes without stabilization (e.g., SUPG). While accepted by the pre-execution evaluator, it is less robust than upwind or higher-order/stabilized FEM for this problem."
+  },
+  {
+    "plan_id": "plan_fem_quadratic_50",
+    "score": 92,
+    "rationale": "Quadratic FEM elements improve accuracy over linear, but standard Galerkin FEM can still exhibit oscillations in convection-dominated problems unless stabilization is used. The higher order helps, but some risk of oscillations remains."
+  },
+  {
+    "plan_id": "plan_fem_cubic_30",
+    "score": 93,
+    "rationale": "Cubic FEM elements further increase accuracy and can resolve boundary layers better than lower-order elements, but standard Galerkin FEM may still show oscillations without stabilization. The high order and fewer elements make this efficient and accurate for smooth solutions, but convection dominance still poses a risk."
+  }
+]

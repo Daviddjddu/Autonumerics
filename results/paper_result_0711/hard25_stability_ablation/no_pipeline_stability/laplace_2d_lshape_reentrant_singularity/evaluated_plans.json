@@ -1,0 +1,255 @@
+[
+  {
+    "plan_id": "plan_09_hp_fem",
+    "plan": {
+      "plan_id": "plan_09_hp_fem",
+      "description": "Use hp-adaptive finite element method combining mesh refinement and increasing polynomial order near the singular corner to achieve exponential convergence.",
+      "literature_reference": "Schwab, C. (1998). p- and hp- Finite Element Methods: Theory and Applications in Solid and Fluid Mechanics.",
+      "spatial_discretization": {
+        "scheme": "hp-Finite Element Method",
+        "Nx": 2500,
+        "Ny": null,
+        "Nz": null,
+        "order": null,
+        "extra_parameters": {
+          "mesh_type": "unstructured triangular",
+          "adaptivity": "hp-adaptive refinement near singularity"
+        }
+      },
+      "time_stepping": {
+        "method": null,
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": null,
+        "order": null,
+        "extra_parameters": {}
+      },
+      "_llm_score": 95,
+      "_llm_score_rationale": "hp-FEM is state-of-the-art for singularities, offering exponential convergence by combining mesh and polynomial adaptivity. Implementation is complex, but for this problem it is the most accurate and efficient approach."
+    },
+    "error": "plan run exceeded 120 seconds",
+    "plan_timed_out": true,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 120.0,
+    "coarse_precheck_attempted": false,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": false,
+    "dense_evaluation_passed": false,
+    "last_failed_phase": "plan_timeout",
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 0
+  },
+  {
+    "plan_id": "plan_03_fem_singularity_enriched",
+    "plan": {
+      "plan_id": "plan_03_fem_singularity_enriched",
+      "description": "Use generalized finite element method (GFEM) or extended FEM (XFEM) with enrichment functions that capture the singular behavior near the re-entrant corner on an unstructured mesh.",
+      "literature_reference": "Melenk, J. M., & Babuška, I. (1996). The partition of unity finite element method: Basic theory and applications.",
+      "spatial_discretization": {
+        "scheme": "Extended Finite Element Method (XFEM)",
+        "Nx": 2000,
+        "Ny": null,
+        "Nz": null,
+        "order": 1,
+        "extra_parameters": {
+          "mesh_type": "unstructured triangular",
+          "enrichment_functions": "singular corner functions"
+        }
+      },
+      "time_stepping": {
+        "method": null,
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": null,
+        "order": null,
+        "extra_parameters": {}
+      },
+      "_llm_score": 92,
+      "_llm_score_rationale": "Enriched FEM (GFEM/XFEM) directly targets the singularity, yielding high accuracy with fewer degrees of freedom. Implementation is more complex, but for this problem it is highly suitable and efficient."
+    },
+    "error": "plan run exceeded 120 seconds",
+    "plan_timed_out": true,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 120.0,
+    "coarse_precheck_attempted": false,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": false,
+    "dense_evaluation_passed": false,
+    "last_failed_phase": "plan_timeout",
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 0
+  },
+  {
+    "plan_id": "plan_06_spectral_element_method",
+    "plan": {
+      "plan_id": "plan_06_spectral_element_method",
+      "description": "Employ spectral element method with high-order polynomial basis on quadrilateral elements, using mesh decomposition conforming to the L-shaped domain and refinement near the singular corner.",
+      "literature_reference": "Patera, A. T. (1984). A spectral element method for fluid dynamics: Laminar flow in a channel expansion.",
+      "spatial_discretization": {
+        "scheme": "Spectral Element Method (SEM)",
+        "Nx": 100,
+        "Ny": null,
+        "Nz": null,
+        "order": 8,
+        "extra_parameters": {
+          "element_type": "quadrilateral",
+          "mesh_type": "conforming to L-shape with refinement near corner"
+        }
+      },
+      "time_stepping": {
+        "method": null,
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": null,
+        "order": null,
+        "extra_parameters": {}
+      },
+      "_llm_score": 88,
+      "_llm_score_rationale": "Spectral element methods offer high accuracy and exponential convergence for smooth solutions, and with mesh refinement near the corner, can handle singularities well. Implementation is more involved but highly effective."
+    },
+    "metrics": {
+      "runtime_s": 23.292598724365234,
+      "l2_error": 0.39770560339475125,
+      "max_error": 0.8626682434842015,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study_hard25/stability_paired_rerun_last10/ablation_2026-07-10_15-19-16/no_pipeline_stability/run_laplace_2d_lshape_reentrant_singularity_2026-07-10_16-22-33/code/plan_plan_06_spectral_element_method/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 23.412837028503418
+  },
+  {
+    "plan_id": "plan_02_fem_quadratic_mesh",
+    "plan": {
+      "plan_id": "plan_02_fem_quadratic_mesh",
+      "description": "Apply quadratic finite elements (P2) on an unstructured triangular mesh with adaptive refinement near the singular corner to improve solution accuracy.",
+      "literature_reference": "Brenner, S. C., & Scott, L. R. (2008). The Mathematical Theory of Finite Element Methods.",
+      "spatial_discretization": {
+        "scheme": "Finite Element Method (FEM)",
+        "Nx": 3000,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "mesh_type": "unstructured triangular",
+          "mesh_refinement": "adaptive near re-entrant corner"
+        }
+      },
+      "time_stepping": {
+        "method": null,
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": null,
+        "order": null,
+        "extra_parameters": {}
+      },
+      "_llm_score": 85,
+      "_llm_score_rationale": "Quadratic FEM with adaptive refinement improves accuracy over linear FEM, especially near singularities, while remaining practical to implement. Adaptive refinement further enhances efficiency and solution quality."
+    },
+    "error": "plan run exceeded 120 seconds",
+    "plan_timed_out": true,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 120.0,
+    "coarse_precheck_attempted": false,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": false,
+    "dense_evaluation_passed": false,
+    "last_failed_phase": "plan_timeout",
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 0
+  },
+  {
+    "plan_id": "plan_01_fem_linear_mesh",
+    "plan": {
+      "plan_id": "plan_01_fem_linear_mesh",
+      "description": "Use linear finite element method (P1 elements) on an unstructured triangular mesh refined near the re-entrant corner to capture the singularity accurately.",
+      "literature_reference": "Ciarlet, P. G. (2002). The Finite Element Method for Elliptic Problems.",
+      "spatial_discretization": {
+        "scheme": "Finite Element Method (FEM)",
+        "Nx": 5000,
+        "Ny": null,
+        "Nz": null,
+        "order": 1,
+        "extra_parameters": {
+          "mesh_type": "unstructured triangular",
+          "mesh_refinement": "graded refinement near re-entrant corner"
+        }
+      },
+      "time_stepping": {
+        "method": null,
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": null,
+        "order": null,
+        "extra_parameters": {}
+      },
+      "_llm_score": 80,
+      "_llm_score_rationale": "Linear FEM with mesh refinement near the singularity is a robust and well-understood approach for this problem, offering good accuracy and reasonable computational cost. Implementation is standard, but higher-order or enriched methods can outperform it for singularities."
+    },
+    "metrics": {
+      "runtime_s": 34.549439907073975,
+      "l2_error": 1.2012204501684014,
+      "max_error": 1.8898815748423101,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study_hard25/stability_paired_rerun_last10/ablation_2026-07-10_15-19-16/no_pipeline_stability/run_laplace_2d_lshape_reentrant_singularity_2026-07-10_16-22-33/code/plan_plan_01_fem_linear_mesh/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 34.7883026599884
+  }
+]

@@ -1,0 +1,52 @@
+[
+  {
+    "plan_id": "plan_01_fd_euler",
+    "score": 60,
+    "rationale": "Simple and clear implementation with explicit Euler and central differences, but low-order time stepping is inefficient and may require very small dt for stability due to stiffness, leading to high computational cost."
+  },
+  {
+    "plan_id": "plan_02_fd_crank_nicolson",
+    "score": 78,
+    "rationale": "Crank-Nicolson is unconditionally stable and second-order accurate in time, suitable for stiff reaction-diffusion systems. The grid is slightly coarse, but the method is robust and efficient for this problem."
+  },
+  {
+    "plan_id": "plan_03_spectral_euler",
+    "score": 68,
+    "rationale": "Fourier spectral methods are highly accurate for periodic domains, but explicit Euler is not ideal for stiff problems and requires a very small dt, increasing computational cost."
+  },
+  {
+    "plan_id": "plan_04_spectral_etdrk4",
+    "score": 92,
+    "rationale": "ETDRK4 is state-of-the-art for stiff reaction-diffusion with periodic BCs, combining high accuracy and efficiency. Spectral spatial discretization is optimal for this problem."
+  },
+  {
+    "plan_id": "plan_05_fem_implicit_euler",
+    "score": 70,
+    "rationale": "FEM with implicit Euler is robust and stable, but first-order time accuracy and relatively coarse mesh may limit accuracy for pattern formation. Implementation is more complex than FDM or spectral."
+  },
+  {
+    "plan_id": "plan_06_fem_crank_nicolson",
+    "score": 80,
+    "rationale": "Quadratic FEM with Crank-Nicolson offers good accuracy and stability. The mesh is coarser than some alternatives, but higher-order elements compensate. Implementation is moderately complex."
+  },
+  {
+    "plan_id": "plan_07_fdm_splitting_adams_bashforth",
+    "score": 85,
+    "rationale": "Operator splitting with implicit diffusion and explicit reaction is efficient for stiff systems. The method is accurate and computationally reasonable, though splitting error is a consideration."
+  },
+  {
+    "plan_id": "plan_08_pseudo_spectral_rk4",
+    "score": 88,
+    "rationale": "Pseudo-spectral with RK4 is highly accurate for periodic domains and moderately stiff problems. The fine grid and high-order time stepping make it well-suited for capturing pattern dynamics."
+  },
+  {
+    "plan_id": "plan_09_fdm_implicit_runge_kutta",
+    "score": 83,
+    "rationale": "Implicit Runge-Kutta (Gauss-Legendre) is highly accurate and stable for stiff systems, though implementation and computational cost are higher. Grid is somewhat coarse."
+  },
+  {
+    "plan_id": "plan_10_fdm_adams_moulton",
+    "score": 77,
+    "rationale": "Adams-Moulton is a stable, second-order implicit method. The grid and time step are reasonable, but the method is less commonly used for stiff PDEs compared to Crank-Nicolson or implicit RK."
+  }
+]

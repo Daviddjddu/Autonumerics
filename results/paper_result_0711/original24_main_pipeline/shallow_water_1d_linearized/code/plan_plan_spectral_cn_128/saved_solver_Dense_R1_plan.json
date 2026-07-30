@@ -1,0 +1,44 @@
+{
+  "plan_id": "plan_spectral_cn_128",
+  "description": "Fourier spectral spatial discretization with Crank-Nicolson implicit time stepping on fine grid",
+  "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+  "spatial_discretization": {
+    "scheme": "spectral",
+    "Nx": 128,
+    "Ny": null,
+    "Nz": null,
+    "order": null,
+    "extra_parameters": {
+      "basis": "Fourier",
+      "boundary_conditions": "periodic"
+    }
+  },
+  "time_stepping": {
+    "method": "Crank-Nicolson",
+    "dt": 0.02,
+    "Nt": 100,
+    "t_final": 2.0,
+    "explicit_or_implicit": "implicit",
+    "order": 2,
+    "extra_parameters": {
+      "output_dt": 0.02,
+      "linear_solver": "FFT-based solver"
+    }
+  },
+  "_plan_evaluation": {
+    "plan_id": "plan_spectral_cn_128",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "Periodic boundary conditions are compatible with spectral discretization.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  "_llm_score": 100,
+  "_llm_score_rationale": "Accepted without red flags; spectral Crank-Nicolson is robust, stable, and highly accurate for linear periodic wave equations."
+}

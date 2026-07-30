@@ -1,0 +1,44 @@
+{
+  "plan_id": "plan_fd_imex_semi_implicit_mediumres",
+  "description": "Medium-resolution finite difference with IMEX scheme: implicit diffusion, explicit initial condition handling.",
+  "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+  "spatial_discretization": {
+    "scheme": "finite_difference",
+    "Nx": 50,
+    "Ny": 50,
+    "Nz": null,
+    "order": 2,
+    "extra_parameters": {
+      "grid_type": "uniform",
+      "boundary_conditions": "homogeneous_dirichlet"
+    }
+  },
+  "time_stepping": {
+    "method": "imex",
+    "dt": 0.002,
+    "Nt": 50,
+    "t_final": 0.1,
+    "explicit_or_implicit": "semi-implicit",
+    "order": 2,
+    "extra_parameters": {
+      "implicit_part": "diffusion",
+      "explicit_part": "initial_condition_handling"
+    }
+  },
+  "_plan_evaluation": {
+    "plan_id": "plan_fd_imex_semi_implicit_mediumres",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  "_llm_score": 100,
+  "_llm_score_rationale": "IMEX with implicit diffusion is stable and efficient for this problem, and the medium resolution is sufficient. Well-matched to the PDE structure."
+}

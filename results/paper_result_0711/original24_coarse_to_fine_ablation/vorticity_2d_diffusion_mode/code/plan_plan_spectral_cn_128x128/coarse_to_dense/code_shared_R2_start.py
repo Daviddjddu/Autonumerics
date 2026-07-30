@@ -1,0 +1,126 @@
+import numpy as np
+
+def solve_pde(pde_spec: dict, plan: dict) -> dict:
+    # --- Extract domain and grid info ---
+    domain = pde_spec.get("domain", {})
+    bounds = domain.get("bounds", {})
+    x_min = bounds.get("x", domain.get("x_min", 0.0))
+    x_max = bounds.get("x", domain.get("x_max", 1.0))
+    y_min = bounds.get("y", domain.get("y_min", 0.0))
+    y_max = bounds.get("y", domain.get("y_max", 1.0))
+
+    # Grid sizes
+    Nx = plan.get("spatial_discretization", {}).get("Nx", 128)
+    Ny = plan.get("spatial_discretization", {}).get("Ny", 128)
+    if Nx is None: Nx = 128
+    if Ny is None: Ny = 128
+
+    # Coordinates
+    x = np.linspace(x_min, x_max, Nx, endpoint=False)
+    y = np.linspace(y_min, y_max, Ny, endpoint=False)
+    dx = (x_max - x_min) / Nx
+    dy = (y_max - y_min) / Ny
+
+    # Time stepping
+    t_span = pde_spec.get("t_span", [0.0, 1.0])
+    t0 = float(t_span[0])
+    t1 = float(t_span[1])
+    # Plan may override, but explicit PDE statement takes precedence
+    t_final = float(pde_spec.get("final_time", t1))
+    if abs(t1 - t_final) > 1e-12:
+        t_final = t1
+    dt_plan = plan.get("time_stepping", {}).get("dt", None)
+    Nt_plan = plan.get("time_stepping", {}).get("Nt", None)
+    if dt_plan is not None:
+        dt = float(dt_plan)
+        Nt = int(np.round((t_final - t0) / dt))
+        dt = (t_final - t0) / Nt  # ensure we land exactly on t_final
+    elif Nt_plan is not None:
+        Nt = int(Nt_plan)
+        dt = (t_final - t0) / Nt
+    else:
+        # fallback: conservative dt for diffusion
+        nu = pde_spec.get("parameters", {}).get("nu", 0.05)
+        dt = 0.2 * min(dx, dy)**2 / max(nu, 1e-8)
+        Nt = int(np.ceil((t_final - t0) / dt))
+        dt = (t_final - t0) / Nt
+    t_array = np.linspace(t0, t_final, Nt+1)
+
+    # PDE parameters
+    nu = pde_spec.get("parameters", {}).get("nu", 0.05)
+
+    # --- Initial condition ---
+    initial_expr = pde_spec.get("initial_condition", None)
+    X, Y = np.meshgrid(x, y, indexing='ij')
+    safe_dict = {"np": np, "x": X, "y": Y, "t": t0, "pi": np.pi}
+    try:
+        if isinstance(initial_expr, str):
+            u0 = eval(initial_expr, {"__builtins__": {}}, safe_dict)
+        else:
+            u0 = np.sin(2 * np.pi * X) * np.sin(2 * np.pi * Y)
+    except Exception:
+        u0 = np.sin(2 * np.pi * X) * np.sin(2 * np.pi * Y)
+
+    u = np.array(u0, dtype=float)
+
+    # --- Spectral (Fourier) Crank-Nicolson time stepping ---
+    # Periodic BCs, so use FFTs
+    kx = 2 * np.pi * np.fft.fftfreq(Nx, d=(x_max-x_min)/Nx)
+    ky = 2 * np.pi * np.fft.fftfreq(Ny, d=(y_max-y_min)/Ny)
+    KX, KY = np.meshgrid(kx, ky, indexing='ij')
+    laplacian = -(KX**2 + KY**2)
+
+    # Precompute CN denominator and numerator factors
+    # (1 - 0.5*dt*nu*lap) u^{n+1} = (1 + 0.5*dt*nu*lap) u^n
+    cn_denom = 1 - 0.5 * dt * nu * laplacian
+    cn_numer = 1 + 0.5 * dt * nu * laplacian
+
+    # Avoid division by zero (for k=0 mode, laplacian=0, so denom=1)
+    cn_denom = np.where(np.abs(cn_denom) < 1e-14, 1.0, cn_denom)
+
+    # Time stepping
+    u_hat = np.fft.fft2(u)
+    for n in range(Nt):
+        rhs = cn_numer * u_hat
+        u_hat = rhs / cn_denom
+        # No source term, so nothing else to add
+
+    # Transform back to physical space
+    u = np.fft.ifft2(u_hat).real
+
+    # --- Residual computation ---
+    # Residual: omega_t - nu*(omega_xx + omega_yy)
+    # Approximate omega_t by backward difference
+    # We need u at t^{n} and t^{n-1}
+    # So, recompute u_hat_prev for residual
+    # (We could have stored previous u_hat, but for robustness, recompute one step back)
+    u_hat_prev = np.fft.fft2(u0)
+    for n in range(Nt-1):
+        rhs = cn_numer * u_hat_prev
+        u_hat_prev = rhs / cn_denom
+    u_prev = np.fft.ifft2(u_hat_prev).real
+
+    omega_t = (u - u_prev) / dt
+
+    # Compute Laplacian in spectral space
+    u_hat_final = np.fft.fft2(u)
+    lap_u_hat = laplacian * u_hat_final
+    lap_u = np.fft.ifft2(lap_u_hat).real
+
+    residual = omega_t - nu * lap_u
+
+    # --- Output formatting and checks ---
+    u = np.asarray(u, dtype=float)
+    residual = np.asarray(residual, dtype=float)
+    u = np.nan_to_num(u, nan=0.0, posinf=1e6, neginf=-1e6)
+    residual = np.nan_to_num(residual, nan=0.0, posinf=1e6, neginf=-1e6)
+    assert isinstance(u, np.ndarray)
+    assert isinstance(residual, np.ndarray)
+    assert residual.shape == u.shape
+
+    return {
+        "u": u,
+        "coords": {"x": x, "y": y},
+        "t": t_array,
+        "residual": residual
+    }

@@ -1,0 +1,26 @@
+{
+  "best_plan_id": "plan_fd_spectral_rk4_high",
+  "reasoning": "All plans use stable and appropriate methods for the linearized 1D shallow-water system with periodic BCs. The spectral RK4 plan (plan_fd_spectral_rk4_high) achieves an l2_error of 2.28e-11, which is orders of magnitude lower than the next best (plan_fd_rk4_medium, l2_error ~8.46e-7), while runtime is only modestly higher (0.11s vs 0.098s). Spectral methods are optimal for smooth, periodic, single-mode initial data, as in this problem. All plans respect stability and accuracy principles, but the spectral RK4 plan provides vastly superior accuracy for a negligible runtime increase. Thus, it is the clear best choice.",
+  "ranking": [
+    {
+      "plan_id": "plan_fd_spectral_rk4_high",
+      "rank": 1
+    },
+    {
+      "plan_id": "plan_fd_rk4_medium",
+      "rank": 2
+    },
+    {
+      "plan_id": "plan_fd_central_rk2_medium",
+      "rank": 3
+    },
+    {
+      "plan_id": "plan_fd_central_crank_nicolson_high",
+      "rank": 4
+    },
+    {
+      "plan_id": "plan_fd_central_imex_rk4_medium",
+      "rank": 5
+    }
+  ]
+}

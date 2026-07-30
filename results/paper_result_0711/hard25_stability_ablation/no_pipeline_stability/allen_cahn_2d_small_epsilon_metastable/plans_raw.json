@@ -1,0 +1,242 @@
+[
+  {
+    "plan_id": "plan_01_fd_explicit_euler",
+    "description": "Use a second-order central finite difference scheme for spatial discretization with Nx=128, Ny=128, and explicit forward Euler time stepping with a small dt to ensure stability due to stiffness from small epsilon. Periodic boundary conditions are naturally handled by indexing.",
+    "literature_reference": "Elliott and French, 1989, SIAM J. Numer. Anal.",
+    "spatial_discretization": {
+      "scheme": "finite_difference_central",
+      "Nx": 128,
+      "Ny": 128,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "forward_euler",
+      "dt": 1e-05,
+      "Nt": 20000,
+      "t_final": 0.2,
+      "explicit_or_implicit": "explicit",
+      "order": 1,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_02_fd_crank_nicolson",
+    "description": "Use second-order central finite differences in space with Nx=64, Ny=64 and Crank-Nicolson implicit time stepping to handle stiffness, allowing larger time steps with periodic boundary conditions.",
+    "literature_reference": "Hundsdorfer and Verwer, 2003, Numerical Solution of Time-Dependent Advection-Diffusion-Reaction Equations",
+    "spatial_discretization": {
+      "scheme": "finite_difference_central",
+      "Nx": 64,
+      "Ny": 64,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "crank_nicolson",
+      "dt": 0.001,
+      "Nt": 200,
+      "t_final": 0.2,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_03_spectral_fourier_explicit_rk4",
+    "description": "Use Fourier spectral method in space with Nx=128, Ny=128 to exploit periodicity, combined with explicit classical Runge-Kutta 4th order time stepping with a small dt for stability.",
+    "literature_reference": "Trefethen, 2000, Spectral Methods in MATLAB",
+    "spatial_discretization": {
+      "scheme": "fourier_spectral",
+      "Nx": 128,
+      "Ny": 128,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "runge_kutta_4",
+      "dt": 5e-05,
+      "Nt": 4000,
+      "t_final": 0.2,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_04_spectral_fourier_ETD_RK4",
+    "description": "Use Fourier spectral method in space with Nx=128, Ny=128 and exponential time differencing Runge-Kutta 4th order (ETD-RK4) to efficiently handle stiffness from the linear diffusion term.",
+    "literature_reference": "Cox and Matthews, 2002, J. Comput. Phys.",
+    "spatial_discretization": {
+      "scheme": "fourier_spectral",
+      "Nx": 128,
+      "Ny": 128,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "ETD_RK4",
+      "dt": 0.001,
+      "Nt": 200,
+      "t_final": 0.2,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_05_fem_linear_elements_backward_euler",
+    "description": "Use linear finite elements (P1) on a uniform triangular mesh with Nx=40, Ny=40 and implicit backward Euler time stepping to handle stiffness, with periodic boundary conditions implemented via mesh identification.",
+    "literature_reference": "Quarteroni and Valli, 1994, Numerical Approximation of Partial Differential Equations",
+    "spatial_discretization": {
+      "scheme": "finite_element_linear",
+      "Nx": 40,
+      "Ny": 40,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "backward_euler",
+      "dt": 0.001,
+      "Nt": 200,
+      "t_final": 0.2,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_06_fem_quadratic_elements_bdf2",
+    "description": "Use quadratic finite elements (P2) on a uniform triangular mesh with Nx=30, Ny=30 and second-order backward differentiation formula (BDF2) implicit time stepping for improved accuracy and stability with periodic boundary conditions.",
+    "literature_reference": "Ascher and Petzold, 1998, Computer Methods for Ordinary Differential Equations and Differential-Algebraic Equations",
+    "spatial_discretization": {
+      "scheme": "finite_element_quadratic",
+      "Nx": 30,
+      "Ny": 30,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "BDF2",
+      "dt": 0.0005,
+      "Nt": 400,
+      "t_final": 0.2,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_07_fdm_compact_scheme_implicit_midpoint",
+    "description": "Use a fourth-order compact finite difference scheme in space with Nx=100, Ny=100 and implicit midpoint time stepping (second order) to balance accuracy and stability for the stiff Allen-Cahn equation with periodic boundaries.",
+    "literature_reference": "Lele, 1992, J. Comput. Phys.",
+    "spatial_discretization": {
+      "scheme": "finite_difference_compact",
+      "Nx": 100,
+      "Ny": 100,
+      "Nz": null,
+      "order": 4,
+      "extra_parameters": {
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "implicit_midpoint",
+      "dt": 0.001,
+      "Nt": 200,
+      "t_final": 0.2,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_08_spectral_chebyshev_implicit_euler",
+    "description": "Use Chebyshev spectral method in space with Nx=64, Ny=64 and implicit Euler time stepping. Although domain is periodic, Chebyshev can be used for comparison; periodicity is enforced by function extension or penalty methods.",
+    "literature_reference": "Canuto et al., 2006, Spectral Methods: Fundamentals in Single Domains",
+    "spatial_discretization": {
+      "scheme": "chebyshev_spectral",
+      "Nx": 64,
+      "Ny": 64,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "boundary_conditions": "periodic_enforced"
+      }
+    },
+    "time_stepping": {
+      "method": "backward_euler",
+      "dt": 0.001,
+      "Nt": 200,
+      "t_final": 0.2,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_09_fdm_upwind_explicit_rk3",
+    "description": "Use second-order finite difference with upwind scheme for nonlinear term stabilization, Nx=128, Ny=128, combined with explicit third-order Runge-Kutta time stepping with small dt for stability and periodic boundaries.",
+    "literature_reference": "Shu and Osher, 1988, J. Comput. Phys.",
+    "spatial_discretization": {
+      "scheme": "finite_difference_upwind",
+      "Nx": 128,
+      "Ny": 128,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "runge_kutta_3",
+      "dt": 5e-05,
+      "Nt": 4000,
+      "t_final": 0.2,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_10_fem_discontinuous_galerkin_implicit_euler",
+    "description": "Use discontinuous Galerkin finite element method with polynomial degree 2 on Nx=32, Ny=32 mesh and implicit Euler time stepping for robustness and handling stiffness with periodic boundary conditions implemented via fluxes.",
+    "literature_reference": "Cockburn and Shu, 1998, SIAM J. Numer. Anal.",
+    "spatial_discretization": {
+      "scheme": "discontinuous_galerkin",
+      "Nx": 32,
+      "Ny": 32,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "backward_euler",
+      "dt": 0.001,
+      "Nt": 200,
+      "t_final": 0.2,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {}
+    }
+  }
+]

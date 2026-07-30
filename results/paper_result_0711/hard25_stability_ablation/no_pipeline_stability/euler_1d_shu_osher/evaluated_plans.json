@@ -1,0 +1,309 @@
+[
+  {
+    "plan_id": "plan_9_fvm_weno7_runge_kutta",
+    "plan": {
+      "plan_id": "plan_9_fvm_weno7_runge_kutta",
+      "description": "High-order finite volume method with 7th-order WENO spatial reconstruction and 4th-order explicit Runge-Kutta time stepping. Designed for very high resolution of shock and small-scale features in 1D Euler equations.",
+      "literature_reference": "Borges et al., JCP 2008",
+      "spatial_discretization": {
+        "scheme": "Finite Volume WENO7",
+        "Nx": 600,
+        "Ny": null,
+        "Nz": null,
+        "order": 7,
+        "extra_parameters": {
+          "flux_type": "HLLC"
+        }
+      },
+      "time_stepping": {
+        "method": "RK4",
+        "dt": 0.001,
+        "Nt": null,
+        "t_final": 1.8,
+        "explicit_or_implicit": "explicit",
+        "order": 4,
+        "extra_parameters": {}
+      },
+      "_llm_score": 96,
+      "_llm_score_rationale": "WENO7 with HLLC flux and RK4 is state-of-the-art for this problem, providing exceptional resolution of both shocks and fine-scale entropy waves, though at high computational cost. Implementation is more complex but justified by accuracy."
+    },
+    "metrics": {
+      "runtime_s": 110.83947396278381,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 884.2331582969474,
+      "relative_residual": 8.041901671709505,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "final_code_path": "corrected_results/ablation_study_hard25/stability_paired_rerun_next5/ablation_2026-07-10_13-20-27/no_pipeline_stability/run_euler_1d_shu_osher_2026-07-10_14-18-56/code/plan_plan_9_fvm_weno7_runge_kutta/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 111.06573605537415
+  },
+  {
+    "plan_id": "plan_1_fvm_weno5_runge_kutta",
+    "plan": {
+      "plan_id": "plan_1_fvm_weno5_runge_kutta",
+      "description": "Use a finite volume method with 5th-order WENO spatial reconstruction and a 3rd-order strong stability preserving Runge-Kutta (SSP-RK3) explicit time integrator. Suitable for capturing shocks and complex wave interactions in 1D Euler equations with outflow boundaries.",
+      "literature_reference": "Jiang and Shu, JCP 1996",
+      "spatial_discretization": {
+        "scheme": "Finite Volume WENO5",
+        "Nx": 400,
+        "Ny": null,
+        "Nz": null,
+        "order": 5,
+        "extra_parameters": {
+          "reconstruction_variable": "conservative",
+          "flux_type": "Rusanov"
+        }
+      },
+      "time_stepping": {
+        "method": "SSP-RK3",
+        "dt": 0.002,
+        "Nt": null,
+        "t_final": 1.8,
+        "explicit_or_implicit": "explicit",
+        "order": 3,
+        "extra_parameters": {}
+      },
+      "_llm_score": 92,
+      "_llm_score_rationale": "WENO5 finite volume with Rusanov flux is highly accurate for shock-entropy interaction problems, balancing computational cost and robustness. The method is well-established and implementation is clear, making it very suitable for the Shu-Osher benchmark."
+    },
+    "metrics": {
+      "runtime_s": 43.108352184295654,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 520.8736607884956,
+      "relative_residual": 4.712912844625602,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "final_code_path": "corrected_results/ablation_study_hard25/stability_paired_rerun_next5/ablation_2026-07-10_13-20-27/no_pipeline_stability/run_euler_1d_shu_osher_2026-07-10_14-18-56/code/plan_plan_1_fvm_weno5_runge_kutta/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 2,
+    "total_dense_attempts": 1,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 43.36422681808472
+  },
+  {
+    "plan_id": "plan_5_discontinuous_galerkin_p3_runge_kutta",
+    "plan": {
+      "plan_id": "plan_5_discontinuous_galerkin_p3_runge_kutta",
+      "description": "High-order Discontinuous Galerkin method with polynomial degree 3 (4th-order accuracy) using HLLC flux and explicit SSP-RK4 time stepping for enhanced resolution of complex wave structures.",
+      "literature_reference": "Hesthaven and Warburton, Nodal DG Methods, 2008",
+      "spatial_discretization": {
+        "scheme": "Discontinuous Galerkin",
+        "Nx": 150,
+        "Ny": null,
+        "Nz": null,
+        "order": 4,
+        "extra_parameters": {
+          "numerical_flux": "HLLC"
+        }
+      },
+      "time_stepping": {
+        "method": "SSP-RK4",
+        "dt": 0.001,
+        "Nt": null,
+        "t_final": 1.8,
+        "explicit_or_implicit": "explicit",
+        "order": 4,
+        "extra_parameters": {}
+      },
+      "_llm_score": 89,
+      "_llm_score_rationale": "DG-P3 with HLLC flux and fourth-order time stepping provides excellent accuracy for both shocks and smooth features, though at higher computational and implementation cost. Very suitable for the benchmark."
+    },
+    "metrics": {
+      "runtime_s": 49.07018709182739,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 408.2761470944152,
+      "relative_residual": 3.6922428304349717,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "final_code_path": "corrected_results/ablation_study_hard25/stability_paired_rerun_next5/ablation_2026-07-10_13-20-27/no_pipeline_stability/run_euler_1d_shu_osher_2026-07-10_14-18-56/code/plan_plan_5_discontinuous_galerkin_p3_runge_kutta/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 2,
+    "total_dense_attempts": 1,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 49.19321393966675
+  },
+  {
+    "plan_id": "plan_4_discontinuous_galerkin_p2_runge_kutta",
+    "plan": {
+      "plan_id": "plan_4_discontinuous_galerkin_p2_runge_kutta",
+      "description": "Discontinuous Galerkin method with polynomial degree 2 (third-order accuracy) in space, using local Lax-Friedrichs flux and explicit SSP-RK3 time stepping. Suitable for high-order shock capturing in 1D Euler.",
+      "literature_reference": "Cockburn and Shu, JCP 1989",
+      "spatial_discretization": {
+        "scheme": "Discontinuous Galerkin",
+        "Nx": 200,
+        "Ny": null,
+        "Nz": null,
+        "order": 3,
+        "extra_parameters": {
+          "numerical_flux": "local Lax-Friedrichs"
+        }
+      },
+      "time_stepping": {
+        "method": "SSP-RK3",
+        "dt": 0.0025,
+        "Nt": null,
+        "t_final": 1.8,
+        "explicit_or_implicit": "explicit",
+        "order": 3,
+        "extra_parameters": {}
+      },
+      "_llm_score": 85,
+      "_llm_score_rationale": "DG-P2 is high-order and well-suited for 1D Euler with shocks, offering good accuracy and moderate computational cost. Implementation is more complex than FVM but manageable for 1D."
+    },
+    "metrics": {
+      "runtime_s": 54.82377338409424,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 415.14607083038464,
+      "relative_residual": 13.432376355520722,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "final_code_path": "corrected_results/ablation_study_hard25/stability_paired_rerun_next5/ablation_2026-07-10_13-20-27/no_pipeline_stability/run_euler_1d_shu_osher_2026-07-10_14-18-56/code/plan_plan_4_discontinuous_galerkin_p2_runge_kutta/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 3,
+    "total_dense_attempts": 1,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 54.92831492424011
+  },
+  {
+    "plan_id": "plan_3_fvm_roe_flux_runge_kutta",
+    "plan": {
+      "plan_id": "plan_3_fvm_roe_flux_runge_kutta",
+      "description": "Finite volume method with Roe approximate Riemann solver and 2nd-order TVD spatial reconstruction using MC limiter. Time integration by 3rd-order SSP Runge-Kutta explicit scheme.",
+      "literature_reference": "Roe, JCP 1981; Shu and Osher, JCP 1988",
+      "spatial_discretization": {
+        "scheme": "Finite Volume Roe",
+        "Nx": 500,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "limiter": "MC",
+          "flux_type": "Roe"
+        }
+      },
+      "time_stepping": {
+        "method": "SSP-RK3",
+        "dt": 0.0015,
+        "Nt": null,
+        "t_final": 1.8,
+        "explicit_or_implicit": "explicit",
+        "order": 3,
+        "extra_parameters": {}
+      },
+      "_llm_score": 83,
+      "_llm_score_rationale": "Roe flux with MC limiter and third-order time stepping is accurate and resolves shocks well, but Roe flux can have issues with entropy fixes and robustness. The high resolution (Nx=500) improves accuracy but increases cost."
+    },
+    "metrics": {
+      "runtime_s": 91.21327590942383,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 599.5868408447143,
+      "relative_residual": 5.4240901386303895,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "final_code_path": "corrected_results/ablation_study_hard25/stability_paired_rerun_next5/ablation_2026-07-10_13-20-27/no_pipeline_stability/run_euler_1d_shu_osher_2026-07-10_14-18-56/code/plan_plan_3_fvm_roe_flux_runge_kutta/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 4,
+    "total_dense_attempts": 1,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 91.34513998031616
+  }
+]

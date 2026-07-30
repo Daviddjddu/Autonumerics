@@ -1,0 +1,44 @@
+{
+  "plan_id": "plan_fd_semi_implicit_128",
+  "description": "Finite difference with 128 points and semi-implicit time stepping treating linear stiff terms implicitly and nonlinear terms explicitly for efficiency.",
+  "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+  "spatial_discretization": {
+    "scheme": "finite_difference",
+    "Nx": 128,
+    "Ny": null,
+    "Nz": null,
+    "order": 2,
+    "extra_parameters": {
+      "derivative_approximation": "central",
+      "boundary_conditions": "periodic"
+    }
+  },
+  "time_stepping": {
+    "method": "IMEX Euler",
+    "dt": 0.0005,
+    "Nt": 200,
+    "t_final": 0.1,
+    "explicit_or_implicit": "semi-implicit",
+    "order": 1,
+    "extra_parameters": {
+      "implicit_terms": "linear 4th order derivative",
+      "explicit_terms": "nonlinear 2nd order derivative"
+    }
+  },
+  "_plan_evaluation": {
+    "plan_id": "plan_fd_semi_implicit_128",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  "_llm_score": 98,
+  "_llm_score_rationale": "Semi-implicit (IMEX) schemes are well-suited for Cahn–Hilliard, balancing stability and efficiency by treating stiff linear terms implicitly. The plan is robust and efficient, with a perfect pre-execution score."
+}

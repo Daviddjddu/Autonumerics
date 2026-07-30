@@ -1,0 +1,47 @@
+[
+  {
+    "plan_id": "plan_1_fvm_rusanov_euler",
+    "score": 65,
+    "rationale": "This is a robust, simple baseline for MHD shocks, but first-order accuracy and Rusanov flux are highly diffusive, leading to poor resolution of contact and slow features. Computational cost is low and implementation is straightforward."
+  },
+  {
+    "plan_id": "plan_2_fvm_hllc_rk3",
+    "score": 80,
+    "rationale": "HLLC flux is more accurate for contact and shear waves than Rusanov, and RK3 improves temporal accuracy. Nx=600 is sufficient for this problem. Lack of explicit time-stepping method in the description is a minor omission."
+  },
+  {
+    "plan_id": "plan_3_fvm_weno5_rk4",
+    "score": 95,
+    "rationale": "High-order WENO5 with HLLD flux and RK4 is state-of-the-art for 1D MHD shock tubes, balancing accuracy and robustness. Computational cost is higher, but justified for benchmark-quality results."
+  },
+  {
+    "plan_id": "plan_5_fd_central_rk2",
+    "score": 55,
+    "rationale": "Central finite differences are not well-suited for strong shocks without additional filtering or limiters, risking spurious oscillations. Implementation is easy, but accuracy and robustness are limited for this problem."
+  },
+  {
+    "plan_id": "plan_6_fd_upwind_rk3",
+    "score": 75,
+    "rationale": "Third-order upwind finite difference with Roe flux is much better for shocks than central schemes, and RK3 is a solid time integrator. Still, finite difference approaches are less robust than FVM or DG for MHD discontinuities."
+  },
+  {
+    "plan_id": "plan_7_dg_p2_rk3",
+    "score": 85,
+    "rationale": "DG with TVB limiter and RK3 is high-order, robust, and well-suited for MHD shocks. Nx=200 is moderate, and implementation is more complex, but accuracy and shock capturing are excellent."
+  },
+  {
+    "plan_id": "plan_8_dg_p3_rk4",
+    "score": 90,
+    "rationale": "DG with p=3, WENO limiter, and RK4 offers even higher accuracy and excellent shock resolution. Nx=150 is reasonable given the high order. Computational cost and implementation complexity are higher, but overall suitability is excellent."
+  },
+  {
+    "plan_id": "plan_9_fvm_hll_implicit_euler",
+    "score": 60,
+    "rationale": "Implicit Euler is stable for large time steps but only first-order accurate and diffusive. HLL flux is robust but less accurate than HLLC/HLLD. Useful for stiff problems, but not optimal for accuracy in this benchmark."
+  },
+  {
+    "plan_id": "plan_10_fvm_hlld_implicit_crank_nicolson",
+    "score": 70,
+    "rationale": "Crank-Nicolson is second-order and HLLD flux is accurate for MHD, but implicit methods are rarely needed for 1D explicit-friendly shock tubes. Implementation is complex due to nonlinear solves, but accuracy is better than implicit Euler."
+  }
+]

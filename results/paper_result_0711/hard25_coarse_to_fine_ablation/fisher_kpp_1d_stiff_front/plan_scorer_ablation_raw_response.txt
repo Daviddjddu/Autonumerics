@@ -1,0 +1,47 @@
+[
+  {
+    "plan_id": "plan_fd_cn_1000",
+    "score": 100,
+    "rationale": "Accepted by pre-execution evaluation with perfect scores; Crank-Nicolson is robust and accurate for stiff reaction-diffusion, and the resolution is high."
+  },
+  {
+    "plan_id": "plan_fd_backward_euler_500",
+    "score": 100,
+    "rationale": "Accepted by pre-execution evaluation with perfect scores; backward Euler is robust for stiff problems, though lower order in time, but spatial and temporal resolution are sufficient."
+  },
+  {
+    "plan_id": "plan_fd_imex_rk_800",
+    "score": 100,
+    "rationale": "Accepted by pre-execution evaluation with perfect scores; IMEX Runge-Kutta is well-suited for stiff reaction-diffusion, balancing stability and efficiency."
+  },
+  {
+    "plan_id": "plan_fd_explicit_rk4_2000",
+    "score": 72,
+    "rationale": "Rejected by pre-execution evaluation due to stability issues with explicit time stepping for stiff diffusion; high resolution and accuracy, but cost and stability are problematic."
+  },
+  {
+    "plan_id": "plan_fd_semiimplicit_euler_600",
+    "score": 100,
+    "rationale": "Accepted by pre-execution evaluation with perfect scores; semi-implicit Euler is stable for stiff diffusion and efficient for this problem."
+  },
+  {
+    "plan_id": "plan_fd_cn_high_order_400",
+    "score": 100,
+    "rationale": "Accepted by pre-execution evaluation with perfect scores; higher-order spatial discretization and Crank-Nicolson time stepping provide excellent accuracy and stability."
+  },
+  {
+    "plan_id": "plan_fd_explicit_rk3_1000",
+    "score": 75,
+    "rationale": "Rejected by pre-execution evaluation due to stability limitations of explicit time stepping for stiff diffusion; otherwise accurate and efficient."
+  },
+  {
+    "plan_id": "plan_fd_imex_rk3_1200",
+    "score": 100,
+    "rationale": "Accepted by pre-execution evaluation with perfect scores; IMEX RK3 is highly suitable for stiff reaction-diffusion, with strong stability and accuracy."
+  },
+  {
+    "plan_id": "plan_fd_semiimplicit_cn_700",
+    "score": 100,
+    "rationale": "Accepted by pre-execution evaluation with perfect scores; semi-implicit Crank-Nicolson is robust and efficient for this stiff reaction-diffusion problem."
+  }
+]

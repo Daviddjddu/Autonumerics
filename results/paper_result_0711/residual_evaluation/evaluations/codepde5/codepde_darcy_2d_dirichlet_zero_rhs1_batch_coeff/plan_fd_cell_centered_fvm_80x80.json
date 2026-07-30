@@ -1,0 +1,25 @@
+{
+  "absolute_residual_l2": 4534.514365088797,
+  "boundary_points_excluded_from_pde_residual": true,
+  "candidate_returned_residual_used": false,
+  "condition": null,
+  "current_solver_execution_seconds": 1.5504482909891522,
+  "experiment": "codepde5_main",
+  "formula": "||sum_j T_j(u_h) - f||_L2 / (sum_j ||T_j(u_h)||_L2 + ||f||_L2 + eps)",
+  "new_metric_name": "independent_term_balanced_relative_residual",
+  "normalization_denominator": 4535.485316906662,
+  "normalization_epsilon": 1e-12,
+  "old_solver_reported_relative_residual": 2.0039171087496674e-10,
+  "plan_id": "plan_fd_cell_centered_fvm_80x80",
+  "problem_id": "codepde_darcy_2d_dirichlet_zero_rhs1_batch_coeff",
+  "source_code_path": "./results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_darcy_2d_dirichlet_zero_rhs1_batch_coeff/code/plan_plan_fd_cell_centered_fvm_80x80/saved_solver_Dense_R2_run.py",
+  "source_code_sha256": "bcfd65ea817a79be71b215ab7a1fa744d8ec0a9c7bc4a7e236ebbda315863512",
+  "spatial_derivative_method": "evaluator-owned second-order differences",
+  "status": "success",
+  "temporal_derivative_method": "not applicable (steady PDE)",
+  "term_balanced_relative_residual": 0.9997859210756904,
+  "term_l2_norms": {
+    "minus_div_a_grad_u": 4534.510316906661,
+    "minus_source_f": 0.9750000000000001
+  }
+}

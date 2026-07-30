@@ -1,0 +1,55 @@
+{
+  "plan_id": "plan_fem_quadratic_5d",
+  "description": "Higher-order quadratic finite element method (Galerkin) on a structured 5D mesh to improve solution smoothness and accuracy.",
+  "literature_reference": "Brenner & Scott (2008), conforming Galerkin finite elements.",
+  "spatial_discretization": {
+    "scheme": "fem",
+    "Nx": 8,
+    "Ny": 8,
+    "Nz": null,
+    "order": 2,
+    "extra_parameters": {
+      "dimensions": 5,
+      "grid_shape": [
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "element_type": "simplex or hypercube",
+      "boundary_conditions": "homogeneous Dirichlet"
+    }
+  },
+  "time_stepping": {
+    "method": null,
+    "dt": null,
+    "Nt": null,
+    "t_final": null,
+    "explicit_or_implicit": null,
+    "order": null,
+    "extra_parameters": {}
+  },
+  "_plan_evaluation": {
+    "plan_id": "plan_fem_quadratic_5d",
+    "verdict": "accept_with_modification",
+    "total_score": 89.8,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 55,
+    "cost_score": 92,
+    "red_flags": [
+      "Grid spacing cannot be inferred from the plan/domain.",
+      "Grid resolution appears low for a multidimensional PDE."
+    ],
+    "recommended_changes": [
+      "Specify Nx/Ny/Nz and domain bounds so stability proxies can be checked.",
+      "Increase spatial resolution or justify the coarse grid with convergence checks."
+    ],
+    "reasoning_summary": "Grid is cheap but may be too coarse for multidimensional accuracy.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  "_llm_score": 90,
+  "_llm_score_rationale": "Quadratic FEM improves accuracy over linear, but the grid is still coarse for 5D. Stable and efficient, but needs higher resolution for best results."
+}

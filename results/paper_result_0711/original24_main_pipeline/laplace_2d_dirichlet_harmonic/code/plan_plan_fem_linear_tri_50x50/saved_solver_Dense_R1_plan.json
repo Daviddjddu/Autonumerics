@@ -1,0 +1,41 @@
+{
+  "plan_id": "plan_fem_linear_tri_50x50",
+  "description": "Linear Lagrange finite element method on triangular mesh with ~50x50 nodes",
+  "literature_reference": "Brenner & Scott (2008), conforming Galerkin finite elements",
+  "spatial_discretization": {
+    "scheme": "fem",
+    "Nx": 50,
+    "Ny": 50,
+    "Nz": null,
+    "order": 1,
+    "extra_parameters": {
+      "element_type": "triangular",
+      "mesh_type": "unstructured"
+    }
+  },
+  "time_stepping": {
+    "method": null,
+    "dt": null,
+    "Nt": null,
+    "t_final": null,
+    "explicit_or_implicit": null,
+    "order": null,
+    "extra_parameters": {}
+  },
+  "_plan_evaluation": {
+    "plan_id": "plan_fem_linear_tri_50x50",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  "_llm_score": 100,
+  "_llm_score_rationale": "Linear FEM on unstructured triangular mesh is robust and flexible for Dirichlet Laplace problems; pre-execution evaluation is fully positive."
+}

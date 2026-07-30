@@ -1,0 +1,31 @@
+[
+  {
+    "plan_id": "plan_spectral_polar_chebyshev_50",
+    "description": "Spectral method in polar coordinates using Chebyshev polynomials in radial direction (50 points) and Fourier series in angular direction, enforcing Dirichlet boundary conditions at r=1.",
+    "literature_reference": "Boyd, J.P. (2001). Chebyshev and Fourier Spectral Methods.",
+    "spatial_discretization": {
+      "scheme": "spectral_chebyshev_fourier",
+      "Nx": 50,
+      "Ny": 64,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "coordinate_system": "polar",
+        "radial_basis": "Chebyshev",
+        "angular_basis": "Fourier",
+        "boundary_condition": "Dirichlet at r=1"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    },
+    "_llm_score": 95,
+    "_llm_score_rationale": "Spectral methods in polar coordinates are ideal for smooth solutions on the disk, offering exponential convergence and high accuracy. Implementation is more complex but well-documented, and boundary conditions are handled naturally."
+  }
+]

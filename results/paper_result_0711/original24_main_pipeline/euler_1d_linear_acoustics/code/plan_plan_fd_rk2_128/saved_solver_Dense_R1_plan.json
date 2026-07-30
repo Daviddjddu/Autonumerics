@@ -1,0 +1,44 @@
+{
+  "plan_id": "plan_fd_rk2_128",
+  "description": "Second-order central finite difference with explicit second-order RK2 (Heun's method) time stepping",
+  "literature_reference": "Strikwerda (2004), standard Runge-Kutta time integration for nonstiff semi-discrete systems.",
+  "spatial_discretization": {
+    "scheme": "finite_difference",
+    "Nx": 128,
+    "Ny": null,
+    "Nz": null,
+    "order": 2,
+    "extra_parameters": {
+      "boundary_condition": "periodic",
+      "derivative_approximation": "central_difference"
+    }
+  },
+  "time_stepping": {
+    "method": "RK2",
+    "dt": 0.004,
+    "Nt": 500,
+    "t_final": 2.0,
+    "explicit_or_implicit": "explicit",
+    "order": 2,
+    "extra_parameters": {
+      "cfl_condition": "dt <= dx / c",
+      "output_dt": 0.004
+    }
+  },
+  "_plan_evaluation": {
+    "plan_id": "plan_fd_rk2_128",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  "_llm_score": 90,
+  "_llm_score_rationale": "Second-order central differences with RK2 is a standard, stable, and reasonably accurate approach for linear waves, but lower order and resolution than the top plans. Computational cost is moderate."
+}

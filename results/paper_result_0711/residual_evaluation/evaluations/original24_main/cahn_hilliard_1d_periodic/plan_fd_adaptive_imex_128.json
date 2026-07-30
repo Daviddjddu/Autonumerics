@@ -1,0 +1,31 @@
+{
+  "absolute_residual_l2": 0.0020505516882374612,
+  "candidate_returned_residual_used": false,
+  "condition": null,
+  "current_solver_execution_seconds": 0.003024292003829032,
+  "delta_t": 0.0010000000000000009,
+  "expected_final_time": 0.1,
+  "experiment": "original24_main",
+  "formula": "||sum_j T_j(u_h) - f||_L2 / (sum_j ||T_j(u_h)||_L2 + ||f||_L2 + eps)",
+  "new_metric_name": "independent_term_balanced_relative_residual",
+  "normalization_denominator": 0.10079146470576306,
+  "normalization_epsilon": 1e-12,
+  "observed_final_time": 0.1,
+  "observed_previous_time": 0.099,
+  "old_solver_reported_relative_residual": 1.6457033231426448,
+  "plan_id": "plan_fd_adaptive_imex_128",
+  "previous_solver_execution_seconds": 0.0031052499980432913,
+  "previous_time": 0.099,
+  "problem_id": "cahn_hilliard_1d_periodic",
+  "source_code_path": "./results/paper_result_0711/original24_main_pipeline/cahn_hilliard_1d_periodic/code/plan_plan_fd_adaptive_imex_128/saved_solver_Dense_R1_run.py",
+  "source_code_sha256": "0ac097b1f25df7f83eab34404de7f728eb93f72a21e824349f7f295cc96515f2",
+  "spatial_derivative_method": "evaluator-owned centered second-order periodic differences",
+  "status": "success",
+  "temporal_derivative_method": "independent two-replay backward difference",
+  "term_balanced_relative_residual": 0.020344497366156587,
+  "term_l2_norms": {
+    "eps2_u_xxxx": 0.00020758211393699557,
+    "u3_minus_u_xx": 0.04918050039265006,
+    "u_t": 0.051403382198175994
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "plan_id": "plan_09_spectral_fourier_imex_euler",
+  "description": "Fourier spectral spatial discretization with IMEX Euler time stepping treating advection explicitly and optional small diffusion implicitly",
+  "literature_reference": null,
+  "spatial_discretization": {
+    "scheme": "spectral",
+    "Nx": 64,
+    "Ny": 64,
+    "Nz": null,
+    "order": null,
+    "extra_parameters": {
+      "basis": "Fourier",
+      "periodic": true
+    }
+  },
+  "time_stepping": {
+    "method": "IMEX Euler",
+    "dt": 0.005,
+    "Nt": 100,
+    "t_final": 0.5,
+    "explicit_or_implicit": "semi-implicit",
+    "order": 1,
+    "extra_parameters": {
+      "explicit_terms": "advection",
+      "implicit_terms": "none (or small diffusion if added)",
+      "output_dt": 0.01
+    }
+  },
+  "_plan_evaluation": {
+    "plan_id": "plan_09_spectral_fourier_imex_euler",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "Periodic boundary conditions are compatible with spectral discretization.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  "_llm_score": 95,
+  "_llm_score_rationale": "Spectral Fourier with IMEX Euler is stable and accurate for smooth periodic advection, but first-order time stepping is less accurate than RK3/4; fully accepted by pre-execution evaluation."
+}

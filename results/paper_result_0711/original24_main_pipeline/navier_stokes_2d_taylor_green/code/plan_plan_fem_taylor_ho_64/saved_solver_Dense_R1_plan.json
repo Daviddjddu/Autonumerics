@@ -1,0 +1,45 @@
+{
+  "plan_id": "plan_fem_taylor_ho_64",
+  "description": "Finite element method with Taylor-Hood elements (P2-P1) on 64x64 mesh and implicit backward Euler time stepping.",
+  "literature_reference": null,
+  "spatial_discretization": {
+    "scheme": "fem",
+    "Nx": 64,
+    "Ny": 64,
+    "Nz": null,
+    "order": 2,
+    "extra_parameters": {
+      "element_type": "Taylor-Hood (P2-P1)",
+      "periodic_bc": true,
+      "mesh_type": "structured"
+    }
+  },
+  "time_stepping": {
+    "method": "Backward Euler",
+    "dt": 0.01,
+    "Nt": 100,
+    "t_final": 1.0,
+    "explicit_or_implicit": "implicit",
+    "order": 1,
+    "extra_parameters": {
+      "pressure_projection": false,
+      "output_dt": 0.01
+    }
+  },
+  "_plan_evaluation": {
+    "plan_id": "plan_fem_taylor_ho_64",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  "_llm_score": 93,
+  "_llm_score_rationale": "Taylor-Hood FEM is stable and accurate for incompressible flow, but the 64x64 mesh is moderate in resolution and Backward Euler is only first-order in time. Pre-execution evaluation is positive."
+}

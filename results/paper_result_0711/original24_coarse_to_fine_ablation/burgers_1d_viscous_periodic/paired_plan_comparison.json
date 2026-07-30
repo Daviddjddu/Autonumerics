@@ -1,0 +1,212 @@
+[
+  {
+    "problem_id": "burgers_1d_viscous_periodic",
+    "plan_id": "plan_01_fd_crank_nicolson",
+    "coarse_success": true,
+    "direct_success": true,
+    "coarse_rejected_before_dense": false,
+    "coarse_execution_stage_runtime_s": 0.1708817481994629,
+    "direct_execution_stage_runtime_s": 0.1366899013519287,
+    "runtime_delta_s_direct_minus_coarse": -0.03419184684753418,
+    "runtime_reduction_percent_vs_direct": -25.014171865924556,
+    "coarse_dense_attempted": true,
+    "direct_dense_attempted": true,
+    "coarse_total_coarse_attempts": 1,
+    "coarse_total_dense_attempts": 1,
+    "direct_total_dense_attempts": 1,
+    "coarse_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 1.2401135039046334,
+      "relative_residual": 1.9792862984456594,
+      "runtime_s": 0.1708817481994629,
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "direct_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 1.2401135039046334,
+      "relative_residual": 1.9792862984456594,
+      "runtime_s": 0.1366899013519287,
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "coarse_primary_quality": {
+      "metric_name": "relative_residual",
+      "metric_value": 1.9792862984456594
+    },
+    "direct_primary_quality": {
+      "metric_name": "relative_residual",
+      "metric_value": 1.9792862984456594
+    }
+  },
+  {
+    "problem_id": "burgers_1d_viscous_periodic",
+    "plan_id": "plan_05_fem_crank_nicolson",
+    "coarse_success": true,
+    "direct_success": true,
+    "coarse_rejected_before_dense": false,
+    "coarse_execution_stage_runtime_s": 0.04429197311401367,
+    "direct_execution_stage_runtime_s": 0.04236888885498047,
+    "runtime_delta_s_direct_minus_coarse": -0.0019230842590332031,
+    "runtime_reduction_percent_vs_direct": -4.538906520809418,
+    "coarse_dense_attempted": true,
+    "direct_dense_attempted": true,
+    "coarse_total_coarse_attempts": 1,
+    "coarse_total_dense_attempts": 1,
+    "direct_total_dense_attempts": 1,
+    "coarse_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 1.2569193168055137,
+      "relative_residual": 2.0044330083790007,
+      "runtime_s": 0.04429197311401367,
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "direct_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 1.2569193168055137,
+      "relative_residual": 2.0044330083790007,
+      "runtime_s": 0.04236888885498047,
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "coarse_primary_quality": {
+      "metric_name": "relative_residual",
+      "metric_value": 2.0044330083790007
+    },
+    "direct_primary_quality": {
+      "metric_name": "relative_residual",
+      "metric_value": 2.0044330083790007
+    }
+  },
+  {
+    "problem_id": "burgers_1d_viscous_periodic",
+    "plan_id": "plan_06_fv_upwind_imex_euler",
+    "coarse_success": true,
+    "direct_success": true,
+    "coarse_rejected_before_dense": false,
+    "coarse_execution_stage_runtime_s": 0.02992725372314453,
+    "direct_execution_stage_runtime_s": 0.03408694267272949,
+    "runtime_delta_s_direct_minus_coarse": 0.004159688949584961,
+    "runtime_reduction_percent_vs_direct": 12.203174070265998,
+    "coarse_dense_attempted": true,
+    "direct_dense_attempted": true,
+    "coarse_total_coarse_attempts": 1,
+    "coarse_total_dense_attempts": 1,
+    "direct_total_dense_attempts": 1,
+    "coarse_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 4.352232683983302,
+      "relative_residual": 7.04404492556425,
+      "runtime_s": 0.02992725372314453,
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "direct_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 4.352232683983302,
+      "relative_residual": 7.04404492556425,
+      "runtime_s": 0.03408694267272949,
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "coarse_primary_quality": {
+      "metric_name": "relative_residual",
+      "metric_value": 7.04404492556425
+    },
+    "direct_primary_quality": {
+      "metric_name": "relative_residual",
+      "metric_value": 7.04404492556425
+    }
+  },
+  {
+    "problem_id": "burgers_1d_viscous_periodic",
+    "plan_id": "plan_08_fd_backward_euler",
+    "coarse_success": true,
+    "direct_success": true,
+    "coarse_rejected_before_dense": false,
+    "coarse_execution_stage_runtime_s": 0.012750864028930664,
+    "direct_execution_stage_runtime_s": 0.009070158004760742,
+    "runtime_delta_s_direct_minus_coarse": -0.003680706024169922,
+    "runtime_reduction_percent_vs_direct": -40.580395867833765,
+    "coarse_dense_attempted": true,
+    "direct_dense_attempted": true,
+    "coarse_total_coarse_attempts": 1,
+    "coarse_total_dense_attempts": 1,
+    "direct_total_dense_attempts": 1,
+    "coarse_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 2.5470885549049873,
+      "relative_residual": 4.065387254977188,
+      "runtime_s": 0.012750864028930664,
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "direct_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 2.5470885549049873,
+      "relative_residual": 4.065387254977188,
+      "runtime_s": 0.009070158004760742,
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "coarse_primary_quality": {
+      "metric_name": "relative_residual",
+      "metric_value": 4.065387254977188
+    },
+    "direct_primary_quality": {
+      "metric_name": "relative_residual",
+      "metric_value": 4.065387254977188
+    }
+  },
+  {
+    "problem_id": "burgers_1d_viscous_periodic",
+    "plan_id": "plan_09_spectral_fourier_imex_rk",
+    "coarse_success": true,
+    "direct_success": true,
+    "coarse_rejected_before_dense": false,
+    "coarse_execution_stage_runtime_s": 0.03914594650268555,
+    "direct_execution_stage_runtime_s": 0.022088050842285156,
+    "runtime_delta_s_direct_minus_coarse": -0.01705789566040039,
+    "runtime_reduction_percent_vs_direct": -77.22680367859765,
+    "coarse_dense_attempted": true,
+    "direct_dense_attempted": true,
+    "coarse_total_coarse_attempts": 1,
+    "coarse_total_dense_attempts": 1,
+    "direct_total_dense_attempts": 1,
+    "coarse_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 0.004659240154323833,
+      "relative_residual": 0.007436470802838185,
+      "runtime_s": 0.03914594650268555,
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "direct_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 0.004659240154323833,
+      "relative_residual": 0.007436470802838185,
+      "runtime_s": 0.022088050842285156,
+      "analytic_skipped": true,
+      "residual_note": "computed from residual array"
+    },
+    "coarse_primary_quality": {
+      "metric_name": "relative_residual",
+      "metric_value": 0.007436470802838185
+    },
+    "direct_primary_quality": {
+      "metric_name": "relative_residual",
+      "metric_value": 0.007436470802838185
+    }
+  }
+]

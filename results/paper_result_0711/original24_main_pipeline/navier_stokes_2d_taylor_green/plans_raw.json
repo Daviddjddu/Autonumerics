@@ -1,0 +1,292 @@
+[
+  {
+    "plan_id": "plan_fd_cn_128",
+    "description": "Finite difference spatial discretization with 128x128 grid and Crank-Nicolson implicit time stepping for 2D incompressible Navier-Stokes with periodic BCs.",
+    "literature_reference": "Strikwerda (2004), Crank-Nicolson time discretization.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 128,
+      "Ny": 128,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "staggered_grid": true,
+        "periodic_bc": true
+      }
+    },
+    "time_stepping": {
+      "method": "Crank-Nicolson",
+      "dt": 0.01,
+      "Nt": 100,
+      "t_final": 1.0,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "solver": "iterative_linear_solver",
+        "pressure_projection": true,
+        "output_dt": 0.01
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_implicit_euler_64",
+    "description": "Low-resolution finite difference with implicit backward Euler time stepping for stability and robustness on 64x64 grid.",
+    "literature_reference": "Strikwerda (2004), implicit finite-difference schemes.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 64,
+      "Ny": 64,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "staggered_grid": true,
+        "periodic_bc": true
+      }
+    },
+    "time_stepping": {
+      "method": "Backward Euler",
+      "dt": 0.02,
+      "Nt": 50,
+      "t_final": 1.0,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {
+        "pressure_projection": true,
+        "output_dt": 0.02
+      }
+    }
+  },
+  {
+    "plan_id": "plan_spectral_fourier_256",
+    "description": "Fourier spectral method in space with 256x256 modes and semi-implicit IMEX time stepping for nonlinear convection and viscous diffusion.",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "spectral",
+      "Nx": 256,
+      "Ny": 256,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "basis": "Fourier",
+        "periodic_bc": true,
+        "dealiasing": "2/3-rule"
+      }
+    },
+    "time_stepping": {
+      "method": "IMEX Runge-Kutta",
+      "dt": 0.005,
+      "Nt": 200,
+      "t_final": 1.0,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 3,
+      "extra_parameters": {
+        "implicit_for_diffusion": true,
+        "explicit_for_nonlinear": true,
+        "output_dt": 0.01
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fem_taylor_ho_64",
+    "description": "Finite element method with Taylor-Hood elements (P2-P1) on 64x64 mesh and implicit backward Euler time stepping.",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 64,
+      "Ny": 64,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "element_type": "Taylor-Hood (P2-P1)",
+        "periodic_bc": true,
+        "mesh_type": "structured"
+      }
+    },
+    "time_stepping": {
+      "method": "Backward Euler",
+      "dt": 0.01,
+      "Nt": 100,
+      "t_final": 1.0,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {
+        "pressure_projection": false,
+        "output_dt": 0.01
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_adi_128",
+    "description": "Finite difference spatial discretization with 128x128 grid and Alternating Direction Implicit (ADI) time stepping for efficient implicit treatment of diffusion.",
+    "literature_reference": "Strikwerda (2004), implicit finite-difference schemes.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 128,
+      "Ny": 128,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "staggered_grid": true,
+        "periodic_bc": true
+      }
+    },
+    "time_stepping": {
+      "method": "ADI",
+      "dt": 0.01,
+      "Nt": 100,
+      "t_final": 1.0,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "pressure_projection": true,
+        "output_dt": 0.01
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fv_weno_128",
+    "description": "Finite volume method with 5th-order WENO reconstruction on 128x128 grid and explicit 3rd-order Runge-Kutta time stepping for convection-dominated flows.",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 128,
+      "Ny": 128,
+      "Nz": null,
+      "order": 5,
+      "extra_parameters": {
+        "reconstruction": "WENO5",
+        "periodic_bc": true
+      }
+    },
+    "time_stepping": {
+      "method": "Explicit RK3",
+      "dt": 0.001,
+      "Nt": 1000,
+      "t_final": 1.0,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "cfl": 0.4,
+        "pressure_projection": true,
+        "output_dt": 0.01
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fem_stabilized_128",
+    "description": "Finite element method with stabilized equal-order interpolation (P1-P1) on 128x128 mesh and Crank-Nicolson time stepping.",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 128,
+      "Ny": 128,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "element_type": "P1-P1 stabilized",
+        "periodic_bc": true,
+        "mesh_type": "structured"
+      }
+    },
+    "time_stepping": {
+      "method": "Crank-Nicolson",
+      "dt": 0.01,
+      "Nt": 100,
+      "t_final": 1.0,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "stabilization": "SUPG",
+        "pressure_projection": false,
+        "output_dt": 0.01
+      }
+    }
+  },
+  {
+    "plan_id": "plan_spectral_chebyshev_64",
+    "description": "Chebyshev spectral method in space with 64x64 modes and implicit-explicit time stepping for diffusion and nonlinear terms.",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "spectral",
+      "Nx": 64,
+      "Ny": 64,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "basis": "Chebyshev",
+        "periodic_bc": false,
+        "domain": "[0,2pi]^2"
+      }
+    },
+    "time_stepping": {
+      "method": "IMEX",
+      "dt": 0.005,
+      "Nt": 200,
+      "t_final": 1.0,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 2,
+      "extra_parameters": {
+        "implicit_for_diffusion": true,
+        "explicit_for_nonlinear": true,
+        "output_dt": 0.01
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_explicit_rk4_256",
+    "description": "High-resolution finite difference 256x256 grid with explicit 4th-order Runge-Kutta time stepping for non-stiff Navier-Stokes simulation with periodic BCs.",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 256,
+      "Ny": 256,
+      "Nz": null,
+      "order": 4,
+      "extra_parameters": {
+        "staggered_grid": true,
+        "periodic_bc": true
+      }
+    },
+    "time_stepping": {
+      "method": "Explicit RK4",
+      "dt": 0.0005,
+      "Nt": 2000,
+      "t_final": 1.0,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {
+        "cfl": 0.3,
+        "pressure_projection": true,
+        "output_dt": 0.01
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fv_central_64",
+    "description": "Finite volume method with 2nd-order central differencing on 64x64 grid and implicit backward Euler time stepping for stable diffusion-dominated flow.",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 64,
+      "Ny": 64,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "flux_scheme": "central",
+        "periodic_bc": true
+      }
+    },
+    "time_stepping": {
+      "method": "Backward Euler",
+      "dt": 0.02,
+      "Nt": 50,
+      "t_final": 1.0,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {
+        "pressure_projection": true,
+        "output_dt": 0.02
+      }
+    }
+  }
+]

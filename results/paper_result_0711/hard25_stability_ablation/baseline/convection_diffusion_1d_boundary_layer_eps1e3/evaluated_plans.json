@@ -1,0 +1,298 @@
+[
+  {
+    "plan_id": "plan_05_fd_upwind_difference",
+    "plan": {
+      "plan_id": "plan_05_fd_upwind_difference",
+      "description": "First-order upwind finite difference scheme for convection term combined with second-order central difference for diffusion to stabilize boundary layer solution.",
+      "literature_reference": "Strikwerda (2004), finite-difference elliptic discretizations with upwind for convection.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 200,
+        "Ny": null,
+        "Nz": null,
+        "order": 1,
+        "extra_parameters": {
+          "stencil": "upwind",
+          "mesh_type": "uniform",
+          "mixed_order": true,
+          "diffusion_order": 2
+        }
+      },
+      "time_stepping": {
+        "method": null,
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": null,
+        "order": null,
+        "extra_parameters": {}
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_05_fd_upwind_difference",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 95,
+      "_llm_score_rationale": "Upwind differencing for the convection term stabilizes the solution and suppresses spurious oscillations in the boundary layer, making it highly robust for small eps. Slightly lower accuracy due to first-order upwinding, but overall most suitable for this problem."
+    },
+    "metrics": {
+      "runtime_s": 8.91438889503479,
+      "l2_error": 0.16181915986063297,
+      "max_error": 0.15940088206527095,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study_hard25/stability/ablation_2026-07-09_23-20-50/baseline/run_convection_diffusion_1d_boundary_layer_eps1e3_2026-07-09_23-31-02/code/plan_plan_05_fd_upwind_difference/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1
+  },
+  {
+    "plan_id": "plan_03_fem_quadratic_lagrange",
+    "plan": {
+      "plan_id": "plan_03_fem_quadratic_lagrange",
+      "description": "Higher-order quadratic Lagrange finite elements for improved accuracy in boundary layer resolution without stabilization.",
+      "literature_reference": "Brenner & Scott (2008), higher-order conforming Galerkin finite elements.",
+      "spatial_discretization": {
+        "scheme": "fem",
+        "Nx": 50,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "element_type": "Lagrange",
+          "stabilization": "none",
+          "mesh_type": "uniform"
+        }
+      },
+      "time_stepping": {
+        "method": null,
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": null,
+        "order": null,
+        "extra_parameters": {}
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_03_fem_quadratic_lagrange",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 93,
+      "_llm_score_rationale": "Quadratic FEM offers improved accuracy for boundary layers compared to linear elements, especially on uniform meshes, though still may not fully resolve sharp layers without mesh adaptation or stabilization. Slightly higher score for better accuracy at similar cost."
+    },
+    "metrics": {
+      "runtime_s": 17.309587955474854,
+      "l2_error": 9.835295172506475,
+      "max_error": 1.3562017883119788,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study_hard25/stability/ablation_2026-07-09_23-20-50/baseline/run_convection_diffusion_1d_boundary_layer_eps1e3_2026-07-09_23-31-02/code/plan_plan_03_fem_quadratic_lagrange/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1
+  },
+  {
+    "plan_id": "plan_01_fem_linear_lagrange",
+    "plan": {
+      "plan_id": "plan_01_fem_linear_lagrange",
+      "description": "Steady 1D convection-diffusion solved with linear Lagrange finite elements and Galerkin formulation.",
+      "literature_reference": "Brenner & Scott (2008), conforming Galerkin finite elements.",
+      "spatial_discretization": {
+        "scheme": "fem",
+        "Nx": 100,
+        "Ny": null,
+        "Nz": null,
+        "order": 1,
+        "extra_parameters": {
+          "element_type": "Lagrange",
+          "stabilization": "none",
+          "mesh_type": "uniform"
+        }
+      },
+      "time_stepping": {
+        "method": null,
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": null,
+        "order": null,
+        "extra_parameters": {}
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_01_fem_linear_lagrange",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 90,
+      "_llm_score_rationale": "Linear Lagrange FEM is robust and stable for elliptic problems, but with a strong boundary layer (eps=1e-3), uniform linear elements may require a very fine mesh or stabilization for accurate boundary layer resolution. Acceptable, but not optimal for sharp layers."
+    },
+    "metrics": {
+      "runtime_s": 20.78404664993286,
+      "l2_error": 6.320845917169881,
+      "max_error": 0.995237257403709,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study_hard25/stability/ablation_2026-07-09_23-20-50/baseline/run_convection_diffusion_1d_boundary_layer_eps1e3_2026-07-09_23-31-02/code/plan_plan_01_fem_linear_lagrange/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1
+  },
+  {
+    "plan_id": "plan_04_fd_central_difference",
+    "plan": {
+      "plan_id": "plan_04_fd_central_difference",
+      "description": "Second-order central finite difference discretization of steady convection-diffusion with uniform grid and Dirichlet BCs.",
+      "literature_reference": "Strikwerda (2004), finite-difference elliptic discretizations.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 200,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "stencil": "central",
+          "mesh_type": "uniform"
+        }
+      },
+      "time_stepping": {
+        "method": null,
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": null,
+        "order": null,
+        "extra_parameters": {}
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_04_fd_central_difference",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 80,
+      "_llm_score_rationale": "Second-order central differences are formally accurate, but for convection-dominated problems (small eps), they are prone to nonphysical oscillations unless the mesh is extremely fine. Stability is a concern near the boundary layer."
+    },
+    "metrics": {
+      "runtime_s": 11.567377090454102,
+      "l2_error": 0.4830287552806972,
+      "max_error": 0.43718592549133617,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study_hard25/stability/ablation_2026-07-09_23-20-50/baseline/run_convection_diffusion_1d_boundary_layer_eps1e3_2026-07-09_23-31-02/code/plan_plan_04_fd_central_difference/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1
+  }
+]

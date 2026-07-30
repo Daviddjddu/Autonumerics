@@ -1,0 +1,249 @@
+[
+  {
+    "plan_id": "plan_01_fem_linear_mesh",
+    "description": "Use linear finite element method (P1 elements) on an unstructured triangular mesh refined near the re-entrant corner to capture the singularity accurately.",
+    "literature_reference": "Ciarlet, P. G. (2002). The Finite Element Method for Elliptic Problems.",
+    "spatial_discretization": {
+      "scheme": "Finite Element Method (FEM)",
+      "Nx": 5000,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "mesh_type": "unstructured triangular",
+        "mesh_refinement": "graded refinement near re-entrant corner"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_02_fem_quadratic_mesh",
+    "description": "Apply quadratic finite elements (P2) on an unstructured triangular mesh with adaptive refinement near the singular corner to improve solution accuracy.",
+    "literature_reference": "Brenner, S. C., & Scott, L. R. (2008). The Mathematical Theory of Finite Element Methods.",
+    "spatial_discretization": {
+      "scheme": "Finite Element Method (FEM)",
+      "Nx": 3000,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "mesh_type": "unstructured triangular",
+        "mesh_refinement": "adaptive near re-entrant corner"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_03_fem_singularity_enriched",
+    "description": "Use generalized finite element method (GFEM) or extended FEM (XFEM) with enrichment functions that capture the singular behavior near the re-entrant corner on an unstructured mesh.",
+    "literature_reference": "Melenk, J. M., & Babuška, I. (1996). The partition of unity finite element method: Basic theory and applications.",
+    "spatial_discretization": {
+      "scheme": "Extended Finite Element Method (XFEM)",
+      "Nx": 2000,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "mesh_type": "unstructured triangular",
+        "enrichment_functions": "singular corner functions"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_04_fdm_uniform_grid",
+    "description": "Apply second-order finite difference method on a uniform Cartesian grid covering the bounding box with ghost points or fictitious domain method to handle the L-shaped domain.",
+    "literature_reference": "Strikwerda, J. C. (2004). Finite Difference Schemes and Partial Differential Equations.",
+    "spatial_discretization": {
+      "scheme": "Finite Difference Method (FDM)",
+      "Nx": 200,
+      "Ny": 200,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "domain_handling": "ghost points for irregular boundary"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_05_fdm_nonuniform_grid",
+    "description": "Use second-order finite difference on a nonuniform Cartesian grid with grid clustering near the re-entrant corner to better resolve the singularity.",
+    "literature_reference": "LeVeque, R. J. (2007). Finite Difference Methods for Ordinary and Partial Differential Equations.",
+    "spatial_discretization": {
+      "scheme": "Finite Difference Method (FDM)",
+      "Nx": 150,
+      "Ny": 150,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_type": "nonuniform with clustering near singularity"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_06_spectral_element_method",
+    "description": "Employ spectral element method with high-order polynomial basis on quadrilateral elements, using mesh decomposition conforming to the L-shaped domain and refinement near the singular corner.",
+    "literature_reference": "Patera, A. T. (1984). A spectral element method for fluid dynamics: Laminar flow in a channel expansion.",
+    "spatial_discretization": {
+      "scheme": "Spectral Element Method (SEM)",
+      "Nx": 100,
+      "Ny": null,
+      "Nz": null,
+      "order": 8,
+      "extra_parameters": {
+        "element_type": "quadrilateral",
+        "mesh_type": "conforming to L-shape with refinement near corner"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_07_boundary_element_method",
+    "description": "Use boundary element method (BEM) to solve the Laplace equation by discretizing only the boundary of the L-shaped domain, exploiting the Dirichlet boundary conditions from the exact singular solution.",
+    "literature_reference": "Brebbia, C. A., & Dominguez, J. (1992). Boundary Elements: An Introductory Course.",
+    "spatial_discretization": {
+      "scheme": "Boundary Element Method (BEM)",
+      "Nx": 400,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "boundary_discretization": "piecewise linear elements"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_08_meshless_rbf_collocation",
+    "description": "Apply meshless radial basis function (RBF) collocation method with multiquadric basis functions distributed densely near the re-entrant corner to capture the singularity.",
+    "literature_reference": "Fasshauer, G. E. (2007). Meshfree Approximation Methods with MATLAB.",
+    "spatial_discretization": {
+      "scheme": "Meshless RBF Collocation",
+      "Nx": 1500,
+      "Ny": null,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "basis_function": "multiquadric",
+        "node_distribution": "dense near singular corner"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_09_hp_fem",
+    "description": "Use hp-adaptive finite element method combining mesh refinement and increasing polynomial order near the singular corner to achieve exponential convergence.",
+    "literature_reference": "Schwab, C. (1998). p- and hp- Finite Element Methods: Theory and Applications in Solid and Fluid Mechanics.",
+    "spatial_discretization": {
+      "scheme": "hp-Finite Element Method",
+      "Nx": 2500,
+      "Ny": null,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "mesh_type": "unstructured triangular",
+        "adaptivity": "hp-adaptive refinement near singularity"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_10_discontinuous_galerkin_fem",
+    "description": "Employ discontinuous Galerkin finite element method (DG-FEM) with piecewise linear polynomials on an unstructured mesh refined near the re-entrant corner to handle potential solution irregularities.",
+    "literature_reference": "Cockburn, B., & Shu, C.-W. (2001). Runge–Kutta Discontinuous Galerkin Methods for Convection-Dominated Problems.",
+    "spatial_discretization": {
+      "scheme": "Discontinuous Galerkin FEM",
+      "Nx": 3000,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "mesh_type": "unstructured triangular",
+        "mesh_refinement": "near singular corner"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  }
+]

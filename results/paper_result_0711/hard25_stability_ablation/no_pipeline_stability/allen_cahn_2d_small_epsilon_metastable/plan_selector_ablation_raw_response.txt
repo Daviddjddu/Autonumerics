@@ -1,0 +1,11 @@
+{
+  "best_plan_id": "plan_07_fdm_compact_scheme_implicit_midpoint",
+  "reasoning": "Plan 07 achieves the lowest residual errors (residual_l2: 1.06e-13, relative_residual: 5.32e-14), which are several orders of magnitude smaller than all other plans. Its runtime (18.43s) is also competitive, being faster than the spectral methods and only slightly slower than the fastest plan (plan 02, 13.39s), but with vastly superior accuracy. Plan 03 also has very low residuals (1.95e-12), but they are still an order of magnitude higher than plan 07, and its runtime is longer (20.81s). Plan 04 and plan 06 have much higher residuals, and plan 02, while fastest, has residuals several orders of magnitude higher than plan 07. Therefore, plan 07 offers the best balance of accuracy and efficiency.",
+  "ranking": [
+    {"plan_id": "plan_07_fdm_compact_scheme_implicit_midpoint", "rank": 1},
+    {"plan_id": "plan_03_spectral_fourier_explicit_rk4", "rank": 2},
+    {"plan_id": "plan_02_fd_crank_nicolson", "rank": 3},
+    {"plan_id": "plan_04_spectral_fourier_ETD_RK4", "rank": 4},
+    {"plan_id": "plan_06_fem_quadratic_elements_bdf2", "rank": 5}
+  ]
+}

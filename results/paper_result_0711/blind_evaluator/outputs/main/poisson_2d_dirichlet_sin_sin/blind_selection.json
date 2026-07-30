@@ -1,0 +1,256 @@
+{
+  "abstain": false,
+  "abstention_reason": null,
+  "batch_job_label": "original24_main_agent_batch_gpt41_v2_20260713",
+  "blind_evaluator_version": "0.2.0-sidecar",
+  "candidate_pool_scope": "main",
+  "equivalent_preferred_set": [
+    "candidate_C"
+  ],
+  "evaluator_mode_version": "agent_blind_evaluator_v2",
+  "experiment_label": "original24_main_agent_batch_gpt41_v2_20260713",
+  "global_warnings": [
+    "No candidate provides numerical diagnostics, solution arrays, or refinement evidence; accuracy cannot be directly verified."
+  ],
+  "input_manifest_hash": "b7bcbe1e9dda175af4fa0af98cda14cbeac9a72b7d48e939da1f4d9ee709a16e",
+  "locked": true,
+  "mode": "agent_blind_evaluator",
+  "model": "gpt-4.1",
+  "problem_id": "poisson_2d_dirichlet_sin_sin",
+  "prompt_sha256": "918d0d891a98865f8381822ce95d89cfb869bac9a41aaa5059882e22308cbc09",
+  "ranking": [
+    {
+      "candidate_id": "candidate_C",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 1,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Fastest reported solver-only runtime (0.0084s); no retries or restarts."
+        ],
+        "implementation_fidelity": [
+          "Plan and code summary match the PDE, domain, and method; no evidence of missing terms or boundary condition errors."
+        ],
+        "method_pde_compatibility": [
+          "Chebyshev spectral collocation is highly compatible with smooth 2D Poisson with Dirichlet BCs on a box."
+        ],
+        "numerical_verification": [
+          "No diagnostics or refinement, but spectral collocation is typically highly accurate for smooth Dirichlet Poisson problems; execution succeeded."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 5,
+        "implementation_fidelity": 18,
+        "method_pde_compatibility": 25,
+        "numerical_verification": 20,
+        "total": 68
+      },
+      "strengths": [
+        "Spectral method is highly accurate for smooth problems.",
+        "Very efficient execution.",
+        "Plan and code summary are consistent with the problem."
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "No direct evidence of boundary condition or solution accuracy."
+      ],
+      "weaknesses": [
+        "No numerical diagnostics or refinement evidence.",
+        "Moderate grid size (32x32) may limit resolution for non-smooth problems."
+      ]
+    },
+    {
+      "candidate_id": "candidate_E",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 2,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Moderate solver-only runtime (0.10s); no retries or restarts."
+        ],
+        "implementation_fidelity": [
+          "Plan and code summary match the PDE, domain, and method; no evidence of missing terms or boundary condition errors."
+        ],
+        "method_pde_compatibility": [
+          "Fourth-order 9-point finite difference is well-suited for 2D Poisson with Dirichlet BCs on a uniform grid."
+        ],
+        "numerical_verification": [
+          "No diagnostics or refinement, but fourth-order finite difference is appropriate for smooth Poisson; execution succeeded."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 3,
+        "implementation_fidelity": 18,
+        "method_pde_compatibility": 23,
+        "numerical_verification": 18,
+        "total": 62
+      },
+      "strengths": [
+        "Higher-order finite difference increases potential accuracy.",
+        "Plan and code summary are consistent with the problem."
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "No direct evidence of boundary condition or solution accuracy."
+      ],
+      "weaknesses": [
+        "No numerical diagnostics or refinement evidence.",
+        "Grid size (50x50) is moderate."
+      ]
+    },
+    {
+      "candidate_id": "candidate_A",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 3,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Solver-only runtime (0.09s) is efficient; no retries or restarts."
+        ],
+        "implementation_fidelity": [
+          "Plan and code summary match the PDE, domain, and method; no evidence of missing terms or boundary condition errors."
+        ],
+        "method_pde_compatibility": [
+          "Finite volume with second-order fluxes is compatible with 2D Poisson and Dirichlet BCs."
+        ],
+        "numerical_verification": [
+          "No diagnostics or refinement, but second-order finite volume is standard for Poisson; execution succeeded."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 4,
+        "implementation_fidelity": 17,
+        "method_pde_compatibility": 22,
+        "numerical_verification": 16,
+        "total": 59
+      },
+      "strengths": [
+        "Standard method for elliptic PDEs.",
+        "Plan and code summary are consistent with the problem."
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "No direct evidence of boundary condition or solution accuracy."
+      ],
+      "weaknesses": [
+        "No numerical diagnostics or refinement evidence.",
+        "Lower order than candidate_E."
+      ]
+    },
+    {
+      "candidate_id": "candidate_B",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 2,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Solver-only runtime (0.06s) is efficient; no retries or restarts."
+        ],
+        "implementation_fidelity": [
+          "Plan and code summary match the PDE, domain, and method; no evidence of missing terms or boundary condition errors."
+        ],
+        "method_pde_compatibility": [
+          "Second-order 5-point finite difference is compatible with 2D Poisson and Dirichlet BCs."
+        ],
+        "numerical_verification": [
+          "No diagnostics or refinement, but second-order finite difference is standard for Poisson; execution succeeded."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 5,
+        "implementation_fidelity": 17,
+        "method_pde_compatibility": 22,
+        "numerical_verification": 16,
+        "total": 60
+      },
+      "strengths": [
+        "Standard method for elliptic PDEs.",
+        "Plan and code summary are consistent with the problem."
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "No direct evidence of boundary condition or solution accuracy."
+      ],
+      "weaknesses": [
+        "No numerical diagnostics or refinement evidence.",
+        "Lower order than candidate_E."
+      ]
+    },
+    {
+      "candidate_id": "candidate_D",
+      "evidence_strength": "moderate",
+      "evidence_used": [
+        "plan",
+        "code_summary",
+        "execution_metadata"
+      ],
+      "relative_rank": 4,
+      "resolution_evidence": "not_used_as_accuracy_evidence",
+      "score_evidence": {
+        "computational_efficiency": [
+          "Much slower solver-only runtime (5.8s); no retries or restarts."
+        ],
+        "implementation_fidelity": [
+          "Plan and code summary match the PDE, domain, and method; no evidence of missing terms or boundary condition errors."
+        ],
+        "method_pde_compatibility": [
+          "Linear FEM on a fine triangular mesh is compatible with 2D Poisson and Dirichlet BCs."
+        ],
+        "numerical_verification": [
+          "No diagnostics or refinement, but conforming linear FEM is standard for Poisson; execution succeeded."
+        ]
+      },
+      "scores": {
+        "computational_efficiency": 1,
+        "implementation_fidelity": 18,
+        "method_pde_compatibility": 23,
+        "numerical_verification": 16,
+        "total": 58
+      },
+      "strengths": [
+        "Standard conforming FEM for elliptic PDEs.",
+        "Plan and code summary are consistent with the problem."
+      ],
+      "validity": "accepted",
+      "warnings": [
+        "No direct evidence of boundary condition or solution accuracy."
+      ],
+      "weaknesses": [
+        "No numerical diagnostics or refinement evidence.",
+        "Much slower than other candidates."
+      ]
+    }
+  ],
+  "seed": 20260713,
+  "selected_candidate_id": "candidate_C",
+  "selection_basis": [
+    "All candidates executed successfully and match the problem specification.",
+    "No candidate provides numerical diagnostics or refinement evidence; scores are based on method suitability and execution.",
+    "Candidate_C uses a spectral method, which is highly accurate and efficient for smooth Dirichlet Poisson problems, and is the fastest.",
+    "Candidates_E, B, and A use standard finite difference/volume methods; E is higher order but not as efficient as C.",
+    "Candidate_D uses FEM but is much slower with no accuracy evidence.",
+    "Candidate_C is selected for its method suitability, efficiency, and typical accuracy for this problem class."
+  ],
+  "temperature": 0.0,
+  "timestamp_utc": "2026-07-13T17:44:09.858312+00:00"
+}

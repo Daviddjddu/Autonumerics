@@ -1,0 +1,26 @@
+{
+  "best_plan_id": "plan_fd_rk3_96x96",
+  "reasoning": "All plans use appropriate boundary conditions (periodic) and stable time stepping for the Allen-Cahn equation with small epsilon (stiff diffusion). The explicit RK3 plan uses a very small dt (0.0005) and a fine grid (96x96), making it stable and accurate despite the explicit method. Its residual errors (residual_l2: 1.64e-13, relative_residual: 8.29e-14) are orders of magnitude lower than all other plans, indicating much higher accuracy. While its runtime (0.189s) is higher than the fastest plans, the accuracy gain is overwhelming and justifies the cost. The other plans (IMEX Euler, IMEX RK2, Crank-Nicolson, Backward Euler) have higher residuals and/or coarser grids, so their accuracy is not competitive. All plans are numerically sane and stable, but the RK3 plan is the clear winner for accuracy.",
+  "ranking": [
+    {
+      "plan_id": "plan_fd_rk3_96x96",
+      "rank": 1
+    },
+    {
+      "plan_id": "plan_fd_semi_implicit_64x64",
+      "rank": 2
+    },
+    {
+      "plan_id": "plan_fd_imex_rk2_64x64",
+      "rank": 3
+    },
+    {
+      "plan_id": "plan_fd_backward_euler_32x32",
+      "rank": 4
+    },
+    {
+      "plan_id": "plan_fd_cn_64x64",
+      "rank": 5
+    }
+  ]
+}

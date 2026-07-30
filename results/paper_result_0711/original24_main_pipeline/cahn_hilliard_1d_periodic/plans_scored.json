@@ -1,0 +1,52 @@
+[
+  {
+    "plan_id": "plan_fd_cn_100",
+    "score": 100,
+    "rationale": "Crank-Nicolson is a robust, unconditionally stable implicit method suitable for stiff, high-order PDEs like Cahn–Hilliard. The plan is well-matched to the problem and received a perfect pre-execution evaluation."
+  },
+  {
+    "plan_id": "plan_fd_implicit_euler_200",
+    "score": 100,
+    "rationale": "Fully implicit backward Euler is very stable for stiff problems, and the higher spatial resolution further improves accuracy. The plan is efficient and robust, with a perfect pre-execution score."
+  },
+  {
+    "plan_id": "plan_fd_rk4_150",
+    "score": 90,
+    "rationale": "Explicit RK4 is not ideal for stiff, high-order PDEs due to severe timestep restrictions, but the very small dt partially mitigates this. Pre-execution evaluation is perfect, but efficiency is lower than implicit/semi-implicit alternatives."
+  },
+  {
+    "plan_id": "plan_fd_semi_implicit_128",
+    "score": 98,
+    "rationale": "Semi-implicit (IMEX) schemes are well-suited for Cahn–Hilliard, balancing stability and efficiency by treating stiff linear terms implicitly. The plan is robust and efficient, with a perfect pre-execution score."
+  },
+  {
+    "plan_id": "plan_fd_spectral_64",
+    "score": 97,
+    "rationale": "Spectral methods are highly accurate for smooth, periodic problems like this. The semi-implicit time stepping is appropriate, though the spatial resolution (64 modes) is moderate. Pre-execution evaluation is perfect."
+  },
+  {
+    "plan_id": "plan_fd_fvm_100",
+    "score": 92,
+    "rationale": "Finite volume with implicit Euler is stable and conservative, but the first-order spatial accuracy and moderate resolution are less optimal for smooth, high-order PDEs. Pre-execution evaluation is perfect."
+  },
+  {
+    "plan_id": "plan_fd_fem_50",
+    "score": 90,
+    "rationale": "FEM with linear elements and Crank-Nicolson is robust, but 50 elements may be low for resolving fine features in a 4th order PDE. Still, the method is stable and suitable, with a perfect pre-execution score."
+  },
+  {
+    "plan_id": "plan_fd_rk3_256",
+    "score": 91,
+    "rationale": "Explicit SSP RK3 is not ideal for stiff, high-order PDEs, but the high spatial resolution and small dt help. Efficiency is lower than implicit/semi-implicit methods. Pre-execution evaluation is perfect."
+  },
+  {
+    "plan_id": "plan_fd_adaptive_imex_128",
+    "score": 99,
+    "rationale": "Adaptive IMEX is highly suitable for stiff, nonlinear PDEs, offering both stability and efficiency. Adaptive timestep control further enhances robustness. Pre-execution evaluation is perfect."
+  },
+  {
+    "plan_id": "plan_fd_spectral_rk4_128",
+    "score": 93,
+    "rationale": "Spectral spatial discretization is excellent for periodic, smooth problems, but explicit RK4 is inefficient for stiff PDEs. The very small dt and high resolution help, but implicit/semi-implicit would be preferable. Pre-execution evaluation is perfect."
+  }
+]

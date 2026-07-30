@@ -1,0 +1,14 @@
+{
+  "id": "wave_1d_dirichlet_sine",
+  "family": "wave",
+  "dimension": 1,
+  "order": 2,
+  "time_dependent": true,
+  "linear": true,
+  "stiff": false,
+  "t_span": [
+    0.0,
+    5.0
+  ],
+  "description": "Solve the 1D wave equation u_tt = c^2*u_xx on x in [0,1], t in [0,5].\nTake c = 1. Homogeneous Dirichlet boundary conditions u(0,t)=0, u(1,t)=0.\nInitial displacement u(x,0)=sin(pi*x). Initial velocity u_t(x,0)=0.\nAnalytic solution: cos(pi*t) * sin(pi*x)."
+}

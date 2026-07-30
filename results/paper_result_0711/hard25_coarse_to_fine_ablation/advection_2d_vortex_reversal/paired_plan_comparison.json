@@ -1,0 +1,212 @@
+[
+  {
+    "problem_id": "advection_2d_vortex_reversal",
+    "plan_id": "plan_01_fv_upwind_lowres",
+    "coarse_success": true,
+    "direct_success": false,
+    "coarse_rejected_before_dense": false,
+    "coarse_execution_stage_runtime_s": 0.37631893157958984,
+    "direct_execution_stage_runtime_s": 96.0,
+    "runtime_delta_s_direct_minus_coarse": 95.62368106842041,
+    "runtime_reduction_percent_vs_direct": 99.60800111293793,
+    "coarse_dense_attempted": true,
+    "direct_dense_attempted": null,
+    "coarse_total_coarse_attempts": 1,
+    "coarse_total_dense_attempts": 1,
+    "direct_total_dense_attempts": 0,
+    "coarse_metrics": {
+      "l2_error": 0.9617286433877157,
+      "max_error": 0.9506739836157528,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 0.37631893157958984,
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "direct_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": null,
+      "analytic_skipped": null,
+      "residual_note": null
+    },
+    "coarse_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 0.9617286433877157
+    },
+    "direct_primary_quality": {
+      "metric_name": null,
+      "metric_value": null
+    }
+  },
+  {
+    "problem_id": "advection_2d_vortex_reversal",
+    "plan_id": "plan_07_fv_upwind_implicit_euler",
+    "coarse_success": true,
+    "direct_success": false,
+    "coarse_rejected_before_dense": false,
+    "coarse_execution_stage_runtime_s": 2.019469738006592,
+    "direct_execution_stage_runtime_s": 96.0,
+    "runtime_delta_s_direct_minus_coarse": 93.98053026199341,
+    "runtime_reduction_percent_vs_direct": 97.89638568957646,
+    "coarse_dense_attempted": true,
+    "direct_dense_attempted": null,
+    "coarse_total_coarse_attempts": 1,
+    "coarse_total_dense_attempts": 1,
+    "direct_total_dense_attempts": 0,
+    "coarse_metrics": {
+      "l2_error": 1.4524583120571585e+85,
+      "max_error": 2.2258930677924415e+85,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": 2.019469738006592,
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "direct_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": null,
+      "analytic_skipped": null,
+      "residual_note": null
+    },
+    "coarse_primary_quality": {
+      "metric_name": "l2_error",
+      "metric_value": 1.4524583120571585e+85
+    },
+    "direct_primary_quality": {
+      "metric_name": null,
+      "metric_value": null
+    }
+  },
+  {
+    "problem_id": "advection_2d_vortex_reversal",
+    "plan_id": "plan_08_fv_godunov_tvd_imex",
+    "coarse_success": false,
+    "direct_success": false,
+    "coarse_rejected_before_dense": false,
+    "coarse_execution_stage_runtime_s": 35.81634187698364,
+    "direct_execution_stage_runtime_s": 96.0,
+    "runtime_delta_s_direct_minus_coarse": 60.18365812301636,
+    "runtime_reduction_percent_vs_direct": 62.69131054480871,
+    "coarse_dense_attempted": true,
+    "direct_dense_attempted": null,
+    "coarse_total_coarse_attempts": 1,
+    "coarse_total_dense_attempts": 0,
+    "direct_total_dense_attempts": 0,
+    "coarse_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": null,
+      "analytic_skipped": null,
+      "residual_note": null
+    },
+    "direct_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": null,
+      "analytic_skipped": null,
+      "residual_note": null
+    },
+    "coarse_primary_quality": {
+      "metric_name": null,
+      "metric_value": null
+    },
+    "direct_primary_quality": {
+      "metric_name": null,
+      "metric_value": null
+    }
+  },
+  {
+    "problem_id": "advection_2d_vortex_reversal",
+    "plan_id": "plan_02_fv_godunov_tvd_mediumres",
+    "coarse_success": false,
+    "direct_success": false,
+    "coarse_rejected_before_dense": false,
+    "coarse_execution_stage_runtime_s": 52.13314509391785,
+    "direct_execution_stage_runtime_s": 96.0,
+    "runtime_delta_s_direct_minus_coarse": 43.86685490608215,
+    "runtime_reduction_percent_vs_direct": 45.69464052716891,
+    "coarse_dense_attempted": true,
+    "direct_dense_attempted": null,
+    "coarse_total_coarse_attempts": 1,
+    "coarse_total_dense_attempts": 0,
+    "direct_total_dense_attempts": 0,
+    "coarse_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": null,
+      "analytic_skipped": null,
+      "residual_note": null
+    },
+    "direct_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": null,
+      "analytic_skipped": null,
+      "residual_note": null
+    },
+    "coarse_primary_quality": {
+      "metric_name": null,
+      "metric_value": null
+    },
+    "direct_primary_quality": {
+      "metric_name": null,
+      "metric_value": null
+    }
+  },
+  {
+    "problem_id": "advection_2d_vortex_reversal",
+    "plan_id": "plan_03_fv_godunov_tvd_highres",
+    "coarse_success": false,
+    "direct_success": false,
+    "coarse_rejected_before_dense": false,
+    "coarse_execution_stage_runtime_s": 215.97653007507324,
+    "direct_execution_stage_runtime_s": 96.0,
+    "runtime_delta_s_direct_minus_coarse": -119.97653007507324,
+    "runtime_reduction_percent_vs_direct": -124.97555216153462,
+    "coarse_dense_attempted": true,
+    "direct_dense_attempted": null,
+    "coarse_total_coarse_attempts": 1,
+    "coarse_total_dense_attempts": 0,
+    "direct_total_dense_attempts": 0,
+    "coarse_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": null,
+      "analytic_skipped": null,
+      "residual_note": null
+    },
+    "direct_metrics": {
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": null,
+      "relative_residual": null,
+      "runtime_s": null,
+      "analytic_skipped": null,
+      "residual_note": null
+    },
+    "coarse_primary_quality": {
+      "metric_name": null,
+      "metric_value": null
+    },
+    "direct_primary_quality": {
+      "metric_name": null,
+      "metric_value": null
+    }
+  }
+]

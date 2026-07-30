@@ -1,0 +1,379 @@
+[
+  {
+    "plan_id": "fd_2nd_order_uniform_50x50",
+    "plan": {
+      "plan_id": "fd_2nd_order_uniform_50x50",
+      "description": "Second-order central finite difference on uniform 50x50 grid with direct sparse solver",
+      "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 50,
+        "Ny": 50,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "grid_type": "uniform",
+          "stencil": "5-point Laplacian"
+        }
+      },
+      "time_stepping": {
+        "method": null,
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": null,
+        "order": null,
+        "extra_parameters": {}
+      },
+      "_plan_evaluation": {
+        "plan_id": "fd_2nd_order_uniform_50x50",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Accepted by pre-execution evaluation with perfect scores in all categories; standard, robust, and efficient for this elliptic PDE on a simple domain."
+    },
+    "metrics": {
+      "runtime_s": 13.7582528591156,
+      "l2_error": 0.0001511380822484727,
+      "max_error": 0.00015098281754977183,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study/stability/ablation_2026-07-09_02-44-26/baseline/run_helmholtz_2d_dirichlet_sin_sin_2026-07-09_03-41-08/code/plan_fd_2nd_order_uniform_50x50/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1
+  },
+  {
+    "plan_id": "fd_4th_order_uniform_50x50",
+    "plan": {
+      "plan_id": "fd_4th_order_uniform_50x50",
+      "description": "Fourth-order central finite difference on uniform 50x50 grid with direct sparse solver",
+      "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 50,
+        "Ny": 50,
+        "Nz": null,
+        "order": 4,
+        "extra_parameters": {
+          "grid_type": "uniform",
+          "stencil": "9-point Laplacian"
+        }
+      },
+      "time_stepping": {
+        "method": null,
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": null,
+        "order": null,
+        "extra_parameters": {}
+      },
+      "_plan_evaluation": {
+        "plan_id": "fd_4th_order_uniform_50x50",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Accepted by pre-execution evaluation with perfect scores; higher-order accuracy on the same grid, with no stability or cost issues for this problem."
+    },
+    "metrics": {
+      "runtime_s": 20.282968759536743,
+      "l2_error": 0.9813945435916959,
+      "max_error": 0.9825955575339895,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study/stability/ablation_2026-07-09_02-44-26/baseline/run_helmholtz_2d_dirichlet_sin_sin_2026-07-09_03-41-08/code/plan_fd_4th_order_uniform_50x50/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1
+  },
+  {
+    "plan_id": "fem_mixed_order_quadrilateral_40x40",
+    "plan": {
+      "plan_id": "fem_mixed_order_quadrilateral_40x40",
+      "description": "Mixed-order finite element method: quadratic for u, linear for test functions on 40x40 structured quadrilateral mesh",
+      "literature_reference": null,
+      "spatial_discretization": {
+        "scheme": "finite_element_galerkin",
+        "Nx": 40,
+        "Ny": 40,
+        "Nz": null,
+        "order": null,
+        "extra_parameters": {
+          "element_type": "quadrilateral",
+          "mesh_type": "structured",
+          "trial_order": 2,
+          "test_order": 1
+        }
+      },
+      "time_stepping": {
+        "method": null,
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": null,
+        "order": null,
+        "extra_parameters": {}
+      },
+      "_plan_evaluation": {
+        "plan_id": "fem_mixed_order_quadrilateral_40x40",
+        "verdict": "accept",
+        "total_score": 98.8,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 92,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "Grid is cheap but may be too coarse for multidimensional accuracy.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 98.8,
+      "_llm_score_rationale": "Accepted with near-perfect scores; structured mesh and mixed-order FEM are efficient and accurate, but the grid may be slightly coarse for high accuracy in 2D."
+    },
+    "metrics": {
+      "runtime_s": 15.705147981643677,
+      "l2_error": 0.00023858349397600407,
+      "max_error": 0.00023819666759905544,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study/stability/ablation_2026-07-09_02-44-26/baseline/run_helmholtz_2d_dirichlet_sin_sin_2026-07-09_03-41-08/code/plan_fem_mixed_order_quadrilateral_40x40/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1
+  },
+  {
+    "plan_id": "fem_linear_triangles_2000_elements",
+    "plan": {
+      "plan_id": "fem_linear_triangles_2000_elements",
+      "description": "Linear Lagrange finite element method on unstructured triangular mesh with ~2000 elements",
+      "literature_reference": "Brenner & Scott (2008), conforming Galerkin finite elements.",
+      "spatial_discretization": {
+        "scheme": "finite_element_galerkin",
+        "Nx": null,
+        "Ny": null,
+        "Nz": null,
+        "order": 1,
+        "extra_parameters": {
+          "element_type": "triangular",
+          "mesh_size": 0.05,
+          "mesh_type": "unstructured"
+        }
+      },
+      "time_stepping": {
+        "method": null,
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": null,
+        "order": null,
+        "extra_parameters": {}
+      },
+      "_plan_evaluation": {
+        "plan_id": "fem_linear_triangles_2000_elements",
+        "verdict": "accept_with_modification",
+        "total_score": 85.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 55,
+        "cost_score": 60,
+        "red_flags": [
+          "Grid spacing cannot be inferred from the plan/domain."
+        ],
+        "recommended_changes": [
+          "Specify Nx/Ny/Nz and domain bounds so stability proxies can be checked."
+        ],
+        "reasoning_summary": "Grid size is underspecified, so runtime and memory cost are uncertain.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 85,
+      "_llm_score_rationale": "Accepted with modification; stability is good, but resolution and cost are uncertain due to underspecified mesh, as noted in the plan evaluation."
+    },
+    "metrics": {
+      "runtime_s": 25.53430676460266,
+      "l2_error": 0.0009072701260399078,
+      "max_error": 0.0009072701260419702,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study/stability/ablation_2026-07-09_02-44-26/baseline/run_helmholtz_2d_dirichlet_sin_sin_2026-07-09_03-41-08/code/plan_fem_linear_triangles_2000_elements/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1
+  },
+  {
+    "plan_id": "fem_quadratic_triangles_2000_elements",
+    "plan": {
+      "plan_id": "fem_quadratic_triangles_2000_elements",
+      "description": "Quadratic Lagrange finite element method on unstructured triangular mesh with ~2000 elements",
+      "literature_reference": "Brenner & Scott (2008), conforming Galerkin finite elements.",
+      "spatial_discretization": {
+        "scheme": "finite_element_galerkin",
+        "Nx": null,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "element_type": "triangular",
+          "mesh_size": 0.05,
+          "mesh_type": "unstructured"
+        }
+      },
+      "time_stepping": {
+        "method": null,
+        "dt": null,
+        "Nt": null,
+        "t_final": null,
+        "explicit_or_implicit": null,
+        "order": null,
+        "extra_parameters": {}
+      },
+      "_plan_evaluation": {
+        "plan_id": "fem_quadratic_triangles_2000_elements",
+        "verdict": "accept_with_modification",
+        "total_score": 85.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 55,
+        "cost_score": 60,
+        "red_flags": [
+          "Grid spacing cannot be inferred from the plan/domain."
+        ],
+        "recommended_changes": [
+          "Specify Nx/Ny/Nz and domain bounds so stability proxies can be checked."
+        ],
+        "reasoning_summary": "Grid size is underspecified, so runtime and memory cost are uncertain.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 85,
+      "_llm_score_rationale": "Accepted with modification; similar to linear FEM, but higher order. However, mesh specification is insufficient for full confidence in resolution and cost."
+    },
+    "metrics": {
+      "runtime_s": 16.07912302017212,
+      "l2_error": 9.142870090649757e-05,
+      "max_error": 9.13718743681402e-05,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/ablation_study/stability/ablation_2026-07-09_02-44-26/baseline/run_helmholtz_2d_dirichlet_sin_sin_2026-07-09_03-41-08/code/plan_fem_quadratic_triangles_2000_elements/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1
+  }
+]

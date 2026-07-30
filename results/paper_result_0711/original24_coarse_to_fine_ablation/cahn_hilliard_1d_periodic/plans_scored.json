@@ -1,0 +1,47 @@
+[
+  {
+    "plan_id": "FD_CN_100_implicit",
+    "score": 100,
+    "rationale": "Implicit Crank-Nicolson is robust for stiff, high-order PDEs like Cahn–Hilliard; the plan is fully compatible with periodic BCs and achieves a strong balance of stability, accuracy, and efficiency."
+  },
+  {
+    "plan_id": "FD_IMEX_RK4_128",
+    "score": 100,
+    "rationale": "IMEX RK4 with high-order finite differences is highly suitable for stiff nonlinear PDEs, providing both stability and high accuracy; pre-execution evaluation found no issues."
+  },
+  {
+    "plan_id": "FD_FE_256_explicit_RK3",
+    "score": 90,
+    "rationale": "Explicit RK3 for a stiff 4th-order PDE is only marginally acceptable due to severe timestep restrictions; high spatial resolution helps, but stability and efficiency are suboptimal."
+  },
+  {
+    "plan_id": "FD_Spectral_64_CN",
+    "score": 100,
+    "rationale": "Spectral methods with Crank-Nicolson are ideal for periodic, stiff, high-order PDEs, offering spectral accuracy and unconditional stability for the linear part."
+  },
+  {
+    "plan_id": "FD_Spectral_128_IMEX_RK4",
+    "score": 100,
+    "rationale": "Fourier spectral with IMEX RK4 is highly suitable for this problem, combining spectral accuracy, stability for stiff terms, and efficient nonlinear treatment."
+  },
+  {
+    "plan_id": "FD_FD_50_BackwardEuler",
+    "score": 85,
+    "rationale": "Backward Euler is robust and stable but only first-order accurate in time and uses a coarse grid, limiting accuracy; efficiency is good but at the cost of resolution."
+  },
+  {
+    "plan_id": "FD_FD_100_SemiImplicit_RK2",
+    "score": 95,
+    "rationale": "Semi-implicit RK2 is stable and efficient for this problem, but lower temporal order and moderate spatial resolution make it slightly less accurate than higher-order or spectral alternatives."
+  },
+  {
+    "plan_id": "FD_FD_200_Explicit_RK4",
+    "score": 90,
+    "rationale": "Explicit RK4 requires a very small timestep for stability with a stiff 4th-order PDE, making it inefficient despite good accuracy and resolution."
+  },
+  {
+    "plan_id": "FD_Spectral_256_IMEX_RK3",
+    "score": 100,
+    "rationale": "High-resolution spectral with IMEX RK3 is extremely well-suited for this periodic, stiff, nonlinear PDE, providing excellent stability, accuracy, and efficiency."
+  }
+]

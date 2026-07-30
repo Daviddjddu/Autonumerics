@@ -1,0 +1,266 @@
+[
+  {
+    "plan_id": "plan_01_fem_p1_uniform_mesh",
+    "description": "Low-order conforming finite element method (P1) on a uniform triangular mesh resolving the slit geometry with mesh refinement near the crack tip",
+    "literature_reference": "Brenner & Scott (2008), conforming Galerkin finite elements",
+    "spatial_discretization": {
+      "scheme": "finite_element_galerkin",
+      "Nx": 50,
+      "Ny": 50,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "element_type": "triangular",
+        "mesh_type": "unstructured",
+        "mesh_refinement": "graded refinement near crack tip (0,0)",
+        "domain_handling": "explicit slit boundary representation"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_02_fem_p2_adaptive_mesh",
+    "description": "Higher-order conforming finite element method (P2) with adaptive mesh refinement near the crack tip to capture singularity accurately",
+    "literature_reference": "Brenner & Scott (2008), conforming Galerkin finite elements",
+    "spatial_discretization": {
+      "scheme": "finite_element_galerkin",
+      "Nx": 40,
+      "Ny": 40,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "element_type": "triangular",
+        "mesh_type": "unstructured",
+        "mesh_refinement": "adaptive refinement driven by a posteriori error estimator near crack tip",
+        "domain_handling": "explicit slit boundary representation"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_03_fem_p1_uniform_mesh_with_singularity_enrichment",
+    "description": "P1 finite element method enriched with singular functions (XFEM) to capture crack tip singularity on a uniform mesh",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_element_galerkin",
+      "Nx": 50,
+      "Ny": 50,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "element_type": "triangular",
+        "mesh_type": "unstructured",
+        "enrichment": "extended finite element method (XFEM) with crack tip singular basis functions",
+        "domain_handling": "implicit slit representation via enrichment"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_04_fd_5pt_laplacian_uniform_grid",
+    "description": "Second-order finite difference method using 5-point stencil on a uniform Cartesian grid with explicit slit boundary conditions enforced by ghost points",
+    "literature_reference": "Strikwerda (2004), finite-difference elliptic discretizations",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 100,
+      "Ny": 100,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "stencil": "5-point Laplacian",
+        "boundary_treatment": "ghost points for slit internal boundary",
+        "domain_handling": "Cartesian grid with slit represented by internal boundary conditions"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_05_fd_9pt_laplacian_higher_order",
+    "description": "Fourth-order accurate finite difference method using 9-point stencil on uniform grid with careful treatment of slit boundary via ghost points",
+    "literature_reference": "Strikwerda (2004), finite-difference elliptic discretizations",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 120,
+      "Ny": 120,
+      "Nz": null,
+      "order": 4,
+      "extra_parameters": {
+        "stencil": "9-point Laplacian",
+        "boundary_treatment": "ghost points and extrapolation for slit boundary",
+        "domain_handling": "Cartesian grid with internal slit boundary"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_06_fem_p1_mesh_with_corner_singularity_mesh_grading",
+    "description": "P1 finite element method on an unstructured mesh with mesh grading focused on the crack tip singularity to improve accuracy without enrichment",
+    "literature_reference": "Brenner & Scott (2008), conforming Galerkin finite elements",
+    "spatial_discretization": {
+      "scheme": "finite_element_galerkin",
+      "Nx": 60,
+      "Ny": 60,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "element_type": "triangular",
+        "mesh_type": "unstructured",
+        "mesh_refinement": "graded mesh with element size decreasing geometrically near crack tip",
+        "domain_handling": "explicit slit boundary"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_07_fem_p3_high_order_uniform_mesh",
+    "description": "High-order P3 finite element method on a uniform triangular mesh to achieve high accuracy away from singularity",
+    "literature_reference": "Brenner & Scott (2008), conforming Galerkin finite elements",
+    "spatial_discretization": {
+      "scheme": "finite_element_galerkin",
+      "Nx": 30,
+      "Ny": 30,
+      "Nz": null,
+      "order": 3,
+      "extra_parameters": {
+        "element_type": "triangular",
+        "mesh_type": "unstructured",
+        "domain_handling": "explicit slit boundary"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_08_fd_fictitious_domain_method",
+    "description": "Second-order finite difference method on a uniform Cartesian grid using a fictitious domain approach to handle the slit as an internal boundary with penalty enforcement",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 100,
+      "Ny": 100,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "stencil": "5-point Laplacian",
+        "boundary_treatment": "fictitious domain with penalty terms for slit enforcement",
+        "domain_handling": "Cartesian grid with implicit slit representation"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_09_fem_mixed_formulation_p1",
+    "description": "Mixed finite element method (e.g., Raviart-Thomas elements) to solve Poisson equation as a first-order system on an unstructured mesh resolving the slit",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_element_galerkin",
+      "Nx": 40,
+      "Ny": 40,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "element_type": "mixed (Raviart-Thomas for flux, P1 for scalar)",
+        "mesh_type": "unstructured",
+        "domain_handling": "explicit slit boundary"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_10_fd_nonuniform_grid_with_local_refinement",
+    "description": "Second-order finite difference method on a nonuniform Cartesian grid with local grid refinement near the crack tip and slit boundaries",
+    "literature_reference": "Strikwerda (2004), finite-difference elliptic discretizations",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 120,
+      "Ny": 120,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "stencil": "5-point Laplacian adapted for nonuniform grid",
+        "boundary_treatment": "ghost points for slit and outer boundaries",
+        "domain_handling": "Cartesian grid with local refinement near crack tip"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  }
+]

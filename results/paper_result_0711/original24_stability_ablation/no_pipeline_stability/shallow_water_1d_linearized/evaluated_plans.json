@@ -1,0 +1,289 @@
+[
+  {
+    "plan_id": "plan_04_spectral_fourier_implicit_midpoint",
+    "plan": {
+      "plan_id": "plan_04_spectral_fourier_implicit_midpoint",
+      "description": "Employ a Fourier spectral method in space with periodic BCs and use the implicit midpoint method (a symplectic integrator) for time stepping to preserve energy properties of the linear system.",
+      "literature_reference": "Hairer, E., Lubich, C., & Wanner, G. (2006). Geometric Numerical Integration: Structure-Preserving Algorithms for Ordinary Differential Equations. Springer.",
+      "spatial_discretization": {
+        "scheme": "spectral_fourier",
+        "Nx": 128,
+        "Ny": null,
+        "Nz": null,
+        "order": null,
+        "extra_parameters": {
+          "domain": [
+            0,
+            6.283185307179586
+          ],
+          "boundary_conditions": "periodic"
+        }
+      },
+      "time_stepping": {
+        "method": "Implicit Midpoint",
+        "dt": 0.01,
+        "Nt": 200,
+        "t_final": 2.0,
+        "explicit_or_implicit": "implicit",
+        "order": 2,
+        "extra_parameters": {}
+      },
+      "_llm_score": 95,
+      "_llm_score_rationale": "This is nearly optimal: spectral accuracy in space for periodic, smooth data, and a symplectic, second-order implicit midpoint method preserves the energy structure of the linear system. High accuracy and stability with reasonable computational cost."
+    },
+    "metrics": {
+      "runtime_s": 17.315016984939575,
+      "l2_error": 1.6666416672634177e-05,
+      "max_error": 1.51547875923419e-05,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 1,
+      "restart_round": 2,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "analytic_error_note": null,
+      "explicit_l2_required": true,
+      "quality_metric_valid": true,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/original24_kdv_shallow_ablation_rerun_2026-07-11/ablation_2026-07-11_18-14-07/no_pipeline_stability/run_shallow_water_1d_linearized_2026-07-11_18-22-23/code/plan_plan_04_spectral_fourier_implicit_midpoint/code_Dense_R2_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 1,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 32.99326181411743
+  },
+  {
+    "plan_id": "plan_06_discontinuous_galerkin_p2_rk4",
+    "plan": {
+      "plan_id": "plan_06_discontinuous_galerkin_p2_rk4",
+      "description": "Apply a 1D discontinuous Galerkin method with polynomial degree 2 for spatial discretization and periodic BCs, combined with a classical 4th-order explicit Runge-Kutta method for time stepping.",
+      "literature_reference": "Cockburn, B., & Shu, C.-W. (2001). Runge–Kutta Discontinuous Galerkin Methods for Convection-Dominated Problems. Journal of Scientific Computing.",
+      "spatial_discretization": {
+        "scheme": "discontinuous_galerkin",
+        "Nx": 40,
+        "Ny": null,
+        "Nz": null,
+        "order": 3,
+        "extra_parameters": {
+          "polynomial_degree": 2,
+          "boundary_conditions": "periodic"
+        }
+      },
+      "time_stepping": {
+        "method": "RK4",
+        "dt": 0.01,
+        "Nt": 200,
+        "t_final": 2.0,
+        "explicit_or_implicit": "explicit",
+        "order": 4,
+        "extra_parameters": {}
+      },
+      "_llm_score": 88,
+      "_llm_score_rationale": "DG with polynomial degree 2 and RK4 is highly accurate and flexible, though more complex to implement. For this smooth, periodic problem, it's somewhat more than necessary but will yield excellent results."
+    },
+    "error": "Solver failed after 3 attempts in Dense_R2.\nFailure: Stability Error: Numerical instability detected during solver execution: overflow encountered in add; overflow encountered in add; overflow encountered in add\nHint: Reduce time step (dt) or check CFL.",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": false,
+    "last_failed_phase": "dense",
+    "coarse_failure_rounds": 1,
+    "dense_failure_rounds": 1,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 0,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 70.12949919700623
+  },
+  {
+    "plan_id": "plan_01_fd_explicit_rk4",
+    "plan": {
+      "plan_id": "plan_01_fd_explicit_rk4",
+      "description": "Use a classical 4th-order explicit Runge-Kutta method for time integration combined with a 2nd-order central finite difference scheme for spatial derivatives on a uniform grid with periodic boundary conditions.",
+      "literature_reference": "LeVeque, R. J. (2007). Finite Difference Methods for Ordinary and Partial Differential Equations. SIAM.",
+      "spatial_discretization": {
+        "scheme": "finite_difference_central",
+        "Nx": 128,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "grid_type": "uniform",
+          "boundary_conditions": "periodic"
+        }
+      },
+      "time_stepping": {
+        "method": "RK4",
+        "dt": 0.01,
+        "Nt": 200,
+        "t_final": 2.0,
+        "explicit_or_implicit": "explicit",
+        "order": 4,
+        "extra_parameters": {}
+      },
+      "_llm_score": 85,
+      "_llm_score_rationale": "A robust, classical approach with high-order time integration and reasonable spatial resolution. Well-suited for smooth, linear, periodic problems like this. Computational cost is moderate and implementation is straightforward."
+    },
+    "metrics": {
+      "runtime_s": 10.731132745742798,
+      "l2_error": 0.000803093845385198,
+      "max_error": 0.0007303853077862965,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "analytic_error_note": null,
+      "explicit_l2_required": true,
+      "quality_metric_valid": true,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/original24_kdv_shallow_ablation_rerun_2026-07-11/ablation_2026-07-11_18-14-07/no_pipeline_stability/run_shallow_water_1d_linearized_2026-07-11_18-22-23/code/plan_plan_01_fd_explicit_rk4/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 10.938799142837524
+  },
+  {
+    "plan_id": "plan_03_spectral_fourier_explicit_euler",
+    "plan": {
+      "plan_id": "plan_03_spectral_fourier_explicit_euler",
+      "description": "Use a Fourier spectral method for spatial discretization exploiting periodicity, combined with explicit forward Euler time stepping for simplicity and demonstration purposes.",
+      "literature_reference": "Canuto, C., Hussaini, M. Y., Quarteroni, A., & Zang, T. A. (2006). Spectral Methods: Fundamentals in Single Domains. Springer.",
+      "spatial_discretization": {
+        "scheme": "spectral_fourier",
+        "Nx": 64,
+        "Ny": null,
+        "Nz": null,
+        "order": null,
+        "extra_parameters": {
+          "domain": [
+            0,
+            6.283185307179586
+          ],
+          "boundary_conditions": "periodic"
+        }
+      },
+      "time_stepping": {
+        "method": "Forward Euler",
+        "dt": 0.001,
+        "Nt": 2000,
+        "t_final": 2.0,
+        "explicit_or_implicit": "explicit",
+        "order": 1,
+        "extra_parameters": {}
+      },
+      "_llm_score": 80,
+      "_llm_score_rationale": "Spectral Fourier is ideal for periodic, smooth solutions, but the explicit Euler time step is only first-order accurate and requires a small dt for stability. Still, this plan is accurate and efficient for demonstration, though not optimal for long time integration."
+    },
+    "metrics": {
+      "runtime_s": 10.162260055541992,
+      "l2_error": 0.0009990415161944856,
+      "max_error": 0.0004157479665446995,
+      "residual_l2": null,
+      "relative_residual": null,
+      "num_attempts": 1,
+      "dense_attempt_budget": 6,
+      "dense_attempts_per_round": 3,
+      "max_restart_rounds": 2,
+      "dense_retries": 2,
+      "restarts_used": 0,
+      "restart_round": 1,
+      "used_coarse_grid": true,
+      "evaluation_mode": "full",
+      "evaluation_level": "dense",
+      "analytic_skipped": false,
+      "analytic_error_note": null,
+      "explicit_l2_required": true,
+      "quality_metric_valid": true,
+      "residual_note": ""
+    },
+    "final_code_path": "corrected_results/original24_kdv_shallow_ablation_rerun_2026-07-11/ablation_2026-07-11_18-14-07/no_pipeline_stability/run_shallow_water_1d_linearized_2026-07-11_18-22-23/code/plan_plan_03_spectral_fourier_explicit_euler/code_Dense_R1_final.py",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": true,
+    "dense_evaluation_attempted": true,
+    "dense_evaluation_passed": true,
+    "last_failed_phase": null,
+    "coarse_failure_rounds": 0,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 1,
+    "total_dense_attempts": 1,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 10.364169359207153
+  },
+  {
+    "plan_id": "plan_08_finite_difference_weno5_rk3",
+    "plan": {
+      "plan_id": "plan_08_finite_difference_weno5_rk3",
+      "description": "Use a 5th-order Weighted Essentially Non-Oscillatory (WENO) finite difference scheme for spatial discretization to capture sharp gradients if they develop, combined with a 3rd-order Runge-Kutta explicit time integrator.",
+      "literature_reference": "Jiang, G.-S., & Shu, C.-W. (1996). Efficient implementation of weighted ENO schemes. Journal of Computational Physics.",
+      "spatial_discretization": {
+        "scheme": "finite_difference_weno5",
+        "Nx": 128,
+        "Ny": null,
+        "Nz": null,
+        "order": 5,
+        "extra_parameters": {
+          "grid_type": "uniform",
+          "boundary_conditions": "periodic"
+        }
+      },
+      "time_stepping": {
+        "method": "RK3",
+        "dt": 0.005,
+        "Nt": 400,
+        "t_final": 2.0,
+        "explicit_or_implicit": "explicit",
+        "order": 3,
+        "extra_parameters": {}
+      },
+      "_llm_score": 75,
+      "_llm_score_rationale": "WENO5 is designed for problems with shocks or steep gradients, which are not present here. While high-order and accurate, it's unnecessarily complex and more computationally expensive than needed for this smooth, linear PDE."
+    },
+    "error": "Solver failed after 1 attempts in Coarse_R2.\nFailure: Traceback (most recent call last):\n  File \"<string>\", line 156, in rhs\n  File \"<string>\", line 73, in weno5_flux_derivative\nIndexError: tuple index out of range\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"./runner_single_prob.py\", line 1135, in run_generated_solver\n    result = env[\"solve_pde\"](solver_pde_spec, plan)\n  File \"<string>\", line 171, in solve_pde\n  File \"<string>\", line 160, in rhs\n  File \"<string>\", line 141, in periodic_diff\nIndexError: tuple index out of range\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"./runner_single_prob.py\", line 1237, in run_with_critic\n    result = run_generated_solver(code, pde_spec, plan)\n  File \"./runner_single_prob.py\", line 1137, in run_generated_solver\n    raise RuntimeError(f\"Solver execution failed with runtime error: {e}\") from e\nRuntimeError: Solver execution failed with runtime error: tuple index out of range\n",
+    "coarse_precheck_attempted": true,
+    "coarse_precheck_passed": false,
+    "dense_evaluation_attempted": false,
+    "dense_evaluation_passed": false,
+    "last_failed_phase": "coarse",
+    "coarse_failure_rounds": 2,
+    "dense_failure_rounds": 0,
+    "total_coarse_attempts": 0,
+    "total_dense_attempts": 0,
+    "plan_timed_out": false,
+    "plan_timeout_s": 120,
+    "plan_wall_clock_runtime_s": 41.00249099731445
+  }
+]

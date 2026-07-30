@@ -1,0 +1,276 @@
+[
+  {
+    "plan_id": "plan_fd_cn_64x64",
+    "description": "Finite difference spatial discretization with 64x64 grid and Crank-Nicolson implicit time stepping for stability and moderate accuracy.",
+    "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 64,
+      "Ny": 64,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_type": "uniform",
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "Crank-Nicolson",
+      "dt": 0.001,
+      "Nt": 200,
+      "t_final": 0.2,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "stability_notes": "Unconditionally stable for diffusion; nonlinear term treated explicitly or semi-implicitly."
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_rk4_128x128",
+    "description": "High-resolution finite difference with 128x128 grid and explicit classical 4th-order Runge-Kutta time stepping, small dt for stability.",
+    "literature_reference": "Strikwerda (2004), standard Runge-Kutta time integration for nonstiff semi-discrete systems.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 128,
+      "Ny": 128,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_type": "uniform",
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "RK4",
+      "dt": 1e-05,
+      "Nt": 20000,
+      "t_final": 0.2,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {
+        "stability_notes": "Small dt required due to explicit treatment of diffusion term and stiffness from small eps."
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_semi_implicit_64x64",
+    "description": "Finite difference 64x64 grid with semi-implicit time stepping: implicit diffusion, explicit nonlinear reaction, moderate dt.",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 64,
+      "Ny": 64,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_type": "uniform",
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "IMEX Euler",
+      "dt": 0.005,
+      "Nt": 40,
+      "t_final": 0.2,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 1,
+      "extra_parameters": {
+        "implicit_part": "diffusion",
+        "explicit_part": "nonlinear reaction",
+        "stability_notes": "Allows larger dt than fully explicit; first order accurate."
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_backward_euler_32x32",
+    "description": "Low-resolution finite difference 32x32 grid with fully implicit backward Euler time stepping for robust stability.",
+    "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 32,
+      "Ny": 32,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_type": "uniform",
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "Backward Euler",
+      "dt": 0.01,
+      "Nt": 20,
+      "t_final": 0.2,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {
+        "stability_notes": "Unconditionally stable but low order; suitable for stiff nonlinear reaction."
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_rk3_96x96",
+    "description": "Medium resolution finite difference 96x96 grid with explicit 3rd-order Runge-Kutta time stepping balancing accuracy and cost.",
+    "literature_reference": "Strikwerda (2004), standard Runge-Kutta time integration for nonstiff semi-discrete systems.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 96,
+      "Ny": 96,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_type": "uniform",
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "RK3 SSP",
+      "dt": 0.0005,
+      "Nt": 400,
+      "t_final": 0.2,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "stability_notes": "Strong stability preserving RK3 with small dt for diffusion stability."
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_cn_128x128",
+    "description": "High-resolution finite difference 128x128 grid with Crank-Nicolson implicit time stepping for improved accuracy and stability.",
+    "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 128,
+      "Ny": 128,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_type": "uniform",
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "Crank-Nicolson",
+      "dt": 0.002,
+      "Nt": 100,
+      "t_final": 0.2,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "stability_notes": "Unconditionally stable; nonlinear term treated explicitly or with fixed-point iteration."
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_imex_rk2_64x64",
+    "description": "Finite difference 64x64 grid with second-order IMEX Runge-Kutta: implicit diffusion, explicit nonlinear reaction.",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 64,
+      "Ny": 64,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_type": "uniform",
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "IMEX RK2",
+      "dt": 0.005,
+      "Nt": 40,
+      "t_final": 0.2,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 2,
+      "extra_parameters": {
+        "implicit_part": "diffusion",
+        "explicit_part": "nonlinear reaction",
+        "stability_notes": "Improves accuracy over IMEX Euler with moderate dt."
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_backward_euler_64x64",
+    "description": "Moderate resolution finite difference 64x64 grid with fully implicit backward Euler time stepping for stiff nonlinear reaction.",
+    "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 64,
+      "Ny": 64,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_type": "uniform",
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "Backward Euler",
+      "dt": 0.002,
+      "Nt": 100,
+      "t_final": 0.2,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {
+        "stability_notes": "Robust for stiff nonlinearities; smaller dt for accuracy."
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_rk2_128x128",
+    "description": "High-resolution finite difference 128x128 grid with explicit second-order Runge-Kutta time stepping and small dt for stability.",
+    "literature_reference": "Strikwerda (2004), standard Runge-Kutta time integration for nonstiff semi-discrete systems.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 128,
+      "Ny": 128,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_type": "uniform",
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "RK2",
+      "dt": 2e-05,
+      "Nt": 10000,
+      "t_final": 0.2,
+      "explicit_or_implicit": "explicit",
+      "order": 2,
+      "extra_parameters": {
+        "stability_notes": "Explicit RK2 with very small dt due to stiffness from small eps."
+      }
+    }
+  },
+  {
+    "plan_id": "plan_fd_cn_96x96",
+    "description": "Medium resolution finite difference 96x96 grid with Crank-Nicolson implicit time stepping balancing accuracy and cost.",
+    "literature_reference": "Strikwerda (2004), finite-difference schemes on structured grids.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 96,
+      "Ny": 96,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_type": "uniform",
+        "boundary_conditions": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "Crank-Nicolson",
+      "dt": 0.003,
+      "Nt": 67,
+      "t_final": 0.2,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "stability_notes": "Unconditionally stable; suitable for stiff diffusion and nonlinear reaction."
+      }
+    }
+  }
+]

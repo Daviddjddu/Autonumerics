@@ -1,0 +1,52 @@
+[
+  {
+    "plan_id": "plan_fd_backward_euler_lowres",
+    "score": 100,
+    "rationale": "Implicit backward Euler is robust and unconditionally stable for diffusion-reaction; pre-execution evaluation found no issues. Low resolution limits accuracy but is acceptable for exploratory runs."
+  },
+  {
+    "plan_id": "plan_fd_crank_nicolson_mediumres",
+    "score": 100,
+    "rationale": "Crank-Nicolson is stable and second-order accurate in time; medium spatial resolution is suitable. Pre-execution evaluation is fully positive."
+  },
+  {
+    "plan_id": "plan_fd_adi_highres",
+    "score": 100,
+    "rationale": "ADI is efficient and stable for 2D diffusion; high spatial resolution ensures accuracy. Pre-execution evaluation is fully positive."
+  },
+  {
+    "plan_id": "plan_fem_crank_nicolson_mediumres",
+    "score": 100,
+    "rationale": "FEM with Crank-Nicolson provides flexibility and second-order time accuracy; mesh is adequate. Pre-execution evaluation is fully positive."
+  },
+  {
+    "plan_id": "plan_fem_backward_euler_coarse",
+    "score": 98,
+    "rationale": "Backward Euler is robust, but the coarse mesh may limit spatial accuracy. Pre-execution evaluation notes this but finds no major issues."
+  },
+  {
+    "plan_id": "plan_spectral_chebyshev_crank_nicolson",
+    "score": 100,
+    "rationale": "Spectral Chebyshev with Crank-Nicolson is highly accurate for smooth solutions and stable; pre-execution evaluation is fully positive."
+  },
+  {
+    "plan_id": "plan_finite_volume_implicit_backward_euler",
+    "score": 100,
+    "rationale": "Finite volume with implicit backward Euler is stable and conservative; spatial and temporal resolution are suitable. Pre-execution evaluation is fully positive."
+  },
+  {
+    "plan_id": "plan_finite_volume_implicit_crank_nicolson",
+    "score": 100,
+    "rationale": "Finite volume with Crank-Nicolson is stable, accurate, and conservative; resolution is good. Pre-execution evaluation is fully positive."
+  },
+  {
+    "plan_id": "plan_fd_explicit_runge_kutta_lowres",
+    "score": 75,
+    "rationale": "Explicit RK4 is not suitable for diffusion-dominated problems due to severe stability restrictions; pre-execution evaluation recommends implicit or semi-implicit alternatives."
+  },
+  {
+    "plan_id": "plan_fem_imex_euler_mediumres",
+    "score": 100,
+    "rationale": "IMEX Euler is efficient for reaction-diffusion, treating stiff diffusion implicitly; mesh and time step are suitable. Pre-execution evaluation is fully positive."
+  }
+]

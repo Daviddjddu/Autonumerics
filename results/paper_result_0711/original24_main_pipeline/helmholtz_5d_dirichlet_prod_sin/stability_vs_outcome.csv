@@ -1,0 +1,6 @@
+plan_id,status,evaluator_verdict,evaluator_total_score,evaluator_stability_score,evaluator_geometry_score,evaluator_resolution_score,evaluator_cost_score,stability_score,stability_label,runtime_s,l2_error,residual_l2,relative_residual,num_attempts,restarts_used,error
+plan_fd_highorder_5d,success,accept_with_modification,94.8,100,100,80,92,100.0,low_risk,87.3972339630127,1.0048591838763992,,,6,0,
+plan_fd_spectral_5d,success,accept_with_modification,94.8,100,100,80,92,100.0,low_risk,154.89128303527832,1.0090574578809224,,,3,0,
+plan_fd_loworder_5d,success,accept_with_modification,89.8,100,100,55,92,100.0,low_risk,27.90761113166809,0.0030573302086060153,,,2,0,
+plan_fem_linear_5d,success,accept_with_modification,89.8,100,100,55,92,100.0,low_risk,24.73631501197815,0.9327670791185604,,,3,0,
+plan_fem_quadratic_5d,success,accept_with_modification,89.8,100,100,55,92,100.0,low_risk,31.584426164627075,0.014301940131250109,,,3,0,

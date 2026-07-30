@@ -1,0 +1,247 @@
+[
+  {
+    "plan_id": "plan_01_finite_difference_upwind_explicit",
+    "description": "Explicit first-order upwind finite difference scheme for spatial discretization with periodic boundary conditions, combined with forward Euler time stepping.",
+    "literature_reference": "LeVeque, R. J. (2002). Finite Volume Methods for Hyperbolic Problems. Cambridge University Press.",
+    "spatial_discretization": {
+      "scheme": "finite difference upwind",
+      "Nx": 200,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "boundary_condition": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "forward Euler",
+      "dt": 0.0005,
+      "Nt": null,
+      "t_final": 0.3,
+      "explicit_or_implicit": "explicit",
+      "order": 1,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_02_finite_volume_weno5_runge_kutta4",
+    "description": "Fifth-order WENO finite volume scheme for spatial discretization with periodic BCs, combined with classical fourth-order explicit Runge-Kutta time stepping.",
+    "literature_reference": "Jiang, G.-S., & Shu, C.-W. (1996). Efficient implementation of weighted ENO schemes. Journal of Computational Physics, 126(1), 202-228.",
+    "spatial_discretization": {
+      "scheme": "finite volume WENO5",
+      "Nx": 256,
+      "Ny": null,
+      "Nz": null,
+      "order": 5,
+      "extra_parameters": {
+        "boundary_condition": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "RK4",
+      "dt": 0.001,
+      "Nt": null,
+      "t_final": 0.3,
+      "explicit_or_implicit": "explicit",
+      "order": 4,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_03_spectral_fourier_runge_kutta3",
+    "description": "Fourier spectral method for spatial discretization exploiting periodicity, combined with third-order strong stability preserving Runge-Kutta (SSP RK3) explicit time stepping.",
+    "literature_reference": "Canuto, C., Hussaini, M. Y., Quarteroni, A., & Zang, T. A. (2006). Spectral Methods: Fundamentals in Single Domains. Springer.",
+    "spatial_discretization": {
+      "scheme": "spectral Fourier",
+      "Nx": 128,
+      "Ny": null,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "boundary_condition": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "SSP RK3",
+      "dt": 0.0008,
+      "Nt": null,
+      "t_final": 0.3,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_04_discontinuous_galerkin_p2_implicit_euler",
+    "description": "Discontinuous Galerkin method with polynomial degree 2 for spatial discretization, periodic BCs, combined with implicit backward Euler time stepping to allow larger time steps.",
+    "literature_reference": "Cockburn, B., & Shu, C.-W. (2001). Runge–Kutta Discontinuous Galerkin Methods for Convection-Dominated Problems. Journal of Scientific Computing, 16(3), 173-261.",
+    "spatial_discretization": {
+      "scheme": "discontinuous Galerkin",
+      "Nx": 80,
+      "Ny": null,
+      "Nz": null,
+      "order": 3,
+      "extra_parameters": {
+        "boundary_condition": "periodic",
+        "polynomial_degree": 2
+      }
+    },
+    "time_stepping": {
+      "method": "backward Euler",
+      "dt": 0.01,
+      "Nt": null,
+      "t_final": 0.3,
+      "explicit_or_implicit": "implicit",
+      "order": 1,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_05_finite_difference_central_2nd_order_crank_nicolson",
+    "description": "Second-order central finite difference scheme for spatial discretization with periodic BCs, combined with second-order Crank-Nicolson implicit time stepping.",
+    "literature_reference": "Strikwerda, J. C. (2004). Finite Difference Schemes and Partial Differential Equations. SIAM.",
+    "spatial_discretization": {
+      "scheme": "finite difference central",
+      "Nx": 150,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_condition": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "Crank-Nicolson",
+      "dt": 0.005,
+      "Nt": null,
+      "t_final": 0.3,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_06_finite_volume_muscl_hancock_runge_kutta2",
+    "description": "Second-order MUSCL-Hancock finite volume scheme with slope limiting for spatial discretization and periodic BCs, combined with second-order explicit Runge-Kutta time stepping.",
+    "literature_reference": "Van Leer, B. (1979). Towards the Ultimate Conservative Difference Scheme. V. A Second-Order Sequel to Godunov's Method. Journal of Computational Physics, 32(1), 101-136.",
+    "spatial_discretization": {
+      "scheme": "finite volume MUSCL-Hancock",
+      "Nx": 180,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_condition": "periodic",
+        "slope_limiter": "minmod"
+      }
+    },
+    "time_stepping": {
+      "method": "RK2",
+      "dt": 0.001,
+      "Nt": null,
+      "t_final": 0.3,
+      "explicit_or_implicit": "explicit",
+      "order": 2,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_07_spectral_element_p3_implicit_bdf2",
+    "description": "Spectral element method with polynomial degree 3 for spatial discretization and periodic BCs, combined with second-order implicit backward differentiation formula (BDF2) time stepping.",
+    "literature_reference": "Patera, A. T. (1984). A spectral element method for fluid dynamics: laminar flow in a channel expansion. Journal of Computational Physics, 54(3), 468-488.",
+    "spatial_discretization": {
+      "scheme": "spectral element",
+      "Nx": 40,
+      "Ny": null,
+      "Nz": null,
+      "order": 4,
+      "extra_parameters": {
+        "boundary_condition": "periodic",
+        "polynomial_degree": 3
+      }
+    },
+    "time_stepping": {
+      "method": "BDF2",
+      "dt": 0.01,
+      "Nt": null,
+      "t_final": 0.3,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_08_finite_difference_weno3_runge_kutta3",
+    "description": "Third-order WENO finite difference scheme for spatial discretization with periodic BCs, combined with third-order explicit SSP Runge-Kutta time stepping.",
+    "literature_reference": "Shu, C.-W., & Osher, S. (1988). Efficient Implementation of Essentially Non-oscillatory Shock-Capturing Schemes. Journal of Computational Physics, 77(2), 439-471.",
+    "spatial_discretization": {
+      "scheme": "finite difference WENO3",
+      "Nx": 256,
+      "Ny": null,
+      "Nz": null,
+      "order": 3,
+      "extra_parameters": {
+        "boundary_condition": "periodic"
+      }
+    },
+    "time_stepping": {
+      "method": "SSP RK3",
+      "dt": 0.0007,
+      "Nt": null,
+      "t_final": 0.3,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_09_finite_volume_godunov_first_order_explicit",
+    "description": "First-order Godunov finite volume scheme with exact Riemann solver for spatial discretization and periodic BCs, combined with forward Euler explicit time stepping.",
+    "literature_reference": "Godunov, S. K. (1959). A difference method for numerical calculation of discontinuous solutions of the equations of hydrodynamics. Matematicheskii Sbornik, 47(3), 271-306.",
+    "spatial_discretization": {
+      "scheme": "finite volume Godunov",
+      "Nx": 150,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "boundary_condition": "periodic",
+        "riemann_solver": "exact"
+      }
+    },
+    "time_stepping": {
+      "method": "forward Euler",
+      "dt": 0.0004,
+      "Nt": null,
+      "t_final": 0.3,
+      "explicit_or_implicit": "explicit",
+      "order": 1,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "plan_10_discontinuous_galerkin_p1_implicit_sdirk2",
+    "description": "Discontinuous Galerkin method with polynomial degree 1 for spatial discretization and periodic BCs, combined with second-order implicit singly diagonally implicit Runge-Kutta (SDIRK2) time stepping.",
+    "literature_reference": "Higueras, I. (2006). A review on Runge-Kutta methods for stiff problems: Stability and implementation issues. Journal of Computational and Applied Mathematics, 199(2), 265-276.",
+    "spatial_discretization": {
+      "scheme": "discontinuous Galerkin",
+      "Nx": 100,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "boundary_condition": "periodic",
+        "polynomial_degree": 1
+      }
+    },
+    "time_stepping": {
+      "method": "SDIRK2",
+      "dt": 0.005,
+      "Nt": null,
+      "t_final": 0.3,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {}
+    }
+  }
+]

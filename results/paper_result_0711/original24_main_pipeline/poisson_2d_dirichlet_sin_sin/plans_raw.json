@@ -1,0 +1,261 @@
+[
+  {
+    "plan_id": "fd_2nd_order_uniform_50x50",
+    "description": "Second-order central finite difference discretization on a uniform 50x50 grid with direct sparse solver.",
+    "literature_reference": "Strikwerda (2004), finite-difference elliptic discretizations.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 50,
+      "Ny": 50,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_type": "uniform",
+        "stencil": "5-point Laplacian"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "fd_4th_order_uniform_50x50",
+    "description": "Fourth-order accurate finite difference discretization on uniform 50x50 grid using 9-point stencil for Laplacian.",
+    "literature_reference": "Strikwerda (2004), higher-order finite difference schemes for elliptic problems.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 50,
+      "Ny": 50,
+      "Nz": null,
+      "order": 4,
+      "extra_parameters": {
+        "grid_type": "uniform",
+        "stencil": "9-point Laplacian"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "fem_linear_triangular_mesh_10000_elements",
+    "description": "Linear Lagrange finite element method on a triangular mesh with ~10,000 elements using direct sparse solver.",
+    "literature_reference": "Brenner & Scott (2008), conforming Galerkin finite elements.",
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": null,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "element_type": "triangular",
+        "mesh_elements": 10000,
+        "mesh_generation": "uniform refinement"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "fem_quadratic_triangular_mesh_2500_elements",
+    "description": "Quadratic Lagrange finite element method on a triangular mesh with ~2,500 elements for higher accuracy.",
+    "literature_reference": "Brenner & Scott (2008), higher-order conforming finite elements.",
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": null,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "element_type": "triangular",
+        "mesh_elements": 2500,
+        "mesh_generation": "uniform refinement"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "fem_linear_quadrilateral_mesh_100x100",
+    "description": "Linear Lagrange finite element method on a structured quadrilateral mesh with 100x100 elements.",
+    "literature_reference": "Brenner & Scott (2008), conforming Galerkin finite elements.",
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 100,
+      "Ny": 100,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "element_type": "quadrilateral",
+        "mesh_generation": "structured grid"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "spectral_chebyshev_32x32",
+    "description": "Chebyshev spectral collocation method with 32x32 points for high-accuracy solution of Poisson with Dirichlet BCs.",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "spectral",
+      "Nx": 32,
+      "Ny": 32,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "basis": "Chebyshev polynomials",
+        "collocation_type": "Gauss-Lobatto"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "multigrid_fd_2nd_order_128x128",
+    "description": "Second-order finite difference discretization on 128x128 grid solved with geometric multigrid for efficient elliptic solve.",
+    "literature_reference": "Strikwerda (2004), finite-difference elliptic discretizations.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 128,
+      "Ny": 128,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_type": "uniform",
+        "stencil": "5-point Laplacian",
+        "solver": "geometric multigrid"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "fem_discontinuous_linear_triangular_5000_elements",
+    "description": "Discontinuous Galerkin finite element method with linear basis on triangular mesh with 5000 elements.",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": null,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "element_type": "triangular",
+        "method_variant": "discontinuous Galerkin",
+        "mesh_elements": 5000
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "finite_volume_cell_centered_50x50",
+    "description": "Cell-centered finite volume method on 50x50 uniform grid with second-order accurate flux approximation for Poisson.",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "finite_volume",
+      "Nx": 50,
+      "Ny": 50,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "grid_type": "uniform",
+        "flux_approximation": "second-order central differences"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  {
+    "plan_id": "fem_mixed_method_raviart_thomas_order1",
+    "description": "Mixed finite element method using Raviart-Thomas elements of order 1 for flux and pressure on triangular mesh with 4000 elements.",
+    "literature_reference": null,
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": null,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "element_type": "triangular",
+        "method_variant": "mixed FEM",
+        "mixed_spaces": [
+          "Raviart-Thomas order 1",
+          "piecewise constant"
+        ],
+        "mesh_elements": 4000
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  }
+]

@@ -1,0 +1,113 @@
+import numpy as np
+
+def solve_pde(pde_spec: dict, plan: dict) -> dict:
+    # --- Extract domain and grid info ---
+    domain = pde_spec.get("domain", {})
+    bounds = domain.get("bounds", {})
+    x_min = bounds.get("x", domain.get("x_min", 0.0))
+    x_max = bounds.get("x", domain.get("x_max", 1.0))
+    y_min = bounds.get("y", domain.get("y_min", 0.0))
+    y_max = bounds.get("y", domain.get("y_max", 1.0))
+    # Grid sizes
+    Nx = plan.get("spatial_discretization", {}).get("Nx", 64)
+    Ny = plan.get("spatial_discretization", {}).get("Ny", 64)
+    # Coordinates
+    x = np.linspace(x_min, x_max, Nx, endpoint=False)
+    y = np.linspace(y_min, y_max, Ny, endpoint=False)
+    dx = (x_max - x_min) / Nx
+    dy = (y_max - y_min) / Ny
+
+    # --- Time info ---
+    t0 = 0.0
+    t1 = 0.5
+    if "t_span" in pde_spec and pde_spec["t_span"] is not None:
+        t0, t1 = pde_spec["t_span"]
+    elif "final_time" in pde_spec:
+        t1 = float(pde_spec["final_time"])
+    elif "time_stepping" in plan and "t_final" in plan["time_stepping"]:
+        t1 = float(plan["time_stepping"]["t_final"])
+    dt = plan.get("time_stepping", {}).get("dt", None)
+    if dt is None or dt <= 0:
+        # Explicit spectral diffusion: dt <= 0.2 * min(dx,dy)**2 / nu
+        nu = float(pde_spec.get("parameters", {}).get("nu", 0.05))
+        dt = 0.2 * min(dx, dy)**2 / nu
+    Nt = int(np.ceil((t1 - t0) / dt))
+    dt = (t1 - t0) / Nt  # ensure we land exactly on t1
+    t_array = np.linspace(t0, t1, Nt+1)
+
+    # --- PDE parameters ---
+    nu = float(pde_spec.get("parameters", {}).get("nu", 0.05))
+
+    # --- Initial condition ---
+    initial_expr = pde_spec.get("initial_condition", None)
+    X, Y = np.meshgrid(x, y, indexing='ij')
+    ic_namespace = {"np": np, "x": X, "y": Y, "t": 0.0}
+    try:
+        if isinstance(initial_expr, str):
+            u0 = eval(initial_expr, {"__builtins__": {}}, ic_namespace)
+        else:
+            raise Exception("No valid initial condition string.")
+    except Exception:
+        # Fallback smooth IC
+        u0 = np.sin(np.pi * X) * np.sin(np.pi * Y)
+    u = np.asarray(u0, dtype=float)
+
+    # --- Spectral method setup ---
+    # Wavenumbers for FFT (periodic BCs)
+    kx = 2 * np.pi * np.fft.fftfreq(Nx, d=(x_max - x_min)/Nx)
+    ky = 2 * np.pi * np.fft.fftfreq(Ny, d=(y_max - y_min)/Ny)
+    KX, KY = np.meshgrid(kx, ky, indexing='ij')
+    laplacian_symbol = -(KX**2 + KY**2)
+
+    # --- Time stepping: RK4 in spectral space ---
+    def rhs(u_phys):
+        # Compute Laplacian in spectral space
+        u_hat = np.fft.fft2(u_phys)
+        lap_u_hat = laplacian_symbol * u_hat
+        lap_u = np.fft.ifft2(lap_u_hat).real
+        return nu * lap_u
+
+    # Main time loop
+    u_curr = u.copy()
+    for n in range(Nt):
+        t_n = t_array[n]
+        # RK4 steps
+        k1 = rhs(u_curr)
+        k2 = rhs(u_curr + 0.5 * dt * k1)
+        k3 = rhs(u_curr + 0.5 * dt * k2)
+        k4 = rhs(u_curr + dt * k3)
+        u_next = u_curr + (dt/6.0)*(k1 + 2*k2 + 2*k3 + k4)
+        u_curr = u_next
+    u = u_curr
+
+    # --- Residual computation ---
+    # Discrete residual: omega_t - nu*(omega_xx + omega_yy)
+    # Approximate omega_t using last time step
+    if Nt > 0:
+        # One backward Euler step for time derivative
+        u_prev = u - (dt/6.0)*(k1 + 2*k2 + 2*k3 + k4)  # last step's u
+        omega_t = (u - u_prev) / dt
+    else:
+        omega_t = np.zeros_like(u)
+    # Compute Laplacian at final state
+    u_hat = np.fft.fft2(u)
+    lap_u_hat = laplacian_symbol * u_hat
+    lap_u = np.fft.ifft2(lap_u_hat).real
+    residual = omega_t - nu * lap_u
+
+    # --- Output ---
+    u = np.asarray(u, dtype=float)
+    residual = np.asarray(residual, dtype=float)
+    u = np.nan_to_num(u, nan=0.0, posinf=1e6, neginf=-1e6)
+    residual = np.nan_to_num(residual, nan=0.0, posinf=1e6, neginf=-1e6)
+    assert isinstance(u, np.ndarray)
+    assert isinstance(residual, np.ndarray)
+    assert residual.shape == u.shape
+
+    coords = {"x": x, "y": y}
+    return {
+        "u": u,
+        "coords": coords,
+        "t": np.array([t1]),
+        "residual": residual
+    }

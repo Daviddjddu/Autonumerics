@@ -1,0 +1,52 @@
+[
+  {
+    "plan_id": "plan_01_fem_unstructured",
+    "score": 88,
+    "rationale": "Unstructured FEM with mesh grading near the crack tip is a robust and standard approach for singularities in complex domains. It is accurate and flexible, though implementation and mesh generation require care."
+  },
+  {
+    "plan_id": "plan_02_fem_higher_order",
+    "score": 90,
+    "rationale": "Higher-order FEM (P2) on a refined mesh offers improved accuracy for the same degrees of freedom, especially near singularities, and is well-supported in modern FEM codes. Slightly higher computational cost, but overall highly suitable."
+  },
+  {
+    "plan_id": "plan_03_fem_singularity_enriched",
+    "score": 93,
+    "rationale": "XFEM with singular enrichment is specifically designed for crack-tip problems, providing high accuracy without excessive mesh refinement. Implementation is more complex, but for this problem it is likely the most accurate and efficient."
+  },
+  {
+    "plan_id": "plan_04_fdm_body_fitted",
+    "score": 75,
+    "rationale": "Body-fitted FDM can handle the geometry and singularity with grid clustering, but mesh generation is challenging and accuracy near the crack tip may lag behind FEM/XFEM. Computational cost is moderate."
+  },
+  {
+    "plan_id": "plan_05_fdm_embedded_interface",
+    "score": 80,
+    "rationale": "Immersed interface FDM is effective for internal boundaries and singularities, with easier grid generation than body-fitted FDM. Accuracy is good, though not as high as FEM/XFEM for strong singularities."
+  },
+  {
+    "plan_id": "plan_06_spectral_element",
+    "score": 85,
+    "rationale": "Spectral element methods offer high accuracy and efficiency, especially with mesh refinement near singularities. Implementation is more involved, particularly for nontrivial domains, but overall very suitable."
+  },
+  {
+    "plan_id": "plan_07_boundary_element_method",
+    "score": 82,
+    "rationale": "BEM is efficient for Laplace problems with complex boundaries, reducing dimensionality. Handling the slit and singularity requires careful panel refinement, but the method is well-suited and computationally attractive."
+  },
+  {
+    "plan_id": "plan_08_meshless_rbf",
+    "score": 70,
+    "rationale": "Meshless RBF methods are flexible and can cluster nodes near the singularity, but may suffer from ill-conditioning and high computational cost for large node counts. Implementation is straightforward but less standard for crack-tip problems."
+  },
+  {
+    "plan_id": "plan_09_fvm_body_fitted",
+    "score": 72,
+    "rationale": "FVM on a body-fitted grid can handle the geometry and singularity, but mesh generation is nontrivial and accuracy may be lower than FEM/XFEM. Computational cost is moderate."
+  },
+  {
+    "plan_id": "plan_10_singular_function_boundary_integral",
+    "score": 91,
+    "rationale": "Boundary integral methods with singular function expansions are highly accurate for crack-tip problems, efficiently capturing the singularity with fewer unknowns. Implementation is advanced but very well-suited for this PDE."
+  }
+]
