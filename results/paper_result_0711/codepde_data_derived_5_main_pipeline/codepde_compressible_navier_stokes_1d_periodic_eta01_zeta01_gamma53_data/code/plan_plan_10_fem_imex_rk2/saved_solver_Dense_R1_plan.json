@@ -1,0 +1,48 @@
+{
+  "plan_id": "plan_10_fem_imex_rk2",
+  "description": "Finite element spatial discretization with IMEX RK2 time stepping: explicit for nonlinear convective terms, implicit for viscous terms.",
+  "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+  "spatial_discretization": {
+    "scheme": "fem",
+    "Nx": 150,
+    "Ny": null,
+    "Nz": null,
+    "order": 2,
+    "extra_parameters": {
+      "element_type": "quadratic",
+      "periodic": true,
+      "domain_bounds": [
+        -1.0,
+        1.0
+      ]
+    }
+  },
+  "time_stepping": {
+    "method": "IMEX RK2",
+    "dt": 0.005,
+    "Nt": 200,
+    "t_final": 1.0,
+    "explicit_or_implicit": "semi-implicit",
+    "order": 2,
+    "extra_parameters": {
+      "implicit_solver": "iterative",
+      "output_dt": 0.01
+    }
+  },
+  "_plan_evaluation": {
+    "plan_id": "plan_10_fem_imex_rk2",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  "_llm_score": 100,
+  "_llm_score_rationale": "Accepted; IMEX time stepping with FEM spatial discretization provides stability, accuracy, and efficiency for the mixed-type PDE with periodic BCs."
+}

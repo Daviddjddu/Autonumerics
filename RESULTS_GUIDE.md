@@ -3,6 +3,16 @@
 This file is the entry point for auditing a manuscript against the released
 AutoNumerics results. It does not introduce another copy of any result table.
 
+## Revised manuscript
+
+This guide describes the results of the original submission. In the revised
+manuscript, all 24 main-benchmark problems are scored by the relative L2 error
+with one program, and the oracle-free selection uses numerical evidence. For
+the main benchmark, the comparison with direct GPT generation, and all
+controlled experiments, use the files listed in `revision/README.md`; they
+supersede `original24_main`, `direct_gpt` and the Blind Evaluator selections
+described below. The paired ablations and the CodePDE cases are unchanged.
+
 ## Source Of Truth
 
 Read these files in order:
@@ -86,6 +96,14 @@ speedup.
   positivity-preserving.
 - Blind Evaluator agreement and error-rank results are a separate selector
   analysis; they do not replace the frozen primary evaluator selections.
+- The CodePDE compressible Navier--Stokes run under
+  `codepde_data_derived_5_main_pipeline/` is the run of 2026-07-27 with
+  `Gamma=5/3`, as stated in the problem. It is the run evaluated in
+  `residual_evaluation/evaluations/codepde5/` and reported in the paper. It
+  replaces an earlier run (2026-07-11) in which the problem statement was
+  parsed with `Gamma=5.0`; that run remains in the git history. The Blind
+  Evaluator records for this one problem (`blind_evaluator/codepde5/`) were
+  made on the earlier candidate pool and are not used in the paper.
 - Files under `results/provenance/` are raw execution-accounting inputs used
   to reconstruct incomplete top-level condition records. Historical path
   labels and superseded diagnostic fields inside those files are preserved

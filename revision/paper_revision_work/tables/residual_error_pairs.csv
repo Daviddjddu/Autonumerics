@@ -1,0 +1,15 @@
+problem_id,candidate_id,status,time,h,independent_residual,relative_l2,reason
+poisson_2d_dirichlet_sin_sin,plan_fd_2nd_order_uniform_50x50,paired,,0.02040816326530612,0.00017118796046940813,0.0003426222838694135,
+poisson_2d_dirichlet_sin_sin,plan_fd_4th_order_uniform_50x50,paired,,0.02040816326530612,0.0003424345416128454,0.0006852914929234081,
+poisson_2d_dirichlet_sin_sin,plan_fem_linear_triangular_mesh_10000_elements,paired,,0.01,4.111827874589123e-05,8.225076222481048e-05,
+poisson_2d_dirichlet_sin_sin,plan_finite_volume_cell_centered_50x50,paired,,0.019999999999999997,0.0001576399684560999,0.04689647768975642,
+poisson_2d_dirichlet_sin_sin,plan_spectral_chebyshev_32x32,unavailable,,,,,unsupported_realized_grid
+heat_1d_neumann_cosine,plan_plan_fd_crank_nicolson_mediumres,paired,0.1,0.010101010101010102,4.1618253571793697e-05,8.27999469853184e-06,
+heat_1d_neumann_cosine,plan_plan_fem_quadratic_highres,paired,0.1,0.008403361344537815,2.8702529505627225e-05,5.730120115955721e-06,
+heat_1d_neumann_cosine,plan_plan_imex_spectral_mediumres,unavailable,,,,,unsupported_realized_grid
+heat_1d_neumann_cosine,plan_plan_spectral_chebyshev_mediumres,unavailable,,,,,unsupported_realized_grid
+wave_1d_dirichlet_sine,plan_plan_fd_2ndorder_leapfrog,paired,1.25,0.010101010101010102,8.050348318901676e-05,0.00015466392070736506,
+wave_1d_dirichlet_sine,plan_plan_fd_4thorder_runge_kutta,paired,1.25,0.005025125628140704,4.112371971060206e-05,1.7194302992155193e-09,
+wave_1d_dirichlet_sine,plan_plan_fem_linear_crank_nicolson,paired,1.25,0.02040816326530612,0.002068927080264876,0.009103577805585919,
+wave_1d_dirichlet_sine,plan_plan_fem_quadratic_implicit_midpoint,paired,1.25,0.012658227848101266,0.00010442782044785837,0.004174416733254196,
+wave_1d_dirichlet_sine,plan_plan_spectral_chebyshev_runge_kutta,unavailable,,,,,unsupported_realized_grid

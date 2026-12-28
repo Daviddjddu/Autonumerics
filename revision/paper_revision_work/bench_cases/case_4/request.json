@@ -1,0 +1,137 @@
+{
+  "spec": {
+    "equation_type": "elliptic",
+    "governing_equation": "-(u_xx + u_yy) - 900*u = 0",
+    "spatial_dimension": 2,
+    "time_dependent": false,
+    "spatial_variables": [
+      "x",
+      "y"
+    ],
+    "time_variable": null,
+    "t_span": null,
+    "final_time": null,
+    "domain": {
+      "bounds": {
+        "x": [
+          -1.0,
+          1.0
+        ],
+        "y": [
+          -1.0,
+          1.0
+        ]
+      },
+      "geometry": "annulus",
+      "domain_mask": "0.5 < np.sqrt(x**2 + y**2) < 1.0",
+      "x_min": -1.0,
+      "x_max": 1.0,
+      "y_min": -1.0,
+      "y_max": 1.0
+    },
+    "initial_condition": null,
+    "boundary_conditions": {
+      "type": "Dirichlet",
+      "values": {
+        "r=0.5": "-0.19401825782012266 * np.cos(3 * np.arctan2(y, x))",
+        "r=1": "0.129211228759725 * np.cos(3 * np.arctan2(y, x))"
+      }
+    },
+    "parameters": {},
+    "source_terms": {},
+    "missing_required_information": [],
+    "notes": "Boundary conditions are specified in polar coordinates (r, theta), but the mapping from (x, y) to theta is assumed to be theta = arctan2(y, x) for evaluation on the Cartesian grid.",
+    "problem_features": [
+      {
+        "name": "spatial_dimension",
+        "value": 2.0,
+        "description": "Number of spatial dimensions"
+      },
+      {
+        "name": "operator_order",
+        "value": 2.0,
+        "description": "Highest stated spatial derivative order"
+      },
+      {
+        "name": "time_dependent",
+        "value": 0.0,
+        "description": "Whether the PDE evolves in time"
+      },
+      {
+        "name": "linear",
+        "value": 0.0,
+        "description": "Whether the PDE is linear"
+      },
+      {
+        "name": "stiff",
+        "value": 0.0,
+        "description": "Whether stiffness is indicated"
+      },
+      {
+        "name": "periodic_bc",
+        "value": 0.0,
+        "description": "Whether periodic boundary conditions are present"
+      },
+      {
+        "name": "parameter_count",
+        "value": 0.0,
+        "description": "Number of explicit PDE parameters"
+      },
+      {
+        "name": "transport_dominated_hint",
+        "value": 0.0,
+        "description": "Whether transport or conservation structure appears"
+      },
+      {
+        "name": "diffusion_dominated_hint",
+        "value": 1.0,
+        "description": "Whether diffusion or elliptic structure appears"
+      },
+      {
+        "name": "wave_like_hint",
+        "value": 0.0,
+        "description": "Whether oscillatory or wave structure appears"
+      },
+      {
+        "name": "reaction_term_hint",
+        "value": 0.0,
+        "description": "Whether a reaction/source mechanism appears"
+      },
+      {
+        "name": "high_order_operator_hint",
+        "value": 0.0,
+        "description": "Whether higher-order spatial operators are likely"
+      }
+    ],
+    "description": "Solve -Δu-900*u=0 on 0.5<r<1. On r=0.5 prescribe -0.19401825782012266*cos(3*theta), and on r=1 prescribe 0.129211228759725*cos(3*theta). Return the field on Cartesian x,y axes covering [-1,1]^2. Values outside the annulus are ignored by the evaluator."
+  },
+  "plan": {
+    "plan_id": "plan_05",
+    "description": "[COARSE PRE-CHECK] Conforming linear finite element (P1) method on an unstructured triangular mesh fitted to the annulus. Dirichlet BCs imposed on mesh boundary nodes.",
+    "literature_reference": "Brenner & Scott (2008), conforming Galerkin finite elements.",
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 1000,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "element_type": "P1 (linear)",
+        "mesh_type": "unstructured triangular",
+        "mesh_generation": "annulus-fitted",
+        "boundary_condition_application": "strong"
+      }
+    },
+    "time_stepping": {
+      "method": null,
+      "dt": null,
+      "Nt": null,
+      "t_final": null,
+      "explicit_or_implicit": null,
+      "order": null,
+      "extra_parameters": {}
+    }
+  },
+  "timeout": 120,
+  "target_time": null
+}

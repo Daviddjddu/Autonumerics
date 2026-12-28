@@ -1,0 +1,350 @@
+{
+  "candidate_A": {
+    "plan_id": "plan_02_fv_godunov_tvd_runge_kutta",
+    "code": "results/paper_result_0711/original24_main_pipeline/advection_2d_periodic_sin/code/plan_plan_02_fv_godunov_tvd_runge_kutta/saved_solver_Dense_R1_run.py",
+    "base": "succeeded",
+    "code_sha256": "955b20cf19bc641228ca34acdcec54b5621b30a5b9023ec7b36817d8f606de68",
+    "base_seconds": 0.07601416599936783,
+    "numerical_diagnostics": {
+      "available": {
+        "output_sanity": {
+          "all_finite": true,
+          "min": -0.891362671882419,
+          "max": 0.891362671882419,
+          "mean_abs": 0.35864393589259325,
+          "shape": [
+            1,
+            80,
+            80
+          ]
+        },
+        "self_convergence": {
+          "status": "computed",
+          "levels_fine_to_coarse": [
+            "base",
+            "half",
+            "v1_coarse_precheck"
+          ],
+          "grid_shapes_fine_to_coarse": [
+            [
+              80,
+              80
+            ],
+            [
+              40,
+              40
+            ],
+            [
+              20,
+              20
+            ]
+          ],
+          "mean_spacing_fine_to_coarse": [
+            0.0125,
+            0.025,
+            0.049999999999999996
+          ],
+          "relative_difference_fine_vs_middle": 0.11550511658806446,
+          "relative_difference_middle_vs_coarse": 0.17402066985993764,
+          "scaled_parameters": {
+            "v1_coarse_precheck": [
+              "v1_coarse_precheck"
+            ],
+            "half": [
+              "half"
+            ]
+          },
+          "observed_order": 0.5913019161129107,
+          "estimated_relative_discretization_error_of_base": 0.1857509602172922
+        },
+        "cross_candidate_agreement": {
+          "other_candidates_compared": 4,
+          "median_relative_difference_to_others": 0.11762608380533482,
+          "min_relative_difference_to_others": 0.11408963038771877,
+          "others_within_1e-3": 0,
+          "others_within_1e-2": 0,
+          "others_within_1e-1": 0
+        }
+      },
+      "missing": []
+    }
+  },
+  "candidate_B": {
+    "plan_id": "plan_10_fv_high_order_tvd_runge_kutta",
+    "code": "results/paper_result_0711/original24_main_pipeline/advection_2d_periodic_sin/code/plan_plan_10_fv_high_order_tvd_runge_kutta/saved_solver_Dense_R1_run.py",
+    "base": "succeeded",
+    "code_sha256": "4450bce86234a7215fb96e2f0d8697a1a1764a255b09ca92c22349f047d9fbf3",
+    "base_seconds": 0.40342395901097916,
+    "numerical_diagnostics": {
+      "available": {
+        "output_sanity": {
+          "all_finite": true,
+          "min": -0.9848051617637352,
+          "max": 0.9848051617637352,
+          "mean_abs": 0.40496146005729344,
+          "shape": [
+            1,
+            100,
+            100
+          ]
+        },
+        "self_convergence": {
+          "status": "computed",
+          "levels_fine_to_coarse": [
+            "base",
+            "half",
+            "v1_coarse_precheck"
+          ],
+          "grid_shapes_fine_to_coarse": [
+            [
+              100,
+              100
+            ],
+            [
+              50,
+              50
+            ],
+            [
+              25,
+              25
+            ]
+          ],
+          "mean_spacing_fine_to_coarse": [
+            0.01,
+            0.02,
+            0.04
+          ],
+          "relative_difference_fine_vs_middle": 0.00964845352227469,
+          "relative_difference_middle_vs_coarse": 0.02978450577697528,
+          "scaled_parameters": {
+            "v1_coarse_precheck": [
+              "v1_coarse_precheck"
+            ],
+            "half": [
+              "half"
+            ]
+          },
+          "observed_order": 1.6261923928849407,
+          "estimated_relative_discretization_error_of_base": 0.004615619278406439
+        },
+        "cross_candidate_agreement": {
+          "other_candidates_compared": 4,
+          "median_relative_difference_to_others": 0.062000677438893176,
+          "min_relative_difference_to_others": 0.004121602034572076,
+          "others_within_1e-3": 0,
+          "others_within_1e-2": 2,
+          "others_within_1e-1": 2
+        }
+      },
+      "missing": []
+    }
+  },
+  "candidate_C": {
+    "plan_id": "plan_05_fv_weno5_explicit_ssprk",
+    "code": "results/paper_result_0711/original24_main_pipeline/advection_2d_periodic_sin/code/plan_plan_05_fv_weno5_explicit_ssprk/saved_solver_Dense_R1_run.py",
+    "base": "succeeded",
+    "code_sha256": "40b025e5ce045d9110d4df3844b14f4343af5eb65d8e64051968d8762257f5f4",
+    "base_seconds": 11.30937679199269,
+    "numerical_diagnostics": {
+      "available": {
+        "output_sanity": {
+          "all_finite": true,
+          "min": -0.9993147742632322,
+          "max": 0.9993147742632323,
+          "mean_abs": 0.4053773092661768,
+          "shape": [
+            1,
+            120,
+            120
+          ]
+        },
+        "self_convergence": {
+          "status": "computed",
+          "levels_fine_to_coarse": [
+            "base",
+            "half",
+            "v1_coarse_precheck"
+          ],
+          "grid_shapes_fine_to_coarse": [
+            [
+              120,
+              120
+            ],
+            [
+              60,
+              60
+            ],
+            [
+              30,
+              30
+            ]
+          ],
+          "mean_spacing_fine_to_coarse": [
+            0.008333333333333333,
+            0.016666666666666666,
+            0.03333333333333333
+          ],
+          "relative_difference_fine_vs_middle": 0.002057400204125802,
+          "relative_difference_middle_vs_coarse": 0.0026758028116294283,
+          "scaled_parameters": {
+            "v1_coarse_precheck": [
+              "v1_coarse_precheck"
+            ],
+            "half": [
+              "half"
+            ]
+          },
+          "observed_order": 0.3791493498920331,
+          "estimated_relative_discretization_error_of_base": 0.006798352455619906
+        },
+        "cross_candidate_agreement": {
+          "other_candidates_compared": 4,
+          "median_relative_difference_to_others": 0.06162170081133224,
+          "min_relative_difference_to_others": 0.004121602034572076,
+          "others_within_1e-3": 0,
+          "others_within_1e-2": 2,
+          "others_within_1e-1": 2
+        }
+      },
+      "missing": []
+    }
+  },
+  "candidate_D": {
+    "plan_id": "plan_06_fd_central_implicit_crank_nicolson",
+    "code": "results/paper_result_0711/original24_main_pipeline/advection_2d_periodic_sin/code/plan_plan_06_fd_central_implicit_crank_nicolson/saved_solver_Dense_R1_run.py",
+    "base": "succeeded",
+    "code_sha256": "4c133a6f90f349971d6f85bdddaa86022c90063a4c69fb930386dd5c51e736ac",
+    "base_seconds": 0.002900082996347919,
+    "numerical_diagnostics": {
+      "available": {
+        "output_sanity": {
+          "all_finite": true,
+          "min": -0.9999999958282676,
+          "max": 0.9999999958282676,
+          "mean_abs": 0.4048701852935784,
+          "shape": [
+            1,
+            80,
+            80
+          ]
+        },
+        "self_convergence": {
+          "status": "computed",
+          "levels_fine_to_coarse": [
+            "base",
+            "half",
+            "v1_coarse_precheck"
+          ],
+          "grid_shapes_fine_to_coarse": [
+            [
+              80,
+              80
+            ],
+            [
+              40,
+              40
+            ],
+            [
+              20,
+              20
+            ]
+          ],
+          "mean_spacing_fine_to_coarse": [
+            0.0125,
+            0.025,
+            0.05
+          ],
+          "relative_difference_fine_vs_middle": 3.5420876815995676e-16,
+          "relative_difference_middle_vs_coarse": 2.881220597772573e-16,
+          "scaled_parameters": {
+            "v1_coarse_precheck": [
+              "v1_coarse_precheck"
+            ],
+            "half": [
+              "half"
+            ]
+          },
+          "observed_order": -0.29791980208584934
+        },
+        "cross_candidate_agreement": {
+          "other_candidates_compared": 4,
+          "median_relative_difference_to_others": 1.4794224990426326,
+          "min_relative_difference_to_others": 1.3969162358121654,
+          "others_within_1e-3": 0,
+          "others_within_1e-2": 0,
+          "others_within_1e-1": 0
+        }
+      },
+      "missing": []
+    }
+  },
+  "candidate_E": {
+    "plan_id": "plan_09_spectral_fourier_imex_euler",
+    "code": "results/paper_result_0711/original24_main_pipeline/advection_2d_periodic_sin/code/plan_plan_09_spectral_fourier_imex_euler/saved_solver_Dense_R1_run.py",
+    "base": "succeeded",
+    "code_sha256": "c057b8a1920686115be738952d03490cca9993da5619562a2f68c222fa36d7e1",
+    "base_seconds": 0.01769875001627952,
+    "numerical_diagnostics": {
+      "available": {
+        "output_sanity": {
+          "all_finite": true,
+          "min": -1.0049106008682267,
+          "max": 1.0049106008680453,
+          "mean_abs": 0.4082027341181656,
+          "shape": [
+            1,
+            64,
+            64
+          ]
+        },
+        "self_convergence": {
+          "status": "computed",
+          "levels_fine_to_coarse": [
+            "base",
+            "half",
+            "v1_coarse_precheck"
+          ],
+          "grid_shapes_fine_to_coarse": [
+            [
+              64,
+              64
+            ],
+            [
+              32,
+              32
+            ],
+            [
+              16,
+              16
+            ]
+          ],
+          "mean_spacing_fine_to_coarse": [
+            0.015625,
+            0.03125,
+            0.0625
+          ],
+          "relative_difference_fine_vs_middle": 5.724418799119988e-13,
+          "relative_difference_middle_vs_coarse": 1.0971195662532231e-15,
+          "scaled_parameters": {
+            "v1_coarse_precheck": [
+              "v1_coarse_precheck"
+            ],
+            "half": [
+              "half"
+            ]
+          },
+          "observed_order": -9.027264651372136
+        },
+        "cross_candidate_agreement": {
+          "other_candidates_compared": 4,
+          "median_relative_difference_to_others": 0.065039752326026,
+          "min_relative_difference_to_others": 0.008159014173979257,
+          "others_within_1e-3": 0,
+          "others_within_1e-2": 2,
+          "others_within_1e-1": 2
+        }
+      },
+      "missing": []
+    }
+  }
+}

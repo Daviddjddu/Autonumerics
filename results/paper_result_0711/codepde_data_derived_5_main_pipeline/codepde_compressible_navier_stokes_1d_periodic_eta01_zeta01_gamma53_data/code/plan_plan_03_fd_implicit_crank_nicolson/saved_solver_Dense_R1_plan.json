@@ -1,29 +1,32 @@
 {
   "plan_id": "plan_03_fd_implicit_crank_nicolson",
-  "description": "Second-order finite difference spatial discretization with implicit Crank-Nicolson time stepping for viscous terms",
+  "description": "Second-order finite difference spatial discretization with implicit Crank-Nicolson time stepping to handle viscous terms stably.",
   "literature_reference": "Strikwerda (2004), Crank-Nicolson for parabolic PDEs.",
   "spatial_discretization": {
     "scheme": "finite_difference",
-    "Nx": 256,
+    "Nx": 150,
     "Ny": null,
     "Nz": null,
     "order": 2,
     "extra_parameters": {
+      "stencil": "centered",
       "periodic": true,
-      "stencil": "central"
+      "domain_bounds": [
+        -1.0,
+        1.0
+      ]
     }
   },
   "time_stepping": {
     "method": "Crank-Nicolson",
-    "dt": 0.005,
-    "Nt": 200,
+    "dt": 0.01,
+    "Nt": 100,
     "t_final": 1.0,
     "explicit_or_implicit": "implicit",
     "order": 2,
     "extra_parameters": {
-      "output_dt": 0.01,
-      "nonlinear_solver": "Newton",
-      "linear_solver": "GMRES"
+      "linear_solver": "direct",
+      "output_dt": 0.01
     }
   },
   "_plan_evaluation": {
@@ -41,5 +44,5 @@
     "stability_proxies": {}
   },
   "_llm_score": 100,
-  "_llm_score_rationale": "Accepted in plan evaluation; implicit Crank-Nicolson is highly stable and accurate for diffusion-dominated problems, with no structural incompatibilities."
+  "_llm_score_rationale": "Accepted; implicit Crank-Nicolson is highly stable and accurate for diffusion-dominated PDEs, with good efficiency and suitability for the problem structure."
 }

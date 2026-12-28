@@ -1,0 +1,352 @@
+{
+  "candidate_A": {
+    "plan_id": "plan_fem_linear_tri_50x50",
+    "code": "results/paper_result_0711/original24_main_pipeline/laplace_2d_dirichlet_harmonic/code/plan_plan_fem_linear_tri_50x50/saved_solver_Dense_R1_run.py",
+    "base": "succeeded",
+    "code_sha256": "100f02b53c18627455c36f30e83f7e5679d3a31f8911cef97eb5a35c19834f2d",
+    "base_seconds": 0.1467775829951279,
+    "numerical_diagnostics": {
+      "available": {
+        "output_sanity": {
+          "all_finite": true,
+          "min": 0.0,
+          "max": 0.9994862162006879,
+          "mean_abs": 0.18477520484164842,
+          "shape": [
+            1,
+            50,
+            50
+          ]
+        },
+        "self_convergence": {
+          "status": "computed",
+          "levels_fine_to_coarse": [
+            "base",
+            "half",
+            "v1_coarse_precheck"
+          ],
+          "grid_shapes_fine_to_coarse": [
+            [
+              50,
+              50
+            ],
+            [
+              25,
+              25
+            ],
+            [
+              16,
+              16
+            ]
+          ],
+          "mean_spacing_fine_to_coarse": [
+            0.02040816326530612,
+            0.041666666666666664,
+            0.06666666666666667
+          ],
+          "relative_difference_fine_vs_middle": 0.0012929123717268691,
+          "relative_difference_middle_vs_coarse": 0.0016662370022287477,
+          "scaled_parameters": {
+            "v1_coarse_precheck": [
+              "v1_coarse_precheck"
+            ],
+            "half": [
+              "half"
+            ]
+          },
+          "observed_order": 0.4285806277783727,
+          "estimated_relative_discretization_error_of_base": 0.004480239918360814
+        },
+        "cross_candidate_agreement": {
+          "other_candidates_compared": 4,
+          "median_relative_difference_to_others": 0.0002887360941507919,
+          "min_relative_difference_to_others": 8.205244341392133e-06,
+          "others_within_1e-3": 4,
+          "others_within_1e-2": 4,
+          "others_within_1e-1": 4
+        }
+      },
+      "missing": []
+    }
+  },
+  "candidate_B": {
+    "plan_id": "plan_fd_loworder_50x50",
+    "code": "results/paper_result_0711/original24_main_pipeline/laplace_2d_dirichlet_harmonic/code/plan_plan_fd_loworder_50x50/saved_solver_Dense_R1_run.py",
+    "base": "succeeded",
+    "code_sha256": "f1ce55e7e3470a3521c5624a199e46ea9ec727f7723fd2821e78467917c551b8",
+    "base_seconds": 0.22114479099400342,
+    "numerical_diagnostics": {
+      "available": {
+        "output_sanity": {
+          "all_finite": true,
+          "min": 0.0,
+          "max": 0.9994862162006879,
+          "mean_abs": 0.18477337581726416,
+          "shape": [
+            1,
+            50,
+            50
+          ]
+        },
+        "self_convergence": {
+          "status": "computed",
+          "levels_fine_to_coarse": [
+            "base",
+            "half",
+            "v1_coarse_precheck"
+          ],
+          "grid_shapes_fine_to_coarse": [
+            [
+              50,
+              50
+            ],
+            [
+              25,
+              25
+            ],
+            [
+              16,
+              16
+            ]
+          ],
+          "mean_spacing_fine_to_coarse": [
+            0.02040816326530612,
+            0.041666666666666664,
+            0.06666666666666667
+          ],
+          "relative_difference_fine_vs_middle": 0.0012955312559472586,
+          "relative_difference_middle_vs_coarse": 0.0016669764627956203,
+          "scaled_parameters": {
+            "v1_coarse_precheck": [
+              "v1_coarse_precheck"
+            ],
+            "half": [
+              "half"
+            ]
+          },
+          "observed_order": 0.425911479816896,
+          "estimated_relative_discretization_error_of_base": 0.0045212343291751505
+        },
+        "cross_candidate_agreement": {
+          "other_candidates_compared": 4,
+          "median_relative_difference_to_others": 0.0002849662785232337,
+          "min_relative_difference_to_others": 8.205244341392133e-06,
+          "others_within_1e-3": 4,
+          "others_within_1e-2": 4,
+          "others_within_1e-1": 4
+        }
+      },
+      "missing": []
+    }
+  },
+  "candidate_C": {
+    "plan_id": "plan_fd_highorder_100x100",
+    "code": "results/paper_result_0711/original24_main_pipeline/laplace_2d_dirichlet_harmonic/code/plan_plan_fd_highorder_100x100/saved_solver_Dense_R1_run.py",
+    "base": "succeeded",
+    "code_sha256": "f0a0d34eedc64c0eee786f285e4ec50ed183e628f9efc130d22fc9c1f0991cd7",
+    "base_seconds": 1.2591257910244167,
+    "numerical_diagnostics": {
+      "available": {
+        "output_sanity": {
+          "all_finite": true,
+          "min": 0.0,
+          "max": 0.9998741276738751,
+          "mean_abs": 0.18530095624183196,
+          "shape": [
+            1,
+            100,
+            100
+          ]
+        },
+        "self_convergence": {
+          "status": "computed",
+          "levels_fine_to_coarse": [
+            "base",
+            "half",
+            "v1_coarse_precheck"
+          ],
+          "grid_shapes_fine_to_coarse": [
+            [
+              100,
+              100
+            ],
+            [
+              50,
+              50
+            ],
+            [
+              25,
+              25
+            ]
+          ],
+          "mean_spacing_fine_to_coarse": [
+            0.010101010101010102,
+            0.02040816326530612,
+            0.041666666666666664
+          ],
+          "relative_difference_fine_vs_middle": 0.00029269776110787477,
+          "relative_difference_middle_vs_coarse": 0.0003147073342994319,
+          "scaled_parameters": {
+            "v1_coarse_precheck": [
+              "v1_coarse_precheck"
+            ],
+            "half": [
+              "half"
+            ]
+          },
+          "observed_order": 0.10232771643083632,
+          "estimated_relative_discretization_error_of_base": 0.0038804319394620253
+        },
+        "cross_candidate_agreement": {
+          "other_candidates_compared": 4,
+          "median_relative_difference_to_others": 0.00031776635113573305,
+          "min_relative_difference_to_others": 0.00022176981672186489,
+          "others_within_1e-3": 4,
+          "others_within_1e-2": 4,
+          "others_within_1e-1": 4
+        }
+      },
+      "missing": []
+    }
+  },
+  "candidate_D": {
+    "plan_id": "plan_fem_quadratic_quad_40x40",
+    "code": "results/paper_result_0711/original24_main_pipeline/laplace_2d_dirichlet_harmonic/code/plan_plan_fem_quadratic_quad_40x40/saved_solver_Dense_R1_run.py",
+    "base": "succeeded",
+    "code_sha256": "656d00655e31ca3ea63ec570fde182e284b69d97c039dd3f01c1e60878784b3a",
+    "base_seconds": 0.046469041000818834,
+    "numerical_diagnostics": {
+      "available": {
+        "output_sanity": {
+          "all_finite": true,
+          "min": 0.0,
+          "max": 0.9991889981715697,
+          "mean_abs": 0.18450132406497322,
+          "shape": [
+            1,
+            40,
+            40
+          ]
+        },
+        "self_convergence": {
+          "status": "computed",
+          "levels_fine_to_coarse": [
+            "base",
+            "coarse_1_over_1.5",
+            "coarse_1_over_2.25"
+          ],
+          "grid_shapes_fine_to_coarse": [
+            [
+              40,
+              40
+            ],
+            [
+              27,
+              27
+            ],
+            [
+              18,
+              18
+            ]
+          ],
+          "mean_spacing_fine_to_coarse": [
+            0.02564102564102564,
+            0.038461538461538464,
+            0.058823529411764705
+          ],
+          "relative_difference_fine_vs_middle": 0.0008819441248097085,
+          "relative_difference_middle_vs_coarse": 0.001322471149510627,
+          "scaled_parameters": {
+            "coarse_1_over_1.5": [
+              "coarse_1_over_1.5"
+            ],
+            "coarse_1_over_2.25": [
+              "coarse_1_over_2.25"
+            ]
+          },
+          "observed_order": 0.9758041147885979,
+          "estimated_relative_discretization_error_of_base": 0.0017655130289113985
+        },
+        "cross_candidate_agreement": {
+          "other_candidates_compared": 4,
+          "median_relative_difference_to_others": 0.00041764799068265754,
+          "min_relative_difference_to_others": 0.00041523222006383296,
+          "others_within_1e-3": 4,
+          "others_within_1e-2": 4,
+          "others_within_1e-1": 4
+        }
+      },
+      "missing": []
+    }
+  },
+  "candidate_E": {
+    "plan_id": "plan_fem_mixed_order_tri_60x60",
+    "code": "results/paper_result_0711/original24_main_pipeline/laplace_2d_dirichlet_harmonic/code/plan_plan_fem_mixed_order_tri_60x60/saved_solver_Dense_R1_run.py",
+    "base": "succeeded",
+    "code_sha256": "c30bc61074b0e97165492b2c12bca369374af4f8f4c11252bcf87cb3aa8979e0",
+    "base_seconds": 0.3987717920099385,
+    "numerical_diagnostics": {
+      "available": {
+        "output_sanity": {
+          "all_finite": true,
+          "min": 0.0,
+          "max": 0.9996456111234526,
+          "mean_abs": 0.1849540373947933,
+          "shape": [
+            1,
+            60,
+            60
+          ]
+        },
+        "self_convergence": {
+          "status": "computed",
+          "levels_fine_to_coarse": [
+            "base",
+            "half",
+            "v1_coarse_precheck"
+          ],
+          "grid_shapes_fine_to_coarse": [
+            [
+              60,
+              60
+            ],
+            [
+              30,
+              30
+            ],
+            [
+              16,
+              16
+            ]
+          ],
+          "mean_spacing_fine_to_coarse": [
+            0.01694915254237288,
+            0.034482758620689655,
+            0.06666666666666667
+          ],
+          "relative_difference_fine_vs_middle": 0.0007504727716989949,
+          "relative_difference_middle_vs_coarse": 0.0018499843555635526,
+          "scaled_parameters": {
+            "v1_coarse_precheck": [
+              "v1_coarse_precheck"
+            ],
+            "half": [
+              "half"
+            ]
+          },
+          "observed_order": 1.3176159122689795,
+          "estimated_relative_discretization_error_of_base": 0.0005121314097075782
+        },
+        "cross_candidate_agreement": {
+          "other_candidates_compared": 4,
+          "median_relative_difference_to_others": 0.00025593602153829264,
+          "min_relative_difference_to_others": 0.00022176981672186489,
+          "others_within_1e-3": 4,
+          "others_within_1e-2": 4,
+          "others_within_1e-1": 4
+        }
+      },
+      "missing": []
+    }
+  }
+}

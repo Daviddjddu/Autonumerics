@@ -2,41 +2,44 @@
   {
     "plan_id": "plan_03_fd_implicit_crank_nicolson",
     "metrics": {
-      "runtime_s": 60.0507128238678,
+      "runtime_s": 16.039729118347168,
       "l2_error": null,
       "max_error": null,
-      "residual_l2": 2.8692371298108257,
-      "relative_residual": 0.02341360440455233,
-      "num_attempts": 3,
+      "residual_l2": 188.28120393334265,
+      "relative_residual": 1.5751037683693019,
+      "num_attempts": 2,
       "restarts_used": 0,
       "restart_round": 1
     },
     "plan": {
       "plan_id": "plan_03_fd_implicit_crank_nicolson",
-      "description": "Second-order finite difference spatial discretization with implicit Crank-Nicolson time stepping for viscous terms",
+      "description": "Second-order finite difference spatial discretization with implicit Crank-Nicolson time stepping to handle viscous terms stably.",
       "literature_reference": "Strikwerda (2004), Crank-Nicolson for parabolic PDEs.",
       "spatial_discretization": {
         "scheme": "finite_difference",
-        "Nx": 256,
+        "Nx": 150,
         "Ny": null,
         "Nz": null,
         "order": 2,
         "extra_parameters": {
+          "stencil": "centered",
           "periodic": true,
-          "stencil": "central"
+          "domain_bounds": [
+            -1.0,
+            1.0
+          ]
         }
       },
       "time_stepping": {
         "method": "Crank-Nicolson",
-        "dt": 0.005,
-        "Nt": 200,
+        "dt": 0.01,
+        "Nt": 100,
         "t_final": 1.0,
         "explicit_or_implicit": "implicit",
         "order": 2,
         "extra_parameters": {
-          "output_dt": 0.01,
-          "nonlinear_solver": "Newton",
-          "linear_solver": "GMRES"
+          "linear_solver": "direct",
+          "output_dt": 0.01
         }
       },
       "_plan_evaluation": {
@@ -54,39 +57,109 @@
         "stability_proxies": {}
       },
       "_llm_score": 100,
-      "_llm_score_rationale": "Accepted in plan evaluation; implicit Crank-Nicolson is highly stable and accurate for diffusion-dominated problems, with no structural incompatibilities."
+      "_llm_score_rationale": "Accepted; implicit Crank-Nicolson is highly stable and accurate for diffusion-dominated PDEs, with good efficiency and suitability for the problem structure."
     },
     "artifacts": {
-      "pde_spec_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data_2026-07-11_01-07-33/code/plan_plan_03_fd_implicit_crank_nicolson/saved_solver_Dense_R1_pde_spec.json",
-      "plan_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data_2026-07-11_01-07-33/code/plan_plan_03_fd_implicit_crank_nicolson/saved_solver_Dense_R1_plan.json",
-      "solver_script_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data_2026-07-11_01-07-33/code/plan_plan_03_fd_implicit_crank_nicolson/saved_solver_Dense_R1_run.py"
+      "pde_spec_path": "corrected_results/codepde_ns_gamma53_rerun_2026-07-27/run_codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data_2026-07-27_20-52-26/code/plan_plan_03_fd_implicit_crank_nicolson/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/codepde_ns_gamma53_rerun_2026-07-27/run_codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data_2026-07-27_20-52-26/code/plan_plan_03_fd_implicit_crank_nicolson/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/codepde_ns_gamma53_rerun_2026-07-27/run_codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data_2026-07-27_20-52-26/code/plan_plan_03_fd_implicit_crank_nicolson/saved_solver_Dense_R1_run.py"
     }
   },
   {
-    "plan_id": "plan_04_fd_implicit_backward_euler",
+    "plan_id": "plan_04_fd_imex_2nd_order",
     "metrics": {
-      "runtime_s": 44.50719904899597,
+      "runtime_s": 24.56754183769226,
       "l2_error": null,
       "max_error": null,
-      "residual_l2": 193.20731818475932,
-      "relative_residual": 1.5790958012447078,
+      "residual_l2": 4.796682948257913,
+      "relative_residual": 0.04014543024949184,
+      "num_attempts": 2,
+      "restarts_used": 1,
+      "restart_round": 2
+    },
+    "plan": {
+      "plan_id": "plan_04_fd_imex_2nd_order",
+      "description": "Finite difference spatial discretization with IMEX time stepping: explicit RK2 for convective terms and implicit for viscous terms.",
+      "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+      "spatial_discretization": {
+        "scheme": "finite_difference",
+        "Nx": 200,
+        "Ny": null,
+        "Nz": null,
+        "order": 2,
+        "extra_parameters": {
+          "stencil": "centered",
+          "periodic": true,
+          "domain_bounds": [
+            -1.0,
+            1.0
+          ]
+        }
+      },
+      "time_stepping": {
+        "method": "IMEX RK2",
+        "dt": 0.005,
+        "Nt": 200,
+        "t_final": 1.0,
+        "explicit_or_implicit": "semi-implicit",
+        "order": 2,
+        "extra_parameters": {
+          "implicit_solver": "linear_direct",
+          "output_dt": 0.01
+        }
+      },
+      "_plan_evaluation": {
+        "plan_id": "plan_04_fd_imex_2nd_order",
+        "verdict": "accept",
+        "total_score": 100.0,
+        "stability_score": 100,
+        "geometry_score": 100,
+        "resolution_score": 100,
+        "cost_score": 100,
+        "red_flags": [],
+        "recommended_changes": [],
+        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+        "operator_compatibility_score": 100,
+        "stability_proxies": {}
+      },
+      "_llm_score": 100,
+      "_llm_score_rationale": "Accepted; IMEX splitting is well-suited for mixed hyperbolic-parabolic systems, providing stability and efficiency for the viscous and convective terms."
+    },
+    "artifacts": {
+      "pde_spec_path": "corrected_results/codepde_ns_gamma53_rerun_2026-07-27/run_codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data_2026-07-27_20-52-26/code/plan_plan_04_fd_imex_2nd_order/saved_solver_Dense_R2_pde_spec.json",
+      "plan_path": "corrected_results/codepde_ns_gamma53_rerun_2026-07-27/run_codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data_2026-07-27_20-52-26/code/plan_plan_04_fd_imex_2nd_order/saved_solver_Dense_R2_plan.json",
+      "solver_script_path": "corrected_results/codepde_ns_gamma53_rerun_2026-07-27/run_codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data_2026-07-27_20-52-26/code/plan_plan_04_fd_imex_2nd_order/saved_solver_Dense_R2_run.py"
+    }
+  },
+  {
+    "plan_id": "plan_06_fem_implicit_backward_euler",
+    "metrics": {
+      "runtime_s": 30.495153188705444,
+      "l2_error": null,
+      "max_error": null,
+      "residual_l2": 1649.9491736204627,
+      "relative_residual": 13.809256164882527,
       "num_attempts": 3,
       "restarts_used": 0,
       "restart_round": 1
     },
     "plan": {
-      "plan_id": "plan_04_fd_implicit_backward_euler",
-      "description": "Second-order finite difference with fully implicit backward Euler time stepping for stability with viscous terms",
-      "literature_reference": null,
+      "plan_id": "plan_06_fem_implicit_backward_euler",
+      "description": "Low-order finite element spatial discretization with implicit backward Euler time stepping for robust viscous flow simulation.",
+      "literature_reference": "Brenner & Scott (2008), FEM for viscous flow problems.",
       "spatial_discretization": {
-        "scheme": "finite_difference",
-        "Nx": 128,
+        "scheme": "fem",
+        "Nx": 100,
         "Ny": null,
         "Nz": null,
-        "order": 2,
+        "order": 1,
         "extra_parameters": {
+          "element_type": "linear",
           "periodic": true,
-          "stencil": "central"
+          "domain_bounds": [
+            -1.0,
+            1.0
+          ]
         }
       },
       "time_stepping": {
@@ -97,13 +170,12 @@
         "explicit_or_implicit": "implicit",
         "order": 1,
         "extra_parameters": {
-          "output_dt": 0.01,
-          "nonlinear_solver": "Newton",
-          "linear_solver": "BiCGSTAB"
+          "linear_solver": "iterative",
+          "output_dt": 0.01
         }
       },
       "_plan_evaluation": {
-        "plan_id": "plan_04_fd_implicit_backward_euler",
+        "plan_id": "plan_06_fem_implicit_backward_euler",
         "verdict": "accept",
         "total_score": 100.0,
         "stability_score": 100,
@@ -117,122 +189,59 @@
         "stability_proxies": {}
       },
       "_llm_score": 100,
-      "_llm_score_rationale": "Accepted in plan evaluation; fully implicit backward Euler is robust and stable for viscous terms, though only first-order accurate in time."
+      "_llm_score_rationale": "Accepted; implicit backward Euler is robust for viscous flows, and FEM is suitable for the geometry and boundary conditions, though accuracy is lower order."
     },
     "artifacts": {
-      "pde_spec_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data_2026-07-11_01-07-33/code/plan_plan_04_fd_implicit_backward_euler/saved_solver_Dense_R1_pde_spec.json",
-      "plan_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data_2026-07-11_01-07-33/code/plan_plan_04_fd_implicit_backward_euler/saved_solver_Dense_R1_plan.json",
-      "solver_script_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data_2026-07-11_01-07-33/code/plan_plan_04_fd_implicit_backward_euler/saved_solver_Dense_R1_run.py"
+      "pde_spec_path": "corrected_results/codepde_ns_gamma53_rerun_2026-07-27/run_codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data_2026-07-27_20-52-26/code/plan_plan_06_fem_implicit_backward_euler/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/codepde_ns_gamma53_rerun_2026-07-27/run_codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data_2026-07-27_20-52-26/code/plan_plan_06_fem_implicit_backward_euler/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/codepde_ns_gamma53_rerun_2026-07-27/run_codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data_2026-07-27_20-52-26/code/plan_plan_06_fem_implicit_backward_euler/saved_solver_Dense_R1_run.py"
     }
   },
   {
-    "plan_id": "plan_06_fem_implicit_crank_nicolson",
+    "plan_id": "plan_10_fem_imex_rk2",
     "metrics": {
-      "runtime_s": 48.767292976379395,
+      "runtime_s": 38.124295234680176,
       "l2_error": null,
       "max_error": null,
-      "residual_l2": 177.52662332940042,
-      "relative_residual": 1.4571397872777778,
+      "residual_l2": 527.0152327100467,
+      "relative_residual": 4.419563534353939,
       "num_attempts": 3,
       "restarts_used": 0,
       "restart_round": 1
     },
     "plan": {
-      "plan_id": "plan_06_fem_implicit_crank_nicolson",
-      "description": "Finite element method with piecewise linear elements and implicit Crank-Nicolson time stepping for viscous compressible flow",
-      "literature_reference": "Brenner & Scott (2008), FEM for parabolic PDEs.",
+      "plan_id": "plan_10_fem_imex_rk2",
+      "description": "Finite element spatial discretization with IMEX RK2 time stepping: explicit for nonlinear convective terms, implicit for viscous terms.",
+      "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
       "spatial_discretization": {
         "scheme": "fem",
-        "Nx": 128,
+        "Nx": 150,
         "Ny": null,
         "Nz": null,
-        "order": 1,
+        "order": 2,
         "extra_parameters": {
-          "element_type": "linear_Lagrange",
+          "element_type": "quadratic",
           "periodic": true,
-          "mesh_type": "uniform_1D"
+          "domain_bounds": [
+            -1.0,
+            1.0
+          ]
         }
       },
       "time_stepping": {
-        "method": "Crank-Nicolson",
+        "method": "IMEX RK2",
         "dt": 0.005,
         "Nt": 200,
         "t_final": 1.0,
-        "explicit_or_implicit": "implicit",
-        "order": 2,
-        "extra_parameters": {
-          "output_dt": 0.01,
-          "nonlinear_solver": "Newton",
-          "linear_solver": "CG"
-        }
-      },
-      "_plan_evaluation": {
-        "plan_id": "plan_06_fem_implicit_crank_nicolson",
-        "verdict": "accept",
-        "total_score": 100.0,
-        "stability_score": 100,
-        "geometry_score": 100,
-        "resolution_score": 100,
-        "cost_score": 100,
-        "red_flags": [],
-        "recommended_changes": [],
-        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
-        "operator_compatibility_score": 100,
-        "stability_proxies": {}
-      },
-      "_llm_score": 100,
-      "_llm_score_rationale": "Accepted in plan evaluation; FEM with implicit Crank-Nicolson is stable and suitable for viscous compressible flow, with good accuracy and efficiency."
-    },
-    "artifacts": {
-      "pde_spec_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data_2026-07-11_01-07-33/code/plan_plan_06_fem_implicit_crank_nicolson/saved_solver_Dense_R1_pde_spec.json",
-      "plan_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data_2026-07-11_01-07-33/code/plan_plan_06_fem_implicit_crank_nicolson/saved_solver_Dense_R1_plan.json",
-      "solver_script_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data_2026-07-11_01-07-33/code/plan_plan_06_fem_implicit_crank_nicolson/saved_solver_Dense_R1_run.py"
-    }
-  },
-  {
-    "plan_id": "plan_08_fv_imex_scheme",
-    "metrics": {
-      "runtime_s": 389.3398768901825,
-      "l2_error": null,
-      "max_error": null,
-      "residual_l2": 20.578367071433316,
-      "relative_residual": 0.1644145924072708,
-      "num_attempts": 5,
-      "restarts_used": 1,
-      "restart_round": 2
-    },
-    "plan": {
-      "plan_id": "plan_08_fv_imex_scheme",
-      "description": "Finite volume spatial discretization with IMEX time stepping: explicit for convective terms, implicit for viscous terms",
-      "literature_reference": null,
-      "spatial_discretization": {
-        "scheme": "finite_volume",
-        "Nx": 512,
-        "Ny": null,
-        "Nz": null,
-        "order": 2,
-        "extra_parameters": {
-          "reconstruction": "MUSCL",
-          "limiter": "van_leer",
-          "flux_type": "approximate_riemann_solver",
-          "periodic": true
-        }
-      },
-      "time_stepping": {
-        "method": "IMEX RK (ARS(2,2,2))",
-        "dt": 0.001,
-        "Nt": 1000,
-        "t_final": 1.0,
         "explicit_or_implicit": "semi-implicit",
         "order": 2,
         "extra_parameters": {
-          "output_dt": 0.01,
-          "implicit_solver": "Newton",
-          "linear_solver": "GMRES"
+          "implicit_solver": "iterative",
+          "output_dt": 0.01
         }
       },
       "_plan_evaluation": {
-        "plan_id": "plan_08_fv_imex_scheme",
+        "plan_id": "plan_10_fem_imex_rk2",
         "verdict": "accept",
         "total_score": 100.0,
         "stability_score": 100,
@@ -246,75 +255,12 @@
         "stability_proxies": {}
       },
       "_llm_score": 100,
-      "_llm_score_rationale": "Accepted in plan evaluation; IMEX splitting is well-suited for mixed hyperbolic-parabolic PDEs, providing both stability and efficiency."
+      "_llm_score_rationale": "Accepted; IMEX time stepping with FEM spatial discretization provides stability, accuracy, and efficiency for the mixed-type PDE with periodic BCs."
     },
     "artifacts": {
-      "pde_spec_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data_2026-07-11_01-07-33/code/plan_plan_08_fv_imex_scheme/saved_solver_Dense_R2_pde_spec.json",
-      "plan_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data_2026-07-11_01-07-33/code/plan_plan_08_fv_imex_scheme/saved_solver_Dense_R2_plan.json",
-      "solver_script_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data_2026-07-11_01-07-33/code/plan_plan_08_fv_imex_scheme/saved_solver_Dense_R2_run.py"
-    }
-  },
-  {
-    "plan_id": "plan_09_fd_semi_implicit_crank_nicolson",
-    "metrics": {
-      "runtime_s": 107.55611109733582,
-      "l2_error": null,
-      "max_error": null,
-      "residual_l2": 162.37847075502643,
-      "relative_residual": 1.3273667256000958,
-      "num_attempts": 5,
-      "restarts_used": 0,
-      "restart_round": 1
-    },
-    "plan": {
-      "plan_id": "plan_09_fd_semi_implicit_crank_nicolson",
-      "description": "Finite difference spatial discretization with semi-implicit Crank-Nicolson: implicit viscous terms, explicit convective terms",
-      "literature_reference": null,
-      "spatial_discretization": {
-        "scheme": "finite_difference",
-        "Nx": 256,
-        "Ny": null,
-        "Nz": null,
-        "order": 2,
-        "extra_parameters": {
-          "periodic": true,
-          "stencil": "central"
-        }
-      },
-      "time_stepping": {
-        "method": "Semi-implicit Crank-Nicolson",
-        "dt": 0.002,
-        "Nt": 500,
-        "t_final": 1.0,
-        "explicit_or_implicit": "semi-implicit",
-        "order": 2,
-        "extra_parameters": {
-          "output_dt": 0.01,
-          "nonlinear_solver": "Newton",
-          "linear_solver": "BiCGSTAB"
-        }
-      },
-      "_plan_evaluation": {
-        "plan_id": "plan_09_fd_semi_implicit_crank_nicolson",
-        "verdict": "accept",
-        "total_score": 100.0,
-        "stability_score": 100,
-        "geometry_score": 100,
-        "resolution_score": 100,
-        "cost_score": 100,
-        "red_flags": [],
-        "recommended_changes": [],
-        "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
-        "operator_compatibility_score": 100,
-        "stability_proxies": {}
-      },
-      "_llm_score": 100,
-      "_llm_score_rationale": "Accepted in plan evaluation; semi-implicit Crank-Nicolson is robust for this problem class, balancing stability and efficiency."
-    },
-    "artifacts": {
-      "pde_spec_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data_2026-07-11_01-07-33/code/plan_plan_09_fd_semi_implicit_crank_nicolson/saved_solver_Dense_R1_pde_spec.json",
-      "plan_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data_2026-07-11_01-07-33/code/plan_plan_09_fd_semi_implicit_crank_nicolson/saved_solver_Dense_R1_plan.json",
-      "solver_script_path": "corrected_results/no_leak_rerun_2026-07-10/codepde_data_derived_5/batch_2026-07-11_00-41-53/run_codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data_2026-07-11_01-07-33/code/plan_plan_09_fd_semi_implicit_crank_nicolson/saved_solver_Dense_R1_run.py"
+      "pde_spec_path": "corrected_results/codepde_ns_gamma53_rerun_2026-07-27/run_codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data_2026-07-27_20-52-26/code/plan_plan_10_fem_imex_rk2/saved_solver_Dense_R1_pde_spec.json",
+      "plan_path": "corrected_results/codepde_ns_gamma53_rerun_2026-07-27/run_codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data_2026-07-27_20-52-26/code/plan_plan_10_fem_imex_rk2/saved_solver_Dense_R1_plan.json",
+      "solver_script_path": "corrected_results/codepde_ns_gamma53_rerun_2026-07-27/run_codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data_2026-07-27_20-52-26/code/plan_plan_10_fem_imex_rk2/saved_solver_Dense_R1_run.py"
     }
   }
 ]

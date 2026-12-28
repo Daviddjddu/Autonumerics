@@ -1,0 +1,79 @@
+{
+  "machine": {
+    "host": "server-9950X3D",
+    "platform": "Linux-7.0.0-28-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "cpus": 32,
+    "processor": "x86_64",
+    "cpu_model": "AMD Ryzen 9 9950X3D 16-Core Processor",
+    "mem_total_gb": 123.42955780029297
+  },
+  "alone": [
+    {
+      "case": "case_0",
+      "status": "succeeded",
+      "solver_seconds": 43.23032961413264,
+      "wall_seconds": 43.83806913602166,
+      "peak_gb": 0.3089637756347656,
+      "m3_alone_seconds": 29.31104012497235
+    },
+    {
+      "case": "case_1",
+      "status": "succeeded",
+      "solver_seconds": 39.34380386210978,
+      "wall_seconds": 40.048181019956246,
+      "peak_gb": 7.460716247558594,
+      "m3_alone_seconds": 29.944207458058372
+    },
+    {
+      "case": "case_2",
+      "status": "succeeded",
+      "solver_seconds": 14.279775143833831,
+      "wall_seconds": 14.75985378283076,
+      "peak_gb": 0.27774810791015625,
+      "m3_alone_seconds": 5.838911375030875
+    },
+    {
+      "case": "case_3",
+      "status": "succeeded",
+      "solver_seconds": 7.770155122037977,
+      "wall_seconds": 8.452850857982412,
+      "peak_gb": 1.5033645629882812,
+      "m3_alone_seconds": 5.709849082981236
+    },
+    {
+      "case": "case_4",
+      "status": "succeeded",
+      "solver_seconds": 5.513432649895549,
+      "wall_seconds": 6.185572441900149,
+      "peak_gb": 1.4715728759765625,
+      "m3_alone_seconds": 5.0104899579891935
+    },
+    {
+      "case": "case_5",
+      "status": "succeeded",
+      "solver_seconds": 5.733142571058124,
+      "wall_seconds": 6.212546859169379,
+      "peak_gb": 1.4103050231933594,
+      "m3_alone_seconds": 4.880775667028502
+    }
+  ],
+  "concurrent": {
+    "8": {
+      "median_slowdown": 1.3075383795468287,
+      "max_slowdown": 1.9651137515555168,
+      "failed": 0
+    },
+    "12": {
+      "median_slowdown": 1.7380669245758498,
+      "max_slowdown": 3.6148218805280194,
+      "failed": 0
+    },
+    "16": {
+      "median_slowdown": 2.474890112043682,
+      "max_slowdown": 4.625977585151864,
+      "failed": 0
+    }
+  },
+  "single_core_ratio_vs_m3_median": 1.3373686874103872
+}

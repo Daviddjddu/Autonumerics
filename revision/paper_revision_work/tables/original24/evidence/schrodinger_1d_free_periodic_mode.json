@@ -1,0 +1,332 @@
+{
+  "candidate_A": {
+    "plan_id": "plan_01_fourier_spectral_crank_nicolson",
+    "code": "results/paper_result_0711/original24_main_pipeline/schrodinger_1d_free_periodic_mode/code/plan_plan_01_fourier_spectral_crank_nicolson/saved_solver_Dense_R1_run.py",
+    "base": "succeeded",
+    "code_sha256": "4ed2659bd1e71e104c1dc4c59d639dc16ede719d6afd68a0c4b92404913aa309",
+    "base_seconds": 0.004650874994695187,
+    "numerical_diagnostics": {
+      "available": {
+        "output_sanity": {
+          "all_finite": true,
+          "min": -0.20474871415147367,
+          "max": 1.5189989598116158,
+          "mean_abs": 0.5902755844728935,
+          "shape": [
+            2,
+            128
+          ]
+        },
+        "self_convergence": {
+          "status": "computed",
+          "levels_fine_to_coarse": [
+            "base",
+            "half",
+            "v1_coarse_precheck"
+          ],
+          "grid_shapes_fine_to_coarse": [
+            [
+              128
+            ],
+            [
+              64
+            ],
+            [
+              32
+            ]
+          ],
+          "mean_spacing_fine_to_coarse": [
+            0.015625,
+            0.03125,
+            0.0625
+          ],
+          "relative_difference_fine_vs_middle": 0.07369098741575292,
+          "relative_difference_middle_vs_coarse": 0.13040998089034245,
+          "scaled_parameters": {
+            "v1_coarse_precheck": [
+              "v1_coarse_precheck"
+            ],
+            "half": [
+              "half"
+            ]
+          },
+          "observed_order": 0.8234941998808987,
+          "estimated_relative_discretization_error_of_base": 0.09458863506025922
+        },
+        "cross_candidate_agreement": {
+          "other_candidates_compared": 4,
+          "median_relative_difference_to_others": 0.8028093208433444,
+          "min_relative_difference_to_others": 0.35789574361046017,
+          "others_within_1e-3": 0,
+          "others_within_1e-2": 0,
+          "others_within_1e-1": 0
+        }
+      },
+      "missing": []
+    }
+  },
+  "candidate_B": {
+    "plan_id": "plan_05_finite_element_crank_nicolson",
+    "code": "results/paper_result_0711/original24_main_pipeline/schrodinger_1d_free_periodic_mode/code/plan_plan_05_finite_element_crank_nicolson/saved_solver_Dense_R1_run.py",
+    "base": "succeeded",
+    "code_sha256": "d067a7665aa5a0fcc24c12f97dd425a83341039f113a7f5c9cda9126b3151da3",
+    "base_seconds": 0.029958958009956405,
+    "numerical_diagnostics": {
+      "available": {
+        "output_sanity": {
+          "all_finite": true,
+          "min": -0.2588136409134021,
+          "max": 1.4915598627207765,
+          "mean_abs": 0.5915020868304157,
+          "shape": [
+            2,
+            100
+          ]
+        },
+        "self_convergence": {
+          "status": "computed",
+          "levels_fine_to_coarse": [
+            "base",
+            "half",
+            "v1_coarse_precheck"
+          ],
+          "grid_shapes_fine_to_coarse": [
+            [
+              100
+            ],
+            [
+              50
+            ],
+            [
+              25
+            ]
+          ],
+          "mean_spacing_fine_to_coarse": [
+            0.02,
+            0.04,
+            0.08
+          ],
+          "relative_difference_fine_vs_middle": 0.2896951634849035,
+          "relative_difference_middle_vs_coarse": 0.3761946003140862,
+          "scaled_parameters": {
+            "v1_coarse_precheck": [
+              "v1_coarse_precheck"
+            ],
+            "half": [
+              "half"
+            ]
+          },
+          "observed_order": 0.3769435426306944,
+          "estimated_relative_discretization_error_of_base": 0.6490730701036969
+        },
+        "cross_candidate_agreement": {
+          "other_candidates_compared": 4,
+          "median_relative_difference_to_others": 0.9085916721184519,
+          "min_relative_difference_to_others": 0.2661667881729997,
+          "others_within_1e-3": 0,
+          "others_within_1e-2": 0,
+          "others_within_1e-1": 0
+        }
+      },
+      "missing": []
+    }
+  },
+  "candidate_C": {
+    "plan_id": "plan_03_finite_difference_crank_nicolson",
+    "code": "results/paper_result_0711/original24_main_pipeline/schrodinger_1d_free_periodic_mode/code/plan_plan_03_finite_difference_crank_nicolson/saved_solver_Dense_R1_run.py",
+    "base": "succeeded",
+    "code_sha256": "67c8991c398c544a37637cd91c565544031c2f2eb3f33942ad38e9dfae241d22",
+    "base_seconds": 0.23015737501555122,
+    "numerical_diagnostics": {
+      "available": {
+        "output_sanity": {
+          "all_finite": true,
+          "min": -0.21835024898501001,
+          "max": 1.4126951525357434,
+          "mean_abs": 0.5893291885150836,
+          "shape": [
+            2,
+            200
+          ]
+        },
+        "self_convergence": {
+          "status": "computed",
+          "levels_fine_to_coarse": [
+            "base",
+            "half",
+            "v1_coarse_precheck"
+          ],
+          "grid_shapes_fine_to_coarse": [
+            [
+              200
+            ],
+            [
+              100
+            ],
+            [
+              50
+            ]
+          ],
+          "mean_spacing_fine_to_coarse": [
+            0.01,
+            0.02,
+            0.04
+          ],
+          "relative_difference_fine_vs_middle": 0.24214046816507964,
+          "relative_difference_middle_vs_coarse": 0.29129293240891885,
+          "scaled_parameters": {
+            "v1_coarse_precheck": [
+              "v1_coarse_precheck"
+            ],
+            "half": [
+              "half"
+            ]
+          },
+          "observed_order": 0.2666264855238385,
+          "estimated_relative_discretization_error_of_base": 0.7217636573922965
+        },
+        "cross_candidate_agreement": {
+          "other_candidates_compared": 4,
+          "median_relative_difference_to_others": 0.8218562480770928,
+          "min_relative_difference_to_others": 0.35789574361046017,
+          "others_within_1e-3": 0,
+          "others_within_1e-2": 0,
+          "others_within_1e-1": 0
+        }
+      },
+      "missing": []
+    }
+  },
+  "candidate_D": {
+    "plan_id": "plan_02_fourier_pseudospectral_runge_kutta4",
+    "code": "results/paper_result_0711/original24_main_pipeline/schrodinger_1d_free_periodic_mode/code/plan_plan_02_fourier_pseudospectral_runge_kutta4/saved_solver_Dense_R1_run.py",
+    "base": "succeeded",
+    "code_sha256": "ac685870b1d538f0bb1e82a0d8366c8ef782d9ec5e9dd0d6fd335e5f8711973c",
+    "base_seconds": 67.3250715000031,
+    "numerical_diagnostics": {
+      "available": {
+        "output_sanity": {
+          "all_finite": true,
+          "min": -0.17716320208340147,
+          "max": 1.6278602208129116,
+          "mean_abs": 0.5880049742479723,
+          "shape": [
+            2,
+            256
+          ]
+        },
+        "self_convergence": {
+          "status": "computed",
+          "levels_fine_to_coarse": [
+            "base",
+            "half",
+            "v1_coarse_precheck"
+          ],
+          "grid_shapes_fine_to_coarse": [
+            [
+              256
+            ],
+            [
+              128
+            ],
+            [
+              64
+            ]
+          ],
+          "mean_spacing_fine_to_coarse": [
+            0.0078125,
+            0.015625,
+            0.03125
+          ],
+          "relative_difference_fine_vs_middle": 0.0597076332892063,
+          "relative_difference_middle_vs_coarse": 0.08370949459522212,
+          "scaled_parameters": {
+            "v1_coarse_precheck": [
+              "v1_coarse_precheck"
+            ],
+            "half": [
+              "half"
+            ]
+          },
+          "observed_order": 0.48747588325680297,
+          "estimated_relative_discretization_error_of_base": 0.14628120645208115
+        },
+        "cross_candidate_agreement": {
+          "other_candidates_compared": 4,
+          "median_relative_difference_to_others": 0.9202445291848387,
+          "min_relative_difference_to_others": 0.2661667881729997,
+          "others_within_1e-3": 0,
+          "others_within_1e-2": 0,
+          "others_within_1e-1": 0
+        }
+      },
+      "missing": []
+    }
+  },
+  "candidate_E": {
+    "plan_id": "plan_07_fourier_pseudospectral_split_step_fourier",
+    "code": "results/paper_result_0711/original24_main_pipeline/schrodinger_1d_free_periodic_mode/code/plan_plan_07_fourier_pseudospectral_split_step_fourier/saved_solver_Dense_R1_run.py",
+    "base": "succeeded",
+    "code_sha256": "ddc54ecd0bcb2f769e8d60ac0163e8e6c4d5530a0ea16edc312573dd9f171590",
+    "base_seconds": 0.013587708002887666,
+    "numerical_diagnostics": {
+      "available": {
+        "output_sanity": {
+          "all_finite": true,
+          "min": -0.9999583570015182,
+          "max": 0.9999583570015187,
+          "mean_abs": 0.6366326017288557,
+          "shape": [
+            2,
+            256
+          ]
+        },
+        "self_convergence": {
+          "status": "computed",
+          "levels_fine_to_coarse": [
+            "base",
+            "half",
+            "v1_coarse_precheck"
+          ],
+          "grid_shapes_fine_to_coarse": [
+            [
+              256
+            ],
+            [
+              128
+            ],
+            [
+              64
+            ]
+          ],
+          "mean_spacing_fine_to_coarse": [
+            0.02454369260617026,
+            0.04908738521234052,
+            0.09817477042468103
+          ],
+          "relative_difference_fine_vs_middle": 1.968850342523546e-14,
+          "relative_difference_middle_vs_coarse": 2.143636698623756e-14,
+          "scaled_parameters": {
+            "v1_coarse_precheck": [
+              "v1_coarse_precheck"
+            ],
+            "half": [
+              "half"
+            ]
+          },
+          "observed_order": 0.12270696764394125,
+          "estimated_relative_discretization_error_of_base": 2.217776426246391e-13
+        },
+        "cross_candidate_agreement": {
+          "other_candidates_compared": 4,
+          "median_relative_difference_to_others": 0.7797601785578986,
+          "min_relative_difference_to_others": 0.6540156056701297,
+          "others_within_1e-3": 0,
+          "others_within_1e-2": 0,
+          "others_within_1e-1": 0
+        }
+      },
+      "missing": []
+    }
+  }
+}

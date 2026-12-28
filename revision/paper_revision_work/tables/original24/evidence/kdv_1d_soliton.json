@@ -1,0 +1,332 @@
+{
+  "candidate_A": {
+    "plan_id": "plan_fd_rk4_medium",
+    "code": "results/paper_result_0711/original24_main_pipeline/kdv_1d_soliton/code/plan_plan_fd_rk4_medium/saved_solver_Dense_R1_run.py",
+    "base": "succeeded",
+    "code_sha256": "0fa00fb164ac17dde59ea4b324a8afba1ec9402d07b0e1a790c7f5047c871e86",
+    "base_seconds": 0.3197582080028951,
+    "numerical_diagnostics": {
+      "available": {
+        "output_sanity": {
+          "all_finite": true,
+          "min": -2.580871367384013e-06,
+          "max": 0.499525006100691,
+          "mean_abs": 0.05000035795892421,
+          "shape": [
+            1,
+            256
+          ]
+        },
+        "self_convergence": {
+          "status": "computed",
+          "levels_fine_to_coarse": [
+            "base",
+            "half",
+            "v1_coarse_precheck"
+          ],
+          "grid_shapes_fine_to_coarse": [
+            [
+              256
+            ],
+            [
+              128
+            ],
+            [
+              64
+            ]
+          ],
+          "mean_spacing_fine_to_coarse": [
+            0.15625,
+            0.3125,
+            0.625
+          ],
+          "relative_difference_fine_vs_middle": 0.00039273990282227215,
+          "relative_difference_middle_vs_coarse": 0.005426241152680359,
+          "scaled_parameters": {
+            "v1_coarse_precheck": [
+              "v1_coarse_precheck"
+            ],
+            "half": [
+              "half"
+            ]
+          },
+          "observed_order": 3.788307075183944,
+          "estimated_relative_discretization_error_of_base": 3.064360652833836e-05
+        },
+        "cross_candidate_agreement": {
+          "other_candidates_compared": 4,
+          "median_relative_difference_to_others": 0.9588705382975453,
+          "min_relative_difference_to_others": 0.5285977420062005,
+          "others_within_1e-3": 0,
+          "others_within_1e-2": 0,
+          "others_within_1e-1": 0
+        }
+      },
+      "missing": []
+    }
+  },
+  "candidate_B": {
+    "plan_id": "plan_spectral_imex_cn",
+    "code": "results/paper_result_0711/original24_main_pipeline/kdv_1d_soliton/code/plan_plan_spectral_imex_cn/saved_solver_Dense_R1_run.py",
+    "base": "succeeded",
+    "code_sha256": "e1c44c98d6486393af3c6f7c48f75d7385b65fd2c1a04bad6c0dcda4cfee9431",
+    "base_seconds": 0.04782858301769011,
+    "numerical_diagnostics": {
+      "available": {
+        "output_sanity": {
+          "all_finite": true,
+          "min": -0.17680288148469922,
+          "max": 0.4015138388062343,
+          "mean_abs": 0.06890771995835623,
+          "shape": [
+            1,
+            256
+          ]
+        },
+        "self_convergence": {
+          "status": "computed",
+          "levels_fine_to_coarse": [
+            "base",
+            "half",
+            "v1_coarse_precheck"
+          ],
+          "grid_shapes_fine_to_coarse": [
+            [
+              256
+            ],
+            [
+              128
+            ],
+            [
+              64
+            ]
+          ],
+          "mean_spacing_fine_to_coarse": [
+            0.15625,
+            0.3125,
+            0.625
+          ],
+          "relative_difference_fine_vs_middle": 9.548190598729667e-07,
+          "relative_difference_middle_vs_coarse": 0.0038676187432611264,
+          "scaled_parameters": {
+            "v1_coarse_precheck": [
+              "v1_coarse_precheck"
+            ],
+            "half": [
+              "half"
+            ]
+          },
+          "observed_order": 11.983930599943617,
+          "estimated_relative_discretization_error_of_base": 2.3577931658534483e-10
+        },
+        "cross_candidate_agreement": {
+          "other_candidates_compared": 4,
+          "median_relative_difference_to_others": 0.9604374002748368,
+          "min_relative_difference_to_others": 0.5285977420062005,
+          "others_within_1e-3": 0,
+          "others_within_1e-2": 0,
+          "others_within_1e-1": 0
+        }
+      },
+      "missing": []
+    }
+  },
+  "candidate_C": {
+    "plan_id": "plan_fd_imex_sdirk_medium",
+    "code": "results/paper_result_0711/original24_main_pipeline/kdv_1d_soliton/code/plan_plan_fd_imex_sdirk_medium/saved_solver_Dense_R1_run.py",
+    "base": "succeeded",
+    "code_sha256": "30a925d17e9d5ce9ee1f8a654bcb221ec4b3b628678d4613991c03005e5864f2",
+    "base_seconds": 0.24776708299759775,
+    "numerical_diagnostics": {
+      "available": {
+        "output_sanity": {
+          "all_finite": true,
+          "min": 0.026845377469514323,
+          "max": 1.0009680527122702,
+          "mean_abs": 0.6341249555469031,
+          "shape": [
+            1,
+            256
+          ]
+        },
+        "self_convergence": {
+          "status": "computed",
+          "levels_fine_to_coarse": [
+            "base",
+            "half",
+            "v1_coarse_precheck"
+          ],
+          "grid_shapes_fine_to_coarse": [
+            [
+              256
+            ],
+            [
+              128
+            ],
+            [
+              64
+            ]
+          ],
+          "mean_spacing_fine_to_coarse": [
+            0.15625,
+            0.3125,
+            0.625
+          ],
+          "relative_difference_fine_vs_middle": 0.006853984699498549,
+          "relative_difference_middle_vs_coarse": 0.0137190679633507,
+          "scaled_parameters": {
+            "v1_coarse_precheck": [
+              "v1_coarse_precheck"
+            ],
+            "half": [
+              "half"
+            ]
+          },
+          "observed_order": 1.0011675956404884,
+          "estimated_relative_discretization_error_of_base": 0.00682920279088964
+        },
+        "cross_candidate_agreement": {
+          "other_candidates_compared": 4,
+          "median_relative_difference_to_others": 0.9265938510742691,
+          "min_relative_difference_to_others": 0.8126505147506228,
+          "others_within_1e-3": 0,
+          "others_within_1e-2": 0,
+          "others_within_1e-1": 0
+        }
+      },
+      "missing": []
+    }
+  },
+  "candidate_D": {
+    "plan_id": "plan_fd_imex_cn_lowres",
+    "code": "results/paper_result_0711/original24_main_pipeline/kdv_1d_soliton/code/plan_plan_fd_imex_cn_lowres/saved_solver_Dense_R1_run.py",
+    "base": "succeeded",
+    "code_sha256": "6e6ed1608635c20da9dcfaa2d66007b62770ba7f47058e618ac2e0076ecf98ba",
+    "base_seconds": 0.026572292001219466,
+    "numerical_diagnostics": {
+      "available": {
+        "output_sanity": {
+          "all_finite": true,
+          "min": -0.001171687356474139,
+          "max": 1.00005878598061,
+          "mean_abs": 0.5039460588124027,
+          "shape": [
+            1,
+            128
+          ]
+        },
+        "self_convergence": {
+          "status": "computed",
+          "levels_fine_to_coarse": [
+            "base",
+            "half",
+            "v1_coarse_precheck"
+          ],
+          "grid_shapes_fine_to_coarse": [
+            [
+              128
+            ],
+            [
+              64
+            ],
+            [
+              32
+            ]
+          ],
+          "mean_spacing_fine_to_coarse": [
+            0.3125,
+            0.625,
+            1.25
+          ],
+          "relative_difference_fine_vs_middle": 0.008248508268769078,
+          "relative_difference_middle_vs_coarse": 0.016609376980691013,
+          "scaled_parameters": {
+            "v1_coarse_precheck": [
+              "v1_coarse_precheck"
+            ],
+            "half": [
+              "half"
+            ]
+          },
+          "observed_order": 1.0097928200149116,
+          "estimated_relative_discretization_error_of_base": 0.008189026452411395
+        },
+        "cross_candidate_agreement": {
+          "other_candidates_compared": 4,
+          "median_relative_difference_to_others": 1.0046967910895435,
+          "min_relative_difference_to_others": 0.8126505147506228,
+          "others_within_1e-3": 0,
+          "others_within_1e-2": 0,
+          "others_within_1e-1": 0
+        }
+      },
+      "missing": []
+    }
+  },
+  "candidate_E": {
+    "plan_id": "plan_fd_rk3_highres",
+    "code": "results/paper_result_0711/original24_main_pipeline/kdv_1d_soliton/code/plan_plan_fd_rk3_highres/saved_solver_Dense_R1_run.py",
+    "base": "succeeded",
+    "code_sha256": "24fb7570cd6b340850e9b65f8d57da280d22c5ddadd68191c224ca7a4cf36e3f",
+    "base_seconds": 39.932868457981385,
+    "numerical_diagnostics": {
+      "available": {
+        "output_sanity": {
+          "all_finite": true,
+          "min": -10.0,
+          "max": 10.0,
+          "mean_abs": 10.0,
+          "shape": [
+            1,
+            512
+          ]
+        },
+        "self_convergence": {
+          "status": "computed",
+          "levels_fine_to_coarse": [
+            "base",
+            "half",
+            "v1_coarse_precheck"
+          ],
+          "grid_shapes_fine_to_coarse": [
+            [
+              512
+            ],
+            [
+              256
+            ],
+            [
+              128
+            ]
+          ],
+          "mean_spacing_fine_to_coarse": [
+            0.078125,
+            0.15625,
+            0.3125
+          ],
+          "relative_difference_fine_vs_middle": 0.9802741963348826,
+          "relative_difference_middle_vs_coarse": 1.383496476323666,
+          "scaled_parameters": {
+            "v1_coarse_precheck": [
+              "v1_coarse_precheck"
+            ],
+            "half": [
+              "half"
+            ]
+          },
+          "observed_order": 0.4970617168316654,
+          "estimated_relative_discretization_error_of_base": 0.7912015809065155
+        },
+        "cross_candidate_agreement": {
+          "other_candidates_compared": 4,
+          "median_relative_difference_to_others": 0.9916289087534014,
+          "min_relative_difference_to_others": 0.9729070319169532,
+          "others_within_1e-3": 0,
+          "others_within_1e-2": 0,
+          "others_within_1e-1": 0
+        }
+      },
+      "missing": []
+    }
+  }
+}

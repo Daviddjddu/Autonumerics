@@ -1,0 +1,32 @@
+{
+ "no_planner_guidance_vs_multi_all10": {
+  "ablation": "11/18",
+  "multi": "30/60",
+  "p_two_sided": 0.435
+ },
+ "no_planner_guidance_vs_multi_trials1to3": {
+  "ablation": "11/18",
+  "multi": "9/18",
+  "p_two_sided": 0.738
+ },
+ "no_deterministic_gate_vs_multi_all10": {
+  "ablation": "8/18",
+  "multi": "30/60",
+  "p_two_sided": 0.79
+ },
+ "no_deterministic_gate_vs_multi_trials1to3": {
+  "ablation": "8/18",
+  "multi": "9/18",
+  "p_two_sided": 1.0
+ },
+ "no_selector_guidance_vs_multi_all10": {
+  "ablation": "10/18",
+  "multi": "30/60",
+  "p_two_sided": 0.79
+ },
+ "no_selector_guidance_vs_multi_trials1to3": {
+  "ablation": "10/18",
+  "multi": "9/18",
+  "p_two_sided": 1.0
+ }
+}

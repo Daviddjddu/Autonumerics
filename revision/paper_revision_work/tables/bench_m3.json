@@ -1,0 +1,72 @@
+{
+  "machine": {
+    "host": "DavidD.local",
+    "platform": "macOS-26.3.1-arm64-arm-64bit-Mach-O",
+    "python": "3.13.5",
+    "cpus": 8,
+    "processor": "arm"
+  },
+  "alone": [
+    {
+      "case": "case_0",
+      "status": "succeeded",
+      "solver_seconds": 29.31104012497235,
+      "wall_seconds": 29.633116208016872,
+      "peak_gb": 0.6013336181640625,
+      "m3_pilot_seconds": 35.03444991691504
+    },
+    {
+      "case": "case_1",
+      "status": "succeeded",
+      "solver_seconds": 29.944207458058372,
+      "wall_seconds": 30.610133500071242,
+      "peak_gb": 4.5276336669921875,
+      "m3_pilot_seconds": 29.94742033397779
+    },
+    {
+      "case": "case_2",
+      "status": "succeeded",
+      "solver_seconds": 5.838911375030875,
+      "wall_seconds": 6.215939624933526,
+      "peak_gb": 0.366241455078125,
+      "m3_pilot_seconds": 7.181777042103931
+    },
+    {
+      "case": "case_3",
+      "status": "succeeded",
+      "solver_seconds": 5.709849082981236,
+      "wall_seconds": 6.036886167014018,
+      "peak_gb": 1.500152587890625,
+      "m3_pilot_seconds": 5.855988707975484
+    },
+    {
+      "case": "case_4",
+      "status": "succeeded",
+      "solver_seconds": 5.0104899579891935,
+      "wall_seconds": 5.637315416010097,
+      "peak_gb": 1.5876922607421875,
+      "m3_pilot_seconds": 5.63776658300776
+    },
+    {
+      "case": "case_5",
+      "status": "succeeded",
+      "solver_seconds": 4.880775667028502,
+      "wall_seconds": 5.2072167919250205,
+      "peak_gb": 1.4058380126953125,
+      "m3_pilot_seconds": 4.888545792084187
+    }
+  ],
+  "concurrent": {
+    "4": {
+      "median_slowdown": 1.5928862637531993,
+      "max_slowdown": 1.8823443511081321,
+      "failed": 0
+    },
+    "8": {
+      "median_slowdown": 3.6055327535980295,
+      "max_slowdown": 3.966523293775964,
+      "failed": 0
+    }
+  },
+  "single_core_ratio_vs_m3_median": 0.9318905476239066
+}

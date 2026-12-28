@@ -1,0 +1,245 @@
+{
+  "candidate_A": {
+    "plan_id": "plan_07_fd_spectral_element_rk4",
+    "code": "results/paper_result_0711/original24_main_pipeline/maxwell_3d_plane_wave_periodic/code/plan_plan_07_fd_spectral_element_rk4/saved_solver_Dense_R2_run.py",
+    "base": "succeeded",
+    "code_sha256": "acc65746008c7265e2abe97563f37d88f2b2358049a9a00cd51d6b4f5f98f98a",
+    "base_seconds": 0.6451966669992544,
+    "numerical_diagnostics": {
+      "available": {
+        "output_sanity": {
+          "all_finite": true,
+          "min": -0.837988665275692,
+          "max": 0.837988665275692,
+          "mean_abs": 0.2926812761553853,
+          "shape": [
+            6,
+            32,
+            32,
+            32
+          ]
+        },
+        "self_convergence": {
+          "status": "computed",
+          "levels_fine_to_coarse": [
+            "base",
+            "coarse_1_over_1.5",
+            "coarse_1_over_2.25"
+          ],
+          "grid_shapes_fine_to_coarse": [
+            [
+              32,
+              32,
+              32
+            ],
+            [
+              21,
+              21,
+              21
+            ],
+            [
+              14,
+              14,
+              14
+            ]
+          ],
+          "mean_spacing_fine_to_coarse": [
+            0.19634954084936207,
+            0.29919930034188513,
+            0.4487989505128276
+          ],
+          "relative_difference_fine_vs_middle": 0.010723043808759077,
+          "relative_difference_middle_vs_coarse": 0.02001897900306757,
+          "scaled_parameters": {
+            "coarse_1_over_1.5": [
+              "coarse_1_over_1.5"
+            ],
+            "coarse_1_over_2.25": [
+              "coarse_1_over_2.25"
+            ]
+          },
+          "observed_order": 1.5103469262779654,
+          "estimated_relative_discretization_error_of_base": 0.012331767964289688
+        },
+        "cross_candidate_agreement": {
+          "other_candidates_compared": 2,
+          "median_relative_difference_to_others": 0.998260896894921,
+          "min_relative_difference_to_others": 0.9980286683317552,
+          "others_within_1e-3": 0,
+          "others_within_1e-2": 0,
+          "others_within_1e-1": 0
+        }
+      },
+      "missing": []
+    }
+  },
+  "candidate_B": {
+    "plan_id": "plan_01_fd_rk4_spectral_spatial",
+    "code": "results/paper_result_0711/original24_main_pipeline/maxwell_3d_plane_wave_periodic/code/plan_plan_01_fd_rk4_spectral_spatial/saved_solver_Dense_R1_run.py",
+    "base": "succeeded",
+    "code_sha256": "ad3155b8ffb19a8ed09e5fdaa617501386b96e5fd3f29e020264565ef1a4f0c1",
+    "base_seconds": 86.51785750000272,
+    "numerical_diagnostics": {
+      "available": {
+        "output_sanity": {
+          "all_finite": true,
+          "min": -0.999833431475086,
+          "max": 0.9998334314750864,
+          "mean_abs": 0.21219092007302423,
+          "shape": [
+            6,
+            64,
+            64,
+            64
+          ]
+        },
+        "self_convergence": {
+          "status": "computed",
+          "levels_fine_to_coarse": [
+            "base",
+            "half",
+            "v1_coarse_precheck"
+          ],
+          "grid_shapes_fine_to_coarse": [
+            [
+              64,
+              64,
+              64
+            ],
+            [
+              32,
+              32,
+              32
+            ],
+            [
+              16,
+              16,
+              16
+            ]
+          ],
+          "mean_spacing_fine_to_coarse": [
+            0.09817477042468103,
+            0.19634954084936207,
+            0.3926990816987241
+          ],
+          "relative_difference_fine_vs_middle": 9.433446040364427e-15,
+          "relative_difference_middle_vs_coarse": 3.0898887541987512e-15,
+          "scaled_parameters": {
+            "v1_coarse_precheck": [
+              "v1_coarse_precheck"
+            ],
+            "half": [
+              "half"
+            ]
+          },
+          "observed_order": -1.6102299866036185
+        },
+        "cross_candidate_agreement": {
+          "other_candidates_compared": 2,
+          "median_relative_difference_to_others": 0.5004658887258184,
+          "min_relative_difference_to_others": 0.0029031091198817327,
+          "others_within_1e-3": 0,
+          "others_within_1e-2": 1,
+          "others_within_1e-1": 1
+        }
+      },
+      "missing": []
+    }
+  },
+  "candidate_C": {
+    "base": "no completed target-resolution program",
+    "numerical_diagnostics": {
+      "available": {},
+      "missing": [
+        "output_sanity",
+        "self_convergence",
+        "cross_candidate_agreement"
+      ]
+    }
+  },
+  "candidate_D": {
+    "base": "no completed target-resolution program",
+    "numerical_diagnostics": {
+      "available": {},
+      "missing": [
+        "output_sanity",
+        "self_convergence",
+        "cross_candidate_agreement"
+      ]
+    }
+  },
+  "candidate_E": {
+    "plan_id": "plan_10_fd_central_diff_rk2_medium_res",
+    "code": "results/paper_result_0711/original24_main_pipeline/maxwell_3d_plane_wave_periodic/code/plan_plan_10_fd_central_diff_rk2_medium_res/saved_solver_Dense_R1_run.py",
+    "base": "succeeded",
+    "code_sha256": "edce86d50a5eb68f157fea1c7242d76f7c93e35ea1c2c939f2295863cd65a122",
+    "base_seconds": 1.721454292011913,
+    "numerical_diagnostics": {
+      "available": {
+        "output_sanity": {
+          "all_finite": true,
+          "min": -0.9987481619206139,
+          "max": 0.9987481619206143,
+          "mean_abs": 0.21233297584711056,
+          "shape": [
+            6,
+            48,
+            48,
+            48
+          ]
+        },
+        "self_convergence": {
+          "status": "computed",
+          "levels_fine_to_coarse": [
+            "base",
+            "half",
+            "v1_coarse_precheck"
+          ],
+          "grid_shapes_fine_to_coarse": [
+            [
+              48,
+              48,
+              48
+            ],
+            [
+              24,
+              24,
+              24
+            ],
+            [
+              16,
+              16,
+              16
+            ]
+          ],
+          "mean_spacing_fine_to_coarse": [
+            0.1308996938995747,
+            0.26179938779914935,
+            0.3926990816987241
+          ],
+          "relative_difference_fine_vs_middle": 0.010443193455987003,
+          "relative_difference_middle_vs_coarse": 0.01533423793472913,
+          "scaled_parameters": {
+            "v1_coarse_precheck": [
+              "v1_coarse_precheck"
+            ],
+            "half": [
+              "half"
+            ]
+          },
+          "observed_order": 0.6993143687118091,
+          "estimated_relative_discretization_error_of_base": 0.02208997857425507
+        },
+        "cross_candidate_agreement": {
+          "other_candidates_compared": 2,
+          "median_relative_difference_to_others": 0.5006981172889843,
+          "min_relative_difference_to_others": 0.0029031091198817327,
+          "others_within_1e-3": 0,
+          "others_within_1e-2": 1,
+          "others_within_1e-1": 1
+        }
+      },
+      "missing": []
+    }
+  }
+}

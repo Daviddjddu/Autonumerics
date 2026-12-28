@@ -1,12 +1,6 @@
 {
   "equation_type": "compressible Navier–Stokes (1D, viscous, periodic)",
-  "governing_equation": [
-    "rho_t + (rho*v)_x = 0",
-    "rho*(v_t + v*v_x) = -p_x + eta*v_xx + (zeta + eta/3)*v_xx",
-    "∂_t[ e + (rho*v**2)/2 ] + ∂_x[ (e + p + (rho*v**2)/2)*v - v*sigma_prime ] = 0",
-    "e = p/(Gamma-1)",
-    "sigma_prime = (zeta + 4*eta/3)*v_x"
-  ],
+  "governing_equation": "rho_t + (rho*v)_x = 0; rho*(v_t + v*v_x) = -p_x + eta*v_xx + (zeta + eta/3)*(v_xx); (p/(Gamma-1) + (rho*v**2)/2)_t + ((p/(Gamma-1) + p + (rho*v**2)/2)*v - v*(zeta + 4*eta/3)*v_x )_x = 0",
   "spatial_dimension": 1,
   "time_dependent": true,
   "spatial_variables": [
@@ -25,22 +19,24 @@
         1.0
       ]
     },
+    "geometry": null,
+    "domain_mask": null,
     "x_min": -1.0,
     "x_max": 1.0
   },
   "initial_condition": {
-    "rho": "12.07398891 + (-0.3156294823)*np.cos(np.pi*x) + (-0.09953613579)*np.sin(np.pi*x) + (0.1692582816)*np.cos(2*np.pi*x) + (0.5356179476)*np.sin(2*np.pi*x)",
-    "v": "-0.4760737419 + (-0.0005097997491)*np.cos(np.pi*x) + (0.0005745474482)*np.sin(np.pi*x) + (-0.207760185)*np.cos(2*np.pi*x) + (0.4010555148)*np.sin(2*np.pi*x)",
-    "p": "83.17165375 + (-0.01832506433)*np.cos(np.pi*x) + (-0.01421431731)*np.sin(np.pi*x) + (-6.001324654)*np.cos(2*np.pi*x) + (-9.805008888)*np.sin(2*np.pi*x)"
+    "rho": "12.07398891 + (-0.3156294823)*np.cos(2*np.pi*1*x/2.0) + (-0.09953613579)*np.sin(2*np.pi*1*x/2.0) + (0.1692582816)*np.cos(2*np.pi*2*x/2.0) + (0.5356179476)*np.sin(2*np.pi*2*x/2.0)",
+    "v": "-0.4760737419 + (-0.0005097997491)*np.cos(2*np.pi*1*x/2.0) + (0.0005745474482)*np.sin(2*np.pi*1*x/2.0) + (-0.207760185)*np.cos(2*np.pi*2*x/2.0) + (0.4010555148)*np.sin(2*np.pi*2*x/2.0)",
+    "p": "83.17165375 + (-0.01832506433)*np.cos(2*np.pi*1*x/2.0) + (-0.01421431731)*np.sin(2*np.pi*1*x/2.0) + (-6.001324654)*np.cos(2*np.pi*2*x/2.0) + (-9.805008888)*np.sin(2*np.pi*2*x/2.0)"
   },
   "boundary_conditions": {
     "type": "periodic",
     "values": {}
   },
   "parameters": {
-    "Gamma": 5.0,
     "eta": 0.1,
-    "zeta": 0.1
+    "zeta": 0.1,
+    "Gamma": 1.6666666666666667
   },
   "source_terms": {},
   "missing_required_information": [],
@@ -110,23 +106,5 @@
   "id": "codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data",
   "family": "compressible_navier_stokes",
   "dimension": 1,
-  "description": "Solve the 1D compressible Navier–Stokes system on x∈[-1,1], t∈[0,1], with periodic boundary conditions,\n    predicting density rho(x,t), velocity v(x,t), and pressure p(x,t) over specified time steps.\n\n    Equations (as given in the task):\n    rho_t + (rho v)_x = 0,\n    rho (v_t + v v_x) = -p_x + eta v_xx + (zeta + eta/3) ∂_x(∂_x v),\n    ∂_t[ e + (rho v**2)/2 ] + ∂_x[ (e + p + (rho v**2)/2) v - v σ' ] = 0,\n\n    with internal energy e = p/(Gamma-1) and viscous stress σ' = (zeta + 4 eta/3) v_x.\n    Take Gamma=5/3 and tailor to eta=zeta=0.1.\n\n    Initial conditions (Fourier series, periodic on [-1,1]):\n    rho(x,0) = 12.07398891 + (-0.3156294823)*np.cos(2*np.pi*1*x/2.0) + (-0.09953613579)*np.sin(2*np.pi*1*x/2.0) + (0.1692582816)*np.cos(2*np.pi*2*x/2.0) + (0.5356179476)*np.sin(2*np.pi*2*x/2.0)\n    v(x,0)   = -0.4760737419 + (-0.0005097997491)*np.cos(2*np.pi*1*x/2.0) + (0.0005745474482)*np.sin(2*np.pi*1*x/2.0) + (-0.207760185)*np.cos(2*np.pi*2*x/2.0) + (0.4010555148)*np.sin(2*np.pi*2*x/2.0)\n    p(x,0)   = 83.17165375 + (-0.01832506433)*np.cos(2*np.pi*1*x/2.0) + (-0.01421431731)*np.sin(2*np.pi*1*x/2.0) + (-6.001324654)*np.cos(2*np.pi*2*x/2.0) + (-9.805008888)*np.sin(2*np.pi*2*x/2.0)\n\n    The solver outputs rho, v, p at requested times, each of shape [batch_size, T+1, N].\n    Internal sub-timestepping may be used for stability.",
-  "pdebench_source": {
-    "dataset": "CNS/1D_CFD_Rand_Eta0.1_Zeta0.1_periodic_Train_development.hdf5",
-    "generator": "pdebench/data_gen/data_gen_NLE/CompressibleFluid/CFD_multi_Hydra.py",
-    "grid": {
-      "nx": 1024,
-      "x": [
-        -1.0,
-        1.0
-      ]
-    },
-    "time": {
-      "t_span": [
-        0.0,
-        1.0
-      ],
-      "dt_save": 0.01
-    }
-  }
+  "description": "Solve the 1D compressible Navier–Stokes system on x∈[-1,1] with periodic boundary conditions,\n    predicting density rho(x,t), velocity v(x,t), and pressure p(x,t) over specified time steps.\n\n    Equations (as given in the task):\n    rho_t + (rho v)_x = 0,\n    rho (v_t + v v_x) = -p_x + eta v_xx + (zeta + eta/3) ∂_x(∂_x v),\n    ∂_t[ e + (rho v**2)/2 ] + ∂_x[ (e + p + (rho v**2)/2) v - v σ' ] = 0,\n\n    with internal energy e = p/(Gamma-1) and viscous stress σ' = (zeta + 4 eta/3) v_x.\n    Take Gamma=5/3 and tailor to eta=zeta=0.1.\n\n    Initial conditions (Fourier series, periodic on [-1,1]):\n    rho(x,0) = 12.07398891 + (-0.3156294823)*np.cos(2*np.pi*1*x/2.0) + (-0.09953613579)*np.sin(2*np.pi*1*x/2.0) + (0.1692582816)*np.cos(2*np.pi*2*x/2.0) + (0.5356179476)*np.sin(2*np.pi*2*x/2.0)\n    v(x,0)   = -0.4760737419 + (-0.0005097997491)*np.cos(2*np.pi*1*x/2.0) + (0.0005745474482)*np.sin(2*np.pi*1*x/2.0) + (-0.207760185)*np.cos(2*np.pi*2*x/2.0) + (0.4010555148)*np.sin(2*np.pi*2*x/2.0)\n    p(x,0)   = 83.17165375 + (-0.01832506433)*np.cos(2*np.pi*1*x/2.0) + (-0.01421431731)*np.sin(2*np.pi*1*x/2.0) + (-6.001324654)*np.cos(2*np.pi*2*x/2.0) + (-9.805008888)*np.sin(2*np.pi*2*x/2.0)\n\n    The solver outputs rho, v, p at requested times, each of shape [batch_size, T+1, N].\n    Internal sub-timestepping may be used for stability.\nThe prescribed time interval is t in [0,1]."
 }

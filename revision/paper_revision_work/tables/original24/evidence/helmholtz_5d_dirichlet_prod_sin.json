@@ -1,0 +1,255 @@
+{
+  "candidate_A": {
+    "plan_id": "plan_fd_loworder_5d",
+    "code": "results/paper_result_0711/original24_main_pipeline/helmholtz_5d_dirichlet_prod_sin/code/plan_plan_fd_loworder_5d/saved_solver_Dense_R1_run.py",
+    "base": "succeeded",
+    "code_sha256": "b542b05cf4ddc14717b583fe5e1f79509977ce9391007c21503825e23b84e8e2",
+    "base_seconds": 19.88383724997402,
+    "numerical_diagnostics": {
+      "available": {
+        "output_sanity": {
+          "all_finite": true,
+          "min": 0.0,
+          "max": 0.9758824344997947,
+          "mean_abs": 0.07458040879214192,
+          "shape": [
+            1,
+            16,
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        "self_convergence": {
+          "status": "refine_x2_dt_over_4_run_failed",
+          "reason": "refined grid of 3.4e+07 points was not run",
+          "scaled_parameters": [
+            "refine_x2_dt_over_4"
+          ]
+        },
+        "cross_candidate_agreement": {
+          "other_candidates_compared": 4,
+          "median_relative_difference_to_others": 0.9704292275515087,
+          "min_relative_difference_to_others": 0.06967297491278006,
+          "others_within_1e-3": 0,
+          "others_within_1e-2": 0,
+          "others_within_1e-1": 1
+        }
+      },
+      "missing": [
+        "self_convergence"
+      ]
+    }
+  },
+  "candidate_B": {
+    "plan_id": "plan_fem_quadratic_5d",
+    "code": "results/paper_result_0711/original24_main_pipeline/helmholtz_5d_dirichlet_prod_sin/code/plan_plan_fem_quadratic_5d/saved_solver_Dense_R1_run.py",
+    "base": "succeeded",
+    "code_sha256": "11dae250500d265d43fe469aaff2ddc2f8343edbcde17043283a9a5a173c18de",
+    "base_seconds": 0.02609025000128895,
+    "numerical_diagnostics": {
+      "available": {
+        "output_sanity": {
+          "all_finite": true,
+          "min": 0.0,
+          "max": 0.8933667371334928,
+          "mean_abs": 0.04997185520663243,
+          "shape": [
+            1,
+            8,
+            8,
+            8,
+            8,
+            8
+          ]
+        },
+        "self_convergence": {
+          "status": "refine_x4_dt_over_16_run_failed",
+          "reason": "refined grid of 3.4e+07 points was not run",
+          "scaled_parameters": [
+            "refine_x4_dt_over_16"
+          ]
+        },
+        "cross_candidate_agreement": {
+          "other_candidates_compared": 4,
+          "median_relative_difference_to_others": 0.968232142321278,
+          "min_relative_difference_to_others": 0.06967297491278006,
+          "others_within_1e-3": 0,
+          "others_within_1e-2": 0,
+          "others_within_1e-1": 1
+        }
+      },
+      "missing": [
+        "self_convergence"
+      ]
+    }
+  },
+  "candidate_C": {
+    "plan_id": "plan_fd_spectral_5d",
+    "code": "results/paper_result_0711/original24_main_pipeline/helmholtz_5d_dirichlet_prod_sin/code/plan_plan_fd_spectral_5d/saved_solver_Dense_R1_run.py",
+    "base": "succeeded",
+    "code_sha256": "4fa5f3512ad8919e6719591334d9fa799a359542a8e01f4e10b0387e96c95c01",
+    "base_seconds": 3.8051759579975624,
+    "numerical_diagnostics": {
+      "available": {
+        "output_sanity": {
+          "all_finite": true,
+          "min": -0.00860578737591322,
+          "max": 0.0,
+          "mean_abs": 0.0005924251154422125,
+          "shape": [
+            1,
+            12,
+            12,
+            12,
+            12,
+            12
+          ]
+        },
+        "self_convergence": {
+          "status": "returned_grid_did_not_follow_plan_resolution",
+          "grid_shapes": [
+            [
+              12,
+              12,
+              12,
+              12,
+              12
+            ],
+            [
+              12,
+              12,
+              12,
+              12,
+              12
+            ],
+            [
+              12,
+              12,
+              12,
+              12,
+              12
+            ]
+          ]
+        },
+        "cross_candidate_agreement": {
+          "other_candidates_compared": 4,
+          "median_relative_difference_to_others": 1.009254468224777,
+          "min_relative_difference_to_others": 0.444383048164635,
+          "others_within_1e-3": 0,
+          "others_within_1e-2": 0,
+          "others_within_1e-1": 0
+        }
+      },
+      "missing": [
+        "self_convergence"
+      ]
+    }
+  },
+  "candidate_D": {
+    "plan_id": "plan_fd_highorder_5d",
+    "code": "results/paper_result_0711/original24_main_pipeline/helmholtz_5d_dirichlet_prod_sin/code/plan_plan_fd_highorder_5d/saved_solver_Dense_R1_run.py",
+    "base": "succeeded",
+    "code_sha256": "2c6a3842dddd683cd0cf9cb8fa6646e74e7b518987faf274e7f35a96626190fd",
+    "base_seconds": 21.61963141700835,
+    "numerical_diagnostics": {
+      "available": {
+        "output_sanity": {
+          "all_finite": true,
+          "min": -0.004853323448507445,
+          "max": 0.0,
+          "mean_abs": 0.0004145767176340564,
+          "shape": [
+            1,
+            32,
+            32,
+            32,
+            32,
+            32
+          ]
+        },
+        "self_convergence": {
+          "status": "returned_grid_did_not_follow_plan_resolution",
+          "grid_shapes": [
+            [
+              32,
+              32,
+              32,
+              32,
+              32
+            ],
+            [
+              32,
+              32,
+              32,
+              32,
+              32
+            ],
+            [
+              32,
+              32,
+              32,
+              32,
+              32
+            ]
+          ]
+        },
+        "cross_candidate_agreement": {
+          "other_candidates_compared": 4,
+          "median_relative_difference_to_others": 1.0051422420137415,
+          "min_relative_difference_to_others": 0.444383048164635,
+          "others_within_1e-3": 0,
+          "others_within_1e-2": 0,
+          "others_within_1e-1": 0
+        }
+      },
+      "missing": [
+        "self_convergence"
+      ]
+    }
+  },
+  "candidate_E": {
+    "plan_id": "plan_fem_linear_5d",
+    "code": "results/paper_result_0711/original24_main_pipeline/helmholtz_5d_dirichlet_prod_sin/code/plan_plan_fem_linear_5d/saved_solver_Dense_R1_run.py",
+    "base": "succeeded",
+    "code_sha256": "b1f71cb118b4e27b7708db93948310d5afc6ca9034e60a24a454d60fe4ea961f",
+    "base_seconds": 0.02649141600704752,
+    "numerical_diagnostics": {
+      "available": {
+        "output_sanity": {
+          "all_finite": true,
+          "min": 0.0,
+          "max": 0.06227866206963608,
+          "mean_abs": 0.003944465155947593,
+          "shape": [
+            1,
+            10,
+            10,
+            10,
+            10,
+            10
+          ]
+        },
+        "self_convergence": {
+          "status": "refine_x4_dt_over_16_run_failed",
+          "reason": "refined grid of 1.0e+08 points was not run",
+          "scaled_parameters": [
+            "refine_x4_dt_over_16"
+          ]
+        },
+        "cross_candidate_agreement": {
+          "other_candidates_compared": 4,
+          "median_relative_difference_to_others": 1.0066250573387852,
+          "min_relative_difference_to_others": 0.9311379422947672,
+          "others_within_1e-3": 0,
+          "others_within_1e-2": 0,
+          "others_within_1e-1": 0
+        }
+      },
+      "missing": [
+        "self_convergence"
+      ]
+    }
+  }
+}

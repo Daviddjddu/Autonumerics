@@ -1,0 +1,48 @@
+{
+  "plan_id": "plan_06_fem_implicit_backward_euler",
+  "description": "Low-order finite element spatial discretization with implicit backward Euler time stepping for robust viscous flow simulation.",
+  "literature_reference": "Brenner & Scott (2008), FEM for viscous flow problems.",
+  "spatial_discretization": {
+    "scheme": "fem",
+    "Nx": 100,
+    "Ny": null,
+    "Nz": null,
+    "order": 1,
+    "extra_parameters": {
+      "element_type": "linear",
+      "periodic": true,
+      "domain_bounds": [
+        -1.0,
+        1.0
+      ]
+    }
+  },
+  "time_stepping": {
+    "method": "Backward Euler",
+    "dt": 0.01,
+    "Nt": 100,
+    "t_final": 1.0,
+    "explicit_or_implicit": "implicit",
+    "order": 1,
+    "extra_parameters": {
+      "linear_solver": "iterative",
+      "output_dt": 0.01
+    }
+  },
+  "_plan_evaluation": {
+    "plan_id": "plan_06_fem_implicit_backward_euler",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  "_llm_score": 100,
+  "_llm_score_rationale": "Accepted; implicit backward Euler is robust for viscous flows, and FEM is suitable for the geometry and boundary conditions, though accuracy is lower order."
+}

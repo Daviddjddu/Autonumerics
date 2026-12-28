@@ -1,27 +1,65 @@
 [
   {
-    "plan_id": "plan_01_fv_upwind_explicit",
-    "description": "Finite volume upwind scheme with explicit SSPRK time stepping for 1D compressible Navier-Stokes with periodic BCs",
+    "plan_id": "plan_01_fv_upwind_ssprk3",
+    "description": "Finite volume upwind spatial discretization with explicit third-order SSP Runge-Kutta time stepping for 1D compressible Navier-Stokes with periodic BCs.",
     "literature_reference": "LeVeque (2002), finite-volume and upwind ideas for transport.",
     "spatial_discretization": {
-      "scheme": "finite_volume",
-      "Nx": 256,
+      "scheme": "finite_volume_upwind",
+      "Nx": 200,
       "Ny": null,
       "Nz": null,
       "order": 1,
       "extra_parameters": {
         "reconstruction": "piecewise_constant",
-        "flux_type": "upwind",
-        "periodic": true
+        "flux": "Rusanov",
+        "periodic": true,
+        "domain_bounds": [
+          -1.0,
+          1.0
+        ]
       }
     },
     "time_stepping": {
       "method": "SSP-RK3",
+      "dt": 0.001,
+      "Nt": 1000,
+      "t_final": 1.0,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL": 0.5,
+        "output_dt": 0.01
+      }
+    }
+  },
+  {
+    "plan_id": "plan_02_fv_godunov_tvd_rk2",
+    "description": "Finite volume Godunov scheme with TVD MUSCL reconstruction and explicit second-order Runge-Kutta time stepping for enhanced shock capturing.",
+    "literature_reference": "LeVeque (2002), Godunov/TVD finite-volume schemes.",
+    "spatial_discretization": {
+      "scheme": "finite_volume_godunov_tvd",
+      "Nx": 300,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "reconstruction": "MUSCL",
+        "limiter": "van Leer",
+        "flux": "HLLC",
+        "periodic": true,
+        "domain_bounds": [
+          -1.0,
+          1.0
+        ]
+      }
+    },
+    "time_stepping": {
+      "method": "RK2",
       "dt": 0.0005,
       "Nt": 2000,
       "t_final": 1.0,
       "explicit_or_implicit": "explicit",
-      "order": 3,
+      "order": 2,
       "extra_parameters": {
         "CFL": 0.4,
         "output_dt": 0.01
@@ -29,29 +67,95 @@
     }
   },
   {
-    "plan_id": "plan_02_fv_godunov_tvd_explicit",
-    "description": "Finite volume Godunov scheme with TVD limiter and explicit SSPRK time stepping for sharp shock capturing",
-    "literature_reference": "LeVeque (2002), Godunov/TVD finite-volume schemes.",
+    "plan_id": "plan_03_fd_implicit_crank_nicolson",
+    "description": "Second-order finite difference spatial discretization with implicit Crank-Nicolson time stepping to handle viscous terms stably.",
+    "literature_reference": "Strikwerda (2004), Crank-Nicolson for parabolic PDEs.",
     "spatial_discretization": {
-      "scheme": "finite_volume",
-      "Nx": 512,
+      "scheme": "finite_difference",
+      "Nx": 150,
       "Ny": null,
       "Nz": null,
       "order": 2,
       "extra_parameters": {
-        "reconstruction": "MUSCL",
-        "limiter": "van_leer",
-        "flux_type": "approximate_riemann_solver",
-        "periodic": true
+        "stencil": "centered",
+        "periodic": true,
+        "domain_bounds": [
+          -1.0,
+          1.0
+        ]
       }
     },
     "time_stepping": {
-      "method": "SSP-RK3",
-      "dt": 0.00025,
-      "Nt": 4000,
+      "method": "Crank-Nicolson",
+      "dt": 0.01,
+      "Nt": 100,
+      "t_final": 1.0,
+      "explicit_or_implicit": "implicit",
+      "order": 2,
+      "extra_parameters": {
+        "linear_solver": "direct",
+        "output_dt": 0.01
+      }
+    }
+  },
+  {
+    "plan_id": "plan_04_fd_imex_2nd_order",
+    "description": "Finite difference spatial discretization with IMEX time stepping: explicit RK2 for convective terms and implicit for viscous terms.",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "finite_difference",
+      "Nx": 200,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "stencil": "centered",
+        "periodic": true,
+        "domain_bounds": [
+          -1.0,
+          1.0
+        ]
+      }
+    },
+    "time_stepping": {
+      "method": "IMEX RK2",
+      "dt": 0.005,
+      "Nt": 200,
+      "t_final": 1.0,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 2,
+      "extra_parameters": {
+        "implicit_solver": "linear_direct",
+        "output_dt": 0.01
+      }
+    }
+  },
+  {
+    "plan_id": "plan_05_spectral_fourier_rk4",
+    "description": "Fourier spectral spatial discretization with explicit classical RK4 time stepping leveraging periodicity and smooth initial data.",
+    "literature_reference": "Trefethen (2000), spectral methods for periodic problems.",
+    "spatial_discretization": {
+      "scheme": "spectral",
+      "Nx": 256,
+      "Ny": null,
+      "Nz": null,
+      "order": null,
+      "extra_parameters": {
+        "basis": "Fourier",
+        "periodic": true,
+        "domain_bounds": [
+          -1.0,
+          1.0
+        ]
+      }
+    },
+    "time_stepping": {
+      "method": "RK4",
+      "dt": 0.0005,
+      "Nt": 2000,
       "t_final": 1.0,
       "explicit_or_implicit": "explicit",
-      "order": 3,
+      "order": 4,
       "extra_parameters": {
         "CFL": 0.3,
         "output_dt": 0.01
@@ -59,47 +163,22 @@
     }
   },
   {
-    "plan_id": "plan_03_fd_implicit_crank_nicolson",
-    "description": "Second-order finite difference spatial discretization with implicit Crank-Nicolson time stepping for viscous terms",
-    "literature_reference": "Strikwerda (2004), Crank-Nicolson for parabolic PDEs.",
+    "plan_id": "plan_06_fem_implicit_backward_euler",
+    "description": "Low-order finite element spatial discretization with implicit backward Euler time stepping for robust viscous flow simulation.",
+    "literature_reference": "Brenner & Scott (2008), FEM for viscous flow problems.",
     "spatial_discretization": {
-      "scheme": "finite_difference",
-      "Nx": 256,
+      "scheme": "fem",
+      "Nx": 100,
       "Ny": null,
       "Nz": null,
-      "order": 2,
+      "order": 1,
       "extra_parameters": {
+        "element_type": "linear",
         "periodic": true,
-        "stencil": "central"
-      }
-    },
-    "time_stepping": {
-      "method": "Crank-Nicolson",
-      "dt": 0.005,
-      "Nt": 200,
-      "t_final": 1.0,
-      "explicit_or_implicit": "implicit",
-      "order": 2,
-      "extra_parameters": {
-        "output_dt": 0.01,
-        "nonlinear_solver": "Newton",
-        "linear_solver": "GMRES"
-      }
-    }
-  },
-  {
-    "plan_id": "plan_04_fd_implicit_backward_euler",
-    "description": "Second-order finite difference with fully implicit backward Euler time stepping for stability with viscous terms",
-    "literature_reference": null,
-    "spatial_discretization": {
-      "scheme": "finite_difference",
-      "Nx": 128,
-      "Ny": null,
-      "Nz": null,
-      "order": 2,
-      "extra_parameters": {
-        "periodic": true,
-        "stencil": "central"
+        "domain_bounds": [
+          -1.0,
+          1.0
+        ]
       }
     },
     "time_stepping": {
@@ -110,92 +189,35 @@
       "explicit_or_implicit": "implicit",
       "order": 1,
       "extra_parameters": {
-        "output_dt": 0.01,
-        "nonlinear_solver": "Newton",
-        "linear_solver": "BiCGSTAB"
-      }
-    }
-  },
-  {
-    "plan_id": "plan_05_spectral_fourier_explicit_ssprk",
-    "description": "Fourier spectral method in space with explicit SSPRK time stepping exploiting periodicity and smooth initial data",
-    "literature_reference": "Trefethen (2000), spectral methods for periodic smooth problems.",
-    "spatial_discretization": {
-      "scheme": "spectral",
-      "Nx": 512,
-      "Ny": null,
-      "Nz": null,
-      "order": null,
-      "extra_parameters": {
-        "basis": "Fourier",
-        "periodic": true,
-        "dealiasing": "2/3_rule"
-      }
-    },
-    "time_stepping": {
-      "method": "SSP-RK3",
-      "dt": 0.0001,
-      "Nt": 10000,
-      "t_final": 1.0,
-      "explicit_or_implicit": "explicit",
-      "order": 3,
-      "extra_parameters": {
-        "CFL": 0.2,
+        "linear_solver": "iterative",
         "output_dt": 0.01
       }
     }
   },
   {
-    "plan_id": "plan_06_fem_implicit_crank_nicolson",
-    "description": "Finite element method with piecewise linear elements and implicit Crank-Nicolson time stepping for viscous compressible flow",
-    "literature_reference": "Brenner & Scott (2008), FEM for parabolic PDEs.",
+    "plan_id": "plan_07_fv_weno_rk3",
+    "description": "Finite volume WENO spatial discretization with explicit SSP RK3 time stepping for high-order accuracy and shock resolution.",
+    "literature_reference": "LeVeque (2002), finite volume high-order schemes.",
     "spatial_discretization": {
-      "scheme": "fem",
-      "Nx": 128,
+      "scheme": "finite_volume_weno",
+      "Nx": 300,
       "Ny": null,
       "Nz": null,
-      "order": 1,
+      "order": 5,
       "extra_parameters": {
-        "element_type": "linear_Lagrange",
+        "reconstruction": "WENO5",
+        "flux": "HLLC",
         "periodic": true,
-        "mesh_type": "uniform_1D"
-      }
-    },
-    "time_stepping": {
-      "method": "Crank-Nicolson",
-      "dt": 0.005,
-      "Nt": 200,
-      "t_final": 1.0,
-      "explicit_or_implicit": "implicit",
-      "order": 2,
-      "extra_parameters": {
-        "output_dt": 0.01,
-        "nonlinear_solver": "Newton",
-        "linear_solver": "CG"
-      }
-    }
-  },
-  {
-    "plan_id": "plan_07_fv_roe_approximate_riemann_explicit",
-    "description": "Finite volume Roe approximate Riemann solver with MUSCL reconstruction and explicit SSPRK time stepping",
-    "literature_reference": "LeVeque (2002), finite-volume Godunov-type methods.",
-    "spatial_discretization": {
-      "scheme": "finite_volume",
-      "Nx": 1024,
-      "Ny": null,
-      "Nz": null,
-      "order": 2,
-      "extra_parameters": {
-        "reconstruction": "MUSCL",
-        "limiter": "minmod",
-        "flux_type": "Roe",
-        "periodic": true
+        "domain_bounds": [
+          -1.0,
+          1.0
+        ]
       }
     },
     "time_stepping": {
       "method": "SSP-RK3",
-      "dt": 0.0001,
-      "Nt": 10000,
+      "dt": 0.0003,
+      "Nt": 3333,
       "t_final": 1.0,
       "explicit_or_implicit": "explicit",
       "order": 3,
@@ -206,90 +228,98 @@
     }
   },
   {
-    "plan_id": "plan_08_fv_imex_scheme",
-    "description": "Finite volume spatial discretization with IMEX time stepping: explicit for convective terms, implicit for viscous terms",
-    "literature_reference": null,
-    "spatial_discretization": {
-      "scheme": "finite_volume",
-      "Nx": 512,
-      "Ny": null,
-      "Nz": null,
-      "order": 2,
-      "extra_parameters": {
-        "reconstruction": "MUSCL",
-        "limiter": "van_leer",
-        "flux_type": "approximate_riemann_solver",
-        "periodic": true
-      }
-    },
-    "time_stepping": {
-      "method": "IMEX RK (ARS(2,2,2))",
-      "dt": 0.001,
-      "Nt": 1000,
-      "t_final": 1.0,
-      "explicit_or_implicit": "semi-implicit",
-      "order": 2,
-      "extra_parameters": {
-        "output_dt": 0.01,
-        "implicit_solver": "Newton",
-        "linear_solver": "GMRES"
-      }
-    }
-  },
-  {
-    "plan_id": "plan_09_fd_semi_implicit_crank_nicolson",
-    "description": "Finite difference spatial discretization with semi-implicit Crank-Nicolson: implicit viscous terms, explicit convective terms",
-    "literature_reference": null,
+    "plan_id": "plan_08_fd_implicit_crank_nicolson_highres",
+    "description": "High-resolution second-order finite difference with implicit Crank-Nicolson time stepping for improved accuracy and stability.",
+    "literature_reference": "Strikwerda (2004), Crank-Nicolson for parabolic PDEs.",
     "spatial_discretization": {
       "scheme": "finite_difference",
-      "Nx": 256,
+      "Nx": 400,
       "Ny": null,
       "Nz": null,
       "order": 2,
       "extra_parameters": {
+        "stencil": "centered",
         "periodic": true,
-        "stencil": "central"
+        "domain_bounds": [
+          -1.0,
+          1.0
+        ]
       }
     },
     "time_stepping": {
-      "method": "Semi-implicit Crank-Nicolson",
-      "dt": 0.002,
-      "Nt": 500,
+      "method": "Crank-Nicolson",
+      "dt": 0.005,
+      "Nt": 200,
       "t_final": 1.0,
-      "explicit_or_implicit": "semi-implicit",
+      "explicit_or_implicit": "implicit",
       "order": 2,
       "extra_parameters": {
-        "output_dt": 0.01,
-        "nonlinear_solver": "Newton",
-        "linear_solver": "BiCGSTAB"
+        "linear_solver": "direct",
+        "output_dt": 0.01
       }
     }
   },
   {
-    "plan_id": "plan_10_fv_low_order_explicit",
-    "description": "Low-order finite volume scheme with piecewise constant reconstruction and explicit forward Euler time stepping as a baseline",
-    "literature_reference": null,
+    "plan_id": "plan_09_fv_upwind_lowres_euler",
+    "description": "Low-resolution finite volume upwind discretization with explicit forward Euler time stepping as a robust baseline.",
+    "literature_reference": "LeVeque (2002), finite-volume and upwind ideas for transport.",
     "spatial_discretization": {
-      "scheme": "finite_volume",
-      "Nx": 128,
+      "scheme": "finite_volume_upwind",
+      "Nx": 100,
       "Ny": null,
       "Nz": null,
       "order": 1,
       "extra_parameters": {
         "reconstruction": "piecewise_constant",
-        "flux_type": "upwind",
-        "periodic": true
+        "flux": "Rusanov",
+        "periodic": true,
+        "domain_bounds": [
+          -1.0,
+          1.0
+        ]
       }
     },
     "time_stepping": {
       "method": "Forward Euler",
-      "dt": 0.0001,
-      "Nt": 10000,
+      "dt": 0.0005,
+      "Nt": 2000,
       "t_final": 1.0,
       "explicit_or_implicit": "explicit",
       "order": 1,
       "extra_parameters": {
-        "CFL": 0.2,
+        "CFL": 0.4,
+        "output_dt": 0.01
+      }
+    }
+  },
+  {
+    "plan_id": "plan_10_fem_imex_rk2",
+    "description": "Finite element spatial discretization with IMEX RK2 time stepping: explicit for nonlinear convective terms, implicit for viscous terms.",
+    "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+    "spatial_discretization": {
+      "scheme": "fem",
+      "Nx": 150,
+      "Ny": null,
+      "Nz": null,
+      "order": 2,
+      "extra_parameters": {
+        "element_type": "quadratic",
+        "periodic": true,
+        "domain_bounds": [
+          -1.0,
+          1.0
+        ]
+      }
+    },
+    "time_stepping": {
+      "method": "IMEX RK2",
+      "dt": 0.005,
+      "Nt": 200,
+      "t_final": 1.0,
+      "explicit_or_implicit": "semi-implicit",
+      "order": 2,
+      "extra_parameters": {
+        "implicit_solver": "iterative",
         "output_dt": 0.01
       }
     }

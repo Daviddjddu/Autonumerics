@@ -8,6 +8,11 @@ For manuscript-to-result verification, start with `RESULTS_GUIDE.md`. It
 identifies the authoritative JSON files, metric definitions, runtime scopes,
 and reporting constraints without duplicating the result tables.
 
+The experiments added in the revised manuscript (controlled study at equal token
+budget, oracle-free selector with generated checks, component ablations, uniform
+scoring of the main benchmark) are in `revision/`; start with
+`revision/README.md`.
+
 ## Repository Layout
 
 - `implementation/main_pipeline/`: formulation, planning, selection, code
