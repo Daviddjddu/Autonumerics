@@ -1,0 +1,48 @@
+{
+  "plan_id": "plan_04_fd_imex_2nd_order",
+  "description": "Finite difference spatial discretization with IMEX time stepping: explicit RK2 for convective terms and implicit for viscous terms.",
+  "literature_reference": "Not directly from retrieved_context; proposed from general numerical PDE expertise.",
+  "spatial_discretization": {
+    "scheme": "finite_difference",
+    "Nx": 200,
+    "Ny": null,
+    "Nz": null,
+    "order": 2,
+    "extra_parameters": {
+      "stencil": "centered",
+      "periodic": true,
+      "domain_bounds": [
+        -1.0,
+        1.0
+      ]
+    }
+  },
+  "time_stepping": {
+    "method": "IMEX RK2",
+    "dt": 0.005,
+    "Nt": 200,
+    "t_final": 1.0,
+    "explicit_or_implicit": "semi-implicit",
+    "order": 2,
+    "extra_parameters": {
+      "implicit_solver": "linear_direct",
+      "output_dt": 0.01
+    }
+  },
+  "_plan_evaluation": {
+    "plan_id": "plan_04_fd_imex_2nd_order",
+    "verdict": "accept",
+    "total_score": 100.0,
+    "stability_score": 100,
+    "geometry_score": 100,
+    "resolution_score": 100,
+    "cost_score": 100,
+    "red_flags": [],
+    "recommended_changes": [],
+    "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+    "operator_compatibility_score": 100,
+    "stability_proxies": {}
+  },
+  "_llm_score": 100,
+  "_llm_score_rationale": "Accepted; IMEX splitting is well-suited for mixed hyperbolic-parabolic systems, providing stability and efficiency for the viscous and convective terms."
+}

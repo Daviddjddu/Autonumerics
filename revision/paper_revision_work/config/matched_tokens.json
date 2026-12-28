@@ -1,0 +1,18 @@
+{
+  "definition": "median total tokens of the 10 multi_full main trials per problem",
+  "source_sha256": "b2593c96c9494ff5347715843063f109defb7df017956e433dbf4c1789c6affc",
+  "median_total_tokens": {
+    "advection_2d_periodic_sin": 71423,
+    "advection_2d_vortex_reversal": 56264,
+    "burgers_1d_riemann_step_shock": 124549,
+    "convection_diffusion_1d_boundary_layer_eps1e3": 42376,
+    "convection_diffusion_2d_periodic_mode": 76399,
+    "heat_1d_neumann_cosine": 59942,
+    "helmholtz_2d_dirichlet_sin_sin": 47835,
+    "poisson_2d_dirichlet_sin_sin": 45492,
+    "poisson_2d_unit_disk_smooth_manufactured": 43713,
+    "porous_medium_1d_barenblatt_m2": 48589,
+    "stefan_1d_one_phase_similarity": 59870,
+    "wave_1d_dirichlet_sine": 68929
+  }
+}

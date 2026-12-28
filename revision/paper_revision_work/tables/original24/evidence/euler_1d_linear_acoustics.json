@@ -1,0 +1,332 @@
+{
+  "candidate_A": {
+    "plan_id": "plan_fd_rk4_256",
+    "code": "results/paper_result_0711/original24_main_pipeline/euler_1d_linear_acoustics/code/plan_plan_fd_rk4_256/saved_solver_Dense_R1_run.py",
+    "base": "succeeded",
+    "code_sha256": "611232b444c34211f2a013199008e3b08b5d923539655b5a827579fc5797f16f",
+    "base_seconds": 0.07453074998920783,
+    "numerical_diagnostics": {
+      "available": {
+        "output_sanity": {
+          "all_finite": true,
+          "min": -0.9092974368965997,
+          "max": 0.9092974368965993,
+          "mean_abs": 0.4218808293762934,
+          "shape": [
+            2,
+            256
+          ]
+        },
+        "self_convergence": {
+          "status": "computed",
+          "levels_fine_to_coarse": [
+            "base",
+            "half",
+            "v1_coarse_precheck"
+          ],
+          "grid_shapes_fine_to_coarse": [
+            [
+              256
+            ],
+            [
+              128
+            ],
+            [
+              64
+            ]
+          ],
+          "mean_spacing_fine_to_coarse": [
+            0.02454369260617026,
+            0.04908738521234052,
+            0.09817477042468103
+          ],
+          "relative_difference_fine_vs_middle": 3.627678600615938e-07,
+          "relative_difference_middle_vs_coarse": 5.7990432203159615e-06,
+          "scaled_parameters": {
+            "v1_coarse_precheck": [
+              "v1_coarse_precheck"
+            ],
+            "half": [
+              "half"
+            ]
+          },
+          "observed_order": 3.9986963417218555,
+          "estimated_relative_discretization_error_of_base": 2.420784665255514e-08
+        },
+        "cross_candidate_agreement": {
+          "other_candidates_compared": 4,
+          "median_relative_difference_to_others": 1.8162395812832104,
+          "min_relative_difference_to_others": 4.3152441547012565e-05,
+          "others_within_1e-3": 1,
+          "others_within_1e-2": 1,
+          "others_within_1e-1": 1
+        }
+      },
+      "missing": []
+    }
+  },
+  "candidate_B": {
+    "plan_id": "plan_fd_crank_nicolson_64",
+    "code": "results/paper_result_0711/original24_main_pipeline/euler_1d_linear_acoustics/code/plan_plan_fd_crank_nicolson_64/saved_solver_Dense_R1_run.py",
+    "base": "succeeded",
+    "code_sha256": "231acae2e1f54cf2a2f57ffa4d1cc63193a1aaff1e9e43fd9c76a3683a6645a6",
+    "base_seconds": 0.011567083012778312,
+    "numerical_diagnostics": {
+      "available": {
+        "output_sanity": {
+          "all_finite": true,
+          "min": -0.9106564849517892,
+          "max": 0.9106564849517915,
+          "mean_abs": 0.421046747027667,
+          "shape": [
+            2,
+            64
+          ]
+        },
+        "self_convergence": {
+          "status": "computed",
+          "levels_fine_to_coarse": [
+            "base",
+            "half",
+            "v1_coarse_precheck"
+          ],
+          "grid_shapes_fine_to_coarse": [
+            [
+              64
+            ],
+            [
+              32
+            ],
+            [
+              16
+            ]
+          ],
+          "mean_spacing_fine_to_coarse": [
+            0.09817477042468103,
+            0.19634954084936207,
+            0.3926990816987241
+          ],
+          "relative_difference_fine_vs_middle": 0.00961409303487655,
+          "relative_difference_middle_vs_coarse": 0.03817696951671997,
+          "scaled_parameters": {
+            "v1_coarse_precheck": [
+              "v1_coarse_precheck"
+            ],
+            "half": [
+              "half"
+            ]
+          },
+          "observed_order": 1.9894799168163217,
+          "estimated_relative_discretization_error_of_base": 0.0032359788131840032
+        },
+        "cross_candidate_agreement": {
+          "other_candidates_compared": 4,
+          "median_relative_difference_to_others": 0.9100175418206958,
+          "min_relative_difference_to_others": 0.0026014615370519687,
+          "others_within_1e-3": 0,
+          "others_within_1e-2": 2,
+          "others_within_1e-1": 2
+        }
+      },
+      "missing": []
+    }
+  },
+  "candidate_C": {
+    "plan_id": "plan_fd_rk2_128",
+    "code": "results/paper_result_0711/original24_main_pipeline/euler_1d_linear_acoustics/code/plan_plan_fd_rk2_128/saved_solver_Dense_R1_run.py",
+    "base": "succeeded",
+    "code_sha256": "fd9d493d19059250b0f2dd67cc7395dc6c03ec60079b8a183fcbb5d9d64f7ec8",
+    "base_seconds": 0.022635667002759874,
+    "numerical_diagnostics": {
+      "available": {
+        "output_sanity": {
+          "all_finite": true,
+          "min": -0.9096291401046205,
+          "max": 0.9096291401046214,
+          "mean_abs": 0.42169196075085935,
+          "shape": [
+            2,
+            128
+          ]
+        },
+        "self_convergence": {
+          "status": "computed",
+          "levels_fine_to_coarse": [
+            "base",
+            "half",
+            "v1_coarse_precheck"
+          ],
+          "grid_shapes_fine_to_coarse": [
+            [
+              128
+            ],
+            [
+              64
+            ],
+            [
+              32
+            ]
+          ],
+          "mean_spacing_fine_to_coarse": [
+            0.04908738521234052,
+            0.09817477042468103,
+            0.19634954084936207
+          ],
+          "relative_difference_fine_vs_middle": 0.0024081388723113323,
+          "relative_difference_middle_vs_coarse": 0.009615123046388403,
+          "scaled_parameters": {
+            "v1_coarse_precheck": [
+              "v1_coarse_precheck"
+            ],
+            "half": [
+              "half"
+            ]
+          },
+          "observed_order": 1.9973867284108813,
+          "estimated_relative_discretization_error_of_base": 0.0008046535405384203
+        },
+        "cross_candidate_agreement": {
+          "other_candidates_compared": 4,
+          "median_relative_difference_to_others": 0.9094459702565514,
+          "min_relative_difference_to_others": 0.0006638983970713733,
+          "others_within_1e-3": 1,
+          "others_within_1e-2": 2,
+          "others_within_1e-1": 2
+        }
+      },
+      "missing": []
+    }
+  },
+  "candidate_D": {
+    "plan_id": "plan_fd_lax_wendroff_256",
+    "code": "results/paper_result_0711/original24_main_pipeline/euler_1d_linear_acoustics/code/plan_plan_fd_lax_wendroff_256/saved_solver_Dense_R1_run.py",
+    "base": "succeeded",
+    "code_sha256": "68e2a4f1d2fe1d44fa519bb80948a06a479ed59509b519640f3e8e2213d7bb87",
+    "base_seconds": 0.04639199998928234,
+    "numerical_diagnostics": {
+      "available": {
+        "output_sanity": {
+          "all_finite": true,
+          "min": -0.9093787640046938,
+          "max": 0.9093787640046941,
+          "mean_abs": 0.4218501511479699,
+          "shape": [
+            2,
+            256
+          ]
+        },
+        "self_convergence": {
+          "status": "computed",
+          "levels_fine_to_coarse": [
+            "base",
+            "half",
+            "v1_coarse_precheck"
+          ],
+          "grid_shapes_fine_to_coarse": [
+            [
+              256
+            ],
+            [
+              128
+            ],
+            [
+              64
+            ]
+          ],
+          "mean_spacing_fine_to_coarse": [
+            0.02454369260617026,
+            0.04908738521234052,
+            0.09817477042468103
+          ],
+          "relative_difference_fine_vs_middle": 0.0006023069397754013,
+          "relative_difference_middle_vs_coarse": 0.0024081388722649983,
+          "scaled_parameters": {
+            "v1_coarse_precheck": [
+              "v1_coarse_precheck"
+            ],
+            "half": [
+              "half"
+            ]
+          },
+          "observed_order": 1.999347804812784,
+          "estimated_relative_discretization_error_of_base": 0.00020089002409632724
+        },
+        "cross_candidate_agreement": {
+          "other_candidates_compared": 4,
+          "median_relative_difference_to_others": 0.9096880100419976,
+          "min_relative_difference_to_others": 0.0006638983970713733,
+          "others_within_1e-3": 1,
+          "others_within_1e-2": 2,
+          "others_within_1e-1": 2
+        }
+      },
+      "missing": []
+    }
+  },
+  "candidate_E": {
+    "plan_id": "plan_fd_rk3_512",
+    "code": "results/paper_result_0711/original24_main_pipeline/euler_1d_linear_acoustics/code/plan_plan_fd_rk3_512/saved_solver_Dense_R1_run.py",
+    "base": "succeeded",
+    "code_sha256": "97e0ab6ee35cd4c39adc08a99e16630736eee274f287d88c84024244167d6f74",
+    "base_seconds": 0.10741512500680983,
+    "numerical_diagnostics": {
+      "available": {
+        "output_sanity": {
+          "all_finite": true,
+          "min": -0.9092974262697733,
+          "max": 0.9092974262697735,
+          "mean_abs": 0.42189671701019626,
+          "shape": [
+            2,
+            512
+          ]
+        },
+        "self_convergence": {
+          "status": "computed",
+          "levels_fine_to_coarse": [
+            "base",
+            "half",
+            "v1_coarse_precheck"
+          ],
+          "grid_shapes_fine_to_coarse": [
+            [
+              512
+            ],
+            [
+              256
+            ],
+            [
+              128
+            ]
+          ],
+          "mean_spacing_fine_to_coarse": [
+            0.01227184630308513,
+            0.02454369260617026,
+            0.04908738521234052
+          ],
+          "relative_difference_fine_vs_middle": 2.2678113465399162e-08,
+          "relative_difference_middle_vs_coarse": 3.6276786031408234e-07,
+          "scaled_parameters": {
+            "v1_coarse_precheck": [
+              "v1_coarse_precheck"
+            ],
+            "half": [
+              "half"
+            ]
+          },
+          "observed_order": 3.9996741086459076,
+          "estimated_relative_discretization_error_of_base": 1.5122385610136961e-09
+        },
+        "cross_candidate_agreement": {
+          "other_candidates_compared": 4,
+          "median_relative_difference_to_others": 1.8162057726702536,
+          "min_relative_difference_to_others": 4.3152441547012565e-05,
+          "others_within_1e-3": 1,
+          "others_within_1e-2": 1,
+          "others_within_1e-1": 1
+        }
+      },
+      "missing": []
+    }
+  }
+}

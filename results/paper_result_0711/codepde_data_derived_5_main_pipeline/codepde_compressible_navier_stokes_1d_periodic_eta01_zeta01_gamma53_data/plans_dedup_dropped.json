@@ -1,13 +1,13 @@
 [
   {
-    "plan_id": "plan_07_fv_roe_approximate_riemann_explicit",
-    "duplicate_of": "plan_02_fv_godunov_tvd_explicit",
+    "plan_id": "plan_08_fd_implicit_crank_nicolson_highres",
+    "duplicate_of": "plan_03_fd_implicit_crank_nicolson",
     "signature": [
-      "finite_volume",
+      "finite_difference",
       2,
-      "SSP-RK3",
-      "explicit",
-      3
+      "Crank-Nicolson",
+      "implicit",
+      2
     ]
   }
 ]

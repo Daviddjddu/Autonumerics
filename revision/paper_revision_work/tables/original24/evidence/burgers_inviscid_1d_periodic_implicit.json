@@ -1,0 +1,331 @@
+{
+  "candidate_A": {
+    "plan_id": "plan_06_spectral_fourier_imex",
+    "code": "results/paper_result_0711/original24_main_pipeline/burgers_inviscid_1d_periodic_implicit/code/plan_plan_06_spectral_fourier_imex/saved_solver_Dense_R1_run.py",
+    "base": "succeeded",
+    "code_sha256": "41ebe55463542ce7a73eae15741bed0a04965b73c58c82e161bdf8bc932c988b",
+    "base_seconds": 0.0791324170131702,
+    "numerical_diagnostics": {
+      "available": {
+        "output_sanity": {
+          "all_finite": true,
+          "min": -0.9999850329489379,
+          "max": 0.9999850329489367,
+          "mean_abs": 0.6365846530353552,
+          "shape": [
+            1,
+            256
+          ]
+        },
+        "self_convergence": {
+          "status": "computed",
+          "levels_fine_to_coarse": [
+            "base",
+            "half",
+            "v1_coarse_precheck"
+          ],
+          "grid_shapes_fine_to_coarse": [
+            [
+              256
+            ],
+            [
+              128
+            ],
+            [
+              64
+            ]
+          ],
+          "mean_spacing_fine_to_coarse": [
+            0.02454369260617026,
+            0.04908738521234052,
+            0.09817477042468103
+          ],
+          "relative_difference_fine_vs_middle": 1.7254371223674215e-15,
+          "relative_difference_middle_vs_coarse": 7.152139044549155e-11,
+          "scaled_parameters": {
+            "v1_coarse_precheck": [
+              "v1_coarse_precheck"
+            ],
+            "half": [
+              "half"
+            ]
+          },
+          "observed_order": 15.339125263076802,
+          "estimated_relative_discretization_error_of_base": 7.920980328579963e-22
+        },
+        "cross_candidate_agreement": {
+          "other_candidates_compared": 4,
+          "median_relative_difference_to_others": 0.0058513327234084155,
+          "min_relative_difference_to_others": 0.0007052424397624917,
+          "others_within_1e-3": 1,
+          "others_within_1e-2": 3,
+          "others_within_1e-1": 3
+        }
+      },
+      "missing": []
+    }
+  },
+  "candidate_B": {
+    "plan_id": "plan_01_fv_upwind_explicit",
+    "code": "results/paper_result_0711/original24_main_pipeline/burgers_inviscid_1d_periodic_implicit/code/plan_plan_01_fv_upwind_explicit/saved_solver_Dense_R1_run.py",
+    "base": "succeeded",
+    "code_sha256": "f644006ce196290207a534615e4a6c9f90b234fe5c3fd238d3347dfd3de5e960",
+    "base_seconds": 0.006640667008468881,
+    "numerical_diagnostics": {
+      "available": {
+        "output_sanity": {
+          "all_finite": true,
+          "min": -0.9952633668809657,
+          "max": 0.9952633668809657,
+          "mean_abs": 0.6364867688890457,
+          "shape": [
+            1,
+            200
+          ]
+        },
+        "self_convergence": {
+          "status": "computed",
+          "levels_fine_to_coarse": [
+            "base",
+            "half",
+            "v1_coarse_precheck"
+          ],
+          "grid_shapes_fine_to_coarse": [
+            [
+              200
+            ],
+            [
+              100
+            ],
+            [
+              50
+            ]
+          ],
+          "mean_spacing_fine_to_coarse": [
+            0.031415926535897934,
+            0.06283185307179587,
+            0.12566370614359174
+          ],
+          "relative_difference_fine_vs_middle": 0.004520989523444382,
+          "relative_difference_middle_vs_coarse": 0.008596353085437164,
+          "scaled_parameters": {
+            "v1_coarse_precheck": [
+              "v1_coarse_precheck"
+            ],
+            "half": [
+              "half"
+            ]
+          },
+          "observed_order": 0.9270861665602328,
+          "estimated_relative_discretization_error_of_base": 0.005004015655272756
+        },
+        "cross_candidate_agreement": {
+          "other_candidates_compared": 4,
+          "median_relative_difference_to_others": 0.005878681592583597,
+          "min_relative_difference_to_others": 0.004878869981458049,
+          "others_within_1e-3": 0,
+          "others_within_1e-2": 3,
+          "others_within_1e-1": 3
+        }
+      },
+      "missing": []
+    }
+  },
+  "candidate_C": {
+    "plan_id": "plan_03_fv_lax_friedrichs_explicit",
+    "code": "results/paper_result_0711/original24_main_pipeline/burgers_inviscid_1d_periodic_implicit/code/plan_plan_03_fv_lax_friedrichs_explicit/saved_solver_Dense_R1_run.py",
+    "base": "succeeded",
+    "code_sha256": "697eed046a83155229dad8288c84eb91db1f802742d59f5a12a665d8e27c9aac",
+    "base_seconds": 0.0017998749972321093,
+    "numerical_diagnostics": {
+      "available": {
+        "output_sanity": {
+          "all_finite": true,
+          "min": -0.9940021732381016,
+          "max": 0.9940021732381016,
+          "mean_abs": 0.6325579901242285,
+          "shape": [
+            1,
+            150
+          ]
+        },
+        "self_convergence": {
+          "status": "computed",
+          "levels_fine_to_coarse": [
+            "base",
+            "half",
+            "v1_coarse_precheck"
+          ],
+          "grid_shapes_fine_to_coarse": [
+            [
+              150
+            ],
+            [
+              75
+            ],
+            [
+              37
+            ]
+          ],
+          "mean_spacing_fine_to_coarse": [
+            0.041887902047863905,
+            0.08377580409572781,
+            0.16981581911296179
+          ],
+          "relative_difference_fine_vs_middle": 0.007179169426382213,
+          "relative_difference_middle_vs_coarse": 0.013630274054507513,
+          "scaled_parameters": {
+            "v1_coarse_precheck": [
+              "v1_coarse_precheck"
+            ],
+            "half": [
+              "half"
+            ]
+          },
+          "observed_order": 0.9160558597378285,
+          "estimated_relative_discretization_error_of_base": 0.00792971271064124
+        },
+        "cross_candidate_agreement": {
+          "other_candidates_compared": 4,
+          "median_relative_difference_to_others": 0.006831862476055323,
+          "min_relative_difference_to_others": 0.006346460078855754,
+          "others_within_1e-3": 0,
+          "others_within_1e-2": 3,
+          "others_within_1e-1": 3
+        }
+      },
+      "missing": []
+    }
+  },
+  "candidate_D": {
+    "plan_id": "plan_02_fv_godunov_tvd_explicit",
+    "code": "results/paper_result_0711/original24_main_pipeline/burgers_inviscid_1d_periodic_implicit/code/plan_plan_02_fv_godunov_tvd_explicit/saved_solver_Dense_R1_run.py",
+    "base": "succeeded",
+    "code_sha256": "73a82be35826a956e68e67c55a6042812817046f923266844da9c2046af7ce89",
+    "base_seconds": 0.06158887501806021,
+    "numerical_diagnostics": {
+      "available": {
+        "output_sanity": {
+          "all_finite": true,
+          "min": -1.3428094893890802e+17,
+          "max": 1.3428094893890802e+17,
+          "mean_abs": 895206333372499.5,
+          "shape": [
+            1,
+            300
+          ]
+        },
+        "self_convergence": {
+          "status": "computed",
+          "levels_fine_to_coarse": [
+            "base",
+            "half",
+            "v1_coarse_precheck"
+          ],
+          "grid_shapes_fine_to_coarse": [
+            [
+              300
+            ],
+            [
+              150
+            ],
+            [
+              75
+            ]
+          ],
+          "mean_spacing_fine_to_coarse": [
+            0.020943951023931952,
+            0.041887902047863905,
+            0.08377580409572781
+          ],
+          "relative_difference_fine_vs_middle": 963.7653116796055,
+          "relative_difference_middle_vs_coarse": 963.3946740858073,
+          "scaled_parameters": {
+            "v1_coarse_precheck": [
+              "v1_coarse_precheck"
+            ],
+            "half": [
+              "half"
+            ]
+          },
+          "observed_order": -0.00055492748820226
+        },
+        "cross_candidate_agreement": {
+          "other_candidates_compared": 4,
+          "median_relative_difference_to_others": 1.0,
+          "min_relative_difference_to_others": 1.0,
+          "others_within_1e-3": 0,
+          "others_within_1e-2": 0,
+          "others_within_1e-1": 0
+        }
+      },
+      "missing": []
+    }
+  },
+  "candidate_E": {
+    "plan_id": "plan_04_fem_cg_implicit_midpoint",
+    "code": "results/paper_result_0711/original24_main_pipeline/burgers_inviscid_1d_periodic_implicit/code/plan_plan_04_fem_cg_implicit_midpoint/saved_solver_Dense_R1_run.py",
+    "base": "succeeded",
+    "code_sha256": "c586aa2d8e429ab03adb97f20f5cc62758be2618372a5531afd6fa827e90a3e1",
+    "base_seconds": 0.005468333984026685,
+    "numerical_diagnostics": {
+      "available": {
+        "output_sanity": {
+          "all_finite": true,
+          "min": -0.9999783196161232,
+          "max": 0.9999783196161228,
+          "mean_abs": 0.6363486808555022,
+          "shape": [
+            1,
+            100
+          ]
+        },
+        "self_convergence": {
+          "status": "computed",
+          "levels_fine_to_coarse": [
+            "base",
+            "half",
+            "v1_coarse_precheck"
+          ],
+          "grid_shapes_fine_to_coarse": [
+            [
+              100
+            ],
+            [
+              50
+            ],
+            [
+              25
+            ]
+          ],
+          "mean_spacing_fine_to_coarse": [
+            0.06283185307179587,
+            0.12566370614359174,
+            0.25132741228718347
+          ],
+          "relative_difference_fine_vs_middle": 0.0013832135481160676,
+          "relative_difference_middle_vs_coarse": 0.0053802400546686426,
+          "scaled_parameters": {
+            "v1_coarse_precheck": [
+              "v1_coarse_precheck"
+            ],
+            "half": [
+              "half"
+            ]
+          },
+          "observed_order": 1.9596466392692466,
+          "estimated_relative_discretization_error_of_base": 0.00047866389056911476
+        },
+        "cross_candidate_agreement": {
+          "other_candidates_compared": 4,
+          "median_relative_difference_to_others": 0.005631946888635543,
+          "min_relative_difference_to_others": 0.0007052424397624917,
+          "others_within_1e-3": 1,
+          "others_within_1e-2": 3,
+          "others_within_1e-1": 3
+        }
+      },
+      "missing": []
+    }
+  }
+}

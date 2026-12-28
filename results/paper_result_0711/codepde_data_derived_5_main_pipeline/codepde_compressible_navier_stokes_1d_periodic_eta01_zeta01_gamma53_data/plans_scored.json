@@ -1,47 +1,47 @@
 [
   {
-    "plan_id": "plan_01_fv_upwind_explicit",
-    "score": 74,
-    "rationale": "Rejected in plan evaluation due to explicit time stepping being unstable for diffusion-dominated problems; spatial discretization is compatible, but stability is a major concern."
+    "plan_id": "plan_01_fv_upwind_ssprk3",
+    "score": 75,
+    "rationale": "Rejected due to explicit time stepping being unstable for the diffusion-dominated regime; stability is a major concern despite good spatial compatibility and efficiency."
   },
   {
-    "plan_id": "plan_02_fv_godunov_tvd_explicit",
-    "score": 74,
-    "rationale": "Rejected in plan evaluation for the same reasons as plan 01: explicit time stepping is not robust for the viscous terms present in this PDE."
+    "plan_id": "plan_02_fv_godunov_tvd_rk2",
+    "score": 75,
+    "rationale": "Rejected because explicit time stepping is not robust for the viscous terms; otherwise, the scheme is accurate and efficient for advection/shock but not suitable for this PDE."
   },
   {
     "plan_id": "plan_03_fd_implicit_crank_nicolson",
     "score": 100,
-    "rationale": "Accepted in plan evaluation; implicit Crank-Nicolson is highly stable and accurate for diffusion-dominated problems, with no structural incompatibilities."
+    "rationale": "Accepted; implicit Crank-Nicolson is highly stable and accurate for diffusion-dominated PDEs, with good efficiency and suitability for the problem structure."
   },
   {
-    "plan_id": "plan_04_fd_implicit_backward_euler",
+    "plan_id": "plan_04_fd_imex_2nd_order",
     "score": 100,
-    "rationale": "Accepted in plan evaluation; fully implicit backward Euler is robust and stable for viscous terms, though only first-order accurate in time."
+    "rationale": "Accepted; IMEX splitting is well-suited for mixed hyperbolic-parabolic systems, providing stability and efficiency for the viscous and convective terms."
   },
   {
-    "plan_id": "plan_05_spectral_fourier_explicit_ssprk",
-    "score": 74,
-    "rationale": "Rejected in plan evaluation due to explicit time stepping being unstable for the viscous terms, despite spectral accuracy in space and compatibility with periodic BCs."
+    "plan_id": "plan_05_spectral_fourier_rk4",
+    "score": 75,
+    "rationale": "Rejected due to explicit time stepping being unstable for the diffusion terms, despite high spatial accuracy and suitability for periodic smooth problems."
   },
   {
-    "plan_id": "plan_06_fem_implicit_crank_nicolson",
+    "plan_id": "plan_06_fem_implicit_backward_euler",
     "score": 100,
-    "rationale": "Accepted in plan evaluation; FEM with implicit Crank-Nicolson is stable and suitable for viscous compressible flow, with good accuracy and efficiency."
+    "rationale": "Accepted; implicit backward Euler is robust for viscous flows, and FEM is suitable for the geometry and boundary conditions, though accuracy is lower order."
   },
   {
-    "plan_id": "plan_08_fv_imex_scheme",
+    "plan_id": "plan_07_fv_weno_rk3",
+    "score": 75,
+    "rationale": "Rejected due to explicit time stepping instability for diffusion; spatial WENO is high-order and robust for shocks, but not sufficient for this viscous regime."
+  },
+  {
+    "plan_id": "plan_09_fv_upwind_lowres_euler",
+    "score": 75,
+    "rationale": "Rejected; explicit Euler is not stable for the diffusion-dominated terms, and low spatial resolution further limits accuracy and suitability."
+  },
+  {
+    "plan_id": "plan_10_fem_imex_rk2",
     "score": 100,
-    "rationale": "Accepted in plan evaluation; IMEX splitting is well-suited for mixed hyperbolic-parabolic PDEs, providing both stability and efficiency."
-  },
-  {
-    "plan_id": "plan_09_fd_semi_implicit_crank_nicolson",
-    "score": 100,
-    "rationale": "Accepted in plan evaluation; semi-implicit Crank-Nicolson is robust for this problem class, balancing stability and efficiency."
-  },
-  {
-    "plan_id": "plan_10_fv_low_order_explicit",
-    "score": 83,
-    "rationale": "Accepted with modification; explicit time stepping is marginally stable for the viscous terms, but the low-order scheme and small dt make it less suitable than implicit alternatives."
+    "rationale": "Accepted; IMEX time stepping with FEM spatial discretization provides stability, accuracy, and efficiency for the mixed-type PDE with periodic BCs."
   }
 ]

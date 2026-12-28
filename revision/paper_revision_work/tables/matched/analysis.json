@@ -1,0 +1,105 @@
+{
+  "single_agent_matched": {
+    "trials": 120,
+    "passed": 65,
+    "any": 67,
+    "random_pick": 0.481,
+    "recovery": "65/67",
+    "versions": 5.0,
+    "median_tokens": 52769.0,
+    "median_execs": 6.0,
+    "total_cost": 12.95,
+    "any_by_problem": {
+      "advection_2d_periodic_sin": "6/10",
+      "advection_2d_vortex_reversal": "0/10",
+      "burgers_1d_riemann_step_shock": "7/10",
+      "convection_diffusion_1d_boundary_layer_eps1e3": "1/10",
+      "convection_diffusion_2d_periodic_mode": "8/10",
+      "heat_1d_neumann_cosine": "7/10",
+      "helmholtz_2d_dirichlet_sin_sin": "10/10",
+      "poisson_2d_dirichlet_sin_sin": "8/10",
+      "poisson_2d_unit_disk_smooth_manufactured": "0/10",
+      "porous_medium_1d_barenblatt_m2": "5/10",
+      "stefan_1d_one_phase_similarity": "5/10",
+      "wave_1d_dirichlet_sine": "10/10"
+    },
+    "minus": {
+      "multi_full": [
+        -4.2,
+        -11.7,
+        2.5
+      ],
+      "single_agent": [
+        11.7,
+        3.3,
+        20.0
+      ],
+      "one_shot_bok": [
+        -14.2,
+        -21.7,
+        -7.5
+      ]
+    }
+  },
+  "one_shot_matched": {
+    "trials": 60,
+    "passed": 39,
+    "any": 44,
+    "random_pick": 0.442,
+    "recovery": "39/44",
+    "versions": 28.0,
+    "median_tokens": 56100.0,
+    "median_execs": 33.0,
+    "total_cost": 18.43,
+    "any_by_problem": {
+      "advection_2d_periodic_sin": "5/5",
+      "advection_2d_vortex_reversal": "0/5",
+      "burgers_1d_riemann_step_shock": "0/5",
+      "convection_diffusion_1d_boundary_layer_eps1e3": "4/5",
+      "convection_diffusion_2d_periodic_mode": "5/5",
+      "heat_1d_neumann_cosine": "5/5",
+      "helmholtz_2d_dirichlet_sin_sin": "5/5",
+      "poisson_2d_dirichlet_sin_sin": "5/5",
+      "poisson_2d_unit_disk_smooth_manufactured": "0/5",
+      "porous_medium_1d_barenblatt_m2": "5/5",
+      "stefan_1d_one_phase_similarity": "5/5",
+      "wave_1d_dirichlet_sine": "5/5"
+    },
+    "minus": {
+      "multi_full": [
+        6.7,
+        1.7,
+        10.8
+      ],
+      "single_agent": [
+        22.5,
+        16.7,
+        28.3
+      ],
+      "one_shot_bok": [
+        -3.3,
+        -8.3,
+        0.0
+      ]
+    }
+  },
+  "single_detail": {
+    "first": 53,
+    "last": 65,
+    "fallback": 0,
+    "warned": 113,
+    "first_submit_ok": 56,
+    "turns": [
+      7,
+      9,
+      18
+    ],
+    "lost": 2,
+    "gained": 11
+  },
+  "one_shot_minus_single": [
+    10.8,
+    4.2,
+    17.5
+  ]
+}

@@ -1,0 +1,350 @@
+{
+  "candidate_A": {
+    "plan_id": "plan_fd_implicit_backward_euler",
+    "code": "results/paper_result_0711/original24_main_pipeline/convection_diffusion_2d_periodic_mode/code/plan_plan_fd_implicit_backward_euler/saved_solver_Dense_R1_run.py",
+    "base": "succeeded",
+    "code_sha256": "d597ceea7f78c108b5931dcc1342cdd81940b5fdf54f754209d6c64dd0458326",
+    "base_seconds": 0.4140625839936547,
+    "numerical_diagnostics": {
+      "available": {
+        "output_sanity": {
+          "all_finite": true,
+          "min": -0.661280709477458,
+          "max": 0.661280709477457,
+          "mean_abs": 0.2700960004943825,
+          "shape": [
+            1,
+            32,
+            32
+          ]
+        },
+        "self_convergence": {
+          "status": "computed",
+          "levels_fine_to_coarse": [
+            "base",
+            "coarse_1_over_1.5",
+            "coarse_1_over_2.25"
+          ],
+          "grid_shapes_fine_to_coarse": [
+            [
+              32,
+              32
+            ],
+            [
+              21,
+              21
+            ],
+            [
+              14,
+              14
+            ]
+          ],
+          "mean_spacing_fine_to_coarse": [
+            0.03125,
+            0.047619047619047616,
+            0.07142857142857142
+          ],
+          "relative_difference_fine_vs_middle": 0.01406353730739307,
+          "relative_difference_middle_vs_coarse": 0.029258234467086697,
+          "scaled_parameters": {
+            "coarse_1_over_1.5": [
+              "coarse_1_over_1.5"
+            ],
+            "coarse_1_over_2.25": [
+              "coarse_1_over_2.25"
+            ]
+          },
+          "observed_order": 1.7723348269528711,
+          "estimated_relative_discretization_error_of_base": 0.012975151455005485
+        },
+        "cross_candidate_agreement": {
+          "other_candidates_compared": 4,
+          "median_relative_difference_to_others": NaN,
+          "min_relative_difference_to_others": 0.029853890576330026,
+          "others_within_1e-3": 0,
+          "others_within_1e-2": 0,
+          "others_within_1e-1": 2
+        }
+      },
+      "missing": []
+    }
+  },
+  "candidate_B": {
+    "plan_id": "plan_fd_crank_nicolson",
+    "code": "results/paper_result_0711/original24_main_pipeline/convection_diffusion_2d_periodic_mode/code/plan_plan_fd_crank_nicolson/saved_solver_Dense_R1_run.py",
+    "base": "succeeded",
+    "code_sha256": "88f28d34b157b8d9877697e945731408b9095aff693edd55c88cd3c32ad04d1e",
+    "base_seconds": 0.020343749987659976,
+    "numerical_diagnostics": {
+      "available": {
+        "output_sanity": {
+          "all_finite": true,
+          "min": -0.6768938590711328,
+          "max": 0.6768938590711328,
+          "mean_abs": 0.27444458445152337,
+          "shape": [
+            1,
+            64,
+            64
+          ]
+        },
+        "self_convergence": {
+          "status": "computed",
+          "levels_fine_to_coarse": [
+            "base",
+            "half",
+            "v1_coarse_precheck"
+          ],
+          "grid_shapes_fine_to_coarse": [
+            [
+              64,
+              64
+            ],
+            [
+              32,
+              32
+            ],
+            [
+              16,
+              16
+            ]
+          ],
+          "mean_spacing_fine_to_coarse": [
+            0.015625,
+            0.03125,
+            0.0625
+          ],
+          "relative_difference_fine_vs_middle": 0.0062327049732619,
+          "relative_difference_middle_vs_coarse": 0.024747336041347448,
+          "scaled_parameters": {
+            "v1_coarse_precheck": [
+              "v1_coarse_precheck"
+            ],
+            "half": [
+              "half"
+            ]
+          },
+          "observed_order": 1.9893429036704224,
+          "estimated_relative_discretization_error_of_base": 0.0020981107015122045
+        },
+        "cross_candidate_agreement": {
+          "other_candidates_compared": 4,
+          "median_relative_difference_to_others": NaN,
+          "min_relative_difference_to_others": 0.029853890576330026,
+          "others_within_1e-3": 0,
+          "others_within_1e-2": 1,
+          "others_within_1e-1": 2
+        }
+      },
+      "missing": []
+    }
+  },
+  "candidate_C": {
+    "plan_id": "plan_adi_method",
+    "code": "results/paper_result_0711/original24_main_pipeline/convection_diffusion_2d_periodic_mode/code/plan_plan_adi_method/saved_solver_Dense_R1_run.py",
+    "base": "succeeded",
+    "code_sha256": "c8cbebbbec9d94e85671fd0e177dbef9837d7f990c8674f0f44a979ccde4ceaf",
+    "base_seconds": 1.5697673329850659,
+    "numerical_diagnostics": {
+      "available": {
+        "output_sanity": {
+          "all_finite": true,
+          "min": -3.8876355574713015e+169,
+          "max": 3.882952416776045e+169,
+          "mean_abs": 1.5795663775827057e+168,
+          "shape": [
+            1,
+            64,
+            64
+          ]
+        },
+        "self_convergence": {
+          "status": "computed",
+          "levels_fine_to_coarse": [
+            "base",
+            "half",
+            "v1_coarse_precheck"
+          ],
+          "grid_shapes_fine_to_coarse": [
+            [
+              64,
+              64
+            ],
+            [
+              32,
+              32
+            ],
+            [
+              16,
+              16
+            ]
+          ],
+          "mean_spacing_fine_to_coarse": [
+            0.015625,
+            0.03125,
+            0.0625
+          ],
+          "relative_difference_fine_vs_middle": NaN,
+          "relative_difference_middle_vs_coarse": 0.0,
+          "scaled_parameters": {
+            "v1_coarse_precheck": [
+              "v1_coarse_precheck"
+            ],
+            "half": [
+              "half"
+            ]
+          }
+        },
+        "cross_candidate_agreement": {
+          "other_candidates_compared": 4,
+          "median_relative_difference_to_others": NaN,
+          "min_relative_difference_to_others": NaN,
+          "others_within_1e-3": 0,
+          "others_within_1e-2": 0,
+          "others_within_1e-1": 0
+        }
+      },
+      "missing": []
+    }
+  },
+  "candidate_D": {
+    "plan_id": "plan_spectral_fourier_imex",
+    "code": "results/paper_result_0711/original24_main_pipeline/convection_diffusion_2d_periodic_mode/code/plan_plan_spectral_fourier_imex/saved_solver_Dense_R1_run.py",
+    "base": "succeeded",
+    "code_sha256": "4e905e4979c4b8bf309377ebd0c1237752a2ea1d0a02e7d7db04a41cbc80c3cd",
+    "base_seconds": 0.058611541986465454,
+    "numerical_diagnostics": {
+      "available": {
+        "output_sanity": {
+          "all_finite": true,
+          "min": -0.6792904350486947,
+          "max": 0.6792904350486947,
+          "mean_abs": 0.2754549308720171,
+          "shape": [
+            1,
+            128,
+            128
+          ]
+        },
+        "self_convergence": {
+          "status": "computed",
+          "levels_fine_to_coarse": [
+            "base",
+            "half",
+            "v1_coarse_precheck"
+          ],
+          "grid_shapes_fine_to_coarse": [
+            [
+              128,
+              128
+            ],
+            [
+              64,
+              64
+            ],
+            [
+              32,
+              32
+            ]
+          ],
+          "mean_spacing_fine_to_coarse": [
+            0.0078125,
+            0.015625,
+            0.03125
+          ],
+          "relative_difference_fine_vs_middle": 3.772434871564223e-16,
+          "relative_difference_middle_vs_coarse": 4.672310000542512e-16,
+          "scaled_parameters": {
+            "v1_coarse_precheck": [
+              "v1_coarse_precheck"
+            ],
+            "half": [
+              "half"
+            ]
+          },
+          "observed_order": 0.3086400041268799,
+          "estimated_relative_discretization_error_of_base": 1.569021989733521e-15
+        },
+        "cross_candidate_agreement": {
+          "other_candidates_compared": 4,
+          "median_relative_difference_to_others": NaN,
+          "min_relative_difference_to_others": 0.006576435925258096,
+          "others_within_1e-3": 0,
+          "others_within_1e-2": 1,
+          "others_within_1e-1": 2
+        }
+      },
+      "missing": []
+    }
+  },
+  "candidate_E": {
+    "plan_id": "plan_fem_crank_nicolson",
+    "code": "results/paper_result_0711/original24_main_pipeline/convection_diffusion_2d_periodic_mode/code/plan_plan_fem_crank_nicolson/saved_solver_Dense_R1_run.py",
+    "base": "succeeded",
+    "code_sha256": "9ba20972d403d8033b00fcc8a3e910c8aedd36128c6a9ba7ba04cab929772f99",
+    "base_seconds": 0.005421666981419548,
+    "numerical_diagnostics": {
+      "available": {
+        "output_sanity": {
+          "all_finite": true,
+          "min": -0.5791947901575049,
+          "max": 0.5791947901575049,
+          "mean_abs": 0.23674897651497012,
+          "shape": [
+            1,
+            32,
+            32
+          ]
+        },
+        "self_convergence": {
+          "status": "computed",
+          "levels_fine_to_coarse": [
+            "base",
+            "coarse_1_over_1.5",
+            "coarse_1_over_2.25"
+          ],
+          "grid_shapes_fine_to_coarse": [
+            [
+              32,
+              32
+            ],
+            [
+              21,
+              21
+            ],
+            [
+              14,
+              14
+            ]
+          ],
+          "mean_spacing_fine_to_coarse": [
+            0.03125,
+            0.047619047619047616,
+            0.07142857142857142
+          ],
+          "relative_difference_fine_vs_middle": 0.08245719831403268,
+          "relative_difference_middle_vs_coarse": 0.09211827282497893,
+          "scaled_parameters": {
+            "coarse_1_over_1.5": [
+              "coarse_1_over_1.5"
+            ],
+            "coarse_1_over_2.25": [
+              "coarse_1_over_2.25"
+            ]
+          },
+          "observed_order": 0.26804607930158575,
+          "estimated_relative_discretization_error_of_base": 0.41413693592534373
+        },
+        "cross_candidate_agreement": {
+          "other_candidates_compared": 4,
+          "median_relative_difference_to_others": NaN,
+          "min_relative_difference_to_others": 0.12480650487480129,
+          "others_within_1e-3": 0,
+          "others_within_1e-2": 0,
+          "others_within_1e-1": 0
+        }
+      },
+      "missing": []
+    }
+  }
+}

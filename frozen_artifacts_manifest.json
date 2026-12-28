@@ -1,20 +1,26 @@
 {
-  "file_count": 9943,
+  "manifest_version": 1,
+  "file_count": 10122,
   "files": [
     {
+      "path": ".gitattributes",
+      "sha256": "1a1dbe176bc233b499d35a57db7513f2941c99ab9759f177830c9149be99005b",
+      "size_bytes": 66
+    },
+    {
       "path": ".gitignore",
-      "sha256": "9896881950176bb5a99c767be1fa67d7c310ef20c158128849013e02a13698b4",
-      "size_bytes": 219
+      "sha256": "9addeec56619685bab330ff2184db9f205a1b4628f551ededcb97800b269ca3e",
+      "size_bytes": 23
     },
     {
       "path": "README.md",
-      "sha256": "da51d4672d66055b53f7be8545eb59b4923901f32afb98eacf7e7c2733b767b4",
-      "size_bytes": 6363
+      "sha256": "761522ea20d3c26f8fe1eca7c880c389c73b49867e52b2d5c2af9e212f5dd940",
+      "size_bytes": 6610
     },
     {
       "path": "RESULTS_GUIDE.md",
-      "sha256": "1636cbee74b5b0a152b5d22713f96ea46e0db7e49b20aa010b0ebffa84f3b994",
-      "size_bytes": 4860
+      "sha256": "26dfc4feaaf04c03c003af94a9471e575316b193e46ee5e6655616e4639ab554",
+      "size_bytes": 5974
     },
     {
       "path": "benchmarks/Benchmark-200.py",
@@ -378,8 +384,8 @@
     },
     {
       "path": "results/paper_result_0711/blind_evaluator/codepde5/comparisons/error_rank/blind_selected_error_rank.csv",
-      "sha256": "fa0837acf9524f4e1a72c02462a371862e4d7dbd012658a44cfa968687b07854",
-      "size_bytes": 1326
+      "sha256": "ac2edd055a3db0d4be48ef2b99c75767e0d4ab6ae71eed11ac1f08a72ca986bd",
+      "size_bytes": 1320
     },
     {
       "path": "results/paper_result_0711/blind_evaluator/codepde5/comparisons/error_rank/blind_selected_error_rank_summary.json",
@@ -393,8 +399,8 @@
     },
     {
       "path": "results/paper_result_0711/blind_evaluator/codepde5/comparisons/oracle_selection/per_problem_comparison.csv",
-      "sha256": "09c28f2fdba64bf144b51ad7d7b4e35fc1d1b6f313190f40452be205729b7559",
-      "size_bytes": 1698
+      "sha256": "41fa5242f0fb032bd7a6eaad8c44f8684fc101d787b97299f2305ec14a974109",
+      "size_bytes": 1692
     },
     {
       "path": "results/paper_result_0711/blind_evaluator/codepde5/outputs/main/codepde_advection_1d_periodic_beta01_data/blind_selection.json",
@@ -448,8 +454,8 @@
     },
     {
       "path": "results/paper_result_0711/blind_evaluator/comparisons/error_rank/blind_selected_error_rank.csv",
-      "sha256": "d89724bb1070122a179630bb4c552643fa82df375714016ad7bf8656f5c13466",
-      "size_bytes": 4787
+      "sha256": "11509d84c17f3d7f9f3ebc557ceb6d2f9708572884fe05e7ee6555755dce1758",
+      "size_bytes": 4765
     },
     {
       "path": "results/paper_result_0711/blind_evaluator/comparisons/error_rank/blind_selected_error_rank_summary.json",
@@ -463,8 +469,8 @@
     },
     {
       "path": "results/paper_result_0711/blind_evaluator/comparisons/oracle_selection/per_problem_comparison.csv",
-      "sha256": "e585c43af8591833c86b96ddc1052b2ec6888fb267412b200ae8f57debe24bd7",
-      "size_bytes": 6450
+      "sha256": "01dae579e324e4d3c5a21e9a3fccf559d909f040d53fac9e0cb1926e1fd8f55f",
+      "size_bytes": 6428
     },
     {
       "path": "results/paper_result_0711/blind_evaluator/outputs/main/advection_2d_periodic_sin/blind_selection.json",
@@ -973,8 +979,8 @@
     },
     {
       "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_advection_1d_periodic_beta01_data/stability_vs_outcome.csv",
-      "sha256": "47e204f130a4cf56d182a5ce33c87975333511c5efaeab4ecc90a9a24728c2d1",
-      "size_bytes": 1018
+      "sha256": "839c9a7e4c341c23eab0f11a9e06dbf073705426ff69ad33ab64405d915f2ccf",
+      "size_bytes": 1012
     },
     {
       "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_advection_1d_periodic_beta01_data/stage_times.json",
@@ -1213,8 +1219,8 @@
     },
     {
       "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_burgers_1d_viscous_periodic_data/stability_vs_outcome.csv",
-      "sha256": "2f06ac0ac7928db9e8aa9270691922a2e6a7739b4fed46aad9b56543511d2248",
-      "size_bytes": 914
+      "sha256": "fc25e55e12ffce2139db243b1a74b8224885023ae26dab8ab113aee4535657ef",
+      "size_bytes": 909
     },
     {
       "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_burgers_1d_viscous_periodic_data/stage_times.json",
@@ -1228,258 +1234,188 @@
     },
     {
       "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data/api_cost_report.json",
-      "sha256": "a711b0c6a133418ac3a7e736e17e2a5595e77b9b9b75902f61d354db3ed6e7d8",
-      "size_bytes": 8228
+      "sha256": "aa389d4118126d3f3cea74a4825f0b657b615fd6789e8e9ea2aacdb730626107",
+      "size_bytes": 5290
     },
     {
       "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data/code/plan_plan_03_fd_implicit_crank_nicolson/code_Coarse_R1_final.py",
-      "sha256": "b9995e40e2cc09072d6b4c209c989c30c288f0d1da8792705b3b5b952a8822f8",
-      "size_bytes": 9535
-    },
-    {
-      "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data/code/plan_plan_03_fd_implicit_crank_nicolson/code_Coarse_R1_fix_1.py",
-      "sha256": "b9995e40e2cc09072d6b4c209c989c30c288f0d1da8792705b3b5b952a8822f8",
-      "size_bytes": 9535
+      "sha256": "f01f6de7a952228dd20ebc68467026ac615adf796e1298b8073ea64b3d35de0b",
+      "size_bytes": 6922
     },
     {
       "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data/code/plan_plan_03_fd_implicit_crank_nicolson/code_Coarse_R1_start.py",
-      "sha256": "5b96e42e1b9fabfcc92eba9c0dbeaeac70dd36dd57545d2e147b586db09fedaa",
-      "size_bytes": 9379
+      "sha256": "f01f6de7a952228dd20ebc68467026ac615adf796e1298b8073ea64b3d35de0b",
+      "size_bytes": 6922
     },
     {
       "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data/code/plan_plan_03_fd_implicit_crank_nicolson/code_Dense_R1_final.py",
-      "sha256": "b9995e40e2cc09072d6b4c209c989c30c288f0d1da8792705b3b5b952a8822f8",
-      "size_bytes": 9535
+      "sha256": "f01f6de7a952228dd20ebc68467026ac615adf796e1298b8073ea64b3d35de0b",
+      "size_bytes": 6922
     },
     {
       "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data/code/plan_plan_03_fd_implicit_crank_nicolson/code_Dense_R1_start.py",
-      "sha256": "b9995e40e2cc09072d6b4c209c989c30c288f0d1da8792705b3b5b952a8822f8",
-      "size_bytes": 9535
+      "sha256": "f01f6de7a952228dd20ebc68467026ac615adf796e1298b8073ea64b3d35de0b",
+      "size_bytes": 6922
     },
     {
       "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data/code/plan_plan_03_fd_implicit_crank_nicolson/saved_solver_Dense_R1_pde_spec.json",
-      "sha256": "0035ab67b2e7726086b7f13de111c08478a0d8edb1e591d21020142639029fd7",
-      "size_bytes": 4901
+      "sha256": "1579453dd050318b0841d6bb1001ec72311b7a3d458f3044182c7b87938155d4",
+      "size_bytes": 4638
     },
     {
       "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data/code/plan_plan_03_fd_implicit_crank_nicolson/saved_solver_Dense_R1_plan.json",
-      "sha256": "85117545a4fb8a126ee55dc767ac12454d804fac0b5ff2ce1dfe66636adbd300",
-      "size_bytes": 1452
+      "sha256": "15c1af07979e0faa458a3012c9b448bdab8ed7d164d30a0397a8a431e21d760c",
+      "size_bytes": 1494
     },
     {
       "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data/code/plan_plan_03_fd_implicit_crank_nicolson/saved_solver_Dense_R1_run.py",
-      "sha256": "4e46617c4c123ff8130fa6e15e3a139757447032fa01e4c8e4c51359bb236727",
-      "size_bytes": 12393
+      "sha256": "5095a61285c109d682c73ed2f2f82793678d7242a63cfdea275addfdd7c7de20",
+      "size_bytes": 9779
     },
     {
-      "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data/code/plan_plan_04_fd_implicit_backward_euler/code_Coarse_R1_final.py",
-      "sha256": "b3892578302ad6f19d8d794d9ed980d85e9cded7f497784e925a323fedb52ac1",
-      "size_bytes": 7408
+      "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data/code/plan_plan_04_fd_imex_2nd_order/code_Coarse_R1_final.py",
+      "sha256": "2bd2c0cf34c8bb4c642ab21769c5ff7fe55e95d1f3d36c1b17cd0e8faa807803",
+      "size_bytes": 9159
     },
     {
-      "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data/code/plan_plan_04_fd_implicit_backward_euler/code_Coarse_R1_fix_1.py",
-      "sha256": "b3892578302ad6f19d8d794d9ed980d85e9cded7f497784e925a323fedb52ac1",
-      "size_bytes": 7408
+      "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data/code/plan_plan_04_fd_imex_2nd_order/code_Coarse_R1_start.py",
+      "sha256": "2bd2c0cf34c8bb4c642ab21769c5ff7fe55e95d1f3d36c1b17cd0e8faa807803",
+      "size_bytes": 9159
     },
     {
-      "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data/code/plan_plan_04_fd_implicit_backward_euler/code_Coarse_R1_start.py",
-      "sha256": "639b610f260bb7a1ec6844a78a268be542b3bfdb51e3c53bd478b66ea2279610",
-      "size_bytes": 7118
+      "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data/code/plan_plan_04_fd_imex_2nd_order/code_Coarse_R2_final.py",
+      "sha256": "e14b9e8a5fd9caa5b4ccb9a8ef2f7fffd528c4eafd3019602ec5a2522ac981ba",
+      "size_bytes": 9091
     },
     {
-      "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data/code/plan_plan_04_fd_implicit_backward_euler/code_Dense_R1_final.py",
-      "sha256": "b3892578302ad6f19d8d794d9ed980d85e9cded7f497784e925a323fedb52ac1",
-      "size_bytes": 7408
+      "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data/code/plan_plan_04_fd_imex_2nd_order/code_Coarse_R2_start.py",
+      "sha256": "e14b9e8a5fd9caa5b4ccb9a8ef2f7fffd528c4eafd3019602ec5a2522ac981ba",
+      "size_bytes": 9091
     },
     {
-      "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data/code/plan_plan_04_fd_implicit_backward_euler/code_Dense_R1_start.py",
-      "sha256": "b3892578302ad6f19d8d794d9ed980d85e9cded7f497784e925a323fedb52ac1",
-      "size_bytes": 7408
+      "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data/code/plan_plan_04_fd_imex_2nd_order/code_Dense_R1_fix_1.py",
+      "sha256": "5439dd002811febc79a15ae90b5274a5165061396eb917559561c8f65719b526",
+      "size_bytes": 8132
     },
     {
-      "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data/code/plan_plan_04_fd_implicit_backward_euler/saved_solver_Dense_R1_pde_spec.json",
-      "sha256": "0035ab67b2e7726086b7f13de111c08478a0d8edb1e591d21020142639029fd7",
-      "size_bytes": 4901
+      "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data/code/plan_plan_04_fd_imex_2nd_order/code_Dense_R1_fix_2.py",
+      "sha256": "5a9997e0ba4d163ba63dab1efc1d0da2f061658cdff8bd52b6fbba900e330545",
+      "size_bytes": 8266
     },
     {
-      "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data/code/plan_plan_04_fd_implicit_backward_euler/saved_solver_Dense_R1_plan.json",
-      "sha256": "fb652668d33efe8dbf63d37d18e920d509bf93c8f904956b79142b0f44508fd3",
-      "size_bytes": 1387
+      "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data/code/plan_plan_04_fd_imex_2nd_order/code_Dense_R1_start.py",
+      "sha256": "2bd2c0cf34c8bb4c642ab21769c5ff7fe55e95d1f3d36c1b17cd0e8faa807803",
+      "size_bytes": 9159
     },
     {
-      "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data/code/plan_plan_04_fd_implicit_backward_euler/saved_solver_Dense_R1_run.py",
-      "sha256": "c248722e78cea7e3c35c2aef0926f077336c2262a4930cef553cc8e38e3476e3",
-      "size_bytes": 10266
+      "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data/code/plan_plan_04_fd_imex_2nd_order/code_Dense_R2_final.py",
+      "sha256": "e14b9e8a5fd9caa5b4ccb9a8ef2f7fffd528c4eafd3019602ec5a2522ac981ba",
+      "size_bytes": 9091
     },
     {
-      "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data/code/plan_plan_06_fem_implicit_crank_nicolson/code_Coarse_R1_final.py",
-      "sha256": "79c4931a3eab7e4ec38dfbd025dbfa0bcbdea9c9e0ba12628d0e6fc4e17be89e",
-      "size_bytes": 6802
+      "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data/code/plan_plan_04_fd_imex_2nd_order/code_Dense_R2_start.py",
+      "sha256": "e14b9e8a5fd9caa5b4ccb9a8ef2f7fffd528c4eafd3019602ec5a2522ac981ba",
+      "size_bytes": 9091
     },
     {
-      "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data/code/plan_plan_06_fem_implicit_crank_nicolson/code_Coarse_R1_start.py",
-      "sha256": "79c4931a3eab7e4ec38dfbd025dbfa0bcbdea9c9e0ba12628d0e6fc4e17be89e",
-      "size_bytes": 6802
+      "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data/code/plan_plan_04_fd_imex_2nd_order/saved_solver_Dense_R2_pde_spec.json",
+      "sha256": "1579453dd050318b0841d6bb1001ec72311b7a3d458f3044182c7b87938155d4",
+      "size_bytes": 4638
     },
     {
-      "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data/code/plan_plan_06_fem_implicit_crank_nicolson/code_Dense_R1_final.py",
-      "sha256": "6c78658beb5fef75c68df3f4fff3d38222a77e03d9d8aa3d524f894f697f2e5c",
-      "size_bytes": 6554
+      "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data/code/plan_plan_04_fd_imex_2nd_order/saved_solver_Dense_R2_plan.json",
+      "sha256": "8030bb70e5aa6cf7994280a44b3fd4f57b360c23c5871af3ce252ff4d68d5560",
+      "size_bytes": 1513
     },
     {
-      "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data/code/plan_plan_06_fem_implicit_crank_nicolson/code_Dense_R1_fix_1.py",
-      "sha256": "6c78658beb5fef75c68df3f4fff3d38222a77e03d9d8aa3d524f894f697f2e5c",
-      "size_bytes": 6554
+      "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data/code/plan_plan_04_fd_imex_2nd_order/saved_solver_Dense_R2_run.py",
+      "sha256": "b2105c9812e958eaa7036cda2607004c8f22bce47dff348102b3a0b24928d072",
+      "size_bytes": 11948
     },
     {
-      "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data/code/plan_plan_06_fem_implicit_crank_nicolson/code_Dense_R1_start.py",
-      "sha256": "79c4931a3eab7e4ec38dfbd025dbfa0bcbdea9c9e0ba12628d0e6fc4e17be89e",
-      "size_bytes": 6802
+      "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data/code/plan_plan_06_fem_implicit_backward_euler/code_Coarse_R1_final.py",
+      "sha256": "dfe786753ba8b6d191b64010407edf25977e5948011c717a56e1101eb52d7d42",
+      "size_bytes": 5343
     },
     {
-      "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data/code/plan_plan_06_fem_implicit_crank_nicolson/saved_solver_Dense_R1_pde_spec.json",
-      "sha256": "0035ab67b2e7726086b7f13de111c08478a0d8edb1e591d21020142639029fd7",
-      "size_bytes": 4901
+      "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data/code/plan_plan_06_fem_implicit_backward_euler/code_Coarse_R1_fix_1.py",
+      "sha256": "dfe786753ba8b6d191b64010407edf25977e5948011c717a56e1101eb52d7d42",
+      "size_bytes": 5343
     },
     {
-      "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data/code/plan_plan_06_fem_implicit_crank_nicolson/saved_solver_Dense_R1_plan.json",
-      "sha256": "e0925e56d8db8e2c32a1ade4315db776da5c78318667538219864b884006700e",
-      "size_bytes": 1483
+      "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data/code/plan_plan_06_fem_implicit_backward_euler/code_Coarse_R1_start.py",
+      "sha256": "939d502895d1b30e5b5b9a4c4be9dc396e29eb8236a42d29d5f70c0412b6ecc7",
+      "size_bytes": 6598
     },
     {
-      "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data/code/plan_plan_06_fem_implicit_crank_nicolson/saved_solver_Dense_R1_run.py",
-      "sha256": "3aa173657000fbfdcb0097e6ad1dcc4878ebbc92683376cfa3a8910f6a02f52d",
-      "size_bytes": 9412
+      "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data/code/plan_plan_06_fem_implicit_backward_euler/code_Dense_R1_final.py",
+      "sha256": "dfe786753ba8b6d191b64010407edf25977e5948011c717a56e1101eb52d7d42",
+      "size_bytes": 5343
     },
     {
-      "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data/code/plan_plan_08_fv_imex_scheme/code_Coarse_R1_fix_1.py",
-      "sha256": "9529d31bd1bd416be6ab41776b1cbaa26080b4c2479e83c5e483c4013ebe183b",
-      "size_bytes": 10006
+      "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data/code/plan_plan_06_fem_implicit_backward_euler/code_Dense_R1_start.py",
+      "sha256": "dfe786753ba8b6d191b64010407edf25977e5948011c717a56e1101eb52d7d42",
+      "size_bytes": 5343
     },
     {
-      "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data/code/plan_plan_08_fv_imex_scheme/code_Coarse_R1_fix_2.py",
-      "sha256": "bcb35c184b95fc9f734236c4d7e555fc9bf4d5d34af406689afc019a3cbdf337",
-      "size_bytes": 10340
+      "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data/code/plan_plan_06_fem_implicit_backward_euler/saved_solver_Dense_R1_pde_spec.json",
+      "sha256": "1579453dd050318b0841d6bb1001ec72311b7a3d458f3044182c7b87938155d4",
+      "size_bytes": 4638
     },
     {
-      "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data/code/plan_plan_08_fv_imex_scheme/code_Coarse_R1_fix_3.py",
-      "sha256": "46263d2216626957351dc7c27efea214738e5d9ce6d8e21cc020d5b048d3b5a3",
-      "size_bytes": 10837
+      "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data/code/plan_plan_06_fem_implicit_backward_euler/saved_solver_Dense_R1_plan.json",
+      "sha256": "c3a030767476ca81d312da96da573aeee55b382dfcc9243b25fde62b3942e201",
+      "size_bytes": 1486
     },
     {
-      "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data/code/plan_plan_08_fv_imex_scheme/code_Coarse_R1_fix_4.py",
-      "sha256": "9dffc46d7797c5665bfe6f2217ce6f95fdee31d8318a77ae42e16c97867e3a63",
-      "size_bytes": 10767
+      "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data/code/plan_plan_06_fem_implicit_backward_euler/saved_solver_Dense_R1_run.py",
+      "sha256": "115407b3ec94ea8b5599964903cb26e68c141d8eaba47997629605575f1eb61b",
+      "size_bytes": 8201
     },
     {
-      "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data/code/plan_plan_08_fv_imex_scheme/code_Coarse_R1_start.py",
-      "sha256": "6a7b114bca91b1ca356631132985e0457b7d2b6aaa49d04c28d6d44c32cc9e21",
-      "size_bytes": 9523
+      "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data/code/plan_plan_10_fem_imex_rk2/code_Coarse_R1_final.py",
+      "sha256": "9fb55faa7bbaf89febecf2bf740f39a8c2f92adf923ed1b97e8e4ef66648a316",
+      "size_bytes": 7412
     },
     {
-      "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data/code/plan_plan_08_fv_imex_scheme/code_Coarse_R2_final.py",
-      "sha256": "c84a01c0dae11d498d7eebf8876f47c31e1c7121be1c9a5c0157e526b0ee29da",
-      "size_bytes": 11865
+      "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data/code/plan_plan_10_fem_imex_rk2/code_Coarse_R1_start.py",
+      "sha256": "9fb55faa7bbaf89febecf2bf740f39a8c2f92adf923ed1b97e8e4ef66648a316",
+      "size_bytes": 7412
     },
     {
-      "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data/code/plan_plan_08_fv_imex_scheme/code_Coarse_R2_fix_1.py",
-      "sha256": "9339bd71382417d0d0a69cd1eda43a8d685e96a31f9f70fd7cc227aa51aa31a6",
-      "size_bytes": 11778
+      "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data/code/plan_plan_10_fem_imex_rk2/code_Dense_R1_final.py",
+      "sha256": "aae4c32f734fb0438ff7cf7a3aef1d415bfbe7ebff7b5e4a2e72fc27e5f37823",
+      "size_bytes": 8038
     },
     {
-      "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data/code/plan_plan_08_fv_imex_scheme/code_Coarse_R2_fix_2.py",
-      "sha256": "c84a01c0dae11d498d7eebf8876f47c31e1c7121be1c9a5c0157e526b0ee29da",
-      "size_bytes": 11865
+      "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data/code/plan_plan_10_fem_imex_rk2/code_Dense_R1_fix_1.py",
+      "sha256": "aae4c32f734fb0438ff7cf7a3aef1d415bfbe7ebff7b5e4a2e72fc27e5f37823",
+      "size_bytes": 8038
     },
     {
-      "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data/code/plan_plan_08_fv_imex_scheme/code_Coarse_R2_start.py",
-      "sha256": "45b07227c0ee0204b4a4fc9674aa792849432c63130c2d50a263519c75a5dafc",
-      "size_bytes": 12495
+      "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data/code/plan_plan_10_fem_imex_rk2/code_Dense_R1_start.py",
+      "sha256": "9fb55faa7bbaf89febecf2bf740f39a8c2f92adf923ed1b97e8e4ef66648a316",
+      "size_bytes": 7412
     },
     {
-      "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data/code/plan_plan_08_fv_imex_scheme/code_Dense_R2_final.py",
-      "sha256": "2388cb0d5da619560f6cfabaaf9e8381e9136066ebefdf22fe5ca8b50bda875e",
-      "size_bytes": 10833
+      "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data/code/plan_plan_10_fem_imex_rk2/saved_solver_Dense_R1_pde_spec.json",
+      "sha256": "1579453dd050318b0841d6bb1001ec72311b7a3d458f3044182c7b87938155d4",
+      "size_bytes": 4638
     },
     {
-      "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data/code/plan_plan_08_fv_imex_scheme/code_Dense_R2_fix_1.py",
-      "sha256": "2388cb0d5da619560f6cfabaaf9e8381e9136066ebefdf22fe5ca8b50bda875e",
-      "size_bytes": 10833
+      "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data/code/plan_plan_10_fem_imex_rk2/saved_solver_Dense_R1_plan.json",
+      "sha256": "e4b8df1d53b06d77fc05d11963e8fd7c6c3313b3eee953bee5427c36dcad1818",
+      "size_bytes": 1490
     },
     {
-      "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data/code/plan_plan_08_fv_imex_scheme/code_Dense_R2_start.py",
-      "sha256": "c84a01c0dae11d498d7eebf8876f47c31e1c7121be1c9a5c0157e526b0ee29da",
-      "size_bytes": 11865
-    },
-    {
-      "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data/code/plan_plan_08_fv_imex_scheme/saved_solver_Dense_R2_pde_spec.json",
-      "sha256": "0035ab67b2e7726086b7f13de111c08478a0d8edb1e591d21020142639029fd7",
-      "size_bytes": 4901
-    },
-    {
-      "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data/code/plan_plan_08_fv_imex_scheme/saved_solver_Dense_R2_plan.json",
-      "sha256": "b33ffe2554f19a5b300597df374d1e64e322eda371346e71f01e3b5b897e0f08",
-      "size_bytes": 1454
-    },
-    {
-      "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data/code/plan_plan_08_fv_imex_scheme/saved_solver_Dense_R2_run.py",
-      "sha256": "cfa54b05a5e247077647ceaa32ba6a025f60d29e81d969c8fa79cc1f46b11f96",
-      "size_bytes": 13691
-    },
-    {
-      "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data/code/plan_plan_09_fd_semi_implicit_crank_nicolson/code_Coarse_R1_final.py",
-      "sha256": "4cd6abeb1a265ccb99879299665c71f050b89928000891834274a8800cead5bf",
-      "size_bytes": 7763
-    },
-    {
-      "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data/code/plan_plan_09_fd_semi_implicit_crank_nicolson/code_Coarse_R1_fix_1.py",
-      "sha256": "779b6e379b81734ee6f5273065998bbd27cca6b201914344f19adb40f390eb19",
-      "size_bytes": 9930
-    },
-    {
-      "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data/code/plan_plan_09_fd_semi_implicit_crank_nicolson/code_Coarse_R1_fix_2.py",
-      "sha256": "4cd6abeb1a265ccb99879299665c71f050b89928000891834274a8800cead5bf",
-      "size_bytes": 7763
-    },
-    {
-      "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data/code/plan_plan_09_fd_semi_implicit_crank_nicolson/code_Coarse_R1_start.py",
-      "sha256": "7cc86971657b4efd79b8d869e5a50ff675dbf7ab3ab148894da14e87dadac0a4",
-      "size_bytes": 8554
-    },
-    {
-      "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data/code/plan_plan_09_fd_semi_implicit_crank_nicolson/code_Dense_R1_final.py",
-      "sha256": "c69887df0ae8aae9d65d3740f0dd601322ee7b2f8122a11b640117fee3dcfdae",
-      "size_bytes": 7825
-    },
-    {
-      "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data/code/plan_plan_09_fd_semi_implicit_crank_nicolson/code_Dense_R1_fix_1.py",
-      "sha256": "c69887df0ae8aae9d65d3740f0dd601322ee7b2f8122a11b640117fee3dcfdae",
-      "size_bytes": 7825
-    },
-    {
-      "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data/code/plan_plan_09_fd_semi_implicit_crank_nicolson/code_Dense_R1_start.py",
-      "sha256": "4cd6abeb1a265ccb99879299665c71f050b89928000891834274a8800cead5bf",
-      "size_bytes": 7763
-    },
-    {
-      "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data/code/plan_plan_09_fd_semi_implicit_crank_nicolson/saved_solver_Dense_R1_pde_spec.json",
-      "sha256": "0035ab67b2e7726086b7f13de111c08478a0d8edb1e591d21020142639029fd7",
-      "size_bytes": 4901
-    },
-    {
-      "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data/code/plan_plan_09_fd_semi_implicit_crank_nicolson/saved_solver_Dense_R1_plan.json",
-      "sha256": "624ae8d4cfce8d4af6b1895edc3bf7504439221d17b9d4b0101a06c9b321aca6",
-      "size_bytes": 1417
-    },
-    {
-      "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data/code/plan_plan_09_fd_semi_implicit_crank_nicolson/saved_solver_Dense_R1_run.py",
-      "sha256": "224120a65f0e12af37380d350d33eb96abb98fc30b42ea3366f444f5cf6c4096",
-      "size_bytes": 10683
+      "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data/code/plan_plan_10_fem_imex_rk2/saved_solver_Dense_R1_run.py",
+      "sha256": "ffdd52d2867475b77f3ce5e13ce0224baf787413d8990037140d506cbe705d62",
+      "size_bytes": 10896
     },
     {
       "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data/evaluated_plans.json",
-      "sha256": "b9008726f6570067784c92e125015adf16f084cd3d17e104284da3fc1f8577e8",
-      "size_bytes": 14330
+      "sha256": "e393c81b8bc61177d254141f93ced2c9bbc1670c1ce5523f45ad8e8d6aaa7801",
+      "size_bytes": 11206
     },
     {
       "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data/feature_info.json",
@@ -1488,13 +1424,13 @@
     },
     {
       "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data/final_decision.json",
-      "sha256": "27b490c35898595ad3e89663099e7701d34c88f3b0a1b7772c538e27d35405cf",
-      "size_bytes": 1182
+      "sha256": "d12ab91c741d82b37ae4e7309134f56b7215a1e24d3c02a050a3bd4e7038c203",
+      "size_bytes": 1114
     },
     {
       "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data/final_report.txt",
-      "sha256": "ccd428ca9d9ae211efc770053d828da2864c782476947a6bb2b8be6dbf1f7773",
-      "size_bytes": 2619
+      "sha256": "d1eb28b641ccc63ef2344baaa329de7da7e3639c95978dbc0119920874d6a5f6",
+      "size_bytes": 2758
     },
     {
       "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data/literature_context.txt",
@@ -1503,18 +1439,18 @@
     },
     {
       "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data/pde_spec.json",
-      "sha256": "014405751dacb25ccbe9f3c8e4e537102a2b01428d14e5731fb16d5dcc2e72eb",
-      "size_bytes": 5173
+      "sha256": "38cffdee3097f7f47003ee5209796557ac68fa02995a98d70ead7d5af6fbf34b",
+      "size_bytes": 4910
     },
     {
       "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data/plan_evaluations.json",
-      "sha256": "bfcaa681636479e3e3be6ef45a35e30f338869a000bcfafeeef19e1ad7dca4fe",
-      "size_bytes": 5612
+      "sha256": "946bf49545491b90a250eadab506d450b293f2f0b0bcdfb2d7cc0a2fe25797b2",
+      "size_bytes": 5993
     },
     {
       "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data/plan_stability_assessment.json",
-      "sha256": "f0ef5ca3caf5e1f1baed80419c12938146a094273637b57e950bc306f6773570",
-      "size_bytes": 3002
+      "sha256": "5ba020db02808a3f5bbfa98707fed834af47d7f8f42af52c98008d84640e5874",
+      "size_bytes": 3127
     },
     {
       "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data/plan_time_adjustments.json",
@@ -1523,53 +1459,53 @@
     },
     {
       "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data/plans_dedup_dropped.json",
-      "sha256": "a1dd5e33a10c543a3547c36c81248de2b3ee780db967627bfc1b4471bf906a3d",
-      "size_bytes": 228
+      "sha256": "0237cd0a3ccd5df0221c78925f5c12e403b44a32dbc004003eb52a856e84e266",
+      "size_bytes": 241
     },
     {
       "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data/plans_raw.json",
-      "sha256": "f5ad3bac5199b2049eef8b11d996931704dc47d9bdd0e68c01304242e9f9445a",
-      "size_bytes": 8311
+      "sha256": "17f86b9f8ca6623a51ca4cb16630f726a6ad75fe98d6867d34bb72a4d26dbab8",
+      "size_bytes": 8945
     },
     {
       "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data/plans_rejected_by_evaluator.json",
-      "sha256": "5b18f8b5eb954ff8be17913f0d44f21859e5787644bfa421724ae2464d6f1d9c",
-      "size_bytes": 5863
+      "sha256": "d3ea0f370f2a29b2ecf692f4d0d5bc835e37a3760e98a3a49e17b04f0726ffe7",
+      "size_bytes": 10088
     },
     {
       "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data/plans_scored.json",
-      "sha256": "571a34e5b31fcb95eac15018d440a41431408db6f4fe4203623bafc24c1d68d1",
-      "size_bytes": 2255
+      "sha256": "bc026d149d095caeb022f9656d9065adfa356ed2adef376194e018a6b4e2b446",
+      "size_bytes": 2242
     },
     {
       "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data/run_manifest.json",
-      "sha256": "89ebbe30aada35435a50dfbfb6e8a0ded21058f238c86ac13de909fdd61de994",
-      "size_bytes": 6573
+      "sha256": "ae8a7eb83415c9ffe88910de2dddd4646b8015fac7a3fe92bdb7a594a1f61b1d",
+      "size_bytes": 5030
     },
     {
       "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data/run_metadata.json",
-      "sha256": "17b04d26179fe3e2e917529276f099a4275834f6e93cbf14f519a4908b2f25d7",
-      "size_bytes": 541
+      "sha256": "fb41c7ebdd22225d9aeae1c262816748c4fdcb684d68bfdc080d45c3a6b6e22f",
+      "size_bytes": 511
     },
     {
       "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data/selected_plan_rag_context.txt",
-      "sha256": "98d8cbca121a4f682d1e7e2fe06323d1c8f25db8ecc379e47ec96aa3716ab962",
-      "size_bytes": 342
+      "sha256": "e0862505a3fde30b7403f357b080beeb73c4ec77448549f3cc7df58653b3c5d6",
+      "size_bytes": 372
     },
     {
       "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data/stability_vs_outcome.csv",
-      "sha256": "97be2bc19606097ce466dc95df23e17541de5839a3fa3d829530788144f5e7b9",
-      "size_bytes": 1015
+      "sha256": "3e9ca05496c6ce4519e3d1626812cfe543c604c6e5f91bfd4116cab641a390f7",
+      "size_bytes": 843
     },
     {
       "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data/stage_times.json",
-      "sha256": "ef33ecf352ccd66408a2b89cb5e9892cfd6d5c39de700b6b7ecd937db981a154",
-      "size_bytes": 243
+      "sha256": "605659667bff4f1f51b3f9a9795fe72dd3173691b52c2b355f48e52b6dbe0425",
+      "size_bytes": 244
     },
     {
       "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_compressible_navier_stokes_1d_periodic_eta01_zeta01_gamma53_data/theoretical_justification.txt",
-      "sha256": "ccd428ca9d9ae211efc770053d828da2864c782476947a6bb2b8be6dbf1f7773",
-      "size_bytes": 2619
+      "sha256": "d1eb28b641ccc63ef2344baaa329de7da7e3639c95978dbc0119920874d6a5f6",
+      "size_bytes": 2758
     },
     {
       "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_darcy_2d_dirichlet_zero_rhs1_batch_coeff/api_cost_report.json",
@@ -1918,8 +1854,8 @@
     },
     {
       "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_darcy_2d_dirichlet_zero_rhs1_batch_coeff/stability_vs_outcome.csv",
-      "sha256": "ab47ed26f746ee0cb72b0ac740d1c72a5fd83c604008ab7c5f97d978fa52e2c8",
-      "size_bytes": 3603
+      "sha256": "12c37f231a00439cbd1da69ab231e95c6271bcebe8115745de802b05c4d46fe1",
+      "size_bytes": 3597
     },
     {
       "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_darcy_2d_dirichlet_zero_rhs1_batch_coeff/stage_times.json",
@@ -2213,8 +2149,8 @@
     },
     {
       "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_reaction_diffusion_1d_periodic_nu05_rho10_data/stability_vs_outcome.csv",
-      "sha256": "9bfda8bd268248ce8ee10b1a3b422d0208737da07ea208ab513b849d61b1a885",
-      "size_bytes": 2420
+      "sha256": "004ac34ca48e69317d7984c14b516850b6db48b05b95422804bd6b8666bf583e",
+      "size_bytes": 2414
     },
     {
       "path": "results/paper_result_0711/codepde_data_derived_5_main_pipeline/codepde_reaction_diffusion_1d_periodic_nu05_rho10_data/stage_times.json",
@@ -32718,8 +32654,8 @@
     },
     {
       "path": "results/paper_result_0711/original24_main_pipeline/advection_2d_periodic_sin/stability_vs_outcome.csv",
-      "sha256": "5bb3a1fa5cf854b2a42c0d806f3dbe19c36e245b7b74db9fa354cbfc1ebc964d",
-      "size_bytes": 946
+      "sha256": "8b209b1203bd65b07f7d086ee1744d8e157b4ad35b0377a9ae813f2972feb039",
+      "size_bytes": 940
     },
     {
       "path": "results/paper_result_0711/original24_main_pipeline/advection_2d_periodic_sin/stage_times.json",
@@ -32993,8 +32929,8 @@
     },
     {
       "path": "results/paper_result_0711/original24_main_pipeline/allen_cahn_1d_stationary_tanh/stability_vs_outcome.csv",
-      "sha256": "6ab469bf0756c422f24ddb8591f548f2b6a60c92880a0ba6eb655453132435a2",
-      "size_bytes": 889
+      "sha256": "fbcc163031464be3e20e0e3849bc3e5df749e7bc6c4b16d38ca0700448fcd7ac",
+      "size_bytes": 883
     },
     {
       "path": "results/paper_result_0711/original24_main_pipeline/allen_cahn_1d_stationary_tanh/stage_times.json",
@@ -33308,8 +33244,8 @@
     },
     {
       "path": "results/paper_result_0711/original24_main_pipeline/biharmonic_2d_dirichlet_sin_sin/stability_vs_outcome.csv",
-      "sha256": "6839276b975d932bbe60ad9740d9e86b6ab47d07174ff5baf798eee188e45fc4",
-      "size_bytes": 1008
+      "sha256": "f8851a8a42bd7c160f5518f1df400b474d376a0229cd932b9c6193cdaa493493",
+      "size_bytes": 1002
     },
     {
       "path": "results/paper_result_0711/original24_main_pipeline/biharmonic_2d_dirichlet_sin_sin/stage_times.json",
@@ -33583,8 +33519,8 @@
     },
     {
       "path": "results/paper_result_0711/original24_main_pipeline/burgers_1d_viscous_periodic/stability_vs_outcome.csv",
-      "sha256": "0df0727dfe3da042fcc6755d93dcc4a4f74e8c844f4da011f80d6e29db4f701e",
-      "size_bytes": 991
+      "sha256": "93a4a5771d4bc4d718746e60876c981959db948beee806b8b8140ec1e0c5f567",
+      "size_bytes": 985
     },
     {
       "path": "results/paper_result_0711/original24_main_pipeline/burgers_1d_viscous_periodic/stage_times.json",
@@ -33868,8 +33804,8 @@
     },
     {
       "path": "results/paper_result_0711/original24_main_pipeline/burgers_inviscid_1d_periodic_implicit/stability_vs_outcome.csv",
-      "sha256": "247718b401dd342e59be22385f2e44a44f3211873415bf3a89351354d3a74655",
-      "size_bytes": 1014
+      "sha256": "e6cc397b9bbbb27516c94cb9c88148d6c757de8bf0cc09d05b924e14bc9e56d5",
+      "size_bytes": 1008
     },
     {
       "path": "results/paper_result_0711/original24_main_pipeline/burgers_inviscid_1d_periodic_implicit/stage_times.json",
@@ -34148,8 +34084,8 @@
     },
     {
       "path": "results/paper_result_0711/original24_main_pipeline/cahn_hilliard_1d_periodic/stability_vs_outcome.csv",
-      "sha256": "6d642f6f2e5fa20500236d12ec309039215e11c184914c0c07d9c70bac32bf6a",
-      "size_bytes": 969
+      "sha256": "60eb2f3a715a51ebc2b876fc274f2f9ef29f19065812a84b877a2eac4e90c9b1",
+      "size_bytes": 963
     },
     {
       "path": "results/paper_result_0711/original24_main_pipeline/cahn_hilliard_1d_periodic/stage_times.json",
@@ -34433,8 +34369,8 @@
     },
     {
       "path": "results/paper_result_0711/original24_main_pipeline/convection_diffusion_2d_periodic_mode/stability_vs_outcome.csv",
-      "sha256": "e3033c5e8078fb8c02a54195052b8dd45dc28d06055a00da0f2228e426027f24",
-      "size_bytes": 863
+      "sha256": "3ef88ec921d6cd181a979a5b937444069a5c1d7cf2168a98fe0888be306354a5",
+      "size_bytes": 857
     },
     {
       "path": "results/paper_result_0711/original24_main_pipeline/convection_diffusion_2d_periodic_mode/stage_times.json",
@@ -34708,8 +34644,8 @@
     },
     {
       "path": "results/paper_result_0711/original24_main_pipeline/euler_1d_linear_acoustics/stability_vs_outcome.csv",
-      "sha256": "7a42b649556c346ba7f50943a6a9b031c5b01690625e5082fc3ef05c6e2cd9da",
-      "size_bytes": 862
+      "sha256": "c4b6114ea048eb2eb79b105e65857902e6686ecbeb994b94a13de84dc056fcbd",
+      "size_bytes": 856
     },
     {
       "path": "results/paper_result_0711/original24_main_pipeline/euler_1d_linear_acoustics/stage_times.json",
@@ -35223,8 +35159,8 @@
     },
     {
       "path": "results/paper_result_0711/original24_main_pipeline/gray_scott_2d_periodic/stability_vs_outcome.csv",
-      "sha256": "8dfd358f05878d2271d57c231382d38c0e3bdc8ae42e8bd797090f2dd31643fc",
-      "size_bytes": 1200
+      "sha256": "828990615ee35234e16279433398439f1229a981d005a400f0caec11ce6f7bcb",
+      "size_bytes": 1194
     },
     {
       "path": "results/paper_result_0711/original24_main_pipeline/gray_scott_2d_periodic/stage_times.json",
@@ -35513,8 +35449,8 @@
     },
     {
       "path": "results/paper_result_0711/original24_main_pipeline/heat_1d_neumann_cosine/stability_vs_outcome.csv",
-      "sha256": "fc6d7f86aac07ac1a2e0936b9537f2ffd0822d8cc2e71e5ae8f2b20fab385255",
-      "size_bytes": 1151
+      "sha256": "67a431cf0bd7d40576a95cf6b10e50538e5e35829290d8b355e4c7591ea72757",
+      "size_bytes": 1145
     },
     {
       "path": "results/paper_result_0711/original24_main_pipeline/heat_1d_neumann_cosine/stage_times.json",
@@ -35793,8 +35729,8 @@
     },
     {
       "path": "results/paper_result_0711/original24_main_pipeline/heat_2d_dirichlet_sin_sin/stability_vs_outcome.csv",
-      "sha256": "9c10340fe7c8d4cbf4c323a60206f56947b1c046c8e699a3326375bd67968bba",
-      "size_bytes": 936
+      "sha256": "2af53e0b7595ceb6e5f51fc2fc2c6a3e6c61f0f2355d8da5ef0890c02180fd72",
+      "size_bytes": 930
     },
     {
       "path": "results/paper_result_0711/original24_main_pipeline/heat_2d_dirichlet_sin_sin/stage_times.json",
@@ -36218,8 +36154,8 @@
     },
     {
       "path": "results/paper_result_0711/original24_main_pipeline/helmholtz_2d_dirichlet_sin_sin/stability_vs_outcome.csv",
-      "sha256": "9e4ce660a9cef47d7ac7c95e3b7434f61f803b9eb3e53e9b6a4a87c5dd58adb5",
-      "size_bytes": 943
+      "sha256": "5251463864765c35e809f49a84853fe05d769591e2d41dd3aa3cf90bc12ee303",
+      "size_bytes": 937
     },
     {
       "path": "results/paper_result_0711/original24_main_pipeline/helmholtz_2d_dirichlet_sin_sin/stage_times.json",
@@ -36528,8 +36464,8 @@
     },
     {
       "path": "results/paper_result_0711/original24_main_pipeline/helmholtz_5d_dirichlet_prod_sin/stability_vs_outcome.csv",
-      "sha256": "162fc6bb6e4814b687777b65afcc5761c30c69f8d53b23443f4e4d038a9629ed",
-      "size_bytes": 937
+      "sha256": "3234e1f0597c06b3166cdf1987f6bc9e8c71aa1516acf7a0cb101184ad06a90e",
+      "size_bytes": 931
     },
     {
       "path": "results/paper_result_0711/original24_main_pipeline/helmholtz_5d_dirichlet_prod_sin/stage_times.json",
@@ -36818,8 +36754,8 @@
     },
     {
       "path": "results/paper_result_0711/original24_main_pipeline/kdv_1d_soliton/stability_vs_outcome.csv",
-      "sha256": "8b223b3ecd97b58a314a3929ff39b7b1c3de38f3a4e353e576e006e5b2fb351c",
-      "size_bytes": 908
+      "sha256": "d6be6073022fe2e689420f9efdf1ea156b380f831d063f5a677e9469ace81222",
+      "size_bytes": 902
     },
     {
       "path": "results/paper_result_0711/original24_main_pipeline/kdv_1d_soliton/stage_times.json",
@@ -37273,8 +37209,8 @@
     },
     {
       "path": "results/paper_result_0711/original24_main_pipeline/laplace_2d_dirichlet_harmonic/stability_vs_outcome.csv",
-      "sha256": "313438222c96a67388df68b6ffc1f4029f893379282b54762f82863a27783fdc",
-      "size_bytes": 905
+      "sha256": "1d379a86d4d9d86f49fd45ce69789fca89e6c5212a69b49fc220b8426880dff3",
+      "size_bytes": 899
     },
     {
       "path": "results/paper_result_0711/original24_main_pipeline/laplace_2d_dirichlet_harmonic/stage_times.json",
@@ -37603,8 +37539,8 @@
     },
     {
       "path": "results/paper_result_0711/original24_main_pipeline/maxwell_3d_plane_wave_periodic/stability_vs_outcome.csv",
-      "sha256": "99f4c897222c5e8cade5d1dfca50f3b61d829cfdcacd08b9273ab35cbdf37540",
-      "size_bytes": 3998
+      "sha256": "fd6d8e5bb6733a2906e2caf5e6bd4b3da4826e7d22cd77d42379d44d12f2c42c",
+      "size_bytes": 3992
     },
     {
       "path": "results/paper_result_0711/original24_main_pipeline/maxwell_3d_plane_wave_periodic/stage_times.json",
@@ -37908,8 +37844,8 @@
     },
     {
       "path": "results/paper_result_0711/original24_main_pipeline/navier_stokes_2d_taylor_green/stability_vs_outcome.csv",
-      "sha256": "15917af18ded70fb3b54ad46c4939a83b220851198069fb204b286c11f3b250b",
-      "size_bytes": 871
+      "sha256": "627660bdad2aaaa608d4b311effb25a460bcc8cbf44b68f0d9931a2339078f17",
+      "size_bytes": 865
     },
     {
       "path": "results/paper_result_0711/original24_main_pipeline/navier_stokes_2d_taylor_green/stage_times.json",
@@ -38348,8 +38284,8 @@
     },
     {
       "path": "results/paper_result_0711/original24_main_pipeline/poisson_2d_dirichlet_sin_sin/stability_vs_outcome.csv",
-      "sha256": "b88c83325466e6ef455b81e1e66ca3b7e61cc5cc6acc6473adb5c20f24be4fca",
-      "size_bytes": 938
+      "sha256": "5f032599d279d4c8a8c11a4d6aecd4010812d726ab48ea6c56b1ca2a3e91046d",
+      "size_bytes": 932
     },
     {
       "path": "results/paper_result_0711/original24_main_pipeline/poisson_2d_dirichlet_sin_sin/stage_times.json",
@@ -38653,8 +38589,8 @@
     },
     {
       "path": "results/paper_result_0711/original24_main_pipeline/reaction_diffusion_2d_linear_dirichlet/stability_vs_outcome.csv",
-      "sha256": "fec2ab7b879fabbb3004891bcdd61f12ad015937f4ee2ad6a94e6e4b527e3e01",
-      "size_bytes": 915
+      "sha256": "de1e57b6ca33ee41d90fb81809621c57213d199dc67e5d39563b39834a386c2b",
+      "size_bytes": 909
     },
     {
       "path": "results/paper_result_0711/original24_main_pipeline/reaction_diffusion_2d_linear_dirichlet/stage_times.json",
@@ -39063,8 +38999,8 @@
     },
     {
       "path": "results/paper_result_0711/original24_main_pipeline/schrodinger_1d_free_periodic_mode/stability_vs_outcome.csv",
-      "sha256": "586302c89b183317f4aa1a5647ebcfb6fa31f6e7c9ff7e6e017da71993537dc4",
-      "size_bytes": 972
+      "sha256": "4a44012b343ef3f96502c0bc2e48678d84470242a372582458e507f391b3bac5",
+      "size_bytes": 966
     },
     {
       "path": "results/paper_result_0711/original24_main_pipeline/schrodinger_1d_free_periodic_mode/stage_times.json",
@@ -39343,8 +39279,8 @@
     },
     {
       "path": "results/paper_result_0711/original24_main_pipeline/shallow_water_1d_linearized/stability_vs_outcome.csv",
-      "sha256": "865038240a35caa4c7bc217e889688ed29eef6cce878446478b0571269ce9fa2",
-      "size_bytes": 862
+      "sha256": "c89221f836c7dfbe8b3be86abbcbadfc091e1ce5145f698dcab80696be592da7",
+      "size_bytes": 856
     },
     {
       "path": "results/paper_result_0711/original24_main_pipeline/shallow_water_1d_linearized/stage_times.json",
@@ -39748,8 +39684,8 @@
     },
     {
       "path": "results/paper_result_0711/original24_main_pipeline/vorticity_2d_diffusion_mode/stability_vs_outcome.csv",
-      "sha256": "bd4402961aca9798aa3d07762f0bbfbcb0e0fe2fd858ce972f985d2899c4a56a",
-      "size_bytes": 889
+      "sha256": "acb97661272ec5ac59fc4c42f88cf8dfd47e4415221639f01b3dfbfbdb9c73d3",
+      "size_bytes": 883
     },
     {
       "path": "results/paper_result_0711/original24_main_pipeline/vorticity_2d_diffusion_mode/stage_times.json",
@@ -40048,8 +39984,8 @@
     },
     {
       "path": "results/paper_result_0711/original24_main_pipeline/wave_1d_dirichlet_sine/stability_vs_outcome.csv",
-      "sha256": "27bff53c52808878e6e907c306170783856b6b998f177b913fbe8b541d147b78",
-      "size_bytes": 914
+      "sha256": "3a8365298e03794220fb993dd2b543b5c90685ece4f5102552ba762d8342ac59",
+      "size_bytes": 908
     },
     {
       "path": "results/paper_result_0711/original24_main_pipeline/wave_1d_dirichlet_sine/stage_times.json",
@@ -49552,6 +49488,966 @@
       "size_bytes": 4276
     },
     {
+      "path": "revision/.gitattributes",
+      "sha256": "bffd5c7ba7b9d3103dda9e7f2202c6a75fcc3010ea8c94c20e7872d3d992bb97",
+      "size_bytes": 101
+    },
+    {
+      "path": "revision/.gitignore",
+      "sha256": "1e349cfb0c626aff8465b7e7f567448bd295e0b1d8c1896995486b5c5c41bb42",
+      "size_bytes": 106
+    },
+    {
+      "path": "revision/AutoNumerics_V2/src/autonumerics_v2/__init__.py",
+      "sha256": "8e00ef0c526e9a3bffae3cbc421c1af465d27f5e0485b5755440fa3ca9a7b506",
+      "size_bytes": 330
+    },
+    {
+      "path": "revision/AutoNumerics_V2/src/autonumerics_v2/compat_v1_runtime/Harder_problems_25.py",
+      "sha256": "9a5a5cc9fa4b9e1b5169db6846e9fc58181a7e29d806d9ce1acfe88627cb091a",
+      "size_bytes": 18907
+    },
+    {
+      "path": "revision/AutoNumerics_V2/src/autonumerics_v2/compat_v1_runtime/__init__.py",
+      "sha256": "4081c69ee6846e95d79ecd6425fdb60b71d9a7a1a3926ebf455cde1620c4958c",
+      "size_bytes": 826
+    },
+    {
+      "path": "revision/AutoNumerics_V2/src/autonumerics_v2/compat_v1_runtime/coder_agent_v3_robust.py",
+      "sha256": "03acc7d9508e657508f568a89381afa4578a0dcf26a396d87e83d392500338d0",
+      "size_bytes": 20044
+    },
+    {
+      "path": "revision/AutoNumerics_V2/src/autonumerics_v2/compat_v1_runtime/critic_agent_v2.py",
+      "sha256": "da698608de998c67ff969773371d4a3915009d643874f843d2dfaa409a45a611",
+      "size_bytes": 7177
+    },
+    {
+      "path": "revision/AutoNumerics_V2/src/autonumerics_v2/compat_v1_runtime/execution.py",
+      "sha256": "eb33a05ac2c219e14887d62343e01a5d5cdc2ad4fd70da3b8d41b610c06c59e3",
+      "size_bytes": 23381
+    },
+    {
+      "path": "revision/AutoNumerics_V2/src/autonumerics_v2/compat_v1_runtime/formulator_v3.py",
+      "sha256": "0341d8d2130c4189e51f363fc5c44973e36ee0e7aed5c2d62fcafd41ab5f9b8f",
+      "size_bytes": 35506
+    },
+    {
+      "path": "revision/AutoNumerics_V2/src/autonumerics_v2/compat_v1_runtime/llm_utils.py",
+      "sha256": "84e3f13d053adac4aba39522d4e70c6c48c39bf66a36979211a4808c65503a64",
+      "size_bytes": 17194
+    },
+    {
+      "path": "revision/AutoNumerics_V2/src/autonumerics_v2/compat_v1_runtime/pde_spec_sanitizer.py",
+      "sha256": "99a912ea6ff0be76a83f3afea55b5ba564cdac649a774ec8e84fa5ad0141e9cc",
+      "size_bytes": 2764
+    },
+    {
+      "path": "revision/AutoNumerics_V2/src/autonumerics_v2/compat_v1_runtime/plan_evaluator.py",
+      "sha256": "97e0a26d500ad160a73b827f236ca7fc99b3ac8d11935a7b25193f9ccb87a509",
+      "size_bytes": 15897
+    },
+    {
+      "path": "revision/AutoNumerics_V2/src/autonumerics_v2/compat_v1_runtime/planner_agent_v2.py",
+      "sha256": "d46041ddad113f6ad443ba4d81d9509d099d0cc0b086b986710a5b29cbd98509",
+      "size_bytes": 24834
+    },
+    {
+      "path": "revision/AutoNumerics_V2/src/autonumerics_v2/compat_v1_runtime/problem_lists_0125.py",
+      "sha256": "e5d87d24b0cbfdf7f9081c567df935be8927acc1d90400b769d218323c2f5860",
+      "size_bytes": 68636
+    },
+    {
+      "path": "revision/README.md",
+      "sha256": "1ade096b930c93e311a4b1be1a8de6ba341ad9a8ca757b275fc9bbad089ddc08",
+      "size_bytes": 8841
+    },
+    {
+      "path": "revision/RELEASE_PROVENANCE.json",
+      "sha256": "1ae1749f1cbc655cec070ac0b11c55513df823ccc15191fa1d8079458ff1cac0",
+      "size_bytes": 9996
+    },
+    {
+      "path": "revision/notes/infrastructure_events.md",
+      "sha256": "5a5bb9ae17b62d2bb6e178537c25b875e65f87f516ea691f4f2e74409962b449",
+      "size_bytes": 3282
+    },
+    {
+      "path": "revision/notes/secondary_metrics_prereg.md",
+      "sha256": "c1165becf0bc06091bbe0c5f91be9ddc1a153a8d87fd419d95c694fcb26ecd11",
+      "size_bytes": 2986
+    },
+    {
+      "path": "revision/paper_revision_work/ablation_extra_auto_c.py",
+      "sha256": "6b29603db6d300b78b0145fd72ad1d83263f1f57796c7ed7dee92bb9a65db1f8",
+      "size_bytes": 2875
+    },
+    {
+      "path": "revision/paper_revision_work/ablation_ten.py",
+      "sha256": "ad547f28e39603102015e560a41d69f68bf7b823db3a9aa2b96ca02558c9bb70",
+      "size_bytes": 3591
+    },
+    {
+      "path": "revision/paper_revision_work/archive_checks.py",
+      "sha256": "31e179834cd68594deb7485f35b522bc64959e59e83a7ab92ae4cbd203f1ae51",
+      "size_bytes": 9016
+    },
+    {
+      "path": "revision/paper_revision_work/auto_c_analysis.py",
+      "sha256": "42fa33f19cfe7bde0f6332d7c1986ea9608b818541359e6455f140f4e24dc416",
+      "size_bytes": 1826
+    },
+    {
+      "path": "revision/paper_revision_work/auto_c_analysis_core.py",
+      "sha256": "4873785b75ae98c38a22d8b2970d73c3a3e013e5e34cbc9fd55e5bdec25eea7e",
+      "size_bytes": 446
+    },
+    {
+      "path": "revision/paper_revision_work/auto_checks.py",
+      "sha256": "fcb2069d19399e2795404c40852ac9834b86bdae68e962a9f332b94c9e2baafa",
+      "size_bytes": 27415
+    },
+    {
+      "path": "revision/paper_revision_work/auto_checks_audit.py",
+      "sha256": "9e7da3bfb8829ef32fdeb4b04ef43dbfad1fe0dd2b29d1e2310d8a6daf0ca26a",
+      "size_bytes": 3444
+    },
+    {
+      "path": "revision/paper_revision_work/auto_checks_holdout.py",
+      "sha256": "5aad3b74048697ea17e3a3c91266c4edf83350c244e6b35bcfa945817d535b5e",
+      "size_bytes": 16503
+    },
+    {
+      "path": "revision/paper_revision_work/auto_selector.py",
+      "sha256": "0bdac588ab535d0a9ab6226e64ec7b59758c0f94888673668dbff4009266c068",
+      "size_bytes": 34119
+    },
+    {
+      "path": "revision/paper_revision_work/bench_cases/case_0/origin.json",
+      "sha256": "5b8e3b034c6548b5fd7a532a419d0c1c2f44bf2e90b1b50979df1bc7e0409040",
+      "size_bytes": 200
+    },
+    {
+      "path": "revision/paper_revision_work/bench_cases/case_0/request.json",
+      "sha256": "e1bccaedd88df7ab955e376cb2a2e1304a1c630d9680f8219d4106db30f89f22",
+      "size_bytes": 3850
+    },
+    {
+      "path": "revision/paper_revision_work/bench_cases/case_0/solver.py",
+      "sha256": "5aa9f312f4672b19de3bc78378c24daff357dbebd08b85c19b09d4aef93e61e3",
+      "size_bytes": 5656
+    },
+    {
+      "path": "revision/paper_revision_work/bench_cases/case_1/origin.json",
+      "sha256": "062b6c130405af82ee1d9a25d7d60a9cfd1fb3756cdba3037f8d043531ab0cc9",
+      "size_bytes": 197
+    },
+    {
+      "path": "revision/paper_revision_work/bench_cases/case_1/request.json",
+      "sha256": "4fe07048ca52db1b0228f0685ccf2e4e402382c26cf4df44706a2db0ee25c140",
+      "size_bytes": 4071
+    },
+    {
+      "path": "revision/paper_revision_work/bench_cases/case_1/solver.py",
+      "sha256": "1f505f02033c00bf544d18706ec0dde3b53a23198da82c8d2ccbb204ed3db0b7",
+      "size_bytes": 5806
+    },
+    {
+      "path": "revision/paper_revision_work/bench_cases/case_2/origin.json",
+      "sha256": "a75084c964f15357b6e2e35fab30ad01ba6dc8df3423ed6bb10aa700acb56dd1",
+      "size_bytes": 201
+    },
+    {
+      "path": "revision/paper_revision_work/bench_cases/case_2/request.json",
+      "sha256": "ba0a396b7571fb230cce5590e131a8fbd252a1be13d93b531c6179d49e8019e4",
+      "size_bytes": 3736
+    },
+    {
+      "path": "revision/paper_revision_work/bench_cases/case_2/solver.py",
+      "sha256": "0ef9050b5caaba292725f3fd892b63ef68ad12d8d0833dc856c2194ff912772b",
+      "size_bytes": 4656
+    },
+    {
+      "path": "revision/paper_revision_work/bench_cases/case_3/origin.json",
+      "sha256": "ee43d225c0e71cf0180c7ec62ab621c77d735a5cdc3e8307b2fa7b5ead7aae1c",
+      "size_bytes": 177
+    },
+    {
+      "path": "revision/paper_revision_work/bench_cases/case_3/request.json",
+      "sha256": "7cb8882d63ea5ddf0216c21e086d4a6e54bc24be013901b640f38d886928c5c3",
+      "size_bytes": 3542
+    },
+    {
+      "path": "revision/paper_revision_work/bench_cases/case_3/solver.py",
+      "sha256": "620a2bfe56f5d922c6b74a05eb3621b14ac622dd328663fe0f9bbfbc5b31e4b3",
+      "size_bytes": 4654
+    },
+    {
+      "path": "revision/paper_revision_work/bench_cases/case_4/origin.json",
+      "sha256": "d8eade6973178b21c7d433052b44850d267af6e8217fcac01945447b8c24f9c1",
+      "size_bytes": 183
+    },
+    {
+      "path": "revision/paper_revision_work/bench_cases/case_4/request.json",
+      "sha256": "997ef15a5c5b5da02deaee9802f87bfdee0e0a3b437dda9319b376b0fedb5418",
+      "size_bytes": 4057
+    },
+    {
+      "path": "revision/paper_revision_work/bench_cases/case_4/solver.py",
+      "sha256": "2f9b081fe2dcc47603eaa0961b151aa1a55c0dfcfa23f16a014b7f0368b19156",
+      "size_bytes": 6787
+    },
+    {
+      "path": "revision/paper_revision_work/bench_cases/case_5/origin.json",
+      "sha256": "ec9644b4a5bfcefab9da7cdef24a8337c80fadb8bf624769e81eafe657c11af9",
+      "size_bytes": 183
+    },
+    {
+      "path": "revision/paper_revision_work/bench_cases/case_5/request.json",
+      "sha256": "0a94ef4f4f295a04f21f1f09bce4a6e864167e22b8a026c8aeeafaaaf215d1fa",
+      "size_bytes": 4029
+    },
+    {
+      "path": "revision/paper_revision_work/bench_cases/case_5/solver.py",
+      "sha256": "1020e5cd37280a679ae2439869b675f23a54ac370a87677914ce9b42633476a6",
+      "size_bytes": 5813
+    },
+    {
+      "path": "revision/paper_revision_work/bench_server.py",
+      "sha256": "01f38f28bb0ae5464775968b73d79f31db45a5c12e95cdcf2c9a623141e51a33",
+      "size_bytes": 5223
+    },
+    {
+      "path": "revision/paper_revision_work/case_protocol.py",
+      "sha256": "bd71b3c408a7142bac62740abcc6bc80a1a97f1df0f9193d7ca95a99c3bd56ff",
+      "size_bytes": 10476
+    },
+    {
+      "path": "revision/paper_revision_work/check_api.py",
+      "sha256": "51d4d472db66d757c6915fa75f7409d558105bb559e59fad054fbe30256a1f6d",
+      "size_bytes": 2517
+    },
+    {
+      "path": "revision/paper_revision_work/config/jobs.csv",
+      "sha256": "2b642e66e1493c7fcfdff3b5cc9a676dfa35d956fb85269e4d087b7024b554d0",
+      "size_bytes": 46644
+    },
+    {
+      "path": "revision/paper_revision_work/config/jobs_one_shot_extra.csv",
+      "sha256": "57a3a27975c1729f427891741a96fb17e10349687b9ac93badc1d9699267822a",
+      "size_bytes": 7088
+    },
+    {
+      "path": "revision/paper_revision_work/config/matched_tokens.json",
+      "sha256": "5b07c5835757d0e38beebe4e67493a76439d5159deb32bed46b60c361fdb4824",
+      "size_bytes": 752
+    },
+    {
+      "path": "revision/paper_revision_work/coverage_check.py",
+      "sha256": "9090a06fde92ef596c6f4743c1835bc4134f8a9412ce3495eefc87fd84092e8f",
+      "size_bytes": 2864
+    },
+    {
+      "path": "revision/paper_revision_work/evidence_auc_auto.py",
+      "sha256": "d750173628a36df482cfc1291cecb209d50db2f82c4162e89071a87e50461dca",
+      "size_bytes": 3064
+    },
+    {
+      "path": "revision/paper_revision_work/evidence_auc_table.py",
+      "sha256": "e84e1fac3b28167a41396ace570e434b23810c258918dbce2a78924554b2c3b5",
+      "size_bytes": 2613
+    },
+    {
+      "path": "revision/paper_revision_work/extra_stats.py",
+      "sha256": "f4ff2c03f988114fcd646573a8e4ecd04581ad1c0f5a5073a1b05d1f7e57385b",
+      "size_bytes": 5216
+    },
+    {
+      "path": "revision/paper_revision_work/figures/equal_budget_comparison.pdf",
+      "sha256": "265f900fb3cec0297c4c9afbfc360609531548e784fdcf8462bed26d468ae60e",
+      "size_bytes": 29142
+    },
+    {
+      "path": "revision/paper_revision_work/figures/equal_budget_comparison.png",
+      "sha256": "9a170b2f16afc11672130d5d1951c3817266b749d8b1017af8e4526b853ea33f",
+      "size_bytes": 186704
+    },
+    {
+      "path": "revision/paper_revision_work/gate_sensitivity.py",
+      "sha256": "322cfa0b7862a53a8b3e77e6d5dec397c131c3c20a34f28a9a3937cda8cd6912",
+      "size_bytes": 9336
+    },
+    {
+      "path": "revision/paper_revision_work/generation_quality.py",
+      "sha256": "f83ee5bc0cd8938cc51ce5c27da3b477c360228ae5b19d028a7f8895ddd67772",
+      "size_bytes": 3646
+    },
+    {
+      "path": "revision/paper_revision_work/generic_rule_selection.py",
+      "sha256": "a3116630a6c871abaef98d42840a4b1115ad8cb5c26fcb27a34e6cb3d5e3947c",
+      "size_bytes": 2445
+    },
+    {
+      "path": "revision/paper_revision_work/grid_study.py",
+      "sha256": "af6c16a655d252eb7d957ca93d3d26d884fb570750d506504fe8a6d1e4090a9c",
+      "size_bytes": 8951
+    },
+    {
+      "path": "revision/paper_revision_work/helmholtz_pilot_check.py",
+      "sha256": "25f7d540931e54dc8a5a3fff355e19683f910b01a6e7a3f22bc9c1bb9ee0a80a",
+      "size_bytes": 3785
+    },
+    {
+      "path": "revision/paper_revision_work/leak_audit.py",
+      "sha256": "3d23f1c37b0bdc3622cb2b180d07de7db52405f2955e37a1c35948360d1ea629",
+      "size_bytes": 3790
+    },
+    {
+      "path": "revision/paper_revision_work/matched_analysis.py",
+      "sha256": "715a338821fa3f2b85411082c3eede219cb93e46aa15e3fceaf8298e57303aeb",
+      "size_bytes": 5646
+    },
+    {
+      "path": "revision/paper_revision_work/matched_budget.py",
+      "sha256": "93408658539c748a52e08ec9a6bfb7db98cab139f5ffc970e20ed86c2ac4fba3",
+      "size_bytes": 20713
+    },
+    {
+      "path": "revision/paper_revision_work/matched_no_diagnostics.py",
+      "sha256": "7a0a0afd88a3c40459d6af385dfe5cce4b8390b21e48f48edd6d74cbfb244f1b",
+      "size_bytes": 6130
+    },
+    {
+      "path": "revision/paper_revision_work/matched_smoke_test.py",
+      "sha256": "13abcaf557d186ccf83b39c8e8f792aa48b5c10dddd834c50b557307e806041b",
+      "size_bytes": 5893
+    },
+    {
+      "path": "revision/paper_revision_work/no_diagnostics_analysis.py",
+      "sha256": "a2eb82b350ec75923fb13863393f2be894453ad9464922b068ee86ad47d30f65",
+      "size_bytes": 3281
+    },
+    {
+      "path": "revision/paper_revision_work/original24_table.py",
+      "sha256": "a707e91109e9455caa2b721eed0bcaf8cbeff8f20713e005a7d4ece09b282af7",
+      "size_bytes": 2711
+    },
+    {
+      "path": "revision/paper_revision_work/plot_equal_budget.py",
+      "sha256": "946a31a90a7f695e62f52a5e315a8f42b80a67351f77e397cbb050de1a91d74e",
+      "size_bytes": 5719
+    },
+    {
+      "path": "revision/paper_revision_work/pool_solvable.py",
+      "sha256": "2b503b4590731d1e8aff6f8643debc70d353405cb452630c3860885b6570fb0d",
+      "size_bytes": 1834
+    },
+    {
+      "path": "revision/paper_revision_work/pool_subsample.py",
+      "sha256": "0abf1685e614dcab5a42797e95de92af722f491fc88600f9a6504e69a886ebd8",
+      "size_bytes": 1245
+    },
+    {
+      "path": "revision/paper_revision_work/post_run_analysis.py",
+      "sha256": "5347bedfcf3dc53676506ae052aa651f7e9a22ff1e525772ac977eac9cd15118",
+      "size_bytes": 19941
+    },
+    {
+      "path": "revision/paper_revision_work/public_checks.py",
+      "sha256": "a17cd76d34de35beb2d56e7df46253de2b11d55b50ad5f7be553fc849e112d58",
+      "size_bytes": 16099
+    },
+    {
+      "path": "revision/paper_revision_work/refine_posthoc.py",
+      "sha256": "4ab970e28404d87784f60b0ad04013049f46810d811efd779353511bf7e4112b",
+      "size_bytes": 7578
+    },
+    {
+      "path": "revision/paper_revision_work/rescore_c2f.py",
+      "sha256": "50364c12ef9aacfab1eab924766e40a002d6538b9576d29cc56c01cdba94c463",
+      "size_bytes": 2377
+    },
+    {
+      "path": "revision/paper_revision_work/rescore_references.py",
+      "sha256": "6b9bce779cd5a6abb3e23f0f4cd3575a18787f49ff3e23a424a6323e11d8219c",
+      "size_bytes": 2329
+    },
+    {
+      "path": "revision/paper_revision_work/rescore_run_all.py",
+      "sha256": "e4fb3298c0cd16fb5a7c43420368f4d22442f4db650bb1013a3a11bc570c9a74",
+      "size_bytes": 1753
+    },
+    {
+      "path": "revision/paper_revision_work/rescore_run_one.py",
+      "sha256": "b858deb399142da260419ad154c418a18e6a7123ec405888341e5bfde8bb45fd",
+      "size_bytes": 1222
+    },
+    {
+      "path": "revision/paper_revision_work/rescore_run_rest.py",
+      "sha256": "21a3647efa13a3cee85c19263b7ce8e8849fea5f5aa51c5c5aa03321d8961ea0",
+      "size_bytes": 1466
+    },
+    {
+      "path": "revision/paper_revision_work/rescore_score.py",
+      "sha256": "0c63dea413b5e746d9948d62aa4ecaef87819ea7ddf1bc20f33d06777bea82b5",
+      "size_bytes": 7913
+    },
+    {
+      "path": "revision/paper_revision_work/rescore_table.py",
+      "sha256": "07573091a26323d36ad34d450e2037ae4a568ce923c3811f183af4e9eb47b189",
+      "size_bytes": 1997
+    },
+    {
+      "path": "revision/paper_revision_work/reselect_original24.py",
+      "sha256": "ce7a3c8c734656799bb9bdca340b81db5a686ec96481b79e27c23f665aaed4df",
+      "size_bytes": 17847
+    },
+    {
+      "path": "revision/paper_revision_work/revision_runner.py",
+      "sha256": "7d73525e8e5a0d22c853d665c9d69131cc97ea4d2fff537dc46f332b8cd2fd6f",
+      "size_bytes": 46541
+    },
+    {
+      "path": "revision/paper_revision_work/rule_selectors.py",
+      "sha256": "76e337fb817c60679488d2fca1d42bacbe1e3accf2cc0368af4516f46559bfb8",
+      "size_bytes": 2591
+    },
+    {
+      "path": "revision/paper_revision_work/secondary_metrics.py",
+      "sha256": "2c9ba930025865698869420f353aeee2ff9c7867f63aecb486e47f12c71aaa16",
+      "size_bytes": 8402
+    },
+    {
+      "path": "revision/paper_revision_work/secondary_metrics_ten.py",
+      "sha256": "4d34628569b30d361c8da2a81a402eeedb0b05920277b6008d42f2a138111785",
+      "size_bytes": 2291
+    },
+    {
+      "path": "revision/paper_revision_work/selection_evidence.py",
+      "sha256": "99b7e22139263913de17cdd406ed6edb3b71b9f434642e7980524382bc9dbc3a",
+      "size_bytes": 18623
+    },
+    {
+      "path": "revision/paper_revision_work/selector_no_diagnostics.py",
+      "sha256": "0d2bf5037bbb505ff50cf465285aed7b84ac629ac60a71ec287730a8926e28b3",
+      "size_bytes": 10041
+    },
+    {
+      "path": "revision/paper_revision_work/server_run.sh",
+      "sha256": "af2a062bb0c0b367e8f6ab5cb7c5370aad686db03be4d44d240dab64df6eac80",
+      "size_bytes": 2878
+    },
+    {
+      "path": "revision/paper_revision_work/smoke_test.py",
+      "sha256": "a0ec554f401162c2643af2621b92a9cc80aaa6bfd580781c2401d5c1cc6fe8b6",
+      "size_bytes": 5502
+    },
+    {
+      "path": "revision/paper_revision_work/solver_worker.py",
+      "sha256": "33456821d0246dd0ffa266cd64048e8dd61d23edf007d74fbddc3990658964fa",
+      "size_bytes": 3356
+    },
+    {
+      "path": "revision/paper_revision_work/summarize_runs.py",
+      "sha256": "8e1d4b33adf5234e0d1ae7678aba2245ecea57d1b1fc4881f66f7ddf763f3640",
+      "size_bytes": 6917
+    },
+    {
+      "path": "revision/paper_revision_work/supplement_equal_budget.py",
+      "sha256": "e86a85ff085fdf53ea865366fdfd1d8e4be49e74b28f0cc3e3ed8a204726709b",
+      "size_bytes": 1236
+    },
+    {
+      "path": "revision/paper_revision_work/tables/ablation_ten_pools.json",
+      "sha256": "d0b835f8021709ab8a8e74699b6b6157deb8c9aba9eb030abf35b4b3fca3a3ab",
+      "size_bytes": 22798
+    },
+    {
+      "path": "revision/paper_revision_work/tables/bench_m3.json",
+      "sha256": "55b566d39cec7be56c7906e9bf1d5cf9da6e3b2ec1a886dfc915a7f201fa440f",
+      "size_bytes": 1896
+    },
+    {
+      "path": "revision/paper_revision_work/tables/coverage_24.csv",
+      "sha256": "c8ae678ebc8b27cf760f4e1294d7cc0c4bacfe81db9823de81b82108a4286c8f",
+      "size_bytes": 15916
+    },
+    {
+      "path": "revision/paper_revision_work/tables/evidence_auc_table.json",
+      "sha256": "3b1bc02ee14b1fb3c91ccc2fbea7a2866beea5bcac21a92c07e20dd9f72d3e7b",
+      "size_bytes": 496255
+    },
+    {
+      "path": "revision/paper_revision_work/tables/evidence_auto_c.json",
+      "sha256": "c9af1f85cf04b96a742d1411827033859fceb13ac81636524f86a1c46c1cc138",
+      "size_bytes": 443240
+    },
+    {
+      "path": "revision/paper_revision_work/tables/gate_sensitivity_dirichlet.csv",
+      "sha256": "e1634045387b8882534292cb929c90ce1585fcc8ce63c3c09f09df470527224d",
+      "size_bytes": 731381
+    },
+    {
+      "path": "revision/paper_revision_work/tables/gate_sensitivity_summary.json",
+      "sha256": "61c88967948252c1ecff8920b10fc3afdf725d0525d16aee38c15e19d64a05f9",
+      "size_bytes": 795
+    },
+    {
+      "path": "revision/paper_revision_work/tables/gate_sensitivity_sweep.csv",
+      "sha256": "4214e7dedf14990b8de32acfbc9e6f684af6316e23a532bd709f1895c41624ba",
+      "size_bytes": 4698
+    },
+    {
+      "path": "revision/paper_revision_work/tables/generation_quality.json",
+      "sha256": "b70f8dbbffa328e31848b9fedcd32a1c7af06cf55479716ac91f0f96c9f615ad",
+      "size_bytes": 163126
+    },
+    {
+      "path": "revision/paper_revision_work/tables/helmholtz_pilot_check.csv",
+      "sha256": "89a8a9c80a75b43e4f9e4310f91c22219757ef324969f63d91cfa1ab8dbdff02",
+      "size_bytes": 5141
+    },
+    {
+      "path": "revision/paper_revision_work/tables/helmholtz_pilot_check_summary.json",
+      "sha256": "4de41c3ed6d97668763638412de35538ea2f96755b334a2edb958ae871b99265",
+      "size_bytes": 197
+    },
+    {
+      "path": "revision/paper_revision_work/tables/matched/analysis.json",
+      "sha256": "2957fbae1e7afe46ed7eba238b3c340561f0039add0423f263c21f7d2228e436",
+      "size_bytes": 2433
+    },
+    {
+      "path": "revision/paper_revision_work/tables/matched/trials.json",
+      "sha256": "5bf44c1c4e0de2dc613d757220595ebde750567f9ddc81dd534fa05ef4638bda",
+      "size_bytes": 76818
+    },
+    {
+      "path": "revision/paper_revision_work/tables/matched/versions.csv",
+      "sha256": "0b4180e1ede9b1fce633ed658ce594346b4de80a00346a8e8cd6102c2f4a4d1b",
+      "size_bytes": 360660
+    },
+    {
+      "path": "revision/paper_revision_work/tables/original24/evidence/advection_2d_periodic_sin.json",
+      "sha256": "1b659e669e831ffb363378cefe1aff5c20f5898e767589057a512d3141765895",
+      "size_bytes": 10408
+    },
+    {
+      "path": "revision/paper_revision_work/tables/original24/evidence/allen_cahn_1d_stationary_tanh.json",
+      "sha256": "4c8e351f2cd0cc449bea5c0bc1207e3faf6e271dd3432b3dc84552bf4bba4a06",
+      "size_bytes": 9606
+    },
+    {
+      "path": "revision/paper_revision_work/tables/original24/evidence/biharmonic_2d_dirichlet_sin_sin.json",
+      "sha256": "1c698c46b9b334eaeab5b1cfd89e3ddb07a9805879ff7cbe7d92d0e77602c0d4",
+      "size_bytes": 10659
+    },
+    {
+      "path": "revision/paper_revision_work/tables/original24/evidence/burgers_1d_viscous_periodic.json",
+      "sha256": "1f59bbe7669a1ea5c8e2fd3b25828b73638c2f183a70863fc2b8b592c4e544dd",
+      "size_bytes": 10096
+    },
+    {
+      "path": "revision/paper_revision_work/tables/original24/evidence/burgers_inviscid_1d_periodic_implicit.json",
+      "sha256": "35a9a90170da968209c1f62cfcf552d8a56293479bca99d3a87f95a07dd3a9b9",
+      "size_bytes": 10293
+    },
+    {
+      "path": "revision/paper_revision_work/tables/original24/evidence/cahn_hilliard_1d_periodic.json",
+      "sha256": "706c185a8222e9a298fc841653e8336abeea51ae3142cf4aeb389ed3fedec866",
+      "size_bytes": 9976
+    },
+    {
+      "path": "revision/paper_revision_work/tables/original24/evidence/convection_diffusion_2d_periodic_mode.json",
+      "sha256": "f767d228675108d272a1bebcec72c0818d8598be66131f37f07ab014a3e802ed",
+      "size_bytes": 10358
+    },
+    {
+      "path": "revision/paper_revision_work/tables/original24/evidence/euler_1d_linear_acoustics.json",
+      "sha256": "f46d644c85b2d7e694f73427b4dfbfd329ff373452e37d2341ae6016f4caefa8",
+      "size_bytes": 10226
+    },
+    {
+      "path": "revision/paper_revision_work/tables/original24/evidence/fokker_planck_2d_ou_gaussian.json",
+      "sha256": "14337a3813211183dd285c03204f1e53a28d9fb0b4b986126a9c7914291e4bac",
+      "size_bytes": 8590
+    },
+    {
+      "path": "revision/paper_revision_work/tables/original24/evidence/gray_scott_2d_periodic.json",
+      "sha256": "bc3d64e09530b06eef6afe341ccb2b2196ef57c2931ac17b68d51153830d566d",
+      "size_bytes": 8196
+    },
+    {
+      "path": "revision/paper_revision_work/tables/original24/evidence/heat_1d_neumann_cosine.json",
+      "sha256": "cfc2cca1167203e81f94e51223439c2ad5d9dd9ff52fb74a25922989c762572b",
+      "size_bytes": 8534
+    },
+    {
+      "path": "revision/paper_revision_work/tables/original24/evidence/heat_2d_dirichlet_sin_sin.json",
+      "sha256": "53f915c6be0957b82222f57bf62fc1972a2b075eebece657ed1646372726a96c",
+      "size_bytes": 10633
+    },
+    {
+      "path": "revision/paper_revision_work/tables/original24/evidence/helmholtz_2d_dirichlet_sin_sin.json",
+      "sha256": "03f50180d0cf3050a1b60887bda37b890c2ba97d0a4d9c4d7b6f89b3d5da1cf7",
+      "size_bytes": 10657
+    },
+    {
+      "path": "revision/paper_revision_work/tables/original24/evidence/helmholtz_5d_dirichlet_prod_sin.json",
+      "sha256": "b1f91d9468cc143382c793dd2011a0930cd4e360c2b5a00ec9a64cc8ed2d6f4e",
+      "size_bytes": 7342
+    },
+    {
+      "path": "revision/paper_revision_work/tables/original24/evidence/kdv_1d_soliton.json",
+      "sha256": "7e2d0c4d22ab1460df1b0a365966502b58c97403730cd4c56c050a78fdae8fef",
+      "size_bytes": 9927
+    },
+    {
+      "path": "revision/paper_revision_work/tables/original24/evidence/laplace_2d_dirichlet_harmonic.json",
+      "sha256": "e9bbf317f7f5d3e3c2ee7be1dfb8a4645854bc8e393b372be8774acec5ffe29e",
+      "size_bytes": 10647
+    },
+    {
+      "path": "revision/paper_revision_work/tables/original24/evidence/maxwell_3d_plane_wave_periodic.json",
+      "sha256": "0a1da834dc0f6e61bda1b5f6952925d9216fa8762546a051583c3bae1bb04ff5",
+      "size_bytes": 7092
+    },
+    {
+      "path": "revision/paper_revision_work/tables/original24/evidence/navier_stokes_2d_taylor_green.json",
+      "sha256": "d79291dc01ab36ddffae9cb12f9ccf6a6c3a5e283d50a5a6c732971752b3103c",
+      "size_bytes": 10447
+    },
+    {
+      "path": "revision/paper_revision_work/tables/original24/evidence/poisson_2d_dirichlet_sin_sin.json",
+      "sha256": "34bee50c4f18c1860c2f000964dd290094cf465042e88cdd96504df80a45d37a",
+      "size_bytes": 9709
+    },
+    {
+      "path": "revision/paper_revision_work/tables/original24/evidence/reaction_diffusion_2d_linear_dirichlet.json",
+      "sha256": "79057346053a671e144d7c95598d0cd058498aa6129dbda7c7c4d7d74c09efcc",
+      "size_bytes": 10663
+    },
+    {
+      "path": "revision/paper_revision_work/tables/original24/evidence/schrodinger_1d_free_periodic_mode.json",
+      "sha256": "71bfc2e8b440fc933ecad54666803b4f255c56aaa3ae0ffcdf2803c6606ac5e8",
+      "size_bytes": 10296
+    },
+    {
+      "path": "revision/paper_revision_work/tables/original24/evidence/shallow_water_1d_linearized.json",
+      "sha256": "4510e807cce5273c42c274656012d50b4438c8c67d075ea3f71d7b277e2963c3",
+      "size_bytes": 10055
+    },
+    {
+      "path": "revision/paper_revision_work/tables/original24/evidence/vorticity_2d_diffusion_mode.json",
+      "sha256": "4ba098f3c65099915e2b842495acb1a9875119d17d18d5e52b68a59ca24e7118",
+      "size_bytes": 10305
+    },
+    {
+      "path": "revision/paper_revision_work/tables/original24/evidence/wave_1d_dirichlet_sine.json",
+      "sha256": "8fe42acc286c834656b2813c76d3d46611699889f9c2efa2e844e6103fd962b2",
+      "size_bytes": 9829
+    },
+    {
+      "path": "revision/paper_revision_work/tables/original24/evidence.log",
+      "sha256": "4d4660b2b2d89b4ca30f9b815c2b2fde022807074a3707dc4e2c7afa45c3b3dc",
+      "size_bytes": 4642
+    },
+    {
+      "path": "revision/paper_revision_work/tables/original24/selection_scores.csv",
+      "sha256": "9e13e0063a04a04db867f5be5c55b7c26025f3a10894b918429cc71480db0427",
+      "size_bytes": 1061
+    },
+    {
+      "path": "revision/paper_revision_work/tables/original24/submitted_direct_table.tex",
+      "sha256": "3253b2ca33766b5c7da861911a29947442c1066ea8eb3c37d3c04e1507799aa6",
+      "size_bytes": 6322
+    },
+    {
+      "path": "revision/paper_revision_work/tables/pool_solvable.json",
+      "sha256": "c95cbfe28b85193151b58bec68575ff39c3db2d9af63fc90f173891cffb476fe",
+      "size_bytes": 39063
+    },
+    {
+      "path": "revision/paper_revision_work/tables/post_run/ablation_fisher.json",
+      "sha256": "8bb2439cb0804605895be59ebd9681ceda88a04b6be2bf6e7dd38945e76a47c0",
+      "size_bytes": 678
+    },
+    {
+      "path": "revision/paper_revision_work/tables/post_run/candidates.csv",
+      "sha256": "204f0f7c48a8fe2cafe19ccf8c4cfa7ac6e70f2bd240b70d3536abd5ad642fa5",
+      "size_bytes": 1768857
+    },
+    {
+      "path": "revision/paper_revision_work/tables/post_run/dispatch_sweep.csv",
+      "sha256": "1c0d9de4e33b942c4b7b76f26c7551f49faba86d34aa5c3c5eb951382ded489c",
+      "size_bytes": 4603
+    },
+    {
+      "path": "revision/paper_revision_work/tables/post_run/evidence_auc_by_system.json",
+      "sha256": "1164fd71e0820a51e27fb8bce080cf337b4634f4ab83db925e96fa67b48647f3",
+      "size_bytes": 1301
+    },
+    {
+      "path": "revision/paper_revision_work/tables/post_run/evidence_vs_error.csv",
+      "sha256": "fad830e3cff0a0dd9691a151af8790637ff437cf1a60a37be1386a3d0350b52f",
+      "size_bytes": 3000
+    },
+    {
+      "path": "revision/paper_revision_work/tables/post_run/generic_rule_selection.json",
+      "sha256": "48309d12d3249add70720d216b73fbc29a796d4fc05eecc72ed6bbe655d2444a",
+      "size_bytes": 515
+    },
+    {
+      "path": "revision/paper_revision_work/tables/post_run/oneshot_prefix.csv",
+      "sha256": "1839f9a554116e6f93df72d59ad849d615e1d59405929aeaf0745426f32b9ee8",
+      "size_bytes": 8032
+    },
+    {
+      "path": "revision/paper_revision_work/tables/post_run/pareto.csv",
+      "sha256": "1db6940dcff4f3bec5fd9fa3f3a3edddeb4e1f4923d80d66747ee10617283c80",
+      "size_bytes": 256
+    },
+    {
+      "path": "revision/paper_revision_work/tables/post_run/plans.csv",
+      "sha256": "a05fd3369390db7f47aa2b141af97fa2479c505edc81738048f38ebb41fc44a8",
+      "size_bytes": 245158
+    },
+    {
+      "path": "revision/paper_revision_work/tables/post_run/refine_posthoc.csv",
+      "sha256": "7679c8090d163058b020159c4592058ba2b3ee96f68a4ce550572e8c6b11db7f",
+      "size_bytes": 33175
+    },
+    {
+      "path": "revision/paper_revision_work/tables/post_run/refine_posthoc_summary.json",
+      "sha256": "1e269ef582c2e60916996626421788c9c89781586ca269952dd203b639725238",
+      "size_bytes": 3338
+    },
+    {
+      "path": "revision/paper_revision_work/tables/post_run/selection.csv",
+      "sha256": "2db99bb6c95f992d97e873bfc4ab2403e7aba4c38bd056603594d831c52db81a",
+      "size_bytes": 30701
+    },
+    {
+      "path": "revision/paper_revision_work/tables/post_run/summary.json",
+      "sha256": "f7588752e0e7a47ee2a687403065d660b7e1543ee33908b5bb5e4d08efa47215",
+      "size_bytes": 6832
+    },
+    {
+      "path": "revision/paper_revision_work/tables/post_run/table2_wtl_blind.json",
+      "sha256": "eb5dfb88a520ec95388075b9c4432943dc373f8e0a06cf1ce41b8a4d6ca760ef",
+      "size_bytes": 477
+    },
+    {
+      "path": "revision/paper_revision_work/tables/residual_error_by_problem.csv",
+      "sha256": "3c0d7816fe816ddf7b00a72a4fe782ebcbb101bc1b87ea927ac3162fed3137b9",
+      "size_bytes": 196
+    },
+    {
+      "path": "revision/paper_revision_work/tables/residual_error_pairs.csv",
+      "sha256": "47a017e53798782b0c68f3471a0febf21390abc448bbd753c421527ec847cd32",
+      "size_bytes": 1863
+    },
+    {
+      "path": "revision/paper_revision_work/tables/rule_selectors.json",
+      "sha256": "14645594c402667df518b1ea891967fa6c7a831ed8cb518f8739fe88d124a7ee",
+      "size_bytes": 1110
+    },
+    {
+      "path": "revision/paper_revision_work/tables/secondary/per_trial_secondary.csv",
+      "sha256": "c4f7d22fa2cbb702292a4f271350d7cd1d242315cd7a9eb1c7f268bb62425cf9",
+      "size_bytes": 69288
+    },
+    {
+      "path": "revision/paper_revision_work/tables/secondary/summary.json",
+      "sha256": "343e07e39363147da1b0e0115cd51f8a9d3df20d4a3ba9b2d113e0948756daa2",
+      "size_bytes": 2971
+    },
+    {
+      "path": "revision/paper_revision_work/tables/secondary/threshold_ci.json",
+      "sha256": "cc85b9b8935f26126b09312fc90aa2a5b8b90ab18cc842cd6777da4a6a99b26a",
+      "size_bytes": 890
+    },
+    {
+      "path": "revision/paper_revision_work/tables/secondary_ten/per_trial_secondary.csv",
+      "sha256": "597869aa8ba5225ce1d6fa68251c4a7b68e8f59d6b766fa316bca3649255988c",
+      "size_bytes": 81017
+    },
+    {
+      "path": "revision/paper_revision_work/tables/secondary_ten/summary.json",
+      "sha256": "72a0af9b66bc37d4aa8a22203f6beb6e6551dfbba9d8fdcda8593ae16fbe0eee",
+      "size_bytes": 2981
+    },
+    {
+      "path": "revision/paper_revision_work/tables/stability_sensitivity.csv",
+      "sha256": "f521477a408ca9e32c7081235da6845e4a18168688126bfb0289c49ee3f27cd3",
+      "size_bytes": 2925
+    },
+    {
+      "path": "revision/paper_revision_work/tables/v1_grid_refinement.csv",
+      "sha256": "11a720b4ed152dc5fb7d792009dd831f4758c4182adf6beaa9f36fc0de2a6143",
+      "size_bytes": 3681
+    },
+    {
+      "path": "revision/paper_revision_work/tables/wave_generic_time.json",
+      "sha256": "e4f73a9c6749e6ea93a1ad56f548d87854f52355721f2cb05dc835bb8ed7cc1a",
+      "size_bytes": 768
+    },
+    {
+      "path": "revision/paper_revision_work/test_auto_checks.py",
+      "sha256": "349bdf4dc25a258b1665eaf9f1dd77e3eb46cf9cdeadf4eb58c75a68b5336725",
+      "size_bytes": 9603
+    },
+    {
+      "path": "revision/paper_revision_work/threshold_ci.py",
+      "sha256": "bd8d79e39c90e28d1ff06d17e20005abcc48f5b0669849c0ad0d47150287a0f6",
+      "size_bytes": 1639
+    },
+    {
+      "path": "revision/paper_revision_work/uniform_stats.py",
+      "sha256": "a387db1beced59fcdcb21206e71a2f25d270ad311ac25f32faad80bf9a1efc88",
+      "size_bytes": 3339
+    },
+    {
+      "path": "revision/paper_revision_work/uniform_table.py",
+      "sha256": "49a86919dc5ec576cbe6d4475228fe7208823fa2201d6a068f77c416f8d0acbe",
+      "size_bytes": 3146
+    },
+    {
+      "path": "revision/paper_revision_work/wave_generic_time.py",
+      "sha256": "238b32cc511879e8abc7e391f8a0eadf8bf52db425a3ec020f8cccf6c7cc5fdc",
+      "size_bytes": 2004
+    },
+    {
+      "path": "revision/server_results_20261220/paper_revision_work/logs/main_server_20261220_1302.log",
+      "sha256": "f19def6dec1fa06a69b8faa96c4208332060e45e921b623ed869426c98a9db4e",
+      "size_bytes": 27644
+    },
+    {
+      "path": "revision/server_results_20261220/paper_revision_work/logs/pilot_server_20261220_1245.log",
+      "sha256": "c106490d6be22502d3ca7cba12e0b231f826d6ac62439aaacb5e8fad7f15ee6c",
+      "size_bytes": 190
+    },
+    {
+      "path": "revision/server_results_20261220/paper_revision_work/logs/rerun_stefan_20261220.log",
+      "sha256": "899183a65e4f6402e36be09a2d86222f71ec0f655d6684de81992c0c72eee53d",
+      "size_bytes": 1944
+    },
+    {
+      "path": "revision/server_results_20261220/paper_revision_work/logs/retry_server_20261220_1829.log",
+      "sha256": "12f2a28149fa44e13dd1892e5cbb8683716f395caa9ac97e8c687f43af0db5fd",
+      "size_bytes": 26555
+    },
+    {
+      "path": "revision/server_results_20261220/paper_revision_work/tables/bench_m3.json",
+      "sha256": "55b566d39cec7be56c7906e9bf1d5cf9da6e3b2ec1a886dfc915a7f201fa440f",
+      "size_bytes": 1896
+    },
+    {
+      "path": "revision/server_results_20261220/paper_revision_work/tables/bench_server-9950X3D.json",
+      "sha256": "bb7547830a06158bc9b4948a3c828e66ce8302d79911e473cce8b3b2df5229c6",
+      "size_bytes": 2135
+    },
+    {
+      "path": "revision/server_results_20261220/paper_revision_work/tables/realtime/aggregate.json",
+      "sha256": "c19f206aaf23d529aa7b6f11478984efc6d6dc8d0d2585aedcfe0349bc456ca4",
+      "size_bytes": 121741
+    },
+    {
+      "path": "revision/server_results_20261220/paper_revision_work/tables/realtime/per_problem.csv",
+      "sha256": "bd39349d5c4e20a56a525a5c4c4b8211108c97d0fa6267499711feb49223f13d",
+      "size_bytes": 4922
+    },
+    {
+      "path": "revision/server_results_20261220/paper_revision_work/tables/realtime/per_trial.csv",
+      "sha256": "b1398538d0216dfd7b3d8da8814a5b4a60d91e8a1e138fa41eb58216b4ac0401",
+      "size_bytes": 151842
+    },
+    {
+      "path": "revision/server_results_20261220/paper_revision_work/tables/realtime_before_stefan_rerun/aggregate.json",
+      "sha256": "f46dc04e23bfaec345974e8895fcc80405460e56aa90ea4d046ab75da022c636",
+      "size_bytes": 121936
+    },
+    {
+      "path": "revision/server_results_20261220/paper_revision_work/tables/realtime_before_stefan_rerun/per_problem.csv",
+      "sha256": "c40b8ad19edc862976b187824fc1533e236a7a7c36d16e0259d0da286b470bb5",
+      "size_bytes": 4938
+    },
+    {
+      "path": "revision/server_results_20261220/paper_revision_work/tables/realtime_before_stefan_rerun/per_trial.csv",
+      "sha256": "53d3007c32bab3b58770e431d8b6658f835b3a28cd9a185e5f954f2e1d7621fc",
+      "size_bytes": 151459
+    },
+    {
+      "path": "revision/server_results_ablation_extra_20261230/paper_revision_work/config/jobs_ablation_extra.csv",
+      "sha256": "529f42afee1be179526c8a6f7d85add98521c1b0c04efa4739726bccd41cfd22",
+      "size_bytes": 17924
+    },
+    {
+      "path": "revision/server_results_ablation_extra_20261230/paper_revision_work/logs/ablation_extra.log",
+      "sha256": "354031579efcdbdd37477d5827f897595bf079eec99c1d28b8c4a926bdf9da45",
+      "size_bytes": 104858
+    },
+    {
+      "path": "revision/server_results_ablation_extra_20261230/paper_revision_work/tables/realtime_ablation_10/aggregate.json",
+      "sha256": "6d3f62d0c00ae1472a0c56e33c02f570a2b6bc86ca282e13087f16fe4159c441",
+      "size_bytes": 122154
+    },
+    {
+      "path": "revision/server_results_ablation_extra_20261230/paper_revision_work/tables/realtime_ablation_10/per_problem.csv",
+      "sha256": "025cd1fd57dcf3eb0494ecd4de9a40fdd79da7c7914f392a94c4df09b706e358",
+      "size_bytes": 5142
+    },
+    {
+      "path": "revision/server_results_ablation_extra_20261230/paper_revision_work/tables/realtime_ablation_10/per_trial.csv",
+      "sha256": "d434219a94738a747d393868ed80285c56005b169ca9ee93c9d00d57cb5931d8",
+      "size_bytes": 215587
+    },
+    {
+      "path": "revision/server_results_matched_20261229/paper_revision_work/logs/matched_one_shot.log",
+      "sha256": "9470787f85073269af5b96794012e1bb5edb0d0b3d7b7a468fca01791e66cbfc",
+      "size_bytes": 5002
+    },
+    {
+      "path": "revision/server_results_matched_20261229/paper_revision_work/logs/matched_single.log",
+      "sha256": "b937d3c22f307023d66f48da5bd102bc87f1463696891658d9ba74254f6ef7bd",
+      "size_bytes": 9670
+    },
+    {
+      "path": "revision/server_results_no_diagnostics_20261229/paper_revision_work/logs/no_diagnostics.log",
+      "sha256": "855956a460cd3285bd24038cd3df5a96daeda8b9f29fee48d525f0c75d19c5f5",
+      "size_bytes": 11568
+    },
+    {
+      "path": "revision/server_results_no_diagnostics_20261229/paper_revision_work/logs/selector_nd_multi.log",
+      "sha256": "0f1132ad0c2fe7b56b847c62714343be4fc1c4dc59f9c63b646c1bce76aba75e",
+      "size_bytes": 9652
+    },
+    {
+      "path": "revision/server_results_no_diagnostics_20261229/paper_revision_work/logs/selector_nd_one_shot.log",
+      "sha256": "65e711727b5291abe6acc3475a611f50ac1187557b49e8e60100ab8f87929cc8",
+      "size_bytes": 10366
+    },
+    {
+      "path": "revision/server_results_one_shot_extra_20261229/paper_revision_work/config/jobs_one_shot_extra.csv",
+      "sha256": "57a3a27975c1729f427891741a96fb17e10349687b9ac93badc1d9699267822a",
+      "size_bytes": 7088
+    },
+    {
+      "path": "revision/server_results_one_shot_extra_20261229/paper_revision_work/logs/matched_one_shot_extra.log",
+      "sha256": "0bc4b08f3b52ef5c5b4a36d5e9356bd61f5c3c3cdc0b2de8f8e98b1e6c8c1f20",
+      "size_bytes": 9866
+    },
+    {
+      "path": "revision/server_results_one_shot_extra_20261229/paper_revision_work/logs/one_shot_extra.log",
+      "sha256": "9e73111e903a8468654a447e7897f63a4a25f6138e7f56c3683c493f1caacb14",
+      "size_bytes": 9037
+    },
+    {
+      "path": "revision/setup_layout.sh",
+      "sha256": "bb4ccfe62666586719d2d9c3b1060addf100ace54ad95ac90cbee4c5a3d25a07",
+      "size_bytes": 470
+    },
+    {
       "path": "scripts/_env.sh",
       "sha256": "7caa66df911391a4bf47da9483a693f51286beaed32eebc731b5ce0469a0edcd",
       "size_bytes": 283
@@ -49716,6 +50612,5 @@
       "sha256": "b555062b8a7f8f1cd4c801ebfadc0ebf69db5c217464ef22018c2d21096f75c9",
       "size_bytes": 15210
     }
-  ],
-  "manifest_version": 1
+  ]
 }

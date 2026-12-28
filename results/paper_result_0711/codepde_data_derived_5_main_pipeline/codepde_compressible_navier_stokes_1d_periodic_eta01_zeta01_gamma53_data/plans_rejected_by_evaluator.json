@@ -1,34 +1,38 @@
 [
   {
-    "plan_id": "plan_01_fv_upwind_explicit",
-    "description": "Finite volume upwind scheme with explicit SSPRK time stepping for 1D compressible Navier-Stokes with periodic BCs",
+    "plan_id": "plan_01_fv_upwind_ssprk3",
+    "description": "Finite volume upwind spatial discretization with explicit third-order SSP Runge-Kutta time stepping for 1D compressible Navier-Stokes with periodic BCs.",
     "literature_reference": "LeVeque (2002), finite-volume and upwind ideas for transport.",
     "spatial_discretization": {
-      "scheme": "finite_volume",
-      "Nx": 256,
+      "scheme": "finite_volume_upwind",
+      "Nx": 200,
       "Ny": null,
       "Nz": null,
       "order": 1,
       "extra_parameters": {
         "reconstruction": "piecewise_constant",
-        "flux_type": "upwind",
-        "periodic": true
+        "flux": "Rusanov",
+        "periodic": true,
+        "domain_bounds": [
+          -1.0,
+          1.0
+        ]
       }
     },
     "time_stepping": {
       "method": "SSP-RK3",
-      "dt": 0.0005,
-      "Nt": 2000,
+      "dt": 0.001,
+      "Nt": 1000,
       "t_final": 1.0,
       "explicit_or_implicit": "explicit",
       "order": 3,
       "extra_parameters": {
-        "CFL": 0.4,
+        "CFL": 0.5,
         "output_dt": 0.01
       }
     },
     "_plan_evaluation": {
-      "plan_id": "plan_01_fv_upwind_explicit",
+      "plan_id": "plan_01_fv_upwind_ssprk3",
       "verdict": "reject",
       "total_score": 74.8,
       "stability_score": 28,
@@ -46,44 +50,48 @@
       "reasoning_summary": "The spatial discretization is compatible with transport/shock-capturing needs.",
       "operator_compatibility_score": 100,
       "stability_proxies": {
-        "diffusion_ratio_dt_k_d_over_dx2": 8.192,
-        "transport_cfl_dt_a_over_dx": 0.064
+        "diffusion_ratio_dt_k_d_over_dx2": 10.0,
+        "transport_cfl_dt_a_over_dx": 0.1
       }
     },
-    "_llm_score": 74,
-    "_llm_score_rationale": "Rejected in plan evaluation due to explicit time stepping being unstable for diffusion-dominated problems; spatial discretization is compatible, but stability is a major concern."
+    "_llm_score": 75,
+    "_llm_score_rationale": "Rejected due to explicit time stepping being unstable for the diffusion-dominated regime; stability is a major concern despite good spatial compatibility and efficiency."
   },
   {
-    "plan_id": "plan_02_fv_godunov_tvd_explicit",
-    "description": "Finite volume Godunov scheme with TVD limiter and explicit SSPRK time stepping for sharp shock capturing",
+    "plan_id": "plan_02_fv_godunov_tvd_rk2",
+    "description": "Finite volume Godunov scheme with TVD MUSCL reconstruction and explicit second-order Runge-Kutta time stepping for enhanced shock capturing.",
     "literature_reference": "LeVeque (2002), Godunov/TVD finite-volume schemes.",
     "spatial_discretization": {
-      "scheme": "finite_volume",
-      "Nx": 512,
+      "scheme": "finite_volume_godunov_tvd",
+      "Nx": 300,
       "Ny": null,
       "Nz": null,
       "order": 2,
       "extra_parameters": {
         "reconstruction": "MUSCL",
-        "limiter": "van_leer",
-        "flux_type": "approximate_riemann_solver",
-        "periodic": true
+        "limiter": "van Leer",
+        "flux": "HLLC",
+        "periodic": true,
+        "domain_bounds": [
+          -1.0,
+          1.0
+        ]
       }
     },
     "time_stepping": {
-      "method": "SSP-RK3",
-      "dt": 0.00025,
-      "Nt": 4000,
+      "method": "RK2",
+      "dt": 0.0005,
+      "Nt": 2000,
       "t_final": 1.0,
       "explicit_or_implicit": "explicit",
-      "order": 3,
+      "order": 2,
       "extra_parameters": {
-        "CFL": 0.3,
+        "CFL": 0.4,
         "output_dt": 0.01
       }
     },
     "_plan_evaluation": {
-      "plan_id": "plan_02_fv_godunov_tvd_explicit",
+      "plan_id": "plan_02_fv_godunov_tvd_rk2",
       "verdict": "reject",
       "total_score": 74.8,
       "stability_score": 28,
@@ -101,42 +109,45 @@
       "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
       "operator_compatibility_score": 100,
       "stability_proxies": {
-        "diffusion_ratio_dt_k_d_over_dx2": 16.384
+        "diffusion_ratio_dt_k_d_over_dx2": 11.249999999999998
       }
     },
-    "_llm_score": 74,
-    "_llm_score_rationale": "Rejected in plan evaluation for the same reasons as plan 01: explicit time stepping is not robust for the viscous terms present in this PDE."
+    "_llm_score": 75,
+    "_llm_score_rationale": "Rejected because explicit time stepping is not robust for the viscous terms; otherwise, the scheme is accurate and efficient for advection/shock but not suitable for this PDE."
   },
   {
-    "plan_id": "plan_05_spectral_fourier_explicit_ssprk",
-    "description": "Fourier spectral method in space with explicit SSPRK time stepping exploiting periodicity and smooth initial data",
-    "literature_reference": "Trefethen (2000), spectral methods for periodic smooth problems.",
+    "plan_id": "plan_05_spectral_fourier_rk4",
+    "description": "Fourier spectral spatial discretization with explicit classical RK4 time stepping leveraging periodicity and smooth initial data.",
+    "literature_reference": "Trefethen (2000), spectral methods for periodic problems.",
     "spatial_discretization": {
       "scheme": "spectral",
-      "Nx": 512,
+      "Nx": 256,
       "Ny": null,
       "Nz": null,
       "order": null,
       "extra_parameters": {
         "basis": "Fourier",
         "periodic": true,
-        "dealiasing": "2/3_rule"
+        "domain_bounds": [
+          -1.0,
+          1.0
+        ]
       }
     },
     "time_stepping": {
-      "method": "SSP-RK3",
-      "dt": 0.0001,
-      "Nt": 10000,
+      "method": "RK4",
+      "dt": 0.0005,
+      "Nt": 2000,
       "t_final": 1.0,
       "explicit_or_implicit": "explicit",
-      "order": 3,
+      "order": 4,
       "extra_parameters": {
-        "CFL": 0.2,
+        "CFL": 0.3,
         "output_dt": 0.01
       }
     },
     "_plan_evaluation": {
-      "plan_id": "plan_05_spectral_fourier_explicit_ssprk",
+      "plan_id": "plan_05_spectral_fourier_rk4",
       "verdict": "reject",
       "total_score": 74.8,
       "stability_score": 28,
@@ -154,10 +165,125 @@
       "reasoning_summary": "Periodic boundary conditions are compatible with spectral discretization.",
       "operator_compatibility_score": 100,
       "stability_proxies": {
-        "diffusion_ratio_dt_k_d_over_dx2": 6.5536
+        "diffusion_ratio_dt_k_d_over_dx2": 8.192
       }
     },
-    "_llm_score": 74,
-    "_llm_score_rationale": "Rejected in plan evaluation due to explicit time stepping being unstable for the viscous terms, despite spectral accuracy in space and compatibility with periodic BCs."
+    "_llm_score": 75,
+    "_llm_score_rationale": "Rejected due to explicit time stepping being unstable for the diffusion terms, despite high spatial accuracy and suitability for periodic smooth problems."
+  },
+  {
+    "plan_id": "plan_07_fv_weno_rk3",
+    "description": "Finite volume WENO spatial discretization with explicit SSP RK3 time stepping for high-order accuracy and shock resolution.",
+    "literature_reference": "LeVeque (2002), finite volume high-order schemes.",
+    "spatial_discretization": {
+      "scheme": "finite_volume_weno",
+      "Nx": 300,
+      "Ny": null,
+      "Nz": null,
+      "order": 5,
+      "extra_parameters": {
+        "reconstruction": "WENO5",
+        "flux": "HLLC",
+        "periodic": true,
+        "domain_bounds": [
+          -1.0,
+          1.0
+        ]
+      }
+    },
+    "time_stepping": {
+      "method": "SSP-RK3",
+      "dt": 0.0003,
+      "Nt": 3333,
+      "t_final": 1.0,
+      "explicit_or_implicit": "explicit",
+      "order": 3,
+      "extra_parameters": {
+        "CFL": 0.3,
+        "output_dt": 0.01
+      }
+    },
+    "_plan_evaluation": {
+      "plan_id": "plan_07_fv_weno_rk3",
+      "verdict": "reject",
+      "total_score": 74.8,
+      "stability_score": 28,
+      "geometry_score": 100,
+      "resolution_score": 100,
+      "cost_score": 100,
+      "red_flags": [
+        "Explicit time stepping for diffusion-like dynamics is stability-restrictive.",
+        "Explicit diffusion proxy exceeds a conservative parabolic stability scale."
+      ],
+      "recommended_changes": [
+        "Use implicit, Crank-Nicolson, ADI, IMEX, or reduce dt substantially.",
+        "Reduce dt, use implicit/ADI/Crank-Nicolson, or use IMEX splitting."
+      ],
+      "reasoning_summary": "No major structural incompatibility was detected by the pre-execution evaluator.",
+      "operator_compatibility_score": 100,
+      "stability_proxies": {
+        "diffusion_ratio_dt_k_d_over_dx2": 6.749999999999998
+      }
+    },
+    "_llm_score": 75,
+    "_llm_score_rationale": "Rejected due to explicit time stepping instability for diffusion; spatial WENO is high-order and robust for shocks, but not sufficient for this viscous regime."
+  },
+  {
+    "plan_id": "plan_09_fv_upwind_lowres_euler",
+    "description": "Low-resolution finite volume upwind discretization with explicit forward Euler time stepping as a robust baseline.",
+    "literature_reference": "LeVeque (2002), finite-volume and upwind ideas for transport.",
+    "spatial_discretization": {
+      "scheme": "finite_volume_upwind",
+      "Nx": 100,
+      "Ny": null,
+      "Nz": null,
+      "order": 1,
+      "extra_parameters": {
+        "reconstruction": "piecewise_constant",
+        "flux": "Rusanov",
+        "periodic": true,
+        "domain_bounds": [
+          -1.0,
+          1.0
+        ]
+      }
+    },
+    "time_stepping": {
+      "method": "Forward Euler",
+      "dt": 0.0005,
+      "Nt": 2000,
+      "t_final": 1.0,
+      "explicit_or_implicit": "explicit",
+      "order": 1,
+      "extra_parameters": {
+        "CFL": 0.4,
+        "output_dt": 0.01
+      }
+    },
+    "_plan_evaluation": {
+      "plan_id": "plan_09_fv_upwind_lowres_euler",
+      "verdict": "reject",
+      "total_score": 74.8,
+      "stability_score": 28,
+      "geometry_score": 100,
+      "resolution_score": 100,
+      "cost_score": 100,
+      "red_flags": [
+        "Explicit time stepping for diffusion-like dynamics is stability-restrictive.",
+        "Explicit diffusion proxy exceeds a conservative parabolic stability scale."
+      ],
+      "recommended_changes": [
+        "Use implicit, Crank-Nicolson, ADI, IMEX, or reduce dt substantially.",
+        "Reduce dt, use implicit/ADI/Crank-Nicolson, or use IMEX splitting."
+      ],
+      "reasoning_summary": "The spatial discretization is compatible with transport/shock-capturing needs.",
+      "operator_compatibility_score": 100,
+      "stability_proxies": {
+        "diffusion_ratio_dt_k_d_over_dx2": 1.25,
+        "transport_cfl_dt_a_over_dx": 0.025
+      }
+    },
+    "_llm_score": 75,
+    "_llm_score_rationale": "Rejected; explicit Euler is not stable for the diffusion-dominated terms, and low spatial resolution further limits accuracy and suitability."
   }
 ]

@@ -1,0 +1,87 @@
+\section{Comparison with Direct One-Shot LLM Solvers}
+\label{sec:direct-baseline-results}
+
+We compare \texttt{AutoNumerics} with direct one-shot solver generation using
+GPT-4.1 and GPT-5.5. Each direct model receives the same solver-visible PDE
+specification, with analytical and reference-solution information withheld,
+and generates one complete solver without access to the \texttt{AutoNumerics}
+planner, selector, coarse-to-fine execution, or Critic Agent. We perform three
+independent direct-generation runs per model and problem. Direct-model entries
+in Table~\ref{tab:direct-gpt-comparison} report the median diagnostic over
+successful runs. For \texttt{AutoNumerics} we report both the candidate chosen
+by the oracle-free selector, which is the deployable
+result, and the lowest-diagnostic candidate in the frozen pool (oracle bound).
+
+\begin{table*}[!ht]
+\centering
+\caption{Comparison of \texttt{AutoNumerics} with direct one-shot GPT solver
+generation on the 24-problem canonical subset. Parentheses report successful
+direct-model runs out of three. Lower values are better within each problem
+and diagnostic type.}
+\label{tab:direct-gpt-comparison}
+\renewcommand{\arraystretch}{1.08}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Problem & Diagnostic &
+\texttt{AutoNumerics} (oracle-free) &
+\texttt{AutoNumerics} (oracle bound) &
+Direct GPT-4.1 &
+Direct GPT-5.5 \\
+\midrule
+2D Linear Advection & Rel.\ $L_2$ & $7.66{\times}10^{-8}$ & $7.66{\times}10^{-8}$ & $5.42{\times}10^{-2}$ (3/3) & $6.37{\times}10^{-16}$ (3/3) \\
+1D Allen--Cahn & Rel.\ $L_2$ & $8.08{\times}10^{-4}$ & $8.08{\times}10^{-4}$ & $1.74{\times}10^{-4}$ (3/3) & $1.05{\times}10^{-5}$ (3/3) \\
+2D Biharmonic & Rel.\ $L_2$ & $1.00{\times}10^{0}$ & $8.13{\times}10^{-1}$ & $3.41{\times}10^{-1}$ (2/3) & -- (0/3) \\
+1D Viscous Burgers & Term-balanced residual & $2.51{\times}10^{-3}$ & $5.03{\times}10^{-15}$ & $4.70{\times}10^{-4}$ (3/3) & $2.27{\times}10^{-3}$ (3/3) \\
+1D Inviscid Burgers & Implicit residual & $5.95{\times}10^{-11}$ & $5.95{\times}10^{-11}$ & -- (0/3) & -- (0/3) \\
+1D Cahn--Hilliard & Term-balanced residual & $1.01{\times}10^{-4}$ & $1.85{\times}10^{-12}$ & $9.98{\times}10^{-1}$ (3/3) & $9.67{\times}10^{-4}$ (1/3)$^\dagger$ \\
+2D Convection--Diffusion & Rel.\ $L_2$ & $9.68{\times}10^{-3}$ & $5.75{\times}10^{-3}$ & $6.87{\times}10^{-1}$ (3/3) & -- (0/3) \\
+1D Linear Acoustics & Rel.\ $L_2$ & $1.82{\times}10^{0}$ & $1.95{\times}10^{-4}$ & $7.64{\times}10^{-4}$ (3/3) & $3.07{\times}10^{-16}$ (1/3)$^\dagger$ \\
+2D Fokker--Planck & Rel.\ $L_2$ & $2.29{\times}10^{-2}$ & $5.76{\times}10^{-3}$ & -- (0/3) & -- (0/3) \\
+2D Gray--Scott & Term-balanced residual & $4.05{\times}10^{-4}$ & $4.05{\times}10^{-4}$ & $2.68{\times}10^{-1}$ (3/3) & -- (0/3) \\
+1D Heat & Rel.\ $L_2$ & $1.14{\times}10^{-5}$ & $1.14{\times}10^{-5}$ & $3.25{\times}10^{-5}$ (3/3) & $4.05{\times}10^{-6}$ (3/3) \\
+2D Heat & Rel.\ $L_2$ & $1.62{\times}10^{-5}$ & $1.62{\times}10^{-5}$ & $4.07{\times}10^{-6}$ (3/3) & $4.30{\times}10^{-5}$ (3/3) \\
+2D Helmholtz & Rel.\ $L_2$ & $3.70{\times}10^{-5}$ & $3.70{\times}10^{-5}$ & $8.86{\times}10^{-5}$ (3/3) & $2.21{\times}10^{-5}$ (1/3)$^\dagger$ \\
+5D Helmholtz & Rel.\ $L_2$ & $1.43{\times}10^{-2}$ & $3.06{\times}10^{-3}$ & -- (0/3) & $8.77{\times}10^{-16}$ (3/3) \\
+1D KdV & Rel.\ $L_2$ & $2.77{\times}10^{-5}$ & $2.77{\times}10^{-5}$ & -- (0/3) & $8.72{\times}10^{-9}$ (1/3)$^\dagger$ \\
+2D Laplace & Rel.\ $L_2$ & $3.13{\times}10^{-4}$ & $2.43{\times}10^{-5}$ & $1.52{\times}10^{-4}$ (3/3) & $2.99{\times}10^{-5}$ (3/3) \\
+3D Maxwell & Rel.\ $L_2$ & $1.00{\times}10^{0}$ & $8.33{\times}10^{-11}$ & -- (0/3) & -- (0/3) \\
+2D Navier--Stokes & Rel.\ $L_2$ & $2.97{\times}10^{-5}$ & $1.00{\times}10^{-6}$ & -- (0/3) & $4.02{\times}10^{-14}$ (3/3) \\
+2D Poisson & Rel.\ $L_2$ & $3.43{\times}10^{-4}$ & $2.33{\times}10^{-15}$ & $2.07{\times}10^{-4}$ (3/3) & $1.25{\times}10^{-5}$ (1/3)$^\dagger$ \\
+2D Reaction--Diffusion & Rel.\ $L_2$ & none$^\ddagger$ & $2.60{\times}10^{-5}$ & $4.51{\times}10^{-1}$ (3/3) & $3.96{\times}10^{-5}$ (3/3) \\
+1D Schr\"odinger & Rel.\ $L_2$ & $2.01{\times}10^{-14}$ & $2.01{\times}10^{-14}$ & $8.83{\times}10^{-1}$ (3/3) & $2.98{\times}10^{-16}$ (3/3) \\
+1D Linear Shallow Water & Rel.\ $L_2$ & $1.76{\times}10^{-3}$ & $2.28{\times}10^{-11}$ & $7.58{\times}10^{-4}$ (3/3) & $2.36{\times}10^{-11}$ (1/3)$^\dagger$ \\
+2D Vorticity Diffusion & Rel.\ $L_2$ & $2.56{\times}10^{-4}$ & $2.56{\times}10^{-4}$ & $3.17{\times}10^{-3}$ (3/3) & -- (0/3) \\
+1D Wave & Rel.\ $L_2$ & $1.11{\times}10^{-11}$ & $3.77{\times}10^{-14}$ & $7.64{\times}10^{-9}$ (3/3) & $2.96{\times}10^{-11}$ (3/3) \\
+\bottomrule
+\end{tabular}%
+}
+\vspace{2pt}
+
+\begin{minipage}{\textwidth}
+\footnotesize
+Direct-model medians are computed only over successful runs; failed runs are
+not assigned a numerical diagnostic. The symbol $^\dagger$ marks a result
+supported by only one successful run out of three and should therefore be
+interpreted cautiously. $^\ddagger$The selector returned no valid choice for
+Reaction--Diffusion; this counts as a failure. Relative $L_2$ errors, term-balanced PDE residuals,
+and implicit-relation residuals are compared only within the same problem and
+should not be aggregated as a common error scale.
+\end{minipage}
+\end{table*}
+
+Direct GPT-4.1 produces a valid diagnostic in 53 of 72 runs across 18 of 24
+problems. On those 18 comparable problems, the oracle-free selected
+\texttt{AutoNumerics} solver has the lower diagnostic on nine and GPT-4.1 on
+nine. Direct GPT-5.5 produces a valid diagnostic in 39 of 72 runs across 17 of
+24 problems; on those 17 problems, the oracle-free selected \texttt{AutoNumerics}
+solver is lower on three and GPT-5.5 on 14. Against the oracle-bound column the
+corresponding counts are 15/0/3 and 7/2/8, which measure what the candidate
+pools contain rather than what the selector delivered. GPT-5.5
+achieves very small diagnostics on many successful cases, but seven problems
+have no successful GPT-5.5 run, and several of its results are supported by only
+one successful run out of three.
+
+This comparison is descriptive rather than a statistical significance test:
+the \texttt{AutoNumerics} columns contain one frozen result per problem, whereas each direct-model column summarizes up to three successful
+one-shot generations.

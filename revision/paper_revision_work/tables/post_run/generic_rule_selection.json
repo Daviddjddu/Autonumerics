@@ -1,0 +1,18 @@
+{
+ "multi_full": {
+  "pools_with_passing_candidate": 74,
+  "agreement (A)": 62,
+  "self-convergence (B)": 57,
+  "agreement then self-convergence (A, B; generic only)": 64,
+  "residual (C, problem-specific)": 54,
+  "actual selector (LLM over A+B+C)": 70
+ },
+ "one_shot_bok": {
+  "pools_with_passing_candidate": 45,
+  "agreement (A)": 33,
+  "self-convergence (B)": 34,
+  "agreement then self-convergence (A, B; generic only)": 34,
+  "residual (C, problem-specific)": 38,
+  "actual selector (LLM over A+B+C)": 41
+ }
+}

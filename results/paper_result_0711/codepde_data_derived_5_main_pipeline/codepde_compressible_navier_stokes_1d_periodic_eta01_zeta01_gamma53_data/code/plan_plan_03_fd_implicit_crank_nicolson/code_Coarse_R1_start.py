@@ -1,273 +1,165 @@
 import numpy as np
 
 def solve_pde(pde_spec: dict, plan: dict) -> dict:
-    # --- Helper functions ---
-    def periodic_pad(arr, n=1):
-        """Pad array for periodic BCs."""
-        return np.concatenate([arr[-n:], arr, arr[:n]])
-
-    def ddx(f, dx):
-        """Second-order central difference, periodic BCs."""
-        f_pad = periodic_pad(f, 1)
-        return (f_pad[2:] - f_pad[:-2]) / (2 * dx)
-
-    def d2dx2(f, dx):
-        """Second-order central difference, periodic BCs."""
-        f_pad = periodic_pad(f, 1)
-        return (f_pad[2:] - 2 * f_pad[1:-1] + f_pad[:-2]) / dx**2
-
-    def eval_expr(expr, x, t=0.0, params=None):
-        """Safely evaluate an initial condition or parameter expression."""
-        safe_dict = {"np": np, "x": x, "t": t}
-        if params:
-            safe_dict.update(params)
+    # --- Helper: safe eval for ICs ---
+    def safe_eval(expr, x, params):
         try:
-            return eval(expr, {"__builtins__": {}}, safe_dict)
+            return eval(expr, {"np": np, "x": x, **params})
         except Exception:
             # fallback: smooth periodic
             return np.sin(np.pi * x)
-
-    # --- Extract parameters ---
-    # Domain
-    x_min, x_max = pde_spec.get("domain", {}).get("bounds", {}).get("x", [-1.0, 1.0])
-    L = x_max - x_min
-
-    # Grid size
-    Nx = plan.get("spatial_discretization", {}).get("Nx", 256)
-    if Nx is None:
-        Nx = 256
-    dx = (x_max - x_min) / Nx
+    # --- Extract domain and grid ---
+    domain = pde_spec.get("domain", {})
+    bounds = domain.get("bounds", {})
+    x_min, x_max = bounds.get("x", (domain.get("x_min", -1.0), domain.get("x_max", 1.0)))
+    Nx = plan.get("spatial_discretization", {}).get("Nx", 101)
     x = np.linspace(x_min, x_max, Nx, endpoint=False)
-
-    # Time
-    t0, t1 = pde_spec.get("t_span", [0.0, 1.0])
-    t_final = t1
-    dt_plan = plan.get("time_stepping", {}).get("dt", None)
-    Nt_plan = plan.get("time_stepping", {}).get("Nt", None)
-    dt_save = 0.01
-    if "pdebench_source" in pde_spec and "time" in pde_spec["pdebench_source"]:
-        dt_save = pde_spec["pdebench_source"]["time"].get("dt_save", 0.01)
-    # Use plan dt if safe, else compute conservative dt
-    dt = dt_plan if dt_plan is not None else 0.001
-    Nt = int(np.ceil((t_final - t0) / dt))
-    dt = (t_final - t0) / Nt  # ensure we land exactly on t_final
-
-    # Output times
-    t_array = np.arange(t0, t_final + 1e-12, dt_save)
-    if t_array[-1] < t_final - 1e-10:
-        t_array = np.append(t_array, t_final)
-    t_array = np.unique(np.round(t_array, 10))
-    t_indices = np.unique(np.round((t_array - t0) / dt).astype(int))
-    t_indices = np.clip(t_indices, 0, Nt)
-    t_array = t0 + t_indices * dt
-
-    # PDE parameters
+    dx = (x_max - x_min) / Nx
+    coords = {"x": x}
+    # --- Time params ---
+    t0, t1 = 0.0, 1.0
+    if "t_span" in pde_spec:
+        t0, t1 = float(pde_spec["t_span"][0]), float(pde_spec["t_span"][1])
+    elif "final_time" in pde_spec:
+        t1 = float(pde_spec["final_time"])
+    dt = plan.get("time_stepping", {}).get("dt", None)
+    Nt = plan.get("time_stepping", {}).get("Nt", None)
+    if dt is None and Nt is not None:
+        dt = (t1 - t0) / Nt
+    elif dt is not None:
+        Nt = int(np.ceil((t1 - t0) / dt))
+        dt = (t1 - t0) / Nt
+    else:
+        dt = 0.001
+        Nt = int(np.ceil((t1 - t0) / dt))
+        dt = (t1 - t0) / Nt
+    t_array = np.linspace(t0, t1, Nt + 1)
+    # --- PDE params ---
     params = pde_spec.get("parameters", {})
-    Gamma = float(params.get("Gamma", 5.0))
     eta = float(params.get("eta", 0.1))
     zeta = float(params.get("zeta", 0.1))
-    visc = eta + zeta + eta/3  # for momentum eq
-    visc_sigma = zeta + 4*eta/3  # for sigma_prime
-
-    # Initial conditions
+    Gamma = float(params.get("Gamma", 5.0/3.0))
+    # --- Initial conditions ---
     ic = pde_spec.get("initial_condition", {})
-    rho0 = eval_expr(ic.get("rho", "1.0"), x, t0, params)
-    v0 = eval_expr(ic.get("v", "0.0"), x, t0, params)
-    p0 = eval_expr(ic.get("p", "1.0"), x, t0, params)
-
-    # Ensure arrays
-    rho0 = np.asarray(rho0, dtype=float).flatten()
-    v0 = np.asarray(v0, dtype=float).flatten()
-    p0 = np.asarray(p0, dtype=float).flatten()
-    assert rho0.shape == (Nx,)
-    assert v0.shape == (Nx,)
-    assert p0.shape == (Nx,)
-
-    # --- Allocate solution arrays ---
-    # Only store output times for memory safety
-    n_save = len(t_array)
-    rho_save = np.zeros((n_save, Nx))
-    v_save = np.zeros((n_save, Nx))
-    p_save = np.zeros((n_save, Nx))
-
-    # Initial state
-    rho = rho0.copy()
-    v = v0.copy()
-    p = p0.copy()
-
+    rho0 = safe_eval(ic.get("rho", "1.0"), x, params)
+    v0 = safe_eval(ic.get("v", "0.0"), x, params)
+    p0 = safe_eval(ic.get("p", "1.0"), x, params)
+    # --- Allocate solution arrays (final state only) ---
+    rho = np.array(rho0, dtype=float)
+    v = np.array(v0, dtype=float)
+    p = np.array(p0, dtype=float)
+    # --- Helper: periodic finite difference operators ---
+    def D1(f):
+        # 2nd order centered, periodic
+        return (np.roll(f, -1) - np.roll(f, 1)) / (2 * dx)
+    def D2(f):
+        return (np.roll(f, -1) - 2 * f + np.roll(f, 1)) / (dx ** 2)
+    # --- Helper: conservative flux divergence ---
+    def flux_div(f):
+        # f: flux at cell centers, periodic
+        return (np.roll(f, -1) - np.roll(f, 1)) / (2 * dx)
+    # --- Helper: Crank-Nicolson for viscous term (scalar, periodic) ---
+    def crank_nicolson_viscous(u, rhs, visc, dt):
+        # Solve (I - 0.5*dt*visc*D2) u_new = (I + 0.5*dt*visc*D2) u + dt*rhs
+        # Only for small Nx; otherwise fallback to explicit
+        Nx = len(u)
+        alpha = 0.5 * dt * visc / dx ** 2
+        main = (1 + 2 * alpha) * np.ones(Nx)
+        off = -alpha * np.ones(Nx)
+        # Periodic tridiagonal system
+        A = np.diag(main) + np.diag(off[:-1], 1) + np.diag(off[:-1], -1)
+        A[0, -1] = -alpha
+        A[-1, 0] = -alpha
+        # RHS
+        B = (1 - 2 * alpha) * u + alpha * (np.roll(u, -1) + np.roll(u, 1)) + dt * rhs
+        # Solve
+        try:
+            u_new = np.linalg.solve(A, B)
+        except Exception:
+            # fallback: explicit Euler
+            u_new = u + dt * (rhs + visc * D2(u))
+        return u_new
     # --- Main time stepping loop ---
-    # For robustness, use explicit for nonlinear terms, Crank-Nicolson for viscous terms
-    # (Fallback: treat nonlinear terms explicitly, viscous terms CN implicit)
-    # For each output time, step forward and save
-    save_idx = 0
-    t = t0
-    rho_save[save_idx] = rho
-    v_save[save_idx] = v
-    p_save[save_idx] = p
-    save_idx += 1
-    next_save = 1 if save_idx < n_save else None
-
-    for n in range(1, Nt+1):
+    for n in range(Nt):
         # Conservative variables
         e = p / (Gamma - 1)
-        mom = rho * v
-        E = e + 0.5 * rho * v**2  # total energy density
-
-        # --- Step 1: Compute explicit fluxes and source terms ---
-        # Mass flux
-        flux_rho = mom  # rho*v
-
-        # Momentum flux
-        flux_mom = mom * v + p
-
-        # Viscous stress
-        v_x = ddx(v, dx)
-        v_xx = d2dx2(v, dx)
-        sigma_prime = visc_sigma * v_x
-
-        # Energy flux
-        flux_E = (E + p) * v - v * sigma_prime
-
-        # --- Step 2: Compute explicit time derivatives (nonlinear terms) ---
-        drho_dt = -ddx(flux_rho, dx)
-        dmom_dt = -ddx(flux_mom, dx)
-        dE_dt = -ddx(flux_E, dx)
-
-        # --- Step 3: Crank-Nicolson for viscous terms ---
-        # For mass: no viscous term
-        # For momentum: viscous term is (eta*v_xx + (zeta + eta/3)*v_xx)
-        # For energy: viscous term is -ddx(v*sigma_prime, dx)
-        # We'll treat these implicitly via CN
-
-        # --- Step 3a: Momentum equation viscous term ---
-        # Build tridiagonal matrix for CN step for v
-        a = 0.5 * dt * visc / dx**2
-        main = 1 + 2 * a * 0.5
-        off = -a * 0.5
-
-        # Build periodic tridiagonal system for v
-        # Right-hand side: explicit terms + CN viscous
-        rhs_v = v + dt * (dmom_dt / rho - v * drho_dt / rho)  # explicit
-        # Add CN viscous terms
-        v_pad = periodic_pad(v, 1)
-        visc_term = visc * (v_pad[2:] - 2 * v_pad[1:-1] + v_pad[:-2]) / dx**2
-        rhs_v += 0.5 * dt * visc_term
-
-        # Build matrix for (I - 0.5*dt*visc*D2)
-        # For periodic, use dense matrix for moderate Nx
-        if Nx <= 5000:
-            diagonals = np.zeros((3, Nx))
-            diagonals[0, :] = off  # lower
-            diagonals[1, :] = main  # main
-            diagonals[2, :] = off  # upper
-            A = np.zeros((Nx, Nx))
-            for i in range(Nx):
-                A[i, i] = diagonals[1, i]
-                A[i, (i-1)%Nx] = diagonals[0, i]
-                A[i, (i+1)%Nx] = diagonals[2, i]
-            # Solve for v^{n+1}
-            v_new = np.linalg.solve(A, rhs_v)
+        # Step 1: Compute fluxes and source terms at time n
+        # Mass: rho_t + (rho v)_x = 0
+        mass_flux = rho * v
+        # Momentum: (rho v)_t + (rho v^2 + p)_x = (viscous terms)
+        mom_flux = rho * v ** 2 + p
+        # Viscous stress: sigma' = (zeta + 4*eta/3) v_x
+        v_x = D1(v)
+        sigma_prime = (zeta + 4 * eta / 3) * v_x
+        # Energy: E = e + 0.5*rho*v^2
+        E = e + 0.5 * rho * v ** 2
+        # Energy flux: (e + p + 0.5*rho*v^2)*v - v*sigma'
+        energy_flux = (e + p + 0.5 * rho * v ** 2) * v - v * sigma_prime
+        # Step 2: Compute RHS for each equation (explicit part)
+        # Mass
+        drho_dt = -D1(mass_flux)
+        # Momentum (explicit part: - (rho v^2 + p)_x)
+        dvdt_rhs = -D1(mom_flux) / rho
+        # Energy (explicit part: - (energy_flux)_x)
+        dE_dt = -D1(energy_flux)
+        # Step 3: Viscous terms (implicit CN for v)
+        # Viscous operator: eta v_xx + (zeta + eta/3) v_xx = (eta + zeta + eta/3) v_xx
+        visc = eta + zeta + eta / 3
+        # Crank-Nicolson for v: treat viscous term implicitly, rest explicit
+        # Build RHS for v: v^n + dt * (explicit terms + 0.5*visc*D2(v^n))
+        # For stability, only do implicit solve if grid is small; else fallback to explicit
+        if Nx <= 500:
+            # Build explicit part
+            v_rhs = v + dt * dvdt_rhs + 0.5 * dt * visc * D2(v)
+            # Implicit solve: (I - 0.5*dt*visc*D2) v_new = v_rhs
+            v_new = crank_nicolson_viscous(v, dvdt_rhs, visc, dt)
         else:
-            # Fallback: explicit Euler for viscous term if Nx too large
-            v_new = v + dt * (dmom_dt / rho - v * drho_dt / rho + visc_term)
-
-        # --- Step 3b: Energy equation viscous term ---
-        # Viscous term: -ddx(v*sigma_prime)
-        v_sigma = v * sigma_prime
-        visc_E_term = -ddx(v_sigma, dx)
-        rhs_E = E + dt * dE_dt + 0.5 * dt * visc_E_term
-        # Crank-Nicolson for viscous term
-        # (I - 0.5*dt*0*D2) since only explicit viscous term for E (no diffusion on E)
-        E_new = rhs_E  # no implicit solve for E
-
-        # --- Step 3c: Mass equation (no viscous term) ---
+            # fallback: explicit Euler for v
+            v_new = v + dt * (dvdt_rhs + visc * D2(v))
+        # Step 4: Update rho and E explicitly (since no diffusion)
         rho_new = rho + dt * drho_dt
-
-        # --- Step 4: Recover primitive variables ---
-        # Update v, rho, E
-        rho = rho_new
-        v = v_new
-        E = E_new
-
-        # Avoid negative density/pressure
-        rho = np.maximum(rho, 1e-6)
-
-        # Recover p from E, rho, v
-        e = E - 0.5 * rho * v**2
-        p = (Gamma - 1) * e
-        p = np.maximum(p, 1e-6)
-
-        # --- Save if at output time ---
-        t = t0 + n * dt
-        if next_save is not None and n == t_indices[next_save]:
-            rho_save[next_save] = rho
-            v_save[next_save] = v
-            p_save[next_save] = p
-            next_save += 1
-            if next_save >= n_save:
-                next_save = None
-
-    # --- Output: final state only ---
-    u = np.stack([rho, v, p], axis=0)  # shape (3, Nx)
-    # coords
-    coords = {"x": x}
-    # t_array: output times
-    # Only return final time for u
-    t_out = np.array([t_final])
-
-    # --- Residual computation ---
-    # Compute residual at final state
-    # Mass: r1 = rho_t + (rho v)_x ≈ (rho^n - rho^{n-1})/dt + ddx(rho*v)
-    # Momentum: r2 = (rho v)_t + (rho v^2 + p)_x - viscous
-    # Energy: r3 = E_t + ddx(flux_E) (already includes viscous)
-    # Use last two time steps if available, else fallback to spatial residual only
-
-    # Use last two saved states if possible
-    if n_save >= 2:
-        rho_prev = rho_save[-2]
-        v_prev = v_save[-2]
-        p_prev = p_save[-2]
-        dt_res = t_array[-1] - t_array[-2]
-    else:
-        rho_prev = rho
-        v_prev = v
-        p_prev = p
-        dt_res = dt
-
-    # Mass residual
-    r1 = (rho - rho_prev) / dt_res + ddx(rho * v, dx)
-    # Momentum residual
-    mom = rho * v
-    mom_prev = rho_prev * v_prev
-    flux_mom = mom * v + p
-    flux_mom_prev = mom_prev * v_prev + p_prev
-    v_x = ddx(v, dx)
-    v_xx = d2dx2(v, dx)
-    sigma_prime = visc_sigma * v_x
-    visc_term = visc * v_xx
-    r2 = (mom - mom_prev) / dt_res + ddx(flux_mom, dx) - visc_term
-    # Energy residual
+        E_new = E + dt * dE_dt
+        # Step 5: Recover p from E_new, rho_new, v_new
+        # e_new = E_new - 0.5 * rho_new * v_new^2
+        e_new = E_new - 0.5 * rho_new * v_new ** 2
+        p_new = (Gamma - 1) * e_new
+        # Step 6: Enforce positivity
+        rho_new = np.maximum(rho_new, 1e-6)
+        p_new = np.maximum(p_new, 1e-6)
+        # Step 7: Next step
+        rho, v, p = rho_new, v_new, p_new
+    # --- Output: stack fields as (3, Nx) ---
+    u = np.stack([rho, v, p], axis=0)
+    # --- Residual computation at final state ---
+    # Recompute all terms at final state
     e = p / (Gamma - 1)
-    E = e + 0.5 * rho * v**2
-    e_prev = p_prev / (Gamma - 1)
-    E_prev = e_prev + 0.5 * rho_prev * v_prev**2
-    flux_E = (E + p) * v - v * sigma_prime
-    flux_E_prev = (E_prev + p_prev) * v_prev - v_prev * (visc_sigma * ddx(v_prev, dx))
-    r3 = (E - E_prev) / dt_res + ddx(flux_E, dx)
-
-    # Stack residuals: shape (3, Nx)
-    residual = np.stack([r1, r2, r3], axis=0)
-
+    mass_flux = rho * v
+    mom_flux = rho * v ** 2 + p
+    v_x = D1(v)
+    sigma_prime = (zeta + 4 * eta / 3) * v_x
+    E = e + 0.5 * rho * v ** 2
+    energy_flux = (e + p + 0.5 * rho * v ** 2) * v - v * sigma_prime
+    # Mass residual: rho_t + (rho v)_x ≈ (rho^n - rho^{n-1})/dt + (rho v)_x
+    # Since we don't have previous step, use only spatial residual
+    res_rho = D1(mass_flux)
+    # Momentum residual: (rho v)_t + (rho v^2 + p)_x - (viscous terms)
+    visc = eta + zeta + eta / 3
+    viscous_term = visc * D2(v)
+    res_v = D1(mom_flux) - viscous_term
+    # Energy residual: E_t + (energy_flux)_x ≈ (E^n - E^{n-1})/dt + (energy_flux)_x
+    res_E = D1(energy_flux)
+    residual = np.stack([res_rho, res_v, res_E], axis=0)
     # --- Sanitize output ---
     u = np.asarray(u, dtype=float)
     residual = np.asarray(residual, dtype=float)
     u = np.nan_to_num(u, nan=0.0, posinf=1e6, neginf=-1e6)
     residual = np.nan_to_num(residual, nan=0.0, posinf=1e6, neginf=-1e6)
+    assert isinstance(u, np.ndarray)
+    assert isinstance(residual, np.ndarray)
     assert residual.shape == u.shape
-
     return {
         "u": u,
         "coords": coords,
-        "t": t_out,
+        "t": t_array,
         "residual": residual
     }

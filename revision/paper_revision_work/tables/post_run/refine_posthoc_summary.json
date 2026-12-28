@@ -1,0 +1,133 @@
+{
+  "trials_with_selected_solver": 115,
+  "multi_full_trials": 120,
+  "original_pass": 70,
+  "policy_pass": 72,
+  "rescued": [
+    "main__burgers_1d_riemann_step_shock__multi_full__01",
+    "main__burgers_1d_riemann_step_shock__multi_full__04"
+  ],
+  "broken": [],
+  "by_problem": {
+    "advection_2d_periodic_sin": {
+      "n": 10,
+      "original": 10,
+      "policy": 10,
+      "x2_pass": 10,
+      "x4_pass": 8,
+      "median_err_base": 0.00045483908700298794,
+      "median_err_policy": 2.843065354018576e-05
+    },
+    "advection_2d_vortex_reversal": {
+      "n": 10,
+      "original": 0,
+      "policy": 0,
+      "x2_pass": 0,
+      "x4_pass": 0,
+      "median_err_base": 0.92046566625764,
+      "median_err_policy": 0.8816028250250414
+    },
+    "burgers_1d_riemann_step_shock": {
+      "n": 10,
+      "original": 0,
+      "policy": 2,
+      "x2_pass": 0,
+      "x4_pass": 2,
+      "median_err_base": 0.03661633243143615,
+      "median_err_policy": 0.018562824679574277
+    },
+    "convection_diffusion_1d_boundary_layer_eps1e3": {
+      "n": 10,
+      "original": 0,
+      "policy": 0,
+      "x2_pass": 0,
+      "x4_pass": 0,
+      "median_err_base": 0.12844639747410103,
+      "median_err_policy": 0.3065124484188644
+    },
+    "convection_diffusion_2d_periodic_mode": {
+      "n": 10,
+      "original": 9,
+      "policy": 9,
+      "x2_pass": 8,
+      "x4_pass": 6,
+      "median_err_base": 0.002069292262403979,
+      "median_err_policy": 0.00013088326894778097
+    },
+    "heat_1d_neumann_cosine": {
+      "n": 9,
+      "original": 9,
+      "policy": 9,
+      "x2_pass": 9,
+      "x4_pass": 9,
+      "median_err_base": 2.5349951163741435e-05,
+      "median_err_policy": 1.5560539231961877e-06
+    },
+    "helmholtz_2d_dirichlet_sin_sin": {
+      "n": 10,
+      "original": 10,
+      "policy": 10,
+      "x2_pass": 10,
+      "x4_pass": 7,
+      "median_err_base": 0.0003904147778614347,
+      "median_err_policy": 6.1909400500863e-05
+    },
+    "poisson_2d_dirichlet_sin_sin": {
+      "n": 10,
+      "original": 10,
+      "policy": 10,
+      "x2_pass": 10,
+      "x4_pass": 3,
+      "median_err_base": 0.0008562846494873353,
+      "median_err_policy": 0.0001317949159612644
+    },
+    "poisson_2d_unit_disk_smooth_manufactured": {
+      "n": 10,
+      "original": 1,
+      "policy": 1,
+      "x2_pass": 0,
+      "x4_pass": 0,
+      "median_err_base": 0.1008968462543007,
+      "median_err_policy": 0.04953556209309754
+    },
+    "porous_medium_1d_barenblatt_m2": {
+      "n": 10,
+      "original": 9,
+      "policy": 9,
+      "x2_pass": 9,
+      "x4_pass": 7,
+      "median_err_base": 0.0008540866365691264,
+      "median_err_policy": 9.609122655367886e-05
+    },
+    "stefan_1d_one_phase_similarity": {
+      "n": 6,
+      "original": 2,
+      "policy": 2,
+      "x2_pass": 2,
+      "x4_pass": 2,
+      "median_err_base": 0.09721940099798475,
+      "median_err_policy": 0.0703193788816811
+    },
+    "wave_1d_dirichlet_sine": {
+      "n": 10,
+      "original": 10,
+      "policy": 10,
+      "x2_pass": 10,
+      "x4_pass": 9,
+      "median_err_base": 6.666261502253784e-10,
+      "median_err_policy": 3.2804513018224606e-13
+    }
+  },
+  "x2": {
+    "succeeded": 108,
+    "timeout": 7,
+    "grid_unchanged": 2,
+    "pass": 68
+  },
+  "x4": {
+    "succeeded": 80,
+    "timeout": 35,
+    "grid_unchanged": 2,
+    "pass": 53
+  }
+}

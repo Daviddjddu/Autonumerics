@@ -1,0 +1,331 @@
+{
+  "candidate_A": {
+    "plan_id": "plan_fd_semi_implicit_128",
+    "code": "results/paper_result_0711/original24_main_pipeline/cahn_hilliard_1d_periodic/code/plan_plan_fd_semi_implicit_128/saved_solver_Dense_R1_run.py",
+    "base": "succeeded",
+    "code_sha256": "793a7f8dad95bc35e71bcbb1b208c1790fef75ad60f9a7163d56ceba6e280f12",
+    "base_seconds": 0.005070375016657636,
+    "numerical_diagnostics": {
+      "available": {
+        "output_sanity": {
+          "all_finite": true,
+          "min": -0.0019825188389816107,
+          "max": 0.0019825188389816107,
+          "mean_abs": 0.0012618547327224363,
+          "shape": [
+            1,
+            128
+          ]
+        },
+        "self_convergence": {
+          "status": "computed",
+          "levels_fine_to_coarse": [
+            "base",
+            "half",
+            "v1_coarse_precheck"
+          ],
+          "grid_shapes_fine_to_coarse": [
+            [
+              128
+            ],
+            [
+              64
+            ],
+            [
+              32
+            ]
+          ],
+          "mean_spacing_fine_to_coarse": [
+            0.0078125,
+            0.015625,
+            0.03125
+          ],
+          "relative_difference_fine_vs_middle": 2.3587087659848523e-06,
+          "relative_difference_middle_vs_coarse": 9.422110244086786e-06,
+          "scaled_parameters": {
+            "v1_coarse_precheck": [
+              "v1_coarse_precheck"
+            ],
+            "half": [
+              "half"
+            ]
+          },
+          "observed_order": 1.998052915041726,
+          "estimated_relative_discretization_error_of_base": 7.876520508785425e-07
+        },
+        "cross_candidate_agreement": {
+          "other_candidates_compared": 4,
+          "median_relative_difference_to_others": 0.6322833136394302,
+          "min_relative_difference_to_others": 0.1111721985290724,
+          "others_within_1e-3": 0,
+          "others_within_1e-2": 0,
+          "others_within_1e-1": 0
+        }
+      },
+      "missing": []
+    }
+  },
+  "candidate_B": {
+    "plan_id": "plan_fd_cn_100",
+    "code": "results/paper_result_0711/original24_main_pipeline/cahn_hilliard_1d_periodic/code/plan_plan_fd_cn_100/saved_solver_Dense_R1_run.py",
+    "base": "succeeded",
+    "code_sha256": "fa511d1cb32bcbc75d3a0d9ab2d6f7f07cefc59429694a147141f4c68c33ccf5",
+    "base_seconds": 0.07769366598222405,
+    "numerical_diagnostics": {
+      "available": {
+        "output_sanity": {
+          "all_finite": true,
+          "min": -5886.782545967991,
+          "max": 5849.40883978684,
+          "mean_abs": 481.1276866320533,
+          "shape": [
+            1,
+            100
+          ]
+        },
+        "self_convergence": {
+          "status": "computed",
+          "levels_fine_to_coarse": [
+            "base",
+            "half",
+            "v1_coarse_precheck"
+          ],
+          "grid_shapes_fine_to_coarse": [
+            [
+              100
+            ],
+            [
+              50
+            ],
+            [
+              25
+            ]
+          ],
+          "mean_spacing_fine_to_coarse": [
+            0.01,
+            0.02,
+            0.04
+          ],
+          "relative_difference_fine_vs_middle": 1.000000079622637,
+          "relative_difference_middle_vs_coarse": 1.8205883080839577e-08,
+          "scaled_parameters": {
+            "v1_coarse_precheck": [
+              "v1_coarse_precheck"
+            ],
+            "half": [
+              "half"
+            ]
+          },
+          "observed_order": -25.711020153212413
+        },
+        "cross_candidate_agreement": {
+          "other_candidates_compared": 4,
+          "median_relative_difference_to_others": 1.0000000126147974,
+          "min_relative_difference_to_others": 1.0000000094910746,
+          "others_within_1e-3": 0,
+          "others_within_1e-2": 0,
+          "others_within_1e-1": 0
+        }
+      },
+      "missing": []
+    }
+  },
+  "candidate_C": {
+    "plan_id": "plan_fd_implicit_euler_200",
+    "code": "results/paper_result_0711/original24_main_pipeline/cahn_hilliard_1d_periodic/code/plan_plan_fd_implicit_euler_200/saved_solver_Dense_R1_run.py",
+    "base": "succeeded",
+    "code_sha256": "5623ff70b93274762019b65742456606429e0fe6ef6e70fd7b2567747ae53097",
+    "base_seconds": 0.014465291023952886,
+    "numerical_diagnostics": {
+      "available": {
+        "output_sanity": {
+          "all_finite": true,
+          "min": -0.0026976011723215928,
+          "max": 0.002697601172312585,
+          "mean_abs": 0.0017171983842038684,
+          "shape": [
+            1,
+            200
+          ]
+        },
+        "self_convergence": {
+          "status": "computed",
+          "levels_fine_to_coarse": [
+            "base",
+            "half",
+            "v1_coarse_precheck"
+          ],
+          "grid_shapes_fine_to_coarse": [
+            [
+              200
+            ],
+            [
+              100
+            ],
+            [
+              50
+            ]
+          ],
+          "mean_spacing_fine_to_coarse": [
+            0.005,
+            0.01,
+            0.02
+          ],
+          "relative_difference_fine_vs_middle": 0.0008198077155545236,
+          "relative_difference_middle_vs_coarse": 0.0032846542942364058,
+          "scaled_parameters": {
+            "v1_coarse_precheck": [
+              "v1_coarse_precheck"
+            ],
+            "half": [
+              "half"
+            ]
+          },
+          "observed_order": 2.0023840637279497,
+          "estimated_relative_discretization_error_of_base": 0.00027274232897121764
+        },
+        "cross_candidate_agreement": {
+          "other_candidates_compared": 4,
+          "median_relative_difference_to_others": 0.6730328360883355,
+          "min_relative_difference_to_others": 0.2651212389275835,
+          "others_within_1e-3": 0,
+          "others_within_1e-2": 0,
+          "others_within_1e-1": 0
+        }
+      },
+      "missing": []
+    }
+  },
+  "candidate_D": {
+    "plan_id": "plan_fd_spectral_64",
+    "code": "results/paper_result_0711/original24_main_pipeline/cahn_hilliard_1d_periodic/code/plan_plan_fd_spectral_64/saved_solver_Dense_R1_run.py",
+    "base": "succeeded",
+    "code_sha256": "1643def45f12d4d07519ab35f5126ecdaea6591954dbe79120f5f7f4cc03d06d",
+    "base_seconds": 0.010235791996819898,
+    "numerical_diagnostics": {
+      "available": {
+        "output_sanity": {
+          "all_finite": true,
+          "min": -0.8596143363644205,
+          "max": 0.8596143357875045,
+          "mean_abs": 0.6489445617001521,
+          "shape": [
+            1,
+            64
+          ]
+        },
+        "self_convergence": {
+          "status": "computed",
+          "levels_fine_to_coarse": [
+            "base",
+            "half",
+            "v1_coarse_precheck"
+          ],
+          "grid_shapes_fine_to_coarse": [
+            [
+              64
+            ],
+            [
+              32
+            ],
+            [
+              16
+            ]
+          ],
+          "mean_spacing_fine_to_coarse": [
+            0.015625,
+            0.03125,
+            0.0625
+          ],
+          "relative_difference_fine_vs_middle": 0.6198967044211428,
+          "relative_difference_middle_vs_coarse": 0.6290621267219607,
+          "scaled_parameters": {
+            "v1_coarse_precheck": [
+              "v1_coarse_precheck"
+            ],
+            "half": [
+              "half"
+            ]
+          },
+          "observed_order": 0.021174671803083144,
+          "estimated_relative_discretization_error_of_base": 1.0026951535365327
+        },
+        "cross_candidate_agreement": {
+          "other_candidates_compared": 4,
+          "median_relative_difference_to_others": 0.9994761117689042,
+          "min_relative_difference_to_others": 0.9992463492527597,
+          "others_within_1e-3": 0,
+          "others_within_1e-2": 0,
+          "others_within_1e-1": 0
+        }
+      },
+      "missing": []
+    }
+  },
+  "candidate_E": {
+    "plan_id": "plan_fd_adaptive_imex_128",
+    "code": "results/paper_result_0711/original24_main_pipeline/cahn_hilliard_1d_periodic/code/plan_plan_fd_adaptive_imex_128/saved_solver_Dense_R1_run.py",
+    "base": "succeeded",
+    "code_sha256": "0ac097b1f25df7f83eab34404de7f728eb93f72a21e824349f7f295cc96515f2",
+    "base_seconds": 0.003656749991932884,
+    "numerical_diagnostics": {
+      "available": {
+        "output_sanity": {
+          "all_finite": true,
+          "min": -0.0017620771102147075,
+          "max": 0.0017620771101603322,
+          "mean_abs": 0.0011215746467540277,
+          "shape": [
+            1,
+            128
+          ]
+        },
+        "self_convergence": {
+          "status": "computed",
+          "levels_fine_to_coarse": [
+            "base",
+            "half",
+            "v1_coarse_precheck"
+          ],
+          "grid_shapes_fine_to_coarse": [
+            [
+              128
+            ],
+            [
+              64
+            ],
+            [
+              32
+            ]
+          ],
+          "mean_spacing_fine_to_coarse": [
+            0.0078125,
+            0.015625,
+            0.03125
+          ],
+          "relative_difference_fine_vs_middle": 0.002477902007396877,
+          "relative_difference_middle_vs_coarse": 0.009959856369120243,
+          "scaled_parameters": {
+            "v1_coarse_precheck": [
+              "v1_coarse_precheck"
+            ],
+            "half": [
+              "half"
+            ]
+          },
+          "observed_order": 2.0070058024476243,
+          "estimated_relative_discretization_error_of_base": 0.0008213149428525231
+        },
+        "cross_candidate_agreement": {
+          "other_candidates_compared": 4,
+          "median_relative_difference_to_others": 0.6731630790552214,
+          "min_relative_difference_to_others": 0.1111721985290724,
+          "others_within_1e-3": 0,
+          "others_within_1e-2": 0,
+          "others_within_1e-1": 0
+        }
+      },
+      "missing": []
+    }
+  }
+}

@@ -1,0 +1,254 @@
+{
+  "selected_rescore_mismatches": [],
+  "selection": {
+    "multi_full": {
+      "trials_with_candidates": 116,
+      "oracle_pass": 74,
+      "selected_pass_given_oracle": 70,
+      "missed": [
+        "main__convection_diffusion_2d_periodic_mode__multi_full__03",
+        "main__porous_medium_1d_barenblatt_m2__multi_full__05",
+        "main__convection_diffusion_1d_boundary_layer_eps1e3__multi_full__07",
+        "main__heat_1d_neumann_cosine__multi_full__10"
+      ],
+      "all_candidates_pass": 5,
+      "mixed_pools": 69
+    },
+    "no_deterministic_gate": {
+      "trials_with_candidates": 18,
+      "oracle_pass": 11,
+      "selected_pass_given_oracle": 8,
+      "missed": [
+        "ablation__poisson_2d_dirichlet_sin_sin__no_deterministic_gate__01",
+        "ablation__convection_diffusion_1d_boundary_layer_eps1e3__no_deterministic_gate__01",
+        "ablation__convection_diffusion_1d_boundary_layer_eps1e3__no_deterministic_gate__02"
+      ],
+      "all_candidates_pass": 1,
+      "mixed_pools": 10
+    },
+    "no_planner_guidance": {
+      "trials_with_candidates": 18,
+      "oracle_pass": 12,
+      "selected_pass_given_oracle": 11,
+      "missed": [
+        "ablation__poisson_2d_unit_disk_smooth_manufactured__no_planner_guidance__03"
+      ],
+      "all_candidates_pass": 1,
+      "mixed_pools": 11
+    },
+    "no_selector_guidance": {
+      "trials_with_candidates": 18,
+      "oracle_pass": 12,
+      "selected_pass_given_oracle": 10,
+      "missed": [
+        "ablation__poisson_2d_dirichlet_sin_sin__no_selector_guidance__01",
+        "ablation__poisson_2d_unit_disk_smooth_manufactured__no_selector_guidance__02"
+      ],
+      "all_candidates_pass": 1,
+      "mixed_pools": 11
+    },
+    "one_shot_bok": {
+      "trials_with_candidates": 60,
+      "oracle_pass": 45,
+      "selected_pass_given_oracle": 41,
+      "missed": [
+        "main__convection_diffusion_1d_boundary_layer_eps1e3__one_shot_bok__02",
+        "main__convection_diffusion_1d_boundary_layer_eps1e3__one_shot_bok__03",
+        "main__convection_diffusion_1d_boundary_layer_eps1e3__one_shot_bok__04",
+        "main__convection_diffusion_1d_boundary_layer_eps1e3__one_shot_bok__05"
+      ],
+      "all_candidates_pass": 0,
+      "mixed_pools": 45
+    }
+  },
+  "evidence_vs_error": {
+    "residual": {
+      "n_candidates": 3617,
+      "within_problem_auc_pass": 0.917,
+      "median_within_problem_spearman": 0.596
+    },
+    "self_conv_est": {
+      "n_candidates": 3435,
+      "within_problem_auc_pass": 0.809,
+      "median_within_problem_spearman": 0.496
+    },
+    "self_conv_diff": {
+      "n_candidates": 4823,
+      "within_problem_auc_pass": 0.854,
+      "median_within_problem_spearman": 0.595
+    },
+    "agreement_median": {
+      "n_candidates": 4200,
+      "within_problem_auc_pass": 0.868,
+      "median_within_problem_spearman": 0.72
+    },
+    "bc_mismatch": {
+      "n_candidates": 3100,
+      "within_problem_auc_pass": 0.659,
+      "median_within_problem_spearman": 0.058
+    }
+  },
+  "dispatch_reproduction": {
+    "pools": 152,
+    "mismatches": 0
+  },
+  "dispatch_sweep": {
+    "max_pools_changed_weight_x0_3": 0,
+    "pools_losing_all_passing_any_setting": 10,
+    "reject_cutoff_first_change": 90,
+    "severe_floor_first_change": 70,
+    "dirichlet": {
+      "100": {
+        "samples": 2000,
+        "frac_samples_any_change": 0.0,
+        "max_pools_changed": 0
+      },
+      "20": {
+        "samples": 2000,
+        "frac_samples_any_change": 0.0,
+        "max_pools_changed": 0
+      },
+      "5": {
+        "samples": 2000,
+        "frac_samples_any_change": 0.0,
+        "max_pools_changed": 0
+      }
+    },
+    "baseline_reject_rate": 0.014131338320864505
+  },
+  "plan_score_calibration": {
+    "total": {
+      "within_problem_auc_pass": 0.449,
+      "pairs": 8972,
+      "n_plans": 837,
+      "distinct_values": 17
+    },
+    "stability_score": {
+      "within_problem_auc_pass": 0.471,
+      "pairs": 8972,
+      "n_plans": 837,
+      "distinct_values": 5
+    },
+    "geometry_score": {
+      "within_problem_auc_pass": 0.511,
+      "pairs": 8972,
+      "n_plans": 837,
+      "distinct_values": 2
+    },
+    "resolution_score": {
+      "within_problem_auc_pass": 0.476,
+      "pairs": 8972,
+      "n_plans": 837,
+      "distinct_values": 5
+    },
+    "cost_score": {
+      "within_problem_auc_pass": 0.477,
+      "pairs": 8972,
+      "n_plans": 837,
+      "distinct_values": 5
+    },
+    "operator_compatibility_score": {
+      "within_problem_auc_pass": 0.487,
+      "pairs": 8972,
+      "n_plans": 837,
+      "distinct_values": 2
+    },
+    "llm_score": {
+      "within_problem_auc_pass": 0.452,
+      "pairs": 8972,
+      "n_plans": 837,
+      "distinct_values": 27
+    }
+  },
+  "ablation_vs_multi_full": {
+    "no_planner_guidance": {
+      "problems": 6,
+      "pass_ablation": 0.611111111111111,
+      "pass_multi_full_same_problems": 0.5,
+      "diff": 0.111,
+      "ci95": [
+        0.0,
+        0.2
+      ]
+    },
+    "no_deterministic_gate": {
+      "problems": 6,
+      "pass_ablation": 0.4444444444444444,
+      "pass_multi_full_same_problems": 0.5,
+      "diff": -0.056,
+      "ci95": [
+        -0.161,
+        0.033
+      ]
+    },
+    "no_selector_guidance": {
+      "problems": 6,
+      "pass_ablation": 0.5555555555555555,
+      "pass_multi_full_same_problems": 0.5,
+      "diff": 0.056,
+      "ci95": [
+        -0.089,
+        0.183
+      ]
+    }
+  },
+  "main_pairs": {
+    "multi_full-single_agent": {
+      "diff": 0.158,
+      "ci95": [
+        0.092,
+        0.225
+      ]
+    },
+    "one_shot_bok-multi_full": {
+      "diff": 0.1,
+      "ci95": [
+        0.05,
+        0.15
+      ]
+    },
+    "one_shot_bok-single_agent": {
+      "diff": 0.258,
+      "ci95": [
+        0.2,
+        0.317
+      ]
+    }
+  },
+  "oneshot_prefix_at_multi_median_tokens": {
+    "trials": 60,
+    "note": "generation tokens only; blind-selection calls not counted (favours one-shot)",
+    "oracle_pass_rate": 0.7333333333333333,
+    "first_success_pass_rate": 0.48333333333333334,
+    "random_success_pass_rate": 0.4461557942864094,
+    "full_run_pass_rate": 0.6833333333333333,
+    "median_samples_in_prefix": 42.0
+  },
+  "multi_full_oracle_pass_rate": 0.6166666666666667,
+  "pareto": [
+    {
+      "condition": "multi_full",
+      "trials": 120,
+      "pass_rate": 0.5833333333333334,
+      "mean_tokens": 64267.05,
+      "median_tokens": 59919.5,
+      "mean_cost_usd": 0.22118590000000002
+    },
+    {
+      "condition": "single_agent",
+      "trials": 120,
+      "pass_rate": 0.425,
+      "mean_tokens": 7132.375,
+      "median_tokens": 4194.0,
+      "mean_cost_usd": 0.02283645
+    },
+    {
+      "condition": "one_shot_bok",
+      "trials": 60,
+      "pass_rate": 0.6833333333333333,
+      "mean_tokens": 136161.05,
+      "median_tokens": 120151.0,
+      "mean_cost_usd": 0.7084491
+    }
+  ]
+}

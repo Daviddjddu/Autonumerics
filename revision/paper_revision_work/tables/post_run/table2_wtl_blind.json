@@ -1,0 +1,31 @@
+{
+ "blind_quality_pass": 12,
+ "wtl_blind": {
+  "gpt-4.1": {
+   "autonumerics_lower": 10,
+   "direct_lower": 8,
+   "ties": 0,
+   "valid": 18
+  },
+  "gpt-5.5": {
+   "autonumerics_lower": 3,
+   "direct_lower": 14,
+   "ties": 0,
+   "valid": 17
+  }
+ },
+ "wtl_oracle_published": {
+  "gpt-4.1": {
+   "autonumerics_lower": 15,
+   "direct_lower": 3,
+   "ties": 0,
+   "valid": 18
+  },
+  "gpt-5.5": {
+   "autonumerics_lower": 7,
+   "direct_lower": 8,
+   "ties": 2,
+   "valid": 17
+  }
+ }
+}

@@ -1,0 +1,58 @@
+[
+ {
+  "group": "multi_full",
+  "n": 570,
+  "residual": 0.78,
+  "residual_pairs": 3610,
+  "agreement_median": 0.875,
+  "agreement_median_pairs": 3628,
+  "self_conv_diff": 0.763,
+  "self_conv_diff_pairs": 3801,
+  "self_conv_est": 0.711,
+  "self_conv_est_pairs": 2493,
+  "bc_mismatch": 0.609,
+  "bc_mismatch_pairs": 2814
+ },
+ {
+  "group": "one_shot_bok",
+  "n": 4041,
+  "residual": 0.977,
+  "residual_pairs": 106233,
+  "agreement_median": 0.899,
+  "agreement_median_pairs": 107554,
+  "self_conv_diff": 0.861,
+  "self_conv_diff_pairs": 124204,
+  "self_conv_est": 0.84,
+  "self_conv_est_pairs": 69557,
+  "bc_mismatch": 0.658,
+  "bc_mismatch_pairs": 91270
+ },
+ {
+  "group": "ablations",
+  "n": 267,
+  "residual": 0.768,
+  "residual_pairs": 1202,
+  "agreement_median": 0.802,
+  "agreement_median_pairs": 1343,
+  "self_conv_diff": 0.707,
+  "self_conv_diff_pairs": 1404,
+  "self_conv_est": 0.623,
+  "self_conv_est_pairs": 893,
+  "bc_mismatch": 0.643,
+  "bc_mismatch_pairs": 1521
+ },
+ {
+  "group": "all",
+  "n": 4878,
+  "residual": 0.917,
+  "residual_pairs": 180569,
+  "agreement_median": 0.868,
+  "agreement_median_pairs": 172859,
+  "self_conv_diff": 0.854,
+  "self_conv_diff_pairs": 205661,
+  "self_conv_est": 0.809,
+  "self_conv_est_pairs": 118757,
+  "bc_mismatch": 0.659,
+  "bc_mismatch_pairs": 156952
+ }
+]
